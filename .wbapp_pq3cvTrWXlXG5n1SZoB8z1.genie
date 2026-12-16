@@ -1,0 +1,5 @@
+appId: wbapp_pq3cvTrWXlXG5n1SZoB8z1
+name: 超限环线 NIGHTSHIFT
+localDir: /Volumes/D/github/OVERDRIVE-NIGHTSHIFT/.deploy-overdrive
+appType: web
+entryHtml: index.html
