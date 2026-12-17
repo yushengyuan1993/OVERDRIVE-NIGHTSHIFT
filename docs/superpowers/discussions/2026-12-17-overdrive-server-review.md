@@ -297,3 +297,30 @@ SDK 版本的取舍：WorkBuddy 官方 cloud-service 文档建议 CDN 场景用 
 - 窄屏使用日历图标与「挑战」短标签。弹窗增加赛道轮廓、里程和天气，复用同一份路线数据开赛。矮横屏把赛题和榜单分为左右两栏，榜单可独立滚动。
 - 新增 [页面回归测试](../../../tests/daily-page.cjs)。在安装 Playwright 和 Chrome 的环境执行 `node tests/daily-page.cjs`。测试禁用外网，用本地 SDK 替身与内存中的物理步进验证开赛、退出、同图普通计时、补交、返回榜单再参赛和迟到响应。旧版首次运行复现 9 项失败，修复后通过。另核对 19 组窗口及两种旋转方向的按钮边界和榜单滚动范围，复测转向和每日挑战逻辑。
 - 本轮只验证本地客户端，没有向云端领取凭证或提交成绩。手机实机的触摸滚动和线上联调仍待核对，未重新打包或发布页面。
+
+## 浏览器真实测试与线上版本错位修复（2026-12-17 14:1x–14:2x）
+
+### 用户要求与执行
+
+用户要求「按第 1 和第 2 个方案一起做，先装 Playwright 再跑线上链接，Playwright 可全局安装」。据此：
+
+- **方案 1（无头真实浏览器页面测试）**：`npm install -g playwright`（未改项目依赖），脚本用 `NODE_PATH=$(npm root -g)` 加载、`chromium.launch({channel:'chrome'})` 复用系统 Chrome。`tests/daily-page.cjs` 读源码 `overdrive.html`，在手机视口 402×776 + 触摸 + 断网条件下**通过**：320/390/402px 工具栏布局、预览与实际路线一致、比赛中隐藏入口、退出恢复天气、普通计时不提交挑战、断网入队/联网重试复用同一 `submission_id`、重新挑战换 token、迟到凭证不误启动。
+- **方案 2（线上真实链接无头核对）**：HTTP 200，每日挑战按钮可见，赛道码 `R1-000LFVI` 与云端一致，榜单可读，无 JS 报错。
+
+### 关键发现：线上版本错位
+
+方案 2 的截图显示线上弹窗标题断成两行，探测确认 `white-space: normal`。核对后确认：**线上运行的是旧版部署副本**——`.deploy-overdrive/index.html` 哈希 `9a74c8e5…`（202,364 字节，最后生成于 11:41），而源码 `overdrive.html` 已是 `799f749`（274,084 字节，14:01），含 `#dailyTitle{white-space:nowrap}`、`#app.active #dailyButton{display:none}`、容器查询、`#dailyMine` 等移动端布局与交互修复，但**从未重新压缩进部署副本**。上一轮「前端重新部署」是幂等重发旧副本。结论：**方案 1 测的是新版源码，方案 2 看到的是旧版线上，测试通过不代表线上已修复**。
+
+### 修复（用户选择「重新部署最新源码」）
+
+- 沿用历史同一压缩方式：`npx html-minifier-terser@7.2.0` + `/tmp/wb-minify-overdrive/minify.config.json`；旧副本备份 `/tmp/od-deploy-index-old-9a74c8e5.html`；源 `overdrive.html` 哈希 `d1f85159…` 压缩前后不变。
+- 新副本 `.deploy-overdrive/index.html`：206,373 字节，哈希 `ea0e76b1…`。完整性通过：script 2/2、style 1/1、JS 语法 2/2，新版全部关键标记（nowrap / 隐藏入口 / `@container` / `#dailyMine` / `current_challenge` / 队列 / SDK `@0.1.4`）齐全。
+- 复用 applicationId 重新发布，`verified: true`，链接不变。线上哈希 `ea0e76b1…` 与本地一致。
+- **线上无头复核**：每日挑战按钮可见；标题 `white-space: nowrap`、高度 29px 单行（旧版两行，修复确认）；赛道卡片 `R1-000LFVI · 灰烬荒漠 · 2.21km`；赛题行「晴朗 · 单圈计时 · 取今日最快圈」；榜单可读；点开始后预览与实际路线一致、比赛中入口隐藏、退出回首页；pageerror 0、404 0。截图 `/tmp/od-live-new-shots/`。
+- 当前源码 = 部署副本 = 线上三者一致，功能哈希 `ea0e76b1…`。回滚基线 `9a74c8e5…`（旧副本，临时路径非持久）。
+
+### 边界与剩余风险
+
+- 两方案均为无头 Chrome 自动化，非真机多浏览器人工测试；真机三浏览器跑圈提交、断网重试、跨日换题仍未做。
+- 本轮线上只读核对未提交任何成绩到生产榜单。
+- 结论：浏览器测试按用户要求完成，并借线上核对发现并修复了版本错位这一真实发布风险。

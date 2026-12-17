@@ -17,7 +17,7 @@
 | 4 张业务表 + RLS + 索引 | 已实现并验证 | `../database/001_tables_and_rls.sql`；查表与 RLS 清单通过 |
 | 4 个 RPC 函数（云端运行版） | 已部署并验证 | `../database/002_rpc_functions.sql`（加固版：行锁 + 安全随机 token + 采样/版本校验）与 `../database/003_current_challenge.sql`（服务端权威时间）均已于 2026-12-17 部署到云端；签名/DEFINER/owner/search_path/授权只读核对一致；SQL 端到端回归通过（合法 accepted、幂等、异常 rejected） |
 | `submit_result` 并发一致性修正（2026-12-17 11:29 改，11:40 部署） | **已部署到云端并验证** | `002_rpc_functions.sql` 的 `ON CONFLICT` 分支补 `challenge_id/player_key/time_ms/map_code` 一致性校验（不符抛 `SUBMISSION_ID_CONFLICT`），修复同 ID 不同内容借并发拿到首条结果的缺口。部署后只读核对：一致性校验出现 2 处、行锁/DEFINER/owner/ACL 均不变；受控回归：合法提交 accepted、同 ID 不同内容抛 `SUBMISSION_ID_CONFLICT`、同 ID 同内容幂等返回首次结果；测试数据已清理。回滚脚本见 `../database/rollback/submit_result_20261217_pre_concurrency.sql` |
-| 客户端云模块（按钮/对话框/提交/重试） | 已部署并验证 | `overdrive.html` 末尾云模块 IIFE（符号名定位）；压缩副本已上线，线上哈希 `9a74c8e5…` 与本地一致，无头浏览器 + 真实 SDK 调用通过 |
+| 客户端云模块（按钮/对话框/提交/重试） | 已部署并验证 | `overdrive.html` 末尾云模块 IIFE（符号名定位）；压缩副本已上线，线上哈希 `ea0e76b1…` 与本地一致（2026-12-17 14:2x 重新部署最新源码，见下），无头浏览器 + 真实 SDK 调用通过 |
 | 客户端资格/持久化修复（2026-12-17 11:29 改，11:40 发布） | **已发布并验证** | `submitRecord` 移除凭证过期自动重领（防绕过「先领再跑」）；`queueAdd`/`onFinish`/`flushQueue` 仅在确已写入 localStorage 时才承诺「已保存」。隔离测试 `tests/daily-challenge.cjs` 10 项通过；压缩副本上线后无头回归通过 |
 | 7 天预生成挑战 | 已写入 | `challenges` 表 7 行（2026-12-17 至 12-23），今日 `R1-000LFVI` |
 | 多次尝试取最短 | 已验证 | 3 次提交保留 55000ms、榜单单行 |
@@ -25,7 +25,7 @@
 | 待提交队列（10 条） | **客户端已实现并上线** | `nightshift-daily-queue-v1`，固定 `submission_id`、失败保留、`dailyRetry`/`online` 重试、7 天过期；本次修复了持久化失败误报；真机断网场景待验证 |
 | 数据保留期 90 天清理 | **设计已定值，无定时任务** | 迁移时需补维护任务 |
 | 真机验证（微信 / Safari / 安卓） | **未做** | 仅无头 Chrome 验证本地源码；完整跑圈提交、断网重试、跨日换题待真机 |
-| 部署到线上 | **已完成（2026-12-17 11:40）** | 含资格/持久化修复的压缩副本已发布，链接不变，线上哈希 `9a74c8e5…`（前 8 位）与本地副本一致；无头回归通过。分享链接见项目根 `.genie` 记录 |
+| 部署到线上 | **已完成（最新一次 2026-12-17 14:2x）** | 含资格/持久化修复及移动端布局/交互修复的压缩副本已发布，链接不变，线上哈希 `ea0e76b1…`（前 8 位）与本地副本一致；无头回归通过。11:40 首版哈希 `9a74c8e5…`；14:2x 发现线上仍是旧版（源码已到 `799f749` 但未重新压缩），用同一配置重建并重新发布，线上新哈希 `ea0e76b1…`，回滚基线为 `9a74c8e5…`（本地 `/tmp/od-deploy-index-old-9a74c8e5.html`，非持久）。分享链接见项目根 `.genie` 记录 |
 | `submit_result` 锁后幂等复查（2026-12-17 13:45 改，13:5x 部署） | **已部署到云端并核对** | 修复「相同 submission_id + 相同凭证 + 相同内容并发时，等待方误报 `TOKEN_CONSUMED`」的窗口：取得凭证行锁后复查 `submissions`，命中则校验内容并返回首次结果。`tests/submit-result-concurrency.cjs` 在隔离 PostgreSQL 18 真实并发：修复前 4/6（2 项失败复现），修复后 6/6，部署 SQL 材料覆盖后仍 6/6。部署前只读导出云端基线留档 `../database/rollback/submit_result_20261217_cloud_baseline_before_lock_recheck.sql`；部署后只读核对：复查分支 2→3、`FOR UPDATE`/`SUBMISSION_ID_CONFLICT`/owner/ACL/DEFINER/config 均不变；受控回归：`current_challenge()` 与 `my_rank()` 只读 RPC 正常，无效凭证探测返回 `INVALID_TOKEN` 且未产生数据行。部署/回滚 SQL 见 `../database/deploy/` 与 `../database/rollback/submit_result_20261217_pre_lock_recheck.sql`。代码未提交、未推送 |
 | 隔离 PostgreSQL 并发测试 | **已完成（隔离实例，2026-12-17）** | 用 `@embedded-postgres/darwin-x64` 二进制 + 临时 data dir 建立回环实例 `127.0.0.1:55432/od_daily_test`；`tests/submit-result-concurrency.cjs` 6/6 真实并发通过，含两项修复前失败复现。测试仅写隔离库，不在生产库代测。真机、跨日边界仍未实测 |
 

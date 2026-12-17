@@ -18,7 +18,7 @@
 
 ## 设计与实施
 
-- [每日挑战发布前核对与验收方案](plans/2026-12-17-daily-challenge-release-readiness.md) 交接 WorkBuddy 核对云端版本、资格与并发、离线回归，以及准备发布材料；11:29 完成三列版本核对、三处缺陷修复与隔离/无头回归；11:40 获授权「依次执行」后完成云端 `submit_result` 并发校验部署（回滚脚本 `database/rollback/submit_result_20261217_pre_concurrency.sql`）与客户端重新发布（线上哈希 `9a74c8e5…`）。13:45 在隔离 PostgreSQL 完成真实并发测试（`tests/submit-result-concurrency.cjs`，修复前 4/6、修复后 6/6），13:5x 经授权部署云端锁后幂等复查并只读核对通过（回滚基线 `database/rollback/submit_result_20261217_cloud_baseline_before_lock_recheck.sql`），代码未提交未推送；真机仍受阻/未做。见 [审查记录「submit_result 锁后幂等复查·云端部署与核对」](discussions/2026-12-17-overdrive-server-review.md)。
+- [每日挑战发布前核对与验收方案](plans/2026-12-17-daily-challenge-release-readiness.md) 交接 WorkBuddy 核对云端版本、资格与并发、离线回归，以及准备发布材料；11:29 完成三列版本核对、三处缺陷修复与隔离/无头回归；11:40 获授权「依次执行」后完成云端 `submit_result` 并发校验部署（回滚脚本 `database/rollback/submit_result_20261217_pre_concurrency.sql`）与客户端重新发布（线上哈希 `9a74c8e5…`）。13:45 在隔离 PostgreSQL 完成真实并发测试（`tests/submit-result-concurrency.cjs`，修复前 4/6、修复后 6/6），13:5x 经授权部署云端锁后幂等复查并只读核对通过（回滚基线 `database/rollback/submit_result_20261217_cloud_baseline_before_lock_recheck.sql`）；14:0x 代码已提交并推送 `origin/master`。14:1x 全局安装 Playwright 完成浏览器真实测试（方案 1 `tests/daily-page.cjs` 通过、方案 2 线上链接无头截图核对），借线上核对发现线上仍是旧版部署副本（源码已到 `799f749` 但未重新压缩），经用户选择重新压缩部署最新源码：线上新哈希 `ea0e76b1…`（回滚基线 `9a74c8e5…`），无头复核标题单行/赛道卡片/榜单/交互全部通过。真机三浏览器仍受阻/未做。见 [审查记录「浏览器真实测试与线上版本错位修复」](discussions/2026-12-17-overdrive-server-review.md)。
 - [配套服务端设计](specs/2026-12-17-overdrive-server-design.md) 当前采用路线：每日挑战与排行榜的产品范围不变，技术底座为已启用的 WorkBuddy 托管云服务（PostgreSQL RPC + 云 SDK）。
 - [服务端详细设计与迁移开发方案](specs/2026-12-17-overdrive-server-migration.md) 把现状完整迁往自建云服务器的自包含手册：现状数据模型/RPC/客户端契约、REST 映射、适配层替换、导出导入、部署与验收；迁移目标未实施。
 - [每日挑战服务端实施计划](plans/2026-12-17-overdrive-server.md) 云服务路线的 RPC、离线接入、客户端适配和验证工作。
