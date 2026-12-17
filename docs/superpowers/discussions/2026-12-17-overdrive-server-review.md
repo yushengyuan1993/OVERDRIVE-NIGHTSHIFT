@@ -210,6 +210,86 @@ SDK 版本的取舍：WorkBuddy 官方 cloud-service 文档建议 CDN 场景用 
 
 两段脚本语法、转向回归和 10 项每日挑战隔离测试通过。Chrome 可读取真实赛题和空榜。首次移动端测试因网络拦截未生效领取了一张真实凭证，已在倒计时截图后停止，未提交真实成绩。桌面比赛截图超时，随后用断网浏览器控制动画帧，复核了 SDK 加载失败时的普通开赛、视角切换、暂停、继续和退出。模拟榜单检查了时间跨分钟显示及读榜失败时仍可开始挑战。完赛测试通过内存中的测试入口推进原游戏物理循环，使用模拟云接口。未验证手机真机、真实成绩写入和设备性能。
 
+## submit_result 并发幂等复查（2026-12-17 13:45）
+
+### 背景与缺陷复现
+
+用户指出一个竞争窗口：两个使用**相同 `submission_id`、相同凭证、相同内容**的请求同时到达时，双方顶部幂等查询都可能查不到历史提交；后一个请求在 `entries ... FOR UPDATE` 行锁上等待，前一个提交成功后后一个取得锁，看到 `consumed_at` 已非空便抛 `TOKEN_CONSUMED`——而正确行为应是返回已有的成功结果。客户端将该错误视为不可恢复，会误报「凭证已失效，请重新挑战」。
+
+为验证该缺陷，先用独立 PostgreSQL 建立完全隔离的回环实例，编写 [`tests/submit-result-concurrency.cjs`](../../../tests/submit-result-concurrency.cjs)。测试手法：会话 S1 用外部事务先持有凭证行锁，S2 的相同 `submit_result` 请求必然阻塞在该锁上；确认 S2 进入 `Lock` 等待后由 S1 提交，再放行 S2。**修复前**在隔离库真实并发运行结果 4/6 通过，2 项失败精确复现：
+
+- `相同提交并发`：第二次请求返回 `TOKEN_CONSUMED`（期望 `accepted` 且与首次名次相同）；
+- `相同提交 ID 不同内容并发`：第二次请求返回 `TOKEN_CONSUMED`（期望 `SUBMISSION_ID_CONFLICT`）。
+
+### 修复
+
+在 `002_rpc_functions.sql` 的 `submit_result` 中，取得凭证行锁之后、`consumed_at` 判定之前插入一次幂等复查：重新按 `p_submission_id` 查 `submissions`，命中则校验身份与内容一致（不符抛 `SUBMISSION_ID_CONFLICT`），并按当前榜重算名次返回首次结果；未命中才继续走 `TOKEN_CONSUMED` 等凭证校验。`READ COMMITTED` 下等待方的新语句能看到持锁事务已提交的行。三处幂等复查（入口、锁后、`ON CONFLICT` 分支）的内容校验与返回口径保持一致。
+
+### 实际测试结果（隔离 PostgreSQL 18.4，回环 127.0.0.1:55432，独立数据库）
+
+- 修复后，本地资产驱动的真实并发测试 **6/6 通过**：
+  1. 相同提交并发 → 两次均 `accepted`、名次一致、`submissions` 与 `daily_best` 各仅 1 行；
+  2. 同凭证不同提交 ID 并发 → 仅一次成功，另一次 `TOKEN_CONSUMED`；
+  3. 相同提交 ID 不同内容并发 → `SUBMISSION_ID_CONFLICT`，原 55000ms 未被 56000ms 覆盖；
+  4. 响应丢失顺序重试 → 返回首次结果且不重复计次；
+  5. 同凭证不同 ID 顺序提交 → 第二张被拒；
+  6. 相同 ID 不同内容顺序提交 → 冲突且不覆盖。
+- 用生成的**部署 SQL 材料**覆盖函数后重跑同一套并发测试，同样 **6/6 通过**，证明部署材料与本地资产等价；两份 SQL 均在隔离库编译成功（部署版 3 处幂等复查分支、回滚版 2 处）。
+- 同时运行现有测试：`tests/daily-challenge.cjs` 10/10 通过；`tests/steering.cjs`（转向/换向/漂移/计时赛）通过；两段脚本 `node --check` 通过。
+- 测试全程仅写隔离实例，未连接 WorkBuddy 云端、未写生产库；测试数据仅存于临时数据库。
+
+### 变更材料与部署建议（未执行）
+
+- 部署 SQL：`../database/deploy/submit_result_20261217_lock_recheck.sql`（函数体单行注释已剔除，避免整行注释吞掉后续语句）。
+- 回滚 SQL：`../database/rollback/submit_result_20261217_pre_lock_recheck.sql`（恢复到 git HEAD 基线：保留 `FOR UPDATE` 与 `ON CONFLICT` 一致性校验，仅不含锁后复查）。
+- 两者均由 `../database/deploy/generate_submit_result_patch.cjs` 从可重建资产生成，可复核；执行前后 owner / ACL / `SECURITY DEFINER` / `search_path=public` 不变，无需重新 GRANT。
+- **本轮未部署、未提交、未推送**。若后续授权部署：先只读导出云端当前 `submit_result` 定义留档，按函数逐条执行部署 SQL，再做只读核对（复查分支 3 处、`FOR UPDATE`、DEFINER/owner/ACL/config 不变）与受控回归；出现问题执行回滚 SQL。
+
+### 剩余风险
+
+- 云端当前仍运行不含锁后复查的版本，上述缺陷在云端尚未修复；本轮只完成本地资产、隔离验证与材料准备。
+- 真机三浏览器跑圈提交、断网重试、跨日换题；应用层限流；90 天清理定时任务；赛题续期责任人；`pg_dump` 直连导出与隔离库恢复演练，仍未做。
+- 测试覆盖的是项目既定语义（相同内容幂等、同凭证至多一次成功、同 ID 不同内容冲突）；未包含恶意伪造样本的防作弊保证（设计已声明为基础过滤而非证明真实性）。
+
+## submit_result 锁后幂等复查·云端部署与核对（2026-12-17 13:5x）
+
+### 授权与范围
+
+用户在完成本地修复与隔离验证后，明确选择「部署云端修复」。按项目约定：不提交、不推送代码；部署仅覆盖云端 `submit_result` 单个函数。部署前先把**云端真实基线**（而非 git HEAD）只读导出留档到 `../database/rollback/submit_result_20261217_cloud_baseline_before_lock_recheck.sql`（经 `pg_get_functiondef()` + base64 导出，确认复查分支 2 处、`FOR UPDATE` 后直接判 `consumed_at`，即旧版缺陷形态）。
+
+### 部署过程
+
+- 按 `workbuddy-cloud-service` 数据库规范，`CREATE OR REPLACE FUNCTION` 走 `exec_sql mode=migrate`，单条语句执行。
+- 首次尝试：base64 传参时人工转录偏差，PostgreSQL 返回 `DATABASE_42601`（`INTO specified more than once`）；DDL 失败即整体回滚，只读复核确认云端仍为旧版（复查分支 2 处），未留下半完成状态。
+- 第二次：改为单行明文 SQL 直接传 `sql` 参数（无双引号/反斜杠、dollar quote 成对、3 处复查分支），一次执行成功（返回空结果集、无错误）。
+- 因 ACL/owner/DEFINER/search_path 在 `CREATE OR REPLACE` 前后完全不变，**未执行额外 REVOKE/GRANT**（幂等且无必要）。
+
+### 部署后只读核对（全部通过）
+
+| 项目 | 部署前 | 部署后 | 结论 |
+|---|---|---|---|
+| 幂等复查分支数 | 2 | 3 | 已修复 |
+| `FOR UPDATE` | 有 | 有 | 保留 |
+| `SUBMISSION_ID_CONFLICT` | 有 | 有 | 保留 |
+| owner | cloudbase_postgres_postgres_8ivzd4tg | 同 | 不变 |
+| `SECURITY DEFINER` | true | true | 不变 |
+| `search_path` | public | public | 不变 |
+| ACL（anon/authenticated/service_role/owner =X） | 一致 | 一致 | 不变 |
+
+### 受控回归（只读，不污染生产榜单）
+
+- `current_challenge()` 正常返回今日挑战：`id=3`、`map_code=R1-000LFVI`、`version=1`、窗口 `2026-12-17 00:00 ~ 2026-12-18 00:00 (+08:00)`、`climate=clear`、`difficulty=1`。
+- `my_rank(3, 'RegressionCheck_000000000000')` 正常返回 `{best_ms:null, rank:null, total:0}`（只读，无写入）。
+- 以无效凭证直接调用新 `submit_result(...)`：返回预期的 `DATABASE_P0001 / INVALID_TOKEN`，证明函数体可执行、7 参数签名与客户端兼容、错误语义正确；随后只读确认该 `submission_id` 在 `submissions` 中 0 行，探测未产生任何数据。
+- 未在云端用真实凭证重复跑完整并发写入（榜单写入属共享生产数据）：真实 6/6 并发验证仍以隔离 PostgreSQL 结果为准，云端仅做定义核对与只读/失败路径回归。
+
+### 结论与剩余风险
+
+- 云端 `submit_result` 已切换到含锁后幂等复查的版本，用户指出的 `TOKEN_CONSUMED` 误判窗口在线上已修复；本地资产、部署材料、云端三者一致。
+- 回滚：优先用 `../database/rollback/submit_result_20261217_cloud_baseline_before_lock_recheck.sql`（云端真实旧版）；`../database/rollback/submit_result_20261217_pre_lock_recheck.sql` 为 git HEAD 基线，二者在本次部署前语义一致（均 2 处复查）。
+- **代码仍未提交、未推送**。
+- 剩余风险不变：真机三浏览器跑圈提交、断网重试、跨日换题；应用层限流；90 天清理定时任务；赛题续期责任人；`pg_dump` 直连导出与隔离库恢复演练。云端并发写入未做真实多请求压测（受共享生产数据约束），以隔离库验证替代并如实标注。
+
 ## 12 月 17 日挑战状态隔离与页面调整
 
 - 旧版在挑战退出时没有清除固定天气和提交回调，同一地图的普通计时也能触发上报。现将天气、凭证和提交 ID 绑定到一次挑战。暂停重开沿用未提交的资格，回首页恢复普通天气与对应的最佳影子。完赛点「返回挑战榜」可查看排名，下一次挑战需重新领取凭证。

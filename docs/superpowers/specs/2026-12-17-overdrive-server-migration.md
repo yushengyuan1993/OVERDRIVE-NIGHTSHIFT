@@ -26,7 +26,8 @@
 | 数据保留期 90 天清理 | **设计已定值，无定时任务** | 迁移时需补维护任务 |
 | 真机验证（微信 / Safari / 安卓） | **未做** | 仅无头 Chrome 验证本地源码；完整跑圈提交、断网重试、跨日换题待真机 |
 | 部署到线上 | **已完成（2026-12-17 11:40）** | 含资格/持久化修复的压缩副本已发布，链接不变，线上哈希 `9a74c8e5…`（前 8 位）与本地副本一致；无头回归通过。分享链接见项目根 `.genie` 记录 |
-| 隔离 PostgreSQL 并发测试 | **未做（环境阻碍）** | 本机无 `psql`、Docker daemon 未运行；真实并发与边界时刻未在隔离库实测，不在生产库代测 |
+| `submit_result` 锁后幂等复查（2026-12-17 13:45 改，13:5x 部署） | **已部署到云端并核对** | 修复「相同 submission_id + 相同凭证 + 相同内容并发时，等待方误报 `TOKEN_CONSUMED`」的窗口：取得凭证行锁后复查 `submissions`，命中则校验内容并返回首次结果。`tests/submit-result-concurrency.cjs` 在隔离 PostgreSQL 18 真实并发：修复前 4/6（2 项失败复现），修复后 6/6，部署 SQL 材料覆盖后仍 6/6。部署前只读导出云端基线留档 `../database/rollback/submit_result_20261217_cloud_baseline_before_lock_recheck.sql`；部署后只读核对：复查分支 2→3、`FOR UPDATE`/`SUBMISSION_ID_CONFLICT`/owner/ACL/DEFINER/config 均不变；受控回归：`current_challenge()` 与 `my_rank()` 只读 RPC 正常，无效凭证探测返回 `INVALID_TOKEN` 且未产生数据行。部署/回滚 SQL 见 `../database/deploy/` 与 `../database/rollback/submit_result_20261217_pre_lock_recheck.sql`。代码未提交、未推送 |
+| 隔离 PostgreSQL 并发测试 | **已完成（隔离实例，2026-12-17）** | 用 `@embedded-postgres/darwin-x64` 二进制 + 临时 data dir 建立回环实例 `127.0.0.1:55432/od_daily_test`；`tests/submit-result-concurrency.cjs` 6/6 真实并发通过，含两项修复前失败复现。测试仅写隔离库，不在生产库代测。真机、跨日边界仍未实测 |
 
 目标读者：把本项目迁到自己服务器的人。迁移时几乎无需搬运业务数据（成绩表已清空，仅 7 行挑战配置），核心工作是 schema 复用、服务端代码落地、客户端适配层替换。
 
@@ -103,8 +104,8 @@ WorkBuddy 云服务（应用 wbapp_pq3cvTrWXlXG5n1SZoB8z1）
 
 单事务内顺序：
 
-1. 幂等：同 `submission_id` 已存在 → 校验身份与内容一致（不一致抛 `SUBMISSION_ID_CONFLICT`），返回首次状态；`accepted` 时按当前榜重算名次。此校验在函数入口与 `ON CONFLICT` 分支各有一处——后者覆盖「入口查历史未命中、等待行锁期间另一请求已写入」的并发窗口（2026-12-17 11:40 已随 `submit_result` 部署到云端并验证；回滚脚本见 `../database/rollback/submit_result_20261217_pre_concurrency.sql`）。
-2. 校验：挑战存在且 `version=1`（否则 `RULE_VERSION_MISMATCH`）；凭证行 **`FOR UPDATE` 加锁**后判定有效未消耗、未过期（600s）、在宽限期（`end_at + 600s`）内、不早于 `start_at`——行锁杜绝并发双消费。
+1. 幂等：同 `submission_id` 已存在 → 校验身份与内容一致（不一致抛 `SUBMISSION_ID_CONFLICT`），返回首次状态；`accepted` 时按当前榜重算名次。此校验共 **3 处**：函数入口、`ON CONFLICT` 分支、以及取得凭证行锁之后，均已部署云端（前两处 11:40，锁后复查 13:5x）——若两个相同 `submission_id`/凭证/内容的请求并发，后者入口查不到历史、在行锁上等待，持锁方提交后后者必须优先返回已有结果，不能因 `consumed_at` 已非空误报 `TOKEN_CONSUMED`。回滚脚本：11:40 版见 `../database/rollback/submit_result_20261217_pre_concurrency.sql`；锁后复查版见 `../database/rollback/submit_result_20261217_pre_lock_recheck.sql`。
+2. 校验：挑战存在且 `version=1`（否则 `RULE_VERSION_MISMATCH`）；凭证行 **`FOR UPDATE` 加锁**后判定有效未消耗、未过期（600s）、在宽限期（`end_at + 600s`）内、不早于 `start_at`——行锁杜绝并发双消费；**加锁后立即执行上述第 1 项的锁后幂等复查，再判定 `consumed_at`**。
 3. 异常过滤：`time_ms` 在 `(0, 600000]`；`map_code` 与挑战一致；`samples` 为数组、长度 ≥ 2、`octet_length ≤ 65536`；**逐点校验**每行为 4 元数值数组、时间非递减（否则 `SAMPLES_NONMONOTONIC`）、首点 ≤ 2000ms 且末点与 `p_time_ms` 相差 ≤ 2000ms（否则 `SAMPLES_TIME_MISMATCH`）。任一不满足 → `status='rejected'`，记录 `reject_reason`，**不入榜**。阈值宽松，避免误拒正常影子。
 4. 写 `submissions`（`ON CONFLICT (submission_id) DO NOTHING` 兜底并发重试；若冲突，读回已存在行并同样校验内容一致性，不符抛 `SUBMISSION_ID_CONFLICT`）、消耗凭证（`consumed_at`）。
 5. `accepted` 时用 `ON CONFLICT ... DO UPDATE ... WHERE EXCLUDED.time_ms < daily_best.time_ms` 只保留更短用时（较长成绩不覆盖）。
@@ -471,7 +472,7 @@ find . -name 'backup-*.dump' -mtime +90 -delete
 - [ ] 路线 B：TS 实现的规则与第 3 节逐条对齐，端到端结果与现状一致。
 - [ ] 端到端：领凭证 → 提交 80000ms → 再提交 55000ms → 榜单仅保留 55000ms → 本人名次正确。
 - [ ] 幂等：同 `submission_id` 重复提交返回一致、不重复计次。
-- [ ] 并发（隔离库，当前未实测）：同凭证不同 `submission_id` 并发最多一次成功；同 ID 同内容并发/响应丢失拿到同一结果；同 ID 不同内容两次均抛 `SUBMISSION_ID_CONFLICT`。
+- [x] 并发（隔离库，2026-12-17 实测 6/6）：同凭证不同 `submission_id` 并发最多一次成功；同 ID 同内容并发/响应丢失拿到同一结果；同 ID 不同内容两次均抛 `SUBMISSION_ID_CONFLICT`。证据：`tests/submit-result-concurrency.cjs` 隔离 PostgreSQL 18 真实并发。
 - [ ] 资格：凭证过期/无效/已消费时客户端不自动重领补交旧圈（`tests/daily-challenge.cjs` 已覆盖客户端侧；RPC 侧边界待隔离库）。
 - [ ] 边界时刻：确认 `start_at`/`end_at`/凭证 600s/宽限 600s 的 `<` 与 `<=`，接口、测试、文档一致。
 - [ ] 持久化：localStorage 写入失败时不承诺「已保存」（`tests/daily-challenge.cjs` 已覆盖）。
@@ -501,6 +502,7 @@ find . -name 'backup-*.dump' -mtime +90 -delete
 - [讨论纪要](../discussions/2026-12-17-overdrive-server.md)
 - 数据库迁移脚本：`../../database/001_tables_and_rls.sql`、`../../database/002_rpc_functions.sql`（加固版，含 `ON CONFLICT` 一致性校验；2026-12-17 已部署云端）、`../../database/003_current_challenge.sql`（服务端权威时间，2026-12-17 已部署云端）
   - 回滚材料：`../../database/rollback/submit_result_20261217_pre_concurrency.sql` —— 部署并发一致性校验前的云端 `submit_result` 完整定义（由 `pg_get_functiondef()` 导出），含 owner/ACL/config 留档。若加固版出现兼容性问题，执行该文件并补授权即可回退。
+  - 锁后幂等复查（2026-12-17 13:45 改，13:5x 已部署）：部署 SQL `../../database/deploy/submit_result_20261217_lock_recheck.sql`；回滚 SQL `../../database/rollback/submit_result_20261217_pre_lock_recheck.sql`（回退到 git HEAD 基线）；部署前云端真实基线留档 `../../database/rollback/submit_result_20261217_cloud_baseline_before_lock_recheck.sql`（由 `pg_get_functiondef()` 只读导出，若回滚优先用此份以精确还原线上旧版）；生成脚本 `../../database/deploy/generate_submit_result_patch.cjs`。真实并发测试 `../../../tests/submit-result-concurrency.cjs`（隔离 PostgreSQL，可用 `OD_TEST_FUNCTION_SQL` 直接验证部署材料）。实际执行前后 owner/ACL/DEFINER/config 不变，无需重新 GRANT。
   - 注意：本目录自建方案里的 `migrations/003_seed_challenges.sql` 是预生成挑战脚本，与上面的 `003_current_challenge.sql` 编号相同但用途不同，迁移时勿混淆。
 - 客户端云模块：`../../../overdrive.html` 中的 `window.OD` 桥接与末尾云模块 IIFE（搜索 `const SDK_SRC`；行号随源码变动，以符号名定位）
 - 代码审查与实施结果：[每日挑战与排行榜代码审查和优化建议](../discussions/2026-12-17-overdrive-server-review.md)
