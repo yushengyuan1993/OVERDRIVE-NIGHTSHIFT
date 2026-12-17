@@ -111,6 +111,7 @@
 - 生产执行事实：迁移 `006_game_account_cloud_save.sql` 建 5 表 + 序列 + 11 函数；复核发现云端 `ALTER DEFAULT PRIVILEGES` 自动授予 `anon/authenticated` 表 ACL，已 `REVOKE ALL` 关闭（复核仅 `service_role`+owner）；8 RPC 均 SECURITY DEFINER + `search_path=public`；现有 4 RPC/5 表行数未变（21/1/6/0/1）。
 - 2 个合成账号受控实测全流程通过（含限流计数落库、会话撤销、跨账号隔离、`STALE_EXPORT`、恢复码轮换与旧会话失效）后精确清理、序列复位 10000；真实双设备端到端、令牌日志、容量费用仍列"待验证"，不声称已安全可用。
 - 前端新增账号弹窗 + 覆盖确认 + 本地导出，凭证仅 RPC body，修复窄屏工具栏溢出回归；部署 `verified=true`、链接不变、线上哈希 `7b8c9556…` 与本地一致。线上只读 RPC 连通（`current_challenge` 真实赛题、`resolve_session` 无效令牌返回 null），未建真实账号、未写玩家数据。
+- 18:2x UI 验证发现账号弹窗关闭按钮被 flex 拉伸、标题折行（功能不受影响）；经用户授权加一行 `#accountClose{flex:0 0 44px;width:44px;min-width:44px}` 修复并复部署，全套回归通过，当前线上哈希 `d0d0b138…`，链接不变（详见[实施记录 §0.3b](../plans/2026-12-17-account-cloud-save-implementation.md#03b-182x-ui-视觉修复与复部署用户授权应用并重新部署)）。
 
 ## 文档同步
 - 设计文档全文重写为 Q1–Q10 决策版（v4）：摘要、数据模型、场景 S1–S24、验收 AC-1–22、风险 13 项、§9 决策状态与 V1–V7 待验证事项；16:14 追加验证结论与阻塞项。

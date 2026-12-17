@@ -34,6 +34,12 @@
 - **部署**：复用 appId，`verified=true`，链接不变 `https://overdrive-nightshift-63026.app.workbuddy.host/?sharecode=QRQW5M6N5G`。线上 HTML 哈希 `7b8c9556…` 与本地部署版一致（无缓存残留）。
 - **线上只读验证**：真实浏览器打开，账号入口/每日按钮/SDK 均正常、无脚本错误；只读 RPC `current_challenge` 返回真实赛题（id=3）、`resolve_session` 对无效令牌返回 null。**未创建真实账号、未写玩家数据。**
 
+### 0.3b 18:2x UI 视觉修复与复部署（用户授权"应用并重新部署"）
+- 用 Playwright + Chrome 对账号弹窗做真实浏览器截图/几何诊断：自动化 34/34 与账号 UI 全流程均通过，但发现**视觉瑕疵**（非功能阻塞）：关闭按钮 `.icon` 未固定宽度，被 `.careerHead` 的 `justify-content:space-between` 拉伸到 220–278px 宽 × 44px 高，把标题「账号与云存档」挤成两行；实测标题与按钮不重叠、弹窗 `overflow-y:auto`、横屏底部按钮可达。
+- 修复：仅加一行 CSS `#accountClose{flex:0 0 44px;width:44px;min-width:44px}`（全局 `.icon` 中仅 `#panel .panelTools .icon` 固定了 44px，账号弹窗漏了同样约束）。浏览器临时注入验证：竖屏标题高 69px→35px、横屏 51px→26px，关闭按钮回到 44×44 圆形，标题单行。
+- 重建部署产物（[build-deploy.cjs](../../tests/build-deploy.cjs)，保守压缩）→ 新哈希 `d0d0b138…`（源码 288915B / 部署 286937B / gzip 106310B）；源码与部署版全套回归通过（account-ui、device-verification 34/34、daily-page）。
+- 复部署 sites_deploy（复用 appId、`userAskedToPublish=true`、`verified=true`）：链接不变，线上哈希 `d0d0b138…` 与本地一致（绕缓存参数核对）。原哈希 `7b8c9556…` 为本次修复前版本。
+
 ### 0.4 后续验证清单（用户实体设备 / 待核实，本轮未做）
 - 两真机同编号登录 → 上传 → 另一设备恢复 → 覆盖提示 → 退出后旧令牌失效 → DevTools 确认凭证不进 URL/日志。
 - 令牌是否进服务端日志（需在云端日志侧核实，本轮未验证）。
@@ -116,7 +122,7 @@ RPC 清单（参数已统一）：`account_create(p_username)`、`account_login(
 2. 权限 —— 已完成（§0.1，含处置自动 ACL 泄漏）。
 3. 只读复核 —— 已完成（§0.1，RLS/SECDEF/现有对象基线）。
 4. 受控功能验证 —— 已完成并清理（§0.2）。
-5. 前端接入与部署 —— 已完成（§0.3，哈希 7b8c9556…）。
+5. 前端接入与部署 —— 已完成（§0.3，哈希 7b8c9556…；§0.3b 18:2x UI 修复后复部署，当前哈希 d0d0b138…）。
 6. 端到端 —— **部分完成**：线上只读 RPC 连通性已验证（§0.3）；真实双设备端到端与抓包需用户实体设备（§0.4）。
 7. 回滚预案 —— 已落盘 006_rollback.sql（未实际回滚）。
 
