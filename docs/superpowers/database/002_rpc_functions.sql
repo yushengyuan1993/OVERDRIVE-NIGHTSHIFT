@@ -169,7 +169,7 @@ BEGIN
     END IF;
   END IF;
 
-  -- 幂等兜底：并发同 submission_id 仅一条写入成功；失败者返回首次结果。
+  -- 幂等兜底：并发同 submission_id 仅一条写入成功；失败者校验内容后返回首次结果。
   INSERT INTO submissions (challenge_id, player_key, submission_id, time_ms,
     map_code, samples, status, reject_reason)
   VALUES (p_challenge_id, p_player_key, p_submission_id, p_time_ms,
@@ -179,6 +179,12 @@ BEGIN
 
   IF v_inserted IS NULL THEN
     SELECT * INTO prior FROM submissions WHERE submission_id = p_submission_id;
+    -- 并发窗口：顶部幂等检查之后、此处 INSERT 冲突之前，另一请求可能已用同 ID 写入不同内容。
+    -- 与顶部幂等分支保持一致的内容校验，避免"同 ID 不同内容"借并发拿到首次结果。
+    IF prior.challenge_id <> p_challenge_id OR prior.player_key <> p_player_key
+       OR prior.time_ms <> p_time_ms OR prior.map_code <> p_map_code THEN
+      RAISE EXCEPTION 'SUBMISSION_ID_CONFLICT';
+    END IF;
     IF prior.status <> 'accepted' THEN
       RETURN json_build_object('status', prior.status, 'rank', NULL);
     END IF;

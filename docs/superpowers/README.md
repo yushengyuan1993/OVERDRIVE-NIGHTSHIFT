@@ -9,7 +9,7 @@
 | 日期 | 讨论纪要 | 关键决定 |
 | --- | --- | --- |
 | 2026-12-17 | [WorkBuddy 托管云服务能力对比](discussions/2026-12-17-workbuddy-capability-comparison.md) | 记录 PG 17.11、当前角色权限、平台工具约束与自管服务器对比；直连导出及部分平台能力待验证。 |
-| 2026-12-17 | [每日挑战与排行榜代码审查和优化建议](discussions/2026-12-17-overdrive-server-review.md) | 客户端 #1–#4/#8/#9/#11 已实施；服务端加固为待部署资产；#5/#10 评估后不实施，见文末实施结果。 |
+| 2026-12-17 | [每日挑战与排行榜代码审查和优化建议](discussions/2026-12-17-overdrive-server-review.md) | 客户端 #1–#4/#8/#9/#11 已实施并发布；服务端加固 RPC 已部署；#5/#10 评估后不实施，见文末实施结果与「发布就绪核对·后续执行结果」。 |
 | 2026-12-17 | [配套服务端与新会话交接](discussions/2026-12-17-overdrive-server.md) | 首期为每日单圈挑战与公开排行榜、离线优先；技术底座定为 WorkBuddy 托管云服务，不再自建服务器。 |
 | 2026-12-16 | [赛车展示、驾驶视野和赛道环境](discussions/2026-12-16-overdrive-visuals.md) | 竖屏按车型取景，减轻按键遮挡与冰面高光，六种主题的新增地标同步用于随机赛道。 |
 | 2026-12-16 | [横屏、触控、声音和动态画幅](discussions/2026-12-16-overdrive-mobile.md) | 已核对微信和 Chrome 截图。竞速模式已缩短松手余移与反打时间，单圈计时保留原操控。新手感待真机复测。 |
@@ -18,6 +18,7 @@
 
 ## 设计与实施
 
+- [每日挑战发布前核对与验收方案](plans/2026-12-17-daily-challenge-release-readiness.md) 交接 WorkBuddy 核对云端版本、资格与并发、离线回归，以及准备发布材料；11:29 完成三列版本核对、三处缺陷修复与隔离/无头回归；11:40 获授权「依次执行」后完成云端 `submit_result` 并发校验部署（回滚脚本 `database/rollback/submit_result_20261217_pre_concurrency.sql`）与客户端重新发布（线上哈希 `9a74c8e5…`）。隔离库并发测试与真机仍受阻/未做。见 [审查记录「发布就绪核对」及后续执行结果](discussions/2026-12-17-overdrive-server-review.md)。
 - [配套服务端设计](specs/2026-12-17-overdrive-server-design.md) 当前采用路线：每日挑战与排行榜的产品范围不变，技术底座为已启用的 WorkBuddy 托管云服务（PostgreSQL RPC + 云 SDK）。
 - [服务端详细设计与迁移开发方案](specs/2026-12-17-overdrive-server-migration.md) 把现状完整迁往自建云服务器的自包含手册：现状数据模型/RPC/客户端契约、REST 映射、适配层替换、导出导入、部署与验收；迁移目标未实施。
 - [每日挑战服务端实施计划](plans/2026-12-17-overdrive-server.md) 云服务路线的 RPC、离线接入、客户端适配和验证工作。

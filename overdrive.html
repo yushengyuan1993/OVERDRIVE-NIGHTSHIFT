@@ -5154,7 +5154,7 @@ function uuid(){const c=window.crypto||crypto;if(c.randomUUID)return c.randomUUI
 let cloud=null,ready=false,today=null,pending=null,inited=false;
 function note(msg){$('dailyNote').textContent=msg||''}
 function errText(e){return String((e&&e.message)||e||'')}
-function fatalSubmitError(t){return/CHALLENGE_NOT_FOUND|PAST_GRACE|BEFORE_WINDOW|MAP_MISMATCH|SAMPLES_INVALID|SAMPLES_NONMONOTONIC|SAMPLES_TIME_MISMATCH|TIME_OUT_OF_RANGE|INVALID_PLAYER_KEY|RULE_VERSION_MISMATCH|OUTSIDE_WINDOW|SUBMISSION_ID_CONFLICT/.test(t)}
+function fatalSubmitError(t){return/CHALLENGE_NOT_FOUND|PAST_GRACE|BEFORE_WINDOW|MAP_MISMATCH|SAMPLES_INVALID|SAMPLES_NONMONOTONIC|SAMPLES_TIME_MISMATCH|TIME_OUT_OF_RANGE|INVALID_PLAYER_KEY|RULE_VERSION_MISMATCH|OUTSIDE_WINDOW|SUBMISSION_ID_CONFLICT|TOKEN_EXPIRED|INVALID_TOKEN|TOKEN_CONSUMED/.test(t)}
 function resultMessage(data){
   if(!data)return'成绩已提交。';
   if(data.status==='rejected')return'成绩异常，未计入排行榜。';
@@ -5177,8 +5177,10 @@ function updateRetryButton(){
 function queueAdd(rec){
   let q=readQueue().filter(r=>r.submission_id!==rec.submission_id);
   q.push(rec);
-  if(q.length>QUEUE_CAP){q.shift();note('待提交队列已满，较早的一条已被移除。')}
-  writeQueue(q);updateRetryButton();
+  let dropped=false;
+  if(q.length>QUEUE_CAP){q.shift();dropped=true}
+  const saved=writeQueue(q);updateRetryButton();
+  return {saved,dropped};
 }
 function queueRemove(sid){writeQueue(readQueue().filter(r=>r.submission_id!==sid));updateRetryButton()}
 function pruneQueue(){writeQueue(readQueue().filter(r=>Date.now()-(r.created_at||0)<QUEUE_TTL));updateRetryButton()}
@@ -5189,20 +5191,12 @@ async function callSubmit(rec,token){
   });
 }
 async function submitRecord(rec){
-  // 同一 submission_id 保证幂等；凭证失效时重新领取，仍用原 ID，避免重复计次。
-  let {data,error}=await callSubmit(rec,rec.token);
-  if(error){
-    const t=errText(error);
-    if(/TOKEN_EXPIRED|INVALID_TOKEN|TOKEN_CONSUMED/.test(t)){
-      const cr=await cloud.database.rpc('claim_entry',{p_challenge_id:rec.challenge_id,p_player_key:rec.player_key});
-      if(cr.error||!cr.data||!cr.data.token)throw cr.error||new Error('NO_TOKEN');
-      rec.token=cr.data.token;
-      const q=readQueue(),i=q.findIndex(r=>r.submission_id===rec.submission_id);
-      if(i>=0){q[i]=rec;writeQueue(q)}
-      ({data,error}=await callSubmit(rec,rec.token));
-    }
-    if(error)throw error;
-  }
+  // 资格规则：凭证是"先领再跑"的准入凭据，过期/无效/已消费都不允许用新凭证补交旧圈。
+  // 因此这里只用原 submission_id + 原 token 提交：RPC 对同一 submission_id 幂等，
+  // 已处理但响应丢失的请求会拿到首次结果；凭证类业务错误一律不可恢复，交给上层出队并提示重赛。
+  // 网络层错误（无业务错误码）才保留队列重试。
+  const {data,error}=await callSubmit(rec,rec.token);
+  if(error)throw error;
   return data;
 }
 async function flushQueue(){
@@ -5222,7 +5216,9 @@ async function flushQueue(){
   }
   pruneQueue();
   if($('daily').open)refresh();
-  note(done?'已补交 '+done+' 条成绩'+(failed?'，'+failed+' 条仍待重试。':'。'):(failed?failed+' 条成绩暂时无法提交，已保留待重试。':''));
+  const left=readQueue().length;
+  note(done?'已补交 '+done+' 条成绩'+(failed?'，'+failed+' 条仍待重试。':'。')
+    :(failed?(left?left+' 条成绩暂时无法提交，已保留在本机待重试。':failed+' 条成绩无法提交，且本机未保存。'):''));
 }
 async function onFinish(result){
   if(!today||!pending)return;
@@ -5231,20 +5227,26 @@ async function onFinish(result){
     token:pending.token,time_ms:result.timeMs,map_code:result.mapCode,samples:result.samples,
     rule_version:today.version,created_at:Date.now()
   };
-  queueAdd(rec);pending=null;
+  const {saved,dropped}=queueAdd(rec);pending=null;
   try{
     const data=await submitRecord(rec);
     queueRemove(rec.submission_id);
     if(window.OD&&window.OD._afterChallenge)window.OD._afterChallenge(resultMessage(data));
     if($('daily').open)refresh();
   }catch(e){
-    console.warn('submit failed, queued for retry',e);
-    if(fatalSubmitError(errText(e))){
+    console.warn('submit failed',e);
+    const t=errText(e);
+    if(fatalSubmitError(t)){
+      // 资格/规则类业务错误不可重试：用新凭证补交旧圈会绕过准入规则，直接出队。
       queueRemove(rec.submission_id);
-      if(window.OD&&window.OD._afterChallenge)window.OD._afterChallenge('成绩无法计入：规则或挑战窗口已失效。');
+      if(window.OD&&window.OD._afterChallenge)window.OD._afterChallenge('成绩无法计入：凭证已失效或规则/挑战窗口已变更，请重新领凭证挑战。');
     }else if(window.OD&&window.OD._afterChallenge){
-      window.OD._afterChallenge('成绩已保存，联网后自动重试或点“重试提交”。');
+      // 网络层错误：仅当确实写入 localStorage 才能承诺"已保存"。
+      window.OD._afterChallenge(saved
+        ? '成绩已在本机保存，联网后自动重试或点“重试提交”。'
+        : '成绩提交失败，且本机存储不可用，未能保存；请勿关闭页面。');
     }
+    if(dropped&&$('dailyNote'))note('待提交队列已满，较早的一条已被移除。');
   }
 }
 function bind(){

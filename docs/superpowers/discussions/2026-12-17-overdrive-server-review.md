@@ -113,10 +113,10 @@ SDK 版本的取舍：WorkBuddy 官方 cloud-service 文档建议 CDN 场景用 
 
 | 项 | 文件 | 内容 | 部署状态 |
 | --- | --- | --- | --- |
-| #6/#7/#8 | `../database/002_rpc_functions.sql` | 凭证行 `FOR UPDATE` 行锁、`ON CONFLICT` 幂等兜底与身份一致性检查；token 改用内置 `gen_random_uuid()` 两段拼接；采样逐项校验类型/四元数组/时间递增/首末一致；服务端校验 `c.version = 1` | **未部署**。云端仍是上一版；切换属 `SECURITY DEFINER` 变更，需用户授权后逐函数执行。客户端 7 参数签名未变，部署后可平滑生效 |
-| #9 | `../database/003_current_challenge.sql` | 新增 `current_challenge()`，由服务端 `now()` 返回当前窗口挑战 | **未部署**。可独立部署；客户端已内置失败回退，不影响旧版本 |
+| #6/#7/#8 | `../database/002_rpc_functions.sql` | 凭证行 `FOR UPDATE` 行锁、`ON CONFLICT` 幂等兜底与身份一致性检查；token 改用内置 `gen_random_uuid()` 两段拼接；采样逐项校验类型/四元数组/时间递增/首末一致；服务端校验 `c.version = 1` | **已部署（2026-12-17）**：逐函数 `CREATE OR REPLACE` + REVOKE/GRANT，源码特征只读核对通过，SQL 端到端回归（合法 accepted / 幂等 / 异常 rejected）通过、测试数据已清理。后续又修正 `ON CONFLICT` 分支缺一致性校验的缺陷（见下方发布就绪核对），该修正**尚未部署** |
+| #9 | `../database/003_current_challenge.sql` | 新增 `current_challenge()`，由服务端 `now()` 返回当前窗口挑战 | **已部署（2026-12-17）**：只读调用返回今日挑战 `R1-000LFVI`；客户端回退逻辑保留 |
 
-云端只读核实的依据：`gen_random_uuid()` 可用且 token 表达式长度 64、采样数值转换正常；库仅装 `plpgsql`（无 `pgcrypto`）；线上无 `current_challenge`；`submissions`/`daily_best`/`entries` 均为 0 行；`challenges` 7 行（2026-12-17 至 12-23，余量充足）。未执行任何 DDL、数据变更或云端部署。
+云端只读核实的依据：`gen_random_uuid()` 可用且 token 表达式长度 64、采样数值转换正常；库仅装 `plpgsql`（无 `pgcrypto`）；四个 RPC 的签名/`SECURITY DEFINER`/owner/`search_path=public`/授权经只读核对一致；`submissions`/`daily_best`/`entries` 均为 0 行；`challenges` 7 行（2026-12-17 至 12-23，余量充足）。部署与端到端回归的细节见下方「发布就绪核对」及本日工作日志。
 
 ### 决定不实施（附理由与风险）
 
@@ -127,6 +127,74 @@ SDK 版本的取舍：WorkBuddy 官方 cloud-service 文档建议 CDN 场景用 
 
 ### 验收状态与下一步
 
-- 已通过：JS 语法检查（`node --check`）、SDK CDN 可达性与表达式只读验证、云端现状只读核对。
-- 未通过/未执行：改动后的端到端真机跑圈提交、断网重试、跨日边界、三种浏览器加载；加固版 RPC 与 `current_challenge` 的云端部署。
-- 下一步（按依赖顺序）：① 用户授权后部署 `003` 与 `002` 并用只读 SQL 与一次受控提交核对；② 重新压缩并部署客户端；③ 无头浏览器回归；④ 三种真机跑圈与失败场景验证；⑤ 用隔离环境演练导出与恢复。所有云端写操作与发布仍需既有授权。
+- 已通过：JS 语法检查（`node --check`）、SDK CDN 可达性与表达式只读验证、云端现状只读核对、加固 RPC 与 `current_challenge` 部署、SQL 端到端回归、压缩客户端重新部署（线上哈希与本地一致）、线上无头 UI 回归。
+- 未通过/未执行：真机跑圈提交、断网重试、跨日边界、三种浏览器加载；导出与恢复演练；真实隔离 PostgreSQL 并发测试。
+- 下一步见下方「发布就绪核对（2026-12-17 11:29）」章节。所有云端写操作与发布仍需既有授权。
+
+## 发布就绪核对（2026-12-17 11:29）
+
+依据 [发布前核对与验收方案](../plans/2026-12-17-daily-challenge-release-readiness.md) 执行。区分**只读核查 / 本地隔离测试 / 无头浏览器 / 云端写入 / 线上发布 / 真机**，不把某一层通过等同于全部通过。本次未部署、未生成构建产物、未写生产数据、未提交推送。
+
+### 任务 1：三列版本核对
+
+| 组件 | 本地 | 云端 | 已发布页面 | 结论 |
+| --- | --- | --- | --- | --- |
+| `claim_entry` / `submit_result` / `my_rank` | 加固版 SQL 资产 | 存在；签名、返回 `json`、`SECURITY DEFINER`、owner `cloudbase_postgres_postgres_*`、`search_path=public`、授权 anon/authenticated/service_role 逐项只读核对一致；源码特征与本地一致 | 客户端 7 参数签名 | 一致（但本地 SQL 又新增一处并发校验，见下） |
+| `current_challenge` | `003_current_challenge.sql` | 存在，只读调用返回今日 `R1-000LFVI` | 客户端优先调用、失败回退 | 一致 |
+| 客户端 | `overdrive.html`（本次又改，见下） | — | 线上哈希 `44f3e5a6…` 与部署副本一致，HTTP 200（首次 502 瞬时抖动，重试恢复）；SDK `@0.1.4` | **本地已领先线上**：本次修复尚未生成构建物、未发布 |
+
+### 本次发现并修复的缺陷
+
+| 缺陷 | 位置 | 风险 | 修复 | 状态 |
+| --- | --- | --- | --- | --- |
+| 凭证过期自动重领补交旧圈 | `overdrive.html` `submitRecord()` | 旧圈已失去资格，换新凭证等于绕过「先领凭证再开始」 | 移除重领逻辑；`TOKEN_EXPIRED`/`INVALID_TOKEN`/`TOKEN_CONSUMED` 一律不可恢复、出队并提示重新挑战；仅网络层错误保留原 `submission_id`+原 token 重试 | **已发布（2026-12-17 11:40）**，隔离测试 + 线上无头回归通过 |
+| 存储失败仍提示「已保存」 | `overdrive.html` `queueAdd()`/`onFinish()`/`flushQueue()` | 隐私模式或配额满时误承诺成绩已持久化 | `queueAdd` 返回 `saved`；仅 `saved` 为真才说「已在本机保存」，否则明确「未能保存」；`flushQueue` 按实际队列长度表述 | **已发布（2026-12-17 11:40）**，隔离测试 + 线上无头回归通过 |
+| `ON CONFLICT` 分支缺一致性校验 | `002_rpc_functions.sql` `submit_result` | 相同 `submission_id` 不同内容并发时可能借并发拿到首条结果 | 在 `ON CONFLICT` 分支 `SELECT prior` 后补与顶部幂等分支相同的 `challenge_id/player_key/time_ms/map_code` 校验，不符抛 `SUBMISSION_ID_CONFLICT` | **已部署云端（2026-12-17 11:40）**，只读核对 + 受控回归通过；回滚脚本已留档 |
+
+### 任务 2/3：本地隔离测试（不碰生产库）
+
+- 新增 `tests/daily-challenge.cjs`：从 `overdrive.html` 抽取云模块 IIFE，在 stub DOM/SDK/localStorage 下验证——三类凭证错误不重领凭证、网络错误保留原 ID/token、`fatalSubmitError` 覆盖、`fmt` 边界（55123/59999/60000ms）、结果消息、队列按 `submission_id` 去重、存储失败返回 `saved=false` 且不误报「已保存」。全部通过。
+- `node tests/steering.cjs` 转向/换向/漂移/计时回归通过；`node --check` 两段脚本通过。
+- SQL 结构校验：`submit_result` 的 `$$` 配对、括号平衡、顶层与 `ON CONFLICT` 两处一致性校验、`FOR UPDATE` 与采样/版本/冲突错误码齐全。
+- **阻碍（如实记录）**：本机无 `psql`、Docker daemon 未运行，无法搭建隔离 PostgreSQL；任务 2 要求的真实并发（同凭证不同 ID、同 ID 不同内容、响应丢失竞态）与边界时刻（`<=` vs `<`）**未在隔离库实测**，不在生产库代测。
+
+### 任务 3：无头浏览器（本地源码，非真机）
+
+- 正常加载本地 `overdrive.html`：SDK 加载、canvas=2、每日挑战按钮可见、对话框打开、今日赛道 `R1-000LFVI`、开始按钮可用、重试入口存在、榜单显示「抢占榜首」；无页面 JS 错误。
+- 阻断 SDK CDN 模拟不可达：每日挑战入口隐藏，游戏 canvas 仍渲染、无 JS 错误，普通离线比赛不受影响。
+- **真机未做**：微信内置浏览器 / iPhone Safari / 安卓浏览器的跑圈提交、断网重试、跨日换题、暂停退出重开后的设置隔离，均标为未验证。
+
+### 任务 4/5：变更材料与运营交接
+
+- 待授权部署清单（本次新增缺陷 C 的修正）：`002_rpc_functions.sql` 的 `submit_result` 需重新 `CREATE OR REPLACE`（签名/返回/`SECURITY DEFINER`/owner/`search_path`/授权不变），再 REVOKE PUBLIC + GRANT anon/authenticated/service_role；执行前保存当前 `prosrc` 与 `proacl` 备查。属 `SECURITY DEFINER` 变更，需明确授权。
+- 待授权发布清单（11:29 时点，已于 11:40 执行完毕，见文末章节）：客户端修复当时尚未生成构建产物；获批后已压缩 `.deploy-overdrive/index.html` 并复用 applicationId 重新部署（链接不变）。发布前回滚基线为当时线上哈希 `44f3e5a6…` 对应副本。
+- 运营遗留（不宣称已解决）：赛题当前 7 天余量、无自动续期责任人；无应用层限流；90 天清理无定时任务；游客 ID 可冒用；平台配额与导出恢复未核实。`pg_dump` 直连导出未实测，迁移退出策略的这一前提仍待演练。
+- 文档同步：迁移文档与 README 索引已按本次结果更新；缺陷修复与测试结果以本节为准，历史表述保留不改写。
+
+## 发布就绪核对·后续执行结果（2026-12-17 11:40）
+
+用户授权「依次执行」后，完成上节列出的三项待授权动作中的两项，第三项因环境限制未能执行。
+
+### 1. 云端 `submit_result` 部署（已完成）
+
+- **回滚材料先行**：执行前用 `pg_get_functiondef()` 只读导出云端当前 `submit_result` 完整定义，连同 owner（`cloudbase_postgres_postgres_8ivzd4tg`）、ACL、`search_path=public` 一并落盘至 `../database/rollback/submit_result_20261217_pre_concurrency.sql`。
+- **部署**：从本地 `002_rpc_functions.sql` 提取加固版函数。注意——SQL 资产含 `--` 整行注释，直接压成单行会让注释吞掉后续函数体；先剔除注释行再生成部署语句，避免了一次潜在的部署事故。部署后 owner / ACL / `SECURITY DEFINER` / `search_path` 均不变，无需重新 GRANT。
+- **只读核对**：一致性校验出现 **2 处**（入口 + `ON CONFLICT` 分支）、`FOR UPDATE` 行锁存在、DEFINER/owner/ACL/config 与部署前一致。
+- **受控回归**（测试数据 `e2etestkey000000000000000000000003`，事后已清理，三表恢复 0 行）：
+  - 合法提交（55000ms）→ `accepted, rank 1`；
+  - 相同 `submission_id` 不同内容（99999ms）→ 正确抛 `SUBMISSION_ID_CONFLICT`；
+  - 相同 `submission_id` 相同内容重复提交 → 幂等返回首次结果 `accepted, rank 1`，不重复计次。
+
+### 2. 客户端压缩与发布（已完成）
+
+- 用 `html-minifier-terser` 重新压缩 `overdrive.html`（269,328 字节）→ `.deploy-overdrive/index.html`（202,364 字节，哈希 `9a74c8e5…`）；`node --check` 通过，9 项关键逻辑（SDK 0.1.4 / `current_challenge` / 队列 key / 重试按钮 / 资格失效提示 / 持久化失败提示 / `SUBMISSION_ID_CONFLICT` 等）齐全。
+- 复用 applicationId 发布，`verified: true`，分享链接不变。线上哈希与本地副本完全一致。
+- **线上无头回归通过**：SDK 加载、canvas=2、每日挑战按钮可见、对话框打开、今日赛道 `R1-000LFVI`、开始按钮可用、重试入口存在、榜单显示「抢占榜首」、无页面 JS 错误。一次偶发 favicon 404 复跑未再现。
+
+### 3. 隔离 PostgreSQL 并发测试（未执行，环境阻碍）
+
+今日复查：本机无 `psql`、无本地 PostgreSQL 二进制、Docker daemon 未连接，仍无法搭建隔离库。按方案约束不在生产库代测并发，真实并发竞态与边界时刻仍标为未实测。已通过的部分是：只读源码核对（`FOR UPDATE` + 两处一致性校验）+ 受控单线程回归（合法 / 冲突 / 幂等）。
+
+### 遗留（不宣称已解决）
+
+真机三浏览器跑圈/断网/跨日；应用层限流；90 天清理定时任务；赛题续期责任人；`pg_dump` 直连导出与隔离库恢复演练。
