@@ -34,7 +34,7 @@ async function verify(browser) {
   const errors = [];
   page.on('pageerror',e=>errors.push(e.message));
   // 只在内存里接管帧循环，让原游戏的物理步进和结算跑完一圈。
-  const html = fs.readFileSync(path.join(__dirname,'../overdrive.html'),'utf8')
+  const html = fs.readFileSync(process.env.OD_HTML||path.join(__dirname,'../overdrive.html'),'utf8')
     .replace('controls();requestAnimationFrame(loop);','controls();window.runLap=()=>{for(let i=0;i<1200&&phase!=="finish";i++)update(.2);return phase};');
   await page.route('**/*',route=>{
     const url = new URL(route.request().url());

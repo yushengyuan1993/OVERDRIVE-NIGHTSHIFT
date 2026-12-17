@@ -65,7 +65,7 @@ async function runOrientation(browser, orientation) {
   const record = (id, desc, ok, detail) => results.push({id, desc, status: ok ? 'PASS' : 'FAIL', detail: detail||''});
 
   // 用内存接管帧循环以便快速跑完整圈；同时保持真实物理步进与结算。
-  const html = fs.readFileSync(path.join(__dirname, '..', 'overdrive.html'), 'utf8')
+  const html = fs.readFileSync(process.env.OD_HTML || path.join(__dirname, '..', 'overdrive.html'), 'utf8')
     .replace('controls();requestAnimationFrame(loop);',
       'controls();window.runLap=()=>{for(let i=0;i<1200&&phase!=="finish";i++)update(.2);return phase};');
   const sdk = fakeSdkSource(TODAY);

@@ -1,7 +1,44 @@
-# 账号与云存档 · 最小方案实施记录（2026-12-17 17:30 +08）
+# 账号与云存档 · 最小方案实施记录（2026-12-17 17:30 +08；17:4x 生产实施与部署）
 
-> **范围：本地/隔离库实施 + 验证；未在生产云端建表/改权限、未部署 overdrive.html、未提交推送、未产生费用。生产端到端（会话/限流/隔离）未完成验证，本记录不声称已安全可用。**
-> 关联：[最小实现方案 v2](2026-12-17-account-cloud-save-minimal-implementation.md)、[设计](../specs/2026-12-17-account-cloud-save-design.md)、[安全审查](2026-12-17-game-account-security-review.md)、[决策讨论](../discussions/2026-12-17-account-cloud-save-decisions.md)。
+> **状态：本地/隔离库实施 + 生产云端建表/权限/受控验证 + 前端接入部署均已完成（用户授权"含前端接入并部署"）。生产会话/限流/隔离的受控验证已用合成账号实测通过并清理，但真实双设备端到端、令牌服务端日志行为、容量费用仍未验证，不声称这些项已通过。未产生费用。**
+> 关联：[最小实现方案 v2](2026-12-17-account-cloud-save-minimal-implementation.md)、[设计](../specs/2026-12-17-account-cloud-save-design.md)、[安全审查](2026-12-17-game-account-security-review.md)、[决策讨论](../discussions/2026-12-17-account-cloud-save-decisions.md)、[迁移 SQL 006](../database/006_game_account_cloud_save.sql)、[回滚 006](../database/006_rollback.sql)。
+
+## 0. 生产实施与部署（17:4x，用户授权后执行）
+
+**用户决策**：在"仅建表 / 含前端接入并部署 / 先写前端代码 / 先出核对表"四选项中选 **"含前端接入并部署"**。以下均为实际执行结果，非计划。
+
+### 0.1 生产建表与权限（应用 `wbapp_pq3cvTrWXlXG5n1SZoB8z1`）
+- 迁移 SQL 落盘：[006_game_account_cloud_save.sql](../database/006_game_account_cloud_save.sql)（22 条语句，逐条 `mode=migrate` 执行）；回滚：[006_rollback.sql](../database/006_rollback.sql)。
+- 建成：序列 `account_no_seq`（START 10000）+ 5 表（`game_account/game_session/auth_attempt/cloud_save/cloud_save_history`）+ 11 函数（3 辅助 + `resolve_session` + 7 业务 RPC）。
+- **权限复核发现并处置**：云端 `ALTER DEFAULT PRIVILEGES` 自动给新表授予 `anon=r`、`authenticated=arwdDxtm`。已对 5 表逐条 `REVOKE ALL ... FROM anon, authenticated`，复核后 ACL 仅剩 `service_role` + owner，5 表 `relrowsecurity=true`。这关闭了"客户端绕过 RPC 直连表"的门 1。
+- 函数复核：8 个业务 RPC（含 `resolve_session`）均 `prosecdef=true` + `search_path=public`；3 个纯计算辅助函数 `secdef=false`（正确，不访问表）。
+- **现有对象未变**：每日挑战 5 表行数保持 `challenges=21 / daily_best=1 / entries=6 / leaderboard=0 / submissions=1`，4 个原 RPC 定义未改。
+
+### 0.2 受控功能验证（合成账号，验证后已清理）
+用 2 个 `TEST` 前缀合成账号（10000/10001）在生产实测，通过后按外键顺序删除并复位序列至 10000（`is_called=false`，首真实账号仍为 10000）。结果：
+
+| 场景 | 实测结果 |
+| --- | --- |
+| 创建账号 | 编号 10000/10001；访问码/恢复码各 43 字符 base64url；只存哈希 |
+| 错误凭证 | 返回 `INVALID_CREDENTIAL`，`fail_count` 落库=1（确认限流缺陷修复在生产生效，不再被事务回滚） |
+| 正确登录 | 签发令牌，7 天过期；令牌只存哈希 |
+| 会话撤销 | `session_revoke` 后 `resolve_session` 返回 null |
+| 上传/下载 | 上传 version=1；A 下载读到自身存档；B 下载 `EMPTY`（跨账号隔离）；旧版重复传返回 `STALE_EXPORT` |
+| 恢复码 | 重置返回新访问码+新恢复码（v2）；旧访问码失效、旧令牌 null；新恢复码可再轮换（v3）；旧恢复码拒绝（`DATABASE_42501 INVALID_RECOVERY`） |
+| 清理后基线 | 5 表全 0 行；序列下一值 10000 |
+
+### 0.3 前端接入与部署
+- `overdrive.html`：新增顶栏"账号"按钮（窄屏压缩为 44px 图标，隐藏竖屏意义小的沉浸按钮以保证可点区）、独立账号弹窗（创建/登录/改用户名/上传/恢复/导出/退出/恢复码重置）、覆盖确认弹窗、独立 JS 模块（Web Crypto SHA-256 生成 64 位 payload_hash；凭证仅经 RPC body，不写 URL/控制台；会话令牌仅存 localStorage；存档导出覆盖全部 `nightshift-*` 键但排除身份/队列键）。
+- 构建脚本 `tests/build-deploy.cjs`（保守压缩，保护 script/style 内部文本，脚本内容零改动）→ `.deploy-overdrive/index.html`。
+- **本地回归**：`tests/account-ui.cjs` 全流程通过（含 URL 卫生、离线降级）；每日挑战 `daily-page.cjs` 通过；设备验证 `device-verification.cjs` 34/34。修复了新增按钮导致的窄屏溢出回归（320/390/402px 复测无溢出）。
+- **部署**：复用 appId，`verified=true`，链接不变 `https://overdrive-nightshift-63026.app.workbuddy.host/?sharecode=QRQW5M6N5G`。线上 HTML 哈希 `7b8c9556…` 与本地部署版一致（无缓存残留）。
+- **线上只读验证**：真实浏览器打开，账号入口/每日按钮/SDK 均正常、无脚本错误；只读 RPC `current_challenge` 返回真实赛题（id=3）、`resolve_session` 对无效令牌返回 null。**未创建真实账号、未写玩家数据。**
+
+### 0.4 后续验证清单（用户实体设备 / 待核实，本轮未做）
+- 两真机同编号登录 → 上传 → 另一设备恢复 → 覆盖提示 → 退出后旧令牌失效 → DevTools 确认凭证不进 URL/日志。
+- 令牌是否进服务端日志（需在云端日志侧核实，本轮未验证）。
+- 容量/费用（payload 上限 + 5 版保留成本，V3 未核实）。
+- 排行榜遗留表 `leaderboard` 匿名可 INSERT 问题：本轮未改生产权限，另行决定。
 
 ## 1. 本轮决策与文档统一（实施前置）
 
@@ -63,26 +100,28 @@ RPC 清单（参数已统一）：`account_create(p_username)`、`account_login(
 - **PC 常规浏览器**：同流程 + 凭证不出现在地址栏/请求 URL（DevTools Network 核对）。
 - 已有设备矩阵与 A–H 验证组见[每日挑战真机验证清单](2026-12-17-daily-challenge-device-verification.md)；账号功能部署后需扩展同类清单。真机 GPU 帧率、实际双设备云恢复待实体设备执行。
 
-## 5. 风险与边界
-- 生产云端会话、限流、数据隔离端到端**未验证**；隔离库 31/31 是机制与流程验证，不等于云端安全验证。
-- 令牌是否进服务端日志：未验证，需部署后抓包/查日志。
+## 5. 风险与边界（生产实施后更新）
+- 生产会话/限流/隔离已用 2 个合成账号受控实测通过（见 §0.2），但这是**受控合成验证**，不等于真实双设备端到端；真实账号长期使用行为仍待观察。
+- 令牌是否进服务端日志：**未验证**，需在云端日志侧核实（前端已保证不写 URL/控制台）。
+- `account_login` 失败计数用返回 status 落库，限流生效；阻塞窗口为 5 次/15 分钟，阈值未经真实攻击测试。
 - 容量/费用（V3）：payload 上限与 5 版保留的容量成本未核实。
 - 排行榜遗留表 `leaderboard` 匿名可 INSERT：单独记录在本方案 v2 §3，**本轮未修改生产权限**。
 - 云存档不等于备份；沿用备份方案边界。
+- 回滚：执行 [006_rollback.sql](../database/006_rollback.sql) 删除 11 函数 + 5 表 + 序列即可回滚，不影响现有每日挑战对象（生产实施前已导出 `pg_proc`/`pg_class`/`pg_policies`/行数基线，见 §0.1）。
 
-## 6. 生产云端操作清单（本轮不执行，待用户授权）
+## 6. 生产操作执行记录（原清单，现全部已执行）
 
-> 以下步骤**尚未执行**。需用户明确授权后才在生产应用 `wbapp_pq3cvTrWXlXG5n1SZoB8z1` 执行；每步都需先备份现有对象定义与数据。
+原"待授权"7 步已于 17:4x 按用户授权全部执行，逐项结果见 §0：
+1. 建表与函数 —— 已完成（§0.1，迁移 006）。
+2. 权限 —— 已完成（§0.1，含处置自动 ACL 泄漏）。
+3. 只读复核 —— 已完成（§0.1，RLS/SECDEF/现有对象基线）。
+4. 受控功能验证 —— 已完成并清理（§0.2）。
+5. 前端接入与部署 —— 已完成（§0.3，哈希 7b8c9556…）。
+6. 端到端 —— **部分完成**：线上只读 RPC 连通性已验证（§0.3）；真实双设备端到端与抓包需用户实体设备（§0.4）。
+7. 回滚预案 —— 已落盘 006_rollback.sql（未实际回滚）。
 
-1. **建表与函数**：以迁移 SQL 形式创建 `game_account/game_session/auth_attempt/cloud_save/cloud_save_history` 与 8 个函数（define from `tests/game-account-cloud-save.cjs` 的 SQL_SCHEMA/SQL_RPC，改为生产 schema 与命名）。执行前导出 `pg_proc`/`pg_class` 基线用于回滚。
-2. **权限**：5 表启用 RLS；`anon`/`authenticated` 不授写 ACL；仅 `service_role` 或 SECURITY DEFINER 函数可读写；函数 `SECURITY DEFINER` + 固定 `search_path`。
-3. **只读复核**：断言 `relrowsecurity=true`、`prosecdef=true`、无写 ACL 泄漏；复核现有 4 RPC/5 表行数与定义未变。
-4. **受控功能验证**：注入 2 个合成账号做建/登录/上传/恢复/撤销/重置，验证后立即清理合成数据；不写真实玩家数据。
-5. **前端接入**：在 `overdrive.html` 接入账号入口与存档同步（含覆盖弹窗、本地导出）；重新压缩部署，线上哈希与回滚基线记录。
-6. **端到端**：两真机登录同编号 → 上传 → 另一设备恢复 → 覆盖提示 → 退出后旧令牌失效 → 抓包确认凭证不进 URL/日志；每日挑战 claim→submit→my_rank + 断网队列回补回归。
-7. **回滚预案**：保留建表前的对象定义与数据快照；删除新建表/函数即回滚（不影响现有每日挑战对象）。
-
-## 7. 结论
-- **已完成（隔离/本地）**：方案 v2 统一口径；随机源与熵实测；账号/会话/恢复码/存档/隔离全流程 31/31；前端逻辑 9/9；每日挑战与离线代码数据未被触碰。
-- **待授权**：生产云端建表/权限/部署与端到端验证（§6）；排行榜遗留表权限收紧（另行决定）。
-- **待验证（部署后）**：令牌日志行为、容量费用、真机双设备恢复、跨浏览器覆盖弹窗。
+## 7. 结论（生产实施后）
+- **已完成**：方案 v2 统一口径；随机源与熵实测；隔离库 31/31 + 前端逻辑 9/9；生产建表/权限/受控验证（合成账号全流程通过并清理）；前端接入部署（账号 UI 全流程 + URL 卫生 + 离线降级 + 每日挑战 34/34 回归）；线上只读 RPC 连通性。
+- **待用户实体设备验证**：双设备同编号上传/恢复、覆盖提示、退出后旧令牌失效、DevTools 凭证不进 URL/日志、真机 GPU 帧率。
+- **待核实**：令牌服务端日志行为、容量费用（V3）、排行榜遗留表权限收紧（另行决定）。
+- 部署链接与线上哈希见 §0.3；回滚脚本见 §6。
