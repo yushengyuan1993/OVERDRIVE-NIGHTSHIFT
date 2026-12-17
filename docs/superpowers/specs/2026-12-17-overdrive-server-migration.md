@@ -459,6 +459,7 @@ find . -name 'backup-*.dump' -mtime +90 -delete
 1. **限流**：现状 RPC 未实现「5 提交 / 10 领取 每游客每分钟」。自建时在 Fastify 应用层按 `player_key` + 时间窗计数（内存 Map 或 PostgreSQL 计数表），超限返回 429。RPC 里补也可，但应用层更易观测。仅按可伪造的游客 ID 限流无法抵挡恶意滥用，别把它当作反作弊。
 2. **待提交队列**：客户端**已实现**——`nightshift-daily-queue-v1`（上限 10、7 天过期、固定 `submission_id` 触发幂等、`dailyRetry`/`online` 重试）。自建适配层须保留这套语义，只替换 `cloud` 提供方；迁移后可酌情把上限调回 20。注意隐私模式 / 清缓存仍会丢队列，不承诺可靠送达。
 3. **数据保留期**：90 天清理无定时任务。自建时加每日维护任务删除过期 `submissions` / `entries` / `daily_best`（用 `received_at` / `created_at` 判定），并记录清理日志。
+4. **赛题续期维护**：`challenges` 不会自动生成，到期后 `current_challenge()` 返回 null、每日挑战停摆。现状（WorkBuddy 云服务）无 `pg_cron`/SSH/常驻 worker，采用「人工每周一只读巡检 + 剩余 ≤14 天补到 30 天」；2026-12-17 已按此把云端从覆盖 12-23 续到 2027-01-06（正向 SQL `../../database/seed/004_renew_challenges_20261224_20270106.sql`，回滚 SQL 同目录 `_rollback.sql`，隔离库实跑 `../../../tests/renewal-sql.cjs` A–I 通过）。自建时可把同一套 INSERT 模板改为定时任务自动生成，但须保留三约束：只 INSERT 未来新日期、不覆盖/删除已发布赛题、不触碰有成绩的日期。生成规则与验证步骤见 `../plans/2026-12-17-daily-challenge-renewal.md` §3/§4。
 
 ---
 
@@ -506,3 +507,4 @@ find . -name 'backup-*.dump' -mtime +90 -delete
   - 注意：本目录自建方案里的 `migrations/003_seed_challenges.sql` 是预生成挑战脚本，与上面的 `003_current_challenge.sql` 编号相同但用途不同，迁移时勿混淆。
 - 客户端云模块：`../../../overdrive.html` 中的 `window.OD` 桥接与末尾云模块 IIFE（搜索 `const SDK_SRC`；行号随源码变动，以符号名定位）
 - 代码审查与实施结果：[每日挑战与排行榜代码审查和优化建议](../discussions/2026-12-17-overdrive-server-review.md)
+- 每日赛题续期（2026-12-17 已执行）：方案与执行记录 `../plans/2026-12-17-daily-challenge-renewal.md`；正向 SQL `../../database/seed/004_renew_challenges_20261224_20270106.sql`（已写入云端，覆盖 12-24~2027-01-06）；回滚 SQL `../../database/seed/004_renew_challenges_20261224_20270106_rollback.sql`（未执行）；隔离库实跑验证 `../../../tests/renewal-sql.cjs`（A–I 通过）。迁移到自建库后，预生成赛题须按 §11.4 的约束追加，勿覆盖已发布日期。
