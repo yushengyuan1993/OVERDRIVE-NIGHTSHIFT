@@ -57,4 +57,47 @@
 
 托管方案以部分系统和数据库控制权换取较低的运维负担；自管方案则提供更高的配置自由度，同时需要自行维护对应基础设施。托管不自动免除备案或其他适用义务，仍须结合实际主体和业务核实。
 
-关联资料：[配套服务端讨论](2026-12-17-overdrive-server.md)、[当前服务端设计](../specs/2026-12-17-overdrive-server-design.md)、[迁移开发方案](../specs/2026-12-17-overdrive-server-migration.md)。
+## 追加核实（2026-12-17 15:1x，备份与恢复方案准备）
+
+本轮按「不假设能力可用」原则，对直连/整库导出做了只读复查，把上面「未验证」的口径推进为可核实的事实层面结论（**当前工具集不提供 ≠ 平台产品永久不支持**，产品层是否有未暴露入口仍未知）：
+
+- **直连 / 连接串**：全部可用工具中，数据库类只有 `db_exec_sql`、`db_list_tables`、`db_describe_table`、`db_list_rls`，均为单条 SQL / 列举接口，无返回 host/port/连接串者；官方文档明确数据库操作只经内置 MCP 工具，不经 shell 或 provider 控制台。**当前不提供**。
+- **`pg_dump` / 整库导出 / 官方备份-恢复**：工具清单与 cloud-service skill 数据库管理文档均无相关端点。**当前未见提供**。
+- **`COPY ... TO STDOUT` 变相导出**：只读探针返回空集 `[]`，无数据行回传，**不可作可靠导出通道**（底层是否执行成功亦无法从返回判断）。
+- **只读 SQL 通道可用**：`count/min/max`、`generate_series`、`pg_*` 目录、`current_challenge()` RPC 均可读，是当前唯一可执行的数据访问通道。
+- **连接身份**：`current_user=cloudbase_postgres_postgres_8ivzd4tg`、`current_database()=postgres-8ivzd4tg`、PG 17.11；角色非超级用户，进一步说明整库级操作不在当前权限面内。
+
+由此，「数据迁移与恢复」待办更新为：可行路径是**受控只读 SQL 分页导出 + 游客标识/凭证脱敏 + 行 hash 校验 + 隔离库恢复核对**，且恢复绝不能覆盖线上；完整方案与候选 SQL 见 [数据库备份与恢复方案](../plans/2026-12-17-database-backup-recovery.md)。
+
+### 追加复核（2026-12-17 15:2x，恢复能力边界）
+
+双隔离库端到端复核（`tests/backup-recovery-review.cjs`，纯合成 14/14）进一步厘清「能恢复什么」——该能力边界同样适用于对托管库备份能力的评估：
+
+- **可重现**：赛题配置（可重生成或导出）、榜单名次顺序、行数/引用完整性、行 hash 校验；这是**脱敏分析副本**的能力范围。
+- **不可恢复**：`md5(player_key)` 不可逆 → 原游客明文 ID 查不到成绩（实测 0/3 命中）；`samples` 省略 → 不可回放/仲裁；`entries` 不恢复 → 恢复库不可续交（新提交 `INVALID_TOKEN`、重复提交 `SUBMISSION_ID_CONFLICT`）。**因此脱敏副本不构成完整灾难恢复备份。**
+- **一致性限制**：平台 `db_exec_sql` 无事务句柄，分页导出不能跨调用持有快照；需固定 as_of 水位或停服窗口。
+- **完整灾备前提**：须保留可还原身份与 samples，依赖平台提供整库导出 / 自建库 `pg_dump`——当前能力面均不具，真实线上数据恢复尚未验证。
+
+### 追加核实（2026-12-17 15:3x，管理页 CSV 导出路径）
+
+此前「工具接口无整库导出」的结论范围仅限助手可用的 MCP 工具。**另一条面向用户的控制台能力经官方文档一手证实**：[云服务文档](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/App-Publishing/Cloud-Services)「如何导出云服务数据？」明确「进入『数据库 > 数据』页面，切换到需要的数据表，点击『导出 CSV』」。两条路径范围不同、不矛盾——此前遗漏控制台路径，本轮补齐。
+
+- **入口**：官方文档属实；管理页是 WorkBuddy Electron 客户端内部面板（预览标题旁「云服务」或「设置 > 数据管理 > 应用」），非公开 URL。
+- **本应用按钮/账号权限**：**未验证**——客户端内部 UI 无 Web URL、无 CDP 调试端点，浏览器工具不可达；已给用户只读自核步骤（见方案 §14.2）。
+- **CSV 保真**：隔离库合成数据用 PG 标准 `COPY CSV` 代理验证 9/9（行/字段/JSONB 原文/微秒时间/关联/榜单排序/rejected 状态可往返，`tests/csv-fidelity.cjs`）；但平台 CSV 实际格式、全量性、跨表一致性、是否含结构/RPC/RLS/权限、`player_key` 是否明文——**全部未验证**。
+- **口径**：逐表 CSV 是有价值的数据出口，但不是 `pg_dump`/自动备份/时点恢复，**不可描述为「整库灾备已完成」**。
+
+关联资料：[配套服务端讨论](2026-12-17-overdrive-server.md)、[当前服务端设计](../specs/2026-12-17-overdrive-server-design.md)、[迁移开发方案](../specs/2026-12-17-overdrive-server-migration.md)、[备份与恢复方案](../plans/2026-12-17-database-backup-recovery.md)。
+
+### 追加核实（2026-12-17 16:35，托管 Auth 契约边界）
+
+为评估"编号登录 + 免手机号邮箱第三方 + 用户名 + 长密码"新需求，读取随客户端发布的一手 `cloud-service` Auth reference（`code-generation.md` / `management.md`）与官方云服务文档，补齐本对比的认证维度；完整逐项分析见[账号编号/用户名/密码可行性分析](../plans/2026-12-17-account-number-username-feasibility.md)。
+
+- **明确支持**：邮箱 OTP、邮箱/手机号 + 密码、手机号短信 OTP、微信授权、WorkBuddy 账号登录；已登录改密 `resetPasswordForOld`；邮箱找回 `resetPasswordForEmail`；会话持久化/刷新/用户查询/登出/状态事件。
+- **明确不在公开 SDK 契约 / 未在已开通环境启用**：**匿名登录、用户名登录、自定义登录标识、Provider 绑定/解绑、验证码（captcha）、device-code、管理员用户变更**。注册必须邮箱/手机号 OTP 验证（`signUp` 带 `verificationToken`），没有未验证密码注册；手机号密码恢复未暴露。
+- **管理面只读**：`/genie-baas/admin/auth/users` 只能列 uid/email/phone/name/provider/isAnonymous/createdAt，**不能停用/删除用户、重置密码、绑定 Provider**。
+- **密码与 Token**：密码由平台 Auth 托管，应用不接触密文存储；SDK 只存 access token 与不透明 `wbrt_...` refresh handle，Provider token 留在 Cloud Backend Service；不记录 token、不放入 URL。密码哈希算法、密码登录失败限流参数、会话有效期与服务端撤销语义**未文档化**，不写成已验证。
+- **会话→RPC**：SDK 声明登录后请求层自动携带会话；但本应用现有 RPC 为 `SECURITY DEFINER` + 明文 `p_player_key`、无 `auth.uid()`（V1 实测），SQL 接口不等于完整认证服务，按 uid 隔离仍为实施阻塞项。
+- **16:41 登录方案定案**：用户选 **WorkBuddy 账号登录**，放弃自定编号/用户名/长密码/恢复码作为游戏侧实现目标；编号与用户名仅为展示元数据、密码与找回交平台账号体系。选择不等于能力具备：应用级开通/回调/真实登录、平台账号找回、会话有效期/撤销、密码限流仍未验证，V1 阻塞不变。详见[可行性分析 §8](../plans/2026-12-17-account-number-username-feasibility.md#8-1641-用户决策落定与当前能力内的处理)。
+- **16:49 配合策略**：平台书面答复改为"确认单 + 未确认即不可用"，书面答复不替代 V1 端到端实测；V1 放行仍需真实测试账号与已发布 HTTPS 域名（提供方式与示例见[可行性分析 §9.2](../plans/2026-12-17-account-number-username-feasibility.md#92-v1-端到端提供方式与示例不代做登录不接收密码)）。
+- **17:00 更正（当前有效）**：用户纠正要游戏侧自己生成初始账号（编号 + 用户名 + 初始密码 + 恢复码），WorkBuddy 登录不保留；上一条 16:41 定案作废。本对比中"平台 Auth 不支持编号/用户名登录"仍是**平台能力事实**，但不再是产品实现路径：游戏侧自建账号与会话，编号作登录标识、密码/恢复码加盐 SHA-256 哈希（云端无 `pgcrypto`、内置 `sha256` 可用）。V1 改为自建登录 → uid → RPC；隔离库 20/20 机制通过，云端端到端仍阻塞。详见[可行性分析 §10](../plans/2026-12-17-account-number-username-feasibility.md#10-1700-决策回滚游戏侧自生成初始账号当前有效)。

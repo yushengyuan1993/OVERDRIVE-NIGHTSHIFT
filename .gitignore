@@ -155,3 +155,16 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Database backup artifacts & secrets — NEVER commit (see docs/superpowers/plans/2026-12-17-database-backup-recovery.md §12.6)
+*.dump
+*.dump.enc
+*.bak
+*.sql.gz
+backup-output/
+backups/
+*-secrets.*
+*.key
+*.pem
+# Synthetic/non-sensitive export templates under docs/superpowers/database/backup/ are committed intentionally;
+# any real export containing player_key/token must stay outside the repo (e.g. /tmp, private storage).

@@ -460,6 +460,7 @@ find . -name 'backup-*.dump' -mtime +90 -delete
 2. **待提交队列**：客户端**已实现**——`nightshift-daily-queue-v1`（上限 10、7 天过期、固定 `submission_id` 触发幂等、`dailyRetry`/`online` 重试）。自建适配层须保留这套语义，只替换 `cloud` 提供方；迁移后可酌情把上限调回 20。注意隐私模式 / 清缓存仍会丢队列，不承诺可靠送达。
 3. **数据保留期**：90 天清理无定时任务。自建时加每日维护任务删除过期 `submissions` / `entries` / `daily_best`（用 `received_at` / `created_at` 判定），并记录清理日志。
 4. **赛题续期维护**：`challenges` 不会自动生成，到期后 `current_challenge()` 返回 null、每日挑战停摆。现状（WorkBuddy 云服务）无 `pg_cron`/SSH/常驻 worker，采用「人工每周一只读巡检 + 剩余 ≤14 天补到 30 天」；2026-12-17 已按此把云端从覆盖 12-23 续到 2027-01-06（正向 SQL `../../database/seed/004_renew_challenges_20261224_20270106.sql`，回滚 SQL 同目录 `_rollback.sql`，隔离库实跑 `../../../tests/renewal-sql.cjs` A–I 通过）。自建时可把同一套 INSERT 模板改为定时任务自动生成，但须保留三约束：只 INSERT 未来新日期、不覆盖/删除已发布赛题、不触碰有成绩的日期。生成规则与验证步骤见 `../plans/2026-12-17-daily-challenge-renewal.md` §3/§4。
+5. **备份与恢复**：现状 WorkBuddy 平台无 `pg_dump`/直连/官方备份恢复接口，采用「受控只读 SQL 分页导出 + 游客标识/凭证脱敏 + 行 hash 校验 + 隔离库恢复核对」，恢复绝不覆盖线上；候选 SQL `../../database/backup/005_export_templates.sql`、`005_restore_verify.sql`（表达式经 `../../../tests/backup-sql-syntax.cjs` 合成数据验证 12/12，未对真实数据执行）。15:2x 已按授权完成隔离库完整恢复演练（16/16，脚本 `../../../tests/backup-restore-dryrun.cjs`，核对报告在 /tmp）；当前真实成绩为空故未导出真实数据，未写云端。**15:2x 复核（`../../../tests/backup-recovery-review.cjs`，双隔离库端到端、纯合成 14/14）明确：该导出物是脱敏分析副本，不是完整灾备——md5 身份假名不可逆，恢复后原游客明文 ID 查不到成绩（0/3）、samples 占位不可恢复、entries 不恢复则不可续交；榜单名次与 row_hash 可重现。区分三类状态：①赛题配置恢复已演练 ②合成成绩恢复结果 ③真实线上数据恢复尚未验证。分页导出须固定 as_of 水位/停服窗口保证一致。真实数据备份安全方案（访问控制/加密/存放/保留/删除）见方案 §12，密钥与备份产物不得入 Git（`.gitignore` 已加防护）。** 完整方案、敏感数据分级、待验证项与演练记录见 `../plans/2026-12-17-database-backup-recovery.md` §9–§13。**15:3x 追加**：官方文档一手证实管理页另有「数据库 > 数据 → 导出 CSV」入口（面向用户的控制台能力，助手 MCP 工具面之外，二者不矛盾）；本应用按钮/账号权限因 Electron 内部 UI 无法用工具核实标未验证、已给自核步骤；隔离库合成数据以 PG 标准 COPY CSV 代理验证保真 9/9（脚本 `../../../tests/csv-fidelity.cjs`），但平台 CSV 实际格式/全量性/跨表一致性/元数据覆盖均未验证，**逐表 CSV ≠ 整库灾备**（详见方案 §14）。迁移到自建库后若具备 `pg_dump` 权限，可升级为整库导出以保留可还原身份与 samples，但隔离演练与不覆盖线上两条约束不变。
 
 ---
 
@@ -482,7 +483,7 @@ find . -name 'backup-*.dump' -mtime +90 -delete
 - [ ] 客户端：替换适配层后，按钮出现、对话框拉到今日赛道与榜单、完赛自动提交。
 - [ ] 断网：云服务不可用时入口隐藏或提示，普通离线比赛与本地结算不受影响（无头 SDK 阻断已验证入口隐藏，真机待做）。
 - [ ] 真机：微信内置浏览器、iPhone Safari、安卓浏览器各跑一遍完整流程。
-- [ ] 备份：`pg_dump` 成功，隔离库恢复后身份与成绩可读、无覆盖。
+- [ ] 备份（现状 WorkBuddy 平台无 `pg_dump`/直连，见 [备份与恢复方案](../plans/2026-12-17-database-backup-recovery.md)）：受控只读 SQL 分页导出 + 脱敏 + 行 hash 校验成功；隔离库恢复后**成绩名次与引用可读、无覆盖**，但**身份关联不可恢复**（md5 假名不可逆，原游客明文 ID 查不到成绩）——此为脱敏分析副本，不可当完整灾备。真实线上数据恢复尚未验证。**自建库**若具备 `pg_dump` 权限，应改用整库导出以保留可还原身份与 samples，同样须在隔离库演练且不覆盖线上。
 - [ ] 合规：主体、域名、备案与接入商要求核实完成。
 
 ---
@@ -499,6 +500,7 @@ find . -name 'backup-*.dump' -mtime +90 -delete
 ## 相关文档
 
 - [服务端设计（现状云服务版）](2026-12-17-overdrive-server-design.md)
+- [账号与云存档需求与技术设计（阶段 1 Q1–Q10 决策版）](2026-12-17-account-cloud-save-design.md)：账号独立榜单身份 + 服务端事件账本/快照的后续阶段设计（未实施）；§1.1 六项源码机制核对、§2.2 逐 `trialKey()` 计时时间/本机影子分离与 baseline 校验、§3.3 认证上下文生成标识（验证前不开放写入）、§3.4 旧成绩只读查询、§3.5 队列切换、§4.4.1 切换点、§4.4.2 覆盖四道闸与 5 版淘汰、§4.4.3 锦标赛分届、§4.6 场景（S1–S24）与 §4.7 验收（AC-1–22）供迁移到自建库时一并参考。决策见[讨论记录](../discussions/2026-12-17-account-cloud-save-decisions.md)；V1–V7 的验证方法/证据/结论见[验证与定案记录](../plans/2026-12-17-account-cloud-save-v1-v7-verification.md)（V1 为实施阻塞项，V2/V3/V5/V7 多项未验证；16:26 用户截图仅补充「四项登录开关已开启、资源点已用 0.0%」的界面观察，应用归属与明细未确认，不改变结论）。新增[账号编号/用户名/密码可行性分析](../plans/2026-12-17-account-number-username-feasibility.md)：平台 Auth 只支持邮箱/手机号/第三方登录，编号/用户名登录与免标识账号不原生支持，六目标待用户取舍；设计 §4.4.3/AC-23 已纳入旧单槽锦标赛档历史届次导入（稳定 `season_id`，显示"第 1 届"不推断实际第一届）。**16:41 用户选 WorkBuddy 账号登录**：编号/用户名仅展示元数据（§3.1.1、AC-24）、密码/找回交平台（AC-25）、游戏侧不自建凭证；锦标赛文案统一"第 1 届（历史导入）"、`season_id=legacy-<size>-<固定标识>`、同源重复导入 no-op。迁移到自建库时须注意：账号展示编号分配、届次标识与历史导入幂等、以及按 uid 的行级隔离均为设计层定案、实现未验证。**16:49 补充**：`display_name` 定为 `^[A-Za-z0-9]{1,16}$`（服务端强校验）；计时合理性阈值按 `trialKey` 对应赛道长度 `L` 动态计算（`lower_ms=floor(L/145*1000*0.5/50)*50`、`upper_ms=min(600000,ceil(L/20*1000/5000)*5000)`，常量来自源码速度上限与制动目标），只做脏值过滤不防作弊；平台书面答复改"确认单 + 未确认即不可用"，不替代 V1 端到端实测。详见[可行性分析 §9](../plans/2026-12-17-account-number-username-feasibility.md#9-1649-三项配合事项的定案与示例)。**17:00 更正（当前有效）**：用户要求游戏侧自生成初始账号（编号 + 用户名 + 初始密码 + 恢复码），WorkBuddy 登录不保留、16:41 让步方案作废；编号 10000 起作登录标识，用户名仅展示，密码/恢复码独立盐 SHA-256（云端无 `pgcrypto`、内置 `sha256` 可用）。V1 改为自建登录 → 服务端 uid → RPC 归属，隔离库 `tests/account-profile-isolation.cjs` 20/20 通过、云端端到端仍阻塞。迁移到自建库时须自建账号表、会话令牌与按 uid 行级隔离；见[可行性分析 §10](../plans/2026-12-17-account-number-username-feasibility.md#10-1700-决策回滚游戏侧自生成初始账号当前有效)。
 - [实施计划](../plans/2026-12-17-overdrive-server.md)
 - [讨论纪要](../discussions/2026-12-17-overdrive-server.md)
 - 数据库迁移脚本：`../../database/001_tables_and_rls.sql`、`../../database/002_rpc_functions.sql`（加固版，含 `ON CONFLICT` 一致性校验；2026-12-17 已部署云端）、`../../database/003_current_challenge.sql`（服务端权威时间，2026-12-17 已部署云端）
@@ -508,3 +510,4 @@ find . -name 'backup-*.dump' -mtime +90 -delete
 - 客户端云模块：`../../../overdrive.html` 中的 `window.OD` 桥接与末尾云模块 IIFE（搜索 `const SDK_SRC`；行号随源码变动，以符号名定位）
 - 代码审查与实施结果：[每日挑战与排行榜代码审查和优化建议](../discussions/2026-12-17-overdrive-server-review.md)
 - 每日赛题续期（2026-12-17 已执行）：方案与执行记录 `../plans/2026-12-17-daily-challenge-renewal.md`；正向 SQL `../../database/seed/004_renew_challenges_20261224_20270106.sql`（已写入云端，覆盖 12-24~2027-01-06）；回滚 SQL `../../database/seed/004_renew_challenges_20261224_20270106_rollback.sql`（未执行）；隔离库实跑验证 `../../../tests/renewal-sql.cjs`（A–I 通过）。迁移到自建库后，预生成赛题须按 §11.4 的约束追加，勿覆盖已发布日期。
+- 数据库备份与恢复（2026-12-17 方案准备，未导出真实数据）：`../plans/2026-12-17-database-backup-recovery.md`（§10–§13 复核三类恢复状态、脱敏副本边界、快照一致性、真实数据安全方案；§14 管理页逐表 CSV 路径核实）；候选导出/恢复 SQL `../../database/backup/005_export_templates.sql` 与 `005_restore_verify.sql`；验证脚本 `../../../tests/backup-sql-syntax.cjs`（合成 12/12）、`../../../tests/backup-restore-dryrun.cjs`（16/16）、`../../../tests/backup-recovery-review.cjs`（纯合成 14/14，4 项数据损失）、`../../../tests/csv-fidelity.cjs`（逐表 CSV 保真代理验证 9/9，5 项未验证）。现状平台无整库导出（但有管理页逐表 CSV 出口、平台实际格式未验证），恢复只在隔离库、不覆盖线上；脱敏副本与逐表 CSV 均不可当完整灾备。
