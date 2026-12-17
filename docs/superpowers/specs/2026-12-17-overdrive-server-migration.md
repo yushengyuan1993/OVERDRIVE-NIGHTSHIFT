@@ -1,0 +1,482 @@
+# 超限环线 · 服务端详细设计与迁移开发方案
+
+> **文档定位**：把当前运行在 WorkBuddy 托管云服务上的服务端，完整迁移到自建云服务器的详细设计与开发手册。
+>
+> **事实边界**：标注「现状」的章节记录已实现并端到端验证的事实；标注「迁移方案」的章节为尚未实施的目标设计。两者不可混读为「已经完成」。
+>
+> 迁移目标：不绑定平台、可用 `docker compose up` 启动、数据可导出可恢复、客户端改动集中在单一适配层。
+
+---
+
+## 0. 事实分级总表
+
+迁移前先明确哪些是真实运行的、哪些只是设计、哪些尚未做。
+
+| 项目 | 状态 | 证据 / 说明 |
+| --- | --- | --- |
+| 4 张业务表 + RLS + 索引 | 已实现并验证 | `../database/001_tables_and_rls.sql`；查表与 RLS 清单通过 |
+| 3 个 RPC 函数 | 已实现并验证 | `../database/002_rpc_functions.sql`；端到端调用通过 |
+| 客户端云模块（按钮/对话框/提交） | 已实现并验证 | `overdrive.html` 第 5115–5241 行；无头浏览器 + 真实 SDK 调用通过 |
+| 7 天预生成挑战 | 已写入 | `challenges` 表 id 3–9，今日 `R1-000LFVI` |
+| 多次尝试取最短 | 已验证 | 3 次提交保留 55000ms、榜单单行 |
+| 限流（5 提交 / 10 领取 每分钟） | **设计已定值，RPC 未实现** | 迁移时需补齐，见第 11 节 |
+| 待提交队列（20 条） | **设计已定值，客户端未实现** | 当前仅内存态 `pending` 单个对象，失败仅提示 |
+| 数据保留期 90 天清理 | **设计已定值，无定时任务** | 迁移时需补维护任务 |
+| 真机验证（微信 / Safari / 安卓） | **未做** | 仅无头 Chrome 验证 |
+| 部署到线上 | **未做** | `overdrive.html` 已改，线上仍是旧版；需单独授权 |
+
+目标读者：把本项目迁到自己服务器的人。迁移时几乎无需搬运业务数据（成绩表已清空，仅 7 行挑战配置），核心工作是 schema 复用、服务端代码落地、客户端适配层替换。
+
+---
+
+## 1. 现状架构（已实现）
+
+### 1.1 组件与数据流
+
+```
+overdrive.html（单文件）
+ ├─ 离线核心：赛道生成 / 物理 / 结算 / localStorage  —— 不依赖网络
+ ├─ window.OD 桥接（闭包内暴露，第 5088–5111 行）
+ └─ 云模块（第 5115–5241 行，独立 IIFE）
+      ├─ CDN SDK：@tencent-ai/workbuddy-cloud-sdk@dev（全局 WorkBuddyCloud）
+      ├─ 查询：cloud.database.from().select().eq().order().limit()
+      └─ 调用：cloud.database.rpc(name, params)
+              ↓ HTTPS + 匿名会话
+WorkBuddy 云服务（应用 wbapp_pq3cvTrWXlXG5n1SZoB8z1）
+ ├─ Auth：anon 角色
+ ├─ Database：challenges / entries / submissions / daily_best
+ └─ RPC（SECURITY DEFINER）：claim_entry / submit_result / my_rank
+```
+
+设计原则：**离线比赛与本地结算不依赖网络**；在线模块失败只影响排行榜，不阻塞游戏。迁移后这条原则必须保持。
+
+### 1.2 关键配置位置
+
+云连接参数集中在 `overdrive.html` 第 5121–5125 行的 `PUB` 常量（`endpoint` / `oauthRelayBaseUrl` / `publishableKey`）。密钥值不复制到本文——**迁移后这些值全部作废**，不应作为长期资产保留。应用 ID 与发布域名见 `../README.md` 所在项目的应用记录。
+
+### 1.3 身份与命名（迁移需保持）
+
+- 游客 ID：`localStorage['nightshift-daily-player']`，首次用 `crypto.getRandomValues` 生成 16 字节 → 32 位十六进制字符串，符合 `^[A-Za-z0-9_-]{16,64}$`。
+- 匿名车手名：客户端 `alias(key)` 用 8 个固定词 + `key` 末 2 位确定性生成，**服务端不存自由文本**。迁移后端不得新增昵称写入。
+- 游客 ID 可篡改、清除后不可恢复，服务端**不为其提供真实性背书**；排行榜标明「基础校验」，不用于有价值奖励。
+
+---
+
+## 2. 现状数据模型（可直接迁移的 DDL）
+
+来源：`../database/001_tables_and_rls.sql`。这四张表是标准 PostgreSQL，可原样用于自建库；自 DateTime 用 `TIMESTAMPTZ`，主键用 `BIGINT IDENTITY`。
+
+| 表 | 用途 | 关键约束 |
+| --- | --- | --- |
+| `challenges` | 每日挑战配置，管理员写入，客户端只读 | `UNIQUE(challenge_date, version)` |
+| `entries` | 一次性参赛凭证 | `token` 唯一；索引 `(challenge_id, player_key)`；同日可多行 |
+| `submissions` | 完赛提交 | `submission_id UUID` 唯一（幂等）；索引 `(challenge_id, time_ms)` |
+| `daily_best` | 每日每游客最短用时，公开榜数据源 | `UNIQUE(challenge_id, player_key)`；索引 `(challenge_id, time_ms, updated_at)` |
+
+完整建表语句见脚本文件，迁移时直接执行该文件即可。要点：
+
+- **权限模型**：现状用 `GRANT SELECT ... TO authenticated, anon` + `CREATE POLICY ... USING (true)` 实现「榜单公开读、凭证与提交仅经 RPC 写」。
+- **自建环境的调整**：若自建库没有 `anon` / `authenticated` 角色（通常没有），改为：应用服务用一个受限数据库角色连接；`challenges` 与 `daily_best` 通过 REST 暴露读；`entries` / `submissions` 不暴露任何直连接口，只允许服务端代码或 SQL 函数写入。RLS 可保留（用应用角色），也可在应用层做权限隔离后移除——二选一，不要两者都不做。
+- `SECURITY DEFINER` 在自建环境同样有效，但需确保函数 owner 有表写权限、且 `search_path` 固定为 `public`（现状已固定）。
+
+---
+
+## 3. 现状服务端逻辑（RPC 规则）
+
+来源：`../database/002_rpc_functions.sql`。三个函数均为 `SECURITY DEFINER`，仅授权 `anon` / `authenticated` 调用。
+
+### 3.1 `claim_entry(challenge_id, player_key) → {token, issued_at, expires_at}`
+
+- 校验 `player_key` 格式、挑战存在、当前在 `[start_at, end_at]` 窗口内。
+- **每次调用生成新 token**（`md5(random()+clock_timestamp()+player_key)`），支持同日多次尝试。
+- 有效期 600 秒，一次性使用（由 `submit_result` 消耗）。
+- 错误码：`INVALID_PLAYER_KEY` / `CHALLENGE_NOT_FOUND` / `OUTSIDE_WINDOW`。
+
+> 注：现状用 `md5()` 而非 `gen_random_bytes()`，因为托管库未装载 `pgcrypto`。自建 PostgreSQL 可直接 `CREATE EXTENSION pgcrypto` 并改回 `encode(genRandomBytes(24),'hex')`，熵更高——这是迁移时建议改进的一处。
+
+### 3.2 `submit_result(...) → {status, rank}`
+
+入参：`p_submission_id UUID, p_token, p_challenge_id, p_player_key, p_time_ms, p_map_code, p_samples JSONB`。
+
+单事务内顺序：
+
+1. 幂等：同 `submission_id` 已存在 → 返回首次状态；`accepted` 时按当前榜重算名次。
+2. 校验：挑战存在、凭证有效未消耗、未过期（600s）、在宽限期（`end_at + 600s`）内、不早于 `start_at`。
+3. 异常过滤：`time_ms` 在 `(0, 600000]`；`map_code` 与挑战一致；`samples` 为数组、长度 ≥ 2、`octet_length ≤ 65536`。任一不满足 → `status='rejected'`，记录 `reject_reason`，**不入榜**。
+4. 写 `submissions`、消耗凭证（`consumed_at`）。
+5. `accepted` 时用 `ON CONFLICT ... DO UPDATE ... WHERE EXCLUDED.time_ms < daily_best.time_ms` 只保留更短用时（较长成绩不覆盖）。
+6. 名次：以 `daily_best` 行比较 `(time_ms, updated_at, id)` 计算 `count(*)+1`。
+
+错误码：`INVALID_PLAYER_KEY` / `CHALLENGE_NOT_FOUND` / `INVALID_TOKEN` / `TOKEN_CONSUMED` / `TOKEN_EXPIRED` / `PAST_GRACE` / `BEFORE_WINDOW`；拒绝原因：`TIME_OUT_OF_RANGE` / `MAP_MISMATCH` / `SAMPLES_INVALID`。
+
+### 3.3 `my_rank(challenge_id, player_key) → {rank, total, best_ms}`
+
+只读；未上榜时 `rank` 与 `best_ms` 为 `null`，`total` 为当日入榜人数。名次口径与前端列表完全一致（同一行比较）。
+
+### 3.4 排名口径（迁移必须一字不差地保持）
+
+前端列表按 `(time_ms ASC, updated_at ASC)` 排序取 Top 10；RPC 名次按 `(time_ms, updated_at, id)` 行比较。两者在前两维一致，`id` 仅作稳定兜底。迁移后若改用不同排序（例如只按 `time_ms`），会出现「列表顺序」与「本人名次」对不上的问题。
+
+---
+
+## 4. 现状客户端契约（迁移必须保持）
+
+迁移的成败取决于：**`overdrive.html` 中第 5116–5241 行的业务代码尽量不改**，只替换 `cloud` 的提供方。因此必须完整保留以下调用签名。
+
+### 4.1 SDK 调用清单
+
+| 位置 | 调用 | 用途 |
+| --- | --- | --- |
+| `loadToday()` | `cloud.database.from('challenges').select('id,version,map_code,start_at,end_at').eq('challenge_date',d).eq('version',1).order('id',{ascending:false}).limit(1)` | 取今日挑战 |
+| `loadBoard()` | `cloud.database.from('daily_best').select('player_key,time_ms,updated_at').eq('challenge_id',id).order('time_ms',{ascending:true}).order('updated_at',{ascending:true}).limit(10)` | Top 10 |
+| `loadBoard()` | `cloud.database.rpc('my_rank',{p_challenge_id,p_player_key})` | 本人名次 |
+| `dailyStart.onclick` | `cloud.database.rpc('claim_entry',{p_challenge_id,p_player_key})` | 领凭证 |
+| `onFinish()` | `cloud.database.rpc('submit_result',{p_submission_id,p_token,p_challenge_id,p_player_key,p_time_ms,p_map_code,p_samples})` | 提交 |
+
+所有查询返回 `{data, error}` 结构；`rpc` 返回 `data` 为函数 JSON 结果。
+
+### 4.2 桥接对象 `window.OD`（游戏引擎 ↔ 云模块）
+
+| 方法 | 作用 |
+| --- | --- |
+| `startChallenge(mapCode, callback)` | 解析地图码 → `generateCourse(seed)` → `selectRoute()` → `start(true)` 启动计时赛；完赛回调回传 `{mapCode, timeMs, samples}` |
+| `cancelChallenge()` | 取消当前挑战标记 |
+| `_finishTrial()` | 在 `timeTrialResult()` 末尾被调，校验 `course.code===mapCode` 后触发回调 |
+| `_afterChallenge(msg)` | 在结算面板追加一行提交状态文字 |
+
+**迁移不要动这段桥接**：它属于离线核心，与云服务无关。
+
+### 4.3 提交数据结构
+
+- `timeMs = Math.round(hero.finish * 1000)`，整数毫秒。
+- `samples = trace.map(r => r.slice())`，每行 4 个整数（时间 ms / 横向位置 / 转向 / 偏航）；采样点约 700–880 个，JSON 约 40 KB。
+- 地图码：`'R1-' + seed.toString(36).padStart(7,'0').toUpperCase()`；反向 `parseInt(code.slice(3),36)`。服务端下发的 `map_code` 必须是这种格式，否则客户端 `validCode()` 会拒绝。
+
+### 4.4 实施参数（设计第 12 节，迁移沿用）
+
+| 参数 | 取值 | 落地情况 |
+| --- | --- | --- |
+| 凭证有效期 | 600 秒 | RPC 已实现 |
+| 提交体积上限 | 65,536 字节 | RPC 已实现 |
+| 时间上限 | 600,000 ms | RPC 已实现 |
+| 限流 | 5 提交 / 10 领取 每游客每分钟 | **未实现，迁移时补** |
+| 待提交队列 | 20 条 | **未实现，迁移时补** |
+| 数据保留期 | 90 天 | **未实现，迁移时补** |
+| 挑战预生成 | 7 天 | 已写入 7 行 |
+| 提交宽限期 | 10 分钟（600 秒） | RPC 已实现 |
+
+---
+
+## 5. 迁移目标架构（自建云服务器）
+
+### 5.1 技术栈（沿用原设计，不绑定厂商）
+
+- **运行时**：Node.js LTS；语言 TypeScript。
+- **Web 框架**：Fastify。
+- **数据库**：PostgreSQL 14+（标准 SQL，直接复用现有 schema 与函数）。
+- **部署**：Docker Compose；反代与 HTTPS 用 Caddy（自动证书）或 Nginx + certbot。
+- **迁移/备份**：`psql` 执行 SQL 脚本；`pg_dump` / `pg_restore` 做备份恢复。
+
+### 5.2 部署拓扑
+
+```
+公网 → Caddy/Nginx(:443, 自动 HTTPS) → Fastify(:3000) → PostgreSQL(:5432)
+                                             │
+                                       静态托管 overdrive.html
+```
+
+- 单应用进程 + 单数据库即可，不引入 Redis、微服务或实时房间。
+- 大陆上线需主体、域名与备案；托管不等于免除合规义务。
+
+### 5.3 目录结构（建议）
+
+```
+server/
+  src/
+    index.ts            # Fastify 启动
+    routes/rest.ts      # PostgREST 兼容读接口（/rest/:table）
+    routes/rpc.ts       # RPC 接口（/rpc/:fn）
+    lib/db.ts           # pg 连接池
+    lib/auth.ts         # 自建游客鉴权（可选，见 7.2）
+    types.ts
+  migrations/
+    001_tables_and_rls.sql   # 复制自 docs/superpowers/database/
+    002_rpc_functions.sql
+    003_seed_challenges.sql  # 预生成挑战
+  docker-compose.yml
+  Caddyfile
+  .env.example
+  backup.sh
+```
+
+---
+
+## 6. REST API 设计（映射现有 SDK 调用）
+
+**核心思路**：让自建端点兼容当前 SDK 的查询语法，这样客户端适配层最薄。给出两种端点风格，任选其一：
+
+### 6.1 方案 A（推荐）：PostgREST 兼容子集
+
+| 端点 | 方法 | 对应现状调用 |
+| --- | --- | --- |
+| `/rest/challenges?select=...&challenge_date=eq.X&version=eq.1&order=id.desc&limit=1` | GET | `from('challenges')...` |
+| `/rest/daily_best?select=...&challenge_id=eq.N&order=time_ms.asc,updated_at.asc&limit=10` | GET | `from('daily_best')...` |
+| `/rpc/my_rank` | POST | `rpc('my_rank', params)` |
+| `/rpc/claim_entry` | POST | `rpc('claim_entry', params)` |
+| `/rpc/submit_result` | POST | `rpc('submit_result', params)` |
+
+REST 层只开放 `challenges`、`daily_best` 两张只读表；`entries`、`submissions` **不注册读端点**，从接口层消除泄露面。
+
+### 6.2 方案 B：语义化 REST
+
+| 端点 | 方法 | 说明 |
+| --- | --- | --- |
+| `/api/challenge/today` | GET | 今日挑战（服务端按 Asia/Shanghai 判定） |
+| `/api/board?challengeId=N&limit=10` | GET | Top 10 |
+| `/api/me?challengeId=N&playerKey=X` | GET | 本人名次 |
+| `/api/claim` | POST | 领凭证 |
+| `/api/submit` | POST | 提交 |
+
+语义化更清晰，但适配层要重写查询翻译。若追求最小改动，选方案 A。
+
+### 6.3 错误码映射
+
+现状 RPC 用 `RAISE EXCEPTION 'CODE'`；迁移后 Fastify 应返回结构化错误，并让适配层转成 `{error:{message}}`：
+
+| 现状错误 | HTTP | 客户端表现 |
+| --- | --- | --- |
+| `OUTSIDE_WINDOW` / `EXPIRED` | 403 | 对话框提示「今日挑战暂不可用」 |
+| `INVALID_TOKEN` / `TOKEN_CONSUMED` / `TOKEN_EXPIRED` | 401 / 409 | 提示领取凭证失败，可重试 |
+| `PAST_GRACE` / `BEFORE_WINDOW` | 403 | 仅本地成绩 |
+| 校验异常（rejected） | 200 + `{status:'rejected'}` | 提示「成绩异常，未计入排行榜」 |
+
+**关键**：日志与错误响应不得输出完整 `player_key` 或 `token`（现状设计约束，迁移继续遵守）。
+
+---
+
+## 7. 两套服务端实现路线
+
+### 7.1 路线 A：保留 PostgreSQL RPC（推荐，最省事）
+
+现状的三个函数已是标准 PL/pgSQL，逻辑完整且已验证。迁移步骤：
+
+1. 自建库执行 `001_tables_and_rls.sql`、`002_rpc_functions.sql`（按需替换 `anon`/`authenticated` 角色、改用 `pgcrypto`）。
+2. Fastify 只做两件事：把 HTTP 请求翻译成 `SELECT claim_entry($1,$2)` / `SELECT submit_result(...)` / `SELECT my_rank(...)`；把 PostgREST 风格查询翻译成安全参数化 SQL。
+3. 业务逻辑零重写，风险最低。
+
+代价：业务逻辑仍在数据库层，应用服务偏薄；复杂校验的表达力受 SQL 限制。
+
+### 7.2 路线 B：业务逻辑上移到 Fastify
+
+把三个函数的规则用 TypeScript 实现，数据库退回纯存储。
+
+- 优点：逻辑可读性和可测试性更好，便于加限流、审计、后台。
+- 代价：需重写幂等、事务、行锁、排名口径；必须逐条对齐第 3 节规则，否则客户端「列表顺序 vs 本人名次」会不一致。
+- **必须保持同一事务内**：幂等检查 → 凭证校验与消耗 → 写 submissions → upsert daily_best；并用行锁或唯一约束防止较慢成绩覆盖较快成绩。
+
+建议：先按路线 A 跑通，再逐步把函数迁到应用层（每次只迁一个函数并回归验证）。
+
+---
+
+## 8. 客户端适配层替换（核心改动）
+
+这是迁移中唯一需要改 `overdrive.html` 的地方。做法：把第 5115 行的 SDK `<script>` 换成自建适配脚本，第 5121–5125 行的 `PUB` 换成自建地址，其余第 5126–5240 行代码**原样保留**。
+
+### 8.1 适配层必须实现的接口
+
+```js
+cloud.database.from(table)
+  .select(cols)                    // 可忽略，返回全部列
+  .eq(col, value)                  // 等值过滤
+  .order(col, {ascending})         // 多次调用可叠加
+  .limit(n)                        // 返回 Promise<{data, error}>
+cloud.database.rpc(name, params)   // 返回 Promise<{data, error}>
+```
+
+### 8.2 参考实现（方案 A：兼容查询语法）
+
+```js
+class Query {
+  constructor(base, table) {
+    this.url = base + '/rest/' + table;
+    this.params = new URLSearchParams();
+  }
+  select() { return this; }
+  eq(col, val) { this.params.set(col, 'eq.' + val); return this; }
+  order(col, opt) {
+    const s = opt && opt.ascending === false ? col + '.desc' : col + '.asc';
+    this.params.append('order', (this.params.get('order') || '') + (this.params.get('order') ? ',' : '') + s);
+    return this;
+  }
+  limit(n) { this.params.set('limit', String(n)); return this; }
+  then(res, rej) {
+    return fetch(this.url + '?' + this.params.toString())
+      .then(r => r.json())
+      .then(j => ({ data: j.data || [], error: j.error || null }))
+      .then(res, rej);
+  }
+}
+const cloud = {
+  database: {
+    from(table) { return new Query(API_BASE, table); },
+    async rpc(name, params) {
+      const r = await fetch(API_BASE + '/rpc/' + name, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(params)
+      });
+      const j = await r.json();
+      return { data: j.data, error: j.error || null };
+    }
+  }
+};
+```
+
+`API_BASE` 设为同源地址（如 `https://你的域名`）。若静态页与 API 同域，可不设 CORS；跨域则需 Fastify 加 `@fastify/cors` 并限定 Origin。
+
+### 8.3 改动范围核对
+
+| 区域 | 迁移后动作 |
+| --- | --- |
+| 第 5088–5111 行 `window.OD` | 不动 |
+| 第 5115 行 SDK 引用 | 换成自建适配脚本（或内联） |
+| 第 5121–5125 行 `PUB` | 换成 `API_BASE`（密钥作废） |
+| 第 5126–5240 行业务逻辑 | 不动 |
+| 离线核心 | 不动 |
+
+---
+
+## 9. 数据库迁移与数据导出
+
+### 9.1 导出（从 WorkBuddy 云服务）
+
+托管库通常不提供直接 `pg_dump` 连接串。现状业务数据极少（成绩表已清空，仅 7 行 `challenges`），推荐：
+
+1. 用数据库只读 SQL 导出挑战配置：
+   `SELECT challenge_date, version, map_code, climate, difficulty, start_at, end_at FROM challenges;`
+2. 若有历史成绩需保留，分页导出 `daily_best` / `submissions` / `entries` 为 JSON/CSV。
+3. 挑战配置也可按算法重算，无需搬运：`seed = 1000000 + (date - 2026-01-01).days`，`map_code = 'R1-' + seed.toString(36).toUpperCase().padStart(7,'0')`，窗口为北京时间自然日 `[00:00, 次日00:00)`。
+
+### 9.2 导入（到自建库）
+
+```bash
+psql "$DATABASE_URL" -f migrations/001_tables_and_rls.sql
+psql "$DATABASE_URL" -f migrations/002_rpc_functions.sql
+psql "$DATABASE_URL" -f migrations/003_seed_challenges.sql
+```
+
+导入后用只读 SQL 核对行数与排名口径；**恢复演练不得覆盖已有数据**——先在隔离库做。
+
+### 9.3 RLS 与角色的处理决策
+
+- 保留 RLS：在自建库建 `app_user` 角色，按现状 `GRANT`/`POLICY` 配置，`SECURITY DEFINER` 函数 owner 用具备写权限的角色。
+- 移除 RLS：改为完全由 Fastify 做权限隔离，接口层只暴露只读表与三个 RPC。
+- **不要两者都不做**：否则 `entries` / `submissions` 可能被直接读写。
+
+---
+
+## 10. 部署配置
+
+### 10.1 `docker-compose.yml`（要点）
+
+```yaml
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASS}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./migrations:/docker-entrypoint-initdb.d:ro
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgres://${DB_USER}:${DB_PASS}@db:5432/${DB_NAME}
+      PORT: 3000
+    depends_on: [db]
+  caddy:
+    image: caddy:2-alpine
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./site:/srv:ro
+      - caddy_data:/data
+    depends_on: [api]
+volumes: { pgdata: {}, caddy_data: {} }
+```
+
+### 10.2 Caddyfile 示例
+
+```
+你的域名 {
+  root * /srv
+  file_server
+  handle /rest/* { reverse_proxy api:3000 }
+  handle /rpc/*  { reverse_proxy api:3000 }
+}
+```
+
+静态 `overdrive.html` 放入 `site/`。Caddy 自动申请并续期证书。若用 Nginx，需自行配置 HTTPS 与证书续期。
+
+### 10.3 环境变量
+
+`.env.example` 至少包含 `DB_NAME` / `DB_USER` / `DB_PASS` / `DATABASE_URL` / `PORT`。**不要提交真实密钥**；现状 `publishableKey` 迁移后作废，不写入仓库。
+
+### 10.4 备份脚本（`backup.sh` 要点）
+
+```bash
+pg_dump "$DATABASE_URL" -Fc -f "backup-$(date +%F).dump"
+# 保留最近 90 天（与设计的数据保留期一致）
+find . -name 'backup-*.dump' -mtime +90 -delete
+```
+
+异地存储备份文件；定期做恢复演练。
+
+---
+
+## 11. 迁移时需补齐的三项（现状设计未落地）
+
+1. **限流**：现状 RPC 未实现「5 提交 / 10 领取 每游客每分钟」。自建时在 Fastify 应用层按 `player_key` + 时间窗计数（内存 Map 或 PostgreSQL 计数表），超限返回 429。RPC 里补也可，但应用层更易观测。
+2. **待提交队列**：客户端 `onFinish()` 失败时只提示，未持久化。自建时可在 `localStorage` 维护上限 20 条的队列，网络恢复后重放（用相同 `submission_id` 触发幂等）。注意隐私模式 / 清缓存会丢队列，不承诺可靠送达。
+3. **数据保留期**：90 天清理无定时任务。自建时加每日维护任务删除过期 `submissions` / `entries` / `daily_best`（用 `received_at` / `created_at` 判定），并记录清理日志。
+
+---
+
+## 12. 迁移验收清单
+
+按顺序执行，任一项失败先修复再继续。
+
+- [ ] 自建库执行三份迁移脚本成功，`\dt` 可见 4 张表。
+- [ ] 只读接口可查 `challenges` / `daily_best`；`entries` / `submissions` 无法直接读取。
+- [ ] 路线 A：三个 RPC 可被 `SELECT claim_entry(...)` 等直接调用并 return JSON。
+- [ ] 路线 B：TS 实现的规则与第 3 节逐条对齐，端到端结果与现状一致。
+- [ ] 端到端：领凭证 → 提交 80000ms → 再提交 55000ms → 榜单仅保留 55000ms → 本人名次正确。
+- [ ] 幂等：同 `submission_id` 重复提交返回一致、不重复计次。
+- [ ] 异常：`time_ms=-500` / 地图码不符 / 样本过大 → `rejected` 且不入榜。
+- [ ] 排序：Top 10 列表顺序与 `my_rank` 名次口径一致。
+- [ ] 客户端：替换适配层后，按钮出现、对话框拉到今日赛道与榜单、完赛自动提交。
+- [ ] 断网：云服务不可用时入口隐藏或提示，普通离线比赛与本地结算不受影响。
+- [ ] 真机：微信内置浏览器、iPhone Safari、安卓浏览器各跑一遍完整流程。
+- [ ] 备份：`pg_dump` 成功，隔离库恢复后身份与成绩可读、无覆盖。
+- [ ] 合规：主体、域名、备案与接入商要求核实完成。
+
+---
+
+## 13. 风险与合规
+
+- **成绩真实性**：计时与影子由客户端生成，基础格式校验不能防作弊；不用于有价奖励。需要更高可信度时再评估输入记录、服务端重放及成本。
+- ** Origin 与密钥**：现状 `publishableKey` 按 Origin 校验；自建时不要让静态页与 API 跨域裸奔，限定 Origin 并启用 HTTPS。
+- **大陆上线**：需核实主办主体、域名、接入商及适用的备案或许可；托管或自建都不免除该义务。参考[工业和信息化部非经营性互联网信息服务备案管理办法](https://wap.miit.gov.cn/zcfg/xxtxl/art/2024/art_7e48434c08c24131b4b7eecfca5b2b6c.html)。
+- **不自动部署**：生成镜像等构建产物、以及任何发布到线上，均需另行明确批准。
+
+---
+
+## 相关文档
+
+- [服务端设计（现状云服务版）](2026-12-17-overdrive-server-design.md)
+- [实施计划](../plans/2026-12-17-overdrive-server.md)
+- [讨论纪要](../discussions/2026-12-17-overdrive-server.md)
+- 数据库迁移脚本：`../../database/001_tables_and_rls.sql`、`../../database/002_rpc_functions.sql`
+- 客户端云模块：`../../../overdrive.html` 第 5088、5115–5241 行
