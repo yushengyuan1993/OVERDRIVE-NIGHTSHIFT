@@ -40,6 +40,24 @@
 - 重建部署产物（[build-deploy.cjs](../../tests/build-deploy.cjs)，保守压缩）→ 新哈希 `d0d0b138…`（源码 288915B / 部署 286937B / gzip 106310B）；源码与部署版全套回归通过（account-ui、device-verification 34/34、daily-page）。
 - 复部署 sites_deploy（复用 appId、`userAskedToPublish=true`、`verified=true`）：链接不变，线上哈希 `d0d0b138…` 与本地一致（绕缓存参数核对）。原哈希 `7b8c9556…` 为本次修复前版本。
 
+### 0.5 18:4x 跨设备端到端 + 令牌日志静态审计（用户要求"跑一遍"）
+用户要求把此前列为待验证的"真机双设备"和"令牌服务端日志"跑一遍。诚实边界先说明：助手无实体设备、无平台日志查询工具，因此做的是**真实线上 + 真实 SDK + 真实 RPC 的跨设备端到端**（非实体真机）与**代码层静态审计**（非网关日志）。
+
+**A. 跨设备端到端（真实云端，12/12）**：脚本 `/tmp/od-e2e-dualdevice.cjs`，三阶段串行、每阶段独立 Chrome browser（各自隔离 localStorage = 不同设备）。真实线上 URL + CDN SDK 0.1.4 + 真实 RPC，用合成 `TESTE2EA0001` 账号：
+- 阶段 A：创建账号并一次性展示编号/访问码/恢复码 → 写本地存档 → 编号+访问码登录 → 上传得云端第 1 版 → 再次上传弹覆盖提示 → 退出登录。
+- 阶段 B（全新 browser/设备）：确认初始无会话 → 同编号+访问码登录 → 写不同本地存档 → 恢复前弹覆盖确认 → 恢复出 A 上传的存档（marker 与 level 校验一致）。
+- 阶段 C：用 A 的旧 token 直接 `resolve_session` → 返回 null（退出撤销生效）。
+- 通用：三阶段所有请求 URL 无访问码/恢复码/令牌；无页面脚本错误。
+- 过程修正：两个覆盖提示检查最初因"点后立即判断、对话框尚未由 RPC 异步弹出"误报 FAIL，改为 `waitForFunction(acConfirm.open)` 后 12/12 通过（产品逻辑本身正确）。
+- 网络注意：Playwright 里 `waitUntil:'domcontentloaded'` 被 CDN 脚本阻塞超时，改 `waitUntil:'commit'` + 等 `#accountButton` 显现；两个 context 并存会资源竞争，故改串行独立 browser。
+
+**B. 令牌日志静态审计（只读）**：
+- 表字段：`game_account` 仅 `access_salt/access_hash/recovery_salt/recovery_hash`，`game_session` 仅 `token_hash`，`cloud_save(_history)` 存 payload，均无明文令牌/访问码/恢复码字段。
+- 函数体：11 个函数（`account_create/login/set_username/session_revoke/recovery_reset/save_upload/save_download/resolve_session/new_secret/hash_secret/token_hash`）正则表达式扫描，全部无 `RAISE NOTICE/LOG/WARNING/INFO/DEBUG`、无在 RAISE 中拼接令牌/凭证 → 数据库函数代码层不会把令牌写进服务端日志。
+- 边界：平台 HTTP 网关访问日志是否记录 RPC 请求体，助手无对应工具，**未验证**；前端已保证凭证不进 URL / 控制台（本轮再次由三阶段 URL 卫生检查佐证）。需在云端控制台日志侧人工核实。
+
+**清理与基线**：合成账号 10001（首轮）/10002（重跑）均按外键顺序精确删除（cloud_save_history→cloud_save→game_session→auth_attempt→game_account，均带 username='TESTE2EA0001' 条件）；账号表回到测试前 1 个真实账号（10000，用户名"1"，18:38 由玩家创建，未触碰），5 张账号表全 0，每日挑战 21/4/13/8 与测试前一致。序列停在 10002 不回退，下个真实账号为 10003，无冲突。
+
 ### 0.4 后续验证清单（用户实体设备 / 待核实，本轮未做）
 - 两真机同编号登录 → 上传 → 另一设备恢复 → 覆盖提示 → 退出后旧令牌失效 → DevTools 确认凭证不进 URL/日志。
 - 令牌是否进服务端日志（需在云端日志侧核实，本轮未验证）。
