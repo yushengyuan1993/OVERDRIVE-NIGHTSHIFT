@@ -2,15 +2,26 @@
 -- 设计：../specs/2026-12-17-overdrive-server-design.md
 -- 高风险：SECURITY DEFINER 绕过 RLS，创建/切换需用户明确确认后执行。
 -- 每个函数独立执行；参数与错误码见下方注释。
+--
+-- 【状态 2026-12-17】本文件为「目标加固版」可重建资产，依据代码审查建议更新：
+--   #6 凭证消费加行锁 + 幂等身份关联；#7 token 改用内置安全随机 + 采样结构校验；
+--   #8 服务端按 challenge.version 校验规则版本；提交/消费/榜单更新保持单事务。
+-- 云端当前运行的仍是上一版（token 为 md5(random())，采样仅查体积与长度）。
+-- 切换到本版属于 SECURITY DEFINER 变更，需用户授权后按函数逐条部署，
+-- 不可整体粘贴；客户端 7 参数签名未变，部署后可平滑生效。
+--
 -- 排名口径统一：以 daily_best 单表按 (time_ms, updated_at, id) 行比较计算名次，
 --   毫秒整数优先，同分按达到时间再按稳定 ID 兜底（见设计第 6 节）。
+-- 支持规则版本：SUPPORTED_VERSION = 1；客户端只接受该版本并在开赛时应用服务端 climate。
 
 -- ===== claim_entry：领取当日参赛凭证（每次领新凭证，支持多次尝试） =====
 -- 入参：p_challenge_id BIGINT, p_player_key TEXT
 -- 返回：JSON { token, issued_at, expires_at }
--- 规则：校验挑战在当前窗口内；每次调用生成一个新 token（同日可多次领取、多次尝试，
+-- 规则：校验挑战在当前窗口内；每次调用生成一张新 token（同日可多次领取、多次尝试，
 --       每日榜只保留最短用时）；player_key 需为 16~64 位 [A-Za-z0-9_-]；
---       凭证有效期 600 秒（设计第 12 节），一次性使用。
+--       凭证有效期 600 秒，一次性使用。
+-- 加固(#7)：托管库无 pgcrypto，改用内置密码学安全随机 gen_random_uuid()，
+--       两段 UUID 去连字符拼接为 64 位十六进制，避免 random()/md5 的可预测性。
 CREATE OR REPLACE FUNCTION claim_entry(p_challenge_id BIGINT, p_player_key TEXT)
 RETURNS JSON
 LANGUAGE plpgsql
@@ -30,9 +41,8 @@ BEGIN
   IF NOT FOUND THEN RAISE EXCEPTION 'CHALLENGE_NOT_FOUND'; END IF;
   IF v_now < c.start_at OR v_now > c.end_at THEN RAISE EXCEPTION 'OUTSIDE_WINDOW'; END IF;
 
-  -- 每次调用发放一张新凭证，支持同日多次尝试。
-  -- 托管库未装载 pgcrypto，用 random()+时间戳经 md5 生成 32 位十六进制 token。
-  v_token := md5(random()::text || clock_timestamp()::text || p_player_key);
+  -- 每次调用发放一张新凭证，支持同日多次尝试；gen_random_uuid() 由内核 CSPRNG 提供。
+  v_token := replace(gen_random_uuid()::text,'-','') || replace(gen_random_uuid()::text,'-','');
   INSERT INTO entries (challenge_id, player_key, token)
   VALUES (p_challenge_id, p_player_key, v_token)
   RETURNING * INTO e;
@@ -43,13 +53,20 @@ $$;
 REVOKE EXECUTE ON FUNCTION claim_entry(BIGINT, TEXT) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION claim_entry(BIGINT, TEXT) TO authenticated, anon;
 
--- ===== submit_result：提交成绩（幂等、原子、异常过滤） =====
+-- ===== submit_result：提交成绩（幂等、行锁原子、异常过滤） =====
 -- 入参：p_submission_id UUID, p_token TEXT, p_challenge_id BIGINT, p_player_key TEXT,
 --       p_time_ms INTEGER, p_map_code TEXT, p_samples JSONB
 -- 返回：JSON { status, rank }；rejected 时 rank 为 null
 -- 规则：单事务内核验凭证有效且未消耗、窗口+600s 宽限、时间范围、地图码、
---       样本体积与结构；写 submissions、消耗凭证、按更短用时更新 daily_best。
---       重复 submission_id 返回首次结果；异常成绩 status='rejected' 不入榜。
+--       规则版本、样本体积/结构/时间递增/首末一致性；写 submissions、消耗凭证、
+--       按更短用时更新 daily_best。重复 submission_id 校验身份一致后返回首次结果；
+--       异常成绩 status='rejected' 不入榜。
+-- 加固(#6)：凭证行 FOR UPDATE 锁定后才判定 consumed_at，杜绝并发双消费；
+--           INSERT ON CONFLICT DO NOTHING 兜底相同 submission_id 的并发重试。
+-- 加固(#7)：样本逐项检查类型为 number、四元数组、时间非递减、首末与完赛时间一致。
+--           阈值取宽松容错，避免误拒正常影子；客户端采样规则见 overdrive.html
+--           sampleStep=3、trace=[ms,x*100,steer*100,yaw*1000]、末点为终点。
+-- 加固(#8)：校验 c.version = 1，赛题发布后不可原地改写，旧规则版本不得入榜。
 CREATE OR REPLACE FUNCTION submit_result(
   p_submission_id UUID, p_token TEXT, p_challenge_id BIGINT, p_player_key TEXT,
   p_time_ms INTEGER, p_map_code TEXT, p_samples JSONB
@@ -69,14 +86,25 @@ DECLARE
   v_rank INT;
   v_now TIMESTAMPTZ := now();
   v_bytes INT;
+  v_sample JSONB;
+  v_t NUMERIC;
+  v_prev NUMERIC := -1;
+  v_first NUMERIC;
+  v_last NUMERIC;
+  v_inserted BIGINT;
+  i INT;
 BEGIN
   IF p_player_key IS NULL OR p_player_key !~ '^[A-Za-z0-9_-]{16,64}$' THEN
     RAISE EXCEPTION 'INVALID_PLAYER_KEY';
   END IF;
 
-  -- 幂等：重复提交返回首次状态；accepted 时按当前榜单重算名次。
+  -- 幂等：重复 submission_id 必须与首次的身份和内容一致，返回首次状态。
   SELECT * INTO prior FROM submissions WHERE submission_id = p_submission_id;
   IF FOUND THEN
+    IF prior.challenge_id <> p_challenge_id OR prior.player_key <> p_player_key
+       OR prior.time_ms <> p_time_ms OR prior.map_code <> p_map_code THEN
+      RAISE EXCEPTION 'SUBMISSION_ID_CONFLICT';
+    END IF;
     IF prior.status <> 'accepted' THEN
       RETURN json_build_object('status', prior.status, 'rank', NULL);
     END IF;
@@ -94,9 +122,12 @@ BEGIN
 
   SELECT * INTO c FROM challenges WHERE id = p_challenge_id;
   IF NOT FOUND THEN RAISE EXCEPTION 'CHALLENGE_NOT_FOUND'; END IF;
+  IF c.version <> 1 THEN RAISE EXCEPTION 'RULE_VERSION_MISMATCH'; END IF;
 
+  -- 凭证行锁：并发请求串行通过未消费检查，至多一次消费成功。
   SELECT * INTO e FROM entries
-   WHERE challenge_id = p_challenge_id AND player_key = p_player_key AND token = p_token;
+   WHERE challenge_id = p_challenge_id AND player_key = p_player_key AND token = p_token
+   FOR UPDATE;
   IF NOT FOUND THEN RAISE EXCEPTION 'INVALID_TOKEN'; END IF;
   IF e.consumed_at IS NOT NULL THEN RAISE EXCEPTION 'TOKEN_CONSUMED'; END IF;
   IF v_now > e.issued_at + INTERVAL '600 seconds' THEN RAISE EXCEPTION 'TOKEN_EXPIRED'; END IF;
@@ -112,14 +143,56 @@ BEGIN
   ELSIF p_samples IS NULL OR jsonb_typeof(p_samples) <> 'array' OR
         jsonb_array_length(p_samples) < 2 OR v_bytes > 65536 THEN
     v_status := 'rejected'; v_reason := 'SAMPLES_INVALID';
+  ELSE
+    -- 逐点校验：四元数组、元素均为 number、时间非递减、首末与完赛时间一致。
+    FOR v_sample IN SELECT value FROM jsonb_array_elements(p_samples) LOOP
+      IF jsonb_typeof(v_sample) <> 'array' OR jsonb_array_length(v_sample) <> 4 THEN
+        v_status := 'rejected'; v_reason := 'SAMPLES_INVALID'; EXIT;
+      END IF;
+      FOR i IN 0..3 LOOP
+        IF jsonb_typeof(v_sample->i) <> 'number' THEN
+          v_status := 'rejected'; v_reason := 'SAMPLES_INVALID'; EXIT;
+        END IF;
+      END LOOP;
+      IF v_status <> 'accepted' THEN EXIT; END IF;
+      v_t := (v_sample->>0)::numeric;
+      IF v_t < v_prev OR v_t < 0 OR v_t > 600000 THEN
+        v_status := 'rejected'; v_reason := 'SAMPLES_NONMONOTONIC'; EXIT;
+      END IF;
+      IF v_first IS NULL THEN v_first := v_t; END IF;
+      v_prev := v_t; v_last := v_t;
+    END LOOP;
+    -- 首点应接近 0，末点应接近完赛时间；±2000ms 容错，避免误拒正常影子。
+    IF v_status = 'accepted' AND
+       (v_first > 2000 OR abs(v_last - p_time_ms) > 2000) THEN
+      v_status := 'rejected'; v_reason := 'SAMPLES_TIME_MISMATCH';
+    END IF;
   END IF;
 
+  -- 幂等兜底：并发同 submission_id 仅一条写入成功；失败者返回首次结果。
   INSERT INTO submissions (challenge_id, player_key, submission_id, time_ms,
     map_code, samples, status, reject_reason)
   VALUES (p_challenge_id, p_player_key, p_submission_id, p_time_ms,
-    p_map_code, p_samples, v_status, v_reason);
+    p_map_code, p_samples, v_status, v_reason)
+  ON CONFLICT (submission_id) DO NOTHING
+  RETURNING id INTO v_inserted;
 
-  UPDATE entries SET consumed_at = v_now WHERE id = e.id;
+  IF v_inserted IS NULL THEN
+    SELECT * INTO prior FROM submissions WHERE submission_id = p_submission_id;
+    IF prior.status <> 'accepted' THEN
+      RETURN json_build_object('status', prior.status, 'rank', NULL);
+    END IF;
+    SELECT time_ms, updated_at, id INTO v_target FROM daily_best
+     WHERE challenge_id = prior.challenge_id AND player_key = prior.player_key;
+    IF NOT FOUND THEN RETURN json_build_object('status', prior.status, 'rank', NULL); END IF;
+    SELECT count(*) + 1 INTO v_rank FROM daily_best AS d
+     WHERE d.challenge_id = prior.challenge_id
+       AND (d.time_ms, d.updated_at, d.id) <
+           (v_target.time_ms, v_target.updated_at, v_target.id);
+    RETURN json_build_object('status', prior.status, 'rank', v_rank);
+  END IF;
+
+  UPDATE entries SET consumed_at = v_now WHERE id = e.id AND consumed_at IS NULL;
 
   IF v_status = 'accepted' THEN
     INSERT INTO daily_best (challenge_id, player_key, time_ms, source_submission_id)

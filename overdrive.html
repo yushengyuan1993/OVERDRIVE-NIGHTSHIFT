@@ -817,6 +817,7 @@ dialog:not(.award){max-width:calc(100cqw - 2 * max(6px,var(--left),var(--right))
     <p id="dailyMeta" class="dailyMeta">正在连接…</p>
     <div class="dailyActions">
       <button class="primary" id="dailyStart" hidden>用今日赛道跑一圈</button>
+      <button id="dailyRetry" hidden>重试提交（0）</button>
     </div>
     <div class="dailyRank" id="dailyMine" hidden></div>
     <div class="dailyBoard">
@@ -1465,7 +1466,8 @@ const climates={
 const conditions=['rain','snow','dust','stars','ash','heat','storm','fog','cloud','wind','bonus'];
 const selections=new Map();
 const raceClimate=()=>cup?'auto':selections.get(course.id)||'auto';
-const trialClimate=()=>raceClimate()==='auto'?'clear':raceClimate();
+let forcedClimate=null;
+const trialClimate=()=>forcedClimate||(raceClimate()==='auto'?'clear':raceClimate());
 const weatherName=id=>id==='auto'?'动态天气':climates[id].name;
 const forecastText=()=>course.forecast.map(weatherName).join(' → ');
 let weather;
@@ -5087,15 +5089,18 @@ reverse=readBest(flipKey)===true;screenLayout();
 // 每日挑战桥接：仅暴露必要能力给独立的云模块脚本，保持离线核心不变。
 window.OD={
   challenge:null,
-  startChallenge(mapCode,callback){
+  startChallenge(mapCode,climate,callback){
+    if(typeof climate==='function'){callback=climate;climate=null}
     const seed=parseInt(mapCode.slice(3),36);
     if(!validCode(mapCode))throw new Error('bad map code');
+    // 每日挑战使用服务端下发的固定天气，确保不同设备赛题一致；未知值回退到计时赛默认。
+    forcedClimate=climates[climate]?climate:null;
     selectRoute(generateCourse(seed));
-    this.challenge={mapCode,callback};
+    this.challenge={mapCode,climate,callback};
     start(true);
     return true;
   },
-  cancelChallenge(){this.challenge=null},
+  cancelChallenge(){this.challenge=null;forcedClimate=null},
   _afterChallenge(msg){
     const cap=document.getElementById('caption'),res=document.getElementById('result');
     if(cap&&!cap.textContent.includes('每日挑战'))cap.textContent=cap.textContent+' · 每日挑战';
@@ -5104,7 +5109,7 @@ window.OD={
   _finishTrial(){
     const ch=this.challenge;
     if(!ch||course.code!==ch.mapCode)return;
-    this.challenge=null;
+    this.challenge=null;forcedClimate=null;
     try{ch.callback&&ch.callback({mapCode:ch.mapCode,timeMs:Math.round(hero.finish*1000),samples:trace.map(r=>r.slice())})}
     catch(e){console.warn('OD finish callback failed',e)}
   }
@@ -5112,9 +5117,9 @@ window.OD={
 loadCourse(0);resetRace();resize();controls();requestAnimationFrame(loop);
 })();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
-// 每日挑战云端模块：与游戏引擎解耦，SDK 不可用时完全隐藏入口，离线游戏不受影响。
+// 每日挑战云端模块：与游戏引擎解耦；SDK 不可达、初始化失败或云端故障均降级，
+// 离线游戏与本地结算不受影响。待提交成绩持久化，网络恢复或手动触发均可重试。
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
@@ -5123,21 +5128,131 @@ const PUB={
   oauthRelayBaseUrl:'https://www.workbuddy.cn/v2/as/genie-baas/oauth',
   publishableKey:'wbpk_pq3cvTrWXlXG5n1SZoB8z1_HpP6F7TzOi9qHOKGcmHRqm3ur7c3CShL'
 };
-const LS_PLAYER='nightshift-daily-player';
-const fmt=ms=>{if(!Number.isFinite(ms))return'—';const t=Math.round(ms),m=Math.floor(t/60000),s=Math.floor(t%60000/1000),cs=t%100;return(m?m+':':'')+String(s).padStart(m?2:1,'0')+'.'+String(cs).padStart(2,'0')};
+// 固定到已验证的稳定版本；原 @dev 标签指向可变构建，不利于复现。
+const SDK_SRC='https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@0.1.4/lib/index.global.js';
+const SUPPORTED_VERSION=1;
+const LS_PLAYER='nightshift-daily-player',LS_QUEUE='nightshift-daily-queue-v1';
+const QUEUE_CAP=10,QUEUE_TTL=7*86400000;
+const pad2=n=>String(n).padStart(2,'0');
+// 与游戏内 fmt 统一为 mm:ss.mmm，避免榜单与结算显示口径不一致。
+const fmt=ms=>{if(!Number.isFinite(ms))return'—';const t=Math.round(Math.max(0,ms));return pad2(Math.floor(t/60000))+':'+pad2(Math.floor(t/1000)%60)+'.'+String(t%1000).padStart(3,'0')};
+let cachedKey=null,keyVolatile=false;
 function playerKey(){
+  if(cachedKey)return cachedKey;
   let id=null;
   try{id=localStorage.getItem(LS_PLAYER)}catch(e){}
   if(!id||!/^[A-Za-z0-9_-]{16,64}$/.test(id)){
     const b=new Uint8Array(16);(window.crypto||crypto).getRandomValues(b);
     id=Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');
-    try{localStorage.setItem(LS_PLAYER,id)}catch(e){}
+    try{localStorage.setItem(LS_PLAYER,id)}catch(e){keyVolatile=true}
   }
+  cachedKey=id;
   return id;
 }
 function alias(key){const a=['夜隼','弧光','烈风','铁壁','流星','霜刃','赤瞳','零号'];let h=0;for(let i=0;i<key.length;i++)h=(h*33^key.charCodeAt(i))>>>0;return a[h%a.length]+'·'+key.slice(-2).toUpperCase()}
 function uuid(){const c=window.crypto||crypto;if(c.randomUUID)return c.randomUUID();const b=new Uint8Array(16);c.getRandomValues(b);b[6]=(b[6]&15)|64;b[8]=(b[8]&63)|128;const h=Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20)}
 let cloud=null,ready=false,today=null,pending=null,inited=false;
+function note(msg){$('dailyNote').textContent=msg||''}
+function errText(e){return String((e&&e.message)||e||'')}
+function fatalSubmitError(t){return/CHALLENGE_NOT_FOUND|PAST_GRACE|BEFORE_WINDOW|MAP_MISMATCH|SAMPLES_INVALID|SAMPLES_NONMONOTONIC|SAMPLES_TIME_MISMATCH|TIME_OUT_OF_RANGE|INVALID_PLAYER_KEY|RULE_VERSION_MISMATCH|OUTSIDE_WINDOW|SUBMISSION_ID_CONFLICT/.test(t)}
+function resultMessage(data){
+  if(!data)return'成绩已提交。';
+  if(data.status==='rejected')return'成绩异常，未计入排行榜。';
+  if(data.rank)return'提交成功 · 当前第 '+data.rank+' 名';
+  return'成绩已提交。';
+}
+// ---- 待提交队列：完赛即持久化完整记录（固定 submission_id），失败可恢复 ----
+function readQueue(){
+  try{const a=JSON.parse(localStorage.getItem(LS_QUEUE)||'[]');return Array.isArray(a)?a.filter(r=>r&&r.submission_id&&r.challenge_id):[]}
+  catch(e){return[]}
+}
+function writeQueue(q){
+  try{localStorage.setItem(LS_QUEUE,JSON.stringify(q));return true}
+  catch(e){keyVolatile=true;note('本机存储不可用，待提交成绩可能无法保留。');return false}
+}
+function updateRetryButton(){
+  const b=$('dailyRetry');if(!b)return;
+  const n=readQueue().length;b.hidden=n===0;b.textContent='重试提交（'+n+'）';
+}
+function queueAdd(rec){
+  let q=readQueue().filter(r=>r.submission_id!==rec.submission_id);
+  q.push(rec);
+  if(q.length>QUEUE_CAP){q.shift();note('待提交队列已满，较早的一条已被移除。')}
+  writeQueue(q);updateRetryButton();
+}
+function queueRemove(sid){writeQueue(readQueue().filter(r=>r.submission_id!==sid));updateRetryButton()}
+function pruneQueue(){writeQueue(readQueue().filter(r=>Date.now()-(r.created_at||0)<QUEUE_TTL));updateRetryButton()}
+async function callSubmit(rec,token){
+  return cloud.database.rpc('submit_result',{
+    p_submission_id:rec.submission_id,p_token:token,p_challenge_id:rec.challenge_id,
+    p_player_key:rec.player_key,p_time_ms:rec.time_ms,p_map_code:rec.map_code,p_samples:rec.samples
+  });
+}
+async function submitRecord(rec){
+  // 同一 submission_id 保证幂等；凭证失效时重新领取，仍用原 ID，避免重复计次。
+  let {data,error}=await callSubmit(rec,rec.token);
+  if(error){
+    const t=errText(error);
+    if(/TOKEN_EXPIRED|INVALID_TOKEN|TOKEN_CONSUMED/.test(t)){
+      const cr=await cloud.database.rpc('claim_entry',{p_challenge_id:rec.challenge_id,p_player_key:rec.player_key});
+      if(cr.error||!cr.data||!cr.data.token)throw cr.error||new Error('NO_TOKEN');
+      rec.token=cr.data.token;
+      const q=readQueue(),i=q.findIndex(r=>r.submission_id===rec.submission_id);
+      if(i>=0){q[i]=rec;writeQueue(q)}
+      ({data,error}=await callSubmit(rec,rec.token));
+    }
+    if(error)throw error;
+  }
+  return data;
+}
+async function flushQueue(){
+  if(!ready)return;
+  const q=readQueue();if(!q.length){updateRetryButton();return}
+  note('正在重试提交 '+q.length+' 条成绩…');
+  let done=0,failed=0;
+  for(const rec of q.slice()){
+    try{
+      const data=await submitRecord(rec);
+      queueRemove(rec.submission_id);done++;
+      if(window.OD&&window.OD._afterChallenge)window.OD._afterChallenge(resultMessage(data));
+    }catch(e){
+      if(fatalSubmitError(errText(e)))queueRemove(rec.submission_id);
+      failed++;console.warn('retry submit failed',e);
+    }
+  }
+  pruneQueue();
+  if($('daily').open)refresh();
+  note(done?'已补交 '+done+' 条成绩'+(failed?'，'+failed+' 条仍待重试。':'。'):(failed?failed+' 条成绩暂时无法提交，已保留待重试。':''));
+}
+async function onFinish(result){
+  if(!today||!pending)return;
+  const rec={
+    submission_id:pending.submission_id,challenge_id:today.id,player_key:pending.player_key,
+    token:pending.token,time_ms:result.timeMs,map_code:result.mapCode,samples:result.samples,
+    rule_version:today.version,created_at:Date.now()
+  };
+  queueAdd(rec);pending=null;
+  try{
+    const data=await submitRecord(rec);
+    queueRemove(rec.submission_id);
+    if(window.OD&&window.OD._afterChallenge)window.OD._afterChallenge(resultMessage(data));
+    if($('daily').open)refresh();
+  }catch(e){
+    console.warn('submit failed, queued for retry',e);
+    if(fatalSubmitError(errText(e))){
+      queueRemove(rec.submission_id);
+      if(window.OD&&window.OD._afterChallenge)window.OD._afterChallenge('成绩无法计入：规则或挑战窗口已失效。');
+    }else if(window.OD&&window.OD._afterChallenge){
+      window.OD._afterChallenge('成绩已保存，联网后自动重试或点“重试提交”。');
+    }
+  }
+}
+function bind(){
+  $('dailyButton').onclick=openDaily;
+  $('dailyClose').onclick=()=>{if(window.OD)window.OD.cancelChallenge();$('daily').close()};
+  $('dailyRetry').onclick=()=>flushQueue();
+  window.addEventListener('online',()=>{if(ready&&readQueue().length)flushQueue()});
+}
 function init(){
   if(inited)return;
   if(!window.WorkBuddyCloud||!window.WorkBuddyCloud.createWorkBuddyCloud)return;
@@ -5146,15 +5261,20 @@ function init(){
     cloud=window.WorkBuddyCloud.createWorkBuddyCloud({endpoint:PUB.endpoint,oauthRelayBaseUrl:PUB.oauthRelayBaseUrl,publishableKey:PUB.publishableKey});
     ready=true;
     $('dailyButton').hidden=false;
-    $('dailyButton').onclick=openDaily;
-    $('dailyClose').onclick=()=>{if(window.OD)window.OD.cancelChallenge();$('daily').close()};
+    bind();pruneQueue();
   }catch(e){console.warn('cloud init failed',e)}
 }
-function note(msg){$('dailyNote').textContent=msg||''}
 async function loadToday(){
-  // 北京时间当日自然日；服务端时间仍由 RPC 权威校验。
+  // 优先由服务端按 now() 返回当前挑战；RPC 不可用则回退到日期查询，
+  // 窗口仍由 claim_entry / submit_result 的服务端 now() 权威校验。
+  try{
+    const {data,error}=await cloud.database.rpc('current_challenge');
+    if(!error&&data&&data.id){today=data;return today}
+  }catch(e){}
   const d=new Date(Date.now()+8*3600000).toISOString().slice(0,10);
-  const {data,error}=await cloud.database.from('challenges').select('id,version,map_code,start_at,end_at').eq('challenge_date',d).eq('version',1).order('id',{ascending:false}).limit(1);
+  const {data,error}=await cloud.database.from('challenges')
+    .select('id,version,map_code,climate,difficulty,challenge_date,start_at,end_at')
+    .eq('challenge_date',d).order('id',{ascending:false}).limit(1);
   if(error)throw error;
   if(!data||!data.length)throw new Error('NO_CHALLENGE');
   today=data[0];
@@ -5182,7 +5302,8 @@ function renderBoard(board){
   }else{$('dailyMine').hidden=true}
 }
 async function refresh(){
-  $('dailyStart').hidden=true;note('正在读取排行榜…');
+  // 只读榜单，不再改变“开始”按钮状态：按钮可用性由挑战加载结果单独决定。
+  note('正在读取排行榜…');
   try{
     const board=await loadBoard();renderBoard(board);note('');
   }catch(e){note('排行榜暂时不可用，离线游戏不受影响。');console.warn(e)}
@@ -5191,16 +5312,18 @@ async function openDaily(){
   if(!ready)return;
   $('daily').showModal();
   $('dailyStart').hidden=true;$('dailyMine').hidden=true;$('dailyList').replaceChildren();
-  $('dailyMeta').textContent='正在获取今日赛道…';note('');
+  updateRetryButton();$('dailyMeta').textContent='正在获取今日赛道…';note('');
   try{
     await loadToday();
-    const d=new Date(today.start_at);
-    $('dailyMeta').textContent='今日赛道 '+today.map_code+' · 单圈计时 · 每人可多次挑战取最好成绩。';
+    if(today.version!==SUPPORTED_VERSION)throw new Error('RULE_VERSION_MISMATCH');
+    $('dailyMeta').textContent='今日赛道 '+(today.map_code||today.mapCode)+' · 单圈计时 · 可多次挑战取最好成绩。';
+    if(keyVolatile)$('dailyMeta').textContent+='（本机存储不可用，刷新后身份可能变更）';
     $('dailyStart').hidden=false;
-    await refresh();
+    refresh();
   }catch(e){
     $('dailyMeta').textContent='今日挑战暂不可用';
-    note(e&&e.message==='NO_CHALLENGE'?'今天的挑战尚未发布。':'网络连接失败，请稍后重试。');
+    $('dailyStart').hidden=true;
+    note(e&&e.message==='NO_CHALLENGE'?'今天的挑战尚未发布。':e&&e.message==='RULE_VERSION_MISMATCH'?'客户端版本过旧，请更新后再挑战。':'网络连接失败，请稍后重试。');
     console.warn(e);
   }
 }
@@ -5209,34 +5332,30 @@ $('dailyStart').onclick=async()=>{
   $('dailyStart').disabled=true;note('正在领取参赛凭证…');
   try{
     const key=playerKey();
-    if(Math.abs(Date.now()-new Date(today.end_at).getTime())>86400000)throw new Error('EXPIRED');
+    // 不依赖设备时钟判断窗口；由 claim_entry 服务端 now() 权威校验。
     const {data,error}=await cloud.database.rpc('claim_entry',{p_challenge_id:today.id,p_player_key:key});
     if(error)throw error;
     if(!data||!data.token)throw new Error('NO_TOKEN');
-    pending={token:data.token};
+    pending={submission_id:uuid(),player_key:key,token:data.token};
     note('出发！跑完这一圈自动提交成绩。');
     $('daily').close();
-    window.OD.startChallenge(today.mapCode||today.map_code,onFinish);
+    window.OD.startChallenge(today.map_code||today.mapCode,today.climate,onFinish);
   }catch(e){
     note('领取凭证失败：'+(e&&e.message||'网络错误'));
     console.warn(e);
   }finally{$('dailyStart').disabled=false}
 };
-async function onFinish(result){
-  try{
-    const key=playerKey(),sid=uuid();
-    const {data,error}=await cloud.database.rpc('submit_result',{
-      p_submission_id:sid,p_token:pending.token,p_challenge_id:today.id,p_player_key:key,
-      p_time_ms:result.timeMs,p_map_code:result.mapCode,p_samples:result.samples
-    });
-    if(error)throw error;
-    pending=null;
-    const msg=data&&data.status==='rejected'?'成绩异常，未计入排行榜。':data&&data.rank?'提交成功 · 当前第 '+data.rank+' 名':'成绩已提交。';
-    if(window.OD&&window.OD._afterChallenge)window.OD._afterChallenge(msg);
-  }catch(e){console.warn('submit failed',e);if(window.OD&&window.OD._afterChallenge)window.OD._afterChallenge('成绩提交失败，网络恢复后可重试。')}
+// SDK 动态加载：不阻塞游戏脚本；超时或失败仅隐藏云端入口，离线核心照常运行。
+function loadSdk(){
+  const s=document.createElement('script');
+  s.src=SDK_SRC;s.async=true;
+  s.onload=init;
+  s.onerror=()=>console.info('cloud sdk unavailable; offline play only');
+  document.head.appendChild(s);
+  setTimeout(()=>{if(!ready)console.info('cloud sdk timeout or unavailable; offline play only')},8000);
 }
-window.addEventListener('DOMContentLoaded',init);
-if(document.readyState!=='loading')init();
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',loadSdk);
+else loadSdk();
 })();
 </script>
 </body>
