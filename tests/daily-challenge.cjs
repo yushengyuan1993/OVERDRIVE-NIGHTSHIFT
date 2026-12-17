@@ -17,7 +17,7 @@ const inject = `globalThis.__od={
   submitRecord, onFinish, fatalSubmitError, resultMessage, fmt,
   queueAdd, queueRemove, readQueue, writeQueue, pruneQueue,
   setCtx:o=>{ if('cloud' in o)cloud=o.cloud; if('ready' in o)ready=o.ready;
-              if('today' in o)today=o.today; if('pending' in o)pending=o.pending; }
+              if('today' in o)today=o.today; }
 };`;
 const at = cloudSrc.lastIndexOf('})();');
 assert(at > 0, '未找到 IIFE 结尾');
@@ -165,10 +165,7 @@ async function atest(label, fn) { await fn(); console.log('  ok -', label); }
       storageThrows: true,
       rpcImpl: () => Promise.resolve({data: null, error: new Error('network down')})
     });
-    env.od.setCtx({ready: true, today: {id: 3, version: 1}, pending: {
-      submission_id: 's1', player_key: 'abcdef0123456789', token: 'OLDTOKEN'
-    }});
-    await env.od.onFinish({timeMs: 55123, mapCode: 'R1-000LFVI', samples: [[0,0,0,0],[55123,0,0,0]]});
+    await env.od.onFinish({timeMs: 55123, mapCode: 'R1-000LFVI', samples: [[0,0,0,0],[55123,0,0,0]]}, rec());
     const joined = env.after.join(' ');
     assert(!/已在本机保存/.test(joined), '存储失败不应声称已保存');
     assert(/未能保存/.test(joined), '应明确告知未能保存');
