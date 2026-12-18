@@ -1,0 +1,60 @@
+{
+  "browser": "Google Chrome (system channel via Playwright)",
+  "viewports": [
+    {
+      "key": "portrait-short",
+      "name": "竖屏短屏 360x540",
+      "width": 360,
+      "height": 540,
+      "portrait": true
+    },
+    {
+      "key": "portrait",
+      "name": "竖屏常见 402x776",
+      "width": 402,
+      "height": 776,
+      "portrait": true
+    },
+    {
+      "key": "landscape",
+      "name": "横屏 776x402",
+      "width": 776,
+      "height": 402,
+      "portrait": false
+    },
+    {
+      "key": "pc",
+      "name": "PC 1280x800",
+      "width": 1280,
+      "height": 800,
+      "portrait": false
+    }
+  ],
+  "report": [
+    {
+      "vp": "竖屏短屏 360x540",
+      "total": 26,
+      "passed": 26,
+      "failed": []
+    },
+    {
+      "vp": "竖屏常见 402x776",
+      "total": 26,
+      "passed": 26,
+      "failed": []
+    },
+    {
+      "vp": "横屏 776x402",
+      "total": 26,
+      "passed": 26,
+      "failed": []
+    },
+    {
+      "vp": "PC 1280x800",
+      "total": 26,
+      "passed": 26,
+      "failed": []
+    }
+  ],
+  "problems": []
+}

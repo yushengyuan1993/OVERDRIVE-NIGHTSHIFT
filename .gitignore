@@ -168,3 +168,7 @@ backups/
 *.pem
 # Synthetic/non-sensitive export templates under docs/superpowers/database/backup/ are committed intentionally;
 # any real export containing player_key/token must stay outside the repo (e.g. /tmp, private storage).
+
+# Browser-validation screenshots: local evidence only (~10MB, confirmed not committed).
+# report.json (machine results) stays tracked; only PNGs are ignored.
+docs/superpowers/evidence/**/*.png
