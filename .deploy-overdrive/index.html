@@ -1,4 +1,11 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#070b19"><title>超限环线 · NIGHTSHIFT</title>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#070b19">
+<title>超限环线 · NIGHTSHIFT</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%23070b19%22%2F%3E%3Cpath%20d%3D%22M11%2047%2021%2017h8l9%2018%206-18h9L43%2047h-8L26%2029l-6%2018z%22%20fill%3D%22%239de9dc%22%2F%3E%3Cpath%20d%3D%22M12%2052h28l-2%203H10z%22%20fill%3D%22%23ffbd66%22%2F%3E%3C%2Fsvg%3E">
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--lime:#d3ff37;--cyan:#66faff;--side:clamp(20px,5vw,120px);--top:env(safe-area-inset-top,0px);--bottom:env(safe-area-inset-bottom,0px);--left:env(safe-area-inset-left,0px);--right:env(safe-area-inset-right,0px);font:16px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#f7fbff;background:#060b16}
@@ -613,8 +620,8 @@ dialog:not(.award){max-width:calc(100cqw - 2 * max(6px,var(--left),var(--right))
 #account button,#acConfirm button{margin:0;min-height:44px}
 #accountClose{flex:0 0 44px;width:44px;min-width:44px}
 .acField{display:grid;gap:4px;font-size:12px;color:#b2d4ff;letter-spacing:.02em}
-.acField input{width:100%;box-sizing:border-box;padding:10px 12px;min-height:44px;border-radius:9px;border:1px solid #62edff45;background:#0b1526;color:#fff;font:15px Arial;outline:none}
-.acField input:focus{border-color:var(--cyan)}
+.acField input,.acField select{width:100%;box-sizing:border-box;padding:10px 12px;min-height:44px;border-radius:9px;border:1px solid #62edff45;background:#0b1526;color:#fff;font:15px Arial;outline:none}
+.acField input:focus,.acField select:focus{border-color:var(--cyan)}
 .acSep{margin:6px 0 2px;padding-top:10px;border-top:1px solid #b2d4ff2c;font-size:11px;letter-spacing:.12em;color:#7fa8d8;text-transform:uppercase}
 .acInfo{font-size:14px;color:#dcecff}
 .acInfo b{color:var(--lime)}
@@ -656,7 +663,307 @@ dialog:not(.award){max-width:calc(100cqw - 2 * max(6px,var(--left),var(--right))
  .dailyBoardHead,#dailyList .row{padding-block:6px}
 }
 </style>
-</head><body><main id="app" aria-label="超限环线"><canvas id="scene" aria-label="夜港高架赛道"></canvas><canvas id="hud" aria-hidden="true"></canvas><div id="shade"></div><section id="home"><div class="intro"><div class="badge">反重力竞速 · 6 位车手</div><div class="title-logo"><h1>超限<span>环线</span></h1><div class="latin">OVERDRIVE</div></div><div class="specs" id="picker" role="group" aria-label="选择赛道"><button id="prev" aria-label="上一关"><svg viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></svg></button><div class="course-info" aria-live="polite" aria-atomic="true"><div id="stage"></div><div id="courseName"></div><div id="distance"></div></div><button id="mapBook" aria-haspopup="dialog" aria-label="赛道详情、收藏和地图码"><svg id="outline" viewBox="0 0 100 100" aria-hidden="true"><path id="route" stroke="var(--accent)" stroke-width="5" fill="none" stroke-linejoin="round"/><circle id="origin" r="6" fill="#fff" stroke="#0c1726" stroke-width="2"/></svg><span id="mapLabel">地图册</span></button><button id="shuffle" aria-label="生成随机赛道" title="生成随机赛道"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3.6-1.5 5-3.5m4-5C15.4 7.5 16 6 18 6h3m-3-3 3 3-3 3"/></svg><span>随机</span></button><button id="next" aria-label="下一关"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button><div id="steps" aria-hidden="true"></div></div><button id="weather" title="切换天气" aria-live="polite" aria-atomic="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="weatherIcon"/></svg><span id="weatherMode"></span><span id="forecast"></span><svg class="cycle" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a9 9 0 0 1 16-3l2 3m0-6v6h-6m6 6a9 9 0 0 1-16 3l-2-3m0 6v-6h6"/></svg></button><div class="launch"><div id="distanceMode" role="group" aria-label="竞速赛程"><button id="standard" aria-pressed="true">标准赛<small>2–3 分钟</small></button><button id="sprint" aria-pressed="false">短局<small>约 1 分钟</small></button><button id="cupButton" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v5c0 5-3 8-6 8s-6-3-6-8zM6 5H2c0 5 2 7 5 7m11-7h4c0 5-2 7-5 7m5 9H7m5-5v5"/></svg>锦标赛</button></div><button class="primary" id="start">开始比赛<svg viewBox="0 0 32 32"><path d="m6 8 8 8-8 8m10-16 8 8-8 8"/></svg></button><button class="secondary" id="trial" title="单人跑一圈，挑战自己的最佳影子"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 0v4m6.5 2.5L21 6M12 14l3-4"/></svg><span>单圈计时<small><span id="trialWeather"></span><span id="trialBest"></span></small></span></button></div><p class="hint">自动加速 · 弯中按住方向即可漂移</p></div><div class="foot"><span><kbd>←</kbd><kbd>→</kbd> 转向 · 弯中按住漂移</span><span><kbd>↓</kbd> 刹车</span><span><kbd>空格</kbd> 氮气</span><span><kbd>C</kbd> 视角</span><span><kbd>P</kbd> 暂停</span></div><div id="pb" hidden></div></section><header class="top"><div class="brand" id="brand"><svg viewBox="0 0 52 30" fill="currentColor" aria-hidden="true"><path d="M1 27 14 3h9L10 27zm13 0L27 3l6 13 7-13h10L37 27h-8l-4-10-5 10Z"/></svg>NIGHTSHIFT </div><div class="tools"><button id="dailyButton" hidden aria-label="每日挑战" aria-haspopup="dialog" title="每日挑战"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="17" rx="4"/><path d="M8 2v5m8-5v5M3 9h18m-12 6 2 2 4-4"/></svg><span><span>每日</span>挑战</span></button><button id="accountButton" hidden aria-label="账号与云存档" aria-haspopup="dialog" title="账号与云存档"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span id="accountLabel">账号</span></button><button id="careerButton" aria-haspopup="dialog">生涯 <b id="levelChip">LV.1</b></button><button id="difficulty" title="切换难度" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-4m7 4V10m7 10V4" stroke-width="4"/></svg><span id="levelLabel">专业</span></button><button id="garageButton" aria-controls="garage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 3-6h12l3 6v7H3zm0 0h18M5 18v2m14-2v2M6 14h2m8 0h2"/></svg>车库</button><button class="icon" id="flipScreen" hidden aria-label="翻转横屏方向" title="翻转横屏方向"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 0 1 16-4l2 3m0-5v5h-5M21 14a9 9 0 0 1-16 4l-2-3m0 5v-5h5"/></svg></button><button class="icon" id="immerse" hidden aria-pressed="false" aria-label="横屏沉浸" title="横屏沉浸"><svg viewBox="0 0 24 24"><path class="expand" d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><path class="collapse" d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></svg></button><button class="icon" id="sound" title="开启声音" aria-label="声音" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 9v6h5l6 5V4L7 9z"/><path class="off" d="M17 10l5 5m0-5-5 5"/><path class="on" d="M16.5 8q4 4 0 8m3-11q6 7 0 14"/></svg></button><button class="icon" id="help" title="驾驶说明" aria-label="驾驶说明" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14m0 3h.01"/></svg></button><button class="icon" id="view" title="切换视角 (C)" aria-label="切换视角" hidden><svg viewBox="0 0 24 24"><path d="M3 6h3l2-3h8l2 3h3v14H3z"/><circle cx="12" cy="12.8" r="4"/></svg></button><button class="icon" id="pause" title="暂停 (P)" aria-label="暂停" hidden><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.5"/></svg></button></div></header><section id="garage" hidden aria-label="赛车车库"><div id="showroom"><div class="garageHead"><button id="leaveGarage"><svg viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></svg>返回</button><strong>NIGHTSHIFT <em>//</em> GARAGE</strong><button id="raceNumber" hidden title="切换赛车编号"></button></div><div id="turntable" tabindex="0" role="group" aria-label="车辆预览，拖动或方向键旋转，双指或滚轮缩放"></div><div class="inspect"><span>拖动旋转 · 双指或滚轮缩放</span><button id="zoomOut" aria-label="缩小">−</button><button id="resetView" aria-label="复位视角"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button><button id="zoomIn" aria-label="放大">+</button></div></div><div class="tuner"><div class="vehicle"><button id="prevCar" aria-label="上一辆"><svg viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></svg></button><div aria-live="polite" aria-atomic="true"><span id="modelCode" class="modelCode"></span><h2 id="modelName"></h2><div id="modelStyle"></div></div><button id="nextCar" aria-label="下一辆"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button></div><div id="modelSteps" aria-hidden="true"></div><div id="ratings" aria-label="赛车性能"></div><div class="garageRow">车身涂装<output id="paintName"></output></div><div class="swatches" id="paintList" role="group" aria-label="车漆"></div><div class="garageRow">尾焰颜色<output id="flameName"></output></div><div class="swatches" id="flameList" role="group" aria-label="尾焰"></div><div class="garageRow">动态预览</div><div class="previews" role="group" aria-label="动态预览" id="previews"><button aria-pressed="true">待机</button><button>制动</button><button>漂移</button><button>氮气</button><button>超频</button></div><button class="primary" id="useCar">选择此车</button></div></section><section id="touch" hidden aria-label="驾驶控制"><div class="grid" id="steering"><button id="left" aria-label="左转"><svg viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></svg></button><button id="right" aria-label="右转"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button></div><div class="grid"><button id="brake"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M4 5q-6 7 0 14M20 5q6 7 0 14M12 9v3m0 3h.01"/></svg>刹车</button><button id="nitro"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13 2 4 14h7l-1 8 10-13h-8z"/></svg><span id="nitroLabel">氮气</span></button></div></section><button id="skipFinish" hidden>点按跳过</button><dialog id="career" aria-labelledby="careerTitle"><div class="careerHead"><h2 id="careerTitle">车手生涯</h2><button id="careerClose" class="icon" aria-label="关闭生涯">×</button></div><div class="licence"><div><b id="driverLevel"></b><b id="wallet"></b></div><span id="xpText"></span><span id="xpTrack"><i></i></span></div><div id="careerTabs" role="group" aria-label="生涯分类"><button>档案</button><button>成就</button><button>收藏</button></div><div id="careerList"></div><p id="careerHint" role="status"></p></dialog><dialog id="guide" aria-labelledby="guideTitle"><div class="eyebrow">DRIVER BRIEF</div><h2 id="guideTitle" tabindex="-1" autofocus>驾驶指南</h2><div id="guideBody"><section><h3>自动加速，左右转向</h3><p>首页滑动选关，点“专业”切换难度。休闲加强转向辅助，极限提升对手速度。滑动方向键换向，键盘用 ← → 或 A D 转向，↓ 或 S 刹车。</p></section><section><h3>按住入弯，松手出弯</h3><p>按住弯内方向漂移，蓝、金、紫三级逐步增强出弯冲刺。贴内线干净出弯获完美漂移，连续过弯可连击。</p></section><section><h3>氮气与超频</h3><p>发车时按氮气可完美起步。漂移、跟车和超车都能蓄能，贴身超车有额外奖励。满后再按氮气（空格或 Shift）超频 5 秒。</p></section><section><h3>天气与单圈计时</h3><p>计时跑 1 圈，统一性能，基础漂移，无超频。影子按天气保存，动态时计时固定晴朗。C 换视角，P 暂停。</p></section></div><div id="guideActions"><button class="secondary" id="guideMix" aria-haspopup="dialog">声音设置</button><button class="primary" id="understood">准备好了</button></div></dialog><dialog id="mixer" aria-labelledby="mixTitle"><div class="careerHead"><h2 id="mixTitle">声音设置</h2><button id="mixClose" class="icon" aria-label="关闭声音设置">×</button></div><div id="mixLevels"></div><footer><button class="secondary" id="mixReset">恢复默认</button><button class="secondary" id="mixMute">开启声音</button></footer></dialog><dialog id="routes" aria-labelledby="routesTitle"><div class="careerHead"><h2 id="routesTitle">无限赛道</h2><button id="routesClose" aria-label="返回选图">×</button></div><div id="routeCard"><svg viewBox="0 0 100 100" aria-hidden="true"><path id="bookPath" stroke-width="4" fill="none" stroke-linejoin="round"/><circle id="bookOrigin" r="5" fill="#fff"/></svg><div><em id="bookCode"></em><b id="bookName"></b><small id="bookSurface"></small><small id="bookLength"></small></div></div><div class="routeActions"><button id="starRoute">☆ 收藏</button><button id="copyRoute">复制地图码</button><button id="newRoute">换一张</button></div><form id="routeForm"><input id="routeInput" placeholder="输入地图码 R1-XXXXXXX" aria-label="地图码" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" maxlength="24"><button id="importRoute" type="submit">载入</button></form><p id="routeNote" role="status"></p><div id="routeLibrary"><h3 id="savedTitle"></h3><div id="savedRoutes" class="routeList"></div><h3 id="recentTitle">最近跑过</h3><div id="recentRoutes" class="routeList"></div></div></dialog><dialog id="series" aria-labelledby="cupTitle"><div id="winner" hidden><strong>CHAMPION</strong><span id="champion"></span><div id="prizeCar"></div></div><div id="board"><div><div class="cupTabs" role="group" aria-label="选择锦标赛"><button id="miniCup">迷你锦标赛<small>3 站 · 6–9 分钟</small></button><button id="worldCup">世界锦标赛<small>6 站 · 12–18 分钟</small></button></div><h2 id="cupTitle" tabindex="-1"></h2><p id="cupInfo"></p><div id="cupRoute"></div></div><table id="standings" aria-label="车手积分榜"><thead><tr><th>排名</th><th>车手</th><th>风格</th><th>本站</th><th>积分</th></tr></thead><tbody id="scores"></tbody></table><p id="cupNote"></p><div class="cupActions"><button id="cupQuit" class="secondary">返回首页</button><button id="cupRace" class="primary"></button></div></div></dialog><dialog id="panel" aria-labelledby="result"><div class="eyebrow" id="caption"></div><h2 id="result"></h2><div id="dailyStatus" role="status" hidden></div><div id="stats"></div><div id="actions"><button class="primary" id="resume">继续比赛</button><div class="panelTools" id="pauseTools" hidden><button id="pauseImmerse">横屏沉浸</button><button id="pauseMix" aria-haspopup="dialog">声音设置</button><button class="icon" id="pauseFlip" aria-label="翻转横屏方向" hidden></button></div><button class="primary" id="advance" hidden></button><button class="secondary" id="again">重新比赛</button><button class="secondary" id="exit">返回首页</button></div></dialog><dialog id="daily" aria-labelledby="dailyTitle"><div class="careerHead"><h2 id="dailyTitle">每日挑战</h2><button class="icon" id="dailyClose" aria-label="关闭每日挑战"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div><div class="dailyActions"><div id="dailyPreview" hidden><svg viewBox="0 0 100 100" aria-hidden="true"><path id="dailyRoute" fill="none" stroke="var(--cyan)" stroke-width="5" stroke-linejoin="round"/><circle id="dailyOrigin" r="6" fill="var(--lime)" stroke="#061020" stroke-width="2"/></svg><div><div id="dailyName"></div><span id="dailyCode"></span></div></div><p id="dailyMeta">正在连接…</p><button class="primary" id="dailyStart" hidden>开始挑战<svg viewBox="0 0 24 24"><path d="m5 5 7 7-7 7m7-14 7 7-7 7"/></svg></button><button class="secondary" id="dailyRetry" hidden>重试提交（0）</button><p id="dailyNote" role="status"></p></div><section class="dailyBoard" aria-label="今日排行榜"><div id="dailyMine" hidden></div><div class="dailyBoardHead"><span>名次</span><span>车手</span><span>最快圈</span></div><div id="dailyList" tabindex="0" aria-label="今日前十"></div></section></dialog><dialog id="account" aria-labelledby="accountTitle"><div class="careerHead"><h2 id="accountTitle">账号与云存档</h2><button class="icon" id="accountClose" aria-label="关闭账号面板"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div><div class="dailyActions"><p id="accountMeta" role="status">未登录 · 离线游玩不受影响</p><div id="accountLoggedOut"><label class="acField">用户名 <input id="acNewUser" maxlength="16" autocomplete="off" placeholder="1–16 位字母或数字"></label><button class="primary" id="acCreate">创建账号</button><div class="acSep">或登录已有账号</div><label class="acField">账号编号 <input id="acNo" inputmode="numeric" autocomplete="off" placeholder="如 10000"></label><label class="acField">访问码 <input id="acCode" autocomplete="off" placeholder="系统生成的访问码"></label><button class="secondary" id="acLogin">登录</button><button class="secondary" id="acRecover">用恢复码重置访问码</button></div><div id="accountLoggedIn" hidden><div class="acInfo">编号 <b id="acMyNo">—</b> · 用户名 <b id="acMyName">—</b></div><label class="acField">改用户名 <input id="acNewName" maxlength="16" autocomplete="off" placeholder="1–16 位字母或数字"></label><button class="secondary" id="acSetName">保存用户名</button><div class="acSep">手动云存档（首期不做自动合并）</div><button class="primary" id="acUpload">上传存档到云端</button><button class="secondary" id="acRestore">从云端恢复存档</button><button class="secondary" id="acExport">导出本地存档（JSON）</button><button class="secondary" id="acLogout">退出登录</button></div><p id="accountNote" role="status"></p></div></dialog><dialog id="acConfirm" aria-labelledby="acConfirmTitle"><div class="careerHead"><h2 id="acConfirmTitle">请确认</h2></div><div class="dailyActions"><p id="acConfirmText"></p><button class="primary" id="acConfirmOk">确认覆盖</button><button class="secondary" id="acConfirmCancel">取消</button></div></dialog><div id="screenTip" role="status" hidden></div><div id="notice" role="status" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden"></div></main>
+</head>
+<body>
+<main id="app" aria-label="超限环线">
+  <canvas id="scene" aria-label="夜港高架赛道"></canvas>
+  <canvas id="hud" aria-hidden="true"></canvas>
+  <div id="shade"></div>
+  <section id="home">
+    <div class="intro">
+      <div class="badge">反重力竞速 · 6 位车手</div>
+      <div class="title-logo">
+        <h1>超限<span>环线</span></h1>
+        <div class="latin">OVERDRIVE</div>
+      </div>
+      <div class="specs" id="picker" role="group" aria-label="选择赛道">
+        <button id="prev" aria-label="上一关"><svg viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></svg></button>
+        <div class="course-info" aria-live="polite" aria-atomic="true">
+          <div id="stage"></div><div id="courseName"></div><div id="distance"></div>
+        </div>
+        <button id="mapBook" aria-haspopup="dialog" aria-label="赛道详情、收藏和地图码">
+          <svg id="outline" viewBox="0 0 100 100" aria-hidden="true">
+            <path id="route" stroke="var(--accent)" stroke-width="5" fill="none" stroke-linejoin="round"/>
+            <circle id="origin" r="6" fill="#fff" stroke="#0c1726" stroke-width="2"/>
+          </svg>
+          <span id="mapLabel">地图册</span>
+        </button>
+        <button id="shuffle" aria-label="生成随机赛道" title="生成随机赛道">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3.6-1.5 5-3.5m4-5C15.4 7.5 16 6 18 6h3m-3-3 3 3-3 3"/></svg>
+          <span>随机</span>
+        </button>
+        <button id="next" aria-label="下一关"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+        <div id="steps" aria-hidden="true"></div>
+      </div>
+      <button id="weather" title="切换天气" aria-live="polite" aria-atomic="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path id="weatherIcon"/></svg>
+        <span id="weatherMode"></span><span id="forecast"></span>
+        <svg class="cycle" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a9 9 0 0 1 16-3l2 3m0-6v6h-6m6 6a9 9 0 0 1-16 3l-2-3m0 6v-6h6"/></svg>
+      </button>
+      <div class="launch">
+        <div id="distanceMode" role="group" aria-label="竞速赛程">
+          <button id="standard" aria-pressed="true">标准赛<small>2–3 分钟</small></button>
+          <button id="sprint" aria-pressed="false">短局<small>约 1 分钟</small></button>
+          <button id="cupButton" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v5c0 5-3 8-6 8s-6-3-6-8zM6 5H2c0 5 2 7 5 7m11-7h4c0 5-2 7-5 7m5 9H7m5-5v5"/></svg>锦标赛</button>
+        </div>
+        <button class="primary" id="start">开始比赛<svg viewBox="0 0 32 32"><path d="m6 8 8 8-8 8m10-16 8 8-8 8"/></svg></button>
+        <button class="secondary" id="trial" title="单人跑一圈，挑战自己的最佳影子">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 0v4m6.5 2.5L21 6M12 14l3-4"/></svg>
+          <span>单圈计时<small><span id="trialWeather"></span><span id="trialBest"></span></small></span>
+        </button>
+      </div>
+      <p class="hint">自动加速 · 弯中按住方向即可漂移</p>
+    </div>
+    <div class="foot">
+      <span><kbd>←</kbd><kbd>→</kbd> 转向 · 弯中按住漂移</span>
+      <span><kbd>↓</kbd> 刹车</span>
+      <span><kbd>空格</kbd> 氮气</span>
+      <span><kbd>C</kbd> 视角</span>
+      <span><kbd>P</kbd> 暂停</span>
+    </div>
+    <div id="pb" hidden></div>
+  </section>
+  <!-- RACE BUTTONS -->
+  <header class="top">
+    <div class="brand" id="brand">
+      <svg viewBox="0 0 52 30" fill="currentColor" aria-hidden="true"><path d="M1 27 14 3h9L10 27zm13 0L27 3l6 13 7-13h10L37 27h-8l-4-10-5 10Z"/></svg>NIGHTSHIFT
+    </div>
+    <div class="tools">
+      <button id="dailyButton" hidden aria-label="每日挑战" aria-haspopup="dialog" title="每日挑战">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="17" rx="4"/><path d="M8 2v5m8-5v5M3 9h18m-12 6 2 2 4-4"/></svg>
+        <span><span>每日</span>挑战</span>
+      </button>
+      <button id="accountButton" hidden aria-label="账号与云存档" aria-haspopup="dialog" title="账号与云存档">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span id="accountLabel">账号</span>
+      </button>
+      <button id="careerButton" aria-haspopup="dialog">生涯 <b id="levelChip">LV.1</b></button>
+      <button id="difficulty" title="切换难度" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-4m7 4V10m7 10V4" stroke-width="4"/></svg><span id="levelLabel">专业</span></button>
+      <button id="garageButton" aria-controls="garage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 3-6h12l3 6v7H3zm0 0h18M5 18v2m14-2v2M6 14h2m8 0h2"/></svg>车库</button>
+      <button class="icon" id="flipScreen" hidden aria-label="翻转横屏方向" title="翻转横屏方向"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 0 1 16-4l2 3m0-5v5h-5M21 14a9 9 0 0 1-16 4l-2-3m0 5v-5h5"/></svg></button>
+      <button class="icon" id="immerse" hidden aria-pressed="false" aria-label="横屏沉浸" title="横屏沉浸"><svg viewBox="0 0 24 24"><path class="expand" d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><path class="collapse" d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></svg></button>
+      <button class="icon" id="sound" title="开启声音" aria-label="声音" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 9v6h5l6 5V4L7 9z"/><path class="off" d="M17 10l5 5m0-5-5 5"/><path class="on" d="M16.5 8q4 4 0 8m3-11q6 7 0 14"/></svg></button>
+      <button class="icon" id="help" title="驾驶说明" aria-label="驾驶说明" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14m0 3h.01"/></svg></button>
+      <button class="icon" id="view" title="切换视角 (C)" aria-label="切换视角" hidden><svg viewBox="0 0 24 24"><path d="M3 6h3l2-3h8l2 3h3v14H3z"/><circle cx="12" cy="12.8" r="4"/></svg></button>
+      <button class="icon" id="pause" title="暂停 (P)" aria-label="暂停" hidden><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.5"/></svg></button>
+    </div>
+  </header>
+  <section id="garage" hidden aria-label="赛车车库">
+    <div id="showroom">
+      <div class="garageHead">
+        <button id="leaveGarage"><svg viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></svg>返回</button>
+        <strong>NIGHTSHIFT <em>//</em> GARAGE</strong>
+        <button id="raceNumber" hidden title="切换赛车编号"></button>
+      </div>
+      <div id="turntable" tabindex="0" role="group" aria-label="车辆预览，拖动或方向键旋转，双指或滚轮缩放"></div>
+      <div class="inspect">
+        <span>拖动旋转 · 双指或滚轮缩放</span>
+        <button id="zoomOut" aria-label="缩小">−</button>
+        <button id="resetView" aria-label="复位视角"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button>
+        <button id="zoomIn" aria-label="放大">+</button>
+      </div>
+    </div>
+    <div class="tuner">
+      <div class="vehicle">
+        <button id="prevCar" aria-label="上一辆"><svg viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></svg></button>
+        <div aria-live="polite" aria-atomic="true"><span id="modelCode" class="modelCode"></span><h2 id="modelName"></h2><div id="modelStyle"></div></div>
+        <button id="nextCar" aria-label="下一辆"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+      </div>
+      <div id="modelSteps" aria-hidden="true"></div>
+      <div id="ratings" aria-label="赛车性能"></div>
+      <div class="garageRow">车身涂装<output id="paintName"></output></div>
+      <div class="swatches" id="paintList" role="group" aria-label="车漆"></div>
+      <div class="garageRow">尾焰颜色<output id="flameName"></output></div>
+      <div class="swatches" id="flameList" role="group" aria-label="尾焰"></div>
+      <div class="garageRow">动态预览</div>
+      <div class="previews" role="group" aria-label="动态预览" id="previews">
+        <button aria-pressed="true">待机</button><button>制动</button><button>漂移</button><button>氮气</button><button>超频</button>
+      </div>
+      <button class="primary" id="useCar">选择此车</button>
+    </div>
+  </section>
+  <section id="touch" hidden aria-label="驾驶控制">
+    <div class="grid" id="steering">
+      <button id="left" aria-label="左转"><svg viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></svg></button>
+      <button id="right" aria-label="右转"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+    </div>
+    <div class="grid">
+      <button id="brake"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M4 5q-6 7 0 14M20 5q6 7 0 14M12 9v3m0 3h.01"/></svg>刹车</button>
+      <button id="nitro"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13 2 4 14h7l-1 8 10-13h-8z"/></svg><span id="nitroLabel">氮气</span></button>
+    </div>
+  </section>
+  <button id="skipFinish" hidden>点按跳过</button>
+  <dialog id="career" aria-labelledby="careerTitle">
+    <div class="careerHead"><h2 id="careerTitle">车手生涯</h2><button id="careerClose" class="icon" aria-label="关闭生涯">×</button></div>
+    <div class="licence">
+      <div><b id="driverLevel"></b><b id="wallet"></b></div>
+      <span id="xpText"></span><span id="xpTrack"><i></i></span>
+    </div>
+    <div id="careerTabs" role="group" aria-label="生涯分类">
+      <button>档案</button><button>成就</button><button>收藏</button>
+    </div>
+    <div id="careerList"></div>
+    <p id="careerHint" role="status"></p>
+  </dialog>
+  <dialog id="guide" aria-labelledby="guideTitle">
+    <div class="eyebrow">DRIVER BRIEF</div><h2 id="guideTitle" tabindex="-1" autofocus>驾驶指南</h2>
+    <div id="guideBody">
+    <section>
+      <h3>自动加速，左右转向</h3>
+      <p>首页滑动选关，点“专业”切换难度。休闲加强转向辅助，极限提升对手速度。滑动方向键换向，键盘用 ← → 或 A D 转向，↓ 或 S 刹车。</p>
+    </section>
+    <section>
+      <h3>按住入弯，松手出弯</h3>
+      <p>按住弯内方向漂移，蓝、金、紫三级逐步增强出弯冲刺。贴内线干净出弯获完美漂移，连续过弯可连击。</p>
+    </section>
+    <section>
+      <h3>氮气与超频</h3>
+      <p>发车时按氮气可完美起步。漂移、跟车和超车都能蓄能，贴身超车有额外奖励。满后再按氮气（空格或 Shift）超频 5 秒。</p>
+    </section>
+    <section>
+      <h3>天气与单圈计时</h3>
+      <p>计时跑 1 圈，统一性能，基础漂移，无超频。影子按天气保存，动态时计时固定晴朗。C 换视角，P 暂停。</p>
+    </section>
+    </div>
+    <div id="guideActions">
+      <button class="secondary" id="guideMix" aria-haspopup="dialog">声音设置</button>
+      <button class="primary" id="understood">准备好了</button>
+    </div>
+  </dialog>
+  <dialog id="mixer" aria-labelledby="mixTitle">
+    <div class="careerHead"><h2 id="mixTitle">声音设置</h2><button id="mixClose" class="icon" aria-label="关闭声音设置">×</button></div>
+    <div id="mixLevels"></div>
+    <footer>
+      <button class="secondary" id="mixReset">恢复默认</button>
+      <button class="secondary" id="mixMute">开启声音</button>
+    </footer>
+  </dialog>
+  <dialog id="routes" aria-labelledby="routesTitle">
+    <div class="careerHead"><h2 id="routesTitle">无限赛道</h2><button id="routesClose" aria-label="返回选图">×</button></div>
+    <div id="routeCard">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path id="bookPath" stroke-width="4" fill="none" stroke-linejoin="round"/><circle id="bookOrigin" r="5" fill="#fff"/></svg>
+      <div><em id="bookCode"></em><b id="bookName"></b><small id="bookSurface"></small><small id="bookLength"></small></div>
+    </div>
+    <div class="routeActions">
+      <button id="starRoute">☆ 收藏</button><button id="copyRoute">复制地图码</button><button id="newRoute">换一张</button>
+    </div>
+    <form id="routeForm">
+      <input id="routeInput" placeholder="输入地图码 R1-XXXXXXX" aria-label="地图码" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" maxlength="24">
+      <button id="importRoute" type="submit">载入</button>
+    </form>
+    <p id="routeNote" role="status"></p>
+    <div id="routeLibrary">
+      <h3 id="savedTitle"></h3><div id="savedRoutes" class="routeList"></div>
+      <h3 id="recentTitle">最近跑过</h3><div id="recentRoutes" class="routeList"></div>
+    </div>
+  </dialog>
+  <dialog id="series" aria-labelledby="cupTitle">
+    <div id="winner" hidden>
+      <strong>CHAMPION</strong><span id="champion"></span><div id="prizeCar"></div>
+    </div>
+    <div id="board">
+      <div>
+        <div class="cupTabs" role="group" aria-label="选择锦标赛">
+          <button id="miniCup">迷你锦标赛<small>3 站 · 6–9 分钟</small></button>
+          <button id="worldCup">世界锦标赛<small>6 站 · 12–18 分钟</small></button>
+        </div>
+        <h2 id="cupTitle" tabindex="-1"></h2><p id="cupInfo"></p>
+        <div id="cupRoute"></div>
+      </div>
+      <table id="standings" aria-label="车手积分榜">
+        <thead><tr><th>排名</th><th>车手</th><th>风格</th><th>本站</th><th>积分</th></tr></thead>
+        <tbody id="scores"></tbody>
+      </table>
+      <p id="cupNote"></p>
+      <div class="cupActions">
+        <button id="cupQuit" class="secondary">返回首页</button>
+        <button id="cupRace" class="primary"></button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="panel" aria-labelledby="result">
+    <div class="eyebrow" id="caption"></div><h2 id="result"></h2>
+    <div id="dailyStatus" role="status" hidden></div>
+    <div id="stats"></div>
+    <div id="actions">
+      <button class="primary" id="resume">继续比赛</button>
+      <div class="panelTools" id="pauseTools" hidden>
+        <button id="pauseImmerse">横屏沉浸</button>
+        <button id="pauseMix" aria-haspopup="dialog">声音设置</button>
+        <button class="icon" id="pauseFlip" aria-label="翻转横屏方向" hidden></button>
+      </div>
+      <button class="primary" id="advance" hidden></button>
+      <button class="secondary" id="again">重新比赛</button>
+      <button class="secondary" id="exit">返回首页</button>
+    </div>
+  </dialog>
+  <dialog id="daily" aria-labelledby="dailyTitle">
+    <div class="careerHead">
+      <h2 id="dailyTitle">每日挑战</h2>
+      <button class="icon" id="dailyClose" aria-label="关闭每日挑战"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="dailyActions">
+      <div id="dailyPreview" hidden>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><path id="dailyRoute" fill="none" stroke="var(--cyan)" stroke-width="5" stroke-linejoin="round"/><circle id="dailyOrigin" r="6" fill="var(--lime)" stroke="#061020" stroke-width="2"/></svg>
+        <div><div id="dailyName"></div><span id="dailyCode"></span></div>
+      </div>
+      <p id="dailyMeta">正在连接…</p>
+      <button class="primary" id="dailyStart" hidden>开始挑战<svg viewBox="0 0 24 24"><path d="m5 5 7 7-7 7m7-14 7 7-7 7"/></svg></button>
+      <button class="secondary" id="dailyRetry" hidden>重试提交（0）</button>
+      <p id="dailyNote" role="status"></p>
+    </div>
+    <section class="dailyBoard" aria-label="今日排行榜">
+      <div id="dailyMine" hidden></div>
+      <div class="dailyBoardHead"><span>名次</span><span>车手</span><span>最快圈</span></div>
+      <div id="dailyList" tabindex="0" aria-label="今日前十"></div>
+    </section>
+  </dialog>
+  <dialog id="account" aria-labelledby="accountTitle">
+    <div class="careerHead">
+      <h2 id="accountTitle">账号与云存档</h2>
+      <button class="icon" id="accountClose" aria-label="关闭账号面板"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="dailyActions">
+      <p id="accountMeta" role="status">未登录 · 离线游玩不受影响</p>
+      <div id="accountLoggedOut">
+        <label class="acField">用户名 <input id="acNewUser" maxlength="16" autocomplete="off" placeholder="1–16 位字母或数字"></label>
+        <button class="primary" id="acCreate">创建账号</button>
+        <div class="acSep">或登录已有账号</div>
+        <label class="acField">登录方式
+          <select id="acLoginType" aria-label="登录方式">
+            <option value="ACCOUNT_NO">用户编号</option>
+            <option value="USERNAME">用户名</option>
+          </select>
+        </label>
+        <label class="acField" id="acIdentityLabel">用户编号 <input id="acIdentity" autocomplete="off" inputmode="numeric" placeholder="如 10000"></label>
+        <label class="acField">密码 / 访问码 <input id="acCode" autocomplete="off" placeholder="6 位密码或原有访问码"></label>
+        <button class="secondary" id="acLogin">登录</button>
+        <button class="secondary" id="acRecover">用恢复码重置密码</button>
+      </div>
+      <div id="accountLoggedIn" hidden>
+        <div class="acInfo">编号 <b id="acMyNo">—</b> · 用户名 <b id="acMyName">—</b></div>
+        <label class="acField">改用户名 <input id="acNewName" maxlength="16" autocomplete="off" placeholder="1–16 位字母或数字"></label>
+        <button class="secondary" id="acSetName">保存用户名</button>
+        <div class="acSep">手动云存档（首期不做自动合并）</div>
+        <button class="primary" id="acUpload">上传存档到云端</button>
+        <button class="secondary" id="acRestore">从云端恢复存档</button>
+        <button class="secondary" id="acExport">导出本地存档（JSON）</button>
+        <button class="secondary" id="acLogout">退出登录</button>
+      </div>
+      <p id="accountNote" role="status"></p>
+    </div>
+  </dialog>
+  <dialog id="acConfirm" aria-labelledby="acConfirmTitle">
+    <div class="careerHead"><h2 id="acConfirmTitle">请确认</h2></div>
+    <div class="dailyActions">
+      <p id="acConfirmText"></p>
+      <button class="primary" id="acConfirmOk">确认覆盖</button>
+      <button class="secondary" id="acConfirmCancel">取消</button>
+    </div>
+  </dialog>
+  <div id="screenTip" role="status" hidden></div>
+  <div id="notice" role="status" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden"></div>
+</main>
 <script>
 (()=>{
 'use strict';
@@ -5314,7 +5621,7 @@ function showCredentialOnce(title,obj){
   // 明文凭证仅在本次会话展示一次，不写入任何持久化存储、URL 或控制台。
   const lines=[title,'请立即复制保存，关闭后不再显示：',''];
   if(obj.account_no!=null)lines.push('账号编号：'+obj.account_no);
-  if(obj.access_code)lines.push('访问码：'+obj.access_code);
+  if(obj.access_code)lines.push('登录密码（6 位）：'+obj.access_code);
   if(obj.recovery_code)lines.push('恢复码：'+obj.recovery_code);
   note(lines.join('\n'));
 }
@@ -5338,26 +5645,43 @@ function bind(){
       $('acNewUser').value='';
     }catch(e){note('创建失败：'+errText(e))}
   };
+  // 登录方式切换：编号用数字键盘、用户名用文本；纯数字用户名必须由方式选择区分。
+  $('acLoginType').onchange=()=>{
+    const byNo=$('acLoginType').value==='ACCOUNT_NO';
+    $('acIdentityLabel').firstChild.textContent=byNo?'用户编号 ':'用户名 ';
+    $('acIdentity').inputMode=byNo?'numeric':'text';
+    $('acIdentity').placeholder=byNo?'如 10000':'1–16 位字母或数字';
+    $('acIdentity').value='';
+  };
   $('acLogin').onclick=async()=>{
-    const no=parseInt(($('acNo').value||'').trim(),10),code=($('acCode').value||'').trim();
-    if(!Number.isInteger(no)||!code){note('请输入账号编号和访问码。');return}
+    const type=$('acLoginType').value, ident=($('acIdentity').value||'').trim(), code=($('acCode').value||'').trim();
+    if(!ident||!code){note('请输入登录标识和密码 / 访问码。');return}
+    if(type==='ACCOUNT_NO'&&!/^[0-9]+$/.test(ident)){note('用户编号只能输入数字；纯数字用户名请切换为“用户名”方式。');return}
     note('正在登录…');
     try{
-      const r=await rpc('account_login',{p_account_no:no,p_access_code:code});
-      if(r.status!=='OK'){note(r.status==='LOGIN_BLOCKED'?'尝试次数过多，请稍后再试。':'编号或访问码不正确。');return}
+      const r=await rpc('account_login_identity',{p_login_type:type,p_identifier:ident,p_access_code:code});
+      if(r.status!=='OK'){
+        note(r.status==='LOGIN_BLOCKED'?'尝试次数过多，请稍后再试。'
+          :r.status==='AMBIGUOUS_USERNAME'?'该用户名对应多个账号，请改用“用户编号”登录。'
+          :r.status==='INVALID_IDENTIFIER'?'登录标识格式不正确。'
+          :'密码 / 访问码或登录标识不正确。');
+        return;
+      }
       saveSession({token:r.token,expires_at:r.expires_at});
-      saveProfile({account_no:no,username:r.username});
+      saveProfile({account_no:r.account_no,username:r.username});
       $('acCode').value='';render();note('登录成功。');
     }catch(e){note('登录失败：'+errText(e))}
   };
   $('acRecover').onclick=async()=>{
-    const no=parseInt(($('acNo').value||'').trim(),10),rec=($('acCode').value||'').trim();
-    if(!Number.isInteger(no)||!rec){note('请输入账号编号和作为恢复码的值。');return}
-    if(!await confirmOverride('用恢复码重置后，旧访问码与所有旧会话将立即失效。确认继续？'))return;
+    // 恢复码重置仍按编号定位；若当前选择为用户名，提示改用编号（保持服务端接口不变）。
+    if($('acLoginType').value!=='ACCOUNT_NO'){note('恢复码重置需使用用户编号，请切换登录方式后填写编号与恢复码。');return}
+    const no=parseInt(($('acIdentity').value||'').trim(),10),rec=($('acCode').value||'').trim();
+    if(!Number.isInteger(no)||!rec){note('请输入用户编号和恢复码。');return}
+    if(!await confirmOverride('用恢复码重置后，旧密码 / 访问码与所有旧会话将立即失效。确认继续？'))return;
     note('正在重置…');
     try{
       const r=await rpc('recovery_reset',{p_account_no:no,p_recovery_code:rec});
-      showCredentialOnce('已重置，旧访问码与会话已失效',r);
+      showCredentialOnce('已重置，旧密码 / 访问码与会话已失效',r);
       $('acCode').value='';clearSession();render();
     }catch(e){note('重置失败：'+errText(e))}
   };
@@ -5433,4 +5757,5 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 else waitForSdk(init);
 })();
 </script>
-</body></html>
+</body>
+</html>

@@ -87,7 +87,8 @@ window.WorkBuddyCloud={createWorkBuddyCloud:()=>({
       admin_account_lookup: { status: 'OK', account_no: 10000, username: 'AdminA0002', created_at: '2026-12-18T00:00:00Z', updated_at: '2026-12-18T01:00:00Z' },
       admin_account_create: { status: 'OK', account_no: 10001, access_code: 'A'.repeat(43), recovery_code: 'B'.repeat(43) },
       admin_account_set_username: { status: 'OK', account_no: 10000, username: 'Renamed01' },
-      admin_account_reset_access: { status: 'OK', account_no: 10000, access_code: 'C'.repeat(43), recovery_code: 'D'.repeat(43) }
+      admin_account_reset_access: { status: 'OK', account_no: 10000, access_code: 'C'.repeat(43), recovery_code: 'D'.repeat(43) },
+      admin_account_set_password: { status: 'OK', account_no: 10000, username: 'Renamed01' }
     };
     await openPage({ session: { user: { id: 'uid-admin-001' } }, responses: adminResponses });
     await page.waitForFunction(() => !document.getElementById('adminPanel').hidden);
@@ -107,8 +108,8 @@ window.WorkBuddyCloud={createWorkBuddyCloud:()=>({
     await page.fill('#adminCreateName', 'AdminA0001'); await page.click('#adminCreateBtn');
     await page.waitForFunction(() => (document.getElementById('adminCreated').textContent || '').includes('恢复码：'));
     const createdText = await txt('adminCreated');
-    check('创建成功后一次性展示访问码与恢复码',
-      /访问码：[A-Za-z0-9_-]{43}/.test(createdText) && /恢复码：[A-Za-z0-9_-]{43}/.test(createdText));
+    check('创建成功后一次性展示登录密码与恢复码',
+      /登录密码（6 位）：[A-Za-z0-9_-]{43}/.test(createdText) && /恢复码：[A-Za-z0-9_-]{43}/.test(createdText));
 
     await page.click('#subBtnRename');
     await page.fill('#renameNo', '10000'); await page.fill('#renameName', 'Renamed01'); await page.click('#adminRenameBtn');
@@ -121,6 +122,15 @@ window.WorkBuddyCloud={createWorkBuddyCloud:()=>({
     await page.fill('#resetTargetNo', '10000'); await page.fill('#resetExpectedName', 'Renamed01'); await page.click('#adminResetBtn');
     await page.waitForFunction(() => (document.getElementById('adminResetResult').textContent || '').includes('恢复码：'));
     check('重置经确认后展示新凭证并提示旧会话失效', (await txt('adminResetResult')).includes('旧会话已失效'));
+
+    await page.click('#subBtnSetPassword');
+    await page.fill('#setPasswordNo', '10000'); await page.fill('#setPasswordValue', 'Ab3xY7'); await page.click('#adminSetPasswordBtn');
+    await page.waitForFunction(() => (document.getElementById('adminSetPasswordStatus').textContent || '').includes('密码已设置'));
+    calls = await page.evaluate(() => window.__calls);
+    check('管理员设置密码走服务端 RPC（编号 + 6 位密码）',
+      calls.some(c => c.name === 'admin_account_set_password' && c.params.p_account_no === 10000 && c.params.p_new_password === 'Ab3xY7'));
+    check('设置密码成功后提示旧会话失效且不回显密码',
+      (await txt('adminSetPasswordStatus')).includes('旧会话已失效') && !(await txt('adminSetPasswordStatus')).includes('Ab3xY7'));
 
     const hygiene = await page.evaluate(() => ({ url: location.href, storage: JSON.stringify(localStorage) }));
     const secrets = [...createdText.matchAll(/[A-Za-z0-9_-]{43}/g)].map(m => m[0]);
@@ -175,7 +185,7 @@ window.WorkBuddyCloud={createWorkBuddyCloud:()=>({
     // 9) 玩家自助：凭证要求不变，操作仍走原有 RPC
     await openPage({ responses: {
       account_create: { status: 'OK', account_no: 10010, access_code: 'E'.repeat(43), recovery_code: 'F'.repeat(43) },
-      account_login: { status: 'OK', token: 't'.repeat(43), username: 'SelfA0001' },
+      account_login_identity: { status: 'OK', token: 't'.repeat(43), username: 'SelfA0001', account_no: 10010 },
       account_set_username: { status: 'OK' },
       session_revoke: { status: 'OK' },
       recovery_reset: { status: 'OK', account_no: 10010, access_code: 'G'.repeat(43), recovery_code: 'H'.repeat(43) }
@@ -184,15 +194,26 @@ window.WorkBuddyCloud={createWorkBuddyCloud:()=>({
     await page.click('#selfBtnCreate');
     await page.fill('#selfCreateName', 'SelfA0001'); await page.click('#selfCreateBtn');
     await page.waitForFunction(() => (document.getElementById('selfCreated').textContent || '').includes('恢复码：'));
-    check('玩家创建账号展示访问码与恢复码', /恢复码：[A-Za-z0-9_-]{43}/.test(await txt('selfCreated')));
+    check('玩家创建账号展示登录密码与恢复码', /恢复码：[A-Za-z0-9_-]{43}/.test(await txt('selfCreated')));
     await page.click('#selfBtnRename');
-    await page.fill('#selfAccountNo', '10010'); await page.fill('#selfAccessCode', 'E'.repeat(43)); await page.click('#selfLoginBtn');
+    await page.fill('#selfIdentity', '10010'); await page.fill('#selfAccessCode', 'E'.repeat(43)); await page.click('#selfLoginBtn');
     await page.waitForFunction(() => (document.getElementById('selfLoginStatus').textContent || '').includes('已登录账号'));
-    check('玩家登录仍要求账号编号+访问码并显示改名表单', await visible('selfLoggedIn') && await visible('selfRenameBtn'));
+    check('玩家编号登录走双方式RPC并显示改名表单', await visible('selfLoggedIn') && await visible('selfRenameBtn'));
+    calls = await page.evaluate(() => window.__calls);
+    check('编号登录传 ACCOUNT_NO 与登录标识',
+      calls.some(c => c.name === 'account_login_identity' && c.params.p_login_type === 'ACCOUNT_NO' && c.params.p_identifier === '10010'));
+    // 用户名方式登录
+    await page.click('#selfLogout');
+    await page.selectOption('#selfLoginType', 'USERNAME');
+    await page.fill('#selfIdentity', 'SelfA0001'); await page.fill('#selfAccessCode', 'E'.repeat(43)); await page.click('#selfLoginBtn');
+    await page.waitForFunction(() => (document.getElementById('selfLoginStatus').textContent || '').includes('已登录账号'));
+    calls = await page.evaluate(() => window.__calls);
+    check('用户名登录传 USERNAME 与用户名标识',
+      calls.some(c => c.name === 'account_login_identity' && c.params.p_login_type === 'USERNAME' && c.params.p_identifier === 'SelfA0001'));
     await page.fill('#selfNewName', 'SelfA0002'); await page.click('#selfRenameBtn');
     await page.waitForFunction(() => (document.getElementById('selfNameStatus').textContent || '').includes('已修改'));
     calls = await page.evaluate(() => window.__calls);
-    check('玩家改名 token 来自编号+访问码登录，参数未变',
+    check('玩家改名 token 来自登录，参数未变',
       calls.some(c => c.name === 'account_set_username' && c.params.p_token === 't'.repeat(43)));
     await page.click('#selfBtnReset');
     await page.fill('#selfResetNo', '10010'); await page.fill('#selfRecoveryCode', 'F'.repeat(43)); await page.click('#selfResetBtn');

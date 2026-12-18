@@ -22,7 +22,7 @@ const ADMIN_OK = {
   admin_probe: { status: 'OK', uid: 'uid-admin' },
   admin_account_lookup: { status: 'OK', account_no: 10000, username: '1', created_at: '2026-01-01', updated_at: '2026-01-01' }
 };
-const SUBMIT = { Lookup: 'adminLookupBtn', Create: 'adminCreateBtn', Rename: 'adminRenameBtn', Reset: 'adminResetBtn' };
+const SUBMIT = { Lookup: 'adminLookupBtn', Create: 'adminCreateBtn', Rename: 'adminRenameBtn', Reset: 'adminResetBtn', SetPassword: 'adminSetPasswordBtn' };
 
 (async () => {
   let pass = 0, total = 0;
@@ -43,7 +43,7 @@ const SUBMIT = { Lookup: 'adminLookupBtn', Create: 'adminCreateBtn', Rename: 'ad
       ck(`[${vp.name}] 无横向溢出`, geo.scrollW <= geo.clientW + 1, `scrollW=${geo.scrollW} clientW=${geo.clientW}`);
 
       let reach = true, detail = '', minTouch = true, rendered = true;
-      for (const tab of ['Lookup', 'Create', 'Rename', 'Reset']) {
+      for (const tab of ['Lookup', 'Create', 'Rename', 'Reset', 'SetPassword']) {
         await page.click('#subBtn' + tab);
         const id = SUBMIT[tab];
         try {
@@ -54,9 +54,9 @@ const SUBMIT = { Lookup: 'adminLookupBtn', Create: 'adminCreateBtn', Rename: 'ad
           if (!box || box.width <= 0) rendered = false;
         } catch (e) { reach = false; detail += id + '异常;'; }
       }
-      ck(`[${vp.name}] 四个管理操作按钮均已渲染`, rendered, detail);
+      ck(`[${vp.name}] 五个管理操作按钮均已渲染`, rendered, detail);
       ck(`[${vp.name}] 管理按钮触摸高度≥44px`, minTouch, detail);
-      ck(`[${vp.name}] 四个按钮均可滚动到达`, reach, detail);
+      ck(`[${vp.name}] 五个按钮均可滚动到达`, reach, detail);
 
       await page.click('#tabSelfBtn');
       await page.click('#selfBtnCreate');

@@ -26,7 +26,7 @@
     .btn.secondary{background:#2b394c;color:#dce6f5}.btn.small{min-height:44px;padding:6px 12px;font-size:.85rem;margin-top:0}
     .btn.primary{width:100%;font-size:1rem}.btn:disabled{opacity:.5;cursor:wait}
     label{display:block;margin:10px 0 4px;color:var(--mut);font-size:.85rem}
-    input{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card2);color:inherit;font:inherit}
+    input,select{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card2);color:inherit;font:inherit}
     .cred{margin-top:10px;padding:12px;background:var(--card2);border:1px solid var(--line);border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem;color:#dce6f5}
     .uidline{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 10px}
     code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--card2);padding:2px 6px;border-radius:5px;overflow-wrap:anywhere}
@@ -75,7 +75,7 @@
         hide(panelPrefix+k,i!==0);
       });
     };
-    subtabs('subBtn','subPanel',['Lookup','Create','Rename','Reset']);
+    subtabs('subBtn','subPanel',['Lookup','Create','Rename','Reset','SetPassword']);
     subtabs('selfBtn','selfPanel',['Create','Rename','Reset']);
 
     // 与游戏页保持同一应用配置；publishableKey 不携带任何管理权限。
@@ -106,7 +106,7 @@
     const showCredentials=(id,r,prefix)=>{
       if(!r||!r.access_code||!r.recovery_code) throw new Error('未收到有效凭证，请检查账号状态。');
       hide(id,false);
-      show(id,(r.account_no?'账号编号：'+r.account_no+'\n':'')+'访问码：'+r.access_code+'\n恢复码：'+r.recovery_code+'\n\n请立即保存。离开或刷新页面后无法再次显示。'+prefix);
+      show(id,(r.account_no?'账号编号：'+r.account_no+'\n':'')+'登录密码（6 位）：'+r.access_code+'\n恢复码：'+r.recovery_code+'\n\n请立即保存。离开或刷新页面后无法再次显示。'+prefix);
     };
     const statusOf=r=>r&&r.status;
     const maskUid=uid=>uid&&uid.length>8?uid.slice(0,4)+'…'+uid.slice(-4):uid;
@@ -232,6 +232,25 @@
       show('adminResetStatus','重置完成，新凭证仅显示一次。'); $('adminReset').reset();
     })};
 
+    // 管理员按编号直接设置 6 位新密码：服务端 allowlist 授权；成功后撤销该账号全部旧会话。
+    const passwordOk=s=>/^[A-Za-z0-9]{6}$/.test(s);
+    $('adminSetPassword').onsubmit=e=>{e.preventDefault();run($('adminSetPasswordBtn'),'adminSetPasswordStatus',async()=>{
+      const no=number($('setPasswordNo').value.trim()), pwd=$('setPasswordValue').value.trim();
+      if(!no) throw new Error('请输入有效的账号编号。');
+      if(!passwordOk(pwd)) throw new Error('新密码须为 6 位 ASCII 字母或数字（大小写敏感）。');
+      if(!confirm('即将把账号 '+no+' 的登录密码设置为新值。\n该账号全部旧会话将立即失效，用户名与云存档保留。确定继续？')){
+        show('adminSetPasswordStatus','已取消。'); return;
+      }
+      const r=await rpc('admin_account_set_password',{p_account_no:no,p_new_password:pwd});
+      const s=statusOf(r);
+      if(s==='FORBIDDEN') denied();
+      if(s==='NOT_FOUND') throw new Error('未找到该账号。');
+      if(s==='INVALID_PASSWORD') throw new Error('新密码格式不合法（须 6 位字母或数字）。');
+      if(s!=='OK') throw new Error('设置失败：'+s);
+      show('adminSetPasswordStatus','账号 '+no+'（'+(r.username||'')+'）密码已设置，旧会话已失效。');
+      $('adminSetPassword').reset();
+    })};
+
     // ---------- 玩家自助流程（保留；凭证要求不变、不依赖管理员身份） ----------
     $('selfCreate').onsubmit=e=>{e.preventDefault();run($('selfCreateBtn'),'selfCreateStatus',async()=>{
       const username=$('selfCreateName').value.trim(); if(!nameOk(username)) throw new Error('用户名须为 1–16 位 ASCII 字母或数字。');
@@ -241,13 +260,26 @@
     })};
 
     let selfSession=null;
+    // 登录方式切换：编号用数字键盘、用户名用文本，避免纯数字用户名与编号歧义。
+    $('selfLoginType').onchange=()=>{
+      const byNo=$('selfLoginType').value==='ACCOUNT_NO';
+      $('selfIdentityLabel').firstChild.textContent=byNo?'用户编号 ':'用户名 ';
+      $('selfIdentity').inputMode=byNo?'numeric':'text';
+      $('selfIdentity').placeholder=byNo?'如 10000':'1–16 位字母或数字';
+      $('selfIdentity').value='';
+    };
     $('selfLogin').onsubmit=e=>{e.preventDefault();run($('selfLoginBtn'),'selfLoginStatus',async()=>{
-      const no=number($('selfAccountNo').value.trim()), code=$('selfAccessCode').value.trim();
-      if(!no||!code) throw new Error('请输入有效的账号编号和访问码。');
-      const r=await rpc('account_login',{p_account_no:no,p_access_code:code});
-      if(!r||r.status!=='OK') throw new Error(r&&r.status==='LOGIN_BLOCKED'?'尝试次数过多，请稍后再试。':'账号编号或访问码不正确。');
-      selfSession={token:r.token,no}; $('selfAccessCode').value='';
-      hide('selfLoggedIn',false); show('selfLoginStatus','已登录账号 '+no+' · '+r.username); $('selfNewName').value=r.username||'';
+      const type=$('selfLoginType').value, ident=$('selfIdentity').value.trim(), code=$('selfAccessCode').value.trim();
+      if(!ident||!code) throw new Error('请输入登录标识和密码 / 访问码。');
+      if(type==='ACCOUNT_NO'&&!/^[0-9]+$/.test(ident)) throw new Error('用户编号只能输入数字；纯数字用户名请切换为“用户名”方式。');
+      const r=await rpc('account_login_identity',{p_login_type:type,p_identifier:ident,p_access_code:code});
+      if(!r||r.status!=='OK'){
+        throw new Error(r&&r.status==='LOGIN_BLOCKED'?'尝试次数过多，请稍后再试。'
+          :r&&r.status==='AMBIGUOUS_USERNAME'?'该用户名对应多个账号，请改用“用户编号”登录。'
+          :'密码 / 访问码或登录标识不正确。');
+      }
+      selfSession={token:r.token,no:r.account_no}; $('selfAccessCode').value='';
+      hide('selfLoggedIn',false); show('selfLoginStatus','已登录账号 '+r.account_no+' · '+r.username); $('selfNewName').value=r.username||'';
     })};
     $('selfRename').onsubmit=e=>{e.preventDefault();run($('selfRenameBtn'),'selfNameStatus',async()=>{
       const n=$('selfNewName').value.trim(); if(!selfSession) throw new Error('请先登录。');
@@ -333,7 +365,8 @@
         <button class="tab" id="subBtnLookup" role="tab">查询</button>
         <button class="tab" id="subBtnCreate" role="tab">创建</button>
         <button class="tab" id="subBtnRename" role="tab">改名</button>
-        <button class="tab" id="subBtnReset" role="tab">重置访问码</button>
+        <button class="tab" id="subBtnReset" role="tab">重置凭证</button>
+        <button class="tab" id="subBtnSetPassword" role="tab">设置密码</button>
       </div>
       <section class="card" id="subPanelLookup" role="tabpanel">
         <h3>账号查询</h3><p class="muted hint">仅显示编号、用户名与时间；不显示凭证或哈希。</p>
@@ -351,9 +384,14 @@
         <p id="adminRenameStatus" class="status" role="status"></p>
       </section>
       <section class="card" id="subPanelReset" role="tabpanel" hidden>
-        <h3>重置访问码</h3><p class="muted hint">须输入当前用户名作二次确认；重置会撤销全部旧会话与旧凭证。</p>
-        <form class="form" id="adminReset"><label for="resetTargetNo">账号编号</label><input id="resetTargetNo" inputmode="numeric" autocomplete="off" required><label for="resetExpectedName">当前用户名</label><input id="resetExpectedName" maxlength="16" autocomplete="off" required><button class="btn" id="adminResetBtn">重置访问码</button></form>
+        <h3>重置凭证</h3><p class="muted hint">须输入当前用户名作二次确认；重置会生成新密码与新恢复码，并撤销全部旧会话与旧凭证。</p>
+        <form class="form" id="adminReset"><label for="resetTargetNo">账号编号</label><input id="resetTargetNo" inputmode="numeric" autocomplete="off" required><label for="resetExpectedName">当前用户名</label><input id="resetExpectedName" maxlength="16" autocomplete="off" required><button class="btn" id="adminResetBtn">重置凭证</button></form>
         <p id="adminResetStatus" class="status" role="status"></p><div id="adminResetResult" class="cred" hidden></div>
+      </section>
+      <section class="card" id="subPanelSetPassword" role="tabpanel" hidden>
+        <h3>设置 6 位登录密码</h3><p class="muted hint">管理员按编号直接设置新密码（6 位 ASCII 字母或数字，大小写敏感）。成功后该账号全部旧会话立即失效，用户名与云存档保留；不显示也不记录旧密码。</p>
+        <form class="form" id="adminSetPassword"><label for="setPasswordNo">账号编号</label><input id="setPasswordNo" inputmode="numeric" autocomplete="off" required><label for="setPasswordValue">新密码（6 位）</label><input id="setPasswordValue" maxlength="6" autocomplete="off" placeholder="如 A1b2C3" required><button class="btn" id="adminSetPasswordBtn">设置密码</button></form>
+        <p id="adminSetPasswordStatus" class="status" role="status"></p>
       </section>
     </div>
   </section>
@@ -370,8 +408,13 @@
       <p id="selfCreateStatus" class="status" role="status"></p><div id="selfCreated" class="cred" hidden></div>
     </section>
     <section class="card" id="selfPanelRename" role="tabpanel" hidden>
-      <h3>登录并修改用户名</h3><p class="muted hint">使用账号编号与访问码登录，凭证不写入 URL 或本地存储。</p>
-      <form class="form" id="selfLogin"><label for="selfAccountNo">账号编号</label><input id="selfAccountNo" inputmode="numeric" autocomplete="off" required><label for="selfAccessCode">访问码</label><input id="selfAccessCode" type="password" autocomplete="off" required><button class="btn" id="selfLoginBtn">登录</button></form>
+      <h3>登录并修改用户名</h3><p class="muted hint">可用用户编号或用户名登录；纯数字用户名请切换为“用户名”方式。凭证不写入 URL 或本地存储。</p>
+      <form class="form" id="selfLogin">
+        <label for="selfLoginType">登录方式</label>
+        <select id="selfLoginType"><option value="ACCOUNT_NO">用户编号</option><option value="USERNAME">用户名</option></select>
+        <label for="selfIdentity" id="selfIdentityLabel">用户编号 </label><input id="selfIdentity" inputmode="numeric" autocomplete="off" placeholder="如 10000" required>
+        <label for="selfAccessCode">密码 / 访问码</label><input id="selfAccessCode" type="password" autocomplete="off" required><button class="btn" id="selfLoginBtn">登录</button>
+      </form>
       <p id="selfLoginStatus" class="status" role="status"></p>
       <div id="selfLoggedIn" hidden><form class="form" id="selfRename"><label for="selfNewName">新用户名</label><input id="selfNewName" maxlength="16" autocomplete="off" required><button class="btn" id="selfRenameBtn">保存用户名</button></form><p id="selfNameStatus" class="status" role="status"></p><button class="btn secondary" id="selfLogout" type="button">退出登录</button></div>
     </section>

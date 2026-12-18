@@ -620,8 +620,8 @@ dialog:not(.award){max-width:calc(100cqw - 2 * max(6px,var(--left),var(--right))
 #account button,#acConfirm button{margin:0;min-height:44px}
 #accountClose{flex:0 0 44px;width:44px;min-width:44px}
 .acField{display:grid;gap:4px;font-size:12px;color:#b2d4ff;letter-spacing:.02em}
-.acField input{width:100%;box-sizing:border-box;padding:10px 12px;min-height:44px;border-radius:9px;border:1px solid #62edff45;background:#0b1526;color:#fff;font:15px Arial;outline:none}
-.acField input:focus{border-color:var(--cyan)}
+.acField input,.acField select{width:100%;box-sizing:border-box;padding:10px 12px;min-height:44px;border-radius:9px;border:1px solid #62edff45;background:#0b1526;color:#fff;font:15px Arial;outline:none}
+.acField input:focus,.acField select:focus{border-color:var(--cyan)}
 .acSep{margin:6px 0 2px;padding-top:10px;border-top:1px solid #b2d4ff2c;font-size:11px;letter-spacing:.12em;color:#7fa8d8;text-transform:uppercase}
 .acInfo{font-size:14px;color:#dcecff}
 .acInfo b{color:var(--lime)}
@@ -929,10 +929,16 @@ dialog:not(.award){max-width:calc(100cqw - 2 * max(6px,var(--left),var(--right))
         <label class="acField">用户名 <input id="acNewUser" maxlength="16" autocomplete="off" placeholder="1–16 位字母或数字"></label>
         <button class="primary" id="acCreate">创建账号</button>
         <div class="acSep">或登录已有账号</div>
-        <label class="acField">账号编号 <input id="acNo" inputmode="numeric" autocomplete="off" placeholder="如 10000"></label>
-        <label class="acField">访问码 <input id="acCode" autocomplete="off" placeholder="系统生成的访问码"></label>
+        <label class="acField">登录方式
+          <select id="acLoginType" aria-label="登录方式">
+            <option value="ACCOUNT_NO">用户编号</option>
+            <option value="USERNAME">用户名</option>
+          </select>
+        </label>
+        <label class="acField" id="acIdentityLabel">用户编号 <input id="acIdentity" autocomplete="off" inputmode="numeric" placeholder="如 10000"></label>
+        <label class="acField">密码 / 访问码 <input id="acCode" autocomplete="off" placeholder="6 位密码或原有访问码"></label>
         <button class="secondary" id="acLogin">登录</button>
-        <button class="secondary" id="acRecover">用恢复码重置访问码</button>
+        <button class="secondary" id="acRecover">用恢复码重置密码</button>
       </div>
       <div id="accountLoggedIn" hidden>
         <div class="acInfo">编号 <b id="acMyNo">—</b> · 用户名 <b id="acMyName">—</b></div>
@@ -5615,7 +5621,7 @@ function showCredentialOnce(title,obj){
   // 明文凭证仅在本次会话展示一次，不写入任何持久化存储、URL 或控制台。
   const lines=[title,'请立即复制保存，关闭后不再显示：',''];
   if(obj.account_no!=null)lines.push('账号编号：'+obj.account_no);
-  if(obj.access_code)lines.push('访问码：'+obj.access_code);
+  if(obj.access_code)lines.push('登录密码（6 位）：'+obj.access_code);
   if(obj.recovery_code)lines.push('恢复码：'+obj.recovery_code);
   note(lines.join('\n'));
 }
@@ -5639,26 +5645,43 @@ function bind(){
       $('acNewUser').value='';
     }catch(e){note('创建失败：'+errText(e))}
   };
+  // 登录方式切换：编号用数字键盘、用户名用文本；纯数字用户名必须由方式选择区分。
+  $('acLoginType').onchange=()=>{
+    const byNo=$('acLoginType').value==='ACCOUNT_NO';
+    $('acIdentityLabel').firstChild.textContent=byNo?'用户编号 ':'用户名 ';
+    $('acIdentity').inputMode=byNo?'numeric':'text';
+    $('acIdentity').placeholder=byNo?'如 10000':'1–16 位字母或数字';
+    $('acIdentity').value='';
+  };
   $('acLogin').onclick=async()=>{
-    const no=parseInt(($('acNo').value||'').trim(),10),code=($('acCode').value||'').trim();
-    if(!Number.isInteger(no)||!code){note('请输入账号编号和访问码。');return}
+    const type=$('acLoginType').value, ident=($('acIdentity').value||'').trim(), code=($('acCode').value||'').trim();
+    if(!ident||!code){note('请输入登录标识和密码 / 访问码。');return}
+    if(type==='ACCOUNT_NO'&&!/^[0-9]+$/.test(ident)){note('用户编号只能输入数字；纯数字用户名请切换为“用户名”方式。');return}
     note('正在登录…');
     try{
-      const r=await rpc('account_login',{p_account_no:no,p_access_code:code});
-      if(r.status!=='OK'){note(r.status==='LOGIN_BLOCKED'?'尝试次数过多，请稍后再试。':'编号或访问码不正确。');return}
+      const r=await rpc('account_login_identity',{p_login_type:type,p_identifier:ident,p_access_code:code});
+      if(r.status!=='OK'){
+        note(r.status==='LOGIN_BLOCKED'?'尝试次数过多，请稍后再试。'
+          :r.status==='AMBIGUOUS_USERNAME'?'该用户名对应多个账号，请改用“用户编号”登录。'
+          :r.status==='INVALID_IDENTIFIER'?'登录标识格式不正确。'
+          :'密码 / 访问码或登录标识不正确。');
+        return;
+      }
       saveSession({token:r.token,expires_at:r.expires_at});
-      saveProfile({account_no:no,username:r.username});
+      saveProfile({account_no:r.account_no,username:r.username});
       $('acCode').value='';render();note('登录成功。');
     }catch(e){note('登录失败：'+errText(e))}
   };
   $('acRecover').onclick=async()=>{
-    const no=parseInt(($('acNo').value||'').trim(),10),rec=($('acCode').value||'').trim();
-    if(!Number.isInteger(no)||!rec){note('请输入账号编号和作为恢复码的值。');return}
-    if(!await confirmOverride('用恢复码重置后，旧访问码与所有旧会话将立即失效。确认继续？'))return;
+    // 恢复码重置仍按编号定位；若当前选择为用户名，提示改用编号（保持服务端接口不变）。
+    if($('acLoginType').value!=='ACCOUNT_NO'){note('恢复码重置需使用用户编号，请切换登录方式后填写编号与恢复码。');return}
+    const no=parseInt(($('acIdentity').value||'').trim(),10),rec=($('acCode').value||'').trim();
+    if(!Number.isInteger(no)||!rec){note('请输入用户编号和恢复码。');return}
+    if(!await confirmOverride('用恢复码重置后，旧密码 / 访问码与所有旧会话将立即失效。确认继续？'))return;
     note('正在重置…');
     try{
       const r=await rpc('recovery_reset',{p_account_no:no,p_recovery_code:rec});
-      showCredentialOnce('已重置，旧访问码与会话已失效',r);
+      showCredentialOnce('已重置，旧密码 / 访问码与会话已失效',r);
       $('acCode').value='';clearSession();render();
     }catch(e){note('重置失败：'+errText(e))}
   };

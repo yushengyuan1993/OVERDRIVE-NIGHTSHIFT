@@ -38,6 +38,18 @@ function fakeSdk() {
         for (const t of Object.keys(sessions)) if (sessions[t]===p.p_account_no) delete sessions[t];
         return {data:{access_code:a.acc, recovery_code:a.rec, recovery_version:2}};
       }
+      if (name === 'account_login_identity') {
+        let no;
+        if (p.p_login_type === 'ACCOUNT_NO') no = Number(p.p_identifier);
+        else if (p.p_login_type === 'USERNAME') no = Object.keys(accounts).map(Number).find(n => accounts[n].username === p.p_identifier);
+        else return {data:{status:'INVALID_LOGIN_TYPE'}};
+        const a = accounts[no];
+        if (!a) return {data:{status:'INVALID_CREDENTIAL'}};
+        if (a.acc !== p.p_access_code) return {data:{status:'INVALID_CREDENTIAL'}};
+        const token = 'TOKEN-' + no + '-' + Math.random().toString(36).slice(2);
+        sessions[token] = no;
+        return {data:{status:'OK', token, expires_at:'2027-01-01T00:00:00Z', username:a.username, account_no:no}};
+      }
       if (name === 'save_download') {
         const uid = sessions[p.p_token]; if(!uid)throw Error('UNAUTHORIZED');
         return saves[uid] ? {data:{status:'OK', payload:saves[uid], version:1}} : {data:{status:'EMPTY', version:0}};
@@ -78,13 +90,13 @@ async function verify(browser) {
   // 创建账号 → 凭证展示一次
   await page.fill('#acNewUser', 'NightA0001');
   await tap('acCreate');
-  await page.waitForFunction(() => document.getElementById('accountNote').textContent.includes('访问码'));
+  await page.waitForFunction(() => document.getElementById('accountNote').textContent.includes('登录密码'));
   const noteText = await page.locator('#accountNote').textContent();
-  check(/账号编号：10000/.test(noteText) && /访问码：/.test(noteText) && /恢复码：/.test(noteText), '创建凭证未完整展示');
+  check(/账号编号：10000/.test(noteText) && /登录密码/.test(noteText) && /恢复码：/.test(noteText), '创建凭证未完整展示');
 
-  // 用访问码登录
-  const acc = noteText.match(/访问码：(ACC-10000)/)[1];
-  await page.fill('#acNo', '10000');
+  // 用编号 + 密码登录
+  const acc = noteText.match(/登录密码（6 位）：(ACC-10000)/)[1];
+  await page.fill('#acIdentity', '10000');
   await page.fill('#acCode', acc);
   await tap('acLogin');
   await page.waitForFunction(() => !document.getElementById('accountLoggedIn').hidden);
@@ -117,12 +129,21 @@ async function verify(browser) {
   const revoked = await page.evaluate(() => rpcCalls.some(c=>c.name==='session_revoke'));
   check(revoked, '退出未调用 session_revoke');
 
+  // 用户名方式登录（用户名 NightB0002 已改）
+  await page.selectOption('#acLoginType', 'USERNAME');
+  await page.fill('#acIdentity', 'NightB0002');
+  await page.fill('#acCode', acc);
+  await tap('acLogin');
+  await page.waitForFunction(() => !document.getElementById('accountLoggedIn').hidden);
+  const byName = await page.evaluate(() => rpcCalls.filter(c=>c.name==='account_login_identity').slice(-1)[0]);
+  check(byName.params.p_login_type==='USERNAME' && byName.params.p_identifier==='NightB0002', '用户名登录参数不正确');
+
   // 凭证/令牌不得出现在任何请求 URL
   const leaked = urls.filter(u => /ACC-|REC-|TOKEN-|access_code=|recovery_code=|p_token=/.test(u));
   check(leaked.length===0, '凭证或令牌出现在 URL: ' + leaked.slice(0,2).join(','));
   // 所有敏感参数只经 rpc body
-  const loginCall = await page.evaluate(() => rpcCalls.find(c=>c.name==='account_login'));
-  check(loginCall && loginCall.params.p_access_code, '访问码未在 RPC body');
+  const loginCall = await page.evaluate(() => rpcCalls.find(c=>c.name==='account_login_identity'));
+  check(loginCall && loginCall.params.p_access_code && loginCall.params.p_login_type, '登录标识/密码未在 RPC body');
   check(errors.length===0, errors.join(' | '));
   await page.close();
 }
