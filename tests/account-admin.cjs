@@ -66,8 +66,9 @@ const { Client } = (() => { try { return require('pg'); } catch (_) { return req
     const forbidden = await rpc('admin_account_lookup', 10000);
     const forbiddenProbe = await rpc('admin_probe');
     await resetRole();
-    check('非管理员探针返回 FORBIDDEN 且不回传 uid',
-      forbiddenProbe.status === 'FORBIDDEN' && !('uid' in forbiddenProbe));
+    check('非管理员探针返回 FORBIDDEN 且仅回传自身 uid（供登记，避免死锁）',
+      forbiddenProbe.status === 'FORBIDDEN' && forbiddenProbe.uid === 'uid-normal-002' &&
+      !('username' in forbiddenProbe) && !('account_no' in forbiddenProbe));
     check('已登录但非管理员返回 FORBIDDEN 且不泄露账号数据',
       forbidden.status === 'FORBIDDEN' && !('username' in forbidden) && !('account_no' in forbidden),
       JSON.stringify(forbidden));

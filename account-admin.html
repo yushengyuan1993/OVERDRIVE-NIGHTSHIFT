@@ -4,29 +4,80 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>账号管理 · NIGHTSHIFT</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%23070b19%22%2F%3E%3Cpath%20d%3D%22M11%2047%2021%2017h8l9%2018%206-18h9L43%2047h-8L26%2029l-6%2018z%22%20fill%3D%22%239de9dc%22%2F%3E%3Cpath%20d%3D%22M12%2052h28l-2%203H10z%22%20fill%3D%22%23ffbd66%22%2F%3E%3C%2Fsvg%3E">
   <style>
-    :root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;background:#10131a;color:#edf1f8}
-    *{box-sizing:border-box}body{margin:0}main{max-width:900px;margin:auto;padding:24px 16px 56px}
-    h1{font-size:1.6rem;margin:0 0 4px}h2{font-size:1.1rem;margin:0 0 10px}h3{font-size:1rem;margin:18px 0 4px}
-    p{color:#aeb9cb}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
-    section{background:#1a202b;border:1px solid #303a4b;border-radius:12px;padding:18px;margin-bottom:16px}
-    label{display:block;margin:10px 0 4px}input{width:100%;padding:11px;border:1px solid #526079;border-radius:7px;background:#10151e;color:inherit;font:inherit}
-    button{margin-top:12px;padding:10px 16px;min-height:44px;border:0;border-radius:7px;background:#8fe4d6;color:#10201d;font:inherit;font-weight:700;cursor:pointer}
-    button.secondary{background:#2c3a4d;color:#dce6f5}button:disabled{opacity:.5;cursor:wait}
-    .status{min-height:1.5em;white-space:pre-wrap;overflow-wrap:anywhere;color:#b9e9dd}.hint{font-size:.9rem}
-    .warn{color:#f2c879}.err{color:#ff9a9a}[hidden]{display:none!important}
-    .credentials{margin-top:12px;padding:12px;background:#10151e;border:1px solid #435671;border-radius:7px;overflow-wrap:anywhere;white-space:pre-wrap}
-    .uid{font-family:ui-monospace,monospace;color:#d9e6ff;overflow-wrap:anywhere}
-    .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row button{margin-top:0}
-    code{background:#10151e;padding:1px 5px;border-radius:4px}
+    :root{color-scheme:dark;--bg:#0f131b;--card:#181f2a;--card2:#121824;--line:#2c3748;--txt:#edf1f8;--mut:#a8b4c8;--acc:#8fe4d6;--accink:#10201d;--warn:#f2c879;--err:#ff9a9a;--ok:#8fe4d6}
+    *{box-sizing:border-box}
+    html{font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+    body{margin:0;background:var(--bg);color:var(--txt);-webkit-text-size-adjust:100%}
+    main{max-width:880px;margin:0 auto;padding:18px 14px 48px}
+    .top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+    h1{font-size:1.35rem;margin:0}h2{font-size:1.05rem;margin:0 0 8px}h3{font-size:.98rem;margin:0 0 6px}
+    .sub{color:var(--mut);font-size:.85rem}
+    .pill{font-size:.78rem;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+    p{margin:6px 0;color:var(--mut)}.muted{color:var(--mut);font-size:.88rem}
+    .status{min-height:1.3em;margin:0 0 10px;color:var(--acc);white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem}
+    .status.err{color:var(--err)}.status.warn{color:var(--warn)}.status.ok{color:var(--ok)}
+    .tabs,.subtabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding:3px 3px 0;border-bottom:1px solid var(--line)}
+    .tab{flex:0 0 auto;min-height:44px;padding:8px 14px;border:0;border-radius:8px 8px 0 0;background:transparent;color:var(--mut);font:inherit;font-weight:600;cursor:pointer}
+    .tab[aria-selected="true"]{background:var(--card2);color:var(--acc);box-shadow:inset 0 -2px var(--acc)}
+    .btn{min-height:44px;padding:10px 16px;border:0;border-radius:8px;background:var(--acc);color:var(--accink);font:inherit;font-weight:700;cursor:pointer;margin-top:10px}
+    .btn.secondary{background:#2b394c;color:#dce6f5}.btn.small{min-height:44px;padding:6px 12px;font-size:.85rem;margin-top:0}
+    .btn.primary{width:100%;font-size:1rem}.btn:disabled{opacity:.5;cursor:wait}
+    label{display:block;margin:10px 0 4px;color:var(--mut);font-size:.85rem}
+    input{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card2);color:inherit;font:inherit}
+    .cred{margin-top:10px;padding:12px;background:var(--card2);border:1px solid var(--line);border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem;color:#dce6f5}
+    .uidline{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 10px}
+    code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--card2);padding:2px 6px;border-radius:5px;overflow-wrap:anywhere}
+    .help{margin-top:12px;border-top:1px solid var(--line);padding-top:6px}
+    summary{cursor:pointer;color:var(--acc);font-size:.88rem;min-height:44px;display:flex;align-items:center}
+    .helpbody{padding:4px 2px 2px}
+    .sessionstrip{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px;padding:8px 10px;background:var(--card2);border-radius:8px;font-size:.85rem}
+    .sessionstrip .who{color:var(--ok);margin-right:auto;overflow-wrap:anywhere}
+    .form{max-width:560px}
+    [hidden]{display:none!important}
+    @media(max-width:480px){main{padding:12px 10px 40px}.card{padding:13px}h1{font-size:1.2rem}}
+    @media(orientation:landscape) and (max-height:500px){main{padding-top:8px}.top{margin-bottom:8px}}
   </style>
   <script defer src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@0.1.4/lib/index.global.js"></script>
   <script defer>
   'use strict';
   document.addEventListener('DOMContentLoaded', () => {
     const $=id=>document.getElementById(id);
-    const show=(id,v)=>{$(id).textContent=v||''};
-    const hide=(id,h)=>{$(id).hidden=!!h};
+    const show=(id,v)=>{const e=$(id);if(e)e.textContent=v||''};
+    const hide=(id,h)=>{const e=$(id);if(e)e.hidden=!!h};
+
+    // 顶层入口切换：管理员 / 玩家自助。玩家自助不依赖管理员登录。
+    const TOP=[['tabAdminBtn','tabAdmin'],['tabSelfBtn','tabSelf']];
+    const activateTop=which=>{
+      TOP.forEach(([btn,panel])=>{
+        const on=(which==='admin'&&btn==='tabAdminBtn')||(which==='self'&&btn==='tabSelfBtn');
+        $(btn).setAttribute('aria-selected',on?'true':'false');
+        hide(panel,!on);
+      });
+    };
+    $('tabAdminBtn').onclick=()=>activateTop('admin');
+    $('tabSelfBtn').onclick=()=>activateTop('self');
+
+    // 管理操作 / 玩家自助内部标签：一次只展开一个表单，减少同时铺开的信息量。
+    const subtabs=(btnPrefix,panelPrefix,keys)=>{
+      keys.forEach(key=>{
+        $(btnPrefix+key).onclick=()=>{
+          keys.forEach(k=>{
+            $(btnPrefix+k).setAttribute('aria-selected',k===key?'true':'false');
+            hide(panelPrefix+k,k!==key);
+          });
+        };
+      });
+      keys.forEach((k,i)=>{
+        $(btnPrefix+k).setAttribute('aria-selected',i===0?'true':'false');
+        hide(panelPrefix+k,i!==0);
+      });
+    };
+    subtabs('subBtn','subPanel',['Lookup','Create','Rename','Reset']);
+    subtabs('selfBtn','selfPanel',['Create','Rename','Reset']);
+
     // 与游戏页保持同一应用配置；publishableKey 不携带任何管理权限。
     let cloud;
     try {
@@ -35,7 +86,7 @@
         oauthRelayBaseUrl:'https://www.workbuddy.cn/v2/as/genie-baas/oauth',
         publishableKey:'wbpk_pq3cvTrWXlXG5n1SZoB8z1_HpP6F7TzOi9qHOKGcmHRqm3ur7c3CShL'
       });
-    } catch(e) { show('connection','云服务暂不可用，请检查网络后刷新。'); return; }
+    } catch(e) { show('authStatus','云服务暂不可用，请检查网络后刷新。'); return; }
     show('connection','云服务已就绪');
 
     const rpc=async(name,params)=>{
@@ -58,67 +109,83 @@
       show(id,(r.account_no?'账号编号：'+r.account_no+'\n':'')+'访问码：'+r.access_code+'\n恢复码：'+r.recovery_code+'\n\n请立即保存。离开或刷新页面后无法再次显示。'+prefix);
     };
     const statusOf=r=>r&&r.status;
+    const maskUid=uid=>uid&&uid.length>8?uid.slice(0,4)+'…'+uid.slice(-4):uid;
 
     // ---------- 管理员会话：使用平台身份，服务端 allowlist 授权 ----------
     let session=null, isAdmin=false, adminUid='';
-    const renderAuth=()=>{
-      hide('adminLoginBox',!!session); hide('adminPanel',!isAdmin); hide('adminLogout',!session);
-      if(!session){ hide('adminUid',true); show('authStatus','未登录。管理员需先使用 WorkBuddy 账号登录，再由服务端校验授权。'); return; }
-      if(!isAdmin){
-        show('authStatus','已登录，但当前 WorkBuddy 账号不在管理员授权名单中。管理操作不可用；玩家自助功能不受影响。');
-        if(adminUid){ show('adminUid','当前 WorkBuddy uid（发给云端管理员登记授权，随后刷新本页）：'+adminUid); hide('adminUid',false); }
-        else hide('adminUid',true);
-        return;
-      }
-      show('authStatus','管理员已授权。当前身份 uid：'+adminUid);
-      show('adminUid','当前 WorkBuddy uid：'+adminUid);
-      hide('adminUid',false);
+    const STATE_TEXT={loading:'正在检查登录状态…',loggedout:'未登录或登录已过期，请重新登录。',
+      unauthorized:'当前账号尚未获得管理员权限',authorized:'管理员已授权',problem:'身份校验失败'};
+    const setAuthState=(state,msg)=>{
+      hide('stateLoading',state!=='loading');
+      hide('stateLoggedOut',state!=='loggedout');
+      hide('stateUnauthorized',state!=='unauthorized');
+      hide('stateProblem',state!=='problem');
+      hide('stateAuthorized',state!=='authorized');
+      hide('adminPanel',state!=='authorized');
+      hide('sessionStrip',!session);
+      // 未授权时自动展开帮助区，确保用户能拿到用于登记的 uid（避免死锁）；其余状态默认折叠。
+      $('helpBox').open=(state==='unauthorized');
+      show('authStatus',state==='problem'?STATE_TEXT[state]:(msg!==undefined?msg:STATE_TEXT[state]));
+      if(state==='problem') show('problemMsg',msg||'请稍后重试。');
+      show('whoAmI',(isAdmin?'已授权':'已登录')+' · '+(maskUid(adminUid)||'WorkBuddy'));
+      hide('copyUid',!adminUid);
+      if(adminUid) show('adminUid',adminUid); else show('adminUid','');
     };
     const checkAdmin=async()=>{
       const p=await rpc('admin_probe');
       isAdmin=statusOf(p)==='OK'; adminUid=(p&&p.uid)||'';
     };
     const restoreAuth=async()=>{
+      setAuthState('loading');
       try {
         const url=new URL(location.href);
         if(url.searchParams.has('code')||url.searchParams.has('error')){
           const provider=url.searchParams.get('provider');
-          if(provider!=='workbuddy'){ show('authStatus','授权回调缺少有效的登录方式，请重新登录。'); return; }
+          if(provider!=='workbuddy'){ session=null; setAuthState('loggedout','登录失败：回调缺少有效的登录方式，请重新登录。'); return; }
           const handler=cloud.auth&&cloud.auth.handleWorkBuddyCallback;
-          if(typeof handler!=='function'){ show('authStatus','当前 SDK 不支持 WorkBuddy 登录，请检查加载的 SDK 版本。'); return; }
+          if(typeof handler!=='function'){ session=null; setAuthState('loggedout','登录失败：当前 SDK 不支持 WorkBuddy 登录。'); return; }
           const cb=await handler.call(cloud.auth);
-          if(cb.error){ show('authStatus','登录失败：'+cb.error.message); return; }
+          if(cb.error){ session=null; setAuthState('loggedout','登录失败：'+cb.error.message); return; }
           if(cb.data){ for(const k of ['code','state','provider']) url.searchParams.delete(k);
             history.replaceState(null,'',url.pathname+url.search+url.hash); }
         }
         const r=await cloud.auth.getSession();
         session=r.data||null;
-        if(!session){ isAdmin=false; renderAuth(); return; }
+        if(!session){ isAdmin=false; adminUid=''; setAuthState('loggedout'); return; }
         try { await checkAdmin(); }
-        catch(e){ isAdmin=false; show('authStatus','管理服务暂不可用（可能是迁移尚未执行）：'+(e&&e.message||'请求失败')); }
-        renderAuth();
-      } catch(e){ show('authStatus','身份恢复失败：'+(e&&e.message||'网络异常')); }
+        catch(e){ isAdmin=false; setAuthState('problem','管理服务暂不可用（网络异常或迁移尚未执行）：'+(e&&e.message||'请求失败')); return; }
+        setAuthState(isAdmin?'authorized':'unauthorized');
+      } catch(e){ session=null; isAdmin=false; adminUid=''; setAuthState('loggedout','身份恢复失败：'+(e&&e.message||'网络异常，请稍后重试。')); }
     };
 
-    $('adminLogin').onclick=async()=>{
+    const startOAuth=async()=>{
       const back=new URL(location.href);
       for(const k of ['code','state','provider']) back.searchParams.delete(k);
       const {data,error}=await cloud.auth.signInWithOAuth({provider:'workbuddy',redirectTo:back.toString()});
-      if(error){ show('authStatus','发起登录失败：'+error.message); return; }
+      if(error){ setAuthState('loggedout','发起登录失败：'+error.message); return; }
       show('authStatus','正在跳转 WorkBuddy 授权…'); location.assign(data.url);
     };
-    $('adminLogout').onclick=async()=>{
+    $('adminLogin').onclick=startOAuth;
+    const doLogout=async()=>{
       try{ await cloud.auth.signOut(); }catch(_){}
-      session=null; isAdmin=false; adminUid=''; show('authStatus','已退出管理员登录。'); renderAuth();
+      session=null; isAdmin=false; adminUid=''; setAuthState('loggedout','已退出管理员登录。');
+    };
+    $('adminLogout').onclick=doLogout;
+    $('adminSwitch').onclick=async()=>{ await doLogout(); await startOAuth(); };
+    $('problemRetry').onclick=restoreAuth;
+    $('copyUid').onclick=async()=>{
+      try{ await navigator.clipboard.writeText(adminUid); show('authStatus','uid 已复制。'); }
+      catch(_){ show('authStatus','复制失败，请手动选中 uid 复制。'); }
     };
 
     // ---------- 管理员操作（服务端逐次校验 allowlist） ----------
+    const denied=()=>{ throw new Error('服务端拒绝：当前账号无管理权限或会话已失效，请重新登录。'); };
     $('adminLookup').onsubmit=e=>{e.preventDefault();run($('adminLookupBtn'),'lookupStatus',async()=>{
       const no=number($('lookupNo').value.trim()); if(!no) throw new Error('请输入有效的账号编号（≥10000）。');
       hide('lookupResult',true); show('lookupResult','');
       const r=await rpc('admin_account_lookup',{p_account_no:no});
       const s=statusOf(r);
-      if(s==='FORBIDDEN') throw new Error('服务端拒绝：当前账号无管理权限。');
+      if(s==='FORBIDDEN') denied();
       if(s==='NOT_FOUND'){ show('lookupStatus','未找到该账号。'); return; }
       if(s!=='OK') throw new Error('查询失败：'+s);
       show('lookupResult','账号编号：'+r.account_no+'\n用户名：'+r.username+'\n创建时间：'+r.created_at+'\n更新时间：'+r.updated_at);
@@ -130,7 +197,7 @@
       hide('adminCreated',true); show('adminCreated','');
       const r=await rpc('admin_account_create',{p_username:n});
       const s=statusOf(r);
-      if(s==='FORBIDDEN') throw new Error('服务端拒绝：当前账号无管理权限。');
+      if(s==='FORBIDDEN') denied();
       if(s==='INVALID_USERNAME') throw new Error('用户名不合法，账号未创建。');
       if(s!=='OK') throw new Error('创建失败：'+s);
       showCredentials('adminCreated',r); show('adminCreateStatus','账号已创建，凭证仅显示一次。'); $('adminCreate').reset();
@@ -141,7 +208,7 @@
       if(!no) throw new Error('请输入有效的账号编号。'); if(!nameOk(n)) throw new Error('用户名须为 1–16 位 ASCII 字母或数字。');
       const r=await rpc('admin_account_set_username',{p_account_no:no,p_new_username:n});
       const s=statusOf(r);
-      if(s==='FORBIDDEN') throw new Error('服务端拒绝：当前账号无管理权限。');
+      if(s==='FORBIDDEN') denied();
       if(s==='NOT_FOUND') throw new Error('未找到该账号。');
       if(s==='INVALID_USERNAME') throw new Error('用户名不合法。');
       if(s!=='OK') throw new Error('修改失败：'+s);
@@ -157,7 +224,7 @@
       hide('adminResetResult',true); show('adminResetResult','');
       const r=await rpc('admin_account_reset_access',{p_account_no:no,p_expected_username:n});
       const s=statusOf(r);
-      if(s==='FORBIDDEN') throw new Error('服务端拒绝：当前账号无管理权限。');
+      if(s==='FORBIDDEN') denied();
       if(s==='NOT_FOUND') throw new Error('未找到该账号。');
       if(s==='USERNAME_MISMATCH') throw new Error('用户名与账号不匹配，已拒绝重置。');
       if(s!=='OK') throw new Error('重置失败：'+s);
@@ -165,7 +232,7 @@
       show('adminResetStatus','重置完成，新凭证仅显示一次。'); $('adminReset').reset();
     })};
 
-    // ---------- 玩家自助流程（保留；不依赖管理员身份） ----------
+    // ---------- 玩家自助流程（保留；凭证要求不变、不依赖管理员身份） ----------
     $('selfCreate').onsubmit=e=>{e.preventDefault();run($('selfCreateBtn'),'selfCreateStatus',async()=>{
       const username=$('selfCreateName').value.trim(); if(!nameOk(username)) throw new Error('用户名须为 1–16 位 ASCII 字母或数字。');
       hide('selfCreated',true); show('selfCreated','');
@@ -211,67 +278,107 @@
   </script>
 </head>
 <body><main>
-  <h1>账号管理</h1><p>超限环线 · NIGHTSHIFT</p>
-  <p id="connection" class="status" role="status">正在连接云服务…</p>
+  <div class="top"><h1>账号管理</h1><span class="sub">超限环线 · NIGHTSHIFT</span><span class="pill" id="connection" role="status">正在连接云服务…</span></div>
 
-  <section>
-    <h2>管理员登录</h2>
-    <p class="hint">管理操作由服务端用 WorkBuddy 会话身份校验授权名单；页面不含任何固定密码。本地文件或未发布的页面无法完成授权回调，须发布到应用的 HTTPS 域名后使用。</p>
-    <p id="authStatus" class="status" role="status">正在检查登录状态…</p>
-    <div id="adminLoginBox"><button id="adminLogin">使用 WorkBuddy 登录（管理员）</button></div>
-    <button id="adminLogout" class="secondary" hidden>退出管理员登录</button>
-    <p class="hint">首次开通：登录后把下方 uid 由云端管理员加入 <code>admin_allowlist</code>，再刷新本页。未加入名单时所有管理操作都会被服务端拒绝。</p>
-    <p class="uid" id="adminUid" hidden></p>
-  </section>
-
-  <div id="adminPanel" hidden>
-    <h2>管理操作</h2>
-    <div class="grid">
-      <section>
-        <h3>账号查询</h3><p class="hint">仅显示编号、用户名与时间；不显示凭证或哈希。</p>
-        <form id="adminLookup"><label for="lookupNo">账号编号</label><input id="lookupNo" inputmode="numeric" autocomplete="off" required><button id="adminLookupBtn">查询</button></form>
-        <p id="lookupStatus" class="status" role="status"></p><div id="lookupResult" class="credentials" hidden></div>
-      </section>
-      <section>
-        <h3>创建账号</h3><p class="hint">沿用游戏编号与用户名规则；凭证仅显示一次。</p>
-        <form id="adminCreate"><label for="adminCreateName">用户名</label><input id="adminCreateName" maxlength="16" autocomplete="off" required><button id="adminCreateBtn">创建</button></form>
-        <p id="adminCreateStatus" class="status" role="status"></p><div id="adminCreated" class="credentials" hidden></div>
-      </section>
-      <section>
-        <h3>修改用户名</h3>
-        <form id="adminRename"><label for="renameNo">账号编号</label><input id="renameNo" inputmode="numeric" autocomplete="off" required><label for="renameName">新用户名</label><input id="renameName" maxlength="16" autocomplete="off" required><button id="adminRenameBtn">保存</button></form>
-        <p id="adminRenameStatus" class="status" role="status"></p>
-      </section>
-      <section>
-        <h3>重置访问码</h3><p class="hint">须输入当前用户名作二次确认；重置会撤销全部旧会话与旧凭证。</p>
-        <form id="adminReset"><label for="resetTargetNo">账号编号</label><input id="resetTargetNo" inputmode="numeric" autocomplete="off" required><label for="resetExpectedName">当前用户名</label><input id="resetExpectedName" maxlength="16" autocomplete="off" required><button id="adminResetBtn">重置访问码</button></form>
-        <p id="adminResetStatus" class="status" role="status"></p><div id="adminResetResult" class="credentials" hidden></div>
-      </section>
-    </div>
+  <div class="tabs" role="tablist" aria-label="功能入口">
+    <button class="tab" id="tabAdminBtn" role="tab" aria-selected="true">管理员</button>
+    <button class="tab" id="tabSelfBtn" role="tab" aria-selected="false">玩家自助</button>
   </div>
 
-  <section>
-    <h2>玩家自助（无需管理员登录）</h2>
-    <p class="hint">沿用玩家账号编号、访问码与恢复码；凭证只在当前页面内存使用，不写入 URL 或本地存储。</p>
-    <div class="grid">
-      <div>
-        <h3>创建账号</h3>
-        <form id="selfCreate"><label for="selfCreateName">用户名</label><input id="selfCreateName" maxlength="16" autocomplete="off" required><button id="selfCreateBtn">创建账号</button></form>
-        <p id="selfCreateStatus" class="status" role="status"></p><div id="selfCreated" class="credentials" hidden></div>
+  <section id="tabAdmin" role="tabpanel">
+    <div class="card">
+      <p id="authStatus" class="status" role="status">正在连接云服务…</p>
+      <div class="sessionstrip" id="sessionStrip" hidden>
+        <span class="who" id="whoAmI"></span>
+        <button class="btn secondary small" id="adminSwitch" type="button">切换账号</button>
+        <button class="btn secondary small" id="adminLogout" type="button">退出登录</button>
       </div>
-      <div>
-        <h3>登录并修改用户名</h3>
-        <form id="selfLogin"><label for="selfAccountNo">账号编号</label><input id="selfAccountNo" inputmode="numeric" autocomplete="off" required><label for="selfAccessCode">访问码</label><input id="selfAccessCode" type="password" autocomplete="off" required><button id="selfLoginBtn">登录</button></form>
-        <p id="selfLoginStatus" class="status" role="status"></p>
-        <div id="selfLoggedIn" hidden><form id="selfRename"><label for="selfNewName">新用户名</label><input id="selfNewName" maxlength="16" autocomplete="off" required><button id="selfRenameBtn">保存用户名</button></form><p id="selfNameStatus" class="status" role="status"></p><button id="selfLogout" class="secondary" type="button">退出登录</button></div>
+
+      <div id="stateLoading"><p class="muted">正在检查登录状态…</p></div>
+
+      <div id="stateLoggedOut" hidden>
+        <h2>使用 WorkBuddy 登录</h2>
+        <p class="muted">管理员操作由服务端按 WorkBuddy 会话身份与授权名单校验，页面不含固定密码。</p>
+        <button class="btn primary" id="adminLogin">使用 WorkBuddy 登录</button>
       </div>
-      <div>
-        <h3>用恢复码重置</h3>
-        <form id="selfReset"><label for="selfResetNo">账号编号</label><input id="selfResetNo" inputmode="numeric" autocomplete="off" required><label for="selfRecoveryCode">恢复码</label><input id="selfRecoveryCode" type="password" autocomplete="off" required><button id="selfResetBtn">重置访问码</button></form>
-        <p id="selfResetStatus" class="status" role="status"></p><div id="selfResetResult" class="credentials" hidden></div>
+
+      <div id="stateUnauthorized" hidden>
+        <h2>当前账号尚未获得管理员权限</h2>
+        <p class="muted">管理操作不可用；玩家自助不受影响。需要开通时，展开下方「首次开通 · 我的 uid · 技术说明」，把 uid 发给云端管理员登记后刷新本页。</p>
       </div>
+
+      <div id="stateProblem" hidden>
+        <h2>暂时无法确认管理员身份</h2>
+        <p id="problemMsg" class="status warn" role="status"></p>
+        <button class="btn" id="problemRetry" type="button">重新检查</button>
+      </div>
+
+      <div id="stateAuthorized" hidden>
+        <p class="status ok">管理员已授权，可直接使用下方管理操作。</p>
+      </div>
+
+      <details class="help" id="helpBox">
+        <summary>首次开通 · 我的 uid · 技术说明</summary>
+        <div class="helpbody">
+          <p class="muted">我的 WorkBuddy uid（发给云端管理员登记授权）：</p>
+          <div class="uidline"><code id="adminUid"></code><button class="btn secondary small" id="copyUid" type="button" hidden>复制 uid</button></div>
+          <p class="muted">首次开通：把 uid 写入云端 <code>admin_allowlist</code> 后刷新本页。名单外的账号一律被服务端拒绝。</p>
+          <p class="muted">技术说明：权限完全由服务端校验，页面不含固定密码；访问码与恢复码只显示一次，不写入 URL 或本地存储。本地文件或未发布的页面无法完成授权回调。</p>
+        </div>
+      </details>
+    </div>
+
+    <div id="adminPanel" hidden>
+      <div class="subtabs" role="tablist" aria-label="管理操作">
+        <button class="tab" id="subBtnLookup" role="tab">查询</button>
+        <button class="tab" id="subBtnCreate" role="tab">创建</button>
+        <button class="tab" id="subBtnRename" role="tab">改名</button>
+        <button class="tab" id="subBtnReset" role="tab">重置访问码</button>
+      </div>
+      <section class="card" id="subPanelLookup" role="tabpanel">
+        <h3>账号查询</h3><p class="muted hint">仅显示编号、用户名与时间；不显示凭证或哈希。</p>
+        <form class="form" id="adminLookup"><label for="lookupNo">账号编号</label><input id="lookupNo" inputmode="numeric" autocomplete="off" required><button class="btn" id="adminLookupBtn">查询</button></form>
+        <p id="lookupStatus" class="status" role="status"></p><div id="lookupResult" class="cred" hidden></div>
+      </section>
+      <section class="card" id="subPanelCreate" role="tabpanel" hidden>
+        <h3>创建账号</h3><p class="muted hint">沿用游戏编号与用户名规则；凭证仅显示一次。</p>
+        <form class="form" id="adminCreate"><label for="adminCreateName">用户名</label><input id="adminCreateName" maxlength="16" autocomplete="off" required><button class="btn" id="adminCreateBtn">创建</button></form>
+        <p id="adminCreateStatus" class="status" role="status"></p><div id="adminCreated" class="cred" hidden></div>
+      </section>
+      <section class="card" id="subPanelRename" role="tabpanel" hidden>
+        <h3>修改用户名</h3>
+        <form class="form" id="adminRename"><label for="renameNo">账号编号</label><input id="renameNo" inputmode="numeric" autocomplete="off" required><label for="renameName">新用户名</label><input id="renameName" maxlength="16" autocomplete="off" required><button class="btn" id="adminRenameBtn">保存</button></form>
+        <p id="adminRenameStatus" class="status" role="status"></p>
+      </section>
+      <section class="card" id="subPanelReset" role="tabpanel" hidden>
+        <h3>重置访问码</h3><p class="muted hint">须输入当前用户名作二次确认；重置会撤销全部旧会话与旧凭证。</p>
+        <form class="form" id="adminReset"><label for="resetTargetNo">账号编号</label><input id="resetTargetNo" inputmode="numeric" autocomplete="off" required><label for="resetExpectedName">当前用户名</label><input id="resetExpectedName" maxlength="16" autocomplete="off" required><button class="btn" id="adminResetBtn">重置访问码</button></form>
+        <p id="adminResetStatus" class="status" role="status"></p><div id="adminResetResult" class="cred" hidden></div>
+      </section>
     </div>
   </section>
 
-  <p class="hint warn">说明：管理操作由服务端按 WorkBuddy 会话身份与授权名单校验，无前端固定密码；未登录或不在名单中的账号无法执行。玩家自助流程始终可用。</p>
+  <section id="tabSelf" role="tabpanel" hidden>
+    <div class="subtabs" role="tablist" aria-label="玩家自助">
+      <button class="tab" id="selfBtnCreate" role="tab">创建账号</button>
+      <button class="tab" id="selfBtnRename" role="tab">登录改名</button>
+      <button class="tab" id="selfBtnReset" role="tab">恢复码重置</button>
+    </div>
+    <section class="card" id="selfPanelCreate" role="tabpanel">
+      <h3>创建账号</h3><p class="muted hint">凭证仅显示一次，请立即保存。</p>
+      <form class="form" id="selfCreate"><label for="selfCreateName">用户名</label><input id="selfCreateName" maxlength="16" autocomplete="off" required><button class="btn" id="selfCreateBtn">创建账号</button></form>
+      <p id="selfCreateStatus" class="status" role="status"></p><div id="selfCreated" class="cred" hidden></div>
+    </section>
+    <section class="card" id="selfPanelRename" role="tabpanel" hidden>
+      <h3>登录并修改用户名</h3><p class="muted hint">使用账号编号与访问码登录，凭证不写入 URL 或本地存储。</p>
+      <form class="form" id="selfLogin"><label for="selfAccountNo">账号编号</label><input id="selfAccountNo" inputmode="numeric" autocomplete="off" required><label for="selfAccessCode">访问码</label><input id="selfAccessCode" type="password" autocomplete="off" required><button class="btn" id="selfLoginBtn">登录</button></form>
+      <p id="selfLoginStatus" class="status" role="status"></p>
+      <div id="selfLoggedIn" hidden><form class="form" id="selfRename"><label for="selfNewName">新用户名</label><input id="selfNewName" maxlength="16" autocomplete="off" required><button class="btn" id="selfRenameBtn">保存用户名</button></form><p id="selfNameStatus" class="status" role="status"></p><button class="btn secondary" id="selfLogout" type="button">退出登录</button></div>
+    </section>
+    <section class="card" id="selfPanelReset" role="tabpanel" hidden>
+      <h3>用恢复码重置</h3><p class="muted hint">重置前需确认；原凭证与旧会话会失效。</p>
+      <form class="form" id="selfReset"><label for="selfResetNo">账号编号</label><input id="selfResetNo" inputmode="numeric" autocomplete="off" required><label for="selfRecoveryCode">恢复码</label><input id="selfRecoveryCode" type="password" autocomplete="off" required><button class="btn" id="selfResetBtn">重置访问码</button></form>
+      <p id="selfResetStatus" class="status" role="status"></p><div id="selfResetResult" class="cred" hidden></div>
+    </section>
+  </section>
 </main></body></html>
