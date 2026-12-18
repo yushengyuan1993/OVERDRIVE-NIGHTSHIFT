@@ -643,6 +643,27 @@ dialog:not(.award){max-width:calc(100cqw - 2 * max(6px,var(--left),var(--right))
 .acTab{min-height:44px;font-size:13px;letter-spacing:.03em;border:1px solid #b2d4ff3d;border-radius:8px;background:#0d1c31;color:#bcd4ef;font-weight:700;white-space:nowrap}
 .acTab[aria-selected="true"]{background:#d3ff3719;border-color:#d3ff3788;color:var(--lime)}
 .acHelp{font-size:12px;line-height:1.5;color:#a9c6e8;margin:0 0 4px}
+/* 登录态账户面板：身份卡 + 分区操作，弱化退出登录，横屏紧凑排列 */
+#accountLoggedIn:not([hidden]){display:grid;gap:10px}
+.acIdentity{display:flex;align-items:center;gap:11px;padding:11px 13px;border:1px solid #62edff3d;border-radius:12px;background:linear-gradient(115deg,#16536855,#0b1526)}
+.acIdentityBadge{flex:0 0 auto;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:#d3ff3719;border:1px solid #d3ff3766;color:var(--lime);font:800 19px Arial}
+.acIdentityBody{min-width:0;display:grid;gap:3px}
+.acIdentityBody .acInfo{font-size:12px;color:#8fb0d8}
+.acIdentityBody .acInfo b{font-size:15px;color:var(--lime)}
+.acSection{display:grid;gap:8px;min-width:0}
+.acSectionTitle{margin:0;font-size:11px;letter-spacing:.12em;color:#7fa8d8;text-transform:uppercase}
+.acRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+.acRow .acField{min-width:0}
+.acRow button{white-space:nowrap}
+.acSaves{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+.acLogout{background:#ff6b6b12;border-color:#ff6b6b4d;color:#ffb3b3}
+.acLogout:hover{background:#ff6b6b24}
+@container (max-height:540px) and (min-width:540px){
+ #accountLoggedIn .acSaves{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #accountLoggedIn .acSaves .primary{grid-column:1/-1}
+ #accountLoggedIn .acSaves button{font-size:15px;letter-spacing:.02em;padding:0 8px}
+ #accountLoggedIn .acRow{grid-template-columns:minmax(0,1fr) 130px}
+}
 #acConfirmText{margin:0;font-size:14px;line-height:1.6}
 #dailyPreview{display:flex;align-items:center;gap:14px;border:1px solid #62edff35;border-radius:10px;padding:10px 14px;background:linear-gradient(115deg,#16536866,#0b1526)}
 #dailyPreview svg{width:64px;height:64px;flex:none;filter:drop-shadow(0 0 5px #66faff45)}
@@ -970,14 +991,29 @@ dialog:not(.award){max-width:calc(100cqw - 2 * max(6px,var(--left),var(--right))
         </div>
       </div>
       <div id="accountLoggedIn" hidden>
-        <div class="acInfo">编号 <b id="acMyNo">—</b> · 用户名 <b id="acMyName">—</b></div>
-        <label class="acField">改用户名 <input id="acNewName" maxlength="16" autocomplete="off" placeholder="1–16 位字母或数字"></label>
-        <button class="secondary" id="acSetName">保存用户名</button>
-        <div class="acSep">手动云存档（首期不做自动合并）</div>
-        <button class="primary" id="acUpload">上传存档到云端</button>
-        <button class="secondary" id="acRestore">从云端恢复存档</button>
-        <button class="secondary" id="acExport">导出本地存档（JSON）</button>
-        <button class="secondary" id="acLogout">退出登录</button>
+        <div class="acIdentity">
+          <span class="acIdentityBadge" aria-hidden="true">OD</span>
+          <div class="acIdentityBody">
+            <span class="acSectionTitle">当前账号</span>
+            <div class="acInfo">编号 <b id="acMyNo">—</b> · 用户名 <b id="acMyName">—</b></div>
+          </div>
+        </div>
+        <div class="acSection">
+          <span class="acSectionTitle">账号设置</span>
+          <div class="acRow">
+            <label class="acField">改用户名 <input id="acNewName" maxlength="16" autocomplete="off" placeholder="1–16 位字母或数字"></label>
+            <button class="secondary" id="acSetName">保存用户名</button>
+          </div>
+        </div>
+        <div class="acSection">
+          <div class="acSep">手动云存档（首期不做自动合并）</div>
+          <div class="acSaves">
+            <button class="primary" id="acUpload">上传存档到云端</button>
+            <button class="secondary" id="acRestore">从云端恢复存档</button>
+            <button class="secondary" id="acExport">导出本地存档（JSON）</button>
+          </div>
+        </div>
+        <button class="secondary acLogout" id="acLogout">退出登录</button>
       </div>
       <p id="accountNote" role="status"></p>
     </div>
