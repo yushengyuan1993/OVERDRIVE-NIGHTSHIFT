@@ -47,6 +47,18 @@ WorkBuddy 先复核当前线上和本地的每日挑战窗口、应用链接与�
 
 **测试脚本修正**：两处为测试桩缺陷而非页面缺陷——无头 Chrome 自带 `navigator.share` 导致桩未覆盖时调用原生分享挂起，改为无条件覆盖；`abort` 模式初版未抛 `AbortError`，修正后取消分支通过。页面代码无需因此改动。
 
-**未验证/边界**：真实账号 10007 登录态、真实云端 `current_challenge`/`my_rank` 读取、真实系统分享面板与剪贴板权限、真实设备触摸/软键盘/硬件旋转、跨自然日的真实时间推进（本次以不同 challenge id 模拟）——均未执行。链接与文本仅为展示与跳转，不作服务端授权；不宣称排行榜可按好友筛选或认证分享者身份。
+**部署/提交**：2026-12-18 17:1x 用户明确授权「部署并提交」。将 `overdrive.html`（哈希 `3731c80c…`）同步到 `.deploy-overdrive/index.html` 后发布，`verified=true`，链接不变；线上复核游戏页 HTTP 200、哈希 `3731c80c…` 与本地源码/产物一致，页面 HTML 含 `dailyShare/dailyShareState/dailyShareText` 分享标识，管理页 `e839b318…` 未变。被测源码与线上内容一致，前述桌面模拟视口结论适用于当前生产版本。提交记录见 Git 历史。
 
-**部署/提交**：2026-12-18 17:1x 用户明确授权「部署并提交」。将 `overdrive.html`（哈希 `3731c80c…`）同步到 `.deploy-overdrive/index.html` 后发布，`verified=true`，链接不变；线上复核游戏页 HTTP 200、哈希 `3731c80c…` 与本地源码/产物一致，页面 HTML 含 `dailyShare/dailyShareState/dailyShareText` 分享标识，管理页 `e839b318…` 未变。被测源码与线上内容一致，前述桌面模拟视口结论适用于当前生产版本。真实账号、真实云端读取、真机与真实系统分享仍未验证（见上）。提交记录见 Git 历史。
+## 线上真实环境验证记录（2026-12-18 17:2x）
+
+**范围与授权**：用户要求检查当前赛题能正常分享且链接保留平台 `sharecode`，分别验证未登录态与登录态（登录态明确使用测试账号 `10007`），覆盖桌面 Chrome 模拟竖屏/横屏/PC，检查有效链接、过期链接、分享与复制回退，且**不提交真实成绩、不覆盖测试账号存档**。据此新增 `tests/daily-share-live.cjs`，连接线上页面与真实云端 SDK 执行。
+
+**只读边界**：登录仅调用 `account_login_identity` 建立会话、结束调用 `session_revoke` 撤销会话；其余仅用 `resolve_session`/`current_challenge`/`my_rank` 只读 RPC。**未调用** `claim_entry`/`submit_result`/`save_upload`/`save_download`/`recovery_reset`/`account_set_password`/`account_create`。匿名榜单键为注入的固定只读标识，不产生成绩。`navigator.share` 与 `clipboard.writeText` 仅在浏览器内被覆盖为捕获函数，未触发真实系统分享面板。
+
+**验证环境**：系统 Google Chrome（Playwright `channel:'chrome'`，无头）+ 线上真实页面 `https://overdrive-nightshift-63026.app.workbuddy.host/?sharecode=QRQW5M6N5G` + 真实云 SDK（`@tencent-ai/workbuddy-cloud-sdk@0.1.4`，CDN 加载）。模拟视口竖屏短 360×540、竖屏 402×776、横屏 776×402、PC 1280×800；触摸视口用 `tap`、PC 用 `click`。**桌面模拟视口，非实体手机真机**。
+
+**验证结果**：`tests/daily-share-live.cjs` **56/56 全过**。线上真实赛题为 `#4`（`R1-000LFVJ`·晴朗·单圈计时），四视口未登录态均确认赛题加载、分享按钮可达、文本含赛题编号与链接、`sharecode=QRQW5M6N5G` 原样保留、链接仅带 `share=4.1`、文本不含玩家 key/令牌/凭证；登录态真实账号 `10007` 登录成功（用户名 `bot`），三视口复用会话确认已登录、分享按钮可达、sharecode 保留、文本不含账号/密码/令牌、URL 无敏感回调参数，验证后已退出登录并撤销会话；有效链接 `#4` 提示「仍可参与」，过期链接 `#100003` 提示「已过期或与当前赛题不一致……未自动替换」；原生分享成功/取消/失败回退复制三态均符合预期。
+
+**测试脚本修正**：首轮 4 项失败为断言缺陷——未登录态匿名 key 延迟生成导致取值时机不确定，改为注入固定只读 key（`LIVEprobeKey000001`）后断言其不进入分享文本；页面代码无需改动。临时连通性探针已删除。
+
+**仍未验证/边界**：真实设备触摸/软键盘/硬件旋转、真实系统分享面板与剪贴板权限弹窗、跨自然日的真实时间推进、真实成绩提交与云存档读写（按边界主动不做）、好友端真实打开链接后的完整游戏流程（本轮仅核对状态提示与入口可见）。链接与文本仅用于展示与跳转，不作服务端授权；不宣称排行榜可按好友筛选或认证分享者身份。
