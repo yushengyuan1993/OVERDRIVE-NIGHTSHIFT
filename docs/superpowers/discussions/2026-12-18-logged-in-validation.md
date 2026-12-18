@@ -36,4 +36,13 @@
 - `tests/logged-in-ui.cjs` **96/96**、`tests/nonrace-layout.cjs` **116/116**、`tests/nonrace-visual-validate.cjs` **104/104**（竖屏短/竖屏/横屏/PC 各 26）、`tests/account-ui.cjs` 全过。
 - 截图 `evidence/2026-12-18-logged-in-local/` 下 `*optimized__logged-in.png`（竖屏短/横屏/PC）及横屏滚动后 `landscape-optimized__bottom.png`；身份卡与分区清晰，横屏两列主按钮跨列、退出登录红色弱化，所有按钮滚动后可达。
 
-**未验证/边界**：真实账号 10007 与真实云端登录态、真机触摸与软键盘、硬件旋转均未执行；本轮为桌面模拟视口。**未改部署产物、未部署、未提交/推送**，页面源码改动待用户授权后再上线。
+**未验证/边界**：真实账号 10007 与真实云端登录态、真机触摸与软键盘、硬件旋转均未执行；本轮为桌面模拟视口。
+
+## 部署与提交（16:5x，用户授权「授权部署，提交前先列文件」）
+
+按用户授权执行上线，并在提交前列出并确认了待提交文件清单：
+- **部署**：优化后的 `overdrive.html`（哈希 `dd1dbf50ba98fe46`）已同步至 `.deploy-overdrive/index.html` 并发布；线上复核游戏页哈希同为 `dd1dbf50…`，管理页 `e839b318…` 未变，分享链接不变（`https://overdrive-nightshift-63026.app.workbuddy.host/?sharecode=QRQW5M6N5G`）。`verified=true`。
+- **提交推送**：`1a1e4ae feat: optimize logged-in account panel and record validation`，`8854d6a..1a1e4ae master -> master`，本地与 `origin/master` 同为 `1a1e4ae`。入库含布局优化、登录态验证脚本与记录、测试账号约定，以及将 `.DS_Store`、`.deploy-overdrive/` 产物移出版本库并由 `.gitignore` 忽略；截图与 `NIGHTSHIFT.miora` 画板文件未入库（用户要求保留画板文件但不加忽略规则）。
+- **实际验证环境**：本节部署仅指静态产物上线与哈希/链接复核；登录态 UI 验证仍是**桌面 Chrome 159 模拟视口 + 本地合成账号（10099）+ 内存 SDK 桩**，未接触真实账号 10007 或真实云端会话/存档。
+
+**仍未验证（如实标记）**：真实账号 10007 的登录、真实云端会话解析与存档读写、真实设备触摸与软键盘、硬件旋转。上述项目不得以桌面模拟结果替代。

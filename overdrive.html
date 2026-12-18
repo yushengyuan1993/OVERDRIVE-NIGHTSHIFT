@@ -674,6 +674,14 @@ dialog:not(.award){max-width:calc(100cqw - 2 * max(6px,var(--left),var(--right))
 #dailyNote:empty{display:none}
 #dailyStart{font-size:16px;min-height:48px}
 #dailyStart:disabled{opacity:.55}
+/* 每日挑战分享：状态提示 + 可手动复制的文本域 */
+#dailyShare{font-size:14px;background:#adcaff12;border:1px solid #acbed048}
+#dailyShareState{font-size:12px;line-height:1.55;color:#d0dded;background:#0b1526;border:1px solid #62edff35;border-radius:9px;padding:8px 10px}
+#dailyShareState:empty{display:none}
+#dailyShareState.isShare{color:#ffda87;border-color:#ffda8759}
+#dailyShareState.isError{color:#ffb3b3;border-color:#ff6b6b59}
+#dailyShareText{width:100%;box-sizing:border-box;min-height:74px;resize:vertical;border-radius:9px;border:1px solid #62edff45;background:#0b1526;color:#fff;padding:9px 11px;font:13px/1.5 Arial;outline:none}
+#dailyShareText:focus{border-color:var(--cyan)}
 #dailyRetry{font-size:14px;color:var(--cyan);letter-spacing:0}
 .dailyBoard{min-width:0;display:flex;flex-direction:column;min-height:0;font-variant-numeric:tabular-nums}
 #dailyMine{padding:8px 10px;border:1px solid #d3ff3740;background:#d3ff370f;color:var(--lime);border-radius:8px;font-size:13px;font-weight:700;margin-bottom:7px}
@@ -946,6 +954,9 @@ dialog:not(.award){max-width:calc(100cqw - 2 * max(6px,var(--left),var(--right))
       </div>
       <p id="dailyMeta">正在连接…</p>
       <button class="primary" id="dailyStart" hidden>开始挑战<svg viewBox="0 0 24 24"><path d="m5 5 7 7-7 7m7-14 7 7-7 7"/></svg></button>
+      <button class="secondary" id="dailyShare" hidden>分享挑战<svg viewBox="0 0 24 24"><path d="M12 3v12m0-12-4 4m4-4 4 4M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>
+      <div id="dailyShareState" role="status"></div>
+      <textarea id="dailyShareText" readonly hidden aria-label="分享文本，可手动复制"></textarea>
       <button class="secondary" id="dailyRetry" hidden>重试提交（0）</button>
       <p id="dailyNote" role="status"></p>
     </div>
@@ -5352,6 +5363,38 @@ const QUEUE_CAP=10,QUEUE_TTL=7*86400000;
 const pad2=n=>String(n).padStart(2,'0');
 // 与游戏内 fmt 统一为 mm:ss.mmm，避免榜单与结算显示口径不一致。
 const fmt=ms=>{if(!Number.isFinite(ms))return'—';const t=Math.round(Math.max(0,ms));return pad2(Math.floor(t/60000))+':'+pad2(Math.floor(t/1000)%60)+'.'+String(t%1000).padStart(3,'0')};
+// ---- 每日挑战分享：链接只携带公开挑战标识(id/version/map_code 展示用)，绝不携带身份/凭证/成绩凭证 ----
+const SHARE_PARAM='share';
+// 从当前 URL 读取平台 sharecode（原样保留）与分享标识；格式 id.version，均为正整数。
+function sharedChallengeFromUrl(){
+  let q;
+  try{q=new URLSearchParams(location.search)}catch(e){return null}
+  const raw=q.get(SHARE_PARAM);
+  if(!raw||!/^\d+\.\d+$/.test(raw))return null;
+  const [id,version]=raw.split('.').map(Number);
+  if(!Number.isSafeInteger(id)||!Number.isSafeInteger(version)||id<=0||version<=0)return null;
+  return {id,version,sharecode:q.get('sharecode')};
+}
+// 生成分享链接：使用当前应用 HTTPS 地址，保留 sharecode，仅追加公开挑战标识。
+function shareUrlFor(ch){
+  try{
+    const u=new URL(location.href);
+    u.hash='';
+    // 清除既有 OAuth/平台回调参数，避免把临时凭证带入分享链接。
+    for(const k of ['code','state','provider','challenge','oauth','token'])u.searchParams.delete(k);
+    u.searchParams.set(SHARE_PARAM,ch.id+'.'+ch.version);
+    if(ch.sharecode==null&&u.searchParams.has('sharecode'))ch.sharecode=u.searchParams.get('sharecode');
+    return u.toString();
+  }catch(e){return null}
+}
+function shareTextFor(ch,url,bestMs){
+  const name=ch.climate&&({clear:'晴朗',rain:'小雨',storm:'暴雨',snow:'小雪',fog:'浓雾'})[ch.climate]||'';
+  const head='超限环线 · 每日挑战 #'+ch.id;
+  const body=['赛题 '+(ch.map_code||ch.mapCode||'—')+(name?' · '+name:'')+' · 单圈计时 · 取今日最快圈'];
+  if(Number.isFinite(bestMs)&&bestMs>0)body.push('我的最好圈 '+fmt(bestMs)+'（仅展示，不代表排名）');
+  body.push('打开挑战：'+url);
+  return [head,...body].join('\n');
+}
 let cachedKey=null,keyVolatile=false;
 function playerKey(){
   if(cachedKey)return cachedKey;
@@ -5509,8 +5552,27 @@ async function loadBoard(today){
   const me=await cloud.database.rpc('my_rank',{p_challenge_id:today.id,p_player_key:playerKey()});
   return {list:data||[],mine:me.data};
 }
+// 好友通过分享链接进入时，记录 URL 中的挑战标识与本次会话取得的个人最好圈。
+let incomingShare=null,myBestMs=null;
+function setShareState(kind,msg){
+  const el=$('dailyShareState');el.className=kind||'';
+  el.textContent=msg||'';
+}
+// 核对分享的挑战是否仍是当前可参与赛题：仅用服务端权威 current_challenge 数据比对 id/version，
+// 不据 URL 显示文本放行，也不把过期挑战悄悄替换成当天赛题。
+function checkIncomingShare(current){
+  if(!incomingShare||!current)return;
+  const same=current.id===incomingShare.id&&current.version===incomingShare.version;
+  if(same){
+    setShareState('isShare','好友分享的每日挑战 #'+incomingShare.id+' 仍可参与，点「开始挑战」进入。');
+  }else{
+    setShareState('isError','好友分享的每日挑战 #'+incomingShare.id+' 已过期或与当前赛题不一致；当前可参与的是 #'+current.id+'，未自动替换。');
+  }
+}
 function renderBoard(board){
   const key=playerKey(),list=$('dailyList');list.replaceChildren();
+  const mine=board.mine;
+  myBestMs=mine&&Number.isFinite(mine.best_ms)?mine.best_ms:null;
   if(!board.list.length){const p=document.createElement('div');p.className='dailyNote';p.textContent='今天还没有成绩，抢占榜首。';list.append(p)}
   board.list.forEach((r,i)=>{
     const row=document.createElement('div');row.className='row'+(r.player_key===key?' me':'');
@@ -5537,11 +5599,14 @@ async function refresh(){
 async function openDaily(){
   if(!ready||$('home').hidden||$('daily').open)return;
   const session=++visit;
-  today=null;
+  today=null;myBestMs=null;incomingShare=sharedChallengeFromUrl();
   $('daily').showModal();
-  $('dailyStart').hidden=true;$('dailyStart').disabled=false;$('dailyMine').hidden=true;$('dailyList').replaceChildren();
+  $('dailyStart').hidden=true;$('dailyStart').disabled=false;$('dailyShare').hidden=true;$('dailyMine').hidden=true;$('dailyList').replaceChildren();
   $('dailyPreview').hidden=true;
+  $('dailyShareText').hidden=true;$('dailyShareText').value='';
+  setShareState('','');
   updateRetryButton();$('dailyMeta').textContent='正在获取今日赛道…';note('');
+  if(incomingShare)setShareState('isShare','正在核对好友分享的每日挑战 #'+incomingShare.id+'…');
   try{
     const data=await loadToday();
     if(session!==visit||!$('daily').open)return;
@@ -5550,12 +5615,16 @@ async function openDaily(){
     today=data;
     if(keyVolatile)$('dailyMeta').textContent+='（本机存储不可用，刷新后身份可能变更）';
     $('dailyStart').hidden=false;
+    $('dailyShare').hidden=false;
+    checkIncomingShare(data);
     $('dailyList').textContent='正在读取排行榜…';
     refresh();
   }catch(e){
     if(session!==visit||!$('daily').open)return;
     $('dailyMeta').textContent='今日挑战暂不可用';
     $('dailyStart').hidden=true;
+    $('dailyShare').hidden=true;
+    if(incomingShare)setShareState('isError','无法确认好友分享的每日挑战 #'+incomingShare.id+' 是否仍有效：当前赛题读取失败。');
     note(e&&e.message==='NO_CHALLENGE'?'今天的挑战尚未发布。':e&&e.message==='RULE_VERSION_MISMATCH'?'客户端版本过旧，请更新后再挑战。':'网络连接失败，请稍后重试。');
     console.warn(e);
   }
@@ -5579,6 +5648,43 @@ $('dailyStart').onclick=async()=>{
     note('领取凭证失败：'+(e&&e.message||'网络错误'));
     console.warn(e);
   }finally{if(session===visit)$('dailyStart').disabled=false}
+};
+// 分享当前赛题：优先系统分享；不支持/取消/失败时复制；复制失败则展示可选中的文本框手动复制。
+// 分享文本不写入未转义 HTML，链接不带身份/凭证/成绩提交信息。
+$('dailyShare').onclick=async()=>{
+  if(!today)return;
+  const session=visit;
+  const ch={id:today.id,version:today.version,map_code:today.map_code||today.mapCode,climate:today.climate};
+  const url=shareUrlFor(ch);
+  if(!url){setShareState('isError','无法生成分享链接：当前地址不可用。');return}
+  const text=shareTextFor(ch,url,myBestMs);
+  const manual=why=>{
+    if(session!==visit||!$('daily').open)return;
+    const ta=$('dailyShareText');ta.value=text;ta.hidden=false;ta.focus();ta.select();
+    setShareState('isError',why+' 已在下方给出文本，可手动复制发送给朋友。');
+  };
+  if(navigator.share){
+    try{
+      await navigator.share({title:'超限环线 · 每日挑战',text,url});
+      if(session!==visit||!$('daily').open)return;
+      setShareState('isShare','已通过系统分享发送。');return;
+    }catch(e){
+      if(e&&e.name==='AbortError'){// 主动取消：回到面板，不报错
+        if(session===visit&&$('daily').open)setShareState('','已取消分享。');
+        return;
+      }
+      // 分享失败：继续尝试复制
+    }
+  }
+  try{
+    if(!navigator.clipboard||!navigator.clipboard.writeText)throw new Error('no clipboard');
+    await navigator.clipboard.writeText(text);
+    if(session!==visit||!$('daily').open)return;
+    $('dailyShareText').hidden=true;
+    setShareState('isShare','分享文本已复制，可发送给朋友。');
+  }catch(e){
+    manual('自动复制不可用。');
+  }
 };
 // SDK 动态加载：不阻塞游戏脚本；超时或失败仅隐藏云端入口，离线核心照常运行。
 function loadSdk(){
