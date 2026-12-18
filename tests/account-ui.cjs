@@ -87,12 +87,19 @@ async function verify(browser) {
   await tap('accountButton');
   check(await page.locator('#account').evaluate(d=>d.open), '账号面板未打开');
 
-  // 创建账号 → 凭证展示一次
+  // 分层标签默认登录；切到创建账号 tab → 凭证展示一次
+  check(await page.locator('#acPaneLogin').isVisible() && !(await page.locator('#acPaneCreate').isVisible()), '默认未展示登录面板');
+  await tap('acTabCreate');
+  check(await page.locator('#acPaneCreate').isVisible(), '创建账号面板未切换显示');
   await page.fill('#acNewUser', 'NightA0001');
   await tap('acCreate');
   await page.waitForFunction(() => document.getElementById('accountNote').textContent.includes('登录密码'));
+  // 凭证提示在标签外常驻：切回登录再切回创建，凭证仍完整保留
+  await tap('acTabLogin');
+  await tap('acTabCreate');
   const noteText = await page.locator('#accountNote').textContent();
-  check(/账号编号：10000/.test(noteText) && /登录密码/.test(noteText) && /恢复码：/.test(noteText), '创建凭证未完整展示');
+  check(/账号编号：10000/.test(noteText) && /登录密码/.test(noteText) && /恢复码：/.test(noteText), '切换标签后创建凭证丢失或未完整展示');
+  await tap('acTabLogin');
 
   // 用编号 + 密码登录
   const acc = noteText.match(/登录密码（6 位）：(ACC-10000)/)[1];
@@ -137,6 +144,21 @@ async function verify(browser) {
   await page.waitForFunction(() => !document.getElementById('accountLoggedIn').hidden);
   const byName = await page.evaluate(() => rpcCalls.filter(c=>c.name==='account_login_identity').slice(-1)[0]);
   check(byName.params.p_login_type==='USERNAME' && byName.params.p_identifier==='NightB0002', '用户名登录参数不正确');
+
+  // 恢复码针对未登录态：先退出，再切到恢复面板
+  await tap('acLogout');
+  await page.waitForFunction(() => !document.getElementById('accountLoggedOut').hidden);
+  // 恢复码重置：独立面板与字段，RPC 参数不变
+  await tap('acTabRecover');
+  check(await page.locator('#acPaneRecover').isVisible(), '恢复码面板未切换显示');
+  await page.fill('#acRecoverNo', '10000');
+  await page.fill('#acRecoverCode', 'REC-10000');
+  await tap('acRecover');
+  check(await page.locator('#acConfirm').evaluate(d=>d.open), '恢复码重置未弹覆盖确认');
+  await tap('acConfirmOk');
+  await page.waitForFunction(() => document.getElementById('accountNote').textContent.includes('已重置'));
+  const recCall = await page.evaluate(() => rpcCalls.filter(c=>c.name==='recovery_reset').slice(-1)[0]);
+  check(recCall && recCall.params.p_account_no===10000 && recCall.params.p_recovery_code==='REC-10000', '恢复码 RPC 参数不正确');
 
   // 凭证/令牌不得出现在任何请求 URL
   const leaked = urls.filter(u => /ACC-|REC-|TOKEN-|access_code=|recovery_code=|p_token=/.test(u));

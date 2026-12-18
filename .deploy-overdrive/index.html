@@ -92,6 +92,17 @@ dialog h2{font-weight:900;margin:4px 0 20px;font-size:28px}
 dialog h3{font-size:16px;color:var(--cyan);margin-bottom:5px}
 dialog p{font-size:15px;color:#d0dded;line-height:1.65;margin:0 0 18px}
 dialog button{width:100%;margin-top:10px;min-height:48px}
+/* 短屏（含竖屏）通用：dialog 内容超高时自身可滚动，底部关闭/操作入口固定可达 */
+#account,#daily,#acConfirm,#career,#series,#routes,#mixer{overflow-y:auto;overscroll-behavior:contain}
+/* 生涯列表在短屏（含竖屏）可滚动，避免成就/收藏项被裁切 */
+#careerList{max-height:56cqh;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain}
+#account[open],#acConfirm[open]{display:flex;flex-direction:column}
+#account .dailyActions,#acConfirm .dailyActions{min-height:0;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain}
+#account .careerHead,#acConfirm .careerHead,#account #accountMeta{flex-shrink:0}
+/* 驾驶说明：竖屏也用 flex 列，正文可滚、底部按钮固定，避免“准备好了”被挤出视口 */
+#guide[open]{display:flex;flex-direction:column;max-height:93cqh;overflow:hidden}
+#guide #guideBody{min-height:0;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain}
+#guide #guideActions{flex-shrink:0;display:flex;gap:8px}
 @container (max-height:740px){
  #guide{padding:18px 20px}
  #guide h2{margin:0 0 12px;font-size:22px}
@@ -627,6 +638,11 @@ dialog:not(.award){max-width:calc(100cqw - 2 * max(6px,var(--left),var(--right))
 .acInfo b{color:var(--lime)}
 #accountNote,#accountMeta{color:#ffda87}
 #accountNote:empty{display:none}
+/* 账号操作分层：登录/创建/恢复码切换，默认仅登录可见，凭证提示常驻不被切换清空 */
+.acTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:2px 0 4px}
+.acTab{min-height:44px;font-size:13px;letter-spacing:.03em;border:1px solid #b2d4ff3d;border-radius:8px;background:#0d1c31;color:#bcd4ef;font-weight:700;white-space:nowrap}
+.acTab[aria-selected="true"]{background:#d3ff3719;border-color:#d3ff3788;color:var(--lime)}
+.acHelp{font-size:12px;line-height:1.5;color:#a9c6e8;margin:0 0 4px}
 #acConfirmText{margin:0;font-size:14px;line-height:1.6}
 #dailyPreview{display:flex;align-items:center;gap:14px;border:1px solid #62edff35;border-radius:10px;padding:10px 14px;background:linear-gradient(115deg,#16536866,#0b1526)}
 #dailyPreview svg{width:64px;height:64px;flex:none;filter:drop-shadow(0 0 5px #66faff45)}
@@ -926,19 +942,32 @@ dialog:not(.award){max-width:calc(100cqw - 2 * max(6px,var(--left),var(--right))
     <div class="dailyActions">
       <p id="accountMeta" role="status">未登录 · 离线游玩不受影响</p>
       <div id="accountLoggedOut">
-        <label class="acField">用户名 <input id="acNewUser" maxlength="16" autocomplete="off" placeholder="1–16 位字母或数字"></label>
-        <button class="primary" id="acCreate">创建账号</button>
-        <div class="acSep">或登录已有账号</div>
-        <label class="acField">登录方式
-          <select id="acLoginType" aria-label="登录方式">
-            <option value="ACCOUNT_NO">用户编号</option>
-            <option value="USERNAME">用户名</option>
-          </select>
-        </label>
-        <label class="acField" id="acIdentityLabel">用户编号 <input id="acIdentity" autocomplete="off" inputmode="numeric" placeholder="如 10000"></label>
-        <label class="acField">密码 / 访问码 <input id="acCode" autocomplete="off" placeholder="6 位密码或原有访问码"></label>
-        <button class="secondary" id="acLogin">登录</button>
-        <button class="secondary" id="acRecover">用恢复码重置密码</button>
+        <div id="acTabs" class="acTabs" role="tablist" aria-label="账号操作">
+          <button class="acTab" id="acTabLogin" role="tab" aria-selected="true" aria-controls="acPaneLogin">登录</button>
+          <button class="acTab" id="acTabCreate" role="tab" aria-selected="false" aria-controls="acPaneCreate">创建账号</button>
+          <button class="acTab" id="acTabRecover" role="tab" aria-selected="false" aria-controls="acPaneRecover">恢复码重置</button>
+        </div>
+        <div id="acPaneLogin" role="tabpanel" aria-labelledby="acTabLogin">
+          <label class="acField">登录方式
+            <select id="acLoginType" aria-label="登录方式">
+              <option value="ACCOUNT_NO">用户编号</option>
+              <option value="USERNAME">用户名</option>
+            </select>
+          </label>
+          <label class="acField" id="acIdentityLabel">用户编号 <input id="acIdentity" autocomplete="off" inputmode="numeric" placeholder="如 10000"></label>
+          <label class="acField">密码 / 访问码 <input id="acCode" autocomplete="off" placeholder="6 位密码或原有访问码"></label>
+          <button class="primary" id="acLogin">登录</button>
+        </div>
+        <div id="acPaneCreate" role="tabpanel" aria-labelledby="acTabCreate" hidden>
+          <label class="acField">用户名 <input id="acNewUser" maxlength="16" autocomplete="off" placeholder="1–16 位字母或数字"></label>
+          <button class="primary" id="acCreate">创建账号</button>
+        </div>
+        <div id="acPaneRecover" role="tabpanel" aria-labelledby="acTabRecover" hidden>
+          <p class="acHelp">用创建时的恢复码重置登录密码；需使用用户编号，旧密码与所有旧会话会立即失效。</p>
+          <label class="acField">用户编号 <input id="acRecoverNo" autocomplete="off" inputmode="numeric" placeholder="如 10000"></label>
+          <label class="acField">恢复码 <input id="acRecoverCode" autocomplete="off" placeholder="创建时的恢复码"></label>
+          <button class="secondary" id="acRecover">重置密码</button>
+        </div>
       </div>
       <div id="accountLoggedIn" hidden>
         <div class="acInfo">编号 <b id="acMyNo">—</b> · 用户名 <b id="acMyName">—</b></div>
@@ -5624,6 +5653,9 @@ function showCredentialOnce(title,obj){
   if(obj.access_code)lines.push('登录密码（6 位）：'+obj.access_code);
   if(obj.recovery_code)lines.push('恢复码：'+obj.recovery_code);
   note(lines.join('\n'));
+  // 凭证较长，短屏下提示区在滚动容器内：滚入视口确保可完整阅读，且不因切换标签丢失。
+  const n=$('accountNote');
+  if(n&&n.scrollIntoView)try{n.scrollIntoView({block:'nearest'})}catch(e){}
 }
 function handleAuthError(e){
   if(/UNAUTHORIZED|INVALID_TOKEN|TOKEN_EXPIRED|42501/.test(errText(e))){
@@ -5633,7 +5665,18 @@ function handleAuthError(e){
 }
 
 function bind(){
-  $('accountButton').onclick=()=>{render();$('account').showModal()};
+  // 账号操作分层：登录/创建/恢复码三标签，默认登录；仅切换面板，不触碰凭证提示 #accountNote。
+  const acPanes={Login:'acPaneLogin',Create:'acPaneCreate',Recover:'acPaneRecover'};
+  const acTab=which=>{
+    for(const k of Object.keys(acPanes)){
+      $('acTab'+k).setAttribute('aria-selected',String(k===which));
+      $(acPanes[k]).hidden=(k!==which);
+    }
+  };
+  $('acTabLogin').onclick=()=>acTab('Login');
+  $('acTabCreate').onclick=()=>acTab('Create');
+  $('acTabRecover').onclick=()=>acTab('Recover');
+  $('accountButton').onclick=()=>{render();acTab('Login');$('account').showModal()};
   $('accountClose').onclick=()=>$('account').close();
   $('acCreate').onclick=async()=>{
     const u=($('acNewUser').value||'').trim();
@@ -5673,16 +5716,15 @@ function bind(){
     }catch(e){note('登录失败：'+errText(e))}
   };
   $('acRecover').onclick=async()=>{
-    // 恢复码重置仍按编号定位；若当前选择为用户名，提示改用编号（保持服务端接口不变）。
-    if($('acLoginType').value!=='ACCOUNT_NO'){note('恢复码重置需使用用户编号，请切换登录方式后填写编号与恢复码。');return}
-    const no=parseInt(($('acIdentity').value||'').trim(),10),rec=($('acCode').value||'').trim();
+    // 恢复码重置使用独立字段，按用户编号定位；服务端 RPC 参数保持不变。
+    const no=parseInt(($('acRecoverNo').value||'').trim(),10),rec=($('acRecoverCode').value||'').trim();
     if(!Number.isInteger(no)||!rec){note('请输入用户编号和恢复码。');return}
     if(!await confirmOverride('用恢复码重置后，旧密码 / 访问码与所有旧会话将立即失效。确认继续？'))return;
     note('正在重置…');
     try{
       const r=await rpc('recovery_reset',{p_account_no:no,p_recovery_code:rec});
       showCredentialOnce('已重置，旧密码 / 访问码与会话已失效',r);
-      $('acCode').value='';clearSession();render();
+      $('acRecoverCode').value='';clearSession();render();
     }catch(e){note('重置失败：'+errText(e))}
   };
   $('acSetName').onclick=async()=>{
