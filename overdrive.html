@@ -604,13 +604,12 @@ dialog:not(.award){max-width:calc(100cqw - 2 * max(6px,var(--left),var(--right))
  #dailyButton span span{display:none}
  #accountButton{width:44px;min-width:44px;padding:0;justify-content:center}
  #accountButton #accountLabel{display:none}
- /* 窄屏空间有限：账号入口优先于横屏沉浸入口，隐藏后者保证 44px 可点区 */
- #app:not(.active) #immerse{display:none}
+ /* 窄屏空间有限：横屏沉浸（放大）入口移到工具栏下方单独一行，保证 44px 可点区且不被挤出视口 */
+ #app:not(.active) #immerse{position:absolute;top:calc(100% + 6px);right:0;z-index:3}
  #app:not(.active) .top{left:max(8px,var(--left));right:max(8px,var(--right))}
 }
 @container (max-width:395px){
  .tools:has(#dailyButton:not([hidden])) :is(#difficulty svg,#garageButton svg){display:none}
- .tools:has(#accountButton:not([hidden])) #help svg{display:none}
 }
 @container (max-width:344px){
  .tools #accountButton svg{width:16px;height:16px}
