@@ -59,7 +59,9 @@ async function boot(page) {
 }
 
 async function openDaily(page, vp) {
-  await act(page, vp, '#dailyButton');
+  // 带 share 参数的链接已由自动打开逻辑展示面板，重复点击会被弹窗拦截。
+  const alreadyOpen = await page.evaluate(() => document.getElementById('daily').open);
+  if (!alreadyOpen) await act(page, vp, '#dailyButton');
   await page.waitForFunction(() => !document.getElementById('dailyStart').hidden ||
     /不可用|尚未发布|网络连接失败/.test(document.getElementById('dailyMeta').textContent), { timeout: 60000 });
 }
