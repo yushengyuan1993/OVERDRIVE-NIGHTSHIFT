@@ -118,7 +118,9 @@ const act = (page, vp, sel) => vp.touch ? page.tap(sel) : page.click(sel);
 const text = (page, sel) => page.locator(sel).textContent();
 
 async function openPanel(page, vp) {
-  await act(page, vp, '#dailyButton');
+  // 带 share 参数的链接会在云初始化后自动打开面板；已打开则不再点入口。
+  const autoOpened = await page.evaluate(() => document.getElementById('daily').open);
+  if (!autoOpened) await act(page, vp, '#dailyButton');
   await page.waitForFunction(() => !document.getElementById('dailyStart').hidden ||
     !document.getElementById('dailyShareState').textContent.includes('正在核对'), { timeout: 15000 });
 }
@@ -232,7 +234,7 @@ async function openPanel(page, vp) {
       const page = await makePage(browser, vp, { share: 'abc' });
       await openPanel(page, vp);
       const state = await text(page, '#dailyShareState');
-      add('错误格式链接', '不显示分享核对提示、面板正常', state.trim() === '' && await page.locator('#dailyShare').isVisible(), state);
+      add('错误格式链接', '提示参数无效且不冒充今日赛题', /参数无效|无法识别/.test(state) && !/仍可参与/.test(state), state);
       await page.close();
     }
     {

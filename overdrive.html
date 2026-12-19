@@ -5365,6 +5365,8 @@ const pad2=n=>String(n).padStart(2,'0');
 const fmt=ms=>{if(!Number.isFinite(ms))return'—';const t=Math.round(Math.max(0,ms));return pad2(Math.floor(t/60000))+':'+pad2(Math.floor(t/1000)%60)+'.'+String(t%1000).padStart(3,'0')};
 // ---- 每日挑战分享：链接只携带公开挑战标识(id/version/map_code 展示用)，绝不携带身份/凭证/成绩凭证 ----
 const SHARE_PARAM='share';
+// 读取原始 share 参数：区分「没有分享参数」与「有参数但格式非法」，供接收方自动打开与无效提示使用。
+function rawShareParam(){try{return new URLSearchParams(location.search).get(SHARE_PARAM)}catch(e){return null}}
 // 从当前 URL 读取平台 sharecode（原样保留）与分享标识；格式 id.version，均为正整数。
 function sharedChallengeFromUrl(){
   let q;
@@ -5410,7 +5412,7 @@ function playerKey(){
 }
 function alias(key){const a=['夜隼','弧光','烈风','铁壁','流星','霜刃','赤瞳','零号'];let h=0;for(let i=0;i<key.length;i++)h=(h*33^key.charCodeAt(i))>>>0;return a[h%a.length]+'·'+key.slice(-2).toUpperCase()}
 function uuid(){const c=window.crypto||crypto;if(c.randomUUID)return c.randomUUID();const b=new Uint8Array(16);c.getRandomValues(b);b[6]=(b[6]&15)|64;b[8]=(b[8]&63)|128;const h=Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20)}
-let cloud=null,ready=false,today=null,inited=false,visit=0;
+let cloud=null,ready=false,today=null,inited=false,visit=0,cloudSettled=false,shareAutoShown=false;
 const submitting=new Set();
 const invalidEntry='本次成绩无法计入，请返回挑战榜重新参赛。';
 function note(msg){$('dailyNote').textContent=msg||''}
@@ -5520,9 +5522,25 @@ function bind(){
   $('dailyRetry').onclick=()=>flushQueue();
   window.addEventListener('online',()=>{if(ready&&readQueue().length)flushQueue()});
 }
+// 关闭按钮不依赖云：云初始化失败时分享面板仍要能关闭、返回首页继续离线游玩。
+$('dailyClose').onclick=()=>$('daily').close();
+// 云初始化结算后，若链接带 share 参数则自动展示每日面板，让接收方无需手动点左上角入口。
+// 只触发一次；面板已开或不在首页时不打扰。forceCloudFail 用于云加载失败/超时时给出明确的"无法确认"。
+function autoOpenShared(cloudFail){
+  if(shareAutoShown)return;
+  if(rawShareParam()===null)return;
+  shareAutoShown=true;
+  if($('daily').open||$('home').hidden)return;
+  openDaily({auto:true,cloudFail:!!cloudFail});
+}
+function settleCloud(cloudFail){
+  if(cloudSettled)return;
+  cloudSettled=true;
+  autoOpenShared(cloudFail);
+}
 function init(){
   if(inited)return;
-  if(!window.WorkBuddyCloud||!window.WorkBuddyCloud.createWorkBuddyCloud)return;
+  if(!window.WorkBuddyCloud||!window.WorkBuddyCloud.createWorkBuddyCloud){settleCloud(true);return}
   inited=true;
   try{
     cloud=window.WorkBuddyCloud.createWorkBuddyCloud({endpoint:PUB.endpoint,oauthRelayBaseUrl:PUB.oauthRelayBaseUrl,publishableKey:PUB.publishableKey});
@@ -5530,6 +5548,7 @@ function init(){
     $('dailyButton').hidden=false;
     bind();pruneQueue();
   }catch(e){console.warn('cloud init failed',e)}
+  settleCloud(false);
 }
 async function loadToday(){
   // 优先由服务端按 now() 返回当前挑战；RPC 不可用则回退到日期查询，
@@ -5596,17 +5615,32 @@ async function refresh(){
     console.warn(e);
   }
 }
-async function openDaily(){
-  if(!ready||$('home').hidden||$('daily').open)return;
+async function openDaily(opts){
+  const auto=!!(opts&&opts.auto),cloudFail=!!(opts&&opts.cloudFail);
+  // 自动打开允许云尚未就绪，以便明确告知"暂时无法确认"；手动入口仍要求 ready。
+  if(!auto&&(!ready||$('home').hidden||$('daily').open))return;
+  if(auto&&($('home').hidden||$('daily').open))return;
   const session=++visit;
   today=null;myBestMs=null;incomingShare=sharedChallengeFromUrl();
+  // 链接带 share 参数但格式非法：不把它当成有效分享，也不拿当天赛题冒充原赛题。
+  const badParam=auto&&rawShareParam()!==null&&!incomingShare;
   $('daily').showModal();
   $('dailyStart').hidden=true;$('dailyStart').disabled=false;$('dailyShare').hidden=true;$('dailyMine').hidden=true;$('dailyList').replaceChildren();
   $('dailyPreview').hidden=true;
   $('dailyShareText').hidden=true;$('dailyShareText').value='';
   setShareState('','');
   updateRetryButton();$('dailyMeta').textContent='正在获取今日赛道…';note('');
-  if(incomingShare)setShareState('isShare','正在核对好友分享的每日挑战 #'+incomingShare.id+'…');
+  if(badParam)setShareState('isError','分享链接参数无效，无法识别好友分享的赛题；未自动打开任何挑战，也没有用今日赛题冒充原赛题。');
+  else if(incomingShare)setShareState('isShare','正在核对好友分享的每日挑战 #'+incomingShare.id+'…');
+  // 云初始化已失败/超时：不再等待云端，直接给出无法确认状态。
+  if(cloudFail||!cloud){
+    if(!badParam&&incomingShare)setShareState('isError','暂时无法确认好友分享的每日挑战 #'+incomingShare.id+'：云服务未加载完成，可稍后重试或离线游玩。');
+    else if(!badParam&&rawShareParam()!==null)setShareState('isError','暂时无法确认分享赛题：云服务未加载完成，可稍后重试或离线游玩。');
+    $('dailyMeta').textContent='云服务暂不可用，今日挑战未加载';
+    $('dailyStart').hidden=true;$('dailyShare').hidden=true;
+    note('当前离线，不影响正常游玩；联网后重新打开链接可继续核对。');
+    return;
+  }
   try{
     const data=await loadToday();
     if(session!==visit||!$('daily').open)return;
@@ -5691,9 +5725,9 @@ function loadSdk(){
   const s=document.createElement('script');
   s.src=SDK_SRC;s.async=true;
   s.onload=init;
-  s.onerror=()=>console.info('cloud sdk unavailable; offline play only');
+  s.onerror=()=>{console.info('cloud sdk unavailable; offline play only');settleCloud(true)};
   document.head.appendChild(s);
-  setTimeout(()=>{if(!ready)console.info('cloud sdk timeout or unavailable; offline play only')},8000);
+  setTimeout(()=>{if(!ready){console.info('cloud sdk timeout or unavailable; offline play only');settleCloud(true)}},8000);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',loadSdk);
 else loadSdk();
