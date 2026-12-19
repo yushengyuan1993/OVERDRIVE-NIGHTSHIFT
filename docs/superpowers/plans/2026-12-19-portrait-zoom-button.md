@@ -6,7 +6,7 @@
 
 用户提供的两张截图为**首页竖屏**与**车库竖屏**。逐一复核：
 
-- 车库的 `#zoomIn`（`aria-label="放大"`）在竖屏短屏/常见竖屏下清晰可见（`docs/superpowers/evidence/_diag/garage-portrait-short.png` 确认），不是本报告所指问题。
+- 车库的 `#zoomIn`（`aria-label="放大"`）在竖屏短屏/常见竖屏下清晰可见（诊断截图确认），不是本报告所指问题。
 - 首页工具栏的 `#immerse`（四角展开/放大图标，点击进入横屏沉浸）在**横屏可见、竖屏消失**。根因是 CSS `@container (max-width:620px)` 中 `#app:not(.active) #immerse{display:none}`——旧设计为给账号入口让出 44px 可点区而隐藏沉浸入口。这就是"竖屏下放大按钮不见了"的确切所指。
 - 同类问题：`@container (max-width:395px)` 中 `.tools:has(#accountButton:not([hidden])) #help svg{display:none}` 会在窄屏把驾驶说明按钮变成无图标的空圈。
 
@@ -29,7 +29,7 @@
 - 车库 `zoomIn/zoomOut/resetView` 五视口可见可达且可点击。
 - 无页面脚本错误。
 
-截图留档于 `docs/superpowers/evidence/_diag/`（本地诊断证据，未入库）。
+诊断截图为本地临时证据，验证后已清理、未入库。
 
 **回归全过**：`nonrace-layout` 116/116（四视口各 29/29）、`nonrace-visual-validate` 104/104、`daily-share` 84/84、`daily-share-autoopen` 48/48、`account-ui`、`device-verification` 34/34。
 
