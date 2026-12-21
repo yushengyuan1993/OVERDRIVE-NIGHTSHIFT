@@ -26,13 +26,26 @@ button svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.85;fill:non
 .brand{gap:10px;font:italic 1000 19px/1 'Arial Black',Arial,sans-serif;letter-spacing:.035em}
 .brand svg{width:46px;height:30px;color:var(--lime)}
 .tools{gap:10px;pointer-events:auto;margin-left:auto}
-/* 首页将低频工具收进更多菜单；比赛中的操作按钮保持原位。 */
+/* 首页将低频工具收进“更多”面板；比赛中 .morePanel 以 display:contents 让按钮回到工具栏原位。 */
 #moreTools{display:none}
-#app:not(.active) #moreTools{display:flex}
-#app:not(.active) .tools:not(.more-open) :is(#sound,#help){display:none}
-#app:not(.active) .tools.more-open :is(#sound,#help){position:absolute;top:52px;z-index:8;background:#101d30}
-#app:not(.active) .tools.more-open #help{right:0}
-#app:not(.active) .tools.more-open #sound{right:52px}
+#app:not(.active) #moreTools{display:inline-flex}
+#app:not(.active) .tools{position:relative}
+#app:not(.active) .morePanel{display:none}
+#app:not(.active) .tools.more-open .morePanel{
+  display:grid;position:absolute;top:calc(100% + 8px);right:0;z-index:9;
+  width:max-content;min-width:178px;padding:6px;gap:4px;
+  background:#0b1729f5;border:1px solid #62edff59;border-radius:10px;
+  box-shadow:0 10px 28px #020610b8;backdrop-filter:blur(12px)
+}
+#app:not(.active) .tools.more-open .morePanel button{
+  width:100%;min-height:44px;min-width:0;justify-content:flex-start;gap:10px;
+  padding:0 12px;border-radius:7px;background:transparent;font-size:14px
+}
+#app:not(.active) .tools.more-open .morePanel button:hover{background:#1b3a58}
+/* 菜单项的文字标签只在面板内显示，比赛中仍是纯图标按钮。 */
+.morePanel button span{display:none}
+#app:not(.active) .tools.more-open .morePanel button span{display:inline}
+.morePanel{display:contents}
 .icon{border-radius:50%;background:#0610209e;border:1px solid #b7d9ff55;backdrop-filter:blur(12px)}
 #sound[aria-pressed=false] .on,#sound[aria-pressed=true] .off{display:none}
 #sound[aria-pressed=true]{color:var(--lime)}
@@ -615,8 +628,7 @@ dialog:not(.award){max-width:calc(100cqw - 2 * max(6px,var(--left),var(--right))
  #dailyButton span span{display:none}
  #accountButton{width:44px;min-width:44px;padding:0;justify-content:center}
  #accountButton #accountLabel{display:none}
- /* 窄屏空间有限：横屏沉浸（放大）入口移到工具栏下方单独一行，保证 44px 可点区且不被挤出视口 */
- #app:not(.active) #immerse{position:absolute;top:calc(100% + 6px);right:0;z-index:3}
+ /* 窄屏空间有限：横屏沉浸入口收进“更多”面板，一级工具栏只保留主要入口 */
  #app:not(.active) .top{left:max(8px,var(--left));right:max(8px,var(--right))}
 }
 @container (max-width:395px){
@@ -808,13 +820,15 @@ dialog:not(.award){max-width:calc(100cqw - 2 * max(6px,var(--left),var(--right))
         <span id="accountLabel">账号</span>
       </button>
       <button id="careerButton" aria-haspopup="dialog">生涯 <b id="levelChip">LV.1</b></button>
-      <button id="difficulty" title="切换难度" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-4m7 4V10m7 10V4" stroke-width="4"/></svg><span id="levelLabel">专业</span></button>
+      <button id="difficulty" title="切换难度" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-4m7 4V10m7 10V4" stroke-width="4"/></svg><span id="levelLabel">难度 · 专业</span></button>
       <button id="garageButton" aria-controls="garage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 3-6h12l3 6v7H3zm0 0h18M5 18v2m14-2v2M6 14h2m8 0h2"/></svg>车库</button>
-      <button class="icon" id="flipScreen" hidden aria-label="翻转横屏方向" title="翻转横屏方向"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 0 1 16-4l2 3m0-5v5h-5M21 14a9 9 0 0 1-16 4l-2-3m0 5v-5h5"/></svg></button>
-      <button class="icon" id="immerse" hidden aria-pressed="false" aria-label="横屏沉浸" title="横屏沉浸"><svg viewBox="0 0 24 24"><path class="expand" d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><path class="collapse" d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></svg></button>
-      <button class="icon" id="moreTools" aria-label="更多工具" aria-expanded="false" title="更多工具"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg></button>
-      <button class="icon" id="sound" title="开启声音" aria-label="声音" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 9v6h5l6 5V4L7 9z"/><path class="off" d="M17 10l5 5m0-5-5 5"/><path class="on" d="M16.5 8q4 4 0 8m3-11q6 7 0 14"/></svg></button>
-      <button class="icon" id="help" title="驾驶说明" aria-label="驾驶说明" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14m0 3h.01"/></svg></button>
+      <button class="icon" id="moreTools" aria-label="更多工具" aria-expanded="false" aria-controls="morePanel" title="更多工具"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg></button>
+      <div class="morePanel" id="morePanel" role="group" aria-label="更多工具">
+        <button class="icon" id="sound" title="开启声音" aria-label="声音" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9v6h5l6 5V4L7 9z"/><path class="off" d="M17 10l5 5m0-5-5 5"/><path class="on" d="M16.5 8q4 4 0 8m3-11q6 7 0 14"/></svg><span>声音</span></button>
+        <button class="icon" id="help" title="驾驶说明" aria-label="驾驶说明" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14m0 3h.01"/></svg><span>驾驶说明</span></button>
+        <button class="icon" id="flipScreen" hidden aria-label="翻转横屏方向" title="翻转横屏方向"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 0 1 16-4l2 3m0-5v5h-5M21 14a9 9 0 0 1-16 4l-2-3m0 5v-5h5"/></svg><span>翻转方向</span></button>
+        <button class="icon" id="immerse" hidden aria-pressed="false" aria-label="横屏沉浸" title="横屏沉浸"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="expand" d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><path class="collapse" d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></svg><span>横屏沉浸</span></button>
+      </div>
       <button class="icon" id="view" title="切换视角 (C)" aria-label="切换视角" hidden><svg viewBox="0 0 24 24"><path d="M3 6h3l2-3h8l2 3h3v14H3z"/><circle cx="12" cy="12.8" r="4"/></svg></button>
       <button class="icon" id="pause" title="暂停 (P)" aria-label="暂停" hidden><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.5"/></svg></button>
     </div>
@@ -2326,7 +2340,8 @@ function simulate(dt){
 const moreTools=$('moreTools'),toolsBar=moreTools.parentElement;
 function closeMoreTools(){toolsBar.classList.remove('more-open');moreTools.setAttribute('aria-expanded','false')}
 moreTools.onclick=()=>{const open=toolsBar.classList.toggle('more-open');moreTools.setAttribute('aria-expanded',String(open))};
-document.addEventListener('click',event=>{if(!toolsBar.contains(event.target)||event.target.closest('#sound,#help'))closeMoreTools()});
+// 除“更多”按钮自身（由 onclick 切换）外，点击面板项、工具栏其他按钮或页面空白都关闭菜单。
+document.addEventListener('click',event=>{if(!event.target.closest||!event.target.closest('#moreTools'))closeMoreTools()});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&toolsBar.classList.contains('more-open')){closeMoreTools();moreTools.focus()}});
 const gl=scene.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance'});
 if(!gl){
@@ -4640,7 +4655,7 @@ function milestones(){
  ];
 }
 function updateLevel(){
- $('levelLabel').textContent=levels[difficulty];
+ $('levelLabel').textContent='难度 · '+levels[difficulty];
  $('difficulty').dataset.level=difficulty;
  const note=['转向辅助，减轻贴墙风险','标准操控与对手','对手更快，会漂移抢线'][difficulty];
  $('difficulty').title=levels[difficulty]+' · '+note+' · 点击切换难度';

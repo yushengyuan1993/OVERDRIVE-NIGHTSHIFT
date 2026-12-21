@@ -65,10 +65,15 @@ function boxOf(page, id) {
     await page.goto('https://game.invalid/');
     await page.waitForFunction(() => !document.getElementById('accountButton').hidden, { timeout: 15000 });
 
-    // 1) 放大/沉浸入口：期望可见（移动端含竖屏/横屏），PC 隐藏（非触摸设备）
+    // 1) 放大/沉浸入口：按 2026-12-21 顶部菜单优化，首页默认收进“更多”面板；
+    //    展开后移动端可见可达，PC 非触摸设备仍隐藏。
+    const immClosed = await boxOf(page, 'immerse');
+    add(vp.name, '沉浸入口首页默认收起', !immClosed.visible, `visible=${immClosed.visible}`);
+    await page.evaluate(() => document.getElementById('moreTools').click());
     const imm = await boxOf(page, 'immerse');
-    add(vp.name, '沉浸/放大入口可见性符合设备', vp.expectImmersive ? (imm.visible && imm.hit) : (!imm.visible),
+    add(vp.name, '沉浸/放大入口在更多面板可见性符合设备', vp.expectImmersive ? (imm.visible && imm.hit) : (!imm.visible),
       `visible=${imm.visible} hit=${imm.hit} display=${imm.display}`);
+    await page.evaluate(() => document.getElementById('moreTools').click());
 
     // 2) 首页工具栏按钮无越界、无重叠、全部命中
     const audit = await page.evaluate(() => {
