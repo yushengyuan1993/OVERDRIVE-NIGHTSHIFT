@@ -1,0 +1,1340 @@
+[
+  {
+    "item": "T01 真实触摸驱动连漂事件链",
+    "ok": true,
+    "detail": "held=[[2,\"left\"]] best=2",
+    "evidence": "CDP多触点"
+  },
+  {
+    "item": "T01 466m 直接换向 best=2",
+    "ok": true,
+    "detail": "best=2 boosts=2 impacts=0 d=735",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "T02 430m 过早反打 best=1",
+    "ok": true,
+    "detail": "best=1 boosts=1 impacts=0 d=735",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "T03 490m 自然出漂后换向 best=2",
+    "ok": true,
+    "detail": "best=2 boosts=2 impacts=0 d=736",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "T04/T09 普通计时 不启用连漂候选",
+    "ok": true,
+    "detail": "link=false best=0",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "T04/T09 每日 不启用连漂候选",
+    "ok": true,
+    "detail": "link=false best=0",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "T04/T09 锦标赛 不启用连漂候选",
+    "ok": true,
+    "detail": "link=false best=0",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "T05 刹车 不错误衔接",
+    "ok": true,
+    "detail": "link=false",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "T05 冷却 不错误衔接",
+    "ok": true,
+    "detail": "link=false",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "T05 掉速 不错误衔接",
+    "ok": true,
+    "detail": "link=false",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "T05 未达一级 不错误衔接",
+    "ok": true,
+    "detail": "link=false",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "T04 直道快速左右交替无 A1 特权",
+    "ok": true,
+    "detail": "boosts=0 link=false best=0",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "T04 跨圈候选被清除",
+    "ok": true,
+    "detail": "link=false best=1",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "T06 同弯重复拨动不重复结算",
+    "ok": true,
+    "detail": "first={\"best\":1,\"chain\":1,\"energy\":0.152,\"delay\":0.152,\"boosts\":1,\"link\":true} second={\"best\":1,\"chain\":1,\"energy\":0.152,\"delay\":0.152,\"boosts\":0,\"link\":true}",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "T06 三弯顺次换向各结算一次",
+    "ok": true,
+    "detail": "{\"best\":3,\"boosts\":3,\"links\":2,\"impacts\":0,\"d\":1100.0547579620538,\"link\":false,\"energy\":0.830291666666677}",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "T10 提前18m允许",
+    "ok": true,
+    "detail": "pos=456",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "T10 提前19m拒绝",
+    "ok": true,
+    "detail": "pos=455",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "T10 镜像提前18m允许",
+    "ok": true,
+    "detail": "mirror",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "T10 镜像提前19m拒绝",
+    "ok": true,
+    "detail": "mirror",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "T10 60/61m 与 24/25m 边界（Node 单元测试实际执行）",
+    "ok": true,
+    "detail": "drift-link.cjs 输出含间隔 60/61m 与入弯截止断言",
+    "evidence": "Node单元测试"
+  },
+  {
+    "item": "T10 30/60/120Hz 固定步一致（Node 单元测试实际执行）",
+    "ok": true,
+    "detail": "drift-link.cjs 输出含 30/60/120Hz 断言",
+    "evidence": "Node单元测试"
+  },
+  {
+    "item": "T07 双指同时换向+氮气",
+    "ok": true,
+    "detail": "held=[[3,\"left\"],[4,\"nitro\"]] boost=true",
+    "evidence": "CDP多触点"
+  },
+  {
+    "item": "T07 跨中线换向不粘键",
+    "ok": true,
+    "detail": "held=[[5,\"right\"]]",
+    "evidence": "CDP多触点"
+  },
+  {
+    "item": "T07 键盘左右重叠不判为反打",
+    "ok": true,
+    "detail": "{\"link\":false,\"keys\":[\"left\",\"right\"]}",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "T08 中断前已取得合法奖励",
+    "ok": true,
+    "detail": "best=1",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "T08 暂停 前后状态比较",
+    "ok": true,
+    "detail": "before{phase=race link=true pending=false best=1 held=0} after{phase=paused link=false pending=false best=1 held=0}",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "T08 恢复 前后状态比较",
+    "ok": true,
+    "detail": "before{phase=paused link=false best=1} after{phase=race link=false best=1}",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "T08 重开 前后状态比较",
+    "ok": true,
+    "detail": "before{phase=race link=true pending=false best=1 held=0} after{phase=count link=false pending=false best=0 held=0}",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "T08 回首页 前后状态比较",
+    "ok": true,
+    "detail": "before{phase=race link=true pending=false best=1 held=0} after{phase=home link=false pending=false best=0 held=0}",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "T08 旋转 前后状态比较",
+    "ok": true,
+    "detail": "before{phase=race link=true pending=false best=1 held=0} after{phase=paused link=false pending=false best=1 held=0}",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "T08 失焦 前后状态比较",
+    "ok": true,
+    "detail": "before{phase=race link=true pending=false best=1 held=0} after{phase=paused link=false pending=false best=1 held=0}",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "T08 切后台 前后状态比较",
+    "ok": true,
+    "detail": "before{phase=race link=true pending=false best=1 held=0} after{phase=paused link=false pending=false best=1 held=0}",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "UI 提示 截图为比赛态且面板关闭",
+    "ok": true,
+    "detail": "phase=race panelOpen=false file=drift-hud-402x776.png",
+    "evidence": "截图观察"
+  },
+  {
+    "item": "UI 提示 弯道预告数据同帧存在（视觉核对留档）",
+    "ok": true,
+    "detail": "notice= bends=[{\"start\":165,\"end\":474,\"dir\":1},{\"start\":509,\"end\":694,\"dir\":-1}]",
+    "evidence": "截图观察"
+  },
+  {
+    "item": "T08 指针取消前后状态比较",
+    "ok": true,
+    "detail": "pid=2 best 1→1→1 link true→false",
+    "evidence": "CDP多触点"
+  },
+  {
+    "item": "矩阵 竖屏360x540/登录/旧档 六个一级入口可见",
+    "ok": true,
+    "detail": "[]",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏360x540/登录/旧档 触控区≥44px",
+    "ok": true,
+    "detail": "min=44.0",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏360x540/登录/旧档 开赛进入倒计时",
+    "ok": true,
+    "detail": "phase=count",
+    "evidence": "CDP多触点"
+  },
+  {
+    "item": "矩阵 竖屏360x540/登录/旧档 暂停/恢复",
+    "ok": true,
+    "detail": "pause=paused resume=count",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏360x540/登录/旧档 回首页清状态",
+    "ok": true,
+    "detail": "phase=home link=false pending=false",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏360x540/登录/旧档 旋转翻转状态",
+    "ok": true,
+    "detail": "rot 1→-1 reverse false→true",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏360x540/登录/旧档 旋转后无残留方向",
+    "ok": true,
+    "detail": "held=[] tapDir=0",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏360x540/登录/旧档 旧纪录/影子被读取",
+    "ok": true,
+    "detail": "pb=55000 trialBest={\"time\":120,\"samples\":677,\"valid\":true}",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏360x540/登录/旧档 七项旧成就被读取",
+    "ok": true,
+    "detail": "true,true,true,true,true,true,true",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏360x540/登录/旧档 未完成杯赛/游客身份保持",
+    "ok": true,
+    "detail": "board=3 player=LEGACY-TOURIST-0001",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏360x540/登录/旧档 会话解析走模拟 SDK",
+    "ok": true,
+    "detail": "[{\"name\":\"resolve_session\",\"p\":{\"p_token\":\"SYNTH-VERIFY\"}}]",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏360x540/登录/旧档 无脚本错误",
+    "ok": true,
+    "detail": "none",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏360x540/登录/净档 六个一级入口可见",
+    "ok": true,
+    "detail": "[]",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏360x540/登录/净档 触控区≥44px",
+    "ok": true,
+    "detail": "min=44.0",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏360x540/登录/净档 开赛进入倒计时",
+    "ok": true,
+    "detail": "phase=count",
+    "evidence": "CDP多触点"
+  },
+  {
+    "item": "矩阵 竖屏360x540/登录/净档 暂停/恢复",
+    "ok": true,
+    "detail": "pause=paused resume=count",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏360x540/登录/净档 回首页清状态",
+    "ok": true,
+    "detail": "phase=home link=false pending=false",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏360x540/登录/净档 旋转翻转状态",
+    "ok": true,
+    "detail": "rot 1→-1 reverse false→true",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏360x540/登录/净档 旋转后无残留方向",
+    "ok": true,
+    "detail": "held=[] tapDir=0",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏360x540/登录/净档 会话解析走模拟 SDK",
+    "ok": true,
+    "detail": "[{\"name\":\"resolve_session\",\"p\":{\"p_token\":\"SYNTH-VERIFY\"}}]",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏360x540/登录/净档 无脚本错误",
+    "ok": true,
+    "detail": "none",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏360x540/未登录/旧档 六个一级入口可见",
+    "ok": true,
+    "detail": "[]",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏360x540/未登录/旧档 触控区≥44px",
+    "ok": true,
+    "detail": "min=44.0",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏360x540/未登录/旧档 开赛进入倒计时",
+    "ok": true,
+    "detail": "phase=count",
+    "evidence": "CDP多触点"
+  },
+  {
+    "item": "矩阵 竖屏360x540/未登录/旧档 暂停/恢复",
+    "ok": true,
+    "detail": "pause=paused resume=count",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏360x540/未登录/旧档 回首页清状态",
+    "ok": true,
+    "detail": "phase=home link=false pending=false",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏360x540/未登录/旧档 旋转翻转状态",
+    "ok": true,
+    "detail": "rot 1→-1 reverse false→true",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏360x540/未登录/旧档 旋转后无残留方向",
+    "ok": true,
+    "detail": "held=[] tapDir=0",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏360x540/未登录/旧档 旧纪录/影子被读取",
+    "ok": true,
+    "detail": "pb=55000 trialBest={\"time\":120,\"samples\":677,\"valid\":true}",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏360x540/未登录/旧档 七项旧成就被读取",
+    "ok": true,
+    "detail": "true,true,true,true,true,true,true",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏360x540/未登录/旧档 未完成杯赛/游客身份保持",
+    "ok": true,
+    "detail": "board=3 player=LEGACY-TOURIST-0001",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏360x540/未登录/旧档 无脚本错误",
+    "ok": true,
+    "detail": "none",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏360x540/未登录/净档 六个一级入口可见",
+    "ok": true,
+    "detail": "[]",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏360x540/未登录/净档 触控区≥44px",
+    "ok": true,
+    "detail": "min=44.0",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏360x540/未登录/净档 开赛进入倒计时",
+    "ok": true,
+    "detail": "phase=count",
+    "evidence": "CDP多触点"
+  },
+  {
+    "item": "矩阵 竖屏360x540/未登录/净档 暂停/恢复",
+    "ok": true,
+    "detail": "pause=paused resume=count",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏360x540/未登录/净档 回首页清状态",
+    "ok": true,
+    "detail": "phase=home link=false pending=false",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏360x540/未登录/净档 旋转翻转状态",
+    "ok": true,
+    "detail": "rot 1→-1 reverse false→true",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏360x540/未登录/净档 旋转后无残留方向",
+    "ok": true,
+    "detail": "held=[] tapDir=0",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏360x540/未登录/净档 无脚本错误",
+    "ok": true,
+    "detail": "none",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏402x776/登录/旧档 六个一级入口可见",
+    "ok": true,
+    "detail": "[]",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏402x776/登录/旧档 触控区≥44px",
+    "ok": true,
+    "detail": "min=44.0",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏402x776/登录/旧档 开赛进入倒计时",
+    "ok": true,
+    "detail": "phase=count",
+    "evidence": "CDP多触点"
+  },
+  {
+    "item": "矩阵 竖屏402x776/登录/旧档 暂停/恢复",
+    "ok": true,
+    "detail": "pause=paused resume=count",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏402x776/登录/旧档 回首页清状态",
+    "ok": true,
+    "detail": "phase=home link=false pending=false",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏402x776/登录/旧档 旋转翻转状态",
+    "ok": true,
+    "detail": "rot 1→-1 reverse false→true",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏402x776/登录/旧档 旋转后无残留方向",
+    "ok": true,
+    "detail": "held=[] tapDir=0",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏402x776/登录/旧档 旧纪录/影子被读取",
+    "ok": true,
+    "detail": "pb=55000 trialBest={\"time\":120,\"samples\":677,\"valid\":true}",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏402x776/登录/旧档 七项旧成就被读取",
+    "ok": true,
+    "detail": "true,true,true,true,true,true,true",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏402x776/登录/旧档 未完成杯赛/游客身份保持",
+    "ok": true,
+    "detail": "board=3 player=LEGACY-TOURIST-0001",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏402x776/登录/旧档 会话解析走模拟 SDK",
+    "ok": true,
+    "detail": "[{\"name\":\"resolve_session\",\"p\":{\"p_token\":\"SYNTH-VERIFY\"}}]",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏402x776/登录/旧档 无脚本错误",
+    "ok": true,
+    "detail": "none",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏402x776/登录/净档 六个一级入口可见",
+    "ok": true,
+    "detail": "[]",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏402x776/登录/净档 触控区≥44px",
+    "ok": true,
+    "detail": "min=44.0",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏402x776/登录/净档 开赛进入倒计时",
+    "ok": true,
+    "detail": "phase=count",
+    "evidence": "CDP多触点"
+  },
+  {
+    "item": "矩阵 竖屏402x776/登录/净档 暂停/恢复",
+    "ok": true,
+    "detail": "pause=paused resume=count",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏402x776/登录/净档 回首页清状态",
+    "ok": true,
+    "detail": "phase=home link=false pending=false",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏402x776/登录/净档 旋转翻转状态",
+    "ok": true,
+    "detail": "rot 1→-1 reverse false→true",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏402x776/登录/净档 旋转后无残留方向",
+    "ok": true,
+    "detail": "held=[] tapDir=0",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏402x776/登录/净档 会话解析走模拟 SDK",
+    "ok": true,
+    "detail": "[{\"name\":\"resolve_session\",\"p\":{\"p_token\":\"SYNTH-VERIFY\"}}]",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏402x776/登录/净档 无脚本错误",
+    "ok": true,
+    "detail": "none",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏402x776/未登录/旧档 六个一级入口可见",
+    "ok": true,
+    "detail": "[]",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏402x776/未登录/旧档 触控区≥44px",
+    "ok": true,
+    "detail": "min=44.0",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏402x776/未登录/旧档 开赛进入倒计时",
+    "ok": true,
+    "detail": "phase=count",
+    "evidence": "CDP多触点"
+  },
+  {
+    "item": "矩阵 竖屏402x776/未登录/旧档 暂停/恢复",
+    "ok": true,
+    "detail": "pause=paused resume=count",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏402x776/未登录/旧档 回首页清状态",
+    "ok": true,
+    "detail": "phase=home link=false pending=false",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏402x776/未登录/旧档 旋转翻转状态",
+    "ok": true,
+    "detail": "rot 1→-1 reverse false→true",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏402x776/未登录/旧档 旋转后无残留方向",
+    "ok": true,
+    "detail": "held=[] tapDir=0",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏402x776/未登录/旧档 旧纪录/影子被读取",
+    "ok": true,
+    "detail": "pb=55000 trialBest={\"time\":120,\"samples\":677,\"valid\":true}",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏402x776/未登录/旧档 七项旧成就被读取",
+    "ok": true,
+    "detail": "true,true,true,true,true,true,true",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏402x776/未登录/旧档 未完成杯赛/游客身份保持",
+    "ok": true,
+    "detail": "board=3 player=LEGACY-TOURIST-0001",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏402x776/未登录/旧档 无脚本错误",
+    "ok": true,
+    "detail": "none",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏402x776/未登录/净档 六个一级入口可见",
+    "ok": true,
+    "detail": "[]",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏402x776/未登录/净档 触控区≥44px",
+    "ok": true,
+    "detail": "min=44.0",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏402x776/未登录/净档 开赛进入倒计时",
+    "ok": true,
+    "detail": "phase=count",
+    "evidence": "CDP多触点"
+  },
+  {
+    "item": "矩阵 竖屏402x776/未登录/净档 暂停/恢复",
+    "ok": true,
+    "detail": "pause=paused resume=count",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏402x776/未登录/净档 回首页清状态",
+    "ok": true,
+    "detail": "phase=home link=false pending=false",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏402x776/未登录/净档 旋转翻转状态",
+    "ok": true,
+    "detail": "rot 1→-1 reverse false→true",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏402x776/未登录/净档 旋转后无残留方向",
+    "ok": true,
+    "detail": "held=[] tapDir=0",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏402x776/未登录/净档 无脚本错误",
+    "ok": true,
+    "detail": "none",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏776x402/登录/旧档 六个一级入口可见",
+    "ok": true,
+    "detail": "[]",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏776x402/登录/旧档 触控区≥44px",
+    "ok": true,
+    "detail": "min=44.0",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏776x402/登录/旧档 开赛进入倒计时",
+    "ok": true,
+    "detail": "phase=count",
+    "evidence": "CDP多触点"
+  },
+  {
+    "item": "矩阵 横屏776x402/登录/旧档 暂停/恢复",
+    "ok": true,
+    "detail": "pause=paused resume=count",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏776x402/登录/旧档 回首页清状态",
+    "ok": true,
+    "detail": "phase=home link=false pending=false",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏776x402/登录/旧档 旋转翻转状态",
+    "ok": true,
+    "detail": "rot 0→0 reverse false→true",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏776x402/登录/旧档 旋转后无残留方向",
+    "ok": true,
+    "detail": "held=[] tapDir=0",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏776x402/登录/旧档 旧纪录/影子被读取",
+    "ok": true,
+    "detail": "pb=55000 trialBest={\"time\":120,\"samples\":677,\"valid\":true}",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏776x402/登录/旧档 七项旧成就被读取",
+    "ok": true,
+    "detail": "true,true,true,true,true,true,true",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏776x402/登录/旧档 未完成杯赛/游客身份保持",
+    "ok": true,
+    "detail": "board=3 player=LEGACY-TOURIST-0001",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏776x402/登录/旧档 会话解析走模拟 SDK",
+    "ok": true,
+    "detail": "[{\"name\":\"resolve_session\",\"p\":{\"p_token\":\"SYNTH-VERIFY\"}}]",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏776x402/登录/旧档 无脚本错误",
+    "ok": true,
+    "detail": "none",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏776x402/登录/净档 六个一级入口可见",
+    "ok": true,
+    "detail": "[]",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏776x402/登录/净档 触控区≥44px",
+    "ok": true,
+    "detail": "min=44.0",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏776x402/登录/净档 开赛进入倒计时",
+    "ok": true,
+    "detail": "phase=count",
+    "evidence": "CDP多触点"
+  },
+  {
+    "item": "矩阵 横屏776x402/登录/净档 暂停/恢复",
+    "ok": true,
+    "detail": "pause=paused resume=count",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏776x402/登录/净档 回首页清状态",
+    "ok": true,
+    "detail": "phase=home link=false pending=false",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏776x402/登录/净档 旋转翻转状态",
+    "ok": true,
+    "detail": "rot 0→0 reverse false→true",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏776x402/登录/净档 旋转后无残留方向",
+    "ok": true,
+    "detail": "held=[] tapDir=0",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏776x402/登录/净档 会话解析走模拟 SDK",
+    "ok": true,
+    "detail": "[{\"name\":\"resolve_session\",\"p\":{\"p_token\":\"SYNTH-VERIFY\"}}]",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏776x402/登录/净档 无脚本错误",
+    "ok": true,
+    "detail": "none",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏776x402/未登录/旧档 六个一级入口可见",
+    "ok": true,
+    "detail": "[]",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏776x402/未登录/旧档 触控区≥44px",
+    "ok": true,
+    "detail": "min=44.0",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏776x402/未登录/旧档 开赛进入倒计时",
+    "ok": true,
+    "detail": "phase=count",
+    "evidence": "CDP多触点"
+  },
+  {
+    "item": "矩阵 横屏776x402/未登录/旧档 暂停/恢复",
+    "ok": true,
+    "detail": "pause=paused resume=count",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏776x402/未登录/旧档 回首页清状态",
+    "ok": true,
+    "detail": "phase=home link=false pending=false",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏776x402/未登录/旧档 旋转翻转状态",
+    "ok": true,
+    "detail": "rot 0→0 reverse false→true",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏776x402/未登录/旧档 旋转后无残留方向",
+    "ok": true,
+    "detail": "held=[] tapDir=0",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏776x402/未登录/旧档 旧纪录/影子被读取",
+    "ok": true,
+    "detail": "pb=55000 trialBest={\"time\":120,\"samples\":677,\"valid\":true}",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏776x402/未登录/旧档 七项旧成就被读取",
+    "ok": true,
+    "detail": "true,true,true,true,true,true,true",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏776x402/未登录/旧档 未完成杯赛/游客身份保持",
+    "ok": true,
+    "detail": "board=3 player=LEGACY-TOURIST-0001",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏776x402/未登录/旧档 无脚本错误",
+    "ok": true,
+    "detail": "none",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏776x402/未登录/净档 六个一级入口可见",
+    "ok": true,
+    "detail": "[]",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏776x402/未登录/净档 触控区≥44px",
+    "ok": true,
+    "detail": "min=44.0",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏776x402/未登录/净档 开赛进入倒计时",
+    "ok": true,
+    "detail": "phase=count",
+    "evidence": "CDP多触点"
+  },
+  {
+    "item": "矩阵 横屏776x402/未登录/净档 暂停/恢复",
+    "ok": true,
+    "detail": "pause=paused resume=count",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏776x402/未登录/净档 回首页清状态",
+    "ok": true,
+    "detail": "phase=home link=false pending=false",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏776x402/未登录/净档 旋转翻转状态",
+    "ok": true,
+    "detail": "rot 0→0 reverse false→true",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏776x402/未登录/净档 旋转后无残留方向",
+    "ok": true,
+    "detail": "held=[] tapDir=0",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏776x402/未登录/净档 无脚本错误",
+    "ok": true,
+    "detail": "none",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏744x340/登录/旧档 六个一级入口可见",
+    "ok": true,
+    "detail": "[]",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏744x340/登录/旧档 触控区≥44px",
+    "ok": true,
+    "detail": "min=44.0",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏744x340/登录/旧档 开赛进入倒计时",
+    "ok": true,
+    "detail": "phase=count",
+    "evidence": "CDP多触点"
+  },
+  {
+    "item": "矩阵 横屏744x340/登录/旧档 暂停/恢复",
+    "ok": true,
+    "detail": "pause=paused resume=count",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏744x340/登录/旧档 回首页清状态",
+    "ok": true,
+    "detail": "phase=home link=false pending=false",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏744x340/登录/旧档 旋转翻转状态",
+    "ok": true,
+    "detail": "rot 0→0 reverse false→true",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏744x340/登录/旧档 旋转后无残留方向",
+    "ok": true,
+    "detail": "held=[] tapDir=0",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏744x340/登录/旧档 旧纪录/影子被读取",
+    "ok": true,
+    "detail": "pb=55000 trialBest={\"time\":120,\"samples\":677,\"valid\":true}",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏744x340/登录/旧档 七项旧成就被读取",
+    "ok": true,
+    "detail": "true,true,true,true,true,true,true",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏744x340/登录/旧档 未完成杯赛/游客身份保持",
+    "ok": true,
+    "detail": "board=3 player=LEGACY-TOURIST-0001",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏744x340/登录/旧档 会话解析走模拟 SDK",
+    "ok": true,
+    "detail": "[{\"name\":\"resolve_session\",\"p\":{\"p_token\":\"SYNTH-VERIFY\"}}]",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏744x340/登录/旧档 无脚本错误",
+    "ok": true,
+    "detail": "none",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏744x340/登录/净档 六个一级入口可见",
+    "ok": true,
+    "detail": "[]",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏744x340/登录/净档 触控区≥44px",
+    "ok": true,
+    "detail": "min=44.0",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏744x340/登录/净档 开赛进入倒计时",
+    "ok": true,
+    "detail": "phase=count",
+    "evidence": "CDP多触点"
+  },
+  {
+    "item": "矩阵 横屏744x340/登录/净档 暂停/恢复",
+    "ok": true,
+    "detail": "pause=paused resume=count",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏744x340/登录/净档 回首页清状态",
+    "ok": true,
+    "detail": "phase=home link=false pending=false",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏744x340/登录/净档 旋转翻转状态",
+    "ok": true,
+    "detail": "rot 0→0 reverse false→true",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏744x340/登录/净档 旋转后无残留方向",
+    "ok": true,
+    "detail": "held=[] tapDir=0",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏744x340/登录/净档 会话解析走模拟 SDK",
+    "ok": true,
+    "detail": "[{\"name\":\"resolve_session\",\"p\":{\"p_token\":\"SYNTH-VERIFY\"}}]",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏744x340/登录/净档 无脚本错误",
+    "ok": true,
+    "detail": "none",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏744x340/未登录/旧档 六个一级入口可见",
+    "ok": true,
+    "detail": "[]",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏744x340/未登录/旧档 触控区≥44px",
+    "ok": true,
+    "detail": "min=44.0",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏744x340/未登录/旧档 开赛进入倒计时",
+    "ok": true,
+    "detail": "phase=count",
+    "evidence": "CDP多触点"
+  },
+  {
+    "item": "矩阵 横屏744x340/未登录/旧档 暂停/恢复",
+    "ok": true,
+    "detail": "pause=paused resume=count",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏744x340/未登录/旧档 回首页清状态",
+    "ok": true,
+    "detail": "phase=home link=false pending=false",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏744x340/未登录/旧档 旋转翻转状态",
+    "ok": true,
+    "detail": "rot 0→0 reverse false→true",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏744x340/未登录/旧档 旋转后无残留方向",
+    "ok": true,
+    "detail": "held=[] tapDir=0",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏744x340/未登录/旧档 旧纪录/影子被读取",
+    "ok": true,
+    "detail": "pb=55000 trialBest={\"time\":120,\"samples\":677,\"valid\":true}",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏744x340/未登录/旧档 七项旧成就被读取",
+    "ok": true,
+    "detail": "true,true,true,true,true,true,true",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏744x340/未登录/旧档 未完成杯赛/游客身份保持",
+    "ok": true,
+    "detail": "board=3 player=LEGACY-TOURIST-0001",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏744x340/未登录/旧档 无脚本错误",
+    "ok": true,
+    "detail": "none",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏744x340/未登录/净档 六个一级入口可见",
+    "ok": true,
+    "detail": "[]",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏744x340/未登录/净档 触控区≥44px",
+    "ok": true,
+    "detail": "min=44.0",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏744x340/未登录/净档 开赛进入倒计时",
+    "ok": true,
+    "detail": "phase=count",
+    "evidence": "CDP多触点"
+  },
+  {
+    "item": "矩阵 横屏744x340/未登录/净档 暂停/恢复",
+    "ok": true,
+    "detail": "pause=paused resume=count",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏744x340/未登录/净档 回首页清状态",
+    "ok": true,
+    "detail": "phase=home link=false pending=false",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏744x340/未登录/净档 旋转翻转状态",
+    "ok": true,
+    "detail": "rot 0→0 reverse false→true",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏744x340/未登录/净档 旋转后无残留方向",
+    "ok": true,
+    "detail": "held=[] tapDir=0",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏744x340/未登录/净档 无脚本错误",
+    "ok": true,
+    "detail": "none",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 PC1280x800/登录/旧档 六个一级入口可见",
+    "ok": true,
+    "detail": "[]",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 PC1280x800/登录/旧档 开赛进入倒计时",
+    "ok": true,
+    "detail": "phase=count",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 PC1280x800/登录/旧档 暂停/恢复",
+    "ok": true,
+    "detail": "pause=paused resume=count",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 PC1280x800/登录/旧档 回首页清状态",
+    "ok": true,
+    "detail": "phase=home link=false pending=false",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 PC1280x800/登录/旧档 旧纪录/影子被读取",
+    "ok": true,
+    "detail": "pb=55000 trialBest={\"time\":120,\"samples\":677,\"valid\":true}",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 PC1280x800/登录/旧档 七项旧成就被读取",
+    "ok": true,
+    "detail": "true,true,true,true,true,true,true",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 PC1280x800/登录/旧档 未完成杯赛/游客身份保持",
+    "ok": true,
+    "detail": "board=3 player=LEGACY-TOURIST-0001",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 PC1280x800/登录/旧档 会话解析走模拟 SDK",
+    "ok": true,
+    "detail": "[{\"name\":\"resolve_session\",\"p\":{\"p_token\":\"SYNTH-VERIFY\"}}]",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 PC1280x800/登录/旧档 无脚本错误",
+    "ok": true,
+    "detail": "none",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 PC1280x800/登录/净档 六个一级入口可见",
+    "ok": true,
+    "detail": "[]",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 PC1280x800/登录/净档 开赛进入倒计时",
+    "ok": true,
+    "detail": "phase=count",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 PC1280x800/登录/净档 暂停/恢复",
+    "ok": true,
+    "detail": "pause=paused resume=count",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 PC1280x800/登录/净档 回首页清状态",
+    "ok": true,
+    "detail": "phase=home link=false pending=false",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 PC1280x800/登录/净档 会话解析走模拟 SDK",
+    "ok": true,
+    "detail": "[{\"name\":\"resolve_session\",\"p\":{\"p_token\":\"SYNTH-VERIFY\"}}]",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 PC1280x800/登录/净档 无脚本错误",
+    "ok": true,
+    "detail": "none",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 PC1280x800/未登录/旧档 六个一级入口可见",
+    "ok": true,
+    "detail": "[]",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 PC1280x800/未登录/旧档 开赛进入倒计时",
+    "ok": true,
+    "detail": "phase=count",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 PC1280x800/未登录/旧档 暂停/恢复",
+    "ok": true,
+    "detail": "pause=paused resume=count",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 PC1280x800/未登录/旧档 回首页清状态",
+    "ok": true,
+    "detail": "phase=home link=false pending=false",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 PC1280x800/未登录/旧档 旧纪录/影子被读取",
+    "ok": true,
+    "detail": "pb=55000 trialBest={\"time\":120,\"samples\":677,\"valid\":true}",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 PC1280x800/未登录/旧档 七项旧成就被读取",
+    "ok": true,
+    "detail": "true,true,true,true,true,true,true",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 PC1280x800/未登录/旧档 未完成杯赛/游客身份保持",
+    "ok": true,
+    "detail": "board=3 player=LEGACY-TOURIST-0001",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 PC1280x800/未登录/旧档 无脚本错误",
+    "ok": true,
+    "detail": "none",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 PC1280x800/未登录/净档 六个一级入口可见",
+    "ok": true,
+    "detail": "[]",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 PC1280x800/未登录/净档 开赛进入倒计时",
+    "ok": true,
+    "detail": "phase=count",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 PC1280x800/未登录/净档 暂停/恢复",
+    "ok": true,
+    "detail": "pause=paused resume=count",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 PC1280x800/未登录/净档 回首页清状态",
+    "ok": true,
+    "detail": "phase=home link=false pending=false",
+    "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 PC1280x800/未登录/净档 无脚本错误",
+    "ok": true,
+    "detail": "none",
+    "evidence": "注入探针"
+  }
+]

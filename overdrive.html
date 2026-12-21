@@ -2042,9 +2042,9 @@ function updateDrive(c,dt,brake){
  if(!drift.dir&&elapsed>drive.until)drive.chain=0;
 }
 function breakChain(){
- drive.chain=0;drive.until=0;
+ drive.chain=0;drive.until=0;drive.link=null;drive.pendingLinkReward=null;
 }
-function rewardDrift(tier){
+function rewardDrift(tier,linked=false){
  // 每段弯道最多结算一次。连续贴近内线且无碰撞才计入完美漂移。
  const perfect=drift.apex>=.24;
  if(drive.bend!==drift.bend){
@@ -2055,7 +2055,7 @@ function rewardDrift(tier){
    gainEnergy((.052*tier+(perfect?.05:0))*multiplier);
    hero.power=max(hero.power,[0,.48,.86,1.32][tier]);
    events.push('boost');
-   say((perfect?'完美漂移':'出弯冲刺')+(drive.chain>1?'  ×'+drive.chain:'  '+Math.round(drift.distance)+' m'),1);
+   say(linked&&drive.chain>1?'连续漂移  ×'+drive.chain:(perfect?'完美漂移':'出弯冲刺')+(drive.chain>1?'  ×'+drive.chain:'  '+Math.round(drift.distance)+' m'),1);
  }
 }
 function checkPasses(){
@@ -2121,7 +2121,8 @@ function resetRace(timed=false){
  for(const c of cars)c.setup=setups[trial?0:modelOf(c)];
  hero=cars[0];elapsed=0;rank=cars.length;lapTimes=[];slip=hit=burst=0;
  drive={energy:0,left:0,fx:0,brake:0,uses:0,tap:false,start:false,chain:0,best:0,until:0,bend:null,perfect:0,close:0,
-   rush:0,kick:0,flyby:0,peak:0,passes:0,impacts:0,wetWin:false};
+   rush:0,kick:0,flyby:0,peak:0,passes:0,impacts:0,wetWin:false,
+   linkEnabled:!timed&&!cup&&!dailyRun,link:null,pendingLinkReward:null};
  resetWeather();
  drift={dir:0,angle:0,time:0,distance:0,total:0,lock:0,inside:0,guide:0,apex:0,bend:0};
  charge=.64;msg='';msgEnd=0;events.length=0;timeLeft=3;
@@ -2180,6 +2181,14 @@ function pilot(c,dt){
  const blocked=gap<11&&abs(c.x-front.x)<3.15;
  c.v+=clamp(((blocked?min(desired,front.v-3):desired)-c.v)*2,-30,(expert?25:21)*s.accel)*dt;
 }
+// 仅同圈相邻反向真实弯道允许衔接；弯道标识沿用漂移结算的圈号和起点。
+function linkTarget(c){
+ const lap=floor((c.d+4)/L);
+ const i=bends.findIndex(b=>lap*L+b.start===drift.bend&&b.dir===drift.dir);
+ if(i<0||i+1>=bends.length)return null;
+ const a=bends[i],b=bends[i+1],gap=b.start-a.end;
+ return b.dir===-a.dir&&gap>=0&&gap<=60?{lap,from:a,to:b,switched:false,entered:false}:null;
+}
 function endDrift(clean){
  if(!drift.dir)return;
  const tier=driftTier();
@@ -2187,9 +2196,14 @@ function endDrift(clean){
    if(trial){
      hero.power=max(hero.power,min(.78,.26+drift.time*.23));
      events.push('boost');say('出弯冲刺  ·  '+Math.round(drift.distance)+' m',.85);
+   }else if(drive.link&&drive.link.entered&&drive.link.switched&&drift.bend===drive.link.lap*L+drive.link.to.start){
+     // 结算等本步碰撞检测结束，避免同一步受撞仍提示成功。
+     drive.pendingLinkReward={tier,drift:{...drift},linked:true};
+     drive.link=null;
    }else rewardDrift(tier);
  }
- if(!clean)breakChain();
+ if(!clean){breakChain();drive.link=null;drive.pendingLinkReward=null}
+ else if(!tier&&drive.link?.entered)drive.link=null;
  drift.dir=0;drift.lock=.24;
 }
 function human(c,dt){
@@ -2211,14 +2225,39 @@ function human(c,dt){
  c.steer=mix(c.steer,steer,dt*turnRate*s.turn);
  // 入弯需要连续同向输入。较低的退出阈值可防止曲率波动造成反复切换。
  drift.lock=max(0,drift.lock-dt);
+ const completedLink=!!(drive.link&&drive.link.entered&&drive.link.switched&&drift.bend===drive.link.lap*L+drive.link.to.start);
+ if(drive.link){
+   const link=drive.link,pos=mod(c.d+4,L);
+   if(brake||c.cool||c.v<weather.entry-6||floor((c.d+4)/L)!==link.lap||
+      !link.entered&&pos>link.to.start+24||link.switched&&steer===link.from.dir)drive.link=null;
+   else if(!link.entered&&steer===link.to.dir&&!(left&&right))link.switched=true;
+ }
  if(drift.dir){
-   if(brake||c.cool>0||c.v<weather.entry-6||steer===-drift.dir)endDrift(false);
-   else if(!steer||k*drift.dir<.0025)endDrift(true);
- }else if(!brake&&!c.cool&&!drift.lock&&c.v>=weather.entry&&k*steer>.0045&&c.steer*steer>.74){
-   drift.dir=steer;drift.time=drift.distance=drift.apex=drift.insideTime=0;
-   const d=mod(c.d+4,L);
+   if(brake||c.cool>0||c.v<weather.entry-6)endDrift(false);
+   else if(steer===-drift.dir){
+     const link=drive.linkEnabled&&driftTier()?linkTarget(c):null,pos=mod(c.d+4,L);
+     if(link&&pos>=link.from.end-18&&pos<=link.from.end&&!(left&&right)){
+       link.switched=true;
+       // 提前出弯奖励也延后到碰撞判定，且仅结算一次。
+       drive.pendingLinkReward={tier:driftTier(),drift:{...drift},linked:completedLink};
+       drift.dir=0;drift.lock=.24;drive.link=link;
+     }else endDrift(false);
+   }else if(!steer||k*drift.dir<.0025){
+     const link=drive.linkEnabled&&steer===drift.dir&&driftTier()?linkTarget(c):null;
+     endDrift(true);
+     if(link){
+       if(drive.pendingLinkReward)drive.pendingLinkReward.next=link;else drive.link=link;
+     }
+   }
+ }else{
+   const d=mod(c.d+4,L),lap=floor((c.d+4)/L);
    const bend=bends.find(b=>b.dir===steer&&d>=b.start-8&&d<b.end+8);
-   drift.bend=floor((c.d+4)/L)*L+(bend?.start??floor(d/80)*80);
+   const link=drive.link,linkEntry=link&&link.switched&&!link.entered&&bend===link.to&&lap===link.lap&&d<=link.to.start+24;
+   if(!brake&&!c.cool&&(!drift.lock||linkEntry)&&c.v>=weather.entry&&k*steer>.0045&&c.steer*steer>.74){
+     drift.dir=steer;drift.time=drift.distance=drift.apex=drift.insideTime=0;
+     drift.bend=lap*L+(bend?.start??floor(d/80)*80);
+     if(linkEntry)link.entered=true;
+   }
  }
  if(drift.dir){
    const prev=driftTier();
@@ -2320,6 +2359,14 @@ function simulate(dt){
      trailing.v*=1-.095*trailing.setup.armor;a.cool=b.cool=.5;
      if(!i){drive.impacts++;endDrift(false);breakChain();events.push('impact');hit=.42}
    }
+ }
+ // 撞墙或撞车已在上方清除待结算；成功时复用原奖励入口。
+ if(drive.pendingLinkReward){
+   const pending=drive.pendingLinkReward;drive.pendingLinkReward=null;
+   const current=drift;drift=pending.drift;
+   rewardDrift(pending.tier,pending.linked);
+   drift=current;
+   if(pending.next)drive.link=pending.next;
  }
  drive.peak=max(drive.peak,hero.v);
  if(weather.rain>.35)drive.wetWin=true;
@@ -4428,7 +4475,7 @@ function steerTap(action){
 }
 function release(){
  keys.clear();held.clear();downCodes.clear();swipe=null;tapLeft=0;
- if(drive)drive.tap=false;
+ if(drive){drive.tap=false;drive.link=null;drive.pendingLinkReward=null}
  for(const btn of $('touch').querySelectorAll('button'))btn.classList.remove('lit');
 }
 function controls(){
@@ -5327,7 +5374,7 @@ for(const id of ['left','right','brake','nitro']){
  });
  for(const type of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(type,ev=>{
    if(!held.has(ev.pointerId))return;
-   if(type!=='pointerup'&&(id==='left'||id==='right'))tapLeft=0;
+   if(type!=='pointerup'&&(id==='left'||id==='right')){tapLeft=0;if(drive){drive.link=null;drive.pendingLinkReward=null}}
    hold(ev.pointerId,null);
  });
 }

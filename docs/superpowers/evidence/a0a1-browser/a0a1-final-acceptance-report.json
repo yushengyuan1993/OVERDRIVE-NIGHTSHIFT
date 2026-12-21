@@ -1,0 +1,1504 @@
+{
+  "results": [
+    {
+      "item": "竖屏402x776 跨中线+氮气 双指按下分别命中右转与氮气",
+      "ok": true,
+      "status": "PASS",
+      "detail": "held=[[2,\"right\"],[3,\"nitro\"]]",
+      "evidence": "CDP多触点"
+    },
+    {
+      "item": "竖屏402x776 跨中线+氮气 氮气持续生效",
+      "ok": true,
+      "status": "PASS",
+      "detail": "boost true→true charge=0.869 held=[[2,\"left\"],[3,\"nitro\"]]",
+      "evidence": "CDP多触点"
+    },
+    {
+      "item": "竖屏402x776 跨中线+氮气 方向从右跨中线切到左",
+      "ok": true,
+      "status": "PASS",
+      "detail": "右=[[2,\"right\"],[3,\"nitro\"]] 中线=[[2,\"right\"],[3,\"nitro\"]] 左=[[2,\"left\"],[3,\"nitro\"]]",
+      "evidence": "CDP多触点"
+    },
+    {
+      "item": "竖屏402x776 跨中线+氮气 换向触发 A1 候选且氮气不丢",
+      "ok": true,
+      "status": "PASS",
+      "detail": "link=true held=[[2,\"left\"],[3,\"nitro\"]]",
+      "evidence": "CDP多触点"
+    },
+    {
+      "item": "竖屏402x776 跨中线+氮气 松手后无粘键",
+      "ok": true,
+      "status": "PASS",
+      "detail": "held=[] keys=[] tapLeft=0 effSteer=0 (tapDir=-1 仅残值，tapLeft=0 时游戏不采信)",
+      "evidence": "CDP多触点"
+    },
+    {
+      "item": "竖屏402x776 跨中线+氮气 事件链含按下/跨中线移动/抬起",
+      "ok": true,
+      "status": "PASS",
+      "detail": "events=pointerdown,pointerdown,pointermove,pointermove,pointerup,pointerup moves=2",
+      "evidence": "CDP多触点"
+    },
+    {
+      "item": "竖屏402x776 跨中线+氮气 无脚本错误",
+      "ok": true,
+      "status": "PASS",
+      "detail": "none",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402 跨中线+氮气 双指按下分别命中右转与氮气",
+      "ok": true,
+      "status": "PASS",
+      "detail": "held=[[2,\"right\"],[3,\"nitro\"]]",
+      "evidence": "CDP多触点"
+    },
+    {
+      "item": "横屏776x402 跨中线+氮气 氮气持续生效",
+      "ok": true,
+      "status": "PASS",
+      "detail": "boost true→true charge=0.869 held=[[2,\"left\"],[3,\"nitro\"]]",
+      "evidence": "CDP多触点"
+    },
+    {
+      "item": "横屏776x402 跨中线+氮气 方向从右跨中线切到左",
+      "ok": true,
+      "status": "PASS",
+      "detail": "右=[[2,\"right\"],[3,\"nitro\"]] 中线=[[2,\"right\"],[3,\"nitro\"]] 左=[[2,\"left\"],[3,\"nitro\"]]",
+      "evidence": "CDP多触点"
+    },
+    {
+      "item": "横屏776x402 跨中线+氮气 换向触发 A1 候选且氮气不丢",
+      "ok": true,
+      "status": "PASS",
+      "detail": "link=true held=[[2,\"left\"],[3,\"nitro\"]]",
+      "evidence": "CDP多触点"
+    },
+    {
+      "item": "横屏776x402 跨中线+氮气 松手后无粘键",
+      "ok": true,
+      "status": "PASS",
+      "detail": "held=[] keys=[] tapLeft=0 effSteer=0 (tapDir=-1 仅残值，tapLeft=0 时游戏不采信)",
+      "evidence": "CDP多触点"
+    },
+    {
+      "item": "横屏776x402 跨中线+氮气 事件链含按下/跨中线移动/抬起",
+      "ok": true,
+      "status": "PASS",
+      "detail": "events=pointerdown,pointerdown,pointermove,pointermove,pointerup,pointerup moves=2",
+      "evidence": "CDP多触点"
+    },
+    {
+      "item": "横屏776x402 跨中线+氮气 无脚本错误",
+      "ok": true,
+      "status": "PASS",
+      "detail": "none",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "受控低帧(桌面1280x800) 帧率可测且节流有效",
+      "ok": true,
+      "status": "PASS",
+      "detail": "100ms目标={\"frames\":49,\"medianMs\":101.3,\"p95Ms\":102,\"fps\":9.87} 200ms目标={\"frames\":25,\"medianMs\":201.1,\"p95Ms\":202.2,\"fps\":4.97}",
+      "evidence": "受控低帧实测"
+    },
+    {
+      "item": "受控低帧(桌面1280x800) 低帧下方向跨中线切换",
+      "ok": true,
+      "status": "PASS",
+      "detail": "before=[[2,\"right\"]] after=[[2,\"left\"]] released=[]",
+      "evidence": "受控低帧实测"
+    },
+    {
+      "item": "受控低帧(桌面1280x800) 低帧下氮气生效",
+      "ok": true,
+      "status": "PASS",
+      "detail": "boost=true charge=0.656 held=[[3,\"left\"],[4,\"nitro\"]]",
+      "evidence": "受控低帧实测"
+    },
+    {
+      "item": "受控低帧(桌面1280x800) 低帧下暂停/恢复生效",
+      "ok": true,
+      "status": "PASS",
+      "detail": "pause{phase=paused panel=true} resume{phase=race panel=false}",
+      "evidence": "受控低帧实测"
+    },
+    {
+      "item": "受控低帧(桌面1280x800) 画面留档（比赛/暂停）",
+      "ok": true,
+      "status": "PASS",
+      "detail": "lowframe-race-1280x800.png + lowframe-pause-1280x800.png",
+      "evidence": "截图观察"
+    },
+    {
+      "item": "受控低帧(桌面1280x800) 无脚本错误（桌面模拟环境）",
+      "ok": true,
+      "status": "PASS",
+      "detail": "none",
+      "evidence": "受控低帧实测"
+    },
+    {
+      "item": "连续漂移×2 触发有效×2（状态断言）",
+      "ok": true,
+      "status": "PASS",
+      "detail": "found=true msg=\"连续漂移  ×2\" chain=2 best=2 impacts=0",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "连续漂移×2 提示帧现场可绘制且比赛态",
+      "ok": true,
+      "status": "PASS",
+      "detail": "phase=race elapsed=10.408 msgEnd=11.408",
+      "evidence": "截图观察"
+    },
+    {
+      "item": "连续漂移×2 后帧提示与预告同帧数据（供截图核对）",
+      "ok": true,
+      "status": "PASS",
+      "detail": "msg=\"连续漂移  ×2\" turn={\"dir\":1,\"sharp\":true,\"metres\":20} bends=[{\"start\":165,\"end\":474,\"dir\":1},{\"start\":509,\"end\":694,\"dir\":-1}]",
+      "evidence": "截图观察"
+    },
+    {
+      "item": "连续漂移×2 提示可见帧（预告距离归零后横幅切为×2）",
+      "ok": true,
+      "status": "PASS",
+      "detail": "elapsed=10.658 msgEnd=11.408 turn={\"dir\":1,\"sharp\":true,\"metres\":0} msg=\"连续漂移  ×2\"",
+      "evidence": "截图观察"
+    },
+    {
+      "item": "连续漂移×2 触控键可见且在屏幕内",
+      "ok": true,
+      "status": "PASS",
+      "detail": "{\"left\":{\"x\":12,\"y\":672,\"w\":87,\"h\":84},\"right\":{\"x\":99,\"y\":672,\"w\":87,\"h\":84},\"nitro\":{\"x\":301,\"y\":672,\"w\":89,\"h\":84},\"brake\":{\"x\":216,\"y\":672,\"w\":77,\"h\":84}}",
+      "evidence": "截图观察"
+    },
+    {
+      "item": "连续漂移×2 无脚本错误",
+      "ok": true,
+      "status": "PASS",
+      "detail": "none",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "T10 18/19m 提前反打 左右镜像覆盖",
+      "ok": true,
+      "status": "PASS",
+      "detail": "含“镜像提前 18 米”=true 含“镜像提前 19 米”=true",
+      "evidence": "Node单元测试"
+    },
+    {
+      "item": "T10 60/61m 间隔 左右镜像覆盖",
+      "ok": true,
+      "status": "PASS",
+      "detail": "含“镜像间隔 60 米”=true 含“镜像间隔 61 米”=true",
+      "evidence": "Node单元测试"
+    },
+    {
+      "item": "T10 24/25m 入弯截止 左右镜像覆盖",
+      "ok": true,
+      "status": "PASS",
+      "detail": "含“通过：镜像 B 起点后 24 米允许入漂、25 米取消候选”=true",
+      "evidence": "Node单元测试"
+    },
+    {
+      "item": "T10 同向弯拒绝 左右镜像覆盖",
+      "ok": true,
+      "status": "PASS",
+      "detail": "含“镜像同向弯”=true",
+      "evidence": "Node单元测试"
+    },
+    {
+      "item": "T10 175m 间隔 左右镜像覆盖",
+      "ok": true,
+      "status": "PASS",
+      "detail": "含“镜像第三与第四弯间隔 175 米”=true",
+      "evidence": "Node单元测试"
+    },
+    {
+      "item": "T10 30/60/120Hz 固定步一致",
+      "ok": true,
+      "status": "PASS",
+      "detail": "drift-link.cjs 通过 30/60/120Hz 断言",
+      "evidence": "Node单元测试"
+    }
+  ],
+  "detail": {
+    "cross": {
+      "402x776": {
+        "log": [
+          {
+            "type": "pointerdown",
+            "id": 2,
+            "target": "right",
+            "x": 142,
+            "y": 714,
+            "held": [
+              [
+                2,
+                "right"
+              ]
+            ]
+          },
+          {
+            "type": "pointerdown",
+            "id": 3,
+            "target": "nitro",
+            "x": 346,
+            "y": 714,
+            "held": [
+              [
+                2,
+                "right"
+              ],
+              [
+                3,
+                "nitro"
+              ]
+            ]
+          },
+          {
+            "type": "pointermove",
+            "id": 2,
+            "target": "right",
+            "x": 99,
+            "y": 714,
+            "held": [
+              [
+                2,
+                "right"
+              ],
+              [
+                3,
+                "nitro"
+              ]
+            ]
+          },
+          {
+            "type": "pointermove",
+            "id": 2,
+            "target": "right",
+            "x": 56,
+            "y": 714,
+            "held": [
+              [
+                2,
+                "left"
+              ],
+              [
+                3,
+                "nitro"
+              ]
+            ]
+          },
+          {
+            "type": "pointerup",
+            "id": 2,
+            "target": "right",
+            "x": 56,
+            "y": 714,
+            "held": [
+              [
+                3,
+                "nitro"
+              ]
+            ]
+          },
+          {
+            "type": "pointerup",
+            "id": 3,
+            "target": "nitro",
+            "x": 346,
+            "y": 714,
+            "held": []
+          }
+        ],
+        "states": {
+          "s0": {
+            "phase": "race",
+            "msg": "",
+            "notice": "",
+            "chain": 0,
+            "best": 0,
+            "link": false,
+            "pending": false,
+            "d": 462,
+            "x": 0,
+            "v": 78,
+            "dx": 0,
+            "held": [
+              [
+                2,
+                "right"
+              ],
+              [
+                3,
+                "nitro"
+              ]
+            ],
+            "keys": [],
+            "tapDir": 1,
+            "tapLeft": 0.075,
+            "effSteer": 1,
+            "energy": 0.1,
+            "charge": 0.9,
+            "boost": false,
+            "impacts": 0,
+            "elapsed": 0,
+            "msgEnd": 0,
+            "driftDir": 1,
+            "tier": 1,
+            "rotation": 0,
+            "immersive": false,
+            "reverse": false,
+            "turn": {
+              "dir": 1,
+              "sharp": true,
+              "metres": 0
+            },
+            "bends": [
+              {
+                "start": 165,
+                "end": 474,
+                "dir": 1
+              },
+              {
+                "start": 509,
+                "end": 694,
+                "dir": -1
+              },
+              {
+                "start": 721,
+                "end": 1063,
+                "dir": 1
+              },
+              {
+                "start": 1238,
+                "end": 1323,
+                "dir": -1
+              }
+            ]
+          },
+          "s1": {
+            "phase": "race",
+            "msg": "",
+            "notice": "",
+            "chain": 0,
+            "best": 0,
+            "link": false,
+            "pending": false,
+            "d": 465.97238817649196,
+            "x": 0.010492909688781405,
+            "v": 80.44136897236959,
+            "dx": 0.7795890270623678,
+            "held": [
+              [
+                2,
+                "right"
+              ],
+              [
+                3,
+                "nitro"
+              ]
+            ],
+            "keys": [],
+            "tapDir": 1,
+            "tapLeft": 0.02500000000000001,
+            "effSteer": 1,
+            "energy": 0.22095000000000006,
+            "charge": 0.8930499999999998,
+            "boost": true,
+            "impacts": 0,
+            "elapsed": 0.049999999999999996,
+            "msgEnd": 0,
+            "driftDir": 1,
+            "tier": 1,
+            "rotation": 0,
+            "immersive": false,
+            "reverse": false,
+            "turn": {
+              "dir": 1,
+              "sharp": true,
+              "metres": 0
+            },
+            "bends": [
+              {
+                "start": 165,
+                "end": 474,
+                "dir": 1
+              },
+              {
+                "start": 509,
+                "end": 694,
+                "dir": -1
+              },
+              {
+                "start": 721,
+                "end": 1063,
+                "dir": 1
+              },
+              {
+                "start": 1238,
+                "end": 1323,
+                "dir": -1
+              }
+            ]
+          },
+          "s2": {
+            "phase": "race",
+            "msg": "",
+            "notice": "",
+            "chain": 0,
+            "best": 0,
+            "link": false,
+            "pending": false,
+            "d": 465.97238817649196,
+            "x": 0.010492909688781405,
+            "v": 80.44136897236959,
+            "dx": 0.7795890270623678,
+            "held": [
+              [
+                2,
+                "left"
+              ],
+              [
+                3,
+                "nitro"
+              ]
+            ],
+            "keys": [],
+            "tapDir": -1,
+            "tapLeft": 0.075,
+            "effSteer": -1,
+            "energy": 0.22095000000000006,
+            "charge": 0.8930499999999998,
+            "boost": true,
+            "impacts": 0,
+            "elapsed": 0.049999999999999996,
+            "msgEnd": 0,
+            "driftDir": 1,
+            "tier": 1,
+            "rotation": 0,
+            "immersive": false,
+            "reverse": false,
+            "turn": {
+              "dir": 1,
+              "sharp": true,
+              "metres": 0
+            },
+            "bends": [
+              {
+                "start": 165,
+                "end": 474,
+                "dir": 1
+              },
+              {
+                "start": 509,
+                "end": 694,
+                "dir": -1
+              },
+              {
+                "start": 721,
+                "end": 1063,
+                "dir": 1
+              },
+              {
+                "start": 1238,
+                "end": 1323,
+                "dir": -1
+              }
+            ]
+          },
+          "s3": {
+            "phase": "race",
+            "msg": "出弯冲刺  52 m",
+            "notice": "",
+            "chain": 1,
+            "best": 1,
+            "link": true,
+            "pending": false,
+            "d": 474.2531439262371,
+            "x": -0.28021733680365046,
+            "v": 84.77892610410154,
+            "dx": -5.764508438516936,
+            "held": [
+              [
+                2,
+                "left"
+              ],
+              [
+                3,
+                "nitro"
+              ]
+            ],
+            "keys": [],
+            "tapDir": -1,
+            "tapLeft": 0,
+            "effSteer": -1,
+            "energy": 0.2729500000000001,
+            "charge": 0.8686499999999998,
+            "boost": true,
+            "impacts": 0,
+            "elapsed": 0.15,
+            "msgEnd": 1.0583333333333333,
+            "driftDir": 0,
+            "tier": 0,
+            "rotation": 0,
+            "immersive": false,
+            "reverse": false,
+            "turn": {
+              "dir": -1,
+              "sharp": true,
+              "metres": 40
+            },
+            "bends": [
+              {
+                "start": 165,
+                "end": 474,
+                "dir": 1
+              },
+              {
+                "start": 509,
+                "end": 694,
+                "dir": -1
+              },
+              {
+                "start": 721,
+                "end": 1063,
+                "dir": 1
+              },
+              {
+                "start": 1238,
+                "end": 1323,
+                "dir": -1
+              }
+            ]
+          },
+          "s4": {
+            "phase": "race",
+            "msg": "出弯冲刺  52 m",
+            "notice": "",
+            "chain": 1,
+            "best": 1,
+            "link": true,
+            "pending": false,
+            "d": 474.2531439262371,
+            "x": -0.28021733680365046,
+            "v": 84.77892610410154,
+            "dx": -5.764508438516936,
+            "held": [],
+            "keys": [],
+            "tapDir": -1,
+            "tapLeft": 0,
+            "effSteer": 0,
+            "energy": 0.2729500000000001,
+            "charge": 0.8686499999999998,
+            "boost": true,
+            "impacts": 0,
+            "elapsed": 0.15,
+            "msgEnd": 1.0583333333333333,
+            "driftDir": 0,
+            "tier": 0,
+            "rotation": 0,
+            "immersive": false,
+            "reverse": false,
+            "turn": {
+              "dir": -1,
+              "sharp": true,
+              "metres": 40
+            },
+            "bends": [
+              {
+                "start": 165,
+                "end": 474,
+                "dir": 1
+              },
+              {
+                "start": 509,
+                "end": 694,
+                "dir": -1
+              },
+              {
+                "start": 721,
+                "end": 1063,
+                "dir": 1
+              },
+              {
+                "start": 1238,
+                "end": 1323,
+                "dir": -1
+              }
+            ]
+          },
+          "s5": {
+            "phase": "race",
+            "msg": "出弯冲刺  52 m",
+            "notice": "",
+            "chain": 1,
+            "best": 1,
+            "link": true,
+            "pending": false,
+            "d": 491.705946349041,
+            "x": -0.883899928083898,
+            "v": 89.47650710191982,
+            "dx": 0.04453401283739268,
+            "held": [],
+            "keys": [],
+            "tapDir": -1,
+            "tapLeft": 0,
+            "effSteer": 0,
+            "energy": 0.2729500000000001,
+            "charge": 0.8732500000000006,
+            "boost": false,
+            "impacts": 0,
+            "elapsed": 0.35000000000000026,
+            "msgEnd": 1.0583333333333333,
+            "driftDir": 0,
+            "tier": 0,
+            "rotation": 0,
+            "immersive": false,
+            "reverse": false,
+            "turn": {
+              "dir": -1,
+              "sharp": true,
+              "metres": 20
+            },
+            "bends": [
+              {
+                "start": 165,
+                "end": 474,
+                "dir": 1
+              },
+              {
+                "start": 509,
+                "end": 694,
+                "dir": -1
+              },
+              {
+                "start": 721,
+                "end": 1063,
+                "dir": 1
+              },
+              {
+                "start": 1238,
+                "end": 1323,
+                "dir": -1
+              }
+            ]
+          }
+        }
+      },
+      "776x402": {
+        "log": [
+          {
+            "type": "pointerdown",
+            "id": 2,
+            "target": "right",
+            "x": 173,
+            "y": 356,
+            "held": [
+              [
+                2,
+                "right"
+              ]
+            ]
+          },
+          {
+            "type": "pointerdown",
+            "id": 3,
+            "target": "nitro",
+            "x": 701,
+            "y": 356,
+            "held": [
+              [
+                2,
+                "right"
+              ],
+              [
+                3,
+                "nitro"
+              ]
+            ]
+          },
+          {
+            "type": "pointermove",
+            "id": 2,
+            "target": "right",
+            "x": 123,
+            "y": 356,
+            "held": [
+              [
+                2,
+                "right"
+              ],
+              [
+                3,
+                "nitro"
+              ]
+            ]
+          },
+          {
+            "type": "pointermove",
+            "id": 2,
+            "target": "right",
+            "x": 73,
+            "y": 356,
+            "held": [
+              [
+                2,
+                "left"
+              ],
+              [
+                3,
+                "nitro"
+              ]
+            ]
+          },
+          {
+            "type": "pointerup",
+            "id": 2,
+            "target": "right",
+            "x": 73,
+            "y": 356,
+            "held": [
+              [
+                3,
+                "nitro"
+              ]
+            ]
+          },
+          {
+            "type": "pointerup",
+            "id": 3,
+            "target": "nitro",
+            "x": 701,
+            "y": 356,
+            "held": []
+          }
+        ],
+        "states": {
+          "s0": {
+            "phase": "race",
+            "msg": "",
+            "notice": "",
+            "chain": 0,
+            "best": 0,
+            "link": false,
+            "pending": false,
+            "d": 462,
+            "x": 0,
+            "v": 78,
+            "dx": 0,
+            "held": [
+              [
+                2,
+                "right"
+              ],
+              [
+                3,
+                "nitro"
+              ]
+            ],
+            "keys": [],
+            "tapDir": 1,
+            "tapLeft": 0.075,
+            "effSteer": 1,
+            "energy": 0.1,
+            "charge": 0.9,
+            "boost": false,
+            "impacts": 0,
+            "elapsed": 0,
+            "msgEnd": 0,
+            "driftDir": 1,
+            "tier": 1,
+            "rotation": 0,
+            "immersive": false,
+            "reverse": false,
+            "turn": {
+              "dir": 1,
+              "sharp": true,
+              "metres": 0
+            },
+            "bends": [
+              {
+                "start": 165,
+                "end": 474,
+                "dir": 1
+              },
+              {
+                "start": 509,
+                "end": 694,
+                "dir": -1
+              },
+              {
+                "start": 721,
+                "end": 1063,
+                "dir": 1
+              },
+              {
+                "start": 1238,
+                "end": 1323,
+                "dir": -1
+              }
+            ]
+          },
+          "s1": {
+            "phase": "race",
+            "msg": "",
+            "notice": "",
+            "chain": 0,
+            "best": 0,
+            "link": false,
+            "pending": false,
+            "d": 465.97238817649196,
+            "x": 0.010492909688781405,
+            "v": 80.44136897236959,
+            "dx": 0.7795890270623678,
+            "held": [
+              [
+                2,
+                "right"
+              ],
+              [
+                3,
+                "nitro"
+              ]
+            ],
+            "keys": [],
+            "tapDir": 1,
+            "tapLeft": 0.02500000000000001,
+            "effSteer": 1,
+            "energy": 0.22095000000000006,
+            "charge": 0.8930499999999998,
+            "boost": true,
+            "impacts": 0,
+            "elapsed": 0.049999999999999996,
+            "msgEnd": 0,
+            "driftDir": 1,
+            "tier": 1,
+            "rotation": 0,
+            "immersive": false,
+            "reverse": false,
+            "turn": {
+              "dir": 1,
+              "sharp": true,
+              "metres": 0
+            },
+            "bends": [
+              {
+                "start": 165,
+                "end": 474,
+                "dir": 1
+              },
+              {
+                "start": 509,
+                "end": 694,
+                "dir": -1
+              },
+              {
+                "start": 721,
+                "end": 1063,
+                "dir": 1
+              },
+              {
+                "start": 1238,
+                "end": 1323,
+                "dir": -1
+              }
+            ]
+          },
+          "s2": {
+            "phase": "race",
+            "msg": "",
+            "notice": "",
+            "chain": 0,
+            "best": 0,
+            "link": false,
+            "pending": false,
+            "d": 465.97238817649196,
+            "x": 0.010492909688781405,
+            "v": 80.44136897236959,
+            "dx": 0.7795890270623678,
+            "held": [
+              [
+                2,
+                "left"
+              ],
+              [
+                3,
+                "nitro"
+              ]
+            ],
+            "keys": [],
+            "tapDir": -1,
+            "tapLeft": 0.075,
+            "effSteer": -1,
+            "energy": 0.22095000000000006,
+            "charge": 0.8930499999999998,
+            "boost": true,
+            "impacts": 0,
+            "elapsed": 0.049999999999999996,
+            "msgEnd": 0,
+            "driftDir": 1,
+            "tier": 1,
+            "rotation": 0,
+            "immersive": false,
+            "reverse": false,
+            "turn": {
+              "dir": 1,
+              "sharp": true,
+              "metres": 0
+            },
+            "bends": [
+              {
+                "start": 165,
+                "end": 474,
+                "dir": 1
+              },
+              {
+                "start": 509,
+                "end": 694,
+                "dir": -1
+              },
+              {
+                "start": 721,
+                "end": 1063,
+                "dir": 1
+              },
+              {
+                "start": 1238,
+                "end": 1323,
+                "dir": -1
+              }
+            ]
+          },
+          "s3": {
+            "phase": "race",
+            "msg": "出弯冲刺  52 m",
+            "notice": "",
+            "chain": 1,
+            "best": 1,
+            "link": true,
+            "pending": false,
+            "d": 474.2531439262371,
+            "x": -0.28021733680365046,
+            "v": 84.77892610410154,
+            "dx": -5.764508438516936,
+            "held": [
+              [
+                2,
+                "left"
+              ],
+              [
+                3,
+                "nitro"
+              ]
+            ],
+            "keys": [],
+            "tapDir": -1,
+            "tapLeft": 0,
+            "effSteer": -1,
+            "energy": 0.2729500000000001,
+            "charge": 0.8686499999999998,
+            "boost": true,
+            "impacts": 0,
+            "elapsed": 0.15,
+            "msgEnd": 1.0583333333333333,
+            "driftDir": 0,
+            "tier": 0,
+            "rotation": 0,
+            "immersive": false,
+            "reverse": false,
+            "turn": {
+              "dir": -1,
+              "sharp": true,
+              "metres": 40
+            },
+            "bends": [
+              {
+                "start": 165,
+                "end": 474,
+                "dir": 1
+              },
+              {
+                "start": 509,
+                "end": 694,
+                "dir": -1
+              },
+              {
+                "start": 721,
+                "end": 1063,
+                "dir": 1
+              },
+              {
+                "start": 1238,
+                "end": 1323,
+                "dir": -1
+              }
+            ]
+          },
+          "s4": {
+            "phase": "race",
+            "msg": "出弯冲刺  52 m",
+            "notice": "",
+            "chain": 1,
+            "best": 1,
+            "link": true,
+            "pending": false,
+            "d": 474.2531439262371,
+            "x": -0.28021733680365046,
+            "v": 84.77892610410154,
+            "dx": -5.764508438516936,
+            "held": [],
+            "keys": [],
+            "tapDir": -1,
+            "tapLeft": 0,
+            "effSteer": 0,
+            "energy": 0.2729500000000001,
+            "charge": 0.8686499999999998,
+            "boost": true,
+            "impacts": 0,
+            "elapsed": 0.15,
+            "msgEnd": 1.0583333333333333,
+            "driftDir": 0,
+            "tier": 0,
+            "rotation": 0,
+            "immersive": false,
+            "reverse": false,
+            "turn": {
+              "dir": -1,
+              "sharp": true,
+              "metres": 40
+            },
+            "bends": [
+              {
+                "start": 165,
+                "end": 474,
+                "dir": 1
+              },
+              {
+                "start": 509,
+                "end": 694,
+                "dir": -1
+              },
+              {
+                "start": 721,
+                "end": 1063,
+                "dir": 1
+              },
+              {
+                "start": 1238,
+                "end": 1323,
+                "dir": -1
+              }
+            ]
+          },
+          "s5": {
+            "phase": "race",
+            "msg": "出弯冲刺  52 m",
+            "notice": "",
+            "chain": 1,
+            "best": 1,
+            "link": true,
+            "pending": false,
+            "d": 491.705946349041,
+            "x": -0.883899928083898,
+            "v": 89.47650710191982,
+            "dx": 0.04453401283739268,
+            "held": [],
+            "keys": [],
+            "tapDir": -1,
+            "tapLeft": 0,
+            "effSteer": 0,
+            "energy": 0.2729500000000001,
+            "charge": 0.8732500000000006,
+            "boost": false,
+            "impacts": 0,
+            "elapsed": 0.35000000000000026,
+            "msgEnd": 1.0583333333333333,
+            "driftDir": 0,
+            "tier": 0,
+            "rotation": 0,
+            "immersive": false,
+            "reverse": false,
+            "turn": {
+              "dir": -1,
+              "sharp": true,
+              "metres": 20
+            },
+            "bends": [
+              {
+                "start": 165,
+                "end": 474,
+                "dir": 1
+              },
+              {
+                "start": 509,
+                "end": 694,
+                "dir": -1
+              },
+              {
+                "start": 721,
+                "end": 1063,
+                "dir": 1
+              },
+              {
+                "start": 1238,
+                "end": 1323,
+                "dir": -1
+              }
+            ]
+          }
+        }
+      }
+    },
+    "lowframe": {
+      "t100": {
+        "frames": 49,
+        "medianMs": 101.3,
+        "p95Ms": 102,
+        "fps": 9.87
+      },
+      "t200": {
+        "frames": 25,
+        "medianMs": 201.1,
+        "p95Ms": 202.2,
+        "fps": 4.97
+      },
+      "controlled": true,
+      "executed": true,
+      "a": {
+        "phase": "race",
+        "held": [
+          [
+            2,
+            "right"
+          ]
+        ],
+        "keys": [],
+        "boost": false,
+        "charge": 1,
+        "d": 641.4530181505313,
+        "dx": -0.6139243586641097,
+        "energy": 0.329233333333333,
+        "link": false,
+        "best": 0,
+        "chain": 0,
+        "panel": false
+      },
+      "b": {
+        "phase": "race",
+        "held": [
+          [
+            2,
+            "left"
+          ]
+        ],
+        "keys": [],
+        "boost": false,
+        "charge": 1,
+        "d": 728.3696440450667,
+        "dx": -18.309323888707105,
+        "energy": 0.39089166666666525,
+        "link": true,
+        "best": 1,
+        "chain": 1,
+        "panel": false
+      },
+      "c": {
+        "phase": "race",
+        "held": [],
+        "keys": [],
+        "boost": false,
+        "charge": 1,
+        "d": 788.6951510644881,
+        "dx": -1.844418703983898,
+        "energy": 0.39089166666666525,
+        "link": false,
+        "best": 1,
+        "chain": 0,
+        "panel": false
+      },
+      "nit": {
+        "phase": "race",
+        "held": [
+          [
+            3,
+            "left"
+          ],
+          [
+            4,
+            "nitro"
+          ]
+        ],
+        "keys": [],
+        "boost": true,
+        "charge": 0.656366666666667,
+        "d": 892.9126511532115,
+        "dx": -2.2749979057196663,
+        "energy": 0.39089166666666525,
+        "link": false,
+        "best": 1,
+        "chain": 0,
+        "panel": false
+      },
+      "p1": {
+        "phase": "paused",
+        "held": [],
+        "keys": [],
+        "boost": false,
+        "charge": 0.5285583333333371,
+        "d": 994.2862833195892,
+        "dx": -2.388525883020624,
+        "energy": 0.39089166666666525,
+        "link": false,
+        "best": 1,
+        "chain": 0,
+        "panel": true
+      },
+      "p2": {
+        "phase": "race",
+        "held": [],
+        "keys": [],
+        "boost": false,
+        "charge": 0.5553916666666753,
+        "d": 1067.2914889725714,
+        "dx": -0.6289424616409826,
+        "energy": 0.39089166666666525,
+        "link": false,
+        "best": 1,
+        "chain": 0,
+        "panel": false
+      },
+      "raceShot": "lowframe-race-1280x800.png",
+      "pauseShot": "lowframe-pause-1280x800.png"
+    },
+    "chain": {
+      "onSay": {
+        "found": true,
+        "msg": "连续漂移  ×2",
+        "chain": 2,
+        "best": 2,
+        "d": 693.9244870674165,
+        "elapsed": 10.408333333333383,
+        "msgEnd": 11.408333333333383,
+        "turn": {
+          "dir": 1,
+          "sharp": true,
+          "metres": 30
+        },
+        "driftDir": 0,
+        "tier": 0,
+        "phase": "race",
+        "energy": 0.4923499999999961,
+        "charge": 1,
+        "impacts": 0
+      },
+      "sayState": {
+        "phase": "race",
+        "msg": "连续漂移  ×2",
+        "notice": "",
+        "chain": 2,
+        "best": 2,
+        "link": true,
+        "pending": false,
+        "d": 693.9244870674165,
+        "x": -4.7778408951425035,
+        "v": 88.31126713182162,
+        "dx": -0.5746431754519341,
+        "held": [],
+        "keys": [
+          "left"
+        ],
+        "tapDir": -1,
+        "tapLeft": 0,
+        "effSteer": -1,
+        "energy": 0.4923499999999961,
+        "charge": 1,
+        "boost": false,
+        "impacts": 0,
+        "elapsed": 10.408333333333383,
+        "msgEnd": 11.408333333333383,
+        "driftDir": 0,
+        "tier": 0,
+        "rotation": 0,
+        "immersive": false,
+        "reverse": false,
+        "turn": {
+          "dir": 1,
+          "sharp": true,
+          "metres": 30
+        },
+        "bends": [
+          {
+            "start": 165,
+            "end": 474,
+            "dir": 1
+          },
+          {
+            "start": 509,
+            "end": 694,
+            "dir": -1
+          },
+          {
+            "start": 721,
+            "end": 1063,
+            "dir": 1
+          },
+          {
+            "start": 1238,
+            "end": 1323,
+            "dir": -1
+          }
+        ]
+      },
+      "later": {
+        "phase": "race",
+        "msg": "连续漂移  ×2",
+        "notice": "",
+        "chain": 2,
+        "best": 2,
+        "link": true,
+        "pending": false,
+        "d": 702.939113308794,
+        "x": -4.884964310846781,
+        "v": 90.00555295884907,
+        "dx": -1.6410122855522624,
+        "held": [],
+        "keys": [
+          "left"
+        ],
+        "tapDir": -1,
+        "tapLeft": 0,
+        "effSteer": -1,
+        "energy": 0.4923499999999961,
+        "charge": 1,
+        "boost": false,
+        "impacts": 0,
+        "elapsed": 10.508333333333377,
+        "msgEnd": 11.408333333333383,
+        "driftDir": 0,
+        "tier": 0,
+        "rotation": 0,
+        "immersive": false,
+        "reverse": false,
+        "turn": {
+          "dir": 1,
+          "sharp": true,
+          "metres": 20
+        },
+        "bends": [
+          {
+            "start": 165,
+            "end": 474,
+            "dir": 1
+          },
+          {
+            "start": 509,
+            "end": 694,
+            "dir": -1
+          },
+          {
+            "start": 721,
+            "end": 1063,
+            "dir": 1
+          },
+          {
+            "start": 1238,
+            "end": 1323,
+            "dir": -1
+          }
+        ]
+      },
+      "shown": {
+        "phase": "race",
+        "msg": "连续漂移  ×2",
+        "notice": "",
+        "chain": 2,
+        "best": 2,
+        "link": true,
+        "pending": false,
+        "d": 716.5408209957385,
+        "x": -5.301627917667145,
+        "v": 92.40661072197683,
+        "dx": -3.650999629390861,
+        "held": [],
+        "keys": [
+          "left"
+        ],
+        "tapDir": -1,
+        "tapLeft": 0,
+        "effSteer": -1,
+        "energy": 0.4923499999999961,
+        "charge": 1,
+        "boost": false,
+        "impacts": 0,
+        "elapsed": 10.658333333333369,
+        "msgEnd": 11.408333333333383,
+        "driftDir": 0,
+        "tier": 0,
+        "rotation": 0,
+        "immersive": false,
+        "reverse": false,
+        "turn": {
+          "dir": 1,
+          "sharp": true,
+          "metres": 0
+        },
+        "bends": [
+          {
+            "start": 165,
+            "end": 474,
+            "dir": 1
+          },
+          {
+            "start": 509,
+            "end": 694,
+            "dir": -1
+          },
+          {
+            "start": 721,
+            "end": 1063,
+            "dir": 1
+          },
+          {
+            "start": 1238,
+            "end": 1323,
+            "dir": -1
+          }
+        ]
+      },
+      "shownShot": "chain-x2-visible-402x776.png",
+      "sayShot": "chain-x2-say-402x776.png",
+      "laterShot": "chain-x2-later-402x776.png",
+      "buttons": {
+        "left": {
+          "x": 12,
+          "y": 672,
+          "w": 87,
+          "h": 84
+        },
+        "right": {
+          "x": 99,
+          "y": 672,
+          "w": 87,
+          "h": 84
+        },
+        "nitro": {
+          "x": 301,
+          "y": 672,
+          "w": 89,
+          "h": 84
+        },
+        "brake": {
+          "x": 216,
+          "y": 672,
+          "w": 77,
+          "h": 84
+        }
+      }
+    }
+  }
+}
