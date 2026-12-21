@@ -26,6 +26,13 @@ button svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.85;fill:non
 .brand{gap:10px;font:italic 1000 19px/1 'Arial Black',Arial,sans-serif;letter-spacing:.035em}
 .brand svg{width:46px;height:30px;color:var(--lime)}
 .tools{gap:10px;pointer-events:auto;margin-left:auto}
+/* 首页将低频工具收进更多菜单；比赛中的操作按钮保持原位。 */
+#moreTools{display:none}
+#app:not(.active) #moreTools{display:flex}
+#app:not(.active) .tools:not(.more-open) :is(#sound,#help){display:none}
+#app:not(.active) .tools.more-open :is(#sound,#help){position:absolute;top:52px;z-index:8;background:#101d30}
+#app:not(.active) .tools.more-open #help{right:0}
+#app:not(.active) .tools.more-open #sound{right:52px}
 .icon{border-radius:50%;background:#0610209e;border:1px solid #b7d9ff55;backdrop-filter:blur(12px)}
 #sound[aria-pressed=false] .on,#sound[aria-pressed=true] .off{display:none}
 #sound[aria-pressed=true]{color:var(--lime)}
@@ -805,6 +812,7 @@ dialog:not(.award){max-width:calc(100cqw - 2 * max(6px,var(--left),var(--right))
       <button id="garageButton" aria-controls="garage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 3-6h12l3 6v7H3zm0 0h18M5 18v2m14-2v2M6 14h2m8 0h2"/></svg>车库</button>
       <button class="icon" id="flipScreen" hidden aria-label="翻转横屏方向" title="翻转横屏方向"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 0 1 16-4l2 3m0-5v5h-5M21 14a9 9 0 0 1-16 4l-2-3m0 5v-5h5"/></svg></button>
       <button class="icon" id="immerse" hidden aria-pressed="false" aria-label="横屏沉浸" title="横屏沉浸"><svg viewBox="0 0 24 24"><path class="expand" d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><path class="collapse" d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></svg></button>
+      <button class="icon" id="moreTools" aria-label="更多工具" aria-expanded="false" title="更多工具"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg></button>
       <button class="icon" id="sound" title="开启声音" aria-label="声音" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 9v6h5l6 5V4L7 9z"/><path class="off" d="M17 10l5 5m0-5-5 5"/><path class="on" d="M16.5 8q4 4 0 8m3-11q6 7 0 14"/></svg></button>
       <button class="icon" id="help" title="驾驶说明" aria-label="驾驶说明" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14m0 3h.01"/></svg></button>
       <button class="icon" id="view" title="切换视角 (C)" aria-label="切换视角" hidden><svg viewBox="0 0 24 24"><path d="M3 6h3l2-3h8l2 3h3v14H3z"/><circle cx="12" cy="12.8" r="4"/></svg></button>
@@ -1009,7 +1017,7 @@ dialog:not(.award){max-width:calc(100cqw - 2 * max(6px,var(--left),var(--right))
           <button class="primary" id="acLogin">登录</button>
         </div>
         <div id="acPaneCreate" role="tabpanel" aria-labelledby="acTabCreate" hidden>
-          <label class="acField">用户名 <input id="acNewUser" maxlength="16" autocomplete="off" placeholder="1–16 位字母或数字"></label>
+          <label class="acField">用户名 <input id="acNewUser" maxlength="16" autocomplete="off" autocapitalize="off" placeholder="1–16 位字母或数字，区分大小写"></label>
           <button class="primary" id="acCreate">创建账号</button>
         </div>
         <div id="acPaneRecover" role="tabpanel" aria-labelledby="acTabRecover" hidden>
@@ -1030,7 +1038,7 @@ dialog:not(.award){max-width:calc(100cqw - 2 * max(6px,var(--left),var(--right))
         <div class="acSection">
           <span class="acSectionTitle">账号设置</span>
           <div class="acRow">
-            <label class="acField">改用户名 <input id="acNewName" maxlength="16" autocomplete="off" placeholder="1–16 位字母或数字"></label>
+            <label class="acField">改用户名 <input id="acNewName" maxlength="16" autocomplete="off" autocapitalize="off" placeholder="1–16 位字母或数字，区分大小写"></label>
             <button class="secondary" id="acSetName">保存用户名</button>
           </div>
         </div>
@@ -2315,6 +2323,11 @@ function simulate(dt){
  }
 }
 // ENGINE
+const moreTools=$('moreTools'),toolsBar=moreTools.parentElement;
+function closeMoreTools(){toolsBar.classList.remove('more-open');moreTools.setAttribute('aria-expanded','false')}
+moreTools.onclick=()=>{const open=toolsBar.classList.toggle('more-open');moreTools.setAttribute('aria-expanded',String(open))};
+document.addEventListener('click',event=>{if(!toolsBar.contains(event.target)||event.target.closest('#sound,#help'))closeMoreTools()});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&toolsBar.classList.contains('more-open')){closeMoreTools();moreTools.focus()}});
 const gl=scene.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance'});
 if(!gl){
  $('home').innerHTML='<p style="margin:22vh 10vw">这条赛道需要 WebGL 2。请在浏览器中开启硬件加速后刷新。</p>';
@@ -4405,6 +4418,7 @@ function release(){
 }
 function controls(){
  const home=phase==='home',playing=phase==='race'||phase==='count';
+ if(!home)closeMoreTools();
  const onTrack=playing||phase==='paused';
  if(driving!==onTrack){driving=onTrack;resize()}
  $('garage').hidden=phase!=='garage';$('garageButton').hidden=$('difficulty').hidden=$('careerButton').hidden=!home;
@@ -6113,7 +6127,7 @@ function bind(){
     const byNo=$('acLoginType').value==='ACCOUNT_NO';
     $('acIdentityLabel').firstChild.textContent=byNo?'用户编号 ':'用户名 ';
     $('acIdentity').inputMode=byNo?'numeric':'text';
-    $('acIdentity').placeholder=byNo?'如 10000':'1–16 位字母或数字';
+    $('acIdentity').placeholder=byNo?'如 10000':'用户名区分大小写';
     $('acIdentity').value='';
   };
   $('acLogin').onclick=async()=>{

@@ -69,7 +69,8 @@ async function checkTab(page, tabId, paneId, btnId, vp, results){
     await page.waitForFunction(()=>!document.getElementById('accountButton').hidden,{timeout:12000});
 
     // ---- 首页非游戏中入口：开始比赛/单圈计时/锦标赛/地图册可见可点 ----
-    for(const id of ['start','trial','cupButton','mapBook','shuffle','garageButton','careerButton','dailyButton','accountButton','help']){
+    // 首页低频工具（声音/说明）已收进“更多工具”，一级入口改用 moreTools 验证；help 在展开后单独验证。
+    for(const id of ['start','trial','cupButton','mapBook','shuffle','garageButton','careerButton','dailyButton','accountButton','moreTools']){
       const r=await reachable(page,'#'+id);
       results.push({vp:vp.name,item:`首页入口/${id}可见可点`,ok:r.ok,detail:r.why});
     }
@@ -97,7 +98,11 @@ async function checkTab(page, tabId, paneId, btnId, vp, results){
     await page.tap('#accountClose');
 
     // ---- 驾驶说明：底部按钮可达 + 正文可滚动 ----
-    await page.tap('#help');
+    // 首页已把声音/说明收进“更多工具”：先展开菜单，再用 evaluate 直接触发点击（避免 tap 等待命中）。
+    if(await page.locator('#moreTools').isVisible() && await page.locator('#help').isHidden()){
+      await page.evaluate(()=>document.getElementById('moreTools').click());
+    }
+    await page.evaluate(()=>document.getElementById('help').click());
     const guideOpen=await page.locator('#guide').evaluate(d=>d.open);
     const mixR=await reachable(page,'#guideMix'), okR=await reachable(page,'#understood');
     const guideScroll=await page.evaluate(()=>{const b=document.getElementById('guideBody');

@@ -88,7 +88,8 @@ async function tapOrClick(page, vp, sel) {
 
     // 1) 首页：截图 + 工具栏 10 个入口真实命中
     await shot(page, vp, '01-home');
-    for (const id of ['start', 'trial', 'cupButton', 'mapBook', 'shuffle', 'garageButton', 'careerButton', 'dailyButton', 'accountButton', 'help']) {
+    // 首页声音/说明已收进“更多工具”，一级入口用 moreTools 验证；help 展开后单独验证。
+    for (const id of ['start', 'trial', 'cupButton', 'mapBook', 'shuffle', 'garageButton', 'careerButton', 'dailyButton', 'accountButton', 'moreTools']) {
       const h = await hit(page, '#' + id);
       checks.push({ item: `首页入口 ${id}`, ok: h.ok, why: h.why });
     }
@@ -124,7 +125,10 @@ async function tapOrClick(page, vp, sel) {
     checks.push({ item: '账号弹窗关闭按钮可达', ok: h.ok, why: h.why });
     await tap('#accountClose');
 
-    // 3) 驾驶说明：真实滚动到底，底部按钮固定可见可点
+    // 3) 驾驶说明：首页需先展开“更多工具”再点击（比赛中仍可直接点）
+    if (await page.locator('#moreTools').isVisible() && await page.locator('#help').isHidden()) {
+      await tap('#moreTools');
+    }
     await tap('#help');
     await page.evaluate(() => { const b = document.getElementById('guideBody'); if (b) b.scrollTop = b.scrollHeight; });
     await shot(page, vp, '05-guide-bottom');
