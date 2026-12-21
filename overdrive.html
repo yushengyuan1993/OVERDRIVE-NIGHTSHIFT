@@ -5938,6 +5938,32 @@ function summaryText(s){
 function summariesDiffer(a,b){
   return ['lv','races','wins','credits','garage','records','trials','maps'].some(k=>a[k]!==b[k]);
 }
+// 完整存档逐键比对：摘要只展示部分字段（如成绩“条数”而非具体值），不能据此判定两端进度一致。
+// 只比 data 中的存档键/字符串值，排除敏感键与元信息；本机快照读取失败或云端格式异常时返回 null（无法可靠判断，禁止判一致）。
+// 返回 {same,diff}：diff 为存在差异的键名数组（含一端缺失的键），空数组表示完整存档一致。
+function fullSaveDiff(localSnap,cloudPayload){
+  if(!localSnap||(localSnap.failed&&localSnap.failed.length))return null;
+  const cd=cloudPayload&&cloudPayload.data;
+  if(!cd||typeof cd!=='object')return null;
+  const pick=obj=>{
+    const out={};
+    for(const k of Object.keys(obj||{})){
+      if(!k||!k.startsWith(SAVE_PREFIX)||isNoSave(k))continue;
+      const v=obj[k];
+      if(typeof v==='string')out[k]=v;
+    }
+    return out;
+  };
+  const L=pick(localSnap.data),C=pick(cd);
+  const keys=new Set([...Object.keys(L),...Object.keys(C)]);
+  const diff=[];
+  for(const k of keys){
+    const a=Object.prototype.hasOwnProperty.call(L,k)?L[k]:null;
+    const b=Object.prototype.hasOwnProperty.call(C,k)?C[k]:null;
+    if(a!==b)diff.push(k);
+  }
+  return {same:diff.length===0,diff};
+}
 // 最近本机保存时间：meta 中记录的所有存档键时刻取最大值。
 function lastLocalSave(){
   const m=parse(getMeta());
@@ -6012,11 +6038,18 @@ function renderSync(cur,offline){
   $('acCloudSummary').innerHTML=summaryLine(cs);
   const at=cur.updated_at?new Date(cur.updated_at).toLocaleString():'—';
   $('acCloudTime').textContent='版本 '+(cur.version||0)+' · 保存时间 '+at;
-  const diff=summariesDiffer(ls,cs);
+  // 一致性以完整存档逐键比对为准，摘要仅用于展示；摘要相同但完整数据不同时也判为“不同”。
+  const cmp=fullSaveDiff(collectSave(),cur.payload);
+  const diff=cmp===null?true:!cmp.same;
   pair.dataset.diff=diff?'1':'0';verdict.dataset.diff=diff?'1':'0';
-  verdict.textContent=diff
-    ? '本机与云端进度不同（以摘要比对，未做自动合并）。请确认使用哪一方，覆盖前将展示双方摘要与后果。'
-    : '本机与云端进度摘要一致。如需强制重新上传，可在下方操作。';
+  verdict.dataset.unknown=cmp===null?'1':'0';
+  if(cmp===null){
+    verdict.textContent='本机存档读取不完整或云端数据异常，无法可靠判断两端是否一致（未做自动合并）。可导出备份后重试。';
+  }else if(diff){
+    verdict.textContent='本机与云端进度不同（完整存档逐键比对，'+cmp.diff.length+' 项数据不同；摘要仅作展示，未做自动合并）。请确认使用哪一方，覆盖前将展示双方摘要与后果。';
+  }else{
+    verdict.textContent='本机与云端完整存档一致（逐键比对，含未展示的成绩值/难度/杯赛等）。如需强制重新上传，可在下方操作。';
+  }
   choice.hidden=false;
 }
 function render(){
@@ -6151,12 +6184,16 @@ function bind(){
       const ls=localSummary();
       if(cur.status==='OK'){
         const cs=cloudSummary(cur.payload);
-        const same=!summariesDiffer(ls,cs);
+        const cmp=fullSaveDiff(snap,cur.payload);
+        const same=cmp!==null&&cmp.same;
+        const relation=cmp===null
+          ? '两端无法可靠判断是否一致（本机读取不完整或云端数据异常）。'
+          : (same?'两端完整存档一致（逐键比对）。':'两端进度不同（完整存档 '+cmp.diff.length+' 项数据不同）。');
         const text='【上传本机进度 · 覆盖云端】\n'+
           '云端：第 '+cur.version+' 版 · '+new Date(cur.updated_at).toLocaleString()+'\n'+
           '云端摘要：'+summaryText(cs)+'\n'+
           '本机摘要：'+summaryText(ls)+'\n'+
-          (same?'两端摘要一致。':'两端进度不同。')+
+          relation+
           '\n后果：云端当前进度将被本机覆盖（旧版保留为历史版本，可恢复）；本机不受影响。'+
           '\n确认上传？';
         if(!await confirmOverride(text,'确认上传覆盖'))return;
