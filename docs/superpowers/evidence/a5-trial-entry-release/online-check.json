@@ -1,0 +1,95 @@
+{
+  "meta": {
+    "url": "https://overdrive-nightshift-63026.app.workbuddy.host/?sharecode=QRQW5M6N5G",
+    "time": "2026-12-22T08:11:56.344Z",
+    "runtime": "system Chrome + Playwright, desktop viewport 1280x800",
+    "isolation": "fresh context, fake SDK from CDN route, synthetic localStorage, no login, no write RPC, read-only probe appended to served live HTML",
+    "note": "线上核查只验证页面产物与入口/规则/旧档兼容；产品代码未改，仅追加只读探针。未读取或覆盖真实玩家数据，未验证平台 payload 上限。"
+  },
+  "summary": {
+    "pass": 11,
+    "fail": 0
+  },
+  "results": [
+    {
+      "item": "线上首页普通计时规则为 v2",
+      "ok": true,
+      "detail": "{\"rule\":2,\"dailyRule\":1,\"key1\":\"nightshift-trial-v1-port\",\"key2\":\"nightshift-trial-v2-port\",\"trialText\":\"03:00.000\",\"trialWeather\":\"新规则 · 晴朗\",\"legacyHidden\":true,\"legacyText\":\"经典规则计时\",\"source\":{\"legacy\":true,\"v2\":true,\"supported\":true}}",
+      "evidence": "只读页面状态"
+    },
+    {
+      "item": "线上每日规则固定 v1",
+      "ok": true,
+      "detail": "{\"dailyRule\":1,\"key1\":\"nightshift-trial-v1-port\"}",
+      "evidence": "只读探针"
+    },
+    {
+      "item": "线上经典入口存在且默认折叠",
+      "ok": true,
+      "detail": "{\"legacy\":true,\"text\":\"经典规则计时\",\"hidden\":true}",
+      "evidence": "DOM 只读"
+    },
+    {
+      "item": "线上仍保留 SUPPORTED_VERSION=1",
+      "ok": true,
+      "detail": "{\"legacy\":true,\"v2\":true,\"supported\":true}",
+      "evidence": "HTML 源码只读"
+    },
+    {
+      "item": "线上旧纪录/生涯/杯赛兼容",
+      "ok": true,
+      "detail": "{\"courseId\":\"port\",\"L\":2028,\"sampleStep\":3,\"keys\":[\"nightshift-trial-v1-port\",\"nightshift-trial-v2-port\"],\"raw1\":{\"time\":120,\"len\":677,\"valid\":true},\"raw2\":{\"time\":180,\"len\":677,\"valid\":true},\"pb\":55000,\"lapRecord\":27000,\"careerRaces\":31,\"cup\":true,\"v1\":{\"time\":120,\"valid\":true,\"samples\":677},\"v2\":{\"time\":180,\"valid\":true,\"samples\":677}}",
+      "evidence": "合成旧档注入，未读真实存档"
+    },
+    {
+      "item": "线上 v1/v2 影子分别读取",
+      "ok": true,
+      "detail": "{\"courseId\":\"port\",\"L\":2028,\"sampleStep\":3,\"keys\":[\"nightshift-trial-v1-port\",\"nightshift-trial-v2-port\"],\"raw1\":{\"time\":120,\"len\":677,\"valid\":true},\"raw2\":{\"time\":180,\"len\":677,\"valid\":true},\"pb\":55000,\"lapRecord\":27000,\"careerRaces\":31,\"cup\":true,\"v1\":{\"time\":120,\"valid\":true,\"samples\":677},\"v2\":{\"time\":180,\"valid\":true,\"samples\":677}}",
+      "evidence": "合成旧档注入，未读真实存档"
+    },
+    {
+      "item": "首页真实入口进入 v2",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":2,\"key\":\"nightshift-trial-v2-port\",\"time\":180,\"trial\":true}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "经典入口真实按钮进入 v1",
+      "ok": true,
+      "detail": "{\"legacyVisible\":true,\"phase\":\"count\",\"rule\":1,\"key\":\"nightshift-trial-v1-port\",\"time\":120,\"trial\":true}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "每日面板只读且规则 v1",
+      "ok": true,
+      "detail": "{\"open\":true,\"rule\":1,\"key\":\"nightshift-trial-v1-port\",\"text\":\"每日挑战霓虹都市R1-0000001 · 2.26 km晴朗 · 单圈计时 · 取今日最快圈开始挑战分享挑战重试提交（0）名次车手最快圈今天还没有成绩，抢占榜首。\"}",
+      "evidence": "只读打开面板，未点开始"
+    },
+    {
+      "item": "写类 RPC 为 0",
+      "ok": true,
+      "detail": "{\"writes\":[],\"blocked\":[],\"readOnly\":[\"current_challenge\",\"my_rank\"]}",
+      "evidence": "模拟 SDK + 路由拦截"
+    },
+    {
+      "item": "页面脚本错误为 0",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "页面事件"
+    }
+  ],
+  "rpcCalls": [
+    {
+      "name": "current_challenge"
+    },
+    {
+      "name": "my_rank",
+      "p": {
+        "p_challenge_id": 1,
+        "p_player_key": "ONLINE-READONLY-SYNTH"
+      }
+    }
+  ],
+  "pageErrors": [],
+  "blockedRoutes": []
+}
