@@ -1,0 +1,105 @@
+{
+  "meta": {
+    "at": "2026-12-22T10:08:56.680Z",
+    "node": "v22.23.4",
+    "url": "https://overdrive-nightshift-63026.app.workbuddy.host/?sharecode=QRQW5M6N5G",
+    "onlineSha256": "1649f7049a778064907a93fad1a9867514c3e2847ce44585438cbf3a9364ce63",
+    "deploySha256": "1649f7049a778064907a93fad1a9867514c3e2847ce44585438cbf3a9364ce63",
+    "rawEqDeploy": true,
+    "mode": "真实线上 HTML + 注入只读探针 + 模拟 SDK + 合成 localStorage；未登录、未提交成绩、未覆盖真实存档、未写真实云端",
+    "isolation": "fresh context, document route fulfilled with online HTML + probe, SDK from CDN route stub, write RPC blocked"
+  },
+  "source": {
+    "moreModes": true,
+    "modes": true,
+    "close44": true,
+    "eliminationStart": true,
+    "createElimination": true,
+    "legacyTrial": true,
+    "v2": true,
+    "supported": true
+  },
+  "compat": {
+    "pb": 55000,
+    "lapRecord": 27000,
+    "careerRaces": 31,
+    "cup": true,
+    "key1": "nightshift-trial-v1-port",
+    "key2": "nightshift-trial-v2-port",
+    "v1Rule": 2,
+    "dailyRule": 1
+  },
+  "summary": {
+    "total": 11,
+    "pass": 11,
+    "fail": 0
+  },
+  "results": [
+    {
+      "item": "线上原始 HTML 与部署产物字节一致",
+      "ok": true,
+      "detail": "{\"online\":\"1649f7049a778064907a93fad1a9867514c3e2847ce44585438cbf3a9364ce63\",\"deploy\":\"1649f7049a778064907a93fad1a9867514c3e2847ce44585438cbf3a9364ce63\"}",
+      "evidence": "sha256 只读比对"
+    },
+    {
+      "item": "线上产物包含 B1 与既有入口标记",
+      "ok": true,
+      "detail": "{\"moreModes\":true,\"modes\":true,\"close44\":true,\"eliminationStart\":true,\"createElimination\":true,\"legacyTrial\":true,\"v2\":true,\"supported\":true}",
+      "evidence": "HTML 源码只读"
+    },
+    {
+      "item": "线上赛制关闭按钮 44px 修复已生效",
+      "ok": true,
+      "detail": "{\"close44\":true}",
+      "evidence": "HTML 源码只读"
+    },
+    {
+      "item": "线上旧成绩/影子键/杯赛与每日 v1 保持兼容",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"lapRecord\":27000,\"careerRaces\":31,\"cup\":true,\"key1\":\"nightshift-trial-v1-port\",\"key2\":\"nightshift-trial-v2-port\",\"v1Rule\":2,\"dailyRule\":1}",
+      "evidence": "只读函数评估+合成存档"
+    },
+    {
+      "item": "线上首页原有入口与更多赛制入口可见可达",
+      "ok": true,
+      "detail": "{\"standard\":{\"visible\":true,\"inViewport\":true,\"hit\":true,\"font\":\"14px\"},\"sprint\":{\"visible\":true,\"inViewport\":true,\"hit\":true,\"font\":\"14px\"},\"cupButton\":{\"visible\":true,\"inViewport\":true,\"hit\":true,\"font\":\"14px\"},\"trial\":{\"visible\":true,\"inViewport\":true,\"hit\":true,\"font\":\"16px\"},\"dailyButton\":{\"visible\":true,\"inViewport\":true,\"hit\":true,\"font\":\"14px\"},\"moreModes\":{\"visible\":true,\"inViewport\":true,\"hit\":true,\"font\":\"14px\"}}",
+      "evidence": "DOM 几何+命中"
+    },
+    {
+      "item": "线上赛制面板标题单行且关闭按钮 44px 位于右上角",
+      "ok": true,
+      "detail": "{\"title\":{\"x\":461.5,\"y\":289.125,\"w\":92,\"h\":34.5},\"close\":{\"x\":774.5,\"y\":284.375,\"w\":44,\"h\":44},\"overlap\":false,\"titleText\":\"更多赛制\"}",
+      "evidence": "DOM 几何+命中"
+    },
+    {
+      "item": "线上赛制面板预览文案完整且开始按钮可达",
+      "ok": true,
+      "detail": "{\"text\":\"更多赛制×末位淘汰赛夜港高架 · 约 2–3 分钟每圈淘汰最后一位车手，坚持到最后获胜。出局后可以重试。开始淘汰赛\",\"start\":{\"visible\":true,\"hit\":true}}",
+      "evidence": "真实页面文本+命中"
+    },
+    {
+      "item": "线上真实入口进入淘汰赛六车发车",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"mode\":\"elimination\",\"alive\":6,\"round\":1,\"laps\":5,\"course\":\"port\"}",
+      "evidence": "真实按钮+只读探针"
+    },
+    {
+      "item": "线上核查未触发写类云请求",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "模拟SDK"
+    },
+    {
+      "item": "线上核查写类 RPC 拦截计数为 0",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "网络路由拦截"
+    },
+    {
+      "item": "线上核查无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    }
+  ]
+}
