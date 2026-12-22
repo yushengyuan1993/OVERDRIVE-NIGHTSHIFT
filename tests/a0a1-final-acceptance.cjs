@@ -145,8 +145,10 @@ async function verifyCrossNitro(browser, vp) {
     const s1 = await st(page);
     // 方向指先滑到中线，再跨中线到左；氮气指保持不动。
     await touch(cdp, 'touchMove', [{ ...mid, id: 1 }, { ...N, id: 2 }]);
+    await page.waitForTimeout(30); // 等待 CDP touchMove 转为 pointermove 并由产品处理
     const sMid = await st(page);
     await touch(cdp, 'touchMove', [{ ...L, id: 1 }, { ...N, id: 2 }]);
+    await page.waitForTimeout(30); // 等待 CDP touchMove 转为 pointermove 并由产品处理
     const s2 = await st(page);
     await step(page, 12);
     const s3 = await st(page);

@@ -202,12 +202,14 @@ async function touchSteerStart(page, cdp, action, dx0 = 0) {
   if (dx0 !== 0) {
     const p = await screenForDx(page, dx0);
     await touch(cdp, 'touchMove', [{ ...p, id }]);
+    await page.waitForTimeout(30); // 等待 CDP touchMove 转为 pointermove 并由产品处理
   }
   return id;
 }
 async function touchSteerMove(page, cdp, id, dx, dy = 0) {
   const p = await screenForDx(page, dx, dy);
   await touch(cdp, 'touchMove', [{ ...p, id }]);
+  await page.waitForTimeout(30); // 等待 CDP touchMove 转为 pointermove 并由产品处理
   return p;
 }
 async function touchOtherStart(page, cdp, action) {

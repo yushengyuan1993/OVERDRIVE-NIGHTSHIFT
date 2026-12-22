@@ -149,13 +149,13 @@ dialog button{width:100%;margin-top:10px;min-height:48px}
 #touch button:not(.lit)::before{content:"";position:absolute;inset:4px;z-index:-1;border:1px solid #d7eaff77;border-radius:18px;background:linear-gradient(#04122852,#030c21a6)}
 #touch button:not(.lit){text-shadow:0 1px 3px #000}
 #touch button:not(.lit) svg{filter:drop-shadow(0 1px 2px #010717cc)}
-#touch #steering button{border-radius:22px 0 0 22px}
+#touch #steering button{border-radius:22px 0 0 22px;transition:none}
 #touch #steering #right{border-radius:0 22px 22px 0}
 #touch #left::before{right:0;border-radius:18px 0 0 18px}
 #touch #right::before{left:0;border-left:0;border-radius:0 18px 18px 0}
 #touch button svg{width:26px;height:26px}
 #steering button svg{width:34px;height:34px;stroke-width:2.75}
-#touch #steering .lit{background:var(--cyan);color:#061020}
+#touch #steering .lit{background:var(--cyan);background:color-mix(in srgb,var(--cyan) var(--steer-level,100%),#10233a);color:var(--steer-ink,#061020)}
 #touch #brake.lit{background:#ff6858;color:#160607}
 #touch #nitro{color:var(--lime);flex:1.15}
 #touch #nitro::before{background:linear-gradient(#26360568,#112000bf);border-color:currentColor}
@@ -2005,6 +2005,13 @@ function running(key){
  for(const action of held.values())if(action===key)return true;
  return false;
 }
+// 多个同向输入取最大舵量，键盘始终保留离散满舵。
+function steeringStrength(action){
+ if(keys.has(action))return 1;
+ let value=0;
+ for(const [id,heldAction] of held)if(heldAction===action)value=max(value,steeringPointers.get(id)?.strength??1);
+ return value;
+}
 let cars,hero,rank,lapTimes,elapsed,charge,burst,slip,hit,timeLeft,msg,msgEnd,phase='home',previous='race',view=0,pb=0,lapRecord=0;
 const events=[];
 let drift,tapDir=0,tapLeft=0;
@@ -2237,7 +2244,7 @@ function human(c,dt){
  // 仅在中线持续停留约 60ms 才停舵；保留触点以便滑出后继续控制。
  for(const [id,pointer] of steeringPointers){
    if(pointer.within&&!pointer.neutral&&++pointer.ticks>=8){
-     pointer.neutral=true;held.set(id,'neutral');tapLeft=0;steeringLightsDirty=true;
+     pointer.neutral=true;pointer.analog=true;pointer.strength=0;held.set(id,'neutral');tapLeft=0;steeringLightsDirty=true;
    }
  }
  const s=c.setup;
@@ -2257,7 +2264,8 @@ function human(c,dt){
    if(!steer)turnRate=28;
    else if(steer*c.steer<0)turnRate=32;
  }
- c.steer=mix(c.steer,steer,dt*turnRate*s.turn);
+ const steerAmount=left||right?(steer?steer*steeringStrength(steer<0?'left':'right'):0):steer;
+ c.steer=mix(c.steer,steerAmount,dt*turnRate*s.turn);
  // 入弯需要连续同向输入。较低的退出阈值可防止曲率波动造成反复切换。
  drift.lock=max(0,drift.lock-dt);
  const completedLink=!!(drive.link&&drive.link.entered&&drive.link.switched&&drift.bend===drive.link.lap*L+drive.link.to.start);
@@ -5440,6 +5448,7 @@ function hold(id,action){
  if(action==='brake')brakePress();
  if(action==='nitro')nitroPress();
  if(action)held.set(id,action);else held.delete(id);
+ if(before==='left'||before==='right'||action==='left'||action==='right')steeringLightsDirty=true;
  if(before&&before!=='neutral')$(before).classList.toggle('lit',[...held.values()].includes(before));
  if(action){steerTap(action);$(action).classList.add('lit')}
 }
@@ -5448,7 +5457,7 @@ for(const id of ['left','right','brake','nitro']){
  button.addEventListener('pointerdown',ev=>{
    if(ev.button!==0)return;
    ev.preventDefault();button.setPointerCapture(ev.pointerId);hold(ev.pointerId,id);
-   if((id==='left'||id==='right')&&drive?.neutralEnabled)steeringPointers.set(ev.pointerId,{zone:false,within:false,neutral:false,ticks:0});
+   if((id==='left'||id==='right')&&drive?.neutralEnabled)steeringPointers.set(ev.pointerId,{zone:false,within:false,neutral:false,analog:false,strength:1,ticks:0});
  });
  if(id==='left'||id==='right')button.addEventListener('pointermove',ev=>{
    if(!held.has(ev.pointerId))return;
@@ -5459,7 +5468,15 @@ for(const id of ['left','right','brake','nitro']){
    pointer.within=false;pointer.ticks=0;
    // 进入中线后采用更大的退出阈值，避免边缘抖动反复切换。
    if(distance>(pointer.zone?8:4)){
-     pointer.zone=false;pointer.neutral=false;hold(ev.pointerId,dx<0?'left':'right');
+     const action=dx<0?'left':'right',changed=held.get(ev.pointerId)!==action;
+     pointer.zone=false;pointer.neutral=false;
+     if(pointer.analog)pointer.strength=clamp(distance/max(1,box.width/2));
+     hold(ev.pointerId,action);
+     // 滑动改变方向不应再次产生满舵的点按补偿。
+     if(pointer.analog&&changed)tapLeft=0;
+     if(pointer.analog)steeringLightsDirty=true;
+   }else if(pointer.analog&&!pointer.neutral){
+     pointer.strength=clamp(distance/max(1,box.width/2));steeringLightsDirty=true;
    }
  });
  for(const type of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(type,ev=>{
@@ -5518,7 +5535,12 @@ function update(dt){
  acc+=dt;
  while(acc>=frameStep&&!hero.finish){simulate(frameStep);acc-=frameStep}
  if(steeringLightsDirty){
-   for(const id of ['left','right'])$(id).classList.toggle('lit',[...held.values()].includes(id));
+   for(const id of ['left','right']){
+     const button=$(id),strength=steeringStrength(id);
+     button.classList.toggle('lit',[...held.values()].includes(id));
+     button.style.setProperty('--steer-level',`${strength*100}%`);
+     button.style.setProperty('--steer-ink',strength>.55?'#061020':strength>.43?'#000000':'#ffffff');
+   }
    steeringLightsDirty=false;
  }
  for(const event of events){if(event==='say')announce(msg);else synth.cue(event)}

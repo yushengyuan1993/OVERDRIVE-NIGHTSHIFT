@@ -1,0 +1,4488 @@
+{
+  "meta": {
+    "title": "A4 渐进转向试验浏览器验证",
+    "at": "2026-12-22T02:19:52.786Z",
+    "node": "v22.23.4",
+    "source": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/overdrive.html",
+    "quick": false,
+    "evidencePolicy": "CDP多触点=真实触摸事件与 touchMove；单指释放=向按钮派发 PointerEvent pointerup/cancel/lostpointercapture 保留其余触点；真实键盘事件=PC 键盘；注入探针=浏览器内真实引擎固定物理步、调用产品 update(0) 同步高亮；模拟SDK=内存桩无云端；对比度=按 getComputedStyle 实算 WCAG 比值；桌面模拟视口与竖屏内旋转不是实体设备实测；玩家体验未执行"
+  },
+  "summary": {
+    "total": 634,
+    "pass": 618,
+    "fail": 16,
+    "byEvidence": {
+      "注入探针": {
+        "pass": 161,
+        "fail": 0
+      },
+      "CDP多触点 + 注入探针": {
+        "pass": 269,
+        "fail": 0
+      },
+      "截图观察 + 注入探针": {
+        "pass": 99,
+        "fail": 16
+      },
+      "模拟SDK": {
+        "pass": 30,
+        "fail": 0
+      },
+      "真实键盘事件 + 注入探针": {
+        "pass": 23,
+        "fail": 0
+      },
+      "CDP多触点 + 单指释放 + 注入探针": {
+        "pass": 36,
+        "fail": 0
+      }
+    },
+    "quick": false,
+    "unexecuted": [
+      "实体手机、手机默认 Chrome、微信内置浏览器、真实硬件旋转、真实设备低帧手感未执行",
+      "玩家主观手感、渐进幅度是否顺手、25%/50% 高亮主观辨识度与舒适度未执行",
+      "真实账号登录、真实云端跨设备端到端与真实成绩提交未执行",
+      "PC1280x800 触点取消、渐进与旋转：PC 无触控输入，未执行"
+    ]
+  },
+  "results": [
+    {
+      "item": "竖屏360x540/未登录/净档 普通竞速启用 A4 中线停舵与渐进试验",
+      "ok": true,
+      "detail": "neutralEnabled=true",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 right 静止按住仍为满舵",
+      "ok": true,
+      "detail": "strength=1 steer=1.000 level=100% ink=#061020",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 left 静止按住仍为满舵",
+      "ok": true,
+      "detail": "strength=1 steer=-1.000 level=100% ink=#061020",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 滑出 25% 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=0.250 steer=0.250 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 25% 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=25% ink=#eef5ff bg=rgb(38, 89, 107) fg=rgb(238, 245, 255) contrast=7.03",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 25% 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": true,
+      "detail": "level=25% ink=#eef5ff bg=rgb(38, 89, 107) fg=rgb(238, 245, 255) contrast=7.03",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 25% 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":77.828125,\"h\":74,\"area\":5759.28125} vs {\"w\":77.828125,\"h\":74,\"area\":5759.28125}",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 滑出 50% 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=0.500 steer=0.500 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 50% 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=50% ink=#eef5ff bg=rgb(59, 143, 156) fg=rgb(238, 245, 255) contrast=3.42",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 50% 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": false,
+      "detail": "level=50% ink=#eef5ff bg=rgb(59, 143, 156) fg=rgb(238, 245, 255) contrast=3.42",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 50% 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":77.828125,\"h\":74,\"area\":5759.28125} vs {\"w\":77.828125,\"h\":74,\"area\":5759.28125}",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 滑出 满舵 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=1.000 steer=1.000 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 满舵 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=100% ink=#061020 bg=rgb(102, 250, 255) fg=rgb(6, 16, 32) contrast=15.13",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 满舵 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": true,
+      "detail": "level=100% ink=#061020 bg=rgb(102, 250, 255) fg=rgb(6, 16, 32) contrast=15.13",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 满舵 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":77.828125,\"h\":74,\"area\":5759.28125} vs {\"w\":77.828125,\"h\":74,\"area\":5759.28125}",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 25%/50%/满舵物理舵量严格递增并达满舵",
+      "ok": true,
+      "detail": "25%:0.250/25% 50%:0.500/50% 满舵:1.000/100%",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 三档高亮深浅互不相同",
+      "ok": true,
+      "detail": "[[\"25%\",\"rgb(38, 89, 107)\"],[\"50%\",\"rgb(59, 143, 156)\"],[\"100%\",\"rgb(102, 250, 255)\"]]",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 左弯镜像 25% 渐进舵量",
+      "ok": true,
+      "detail": "strength=0.250 steer=-0.250",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 原有点按微调仍生效",
+      "ok": true,
+      "detail": "tapLeft=0.075 tapDir=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 点按补偿自然结束",
+      "ok": true,
+      "detail": "",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 停舵前快速跨中线立即反打",
+      "ok": true,
+      "detail": "held=[[9,\"left\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 渐进态跨区立即反打且不补满舵",
+      "ok": true,
+      "detail": "held=[[10,\"left\"]] left=0.250 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 渐进方向 + 另一手nitro并持正常",
+      "ok": true,
+      "detail": "strength=0.500 held=[[11,\"right\"],[12,\"nitro\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 渐进方向 + 另一手brake并持正常",
+      "ok": true,
+      "detail": "strength=0.500 held=[[13,\"right\"],[14,\"brake\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 普通计时 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[15,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 每日挑战 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[16,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 锦标赛 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[17,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "模拟SDK",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 普通竞速启用 A4 中线停舵与渐进试验",
+      "ok": true,
+      "detail": "neutralEnabled=true",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 right 静止按住仍为满舵",
+      "ok": true,
+      "detail": "strength=1 steer=1.000 level=100% ink=#061020",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 left 静止按住仍为满舵",
+      "ok": true,
+      "detail": "strength=1 steer=-1.000 level=100% ink=#061020",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 滑出 25% 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=0.250 steer=0.250 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 25% 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=25% ink=#eef5ff bg=rgb(38, 89, 107) fg=rgb(238, 245, 255) contrast=7.03",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 25% 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": true,
+      "detail": "level=25% ink=#eef5ff bg=rgb(38, 89, 107) fg=rgb(238, 245, 255) contrast=7.03",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 25% 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":77.828125,\"h\":74,\"area\":5759.28125} vs {\"w\":77.828125,\"h\":74,\"area\":5759.28125}",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 滑出 50% 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=0.500 steer=0.500 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 50% 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=50% ink=#eef5ff bg=rgb(59, 143, 156) fg=rgb(238, 245, 255) contrast=3.42",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 50% 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": false,
+      "detail": "level=50% ink=#eef5ff bg=rgb(59, 143, 156) fg=rgb(238, 245, 255) contrast=3.42",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 50% 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":77.828125,\"h\":74,\"area\":5759.28125} vs {\"w\":77.828125,\"h\":74,\"area\":5759.28125}",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 滑出 满舵 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=1.000 steer=1.000 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 满舵 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=100% ink=#061020 bg=rgb(102, 250, 255) fg=rgb(6, 16, 32) contrast=15.13",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 满舵 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": true,
+      "detail": "level=100% ink=#061020 bg=rgb(102, 250, 255) fg=rgb(6, 16, 32) contrast=15.13",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 满舵 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":77.828125,\"h\":74,\"area\":5759.28125} vs {\"w\":77.828125,\"h\":74,\"area\":5759.28125}",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 25%/50%/满舵物理舵量严格递增并达满舵",
+      "ok": true,
+      "detail": "25%:0.250/25% 50%:0.500/50% 满舵:1.000/100%",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 三档高亮深浅互不相同",
+      "ok": true,
+      "detail": "[[\"25%\",\"rgb(38, 89, 107)\"],[\"50%\",\"rgb(59, 143, 156)\"],[\"100%\",\"rgb(102, 250, 255)\"]]",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 左弯镜像 25% 渐进舵量",
+      "ok": true,
+      "detail": "strength=0.250 steer=-0.250",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 原有点按微调仍生效",
+      "ok": true,
+      "detail": "tapLeft=0.075 tapDir=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 点按补偿自然结束",
+      "ok": true,
+      "detail": "",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 停舵前快速跨中线立即反打",
+      "ok": true,
+      "detail": "held=[[9,\"left\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 渐进态跨区立即反打且不补满舵",
+      "ok": true,
+      "detail": "held=[[10,\"left\"]] left=0.250 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 渐进方向 + 另一手nitro并持正常",
+      "ok": true,
+      "detail": "strength=0.500 held=[[11,\"right\"],[12,\"nitro\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 渐进方向 + 另一手brake并持正常",
+      "ok": true,
+      "detail": "strength=0.500 held=[[13,\"right\"],[14,\"brake\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 普通计时 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[15,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 每日挑战 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[16,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 锦标赛 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[17,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 旧档纪录/影子/成就/杯赛/游客身份被读取",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"trial\":{\"time\":120,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 渐进验证过程未改写旧档键",
+      "ok": true,
+      "detail": "keys=7",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "模拟SDK",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 普通竞速启用 A4 中线停舵与渐进试验",
+      "ok": true,
+      "detail": "neutralEnabled=true",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 right 静止按住仍为满舵",
+      "ok": true,
+      "detail": "strength=1 steer=1.000 level=100% ink=#061020",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 left 静止按住仍为满舵",
+      "ok": true,
+      "detail": "strength=1 steer=-1.000 level=100% ink=#061020",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 滑出 25% 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=0.250 steer=0.250 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 25% 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=25% ink=#eef5ff bg=rgb(38, 89, 107) fg=rgb(238, 245, 255) contrast=7.03",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 25% 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": true,
+      "detail": "level=25% ink=#eef5ff bg=rgb(38, 89, 107) fg=rgb(238, 245, 255) contrast=7.03",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 25% 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":77.828125,\"h\":74,\"area\":5759.28125} vs {\"w\":77.828125,\"h\":74,\"area\":5759.28125}",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 滑出 50% 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=0.500 steer=0.500 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 50% 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=50% ink=#eef5ff bg=rgb(59, 143, 156) fg=rgb(238, 245, 255) contrast=3.42",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 50% 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": false,
+      "detail": "level=50% ink=#eef5ff bg=rgb(59, 143, 156) fg=rgb(238, 245, 255) contrast=3.42",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 50% 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":77.828125,\"h\":74,\"area\":5759.28125} vs {\"w\":77.828125,\"h\":74,\"area\":5759.28125}",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 滑出 满舵 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=1.000 steer=1.000 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 满舵 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=100% ink=#061020 bg=rgb(102, 250, 255) fg=rgb(6, 16, 32) contrast=15.13",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 满舵 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": true,
+      "detail": "level=100% ink=#061020 bg=rgb(102, 250, 255) fg=rgb(6, 16, 32) contrast=15.13",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 满舵 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":77.828125,\"h\":74,\"area\":5759.28125} vs {\"w\":77.828125,\"h\":74,\"area\":5759.28125}",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 25%/50%/满舵物理舵量严格递增并达满舵",
+      "ok": true,
+      "detail": "25%:0.250/25% 50%:0.500/50% 满舵:1.000/100%",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 三档高亮深浅互不相同",
+      "ok": true,
+      "detail": "[[\"25%\",\"rgb(38, 89, 107)\"],[\"50%\",\"rgb(59, 143, 156)\"],[\"100%\",\"rgb(102, 250, 255)\"]]",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 左弯镜像 25% 渐进舵量",
+      "ok": true,
+      "detail": "strength=0.250 steer=-0.250",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 原有点按微调仍生效",
+      "ok": true,
+      "detail": "tapLeft=0.075 tapDir=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 点按补偿自然结束",
+      "ok": true,
+      "detail": "",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 停舵前快速跨中线立即反打",
+      "ok": true,
+      "detail": "held=[[9,\"left\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 渐进态跨区立即反打且不补满舵",
+      "ok": true,
+      "detail": "held=[[10,\"left\"]] left=0.250 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 渐进方向 + 另一手nitro并持正常",
+      "ok": true,
+      "detail": "strength=0.500 held=[[11,\"right\"],[12,\"nitro\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 渐进方向 + 另一手brake并持正常",
+      "ok": true,
+      "detail": "strength=0.500 held=[[13,\"right\"],[14,\"brake\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 普通计时 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[15,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 每日挑战 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[16,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 锦标赛 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[17,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 合成登录会话经模拟 SDK 解析",
+      "ok": true,
+      "detail": "[{\"name\":\"resolve_session\",\"p\":{\"p_token\":\"SYNTH-A4-PROG\"}}]",
+      "evidence": "模拟SDK",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[\"resolve_session\"]",
+      "evidence": "模拟SDK",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 普通竞速启用 A4 中线停舵与渐进试验",
+      "ok": true,
+      "detail": "neutralEnabled=true",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 right 静止按住仍为满舵",
+      "ok": true,
+      "detail": "strength=1 steer=1.000 level=100% ink=#061020",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 left 静止按住仍为满舵",
+      "ok": true,
+      "detail": "strength=1 steer=-1.000 level=100% ink=#061020",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 滑出 25% 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=0.250 steer=0.250 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 25% 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=25% ink=#eef5ff bg=rgb(38, 89, 107) fg=rgb(238, 245, 255) contrast=7.03",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 25% 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": true,
+      "detail": "level=25% ink=#eef5ff bg=rgb(38, 89, 107) fg=rgb(238, 245, 255) contrast=7.03",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 25% 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":77.828125,\"h\":74,\"area\":5759.28125} vs {\"w\":77.828125,\"h\":74,\"area\":5759.28125}",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 滑出 50% 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=0.500 steer=0.500 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 50% 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=50% ink=#eef5ff bg=rgb(59, 143, 156) fg=rgb(238, 245, 255) contrast=3.42",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 50% 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": false,
+      "detail": "level=50% ink=#eef5ff bg=rgb(59, 143, 156) fg=rgb(238, 245, 255) contrast=3.42",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 50% 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":77.828125,\"h\":74,\"area\":5759.28125} vs {\"w\":77.828125,\"h\":74,\"area\":5759.28125}",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 滑出 满舵 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=1.000 steer=1.000 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 满舵 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=100% ink=#061020 bg=rgb(102, 250, 255) fg=rgb(6, 16, 32) contrast=15.13",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 满舵 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": true,
+      "detail": "level=100% ink=#061020 bg=rgb(102, 250, 255) fg=rgb(6, 16, 32) contrast=15.13",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 满舵 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":77.828125,\"h\":74,\"area\":5759.28125} vs {\"w\":77.828125,\"h\":74,\"area\":5759.28125}",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 25%/50%/满舵物理舵量严格递增并达满舵",
+      "ok": true,
+      "detail": "25%:0.250/25% 50%:0.500/50% 满舵:1.000/100%",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 三档高亮深浅互不相同",
+      "ok": true,
+      "detail": "[[\"25%\",\"rgb(38, 89, 107)\"],[\"50%\",\"rgb(59, 143, 156)\"],[\"100%\",\"rgb(102, 250, 255)\"]]",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 左弯镜像 25% 渐进舵量",
+      "ok": true,
+      "detail": "strength=0.250 steer=-0.250",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 原有点按微调仍生效",
+      "ok": true,
+      "detail": "tapLeft=0.075 tapDir=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 点按补偿自然结束",
+      "ok": true,
+      "detail": "",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 停舵前快速跨中线立即反打",
+      "ok": true,
+      "detail": "held=[[9,\"left\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 渐进态跨区立即反打且不补满舵",
+      "ok": true,
+      "detail": "held=[[10,\"left\"]] left=0.250 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 渐进方向 + 另一手nitro并持正常",
+      "ok": true,
+      "detail": "strength=0.500 held=[[11,\"right\"],[12,\"nitro\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 渐进方向 + 另一手brake并持正常",
+      "ok": true,
+      "detail": "strength=0.500 held=[[13,\"right\"],[14,\"brake\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 普通计时 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[15,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 每日挑战 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[16,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 锦标赛 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[17,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 旧档纪录/影子/成就/杯赛/游客身份被读取",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"trial\":{\"time\":120,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 渐进验证过程未改写旧档键",
+      "ok": true,
+      "detail": "keys=9",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 合成登录会话经模拟 SDK 解析",
+      "ok": true,
+      "detail": "[{\"name\":\"resolve_session\",\"p\":{\"p_token\":\"SYNTH-A4-PROG\"}}]",
+      "evidence": "模拟SDK",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[\"resolve_session\"]",
+      "evidence": "模拟SDK",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 普通竞速启用 A4 中线停舵与渐进试验",
+      "ok": true,
+      "detail": "neutralEnabled=true",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 right 静止按住仍为满舵",
+      "ok": true,
+      "detail": "strength=1 steer=1.000 level=100% ink=#061020",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 left 静止按住仍为满舵",
+      "ok": true,
+      "detail": "strength=1 steer=-1.000 level=100% ink=#061020",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 滑出 25% 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=0.250 steer=0.250 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 25% 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=25% ink=#eef5ff bg=rgb(38, 89, 107) fg=rgb(238, 245, 255) contrast=7.03",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 25% 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": true,
+      "detail": "level=25% ink=#eef5ff bg=rgb(38, 89, 107) fg=rgb(238, 245, 255) contrast=7.03",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 25% 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":86.921875,\"h\":84.40625,\"area\":7336.74951171875} vs {\"w\":86.921875,\"h\":84.40625,\"area\":7336.74951171875}",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 滑出 50% 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=0.500 steer=0.500 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 50% 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=50% ink=#eef5ff bg=rgb(59, 143, 156) fg=rgb(238, 245, 255) contrast=3.42",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 50% 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": false,
+      "detail": "level=50% ink=#eef5ff bg=rgb(59, 143, 156) fg=rgb(238, 245, 255) contrast=3.42",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 50% 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":86.921875,\"h\":84.40625,\"area\":7336.74951171875} vs {\"w\":86.921875,\"h\":84.40625,\"area\":7336.74951171875}",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 滑出 满舵 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=1.000 steer=1.000 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 满舵 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=100% ink=#061020 bg=rgb(102, 250, 255) fg=rgb(6, 16, 32) contrast=15.13",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 满舵 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": true,
+      "detail": "level=100% ink=#061020 bg=rgb(102, 250, 255) fg=rgb(6, 16, 32) contrast=15.13",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 满舵 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":86.921875,\"h\":84.40625,\"area\":7336.74951171875} vs {\"w\":86.921875,\"h\":84.40625,\"area\":7336.74951171875}",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 25%/50%/满舵物理舵量严格递增并达满舵",
+      "ok": true,
+      "detail": "25%:0.250/25% 50%:0.500/50% 满舵:1.000/100%",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 三档高亮深浅互不相同",
+      "ok": true,
+      "detail": "[[\"25%\",\"rgb(38, 89, 107)\"],[\"50%\",\"rgb(59, 143, 156)\"],[\"100%\",\"rgb(102, 250, 255)\"]]",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 左弯镜像 25% 渐进舵量",
+      "ok": true,
+      "detail": "strength=0.250 steer=-0.250",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 原有点按微调仍生效",
+      "ok": true,
+      "detail": "tapLeft=0.075 tapDir=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 点按补偿自然结束",
+      "ok": true,
+      "detail": "",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 停舵前快速跨中线立即反打",
+      "ok": true,
+      "detail": "held=[[9,\"left\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 渐进态跨区立即反打且不补满舵",
+      "ok": true,
+      "detail": "held=[[10,\"left\"]] left=0.250 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 渐进方向 + 另一手nitro并持正常",
+      "ok": true,
+      "detail": "strength=0.500 held=[[11,\"right\"],[12,\"nitro\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 渐进方向 + 另一手brake并持正常",
+      "ok": true,
+      "detail": "strength=0.500 held=[[13,\"right\"],[14,\"brake\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 普通计时 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[15,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 每日挑战 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[16,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 锦标赛 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[17,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "模拟SDK",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 普通竞速启用 A4 中线停舵与渐进试验",
+      "ok": true,
+      "detail": "neutralEnabled=true",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 right 静止按住仍为满舵",
+      "ok": true,
+      "detail": "strength=1 steer=1.000 level=100% ink=#061020",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 left 静止按住仍为满舵",
+      "ok": true,
+      "detail": "strength=1 steer=-1.000 level=100% ink=#061020",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 滑出 25% 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=0.250 steer=0.250 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 25% 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=25% ink=#eef5ff bg=rgb(38, 89, 107) fg=rgb(238, 245, 255) contrast=7.03",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 25% 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": true,
+      "detail": "level=25% ink=#eef5ff bg=rgb(38, 89, 107) fg=rgb(238, 245, 255) contrast=7.03",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 25% 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":86.921875,\"h\":84.40625,\"area\":7336.74951171875} vs {\"w\":86.921875,\"h\":84.40625,\"area\":7336.74951171875}",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 滑出 50% 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=0.500 steer=0.500 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 50% 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=50% ink=#eef5ff bg=rgb(59, 143, 156) fg=rgb(238, 245, 255) contrast=3.42",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 50% 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": false,
+      "detail": "level=50% ink=#eef5ff bg=rgb(59, 143, 156) fg=rgb(238, 245, 255) contrast=3.42",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 50% 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":86.921875,\"h\":84.40625,\"area\":7336.74951171875} vs {\"w\":86.921875,\"h\":84.40625,\"area\":7336.74951171875}",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 滑出 满舵 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=1.000 steer=1.000 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 满舵 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=100% ink=#061020 bg=rgb(102, 250, 255) fg=rgb(6, 16, 32) contrast=15.13",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 满舵 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": true,
+      "detail": "level=100% ink=#061020 bg=rgb(102, 250, 255) fg=rgb(6, 16, 32) contrast=15.13",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 满舵 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":86.921875,\"h\":84.40625,\"area\":7336.74951171875} vs {\"w\":86.921875,\"h\":84.40625,\"area\":7336.74951171875}",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 25%/50%/满舵物理舵量严格递增并达满舵",
+      "ok": true,
+      "detail": "25%:0.250/25% 50%:0.500/50% 满舵:1.000/100%",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 三档高亮深浅互不相同",
+      "ok": true,
+      "detail": "[[\"25%\",\"rgb(38, 89, 107)\"],[\"50%\",\"rgb(59, 143, 156)\"],[\"100%\",\"rgb(102, 250, 255)\"]]",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 左弯镜像 25% 渐进舵量",
+      "ok": true,
+      "detail": "strength=0.250 steer=-0.250",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 原有点按微调仍生效",
+      "ok": true,
+      "detail": "tapLeft=0.075 tapDir=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 点按补偿自然结束",
+      "ok": true,
+      "detail": "",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 停舵前快速跨中线立即反打",
+      "ok": true,
+      "detail": "held=[[9,\"left\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 渐进态跨区立即反打且不补满舵",
+      "ok": true,
+      "detail": "held=[[10,\"left\"]] left=0.250 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 渐进方向 + 另一手nitro并持正常",
+      "ok": true,
+      "detail": "strength=0.500 held=[[11,\"right\"],[12,\"nitro\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 渐进方向 + 另一手brake并持正常",
+      "ok": true,
+      "detail": "strength=0.500 held=[[13,\"right\"],[14,\"brake\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 普通计时 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[15,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 每日挑战 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[16,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 锦标赛 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[17,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 旧档纪录/影子/成就/杯赛/游客身份被读取",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"trial\":{\"time\":120,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 渐进验证过程未改写旧档键",
+      "ok": true,
+      "detail": "keys=7",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "模拟SDK",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 普通竞速启用 A4 中线停舵与渐进试验",
+      "ok": true,
+      "detail": "neutralEnabled=true",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 right 静止按住仍为满舵",
+      "ok": true,
+      "detail": "strength=1 steer=1.000 level=100% ink=#061020",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 left 静止按住仍为满舵",
+      "ok": true,
+      "detail": "strength=1 steer=-1.000 level=100% ink=#061020",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 滑出 25% 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=0.250 steer=0.250 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 25% 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=25% ink=#eef5ff bg=rgb(38, 89, 107) fg=rgb(238, 245, 255) contrast=7.03",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 25% 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": true,
+      "detail": "level=25% ink=#eef5ff bg=rgb(38, 89, 107) fg=rgb(238, 245, 255) contrast=7.03",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 25% 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":86.921875,\"h\":84.40625,\"area\":7336.74951171875} vs {\"w\":86.921875,\"h\":84.40625,\"area\":7336.74951171875}",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 滑出 50% 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=0.500 steer=0.500 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 50% 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=50% ink=#eef5ff bg=rgb(59, 143, 156) fg=rgb(238, 245, 255) contrast=3.42",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 50% 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": false,
+      "detail": "level=50% ink=#eef5ff bg=rgb(59, 143, 156) fg=rgb(238, 245, 255) contrast=3.42",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 50% 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":86.921875,\"h\":84.40625,\"area\":7336.74951171875} vs {\"w\":86.921875,\"h\":84.40625,\"area\":7336.74951171875}",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 滑出 满舵 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=1.000 steer=1.000 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 满舵 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=100% ink=#061020 bg=rgb(102, 250, 255) fg=rgb(6, 16, 32) contrast=15.13",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 满舵 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": true,
+      "detail": "level=100% ink=#061020 bg=rgb(102, 250, 255) fg=rgb(6, 16, 32) contrast=15.13",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 满舵 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":86.921875,\"h\":84.40625,\"area\":7336.74951171875} vs {\"w\":86.921875,\"h\":84.40625,\"area\":7336.74951171875}",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 25%/50%/满舵物理舵量严格递增并达满舵",
+      "ok": true,
+      "detail": "25%:0.250/25% 50%:0.500/50% 满舵:1.000/100%",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 三档高亮深浅互不相同",
+      "ok": true,
+      "detail": "[[\"25%\",\"rgb(38, 89, 107)\"],[\"50%\",\"rgb(59, 143, 156)\"],[\"100%\",\"rgb(102, 250, 255)\"]]",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 左弯镜像 25% 渐进舵量",
+      "ok": true,
+      "detail": "strength=0.250 steer=-0.250",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 原有点按微调仍生效",
+      "ok": true,
+      "detail": "tapLeft=0.075 tapDir=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 点按补偿自然结束",
+      "ok": true,
+      "detail": "",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 停舵前快速跨中线立即反打",
+      "ok": true,
+      "detail": "held=[[9,\"left\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 渐进态跨区立即反打且不补满舵",
+      "ok": true,
+      "detail": "held=[[10,\"left\"]] left=0.250 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 渐进方向 + 另一手nitro并持正常",
+      "ok": true,
+      "detail": "strength=0.500 held=[[11,\"right\"],[12,\"nitro\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 渐进方向 + 另一手brake并持正常",
+      "ok": true,
+      "detail": "strength=0.500 held=[[13,\"right\"],[14,\"brake\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 普通计时 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[15,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 每日挑战 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[16,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 锦标赛 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[17,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 合成登录会话经模拟 SDK 解析",
+      "ok": true,
+      "detail": "[{\"name\":\"resolve_session\",\"p\":{\"p_token\":\"SYNTH-A4-PROG\"}}]",
+      "evidence": "模拟SDK",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[\"resolve_session\"]",
+      "evidence": "模拟SDK",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 普通竞速启用 A4 中线停舵与渐进试验",
+      "ok": true,
+      "detail": "neutralEnabled=true",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 right 静止按住仍为满舵",
+      "ok": true,
+      "detail": "strength=1 steer=1.000 level=100% ink=#061020",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 left 静止按住仍为满舵",
+      "ok": true,
+      "detail": "strength=1 steer=-1.000 level=100% ink=#061020",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 滑出 25% 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=0.250 steer=0.250 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 25% 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=25% ink=#eef5ff bg=rgb(38, 89, 107) fg=rgb(238, 245, 255) contrast=7.03",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 25% 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": true,
+      "detail": "level=25% ink=#eef5ff bg=rgb(38, 89, 107) fg=rgb(238, 245, 255) contrast=7.03",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 25% 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":86.921875,\"h\":84.40625,\"area\":7336.74951171875} vs {\"w\":86.921875,\"h\":84.40625,\"area\":7336.74951171875}",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 滑出 50% 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=0.500 steer=0.500 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 50% 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=50% ink=#eef5ff bg=rgb(59, 143, 156) fg=rgb(238, 245, 255) contrast=3.42",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 50% 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": false,
+      "detail": "level=50% ink=#eef5ff bg=rgb(59, 143, 156) fg=rgb(238, 245, 255) contrast=3.42",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 50% 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":86.921875,\"h\":84.40625,\"area\":7336.74951171875} vs {\"w\":86.921875,\"h\":84.40625,\"area\":7336.74951171875}",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 滑出 满舵 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=1.000 steer=1.000 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 满舵 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=100% ink=#061020 bg=rgb(102, 250, 255) fg=rgb(6, 16, 32) contrast=15.13",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 满舵 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": true,
+      "detail": "level=100% ink=#061020 bg=rgb(102, 250, 255) fg=rgb(6, 16, 32) contrast=15.13",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 满舵 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":86.921875,\"h\":84.40625,\"area\":7336.74951171875} vs {\"w\":86.921875,\"h\":84.40625,\"area\":7336.74951171875}",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 25%/50%/满舵物理舵量严格递增并达满舵",
+      "ok": true,
+      "detail": "25%:0.250/25% 50%:0.500/50% 满舵:1.000/100%",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 三档高亮深浅互不相同",
+      "ok": true,
+      "detail": "[[\"25%\",\"rgb(38, 89, 107)\"],[\"50%\",\"rgb(59, 143, 156)\"],[\"100%\",\"rgb(102, 250, 255)\"]]",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 左弯镜像 25% 渐进舵量",
+      "ok": true,
+      "detail": "strength=0.250 steer=-0.250",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 原有点按微调仍生效",
+      "ok": true,
+      "detail": "tapLeft=0.075 tapDir=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 点按补偿自然结束",
+      "ok": true,
+      "detail": "",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 停舵前快速跨中线立即反打",
+      "ok": true,
+      "detail": "held=[[9,\"left\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 渐进态跨区立即反打且不补满舵",
+      "ok": true,
+      "detail": "held=[[10,\"left\"]] left=0.250 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 渐进方向 + 另一手nitro并持正常",
+      "ok": true,
+      "detail": "strength=0.500 held=[[11,\"right\"],[12,\"nitro\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 渐进方向 + 另一手brake并持正常",
+      "ok": true,
+      "detail": "strength=0.500 held=[[13,\"right\"],[14,\"brake\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 普通计时 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[15,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 每日挑战 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[16,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 锦标赛 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[17,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 旧档纪录/影子/成就/杯赛/游客身份被读取",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"trial\":{\"time\":120,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 渐进验证过程未改写旧档键",
+      "ok": true,
+      "detail": "keys=9",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 合成登录会话经模拟 SDK 解析",
+      "ok": true,
+      "detail": "[{\"name\":\"resolve_session\",\"p\":{\"p_token\":\"SYNTH-A4-PROG\"}}]",
+      "evidence": "模拟SDK",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[\"resolve_session\"]",
+      "evidence": "模拟SDK",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 普通竞速启用 A4 中线停舵与渐进试验",
+      "ok": true,
+      "detail": "neutralEnabled=true",
+      "evidence": "注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 right 静止按住仍为满舵",
+      "ok": true,
+      "detail": "strength=1 steer=1.000 level=100% ink=#061020",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 left 静止按住仍为满舵",
+      "ok": true,
+      "detail": "strength=1 steer=-1.000 level=100% ink=#061020",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 滑出 25% 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=0.250 steer=0.250 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 25% 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=25% ink=#eef5ff bg=rgb(38, 89, 107) fg=rgb(238, 245, 255) contrast=7.03",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 25% 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": true,
+      "detail": "level=25% ink=#eef5ff bg=rgb(38, 89, 107) fg=rgb(238, 245, 255) contrast=7.03",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 25% 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":100,\"h\":72.359375,\"area\":7235.9375} vs {\"w\":100,\"h\":72.359375,\"area\":7235.9375}",
+      "evidence": "注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 滑出 50% 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=0.500 steer=0.500 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 50% 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=50% ink=#eef5ff bg=rgb(59, 143, 156) fg=rgb(238, 245, 255) contrast=3.42",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 50% 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": false,
+      "detail": "level=50% ink=#eef5ff bg=rgb(59, 143, 156) fg=rgb(238, 245, 255) contrast=3.42",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 50% 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":100,\"h\":72.359375,\"area\":7235.9375} vs {\"w\":100,\"h\":72.359375,\"area\":7235.9375}",
+      "evidence": "注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 滑出 满舵 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=1.000 steer=1.000 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 满舵 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=100% ink=#061020 bg=rgb(102, 250, 255) fg=rgb(6, 16, 32) contrast=15.13",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 满舵 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": true,
+      "detail": "level=100% ink=#061020 bg=rgb(102, 250, 255) fg=rgb(6, 16, 32) contrast=15.13",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 满舵 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":100,\"h\":72.359375,\"area\":7235.9375} vs {\"w\":100,\"h\":72.359375,\"area\":7235.9375}",
+      "evidence": "注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 25%/50%/满舵物理舵量严格递增并达满舵",
+      "ok": true,
+      "detail": "25%:0.250/25% 50%:0.500/50% 满舵:1.000/100%",
+      "evidence": "注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 三档高亮深浅互不相同",
+      "ok": true,
+      "detail": "[[\"25%\",\"rgb(38, 89, 107)\"],[\"50%\",\"rgb(59, 143, 156)\"],[\"100%\",\"rgb(102, 250, 255)\"]]",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 左弯镜像 25% 渐进舵量",
+      "ok": true,
+      "detail": "strength=0.250 steer=-0.250",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 原有点按微调仍生效",
+      "ok": true,
+      "detail": "tapLeft=0.075 tapDir=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 点按补偿自然结束",
+      "ok": true,
+      "detail": "",
+      "evidence": "注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 停舵前快速跨中线立即反打",
+      "ok": true,
+      "detail": "held=[[9,\"left\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 渐进态跨区立即反打且不补满舵",
+      "ok": true,
+      "detail": "held=[[10,\"left\"]] left=0.250 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 渐进方向 + 另一手nitro并持正常",
+      "ok": true,
+      "detail": "strength=0.500 held=[[11,\"right\"],[12,\"nitro\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 渐进方向 + 另一手brake并持正常",
+      "ok": true,
+      "detail": "strength=0.500 held=[[13,\"right\"],[14,\"brake\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 普通计时 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[15,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 每日挑战 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[16,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 锦标赛 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[17,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "模拟SDK",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 普通竞速启用 A4 中线停舵与渐进试验",
+      "ok": true,
+      "detail": "neutralEnabled=true",
+      "evidence": "注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 right 静止按住仍为满舵",
+      "ok": true,
+      "detail": "strength=1 steer=1.000 level=100% ink=#061020",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 left 静止按住仍为满舵",
+      "ok": true,
+      "detail": "strength=1 steer=-1.000 level=100% ink=#061020",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 滑出 25% 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=0.250 steer=0.250 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 25% 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=25% ink=#eef5ff bg=rgb(38, 89, 107) fg=rgb(238, 245, 255) contrast=7.03",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 25% 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": true,
+      "detail": "level=25% ink=#eef5ff bg=rgb(38, 89, 107) fg=rgb(238, 245, 255) contrast=7.03",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 25% 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":100,\"h\":72.359375,\"area\":7235.9375} vs {\"w\":100,\"h\":72.359375,\"area\":7235.9375}",
+      "evidence": "注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 滑出 50% 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=0.500 steer=0.500 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 50% 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=50% ink=#eef5ff bg=rgb(59, 143, 156) fg=rgb(238, 245, 255) contrast=3.42",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 50% 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": false,
+      "detail": "level=50% ink=#eef5ff bg=rgb(59, 143, 156) fg=rgb(238, 245, 255) contrast=3.42",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 50% 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":100,\"h\":72.359375,\"area\":7235.9375} vs {\"w\":100,\"h\":72.359375,\"area\":7235.9375}",
+      "evidence": "注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 滑出 满舵 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=1.000 steer=1.000 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 满舵 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=100% ink=#061020 bg=rgb(102, 250, 255) fg=rgb(6, 16, 32) contrast=15.13",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 满舵 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": true,
+      "detail": "level=100% ink=#061020 bg=rgb(102, 250, 255) fg=rgb(6, 16, 32) contrast=15.13",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 满舵 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":100,\"h\":72.359375,\"area\":7235.9375} vs {\"w\":100,\"h\":72.359375,\"area\":7235.9375}",
+      "evidence": "注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 25%/50%/满舵物理舵量严格递增并达满舵",
+      "ok": true,
+      "detail": "25%:0.250/25% 50%:0.500/50% 满舵:1.000/100%",
+      "evidence": "注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 三档高亮深浅互不相同",
+      "ok": true,
+      "detail": "[[\"25%\",\"rgb(38, 89, 107)\"],[\"50%\",\"rgb(59, 143, 156)\"],[\"100%\",\"rgb(102, 250, 255)\"]]",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 左弯镜像 25% 渐进舵量",
+      "ok": true,
+      "detail": "strength=0.250 steer=-0.250",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 原有点按微调仍生效",
+      "ok": true,
+      "detail": "tapLeft=0.075 tapDir=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 点按补偿自然结束",
+      "ok": true,
+      "detail": "",
+      "evidence": "注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 停舵前快速跨中线立即反打",
+      "ok": true,
+      "detail": "held=[[9,\"left\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 渐进态跨区立即反打且不补满舵",
+      "ok": true,
+      "detail": "held=[[10,\"left\"]] left=0.250 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 渐进方向 + 另一手nitro并持正常",
+      "ok": true,
+      "detail": "strength=0.500 held=[[11,\"right\"],[12,\"nitro\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 渐进方向 + 另一手brake并持正常",
+      "ok": true,
+      "detail": "strength=0.500 held=[[13,\"right\"],[14,\"brake\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 普通计时 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[15,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 每日挑战 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[16,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 锦标赛 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[17,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 旧档纪录/影子/成就/杯赛/游客身份被读取",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"trial\":{\"time\":120,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
+      "evidence": "注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 渐进验证过程未改写旧档键",
+      "ok": true,
+      "detail": "keys=7",
+      "evidence": "注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "模拟SDK",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 普通竞速启用 A4 中线停舵与渐进试验",
+      "ok": true,
+      "detail": "neutralEnabled=true",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 right 静止按住仍为满舵",
+      "ok": true,
+      "detail": "strength=1 steer=1.000 level=100% ink=#061020",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 left 静止按住仍为满舵",
+      "ok": true,
+      "detail": "strength=1 steer=-1.000 level=100% ink=#061020",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 滑出 25% 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=0.250 steer=0.250 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 25% 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=25% ink=#eef5ff bg=rgb(38, 89, 107) fg=rgb(238, 245, 255) contrast=7.03",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 25% 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": true,
+      "detail": "level=25% ink=#eef5ff bg=rgb(38, 89, 107) fg=rgb(238, 245, 255) contrast=7.03",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 25% 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":100,\"h\":72.359375,\"area\":7235.9375} vs {\"w\":100,\"h\":72.359375,\"area\":7235.9375}",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 滑出 50% 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=0.500 steer=0.500 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 50% 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=50% ink=#eef5ff bg=rgb(59, 143, 156) fg=rgb(238, 245, 255) contrast=3.42",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 50% 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": false,
+      "detail": "level=50% ink=#eef5ff bg=rgb(59, 143, 156) fg=rgb(238, 245, 255) contrast=3.42",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 50% 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":100,\"h\":72.359375,\"area\":7235.9375} vs {\"w\":100,\"h\":72.359375,\"area\":7235.9375}",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 滑出 满舵 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=1.000 steer=1.000 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 满舵 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=100% ink=#061020 bg=rgb(102, 250, 255) fg=rgb(6, 16, 32) contrast=15.13",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 满舵 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": true,
+      "detail": "level=100% ink=#061020 bg=rgb(102, 250, 255) fg=rgb(6, 16, 32) contrast=15.13",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 满舵 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":100,\"h\":72.359375,\"area\":7235.9375} vs {\"w\":100,\"h\":72.359375,\"area\":7235.9375}",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 25%/50%/满舵物理舵量严格递增并达满舵",
+      "ok": true,
+      "detail": "25%:0.250/25% 50%:0.500/50% 满舵:1.000/100%",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 三档高亮深浅互不相同",
+      "ok": true,
+      "detail": "[[\"25%\",\"rgb(38, 89, 107)\"],[\"50%\",\"rgb(59, 143, 156)\"],[\"100%\",\"rgb(102, 250, 255)\"]]",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 左弯镜像 25% 渐进舵量",
+      "ok": true,
+      "detail": "strength=0.250 steer=-0.250",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 原有点按微调仍生效",
+      "ok": true,
+      "detail": "tapLeft=0.075 tapDir=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 点按补偿自然结束",
+      "ok": true,
+      "detail": "",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 停舵前快速跨中线立即反打",
+      "ok": true,
+      "detail": "held=[[9,\"left\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 渐进态跨区立即反打且不补满舵",
+      "ok": true,
+      "detail": "held=[[10,\"left\"]] left=0.250 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 渐进方向 + 另一手nitro并持正常",
+      "ok": true,
+      "detail": "strength=0.500 held=[[11,\"right\"],[12,\"nitro\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 渐进方向 + 另一手brake并持正常",
+      "ok": true,
+      "detail": "strength=0.500 held=[[13,\"right\"],[14,\"brake\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 普通计时 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[15,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 每日挑战 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[16,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 锦标赛 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[17,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 合成登录会话经模拟 SDK 解析",
+      "ok": true,
+      "detail": "[{\"name\":\"resolve_session\",\"p\":{\"p_token\":\"SYNTH-A4-PROG\"}}]",
+      "evidence": "模拟SDK",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[\"resolve_session\"]",
+      "evidence": "模拟SDK",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 普通竞速启用 A4 中线停舵与渐进试验",
+      "ok": true,
+      "detail": "neutralEnabled=true",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 right 静止按住仍为满舵",
+      "ok": true,
+      "detail": "strength=1 steer=1.000 level=100% ink=#061020",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 left 静止按住仍为满舵",
+      "ok": true,
+      "detail": "strength=1 steer=-1.000 level=100% ink=#061020",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 滑出 25% 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=0.250 steer=0.250 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 25% 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=25% ink=#eef5ff bg=rgb(38, 89, 107) fg=rgb(238, 245, 255) contrast=7.03",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 25% 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": true,
+      "detail": "level=25% ink=#eef5ff bg=rgb(38, 89, 107) fg=rgb(238, 245, 255) contrast=7.03",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 25% 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":100,\"h\":72.359375,\"area\":7235.9375} vs {\"w\":100,\"h\":72.359375,\"area\":7235.9375}",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 滑出 50% 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=0.500 steer=0.500 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 50% 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=50% ink=#eef5ff bg=rgb(59, 143, 156) fg=rgb(238, 245, 255) contrast=3.42",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 50% 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": false,
+      "detail": "level=50% ink=#eef5ff bg=rgb(59, 143, 156) fg=rgb(238, 245, 255) contrast=3.42",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 50% 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":100,\"h\":72.359375,\"area\":7235.9375} vs {\"w\":100,\"h\":72.359375,\"area\":7235.9375}",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 滑出 满舵 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=1.000 steer=1.000 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 满舵 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=100% ink=#061020 bg=rgb(102, 250, 255) fg=rgb(6, 16, 32) contrast=15.13",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 满舵 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": true,
+      "detail": "level=100% ink=#061020 bg=rgb(102, 250, 255) fg=rgb(6, 16, 32) contrast=15.13",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 满舵 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":100,\"h\":72.359375,\"area\":7235.9375} vs {\"w\":100,\"h\":72.359375,\"area\":7235.9375}",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 25%/50%/满舵物理舵量严格递增并达满舵",
+      "ok": true,
+      "detail": "25%:0.250/25% 50%:0.500/50% 满舵:1.000/100%",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 三档高亮深浅互不相同",
+      "ok": true,
+      "detail": "[[\"25%\",\"rgb(38, 89, 107)\"],[\"50%\",\"rgb(59, 143, 156)\"],[\"100%\",\"rgb(102, 250, 255)\"]]",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 左弯镜像 25% 渐进舵量",
+      "ok": true,
+      "detail": "strength=0.250 steer=-0.250",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 原有点按微调仍生效",
+      "ok": true,
+      "detail": "tapLeft=0.075 tapDir=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 点按补偿自然结束",
+      "ok": true,
+      "detail": "",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 停舵前快速跨中线立即反打",
+      "ok": true,
+      "detail": "held=[[9,\"left\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 渐进态跨区立即反打且不补满舵",
+      "ok": true,
+      "detail": "held=[[10,\"left\"]] left=0.250 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 渐进方向 + 另一手nitro并持正常",
+      "ok": true,
+      "detail": "strength=0.500 held=[[11,\"right\"],[12,\"nitro\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 渐进方向 + 另一手brake并持正常",
+      "ok": true,
+      "detail": "strength=0.500 held=[[13,\"right\"],[14,\"brake\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 普通计时 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[15,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 每日挑战 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[16,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 锦标赛 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[17,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 旧档纪录/影子/成就/杯赛/游客身份被读取",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"trial\":{\"time\":120,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 渐进验证过程未改写旧档键",
+      "ok": true,
+      "detail": "keys=9",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 合成登录会话经模拟 SDK 解析",
+      "ok": true,
+      "detail": "[{\"name\":\"resolve_session\",\"p\":{\"p_token\":\"SYNTH-A4-PROG\"}}]",
+      "evidence": "模拟SDK",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[\"resolve_session\"]",
+      "evidence": "模拟SDK",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 普通竞速启用 A4 中线停舵与渐进试验",
+      "ok": true,
+      "detail": "neutralEnabled=true",
+      "evidence": "注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 right 静止按住仍为满舵",
+      "ok": true,
+      "detail": "strength=1 steer=1.000 level=100% ink=#061020",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 left 静止按住仍为满舵",
+      "ok": true,
+      "detail": "strength=1 steer=-1.000 level=100% ink=#061020",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 滑出 25% 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=0.250 steer=0.250 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 25% 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=25% ink=#eef5ff bg=rgb(38, 89, 107) fg=rgb(238, 245, 255) contrast=7.03",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 25% 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": true,
+      "detail": "level=25% ink=#eef5ff bg=rgb(38, 89, 107) fg=rgb(238, 245, 255) contrast=7.03",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 25% 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":100,\"h\":62,\"area\":6200} vs {\"w\":100,\"h\":62,\"area\":6200}",
+      "evidence": "注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 滑出 50% 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=0.500 steer=0.500 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 50% 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=50% ink=#eef5ff bg=rgb(59, 143, 156) fg=rgb(238, 245, 255) contrast=3.42",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 50% 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": false,
+      "detail": "level=50% ink=#eef5ff bg=rgb(59, 143, 156) fg=rgb(238, 245, 255) contrast=3.42",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 50% 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":100,\"h\":62,\"area\":6200} vs {\"w\":100,\"h\":62,\"area\":6200}",
+      "evidence": "注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 滑出 满舵 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=1.000 steer=1.000 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 满舵 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=100% ink=#061020 bg=rgb(102, 250, 255) fg=rgb(6, 16, 32) contrast=15.13",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 满舵 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": true,
+      "detail": "level=100% ink=#061020 bg=rgb(102, 250, 255) fg=rgb(6, 16, 32) contrast=15.13",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 满舵 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":100,\"h\":62,\"area\":6200} vs {\"w\":100,\"h\":62,\"area\":6200}",
+      "evidence": "注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 25%/50%/满舵物理舵量严格递增并达满舵",
+      "ok": true,
+      "detail": "25%:0.250/25% 50%:0.500/50% 满舵:1.000/100%",
+      "evidence": "注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 三档高亮深浅互不相同",
+      "ok": true,
+      "detail": "[[\"25%\",\"rgb(38, 89, 107)\"],[\"50%\",\"rgb(59, 143, 156)\"],[\"100%\",\"rgb(102, 250, 255)\"]]",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 左弯镜像 25% 渐进舵量",
+      "ok": true,
+      "detail": "strength=0.250 steer=-0.250",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 原有点按微调仍生效",
+      "ok": true,
+      "detail": "tapLeft=0.075 tapDir=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 点按补偿自然结束",
+      "ok": true,
+      "detail": "",
+      "evidence": "注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 停舵前快速跨中线立即反打",
+      "ok": true,
+      "detail": "held=[[9,\"left\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 渐进态跨区立即反打且不补满舵",
+      "ok": true,
+      "detail": "held=[[10,\"left\"]] left=0.250 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 渐进方向 + 另一手nitro并持正常",
+      "ok": true,
+      "detail": "strength=0.500 held=[[11,\"right\"],[12,\"nitro\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 渐进方向 + 另一手brake并持正常",
+      "ok": true,
+      "detail": "strength=0.500 held=[[13,\"right\"],[14,\"brake\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 普通计时 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[15,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 每日挑战 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[16,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 锦标赛 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[17,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "模拟SDK",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 普通竞速启用 A4 中线停舵与渐进试验",
+      "ok": true,
+      "detail": "neutralEnabled=true",
+      "evidence": "注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 right 静止按住仍为满舵",
+      "ok": true,
+      "detail": "strength=1 steer=1.000 level=100% ink=#061020",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 left 静止按住仍为满舵",
+      "ok": true,
+      "detail": "strength=1 steer=-1.000 level=100% ink=#061020",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 滑出 25% 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=0.250 steer=0.250 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 25% 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=25% ink=#eef5ff bg=rgb(38, 89, 107) fg=rgb(238, 245, 255) contrast=7.03",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 25% 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": true,
+      "detail": "level=25% ink=#eef5ff bg=rgb(38, 89, 107) fg=rgb(238, 245, 255) contrast=7.03",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 25% 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":100,\"h\":62,\"area\":6200} vs {\"w\":100,\"h\":62,\"area\":6200}",
+      "evidence": "注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 滑出 50% 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=0.500 steer=0.500 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 50% 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=50% ink=#eef5ff bg=rgb(59, 143, 156) fg=rgb(238, 245, 255) contrast=3.42",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 50% 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": false,
+      "detail": "level=50% ink=#eef5ff bg=rgb(59, 143, 156) fg=rgb(238, 245, 255) contrast=3.42",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 50% 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":100,\"h\":62,\"area\":6200} vs {\"w\":100,\"h\":62,\"area\":6200}",
+      "evidence": "注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 滑出 满舵 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=1.000 steer=1.000 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 满舵 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=100% ink=#061020 bg=rgb(102, 250, 255) fg=rgb(6, 16, 32) contrast=15.13",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 满舵 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": true,
+      "detail": "level=100% ink=#061020 bg=rgb(102, 250, 255) fg=rgb(6, 16, 32) contrast=15.13",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 满舵 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":100,\"h\":62,\"area\":6200} vs {\"w\":100,\"h\":62,\"area\":6200}",
+      "evidence": "注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 25%/50%/满舵物理舵量严格递增并达满舵",
+      "ok": true,
+      "detail": "25%:0.250/25% 50%:0.500/50% 满舵:1.000/100%",
+      "evidence": "注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 三档高亮深浅互不相同",
+      "ok": true,
+      "detail": "[[\"25%\",\"rgb(38, 89, 107)\"],[\"50%\",\"rgb(59, 143, 156)\"],[\"100%\",\"rgb(102, 250, 255)\"]]",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 左弯镜像 25% 渐进舵量",
+      "ok": true,
+      "detail": "strength=0.250 steer=-0.250",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 原有点按微调仍生效",
+      "ok": true,
+      "detail": "tapLeft=0.075 tapDir=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 点按补偿自然结束",
+      "ok": true,
+      "detail": "",
+      "evidence": "注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 停舵前快速跨中线立即反打",
+      "ok": true,
+      "detail": "held=[[9,\"left\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 渐进态跨区立即反打且不补满舵",
+      "ok": true,
+      "detail": "held=[[10,\"left\"]] left=0.250 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 渐进方向 + 另一手nitro并持正常",
+      "ok": true,
+      "detail": "strength=0.500 held=[[11,\"right\"],[12,\"nitro\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 渐进方向 + 另一手brake并持正常",
+      "ok": true,
+      "detail": "strength=0.500 held=[[13,\"right\"],[14,\"brake\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 普通计时 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[15,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 每日挑战 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[16,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 锦标赛 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[17,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 旧档纪录/影子/成就/杯赛/游客身份被读取",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"trial\":{\"time\":120,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
+      "evidence": "注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 渐进验证过程未改写旧档键",
+      "ok": true,
+      "detail": "keys=7",
+      "evidence": "注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "模拟SDK",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 普通竞速启用 A4 中线停舵与渐进试验",
+      "ok": true,
+      "detail": "neutralEnabled=true",
+      "evidence": "注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 right 静止按住仍为满舵",
+      "ok": true,
+      "detail": "strength=1 steer=1.000 level=100% ink=#061020",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 left 静止按住仍为满舵",
+      "ok": true,
+      "detail": "strength=1 steer=-1.000 level=100% ink=#061020",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 滑出 25% 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=0.250 steer=0.250 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 25% 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=25% ink=#eef5ff bg=rgb(38, 89, 107) fg=rgb(238, 245, 255) contrast=7.03",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 25% 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": true,
+      "detail": "level=25% ink=#eef5ff bg=rgb(38, 89, 107) fg=rgb(238, 245, 255) contrast=7.03",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 25% 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":100,\"h\":62,\"area\":6200} vs {\"w\":100,\"h\":62,\"area\":6200}",
+      "evidence": "注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 滑出 50% 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=0.500 steer=0.500 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 50% 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=50% ink=#eef5ff bg=rgb(59, 143, 156) fg=rgb(238, 245, 255) contrast=3.42",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 50% 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": false,
+      "detail": "level=50% ink=#eef5ff bg=rgb(59, 143, 156) fg=rgb(238, 245, 255) contrast=3.42",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 50% 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":100,\"h\":62,\"area\":6200} vs {\"w\":100,\"h\":62,\"area\":6200}",
+      "evidence": "注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 滑出 满舵 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=1.000 steer=1.000 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 满舵 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=100% ink=#061020 bg=rgb(102, 250, 255) fg=rgb(6, 16, 32) contrast=15.13",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 满舵 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": true,
+      "detail": "level=100% ink=#061020 bg=rgb(102, 250, 255) fg=rgb(6, 16, 32) contrast=15.13",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 满舵 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":100,\"h\":62,\"area\":6200} vs {\"w\":100,\"h\":62,\"area\":6200}",
+      "evidence": "注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 25%/50%/满舵物理舵量严格递增并达满舵",
+      "ok": true,
+      "detail": "25%:0.250/25% 50%:0.500/50% 满舵:1.000/100%",
+      "evidence": "注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 三档高亮深浅互不相同",
+      "ok": true,
+      "detail": "[[\"25%\",\"rgb(38, 89, 107)\"],[\"50%\",\"rgb(59, 143, 156)\"],[\"100%\",\"rgb(102, 250, 255)\"]]",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 左弯镜像 25% 渐进舵量",
+      "ok": true,
+      "detail": "strength=0.250 steer=-0.250",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 原有点按微调仍生效",
+      "ok": true,
+      "detail": "tapLeft=0.075 tapDir=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 点按补偿自然结束",
+      "ok": true,
+      "detail": "",
+      "evidence": "注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 停舵前快速跨中线立即反打",
+      "ok": true,
+      "detail": "held=[[9,\"left\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 渐进态跨区立即反打且不补满舵",
+      "ok": true,
+      "detail": "held=[[10,\"left\"]] left=0.250 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 渐进方向 + 另一手nitro并持正常",
+      "ok": true,
+      "detail": "strength=0.500 held=[[11,\"right\"],[12,\"nitro\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 渐进方向 + 另一手brake并持正常",
+      "ok": true,
+      "detail": "strength=0.500 held=[[13,\"right\"],[14,\"brake\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 普通计时 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[15,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 每日挑战 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[16,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 锦标赛 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[17,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 合成登录会话经模拟 SDK 解析",
+      "ok": true,
+      "detail": "[{\"name\":\"resolve_session\",\"p\":{\"p_token\":\"SYNTH-A4-PROG\"}}]",
+      "evidence": "模拟SDK",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[\"resolve_session\"]",
+      "evidence": "模拟SDK",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 普通竞速启用 A4 中线停舵与渐进试验",
+      "ok": true,
+      "detail": "neutralEnabled=true",
+      "evidence": "注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 right 静止按住仍为满舵",
+      "ok": true,
+      "detail": "strength=1 steer=1.000 level=100% ink=#061020",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 left 静止按住仍为满舵",
+      "ok": true,
+      "detail": "strength=1 steer=-1.000 level=100% ink=#061020",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 滑出 25% 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=0.250 steer=0.250 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 25% 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=25% ink=#eef5ff bg=rgb(38, 89, 107) fg=rgb(238, 245, 255) contrast=7.03",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 25% 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": true,
+      "detail": "level=25% ink=#eef5ff bg=rgb(38, 89, 107) fg=rgb(238, 245, 255) contrast=7.03",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 25% 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":100,\"h\":62,\"area\":6200} vs {\"w\":100,\"h\":62,\"area\":6200}",
+      "evidence": "注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 滑出 50% 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=0.500 steer=0.500 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 50% 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=50% ink=#eef5ff bg=rgb(59, 143, 156) fg=rgb(238, 245, 255) contrast=3.42",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 50% 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": false,
+      "detail": "level=50% ink=#eef5ff bg=rgb(59, 143, 156) fg=rgb(238, 245, 255) contrast=3.42",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 50% 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":100,\"h\":62,\"area\":6200} vs {\"w\":100,\"h\":62,\"area\":6200}",
+      "evidence": "注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 滑出 满舵 渐进舵量且无满舵点按补偿",
+      "ok": true,
+      "detail": "strength=1.000 steer=1.000 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 满舵 高亮与文字对比度实测",
+      "ok": true,
+      "detail": "level=100% ink=#061020 bg=rgb(102, 250, 255) fg=rgb(6, 16, 32) contrast=15.13",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 满舵 高亮文字对比度达到 WCAG AA 4.5:1",
+      "ok": true,
+      "detail": "level=100% ink=#061020 bg=rgb(102, 250, 255) fg=rgb(6, 16, 32) contrast=15.13",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 满舵 方向键命中面积未缩小",
+      "ok": true,
+      "detail": "{\"w\":100,\"h\":62,\"area\":6200} vs {\"w\":100,\"h\":62,\"area\":6200}",
+      "evidence": "注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 25%/50%/满舵物理舵量严格递增并达满舵",
+      "ok": true,
+      "detail": "25%:0.250/25% 50%:0.500/50% 满舵:1.000/100%",
+      "evidence": "注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 三档高亮深浅互不相同",
+      "ok": true,
+      "detail": "[[\"25%\",\"rgb(38, 89, 107)\"],[\"50%\",\"rgb(59, 143, 156)\"],[\"100%\",\"rgb(102, 250, 255)\"]]",
+      "evidence": "截图观察 + 注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 左弯镜像 25% 渐进舵量",
+      "ok": true,
+      "detail": "strength=0.250 steer=-0.250",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 原有点按微调仍生效",
+      "ok": true,
+      "detail": "tapLeft=0.075 tapDir=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 点按补偿自然结束",
+      "ok": true,
+      "detail": "",
+      "evidence": "注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 停舵前快速跨中线立即反打",
+      "ok": true,
+      "detail": "held=[[9,\"left\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 渐进态跨区立即反打且不补满舵",
+      "ok": true,
+      "detail": "held=[[10,\"left\"]] left=0.250 tapLeft=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 渐进方向 + 另一手nitro并持正常",
+      "ok": true,
+      "detail": "strength=0.500 held=[[11,\"right\"],[12,\"nitro\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 渐进方向 + 另一手brake并持正常",
+      "ok": true,
+      "detail": "strength=0.500 held=[[13,\"right\"],[14,\"brake\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 普通计时 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[15,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 每日挑战 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[16,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 锦标赛 沿用原有满舵触控",
+      "ok": true,
+      "detail": "held=[[17,\"right\"]] strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 旧档纪录/影子/成就/杯赛/游客身份被读取",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"trial\":{\"time\":120,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
+      "evidence": "注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 渐进验证过程未改写旧档键",
+      "ok": true,
+      "detail": "keys=9",
+      "evidence": "注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 合成登录会话经模拟 SDK 解析",
+      "ok": true,
+      "detail": "[{\"name\":\"resolve_session\",\"p\":{\"p_token\":\"SYNTH-A4-PROG\"}}]",
+      "evidence": "模拟SDK",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[\"resolve_session\"]",
+      "evidence": "模拟SDK",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "PC1280x800/未登录/净档 普通竞速启用 A4 中线停舵与渐进试验",
+      "ok": true,
+      "detail": "neutralEnabled=true",
+      "evidence": "注入探针",
+      "env": "PC1280x800/未登录/净档"
+    },
+    {
+      "item": "PC1280x800/未登录/净档 PC 键盘按住保持离散满舵",
+      "ok": true,
+      "detail": "strength=1 steer=1.000",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/未登录/净档"
+    },
+    {
+      "item": "PC1280x800/未登录/净档 PC 键盘抬起无粘键",
+      "ok": true,
+      "detail": "",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/未登录/净档"
+    },
+    {
+      "item": "PC1280x800/未登录/净档 普通计时 保持原键盘满舵",
+      "ok": true,
+      "detail": "",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/未登录/净档"
+    },
+    {
+      "item": "PC1280x800/未登录/净档 每日挑战 保持原键盘满舵",
+      "ok": true,
+      "detail": "",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/未登录/净档"
+    },
+    {
+      "item": "PC1280x800/未登录/净档 锦标赛 保持原键盘满舵",
+      "ok": true,
+      "detail": "",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/未登录/净档"
+    },
+    {
+      "item": "PC1280x800/未登录/净档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "模拟SDK",
+      "env": "PC1280x800/未登录/净档"
+    },
+    {
+      "item": "PC1280x800/未登录/净档 无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "PC1280x800/未登录/净档"
+    },
+    {
+      "item": "PC1280x800/未登录/旧档 普通竞速启用 A4 中线停舵与渐进试验",
+      "ok": true,
+      "detail": "neutralEnabled=true",
+      "evidence": "注入探针",
+      "env": "PC1280x800/未登录/旧档"
+    },
+    {
+      "item": "PC1280x800/未登录/旧档 PC 键盘按住保持离散满舵",
+      "ok": true,
+      "detail": "strength=1 steer=1.000",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/未登录/旧档"
+    },
+    {
+      "item": "PC1280x800/未登录/旧档 PC 键盘抬起无粘键",
+      "ok": true,
+      "detail": "",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/未登录/旧档"
+    },
+    {
+      "item": "PC1280x800/未登录/旧档 普通计时 保持原键盘满舵",
+      "ok": true,
+      "detail": "",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/未登录/旧档"
+    },
+    {
+      "item": "PC1280x800/未登录/旧档 每日挑战 保持原键盘满舵",
+      "ok": true,
+      "detail": "",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/未登录/旧档"
+    },
+    {
+      "item": "PC1280x800/未登录/旧档 锦标赛 保持原键盘满舵",
+      "ok": true,
+      "detail": "",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/未登录/旧档"
+    },
+    {
+      "item": "PC1280x800/未登录/旧档 旧档纪录/影子/成就/杯赛/游客身份被读取",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"trial\":{\"time\":120,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
+      "evidence": "注入探针",
+      "env": "PC1280x800/未登录/旧档"
+    },
+    {
+      "item": "PC1280x800/未登录/旧档 渐进验证过程未改写旧档键",
+      "ok": true,
+      "detail": "keys=7",
+      "evidence": "注入探针",
+      "env": "PC1280x800/未登录/旧档"
+    },
+    {
+      "item": "PC1280x800/未登录/旧档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "模拟SDK",
+      "env": "PC1280x800/未登录/旧档"
+    },
+    {
+      "item": "PC1280x800/未登录/旧档 无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "PC1280x800/未登录/旧档"
+    },
+    {
+      "item": "PC1280x800/登录/净档 普通竞速启用 A4 中线停舵与渐进试验",
+      "ok": true,
+      "detail": "neutralEnabled=true",
+      "evidence": "注入探针",
+      "env": "PC1280x800/登录/净档"
+    },
+    {
+      "item": "PC1280x800/登录/净档 PC 键盘按住保持离散满舵",
+      "ok": true,
+      "detail": "strength=1 steer=1.000",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/净档"
+    },
+    {
+      "item": "PC1280x800/登录/净档 PC 键盘抬起无粘键",
+      "ok": true,
+      "detail": "",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/净档"
+    },
+    {
+      "item": "PC1280x800/登录/净档 普通计时 保持原键盘满舵",
+      "ok": true,
+      "detail": "",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/净档"
+    },
+    {
+      "item": "PC1280x800/登录/净档 每日挑战 保持原键盘满舵",
+      "ok": true,
+      "detail": "",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/净档"
+    },
+    {
+      "item": "PC1280x800/登录/净档 锦标赛 保持原键盘满舵",
+      "ok": true,
+      "detail": "",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/净档"
+    },
+    {
+      "item": "PC1280x800/登录/净档 合成登录会话经模拟 SDK 解析",
+      "ok": true,
+      "detail": "[{\"name\":\"resolve_session\",\"p\":{\"p_token\":\"SYNTH-A4-PROG\"}}]",
+      "evidence": "模拟SDK",
+      "env": "PC1280x800/登录/净档"
+    },
+    {
+      "item": "PC1280x800/登录/净档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[\"resolve_session\"]",
+      "evidence": "模拟SDK",
+      "env": "PC1280x800/登录/净档"
+    },
+    {
+      "item": "PC1280x800/登录/净档 无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "PC1280x800/登录/净档"
+    },
+    {
+      "item": "PC1280x800/登录/旧档 普通竞速启用 A4 中线停舵与渐进试验",
+      "ok": true,
+      "detail": "neutralEnabled=true",
+      "evidence": "注入探针",
+      "env": "PC1280x800/登录/旧档"
+    },
+    {
+      "item": "PC1280x800/登录/旧档 PC 键盘按住保持离散满舵",
+      "ok": true,
+      "detail": "strength=1 steer=1.000",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/旧档"
+    },
+    {
+      "item": "PC1280x800/登录/旧档 PC 键盘抬起无粘键",
+      "ok": true,
+      "detail": "",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/旧档"
+    },
+    {
+      "item": "PC1280x800/登录/旧档 普通计时 保持原键盘满舵",
+      "ok": true,
+      "detail": "",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/旧档"
+    },
+    {
+      "item": "PC1280x800/登录/旧档 每日挑战 保持原键盘满舵",
+      "ok": true,
+      "detail": "",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/旧档"
+    },
+    {
+      "item": "PC1280x800/登录/旧档 锦标赛 保持原键盘满舵",
+      "ok": true,
+      "detail": "",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/旧档"
+    },
+    {
+      "item": "PC1280x800/登录/旧档 旧档纪录/影子/成就/杯赛/游客身份被读取",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"trial\":{\"time\":120,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
+      "evidence": "注入探针",
+      "env": "PC1280x800/登录/旧档"
+    },
+    {
+      "item": "PC1280x800/登录/旧档 渐进验证过程未改写旧档键",
+      "ok": true,
+      "detail": "keys=9",
+      "evidence": "注入探针",
+      "env": "PC1280x800/登录/旧档"
+    },
+    {
+      "item": "PC1280x800/登录/旧档 合成登录会话经模拟 SDK 解析",
+      "ok": true,
+      "detail": "[{\"name\":\"resolve_session\",\"p\":{\"p_token\":\"SYNTH-A4-PROG\"}}]",
+      "evidence": "模拟SDK",
+      "env": "PC1280x800/登录/旧档"
+    },
+    {
+      "item": "PC1280x800/登录/旧档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[\"resolve_session\"]",
+      "evidence": "模拟SDK",
+      "env": "PC1280x800/登录/旧档"
+    },
+    {
+      "item": "PC1280x800/登录/旧档 无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "PC1280x800/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 普通竞速开启渐进试验",
+      "ok": true,
+      "detail": "",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 渐进 50% + 另一手nitro并持",
+      "ok": true,
+      "detail": "held=[[2,\"right\"],[3,\"nitro\"]] strength=0.500",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 nitro 不同松手顺序无粘键（dir-first）",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 渐进 50% + 另一手nitro并持",
+      "ok": true,
+      "detail": "held=[[4,\"right\"],[5,\"nitro\"]] strength=0.500",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 nitro 不同松手顺序无粘键（other-first）",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 渐进 50% + 另一手brake并持",
+      "ok": true,
+      "detail": "held=[[6,\"right\"],[7,\"brake\"]] strength=0.500",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 brake 不同松手顺序无粘键（dir-first）",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 渐进 50% + 另一手brake并持",
+      "ok": true,
+      "detail": "held=[[8,\"right\"],[9,\"brake\"]] strength=0.500",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 brake 不同松手顺序无粘键（other-first）",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 25% 小舵量低于原漂移门槛不入漂",
+      "ok": true,
+      "detail": "driftDir=0 steer=0.253 strength=0.250",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 静止满舵在原门槛下正常入漂",
+      "ok": true,
+      "detail": "driftDir=1 steer=1.000",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 渐进态 cancel 后无粘键且高亮复位",
+      "ok": true,
+      "detail": "phase=race held=[] lit=false level=0%",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 渐进态 lost 后无粘键且高亮复位",
+      "ok": true,
+      "detail": "phase=race held=[] lit=false level=0%",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 渐进态 pause 后无粘键且高亮复位",
+      "ok": true,
+      "detail": "phase=paused held=[] lit=false level=0%",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 渐进态 blur 后无粘键且高亮复位",
+      "ok": true,
+      "detail": "phase=paused held=[] lit=false level=0%",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 旋转 +90° 统一释放且无粘键",
+      "ok": true,
+      "detail": "rotation=1 held=[]",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 旋转 +90° 屏幕↔游戏坐标换算正确",
+      "ok": true,
+      "detail": "dx=0.000 box={\"left\":23.265625,\"top\":319.640625,\"right\":223.265625,\"bottom\":392,\"width\":200,\"height\":72.359375,\"W\":776,\"H\":402,\"rotation\":1}",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 旋转 +90° right 起手命中",
+      "ok": true,
+      "detail": "",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 旋转 +90° right 中线停舵",
+      "ok": true,
+      "detail": "",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 旋转 +90° right 滑出 50% 渐进与指针归属",
+      "ok": true,
+      "detail": "held=[[16,\"right\"]] strength=0.500 ptr=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 旋转 +90° left 起手命中",
+      "ok": true,
+      "detail": "",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 旋转 +90° left 中线停舵",
+      "ok": true,
+      "detail": "",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 旋转 +90° left 滑出 50% 渐进与指针归属",
+      "ok": true,
+      "detail": "held=[[17,\"left\"]] strength=0.500 ptr=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 旋转 −90° 统一释放且无粘键",
+      "ok": true,
+      "detail": "rotation=-1 held=[]",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 旋转 −90° 屏幕↔游戏坐标换算正确",
+      "ok": true,
+      "detail": "dx=0.000 box={\"left\":23.265625,\"top\":319.640625,\"right\":223.265625,\"bottom\":392,\"width\":200,\"height\":72.359375,\"W\":776,\"H\":402,\"rotation\":-1}",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 旋转 −90° right 起手命中",
+      "ok": true,
+      "detail": "",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 旋转 −90° right 中线停舵",
+      "ok": true,
+      "detail": "",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 旋转 −90° right 滑出 50% 渐进与指针归属",
+      "ok": true,
+      "detail": "held=[[19,\"right\"]] strength=0.500 ptr=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 旋转 −90° left 起手命中",
+      "ok": true,
+      "detail": "",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 旋转 −90° left 中线停舵",
+      "ok": true,
+      "detail": "",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 旋转 −90° left 滑出 50% 渐进与指针归属",
+      "ok": true,
+      "detail": "held=[[20,\"left\"]] strength=0.500 ptr=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 退出旋转后无粘键",
+      "ok": true,
+      "detail": "",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 中线停舵松手不误报完美出弯",
+      "ok": true,
+      "detail": "msg=完美漂移  65 m notice=完美漂移  65 m",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 中性松手（窗口内）不误报完美出弯",
+      "ok": true,
+      "detail": "msg=完美漂移  72 m notice=完美漂移  72 m",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 满舵主动松手仍报完美出弯",
+      "ok": true,
+      "detail": "msg=完美出弯 notice=完美出弯",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 渐进满舵入漂后 50% 维持漂移 A2 轻刹正常",
+      "ok": true,
+      "detail": "reDrift=1 strength=0.500 ticks=14 dir=1→1",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 A1 连漂候选已建立",
+      "ok": true,
+      "detail": "chain=1",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 A1 连漂期间渐进方向不干扰衔接",
+      "ok": true,
+      "detail": "chain=2 strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 ink 切换临界 50% 对比度实测",
+      "ok": true,
+      "detail": "level=50% ink=#eef5ff bg=rgb(59, 143, 156) fg=rgb(238, 245, 255) contrast=3.42",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 ink 切换临界 55.00000000000001% 对比度实测",
+      "ok": true,
+      "detail": "level=55.00000000000001% ink=#eef5ff bg=rgb(63, 153, 166) fg=rgb(238, 245, 255) contrast=3.03",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 ink 切换临界 56.00000000000001% 对比度实测",
+      "ok": true,
+      "detail": "level=56.00000000000001% ink=#061020 bg=rgb(64, 155, 168) fg=rgb(6, 16, 32) contrast=5.87",
+      "evidence": "截图观察 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 详细场景无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 普通竞速开启渐进试验",
+      "ok": true,
+      "detail": "",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 渐进 50% + 另一手nitro并持",
+      "ok": true,
+      "detail": "held=[[2,\"right\"],[3,\"nitro\"]] strength=0.500",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 nitro 不同松手顺序无粘键（dir-first）",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 渐进 50% + 另一手nitro并持",
+      "ok": true,
+      "detail": "held=[[4,\"right\"],[5,\"nitro\"]] strength=0.500",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 nitro 不同松手顺序无粘键（other-first）",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 渐进 50% + 另一手brake并持",
+      "ok": true,
+      "detail": "held=[[6,\"right\"],[7,\"brake\"]] strength=0.500",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 brake 不同松手顺序无粘键（dir-first）",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 渐进 50% + 另一手brake并持",
+      "ok": true,
+      "detail": "held=[[8,\"right\"],[9,\"brake\"]] strength=0.500",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 brake 不同松手顺序无粘键（other-first）",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 25% 小舵量低于原漂移门槛不入漂",
+      "ok": true,
+      "detail": "driftDir=0 steer=0.253 strength=0.250",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 静止满舵在原门槛下正常入漂",
+      "ok": true,
+      "detail": "driftDir=1 steer=1.000",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 渐进态 cancel 后无粘键且高亮复位",
+      "ok": true,
+      "detail": "phase=race held=[] lit=false level=0%",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 渐进态 lost 后无粘键且高亮复位",
+      "ok": true,
+      "detail": "phase=race held=[] lit=false level=0%",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 渐进态 pause 后无粘键且高亮复位",
+      "ok": true,
+      "detail": "phase=paused held=[] lit=false level=0%",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 渐进态 blur 后无粘键且高亮复位",
+      "ok": true,
+      "detail": "phase=paused held=[] lit=false level=0%",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 旋转 +90° 统一释放且无粘键",
+      "ok": true,
+      "detail": "rotation=1 held=[]",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 旋转 +90° 屏幕↔游戏坐标换算正确",
+      "ok": true,
+      "detail": "dx=0.000 box={\"left\":23.265625,\"top\":319.640625,\"right\":223.265625,\"bottom\":392,\"width\":200,\"height\":72.359375,\"W\":776,\"H\":402,\"rotation\":1}",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 旋转 +90° right 起手命中",
+      "ok": true,
+      "detail": "",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 旋转 +90° right 中线停舵",
+      "ok": true,
+      "detail": "",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 旋转 +90° right 滑出 50% 渐进与指针归属",
+      "ok": true,
+      "detail": "held=[[16,\"right\"]] strength=0.500 ptr=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 旋转 +90° left 起手命中",
+      "ok": true,
+      "detail": "",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 旋转 +90° left 中线停舵",
+      "ok": true,
+      "detail": "",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 旋转 +90° left 滑出 50% 渐进与指针归属",
+      "ok": true,
+      "detail": "held=[[17,\"left\"]] strength=0.500 ptr=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 旋转 −90° 统一释放且无粘键",
+      "ok": true,
+      "detail": "rotation=-1 held=[]",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 旋转 −90° 屏幕↔游戏坐标换算正确",
+      "ok": true,
+      "detail": "dx=0.000 box={\"left\":23.265625,\"top\":319.640625,\"right\":223.265625,\"bottom\":392,\"width\":200,\"height\":72.359375,\"W\":776,\"H\":402,\"rotation\":-1}",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 旋转 −90° right 起手命中",
+      "ok": true,
+      "detail": "",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 旋转 −90° right 中线停舵",
+      "ok": true,
+      "detail": "",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 旋转 −90° right 滑出 50% 渐进与指针归属",
+      "ok": true,
+      "detail": "held=[[18,\"right\"]] strength=0.500 ptr=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 旋转 −90° left 起手命中",
+      "ok": true,
+      "detail": "",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 旋转 −90° left 中线停舵",
+      "ok": true,
+      "detail": "",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 旋转 −90° left 滑出 50% 渐进与指针归属",
+      "ok": true,
+      "detail": "held=[[19,\"left\"]] strength=0.500 ptr=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 退出旋转后无粘键",
+      "ok": true,
+      "detail": "",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 中线停舵松手不误报完美出弯",
+      "ok": true,
+      "detail": "msg=完美漂移  65 m notice=完美漂移  65 m",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 中性松手（窗口内）不误报完美出弯",
+      "ok": true,
+      "detail": "msg=完美漂移  72 m notice=完美漂移  72 m",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 满舵主动松手仍报完美出弯",
+      "ok": true,
+      "detail": "msg=完美出弯 notice=完美出弯",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 渐进满舵入漂后 50% 维持漂移 A2 轻刹正常",
+      "ok": true,
+      "detail": "reDrift=1 strength=0.500 ticks=14 dir=1→1",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 A1 连漂候选已建立",
+      "ok": true,
+      "detail": "chain=1",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 A1 连漂期间渐进方向不干扰衔接",
+      "ok": true,
+      "detail": "chain=2 strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 详细场景无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 普通竞速开启渐进试验",
+      "ok": true,
+      "detail": "",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 渐进 50% + 另一手nitro并持",
+      "ok": true,
+      "detail": "held=[[2,\"right\"],[3,\"nitro\"]] strength=0.500",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 nitro 不同松手顺序无粘键（dir-first）",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 渐进 50% + 另一手nitro并持",
+      "ok": true,
+      "detail": "held=[[4,\"right\"],[5,\"nitro\"]] strength=0.500",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 nitro 不同松手顺序无粘键（other-first）",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 渐进 50% + 另一手brake并持",
+      "ok": true,
+      "detail": "held=[[6,\"right\"],[7,\"brake\"]] strength=0.500",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 brake 不同松手顺序无粘键（dir-first）",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 渐进 50% + 另一手brake并持",
+      "ok": true,
+      "detail": "held=[[8,\"right\"],[9,\"brake\"]] strength=0.500",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 brake 不同松手顺序无粘键（other-first）",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 25% 小舵量低于原漂移门槛不入漂",
+      "ok": true,
+      "detail": "driftDir=0 steer=0.253 strength=0.250",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 静止满舵在原门槛下正常入漂",
+      "ok": true,
+      "detail": "driftDir=1 steer=1.000",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 渐进态 cancel 后无粘键且高亮复位",
+      "ok": true,
+      "detail": "phase=race held=[] lit=false level=0%",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 渐进态 lost 后无粘键且高亮复位",
+      "ok": true,
+      "detail": "phase=race held=[] lit=false level=0%",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 渐进态 pause 后无粘键且高亮复位",
+      "ok": true,
+      "detail": "phase=paused held=[] lit=false level=0%",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 渐进态 blur 后无粘键且高亮复位",
+      "ok": true,
+      "detail": "phase=paused held=[] lit=false level=0%",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 中线停舵松手不误报完美出弯",
+      "ok": true,
+      "detail": "msg=完美漂移  65 m notice=完美漂移  65 m",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 中性松手（窗口内）不误报完美出弯",
+      "ok": true,
+      "detail": "msg=完美漂移  72 m notice=完美漂移  72 m",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 满舵主动松手仍报完美出弯",
+      "ok": true,
+      "detail": "msg=完美出弯 notice=完美出弯",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 渐进满舵入漂后 50% 维持漂移 A2 轻刹正常",
+      "ok": true,
+      "detail": "reDrift=1 strength=0.500 ticks=14 dir=1→1",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 A1 连漂候选已建立",
+      "ok": true,
+      "detail": "chain=1",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 A1 连漂期间渐进方向不干扰衔接",
+      "ok": true,
+      "detail": "chain=2 strength=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 详细场景无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "PC1280x800/登录/净档详细 普通竞速开启渐进试验",
+      "ok": true,
+      "detail": "",
+      "evidence": "注入探针",
+      "env": "PC1280x800/登录/净档详细"
+    },
+    {
+      "item": "PC1280x800/登录/净档详细 A2 轻刹仍正常",
+      "ok": true,
+      "detail": "ticks=14 dir=1→1",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/净档详细"
+    },
+    {
+      "item": "PC1280x800/登录/净档详细 A3 完美出弯仍正常",
+      "ok": true,
+      "detail": "",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/净档详细"
+    },
+    {
+      "item": "PC1280x800/登录/净档详细 A1 连漂衔接仍正常",
+      "ok": true,
+      "detail": "",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/净档详细"
+    },
+    {
+      "item": "PC1280x800/登录/净档详细 详细场景无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "PC1280x800/登录/净档详细"
+    }
+  ]
+}
