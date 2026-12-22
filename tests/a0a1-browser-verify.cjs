@@ -42,7 +42,7 @@ window.__probe={
     lapTimes:lapTimes?.slice()??[],traceLen:trace?.length??0,
     bends:bends.slice(0,4).map(b=>({start:b.start,end:b.end,dir:b.dir}))};},
   saveState(){return {playerKey:window.__dailyProbe?.playerKey()??null,pb,lapRecord,
-    recordKey:recordKey(),trialKey:trialKey(),
+    recordKey:recordKey(),trialKey:trialKey(trialRuleFor(dailyRun)),
     trialBest:trialBest?{time:trialBest.time,samples:trialBest.samples.length,valid:validTrial(trialBest)}:null,
     career:{...career,owned:career.owned.slice()},achievements:milestones().map(m=>({name:m[0],value:m[2],target:m[3],ok:m[2]>=m[3]})),
     seasons:[...seasons.entries()].map(([size,s])=>({size,rounds:s.rounds.length,complete:completeCup(s)})),boardSize,

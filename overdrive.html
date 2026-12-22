@@ -3778,7 +3778,7 @@ function loadCourse(index,generated){
  }));
  $('steps').hidden=!!course.code;
  drawRoute($('route'),$('origin'),path2D);
- readRecord();
+ readRecord(trialRuleFor(dailyRun));
 }
 // 只在第一次需要某一级细节时上传网格。换色与切换车辆不创建新缓冲区。
 const bodies=fleet.map(()=>[]),showEye=[-2.12,2.58,-7.65];
@@ -4617,7 +4617,18 @@ function announce(v){$('notice').textContent=v}
 // 短局保留原圈数及历史纪录。标准赛按圈数隔离，单圈计时与两种赛程无关。
 const suffix=id=>id==='clear'?'':'-weather-'+id;
 const recordKey=(id=raceClimate())=>'nightshift-record-v1'+(course.id==='port'?'':'-'+course.id)+suffix(id)+(sprint?'':'-standard-'+course.laps)+(difficulty===1?'':'-level-'+difficulty);
-const trialKey=()=>'nightshift-trial-v1-'+course.id+suffix(trialClimate());
+// 规则版本与地图码、云快照格式分别管理。v2 键先预留，运行时仍固定 v1。
+const TRIAL_RULE_V1=1,TRIAL_RULE_V2=2;
+let activeTrialRule=TRIAL_RULE_V1;
+function trialRuleFor(run){
+ // 每日赛在服务端扩版前始终使用 v1；普通计时也尚未启用 v2。
+ if(run)return TRIAL_RULE_V1;
+ return TRIAL_RULE_V1;
+}
+function trialKey(rule,id=trialClimate()){
+ if(rule!==TRIAL_RULE_V1&&rule!==TRIAL_RULE_V2)throw new Error('Unsupported trial rule');
+ return 'nightshift-trial-v'+rule+'-'+course.id+suffix(id);
+}
 const records=new Map();
 function readBest(key){
  if(records.has(key))return records.get(key);
@@ -4651,7 +4662,9 @@ function rememberRoute(code){
  recent=recent.filter(c=>!stale.includes(c));
  for(const old of stale){
    // 严格限定为对应随机图的两个键前缀，绝不删除固定关卡或其他应用存档。
-   const owned=k=>k.startsWith('nightshift-record-v1-random-'+old)||k.startsWith('nightshift-trial-v1-random-'+old);
+   const belongs=(k,prefix)=>k===prefix||k.startsWith(prefix+'-');
+   const owned=k=>belongs(k,'nightshift-record-v1-random-'+old)||
+     [TRIAL_RULE_V1,TRIAL_RULE_V2].some(rule=>belongs(k,'nightshift-trial-v'+rule+'-random-'+old));
    selections.delete('random-'+old);
    for(const key of records.keys())if(owned(key))records.delete(key);
    try{for(const key of Object.keys(localStorage))if(owned(key))localStorage.removeItem(key)}catch{}
@@ -4801,7 +4814,7 @@ updateLevel();
 $('difficulty').onclick=()=>{
  if(phase!=='home')return;
  difficulty=(difficulty+1)%levels.length;saveBest(levelKey,difficulty);
- updateLevel();resetRace();readRecord();controls();synth.cue('click');announce($('difficulty').title);
+ updateLevel();resetRace();readRecord(trialRuleFor(dailyRun));controls();synth.cue('click');announce($('difficulty').title);
 };
 function rewardRace(){
  const before=milestones(),win=!trial&&rank===1,clean=!trial&&!drive.impacts;
@@ -4997,10 +5010,11 @@ function orbit(dx,dy){
  });
  for(const event of ['pointerup','pointercancel','lostpointercapture'])area.addEventListener(event,e=>points.delete(e.pointerId));
 }
-function readRecord(){
+function readRecord(rule){
+ if(rule!==TRIAL_RULE_V1&&rule!==TRIAL_RULE_V2)throw new Error('Unsupported trial rule');
  $('distance').textContent=course.level+' · '+(L/1000).toFixed(2)+' km × '+raceLaps()+' 圈';
  showForecast();
- const best=readBest(recordKey()),run=readBest(trialKey());
+ const best=readBest(recordKey()),run=readBest(trialKey(rule));
  trialBest=validTrial(run)?run:null;
  showTrialTime();
  pb=Number.isFinite(best?.pb)&&best.pb>0?best.pb:0;
@@ -5032,7 +5046,7 @@ function setLength(short){
  sprint=short;
  $('standard').setAttribute('aria-pressed',String(!short));
  $('sprint').setAttribute('aria-pressed',String(short));
- resetRace();readRecord();controls();synth.cue('click');
+ resetRace();readRecord(trialRuleFor(dailyRun));controls();synth.cue('click');
  announce(raceLabel()+'，'+raceLaps()+' 圈');
 }
 $('standard').onclick=()=>setLength(false);
@@ -5041,7 +5055,7 @@ $('weather').onclick=()=>{
  if(phase!=='home')return;
  const options=[...new Set(['auto','clear',...course.forecast,...(course.extra||[])])];
  selections.set(course.id,options[(options.indexOf(raceClimate())+1)%options.length]);
- resetRace();readRecord();controls();synth.cue('click');
+ resetRace();readRecord(trialRuleFor(dailyRun));controls();synth.cue('click');
 };
 function choose(delta){
  if(phase!=='home'||$('guide').open||$('series').open||$('career').open||$('routes').open)return;
@@ -5049,18 +5063,18 @@ function choose(delta){
 }
 function start(timed=false,run=null){
  if($('panel').open)$('panel').close();
- if(dailyRun!==run){dailyRun=run;readRecord()}
+ dailyRun=run;activeTrialRule=trialRuleFor(run);readRecord(activeTrialRule);
  $('dailyStatus').hidden=true;
  release();resetRace(timed);phase='count';lastTime=performance.now();acc=0;
  controls();synth.cue('tick');announce('倒计时，准备起跑');
 }
 function home(){
  $('panel').close();release();
- if(dailyRun){dailyRun=null;readRecord()}
+ if(dailyRun){dailyRun=null;readRecord(trialRuleFor(dailyRun))}
  $('dailyStatus').hidden=true;
  if(cup){
    cup=null;
-   if(returnGenerated||courseIndex!==returnCourse)loadCourse(returnCourse,returnGenerated);else readRecord();
+   if(returnGenerated||courseIndex!==returnCourse)loadCourse(returnCourse,returnGenerated);else readRecord(trialRuleFor(dailyRun));
    returnGenerated=null;
  }
  resetRace();phase='home';
@@ -5224,7 +5238,7 @@ function timeTrialResult(){
  const old=trialBest,record=!old||hero.finish<old.time;
  if(record){
    trialBest={time:hero.finish,samples:trace};
-   saveBest(trialKey(),trialBest);showTrialTime();
+   saveBest(trialKey(activeTrialRule),trialBest);showTrialTime();
  }
  $('caption').textContent=course.name+' · '+weatherName(weather.mode)+' · 单圈计时';
  const diff=old?(Math.round(hero.finish*1000)-Math.round(old.time*1000))/1000:0;
@@ -6047,7 +6061,7 @@ function collectSave(){
 }
 // 写入前先校验全部键值，再逐键写入；任一键写入失败则回滚本次已写键，抛错让调用方提示失败。
 // 只写快照中存在的键，不删除本机独有键；返回写入项数。绝不把部分写入报告为完整恢复。
-function applySave(snap){
+function applySave(snap,afterWrite){
   if(!snap||snap.format!==SAVE_FORMAT||!snap.data||typeof snap.data!=='object')throw new Error('存档格式不受支持');
   const entries=[];
   for(const [k,v] of Object.entries(snap.data)){
@@ -6063,10 +6077,13 @@ function applySave(snap){
       undo.push([k,before]);
       localStorage.setItem(k,v);
     }
+    if(afterWrite)afterWrite();
   }catch(e){
+    let failed=false;
     for(let i=undo.length-1;i>=0;i--){
-      try{const [k,before]=undo[i];if(before===null)localStorage.removeItem(k);else localStorage.setItem(k,before)}catch(_){}
+      try{const [k,before]=undo[i];if(before===null)localStorage.removeItem(k);else localStorage.setItem(k,before)}catch(_){failed=true}
     }
+    if(failed){const error=new Error('恢复失败且回滚未完全成功，请检查本机存档');error.rollbackFailed=true;throw error}
     throw e;
   }
   return entries.length;
@@ -6092,7 +6109,7 @@ function localSummary(){
   for(const k of keys){
     if(!k||isNoSave(k))continue;
     if(k.indexOf('nightshift-record-v1')===0){rec++;if(get(k)===null)s.unreadable++}
-    else if(k.indexOf('nightshift-trial-v1')===0){trial++;if(get(k)===null)s.unreadable++}
+    else if((k.indexOf('nightshift-trial-v1')===0||k.indexOf('nightshift-trial-v2-')===0)){trial++;if(get(k)===null)s.unreadable++}
   }
   s.records=String(rec);s.trials=String(trial);
   if(maps&&Array.isArray(maps.stars))s.maps=String(maps.stars.length)+' 张收藏';
@@ -6118,7 +6135,7 @@ function cloudSummary(payload){
   let rec=0,trial=0;
   for(const k of Object.keys(d)){
     if(k.indexOf('nightshift-record-v1')===0)rec++;
-    else if(k.indexOf('nightshift-trial-v1')===0)trial++;
+    else if((k.indexOf('nightshift-trial-v1')===0||k.indexOf('nightshift-trial-v2-')===0))trial++;
   }
   s.records=String(rec);s.trials=String(trial);
   const maps=parse(get('nightshift-maps-v1'));
@@ -6193,20 +6210,72 @@ function confirmOverride(text,okLabel){
     dlg.showModal();
   });
 }
-// 写入本机备份并读回校验；只有 format 与键数一致才算成功，失败返回 null（调用方据此中止覆盖）。
-function writeBackup(cloudVer){
+// 先记录恢复前存档和本次引入的键；备份读回不一致或读取不完整时禁止恢复。
+function writeBackup(cloudVer,cloudSnap){
   const snap=collectSave();
+  if(snap.failed.length||!cloudSnap||cloudSnap.format!==SAVE_FORMAT||!cloudSnap.data||typeof cloudSnap.data!=='object'||Array.isArray(cloudSnap.data))return null;
+  const introduced={};
+  for(const [k,v] of Object.entries(cloudSnap.data)){
+    if(k.startsWith(SAVE_PREFIX)&&!isNoSave(k)&&typeof v==='string'&&!Object.prototype.hasOwnProperty.call(snap.data,k))introduced[k]=v;
+  }
   try{
-    localStorage.setItem(LS_BACKUP,JSON.stringify({at:new Date().toISOString(),cloud_version:cloudVer||0,snapshot:snap}));
-    const back=parse(localStorage.getItem(LS_BACKUP));
-    if(back&&back.snapshot&&back.snapshot.format===SAVE_FORMAT&&back.snapshot.data&&
-       Object.keys(back.snapshot.data).length===Object.keys(snap.data).length)return back;
-  }catch(e){}
-  return null;
+    const raw=JSON.stringify({at:new Date().toISOString(),cloud_version:cloudVer||0,snapshot:snap,introduced,pending:true});
+    localStorage.setItem(LS_BACKUP,raw);
+    return localStorage.getItem(LS_BACKUP)===raw?parse(raw):null;
+  }catch(e){return null}
+}
+// 恢复全部写入后才开放撤销；提交失败由 applySave 回滚本次恢复。
+function completeBackup(back){
+  const current=localStorage.getItem(LS_BACKUP);
+  if(current!==JSON.stringify(back)||!back.pending)throw new Error('备份已变化，请重新恢复');
+  const ready={...back,pending:false};
+  localStorage.setItem(LS_BACKUP,JSON.stringify(ready));
+  back.pending=false;
+}
+// 只删除恢复时引入且当前值仍与恢复值相同的键；保留不同值和其他新增键。
+function undoSave(back){
+  const snap=back?.snapshot,added=back?.introduced,legacy=added===undefined;
+  const stored=parse(localStorage.getItem(LS_BACKUP));
+  if(back?.pending)throw new Error('恢复尚未完成');
+  if(back?.undone||back?.at&&stored?.undone&&stored.at===back.at)throw new Error('该备份已撤销');
+  if(back?.at&&JSON.stringify(stored)!==JSON.stringify(back))throw new Error('备份已变化，请重新打开撤销');
+  if(!snap||snap.format!==SAVE_FORMAT||!snap.data||typeof snap.data!=='object'||Array.isArray(snap.data)||
+     !legacy&&(!added||typeof added!=='object'||Array.isArray(added)))throw new Error('备份格式不受支持');
+  const entries=[];
+  for(const [k,v] of Object.entries(snap.data)){
+    if(k.startsWith(SAVE_PREFIX)&&!isNoSave(k)&&typeof v==='string')entries.push([k,v]);
+  }
+  const removals=[];let preserved=0;
+  if(!legacy)for(const [k,v] of Object.entries(added)){
+    if(!k.startsWith(SAVE_PREFIX)||isNoSave(k)||typeof v!=='string'||Object.prototype.hasOwnProperty.call(snap.data,k))throw new Error('备份引入键无效');
+    const current=localStorage.getItem(k);
+    if(current===v)removals.push(k);else if(current!==null)preserved++;
+  }
+  const rollback=[];let removed=0;
+  try{
+    for(const [k,v] of entries){rollback.push([k,localStorage.getItem(k)]);localStorage.setItem(k,v)}
+    for(const k of removals){
+      const current=localStorage.getItem(k);
+      if(current===added[k]){rollback.push([k,current]);localStorage.removeItem(k);removed++}
+      else if(current!==null)preserved++;
+    }
+    // 标记已使用，与存档更新一起回滚，防止反复撤销误删后续进度。
+    rollback.push([LS_BACKUP,localStorage.getItem(LS_BACKUP)]);
+    localStorage.setItem(LS_BACKUP,JSON.stringify({...back,undone:true}));
+  }catch(e){
+    let failed=false;
+    for(let i=rollback.length-1;i>=0;i--)try{
+      const [k,v]=rollback[i];if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);
+    }catch(_){failed=true}
+    if(failed)throw new Error('撤销失败且回滚未完全成功，请检查本机存档');
+    throw e;
+  }
+  back.undone=true;
+  return {written:entries.length,removed,preserved,legacy};
 }
 function getBackup(){
   const b=parse(getKey(LS_BACKUP));
-  if(b&&b.snapshot&&b.snapshot.format===SAVE_FORMAT&&b.snapshot.data)return b;
+  if(b&&!b.pending&&!b.undone&&b.snapshot&&b.snapshot.format===SAVE_FORMAT&&b.snapshot.data)return b;
   return null;
 }
 function getKey(k){try{return localStorage.getItem(k)}catch(e){return null}}
@@ -6430,11 +6499,11 @@ function bind(){
         '确认备份成功才执行覆盖，之后可“撤销上次恢复”。\n确认恢复？';
       if(!await confirmOverride(text,'确认恢复'))return;
       // 先备份并读回校验；失败一律不覆盖。
-      const back=writeBackup(r.version);
+      const back=writeBackup(r.version,r.payload);
       if(!back){note('备份失败（本地存储不可用或空间不足），本机未改动，未执行恢复。');return}
       let n;
-      try{n=applySave(r.payload)}
-      catch(e){note('恢复失败且已回滚，本机未改动：'+errText(e));return}
+      try{n=applySave(r.payload,()=>completeBackup(back))}
+      catch(e){note(e.rollbackFailed?'恢复失败且回滚未完全成功，请检查本机存档：'+errText(e):'恢复失败且已回滚，本机未改动：'+errText(e));return}
       note('已恢复云端存档（'+n+' 项）。需刷新页面后游戏内数据才会生效；可点“撤销上次恢复”回滚。');
       $('acUndoFoot').hidden=false;
       await refreshSync();
@@ -6446,13 +6515,15 @@ function bind(){
     const text='【撤销上次恢复】\n'+
       '将用备份（'+new Date(back.at).toLocaleString()+' · 云端第 '+(back.cloud_version||0)+' 版时的本机进度）覆盖当前本机进度。\n'+
       '备份范围：本机存档快照（生涯/车库/成绩/地图/锦标赛等），不含登录信息、游客榜单身份与待提交队列。\n'+
-      '后果：恢复后产生的本机改动将被备份内容覆盖；云端不受影响。\n确认撤销？';
+      '后果：备份中已有的键将被覆盖；恢复引入且当前值未变化的键将被删除，之后新增或当前值已变化的键会保留；云端不受影响。\n确认撤销？';
     if(!await confirmOverride(text,'确认撤销'))return;
     try{
-      const n=applySave(back.snapshot);
-      note('已撤销恢复（'+n+' 项），本机进度回到备份状态；需刷新页面生效。');
+      const result=undoSave(back);
+      const detail=result.legacy?'旧备份没有新增键清单，备份外的键已保留。':result.preserved?'已保留 '+result.preserved+' 项恢复后修改的新增进度。':'';
+      note('已撤销恢复（覆盖 '+result.written+' 项，移除 '+result.removed+' 项）。'+detail+'需刷新页面生效。');
+      $('acUndoFoot').hidden=true;
       await refreshSync();
-    }catch(e){note('撤销失败且已回滚，本机未改动：'+errText(e))}
+    }catch(e){note('撤销失败，请检查本机存档：'+errText(e))}
   };
   $('acRefresh').onclick=()=>{try{location.reload()}catch(e){note('请手动刷新页面。')}};
   $('acExport').onclick=()=>{

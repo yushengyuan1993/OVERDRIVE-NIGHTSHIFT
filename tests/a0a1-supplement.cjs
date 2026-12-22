@@ -13,7 +13,7 @@ const add = (item, ok, detail) => results.push({ item, ok: !!ok, detail: detail 
 
 // 旧档真实格式来自 overdrive.html：
 // recordKey() = nightshift-record-v1 + (port 无后缀) + suffix('auto') + '-standard-6'（difficulty=1 无 level 后缀）
-// trialKey() = nightshift-trial-v1-port（trialClimate 为 clear 时 suffix 为空）
+// v1 trialKey = nightshift-trial-v1-port（trialClimate 为 clear 时 suffix 为空）
 // validTrial 要求 {time, samples:[ms,x*100,steer*100,yaw*1000]}，长度 L/3+1=677，首帧 0、末帧=round(time*1000)
 // cupKey(3) = nightshift-cup-v1-3，validCup 要求 size/start/rounds，每轮 order 为 6 名车手排列
 function makeOldSave() {
@@ -65,7 +65,7 @@ window.__probe={
     driftDir:drift?.dir??0,held:[...held.entries()],keys:[...keys],tapDir,tapLeft,
     energy:drive?.energy??0,charge,boost:hero?.boost??0,impacts:drive?.impacts??0,events:events.slice(),
     elapsed,trial,cup:!!cup,daily:!!dailyRun,rotation,reverse,bends:bends.slice(0,4).map(b=>({start:b.start,end:b.end,dir:b.dir}))};},
-  saveState(){return {playerKey:window.__dailyProbe?.playerKey()??null,pb,lapRecord,recordKey:recordKey(),trialKey:trialKey(),
+  saveState(){return {playerKey:window.__dailyProbe?.playerKey()??null,pb,lapRecord,recordKey:recordKey(),trialKey:trialKey(trialRuleFor(dailyRun)),
     trialBest:trialBest?{time:trialBest.time,samples:trialBest.samples.length,valid:validTrial(trialBest)}:null,
     career:{...career,owned:career.owned.slice()},achievements:milestones().map(m=>({name:m[0],value:m[2],target:m[3],ok:m[2]>=m[3]})),
     seasons:[...seasons.entries()].map(([size,s])=>({size,rounds:s.rounds.length,complete:completeCup(s)})),boardSize,

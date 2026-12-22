@@ -1,0 +1,863 @@
+{
+  "meta": {
+    "at": "2026-12-22T05:23:44.848Z",
+    "node": "v22.23.4",
+    "chrome": "Google Chrome 159.0.8154.113",
+    "mode": "离线 game.invalid + 内存桩模拟 SDK + 合成存档；真实页面按钮；桌面 Chrome 模拟视口，非实体手机",
+    "htmlSha256": "3b0d3c1ba767050741498f525cf43b7886dae85ada7430894bad48a07b04012e",
+    "environment": "竖屏402x776触控 / 横屏776x402触控 / PC1280x800PC × 登录/未登录(经真实登录按钮)"
+  },
+  "summary": {
+    "total": 141,
+    "pass": 141,
+    "fail": 0
+  },
+  "results": [
+    {
+      "item": "竖屏402x776/未登录 面板初始状态",
+      "ok": true,
+      "detail": "{\"loggedOut\":true,\"loggedIn\":false,\"restoreVisible\":false,\"undoHidden\":true}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 未登录态经真实登录进入恢复界面",
+      "ok": true,
+      "detail": "{\"loggedIn\":true,\"restoreVisible\":true}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 恢复写入备份外 v2 键并覆盖旧值",
+      "ok": true,
+      "detail": "{\"v2\":\"v2-cloud-value\",\"v1Cloud\":true,\"identity\":true}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 恢复不影响身份与游客队列",
+      "ok": true,
+      "detail": "{\"session\":true,\"profile\":true,\"guest\":\"A5-UNDO-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1797916977404}]\"}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 撤销移除引入键并恢复备份原值",
+      "ok": true,
+      "detail": "{\"v2\":null,\"v1Base\":true,\"career\":\"{\\\"xp\\\":500,\\\"credits\\\":1111,\\\"races\\\":5,\\\"wins\\\":1,\\\"owned\\\":[]}\"}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 撤销提示准确且一次性",
+      "ok": true,
+      "detail": "已撤销恢复（覆盖 2 项，移除 1 项）。需刷新页面生效。",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 撤销后身份与游客队列不变",
+      "ok": true,
+      "detail": "{\"session\":true,\"identity\":true,\"guest\":\"A5-UNDO-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1797916977404}]\"}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 撤销标记为一次性",
+      "ok": true,
+      "detail": "backup=null",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 刷新后游戏内缓存读取撤销值",
+      "ok": true,
+      "detail": "{\"trialBest\":12.3,\"valid\":true,\"career\":1111}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 撤销保留恢复后修改与新增",
+      "ok": true,
+      "detail": "{\"v2\":\"played-after-restore\",\"other\":\"played-later\",\"note\":\"已撤销恢复（覆盖 2 项，移除 0 项）。已保留 1 项恢复后修改的新增进度。需刷新页面生效。\"}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 提示准确说明仅计入引入键",
+      "ok": true,
+      "detail": "已撤销恢复（覆盖 2 项，移除 0 项）。已保留 1 项恢复后修改的新增进度。需刷新页面生效。",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 旧备份保留备份外键且提示无法完整识别",
+      "ok": true,
+      "detail": "{\"v2\":\"legacy-keep\",\"note\":\"已撤销恢复（覆盖 2 项，移除 0 项）。旧备份没有新增键清单，备份外的键已保留。需刷新页面生效。\"}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 重复撤销被拒绝",
+      "ok": true,
+      "detail": "没有可用的本机恢复备份。",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 首次恢复生成含引入清单的备份",
+      "ok": true,
+      "detail": "{\"at\":\"2026-12-22T05:23:02.361Z\",\"introduced\":[\"nightshift-trial-v2-bay-weather-storm\"],\"pending\":false}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 新恢复替换备份",
+      "ok": true,
+      "detail": "{\"at\":\"2026-12-22T05:23:02.473Z\",\"introduced\":[\"nightshift-trial-v2-ice-weather-storm\"]}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 撤销仅作用于最近一次恢复",
+      "ok": true,
+      "detail": "{\"v2b\":null,\"v2\":\"v2-cloud-value\",\"v1Cloud\":true}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 旧备份副本不能再次撤销",
+      "ok": true,
+      "detail": "page.evaluate: Error: 备份已变化，请重新打开撤销\n    at Object.undoSave (https://game.invalid/:6260:68)\n    at eval (eval at evaluate (:303:30), <anonymous>:1:25)\n    at UtilityScript.evaluate (<anonymous>:305:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 备份失败中止恢复",
+      "ok": true,
+      "detail": "{\"v2\":null,\"v1Base\":true,\"note\":\"备份失败（本地存储不可用或空间不足），本机未改动，未执行恢复。\"}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 恢复写入失败整体回滚",
+      "ok": true,
+      "detail": "{\"v1Base\":true,\"v2\":null}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 恢复回滚失败提示检查本机存档",
+      "ok": true,
+      "detail": "恢复失败且回滚未完全成功，请检查本机存档：恢复失败且回滚未完全成功，请检查本机存档",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 撤销删除失败回滚未改动",
+      "ok": true,
+      "detail": "{\"v2\":\"v2-cloud-value\",\"v1Cloud\":true}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 撤销回滚失败提示检查本机存档",
+      "ok": true,
+      "detail": "撤销失败，请检查本机存档：撤销失败且回滚未完全成功，请检查本机存档",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 未见成绩提交或真实写入",
+      "ok": true,
+      "detail": "[\"resolve_session\",\"save_download\",\"save_download\",\"save_download\"]",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 面板初始状态",
+      "ok": true,
+      "detail": "{\"loggedOut\":false,\"loggedIn\":true,\"restoreVisible\":true,\"undoHidden\":true}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 恢复写入备份外 v2 键并覆盖旧值",
+      "ok": true,
+      "detail": "{\"v2\":\"v2-cloud-value\",\"v1Cloud\":true,\"identity\":true}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 恢复不影响身份与游客队列",
+      "ok": true,
+      "detail": "{\"session\":true,\"profile\":true,\"guest\":\"A5-UNDO-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1797916986435}]\"}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 撤销移除引入键并恢复备份原值",
+      "ok": true,
+      "detail": "{\"v2\":null,\"v1Base\":true,\"career\":\"{\\\"xp\\\":500,\\\"credits\\\":1111,\\\"races\\\":5,\\\"wins\\\":1,\\\"owned\\\":[]}\"}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 撤销提示准确且一次性",
+      "ok": true,
+      "detail": "已撤销恢复（覆盖 2 项，移除 1 项）。需刷新页面生效。",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 撤销后身份与游客队列不变",
+      "ok": true,
+      "detail": "{\"session\":true,\"identity\":true,\"guest\":\"A5-UNDO-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1797916986435}]\"}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 撤销标记为一次性",
+      "ok": true,
+      "detail": "backup=null",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 刷新后游戏内缓存读取撤销值",
+      "ok": true,
+      "detail": "{\"trialBest\":12.3,\"valid\":true,\"career\":1111}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 撤销保留恢复后修改与新增",
+      "ok": true,
+      "detail": "{\"v2\":\"played-after-restore\",\"other\":\"played-later\",\"note\":\"已撤销恢复（覆盖 2 项，移除 0 项）。已保留 1 项恢复后修改的新增进度。需刷新页面生效。\"}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 提示准确说明仅计入引入键",
+      "ok": true,
+      "detail": "已撤销恢复（覆盖 2 项，移除 0 项）。已保留 1 项恢复后修改的新增进度。需刷新页面生效。",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 旧备份保留备份外键且提示无法完整识别",
+      "ok": true,
+      "detail": "{\"v2\":\"legacy-keep\",\"note\":\"已撤销恢复（覆盖 2 项，移除 0 项）。旧备份没有新增键清单，备份外的键已保留。需刷新页面生效。\"}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 重复撤销被拒绝",
+      "ok": true,
+      "detail": "没有可用的本机恢复备份。",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 首次恢复生成含引入清单的备份",
+      "ok": true,
+      "detail": "{\"at\":\"2026-12-22T05:23:10.538Z\",\"introduced\":[\"nightshift-trial-v2-bay-weather-storm\"],\"pending\":false}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 新恢复替换备份",
+      "ok": true,
+      "detail": "{\"at\":\"2026-12-22T05:23:10.638Z\",\"introduced\":[\"nightshift-trial-v2-ice-weather-storm\"]}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 撤销仅作用于最近一次恢复",
+      "ok": true,
+      "detail": "{\"v2b\":null,\"v2\":\"v2-cloud-value\",\"v1Cloud\":true}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 旧备份副本不能再次撤销",
+      "ok": true,
+      "detail": "page.evaluate: Error: 备份已变化，请重新打开撤销\n    at Object.undoSave (https://game.invalid/:6260:68)\n    at eval (eval at evaluate (:303:30), <anonymous>:1:25)\n    at UtilityScript.evaluate (<anonymous>:305:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 备份失败中止恢复",
+      "ok": true,
+      "detail": "{\"v2\":null,\"v1Base\":true,\"note\":\"备份失败（本地存储不可用或空间不足），本机未改动，未执行恢复。\"}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 恢复写入失败整体回滚",
+      "ok": true,
+      "detail": "{\"v1Base\":true,\"v2\":null}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 恢复回滚失败提示检查本机存档",
+      "ok": true,
+      "detail": "恢复失败且回滚未完全成功，请检查本机存档：恢复失败且回滚未完全成功，请检查本机存档",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 撤销删除失败回滚未改动",
+      "ok": true,
+      "detail": "{\"v2\":\"v2-cloud-value\",\"v1Cloud\":true}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 撤销回滚失败提示检查本机存档",
+      "ok": true,
+      "detail": "撤销失败，请检查本机存档：撤销失败且回滚未完全成功，请检查本机存档",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 未见成绩提交或真实写入",
+      "ok": true,
+      "detail": "[\"resolve_session\",\"save_download\",\"save_download\",\"save_download\"]",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 面板初始状态",
+      "ok": true,
+      "detail": "{\"loggedOut\":true,\"loggedIn\":false,\"restoreVisible\":false,\"undoHidden\":true}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 未登录态经真实登录进入恢复界面",
+      "ok": true,
+      "detail": "{\"loggedIn\":true,\"restoreVisible\":true}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 恢复写入备份外 v2 键并覆盖旧值",
+      "ok": true,
+      "detail": "{\"v2\":\"v2-cloud-value\",\"v1Cloud\":true,\"identity\":true}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 恢复不影响身份与游客队列",
+      "ok": true,
+      "detail": "{\"session\":true,\"profile\":true,\"guest\":\"A5-UNDO-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1797916994300}]\"}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 撤销移除引入键并恢复备份原值",
+      "ok": true,
+      "detail": "{\"v2\":null,\"v1Base\":true,\"career\":\"{\\\"xp\\\":500,\\\"credits\\\":1111,\\\"races\\\":5,\\\"wins\\\":1,\\\"owned\\\":[]}\"}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 撤销提示准确且一次性",
+      "ok": true,
+      "detail": "已撤销恢复（覆盖 2 项，移除 1 项）。需刷新页面生效。",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 撤销后身份与游客队列不变",
+      "ok": true,
+      "detail": "{\"session\":true,\"identity\":true,\"guest\":\"A5-UNDO-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1797916994300}]\"}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 撤销标记为一次性",
+      "ok": true,
+      "detail": "backup=null",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 刷新后游戏内缓存读取撤销值",
+      "ok": true,
+      "detail": "{\"trialBest\":12.3,\"valid\":true,\"career\":1111}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 撤销保留恢复后修改与新增",
+      "ok": true,
+      "detail": "{\"v2\":\"played-after-restore\",\"other\":\"played-later\",\"note\":\"已撤销恢复（覆盖 2 项，移除 0 项）。已保留 1 项恢复后修改的新增进度。需刷新页面生效。\"}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 提示准确说明仅计入引入键",
+      "ok": true,
+      "detail": "已撤销恢复（覆盖 2 项，移除 0 项）。已保留 1 项恢复后修改的新增进度。需刷新页面生效。",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 旧备份保留备份外键且提示无法完整识别",
+      "ok": true,
+      "detail": "{\"v2\":\"legacy-keep\",\"note\":\"已撤销恢复（覆盖 2 项，移除 0 项）。旧备份没有新增键清单，备份外的键已保留。需刷新页面生效。\"}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 重复撤销被拒绝",
+      "ok": true,
+      "detail": "没有可用的本机恢复备份。",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 首次恢复生成含引入清单的备份",
+      "ok": true,
+      "detail": "{\"at\":\"2026-12-22T05:23:18.527Z\",\"introduced\":[\"nightshift-trial-v2-bay-weather-storm\"],\"pending\":false}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 新恢复替换备份",
+      "ok": true,
+      "detail": "{\"at\":\"2026-12-22T05:23:18.627Z\",\"introduced\":[\"nightshift-trial-v2-ice-weather-storm\"]}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 撤销仅作用于最近一次恢复",
+      "ok": true,
+      "detail": "{\"v2b\":null,\"v2\":\"v2-cloud-value\",\"v1Cloud\":true}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 旧备份副本不能再次撤销",
+      "ok": true,
+      "detail": "page.evaluate: Error: 备份已变化，请重新打开撤销\n    at Object.undoSave (https://game.invalid/:6260:68)\n    at eval (eval at evaluate (:303:30), <anonymous>:1:25)\n    at UtilityScript.evaluate (<anonymous>:305:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 备份失败中止恢复",
+      "ok": true,
+      "detail": "{\"v2\":null,\"v1Base\":true,\"note\":\"备份失败（本地存储不可用或空间不足），本机未改动，未执行恢复。\"}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 恢复写入失败整体回滚",
+      "ok": true,
+      "detail": "{\"v1Base\":true,\"v2\":null}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 恢复回滚失败提示检查本机存档",
+      "ok": true,
+      "detail": "恢复失败且回滚未完全成功，请检查本机存档：恢复失败且回滚未完全成功，请检查本机存档",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 撤销删除失败回滚未改动",
+      "ok": true,
+      "detail": "{\"v2\":\"v2-cloud-value\",\"v1Cloud\":true}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 撤销回滚失败提示检查本机存档",
+      "ok": true,
+      "detail": "撤销失败，请检查本机存档：撤销失败且回滚未完全成功，请检查本机存档",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 未见成绩提交或真实写入",
+      "ok": true,
+      "detail": "[\"resolve_session\",\"save_download\",\"save_download\",\"save_download\"]",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/登录 面板初始状态",
+      "ok": true,
+      "detail": "{\"loggedOut\":false,\"loggedIn\":true,\"restoreVisible\":true,\"undoHidden\":true}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/登录 恢复写入备份外 v2 键并覆盖旧值",
+      "ok": true,
+      "detail": "{\"v2\":\"v2-cloud-value\",\"v1Cloud\":true,\"identity\":true}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/登录 恢复不影响身份与游客队列",
+      "ok": true,
+      "detail": "{\"session\":true,\"profile\":true,\"guest\":\"A5-UNDO-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1797917002238}]\"}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/登录 撤销移除引入键并恢复备份原值",
+      "ok": true,
+      "detail": "{\"v2\":null,\"v1Base\":true,\"career\":\"{\\\"xp\\\":500,\\\"credits\\\":1111,\\\"races\\\":5,\\\"wins\\\":1,\\\"owned\\\":[]}\"}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/登录 撤销提示准确且一次性",
+      "ok": true,
+      "detail": "已撤销恢复（覆盖 2 项，移除 1 项）。需刷新页面生效。",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/登录 撤销后身份与游客队列不变",
+      "ok": true,
+      "detail": "{\"session\":true,\"identity\":true,\"guest\":\"A5-UNDO-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1797917002238}]\"}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/登录 撤销标记为一次性",
+      "ok": true,
+      "detail": "backup=null",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/登录 刷新后游戏内缓存读取撤销值",
+      "ok": true,
+      "detail": "{\"trialBest\":12.3,\"valid\":true,\"career\":1111}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/登录 撤销保留恢复后修改与新增",
+      "ok": true,
+      "detail": "{\"v2\":\"played-after-restore\",\"other\":\"played-later\",\"note\":\"已撤销恢复（覆盖 2 项，移除 0 项）。已保留 1 项恢复后修改的新增进度。需刷新页面生效。\"}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/登录 提示准确说明仅计入引入键",
+      "ok": true,
+      "detail": "已撤销恢复（覆盖 2 项，移除 0 项）。已保留 1 项恢复后修改的新增进度。需刷新页面生效。",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/登录 旧备份保留备份外键且提示无法完整识别",
+      "ok": true,
+      "detail": "{\"v2\":\"legacy-keep\",\"note\":\"已撤销恢复（覆盖 2 项，移除 0 项）。旧备份没有新增键清单，备份外的键已保留。需刷新页面生效。\"}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/登录 重复撤销被拒绝",
+      "ok": true,
+      "detail": "没有可用的本机恢复备份。",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/登录 首次恢复生成含引入清单的备份",
+      "ok": true,
+      "detail": "{\"at\":\"2026-12-22T05:23:26.518Z\",\"introduced\":[\"nightshift-trial-v2-bay-weather-storm\"],\"pending\":false}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/登录 新恢复替换备份",
+      "ok": true,
+      "detail": "{\"at\":\"2026-12-22T05:23:26.623Z\",\"introduced\":[\"nightshift-trial-v2-ice-weather-storm\"]}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/登录 撤销仅作用于最近一次恢复",
+      "ok": true,
+      "detail": "{\"v2b\":null,\"v2\":\"v2-cloud-value\",\"v1Cloud\":true}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/登录 旧备份副本不能再次撤销",
+      "ok": true,
+      "detail": "page.evaluate: Error: 备份已变化，请重新打开撤销\n    at Object.undoSave (https://game.invalid/:6260:68)\n    at eval (eval at evaluate (:303:30), <anonymous>:1:25)\n    at UtilityScript.evaluate (<anonymous>:305:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/登录 备份失败中止恢复",
+      "ok": true,
+      "detail": "{\"v2\":null,\"v1Base\":true,\"note\":\"备份失败（本地存储不可用或空间不足），本机未改动，未执行恢复。\"}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/登录 恢复写入失败整体回滚",
+      "ok": true,
+      "detail": "{\"v1Base\":true,\"v2\":null}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/登录 恢复回滚失败提示检查本机存档",
+      "ok": true,
+      "detail": "恢复失败且回滚未完全成功，请检查本机存档：恢复失败且回滚未完全成功，请检查本机存档",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/登录 撤销删除失败回滚未改动",
+      "ok": true,
+      "detail": "{\"v2\":\"v2-cloud-value\",\"v1Cloud\":true}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/登录 撤销回滚失败提示检查本机存档",
+      "ok": true,
+      "detail": "撤销失败，请检查本机存档：撤销失败且回滚未完全成功，请检查本机存档",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/登录 未见成绩提交或真实写入",
+      "ok": true,
+      "detail": "[\"resolve_session\",\"save_download\",\"save_download\",\"save_download\"]",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "横屏776x402/登录 无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 面板初始状态",
+      "ok": true,
+      "detail": "{\"loggedOut\":true,\"loggedIn\":false,\"restoreVisible\":false,\"undoHidden\":true}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 未登录态经真实登录进入恢复界面",
+      "ok": true,
+      "detail": "{\"loggedIn\":true,\"restoreVisible\":true}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 恢复写入备份外 v2 键并覆盖旧值",
+      "ok": true,
+      "detail": "{\"v2\":\"v2-cloud-value\",\"v1Cloud\":true,\"identity\":true}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 恢复不影响身份与游客队列",
+      "ok": true,
+      "detail": "{\"session\":true,\"profile\":true,\"guest\":\"A5-UNDO-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1797917009957}]\"}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 撤销移除引入键并恢复备份原值",
+      "ok": true,
+      "detail": "{\"v2\":null,\"v1Base\":true,\"career\":\"{\\\"xp\\\":500,\\\"credits\\\":1111,\\\"races\\\":5,\\\"wins\\\":1,\\\"owned\\\":[]}\"}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 撤销提示准确且一次性",
+      "ok": true,
+      "detail": "已撤销恢复（覆盖 2 项，移除 1 项）。需刷新页面生效。",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 撤销后身份与游客队列不变",
+      "ok": true,
+      "detail": "{\"session\":true,\"identity\":true,\"guest\":\"A5-UNDO-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1797917009957}]\"}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 撤销标记为一次性",
+      "ok": true,
+      "detail": "backup=null",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 刷新后游戏内缓存读取撤销值",
+      "ok": true,
+      "detail": "{\"trialBest\":12.3,\"valid\":true,\"career\":1111}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 撤销保留恢复后修改与新增",
+      "ok": true,
+      "detail": "{\"v2\":\"played-after-restore\",\"other\":\"played-later\",\"note\":\"已撤销恢复（覆盖 2 项，移除 0 项）。已保留 1 项恢复后修改的新增进度。需刷新页面生效。\"}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 提示准确说明仅计入引入键",
+      "ok": true,
+      "detail": "已撤销恢复（覆盖 2 项，移除 0 项）。已保留 1 项恢复后修改的新增进度。需刷新页面生效。",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 旧备份保留备份外键且提示无法完整识别",
+      "ok": true,
+      "detail": "{\"v2\":\"legacy-keep\",\"note\":\"已撤销恢复（覆盖 2 项，移除 0 项）。旧备份没有新增键清单，备份外的键已保留。需刷新页面生效。\"}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 重复撤销被拒绝",
+      "ok": true,
+      "detail": "没有可用的本机恢复备份。",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 首次恢复生成含引入清单的备份",
+      "ok": true,
+      "detail": "{\"at\":\"2026-12-22T05:23:33.629Z\",\"introduced\":[\"nightshift-trial-v2-bay-weather-storm\"],\"pending\":false}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 新恢复替换备份",
+      "ok": true,
+      "detail": "{\"at\":\"2026-12-22T05:23:33.728Z\",\"introduced\":[\"nightshift-trial-v2-ice-weather-storm\"]}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 撤销仅作用于最近一次恢复",
+      "ok": true,
+      "detail": "{\"v2b\":null,\"v2\":\"v2-cloud-value\",\"v1Cloud\":true}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 旧备份副本不能再次撤销",
+      "ok": true,
+      "detail": "page.evaluate: Error: 备份已变化，请重新打开撤销\n    at Object.undoSave (https://game.invalid/:6260:68)\n    at eval (eval at evaluate (:303:30), <anonymous>:1:25)\n    at UtilityScript.evaluate (<anonymous>:305:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 备份失败中止恢复",
+      "ok": true,
+      "detail": "{\"v2\":null,\"v1Base\":true,\"note\":\"备份失败（本地存储不可用或空间不足），本机未改动，未执行恢复。\"}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 恢复写入失败整体回滚",
+      "ok": true,
+      "detail": "{\"v1Base\":true,\"v2\":null}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 恢复回滚失败提示检查本机存档",
+      "ok": true,
+      "detail": "恢复失败且回滚未完全成功，请检查本机存档：恢复失败且回滚未完全成功，请检查本机存档",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 撤销删除失败回滚未改动",
+      "ok": true,
+      "detail": "{\"v2\":\"v2-cloud-value\",\"v1Cloud\":true}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 撤销回滚失败提示检查本机存档",
+      "ok": true,
+      "detail": "撤销失败，请检查本机存档：撤销失败且回滚未完全成功，请检查本机存档",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 未见成绩提交或真实写入",
+      "ok": true,
+      "detail": "[\"resolve_session\",\"save_download\",\"save_download\",\"save_download\"]",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/登录 面板初始状态",
+      "ok": true,
+      "detail": "{\"loggedOut\":false,\"loggedIn\":true,\"restoreVisible\":true,\"undoHidden\":true}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/登录 恢复写入备份外 v2 键并覆盖旧值",
+      "ok": true,
+      "detail": "{\"v2\":\"v2-cloud-value\",\"v1Cloud\":true,\"identity\":true}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/登录 恢复不影响身份与游客队列",
+      "ok": true,
+      "detail": "{\"session\":true,\"profile\":true,\"guest\":\"A5-UNDO-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1797917017217}]\"}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/登录 撤销移除引入键并恢复备份原值",
+      "ok": true,
+      "detail": "{\"v2\":null,\"v1Base\":true,\"career\":\"{\\\"xp\\\":500,\\\"credits\\\":1111,\\\"races\\\":5,\\\"wins\\\":1,\\\"owned\\\":[]}\"}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/登录 撤销提示准确且一次性",
+      "ok": true,
+      "detail": "已撤销恢复（覆盖 2 项，移除 1 项）。需刷新页面生效。",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/登录 撤销后身份与游客队列不变",
+      "ok": true,
+      "detail": "{\"session\":true,\"identity\":true,\"guest\":\"A5-UNDO-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1797917017217}]\"}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/登录 撤销标记为一次性",
+      "ok": true,
+      "detail": "backup=null",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/登录 刷新后游戏内缓存读取撤销值",
+      "ok": true,
+      "detail": "{\"trialBest\":12.3,\"valid\":true,\"career\":1111}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/登录 撤销保留恢复后修改与新增",
+      "ok": true,
+      "detail": "{\"v2\":\"played-after-restore\",\"other\":\"played-later\",\"note\":\"已撤销恢复（覆盖 2 项，移除 0 项）。已保留 1 项恢复后修改的新增进度。需刷新页面生效。\"}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/登录 提示准确说明仅计入引入键",
+      "ok": true,
+      "detail": "已撤销恢复（覆盖 2 项，移除 0 项）。已保留 1 项恢复后修改的新增进度。需刷新页面生效。",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/登录 旧备份保留备份外键且提示无法完整识别",
+      "ok": true,
+      "detail": "{\"v2\":\"legacy-keep\",\"note\":\"已撤销恢复（覆盖 2 项，移除 0 项）。旧备份没有新增键清单，备份外的键已保留。需刷新页面生效。\"}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/登录 重复撤销被拒绝",
+      "ok": true,
+      "detail": "没有可用的本机恢复备份。",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/登录 首次恢复生成含引入清单的备份",
+      "ok": true,
+      "detail": "{\"at\":\"2026-12-22T05:23:40.908Z\",\"introduced\":[\"nightshift-trial-v2-bay-weather-storm\"],\"pending\":false}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/登录 新恢复替换备份",
+      "ok": true,
+      "detail": "{\"at\":\"2026-12-22T05:23:40.991Z\",\"introduced\":[\"nightshift-trial-v2-ice-weather-storm\"]}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/登录 撤销仅作用于最近一次恢复",
+      "ok": true,
+      "detail": "{\"v2b\":null,\"v2\":\"v2-cloud-value\",\"v1Cloud\":true}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/登录 旧备份副本不能再次撤销",
+      "ok": true,
+      "detail": "page.evaluate: Error: 备份已变化，请重新打开撤销\n    at Object.undoSave (https://game.invalid/:6260:68)\n    at eval (eval at evaluate (:303:30), <anonymous>:1:25)\n    at UtilityScript.evaluate (<anonymous>:305:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/登录 备份失败中止恢复",
+      "ok": true,
+      "detail": "{\"v2\":null,\"v1Base\":true,\"note\":\"备份失败（本地存储不可用或空间不足），本机未改动，未执行恢复。\"}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/登录 恢复写入失败整体回滚",
+      "ok": true,
+      "detail": "{\"v1Base\":true,\"v2\":null}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/登录 恢复回滚失败提示检查本机存档",
+      "ok": true,
+      "detail": "恢复失败且回滚未完全成功，请检查本机存档：恢复失败且回滚未完全成功，请检查本机存档",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/登录 撤销删除失败回滚未改动",
+      "ok": true,
+      "detail": "{\"v2\":\"v2-cloud-value\",\"v1Cloud\":true}",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/登录 撤销回滚失败提示检查本机存档",
+      "ok": true,
+      "detail": "撤销失败，请检查本机存档：撤销失败且回滚未完全成功，请检查本机存档",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/登录 未见成绩提交或真实写入",
+      "ok": true,
+      "detail": "[\"resolve_session\",\"save_download\",\"save_download\",\"save_download\"]",
+      "evidence": "真实页面按钮"
+    },
+    {
+      "item": "PC1280x800/登录 无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "真实页面按钮"
+    }
+  ]
+}

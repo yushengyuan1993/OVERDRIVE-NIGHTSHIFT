@@ -328,9 +328,10 @@ function seeded() {
       await waitVerdict(page, /进度不同|云端暂无存档/, 5000);
       await page.evaluate(() => {
         const orig = Storage.prototype.setItem;
-        let n = 0;
+        let failed = false;
         Storage.prototype.setItem = function (k, v) {
-          if (k === 'nightshift-garage-v1') throw new Error('WRITE_FAIL');
+          // 只在恢复写入时失败一次；回滚需要再次写回该键，仍保持原有“失败且回滚”断言语义。
+          if (k === 'nightshift-garage-v1' && !failed) { failed = true; throw new Error('WRITE_FAIL'); }
           return orig.call(this, k, v);
         };
       });

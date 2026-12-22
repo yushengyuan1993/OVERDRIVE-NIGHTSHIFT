@@ -139,16 +139,19 @@ async function verifyCrossNitro(browser, vp) {
       return { x: b.x + b.width / 2, y: b.y + b.height / 2 };
     });
     // 方向指(id 1)从右开始，氮气指(id 2)在右侧持续按住。
+    const eventBase = await page.evaluate(() => window.__probe.ptrLog().length);
     await touch(cdp, 'touchStart', [{ ...R, id: 1 }, { ...N, id: 2 }]);
+    await page.waitForFunction(n => window.__probe.ptrLog().length >= n, eventBase + 2, { timeout: 5000 });
     const s0 = await st(page);
     await step(page, 6);
     const s1 = await st(page);
     // 方向指先滑到中线，再跨中线到左；氮气指保持不动。
     await touch(cdp, 'touchMove', [{ ...mid, id: 1 }, { ...N, id: 2 }]);
-    await page.waitForTimeout(30); // 等待 CDP touchMove 转为 pointermove 并由产品处理
+    // 等待 CDP touchMove 真正转为 pointermove 并由产品处理，避免固定延时下的投递竞态。
+    await page.waitForFunction(n => window.__probe.ptrLog().length >= n, eventBase + 3, { timeout: 5000 });
     const sMid = await st(page);
     await touch(cdp, 'touchMove', [{ ...L, id: 1 }, { ...N, id: 2 }]);
-    await page.waitForTimeout(30); // 等待 CDP touchMove 转为 pointermove 并由产品处理
+    await page.waitForFunction(n => window.__probe.ptrLog().length >= n, eventBase + 4, { timeout: 5000 });
     const s2 = await st(page);
     await step(page, 12);
     const s3 = await st(page);

@@ -1,0 +1,1025 @@
+{
+  "meta": {
+    "at": "2026-12-22T05:19:50.459Z",
+    "node": "v22.23.4",
+    "chrome": "Google Chrome 159.0.8154.113",
+    "mode": "离线 game.invalid + 内存桩模拟 SDK + 合成存档；桌面 Chrome 模拟视口，非实体手机",
+    "htmlSha256": "3b0d3c1ba767050741498f525cf43b7886dae85ada7430894bad48a07b04012e",
+    "environment": "竖屏402x776触控 / 横屏776x402触控 / PC1280x800PC × 登录/未登录"
+  },
+  "summary": {
+    "total": 168,
+    "pass": 168,
+    "fail": 0
+  },
+  "results": [
+    {
+      "item": "竖屏402x776/未登录 预置新旧键均写入",
+      "ok": true,
+      "detail": "{\"port\":2028,\"bay\":1998,\"random\":2262} keys=10",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 首页固定 v1 影子",
+      "ok": true,
+      "detail": "{\"key\":\"nightshift-trial-v1-port\",\"time\":11.1,\"valid\":true}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 v2 影子未混入首页",
+      "ok": true,
+      "detail": "time=11.1",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 旧存档杯赛与生涯可读",
+      "ok": true,
+      "detail": "{\"cup\":true,\"credits\":12345}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 PB 读取 v1 纪录",
+      "ok": true,
+      "detail": "{\"pb\":61000,\"lap\":29500}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 天气切换读取 v1 雨战影子",
+      "ok": true,
+      "detail": "{\"climate\":\"rain\",\"key\":\"nightshift-trial-v1-port-weather-rain\",\"time\":33.3,\"clear\":11.1}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 天气切换不读 v2 雨战",
+      "ok": true,
+      "detail": "time=33.3",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 雨战 PB 来自 v1 纪录",
+      "ok": true,
+      "detail": "{\"pb\":63000,\"lap\":30500}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 普通计时进入保持 v1",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":1,\"key\":\"nightshift-trial-v1-port-weather-rain\",\"time\":33.3}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 普通计时重开仍用 v1",
+      "ok": true,
+      "detail": "{\"rule\":1,\"key\":\"nightshift-trial-v1-port-weather-rain\",\"time\":33.3}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 退出计时回首页读 v1",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"key\":\"nightshift-trial-v1-port-weather-rain\",\"time\":33.3}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 地图切换读取 v1 海湾影子",
+      "ok": true,
+      "detail": "{\"id\":\"bay\",\"time\":55.5,\"valid\":true}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 海湾不读 v2 影子",
+      "ok": true,
+      "detail": "time=55.5",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 返回夜港恢复 v1 雨战影子",
+      "ok": true,
+      "detail": "{\"id\":\"port\",\"time\":33.3}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 随机地图按码取各自 v1 影子",
+      "ok": true,
+      "detail": "{\"one\":77.7,\"two\":99.9,\"valid\":[true,true]}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 随机地图不读 v2 影子",
+      "ok": true,
+      "detail": "{\"one\":77.7,\"two\":99.9}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 每日挑战进入固定 v1",
+      "ok": true,
+      "detail": "{\"daily\":true,\"rule\":1,\"key\":\"nightshift-trial-v1-random-R1-0000001\",\"time\":77.7}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 每日挑战不读 v2 影子",
+      "ok": true,
+      "detail": "time=77.7",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 每日挑战退出恢复普通 v1",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"daily\":false,\"key\":\"nightshift-trial-v1-random-R1-0000001\",\"time\":77.7}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 模拟 SDK 未见成绩提交",
+      "ok": true,
+      "detail": "[\"current_challenge\",\"my_rank\",\"claim_entry\"]",
+      "evidence": "模拟SDK"
+    },
+    {
+      "item": "竖屏402x776/未登录 云快照收集 v1+v2 且排除身份键",
+      "ok": true,
+      "detail": "[\"nightshift-trial-v1-port\",\"nightshift-record-v1-random-R1-0000001-standard-6\",\"nightshift-trial-v2-random-R1-0000001\",\"nightshift-trial-v2-port\",\"nightshift-trial-v1-port-weather-rain\",\"nightshift-trial-v1-random-R1-0000001\",\"nightshift-trial-v2-random-R1-0000002\",\"nightshift-maps-v1\",\"nightshift-record-v1-weather-rain-standard-6\",\"nightshift-trial-v1-bay\",\"nightshift-record-v1-weather-auto-standard-6\",\"nightshift-cup-v1-3\",\"nightshift-career-v1\",\"nightshift-trial-v2-port-weather-rain\",\"nightshift-trial-v2-bay\",\"nightshift-trial-v1-random-R1-0000002\",\"nightshift-record-v1-bay-standard-7\"]",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 本机与云端摘要计数含 v2",
+      "ok": true,
+      "detail": "{\"local\":{\"lv\":\"LV.11\",\"races\":\"40\",\"wins\":\"15\",\"credits\":\"12345\",\"garage\":\"1 件外观\",\"records\":\"4\",\"trials\":\"10\",\"maps\":\"0 张收藏\",\"unreadable\":0},\"cloud\":{\"lv\":\"LV.11\",\"races\":\"40\",\"wins\":\"15\",\"credits\":\"12345\",\"garage\":\"1 件外观\",\"records\":\"4\",\"trials\":\"10\",\"maps\":\"0 张收藏\",\"unreadable\":0}}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 完整差异比较识别 v2",
+      "ok": true,
+      "detail": "{\"same\":true,\"diff\":[\"nightshift-trial-v2-port\"]}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 已有 v1/v2 键恢复且不覆盖身份",
+      "ok": true,
+      "detail": "{\"n\":17,\"same1\":true,\"same2\":true,\"identity\":false}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 淘汰仅清目标图 v1/v2 纪录",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 收藏/其他图/杯赛保留",
+      "ok": true,
+      "detail": "{\"boundary\":true,\"otherV1\":true,\"otherV2\":true,\"fav\":true,\"cup\":true}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 撤销限制已复现（非完整回滚通过）",
+      "ok": true,
+      "detail": "{\"afterRestore\":\"new-after-backup\",\"afterUndo\":\"new-after-backup\",\"completeRollback\":false,\"diff\":[\"nightshift-trial-v2-bay-weather-storm\"]}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "竖屏402x776/登录 预置新旧键均写入",
+      "ok": true,
+      "detail": "{\"port\":2028,\"bay\":1998,\"random\":2262} keys=10",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 首页固定 v1 影子",
+      "ok": true,
+      "detail": "{\"key\":\"nightshift-trial-v1-port\",\"time\":11.1,\"valid\":true}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 v2 影子未混入首页",
+      "ok": true,
+      "detail": "time=11.1",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 旧存档杯赛与生涯可读",
+      "ok": true,
+      "detail": "{\"cup\":true,\"credits\":12345}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 PB 读取 v1 纪录",
+      "ok": true,
+      "detail": "{\"pb\":61000,\"lap\":29500}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 天气切换读取 v1 雨战影子",
+      "ok": true,
+      "detail": "{\"climate\":\"rain\",\"key\":\"nightshift-trial-v1-port-weather-rain\",\"time\":33.3,\"clear\":11.1}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 天气切换不读 v2 雨战",
+      "ok": true,
+      "detail": "time=33.3",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 雨战 PB 来自 v1 纪录",
+      "ok": true,
+      "detail": "{\"pb\":63000,\"lap\":30500}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 普通计时进入保持 v1",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":1,\"key\":\"nightshift-trial-v1-port-weather-rain\",\"time\":33.3}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 普通计时重开仍用 v1",
+      "ok": true,
+      "detail": "{\"rule\":1,\"key\":\"nightshift-trial-v1-port-weather-rain\",\"time\":33.3}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 退出计时回首页读 v1",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"key\":\"nightshift-trial-v1-port-weather-rain\",\"time\":33.3}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 地图切换读取 v1 海湾影子",
+      "ok": true,
+      "detail": "{\"id\":\"bay\",\"time\":55.5,\"valid\":true}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 海湾不读 v2 影子",
+      "ok": true,
+      "detail": "time=55.5",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 返回夜港恢复 v1 雨战影子",
+      "ok": true,
+      "detail": "{\"id\":\"port\",\"time\":33.3}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 随机地图按码取各自 v1 影子",
+      "ok": true,
+      "detail": "{\"one\":77.7,\"two\":99.9,\"valid\":[true,true]}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 随机地图不读 v2 影子",
+      "ok": true,
+      "detail": "{\"one\":77.7,\"two\":99.9}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 每日挑战进入固定 v1",
+      "ok": true,
+      "detail": "{\"daily\":true,\"rule\":1,\"key\":\"nightshift-trial-v1-random-R1-0000001\",\"time\":77.7}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 每日挑战不读 v2 影子",
+      "ok": true,
+      "detail": "time=77.7",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 每日挑战退出恢复普通 v1",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"daily\":false,\"key\":\"nightshift-trial-v1-random-R1-0000001\",\"time\":77.7}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 模拟 SDK 未见成绩提交",
+      "ok": true,
+      "detail": "[\"resolve_session\",\"current_challenge\",\"my_rank\",\"claim_entry\"]",
+      "evidence": "模拟SDK"
+    },
+    {
+      "item": "竖屏402x776/登录 云快照收集 v1+v2 且排除身份键",
+      "ok": true,
+      "detail": "[\"nightshift-trial-v1-port\",\"nightshift-record-v1-random-R1-0000001-standard-6\",\"nightshift-trial-v2-random-R1-0000001\",\"nightshift-trial-v2-port\",\"nightshift-trial-v1-port-weather-rain\",\"nightshift-trial-v1-random-R1-0000001\",\"nightshift-trial-v2-random-R1-0000002\",\"nightshift-maps-v1\",\"nightshift-record-v1-weather-rain-standard-6\",\"nightshift-trial-v1-bay\",\"nightshift-record-v1-weather-auto-standard-6\",\"nightshift-cup-v1-3\",\"nightshift-career-v1\",\"nightshift-trial-v2-port-weather-rain\",\"nightshift-trial-v2-bay\",\"nightshift-trial-v1-random-R1-0000002\",\"nightshift-record-v1-bay-standard-7\"]",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 本机与云端摘要计数含 v2",
+      "ok": true,
+      "detail": "{\"local\":{\"lv\":\"LV.11\",\"races\":\"40\",\"wins\":\"15\",\"credits\":\"12345\",\"garage\":\"1 件外观\",\"records\":\"4\",\"trials\":\"10\",\"maps\":\"0 张收藏\",\"unreadable\":0},\"cloud\":{\"lv\":\"LV.11\",\"races\":\"40\",\"wins\":\"15\",\"credits\":\"12345\",\"garage\":\"1 件外观\",\"records\":\"4\",\"trials\":\"10\",\"maps\":\"0 张收藏\",\"unreadable\":0}}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 完整差异比较识别 v2",
+      "ok": true,
+      "detail": "{\"same\":true,\"diff\":[\"nightshift-trial-v2-port\"]}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 已有 v1/v2 键恢复且不覆盖身份",
+      "ok": true,
+      "detail": "{\"n\":17,\"same1\":true,\"same2\":true,\"identity\":true}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 淘汰仅清目标图 v1/v2 纪录",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 收藏/其他图/杯赛保留",
+      "ok": true,
+      "detail": "{\"boundary\":true,\"otherV1\":true,\"otherV2\":true,\"fav\":true,\"cup\":true}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 撤销限制已复现（非完整回滚通过）",
+      "ok": true,
+      "detail": "{\"afterRestore\":\"new-after-backup\",\"afterUndo\":\"new-after-backup\",\"completeRollback\":false,\"diff\":[\"nightshift-trial-v2-bay-weather-storm\"]}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "横屏776x402/未登录 预置新旧键均写入",
+      "ok": true,
+      "detail": "{\"port\":2028,\"bay\":1998,\"random\":2262} keys=10",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 首页固定 v1 影子",
+      "ok": true,
+      "detail": "{\"key\":\"nightshift-trial-v1-port\",\"time\":11.1,\"valid\":true}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 v2 影子未混入首页",
+      "ok": true,
+      "detail": "time=11.1",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 旧存档杯赛与生涯可读",
+      "ok": true,
+      "detail": "{\"cup\":true,\"credits\":12345}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 PB 读取 v1 纪录",
+      "ok": true,
+      "detail": "{\"pb\":61000,\"lap\":29500}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 天气切换读取 v1 雨战影子",
+      "ok": true,
+      "detail": "{\"climate\":\"rain\",\"key\":\"nightshift-trial-v1-port-weather-rain\",\"time\":33.3,\"clear\":11.1}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 天气切换不读 v2 雨战",
+      "ok": true,
+      "detail": "time=33.3",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 雨战 PB 来自 v1 纪录",
+      "ok": true,
+      "detail": "{\"pb\":63000,\"lap\":30500}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 普通计时进入保持 v1",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":1,\"key\":\"nightshift-trial-v1-port-weather-rain\",\"time\":33.3}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 普通计时重开仍用 v1",
+      "ok": true,
+      "detail": "{\"rule\":1,\"key\":\"nightshift-trial-v1-port-weather-rain\",\"time\":33.3}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 退出计时回首页读 v1",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"key\":\"nightshift-trial-v1-port-weather-rain\",\"time\":33.3}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 地图切换读取 v1 海湾影子",
+      "ok": true,
+      "detail": "{\"id\":\"bay\",\"time\":55.5,\"valid\":true}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 海湾不读 v2 影子",
+      "ok": true,
+      "detail": "time=55.5",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 返回夜港恢复 v1 雨战影子",
+      "ok": true,
+      "detail": "{\"id\":\"port\",\"time\":33.3}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 随机地图按码取各自 v1 影子",
+      "ok": true,
+      "detail": "{\"one\":77.7,\"two\":99.9,\"valid\":[true,true]}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 随机地图不读 v2 影子",
+      "ok": true,
+      "detail": "{\"one\":77.7,\"two\":99.9}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 每日挑战进入固定 v1",
+      "ok": true,
+      "detail": "{\"daily\":true,\"rule\":1,\"key\":\"nightshift-trial-v1-random-R1-0000001\",\"time\":77.7}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 每日挑战不读 v2 影子",
+      "ok": true,
+      "detail": "time=77.7",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 每日挑战退出恢复普通 v1",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"daily\":false,\"key\":\"nightshift-trial-v1-random-R1-0000001\",\"time\":77.7}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 模拟 SDK 未见成绩提交",
+      "ok": true,
+      "detail": "[\"current_challenge\",\"my_rank\",\"claim_entry\"]",
+      "evidence": "模拟SDK"
+    },
+    {
+      "item": "横屏776x402/未登录 云快照收集 v1+v2 且排除身份键",
+      "ok": true,
+      "detail": "[\"nightshift-trial-v1-port\",\"nightshift-record-v1-random-R1-0000001-standard-6\",\"nightshift-trial-v2-random-R1-0000001\",\"nightshift-trial-v2-port\",\"nightshift-trial-v1-port-weather-rain\",\"nightshift-trial-v1-random-R1-0000001\",\"nightshift-trial-v2-random-R1-0000002\",\"nightshift-maps-v1\",\"nightshift-record-v1-weather-rain-standard-6\",\"nightshift-trial-v1-bay\",\"nightshift-record-v1-weather-auto-standard-6\",\"nightshift-cup-v1-3\",\"nightshift-career-v1\",\"nightshift-trial-v2-port-weather-rain\",\"nightshift-trial-v2-bay\",\"nightshift-trial-v1-random-R1-0000002\",\"nightshift-record-v1-bay-standard-7\"]",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 本机与云端摘要计数含 v2",
+      "ok": true,
+      "detail": "{\"local\":{\"lv\":\"LV.11\",\"races\":\"40\",\"wins\":\"15\",\"credits\":\"12345\",\"garage\":\"1 件外观\",\"records\":\"4\",\"trials\":\"10\",\"maps\":\"0 张收藏\",\"unreadable\":0},\"cloud\":{\"lv\":\"LV.11\",\"races\":\"40\",\"wins\":\"15\",\"credits\":\"12345\",\"garage\":\"1 件外观\",\"records\":\"4\",\"trials\":\"10\",\"maps\":\"0 张收藏\",\"unreadable\":0}}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 完整差异比较识别 v2",
+      "ok": true,
+      "detail": "{\"same\":true,\"diff\":[\"nightshift-trial-v2-port\"]}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 已有 v1/v2 键恢复且不覆盖身份",
+      "ok": true,
+      "detail": "{\"n\":17,\"same1\":true,\"same2\":true,\"identity\":false}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 淘汰仅清目标图 v1/v2 纪录",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 收藏/其他图/杯赛保留",
+      "ok": true,
+      "detail": "{\"boundary\":true,\"otherV1\":true,\"otherV2\":true,\"fav\":true,\"cup\":true}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 撤销限制已复现（非完整回滚通过）",
+      "ok": true,
+      "detail": "{\"afterRestore\":\"new-after-backup\",\"afterUndo\":\"new-after-backup\",\"completeRollback\":false,\"diff\":[\"nightshift-trial-v2-bay-weather-storm\"]}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "横屏776x402/登录 预置新旧键均写入",
+      "ok": true,
+      "detail": "{\"port\":2028,\"bay\":1998,\"random\":2262} keys=10",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 首页固定 v1 影子",
+      "ok": true,
+      "detail": "{\"key\":\"nightshift-trial-v1-port\",\"time\":11.1,\"valid\":true}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 v2 影子未混入首页",
+      "ok": true,
+      "detail": "time=11.1",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 旧存档杯赛与生涯可读",
+      "ok": true,
+      "detail": "{\"cup\":true,\"credits\":12345}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 PB 读取 v1 纪录",
+      "ok": true,
+      "detail": "{\"pb\":61000,\"lap\":29500}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 天气切换读取 v1 雨战影子",
+      "ok": true,
+      "detail": "{\"climate\":\"rain\",\"key\":\"nightshift-trial-v1-port-weather-rain\",\"time\":33.3,\"clear\":11.1}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 天气切换不读 v2 雨战",
+      "ok": true,
+      "detail": "time=33.3",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 雨战 PB 来自 v1 纪录",
+      "ok": true,
+      "detail": "{\"pb\":63000,\"lap\":30500}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 普通计时进入保持 v1",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":1,\"key\":\"nightshift-trial-v1-port-weather-rain\",\"time\":33.3}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 普通计时重开仍用 v1",
+      "ok": true,
+      "detail": "{\"rule\":1,\"key\":\"nightshift-trial-v1-port-weather-rain\",\"time\":33.3}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 退出计时回首页读 v1",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"key\":\"nightshift-trial-v1-port-weather-rain\",\"time\":33.3}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 地图切换读取 v1 海湾影子",
+      "ok": true,
+      "detail": "{\"id\":\"bay\",\"time\":55.5,\"valid\":true}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 海湾不读 v2 影子",
+      "ok": true,
+      "detail": "time=55.5",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 返回夜港恢复 v1 雨战影子",
+      "ok": true,
+      "detail": "{\"id\":\"port\",\"time\":33.3}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 随机地图按码取各自 v1 影子",
+      "ok": true,
+      "detail": "{\"one\":77.7,\"two\":99.9,\"valid\":[true,true]}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 随机地图不读 v2 影子",
+      "ok": true,
+      "detail": "{\"one\":77.7,\"two\":99.9}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 每日挑战进入固定 v1",
+      "ok": true,
+      "detail": "{\"daily\":true,\"rule\":1,\"key\":\"nightshift-trial-v1-random-R1-0000001\",\"time\":77.7}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 每日挑战不读 v2 影子",
+      "ok": true,
+      "detail": "time=77.7",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 每日挑战退出恢复普通 v1",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"daily\":false,\"key\":\"nightshift-trial-v1-random-R1-0000001\",\"time\":77.7}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 模拟 SDK 未见成绩提交",
+      "ok": true,
+      "detail": "[\"resolve_session\",\"current_challenge\",\"my_rank\",\"claim_entry\"]",
+      "evidence": "模拟SDK"
+    },
+    {
+      "item": "横屏776x402/登录 云快照收集 v1+v2 且排除身份键",
+      "ok": true,
+      "detail": "[\"nightshift-trial-v1-port\",\"nightshift-record-v1-random-R1-0000001-standard-6\",\"nightshift-trial-v2-random-R1-0000001\",\"nightshift-trial-v2-port\",\"nightshift-trial-v1-port-weather-rain\",\"nightshift-trial-v1-random-R1-0000001\",\"nightshift-trial-v2-random-R1-0000002\",\"nightshift-maps-v1\",\"nightshift-record-v1-weather-rain-standard-6\",\"nightshift-trial-v1-bay\",\"nightshift-record-v1-weather-auto-standard-6\",\"nightshift-cup-v1-3\",\"nightshift-career-v1\",\"nightshift-trial-v2-port-weather-rain\",\"nightshift-trial-v2-bay\",\"nightshift-trial-v1-random-R1-0000002\",\"nightshift-record-v1-bay-standard-7\"]",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 本机与云端摘要计数含 v2",
+      "ok": true,
+      "detail": "{\"local\":{\"lv\":\"LV.11\",\"races\":\"40\",\"wins\":\"15\",\"credits\":\"12345\",\"garage\":\"1 件外观\",\"records\":\"4\",\"trials\":\"10\",\"maps\":\"0 张收藏\",\"unreadable\":0},\"cloud\":{\"lv\":\"LV.11\",\"races\":\"40\",\"wins\":\"15\",\"credits\":\"12345\",\"garage\":\"1 件外观\",\"records\":\"4\",\"trials\":\"10\",\"maps\":\"0 张收藏\",\"unreadable\":0}}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 完整差异比较识别 v2",
+      "ok": true,
+      "detail": "{\"same\":true,\"diff\":[\"nightshift-trial-v2-port\"]}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 已有 v1/v2 键恢复且不覆盖身份",
+      "ok": true,
+      "detail": "{\"n\":17,\"same1\":true,\"same2\":true,\"identity\":true}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 淘汰仅清目标图 v1/v2 纪录",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 收藏/其他图/杯赛保留",
+      "ok": true,
+      "detail": "{\"boundary\":true,\"otherV1\":true,\"otherV2\":true,\"fav\":true,\"cup\":true}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 撤销限制已复现（非完整回滚通过）",
+      "ok": true,
+      "detail": "{\"afterRestore\":\"new-after-backup\",\"afterUndo\":\"new-after-backup\",\"completeRollback\":false,\"diff\":[\"nightshift-trial-v2-bay-weather-storm\"]}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "PC1280x800/未登录 预置新旧键均写入",
+      "ok": true,
+      "detail": "{\"port\":2028,\"bay\":1998,\"random\":2262} keys=10",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 首页固定 v1 影子",
+      "ok": true,
+      "detail": "{\"key\":\"nightshift-trial-v1-port\",\"time\":11.1,\"valid\":true}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 v2 影子未混入首页",
+      "ok": true,
+      "detail": "time=11.1",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 旧存档杯赛与生涯可读",
+      "ok": true,
+      "detail": "{\"cup\":true,\"credits\":12345}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 PB 读取 v1 纪录",
+      "ok": true,
+      "detail": "{\"pb\":61000,\"lap\":29500}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 天气切换读取 v1 雨战影子",
+      "ok": true,
+      "detail": "{\"climate\":\"rain\",\"key\":\"nightshift-trial-v1-port-weather-rain\",\"time\":33.3,\"clear\":11.1}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 天气切换不读 v2 雨战",
+      "ok": true,
+      "detail": "time=33.3",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 雨战 PB 来自 v1 纪录",
+      "ok": true,
+      "detail": "{\"pb\":63000,\"lap\":30500}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 普通计时进入保持 v1",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":1,\"key\":\"nightshift-trial-v1-port-weather-rain\",\"time\":33.3}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 普通计时重开仍用 v1",
+      "ok": true,
+      "detail": "{\"rule\":1,\"key\":\"nightshift-trial-v1-port-weather-rain\",\"time\":33.3}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 退出计时回首页读 v1",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"key\":\"nightshift-trial-v1-port-weather-rain\",\"time\":33.3}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 地图切换读取 v1 海湾影子",
+      "ok": true,
+      "detail": "{\"id\":\"bay\",\"time\":55.5,\"valid\":true}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 海湾不读 v2 影子",
+      "ok": true,
+      "detail": "time=55.5",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 返回夜港恢复 v1 雨战影子",
+      "ok": true,
+      "detail": "{\"id\":\"port\",\"time\":33.3}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 随机地图按码取各自 v1 影子",
+      "ok": true,
+      "detail": "{\"one\":77.7,\"two\":99.9,\"valid\":[true,true]}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 随机地图不读 v2 影子",
+      "ok": true,
+      "detail": "{\"one\":77.7,\"two\":99.9}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 每日挑战进入固定 v1",
+      "ok": true,
+      "detail": "{\"daily\":true,\"rule\":1,\"key\":\"nightshift-trial-v1-random-R1-0000001\",\"time\":77.7}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 每日挑战不读 v2 影子",
+      "ok": true,
+      "detail": "time=77.7",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 每日挑战退出恢复普通 v1",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"daily\":false,\"key\":\"nightshift-trial-v1-random-R1-0000001\",\"time\":77.7}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 模拟 SDK 未见成绩提交",
+      "ok": true,
+      "detail": "[\"current_challenge\",\"my_rank\",\"claim_entry\"]",
+      "evidence": "模拟SDK"
+    },
+    {
+      "item": "PC1280x800/未登录 云快照收集 v1+v2 且排除身份键",
+      "ok": true,
+      "detail": "[\"nightshift-trial-v1-port\",\"nightshift-record-v1-random-R1-0000001-standard-6\",\"nightshift-trial-v2-random-R1-0000001\",\"nightshift-trial-v2-port\",\"nightshift-trial-v1-port-weather-rain\",\"nightshift-trial-v1-random-R1-0000001\",\"nightshift-trial-v2-random-R1-0000002\",\"nightshift-maps-v1\",\"nightshift-record-v1-weather-rain-standard-6\",\"nightshift-trial-v1-bay\",\"nightshift-record-v1-weather-auto-standard-6\",\"nightshift-cup-v1-3\",\"nightshift-career-v1\",\"nightshift-trial-v2-port-weather-rain\",\"nightshift-trial-v2-bay\",\"nightshift-trial-v1-random-R1-0000002\",\"nightshift-record-v1-bay-standard-7\"]",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 本机与云端摘要计数含 v2",
+      "ok": true,
+      "detail": "{\"local\":{\"lv\":\"LV.11\",\"races\":\"40\",\"wins\":\"15\",\"credits\":\"12345\",\"garage\":\"1 件外观\",\"records\":\"4\",\"trials\":\"10\",\"maps\":\"0 张收藏\",\"unreadable\":0},\"cloud\":{\"lv\":\"LV.11\",\"races\":\"40\",\"wins\":\"15\",\"credits\":\"12345\",\"garage\":\"1 件外观\",\"records\":\"4\",\"trials\":\"10\",\"maps\":\"0 张收藏\",\"unreadable\":0}}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 完整差异比较识别 v2",
+      "ok": true,
+      "detail": "{\"same\":true,\"diff\":[\"nightshift-trial-v2-port\"]}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 已有 v1/v2 键恢复且不覆盖身份",
+      "ok": true,
+      "detail": "{\"n\":17,\"same1\":true,\"same2\":true,\"identity\":false}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 淘汰仅清目标图 v1/v2 纪录",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 收藏/其他图/杯赛保留",
+      "ok": true,
+      "detail": "{\"boundary\":true,\"otherV1\":true,\"otherV2\":true,\"fav\":true,\"cup\":true}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 撤销限制已复现（非完整回滚通过）",
+      "ok": true,
+      "detail": "{\"afterRestore\":\"new-after-backup\",\"afterUndo\":\"new-after-backup\",\"completeRollback\":false,\"diff\":[\"nightshift-trial-v2-bay-weather-storm\"]}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "PC1280x800/登录 预置新旧键均写入",
+      "ok": true,
+      "detail": "{\"port\":2028,\"bay\":1998,\"random\":2262} keys=10",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 首页固定 v1 影子",
+      "ok": true,
+      "detail": "{\"key\":\"nightshift-trial-v1-port\",\"time\":11.1,\"valid\":true}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 v2 影子未混入首页",
+      "ok": true,
+      "detail": "time=11.1",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 旧存档杯赛与生涯可读",
+      "ok": true,
+      "detail": "{\"cup\":true,\"credits\":12345}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 PB 读取 v1 纪录",
+      "ok": true,
+      "detail": "{\"pb\":61000,\"lap\":29500}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 天气切换读取 v1 雨战影子",
+      "ok": true,
+      "detail": "{\"climate\":\"rain\",\"key\":\"nightshift-trial-v1-port-weather-rain\",\"time\":33.3,\"clear\":11.1}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 天气切换不读 v2 雨战",
+      "ok": true,
+      "detail": "time=33.3",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 雨战 PB 来自 v1 纪录",
+      "ok": true,
+      "detail": "{\"pb\":63000,\"lap\":30500}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 普通计时进入保持 v1",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":1,\"key\":\"nightshift-trial-v1-port-weather-rain\",\"time\":33.3}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 普通计时重开仍用 v1",
+      "ok": true,
+      "detail": "{\"rule\":1,\"key\":\"nightshift-trial-v1-port-weather-rain\",\"time\":33.3}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 退出计时回首页读 v1",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"key\":\"nightshift-trial-v1-port-weather-rain\",\"time\":33.3}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 地图切换读取 v1 海湾影子",
+      "ok": true,
+      "detail": "{\"id\":\"bay\",\"time\":55.5,\"valid\":true}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 海湾不读 v2 影子",
+      "ok": true,
+      "detail": "time=55.5",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 返回夜港恢复 v1 雨战影子",
+      "ok": true,
+      "detail": "{\"id\":\"port\",\"time\":33.3}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 随机地图按码取各自 v1 影子",
+      "ok": true,
+      "detail": "{\"one\":77.7,\"two\":99.9,\"valid\":[true,true]}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 随机地图不读 v2 影子",
+      "ok": true,
+      "detail": "{\"one\":77.7,\"two\":99.9}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 每日挑战进入固定 v1",
+      "ok": true,
+      "detail": "{\"daily\":true,\"rule\":1,\"key\":\"nightshift-trial-v1-random-R1-0000001\",\"time\":77.7}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 每日挑战不读 v2 影子",
+      "ok": true,
+      "detail": "time=77.7",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 每日挑战退出恢复普通 v1",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"daily\":false,\"key\":\"nightshift-trial-v1-random-R1-0000001\",\"time\":77.7}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 模拟 SDK 未见成绩提交",
+      "ok": true,
+      "detail": "[\"resolve_session\",\"current_challenge\",\"my_rank\",\"claim_entry\"]",
+      "evidence": "模拟SDK"
+    },
+    {
+      "item": "PC1280x800/登录 云快照收集 v1+v2 且排除身份键",
+      "ok": true,
+      "detail": "[\"nightshift-trial-v1-port\",\"nightshift-record-v1-random-R1-0000001-standard-6\",\"nightshift-trial-v2-random-R1-0000001\",\"nightshift-trial-v2-port\",\"nightshift-trial-v1-port-weather-rain\",\"nightshift-trial-v1-random-R1-0000001\",\"nightshift-trial-v2-random-R1-0000002\",\"nightshift-maps-v1\",\"nightshift-record-v1-weather-rain-standard-6\",\"nightshift-trial-v1-bay\",\"nightshift-record-v1-weather-auto-standard-6\",\"nightshift-cup-v1-3\",\"nightshift-career-v1\",\"nightshift-trial-v2-port-weather-rain\",\"nightshift-trial-v2-bay\",\"nightshift-trial-v1-random-R1-0000002\",\"nightshift-record-v1-bay-standard-7\"]",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 本机与云端摘要计数含 v2",
+      "ok": true,
+      "detail": "{\"local\":{\"lv\":\"LV.11\",\"races\":\"40\",\"wins\":\"15\",\"credits\":\"12345\",\"garage\":\"1 件外观\",\"records\":\"4\",\"trials\":\"10\",\"maps\":\"0 张收藏\",\"unreadable\":0},\"cloud\":{\"lv\":\"LV.11\",\"races\":\"40\",\"wins\":\"15\",\"credits\":\"12345\",\"garage\":\"1 件外观\",\"records\":\"4\",\"trials\":\"10\",\"maps\":\"0 张收藏\",\"unreadable\":0}}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 完整差异比较识别 v2",
+      "ok": true,
+      "detail": "{\"same\":true,\"diff\":[\"nightshift-trial-v2-port\"]}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 已有 v1/v2 键恢复且不覆盖身份",
+      "ok": true,
+      "detail": "{\"n\":17,\"same1\":true,\"same2\":true,\"identity\":true}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 淘汰仅清目标图 v1/v2 纪录",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 收藏/其他图/杯赛保留",
+      "ok": true,
+      "detail": "{\"boundary\":true,\"otherV1\":true,\"otherV2\":true,\"fav\":true,\"cup\":true}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 撤销限制已复现（非完整回滚通过）",
+      "ok": true,
+      "detail": "{\"afterRestore\":\"new-after-backup\",\"afterUndo\":\"new-after-backup\",\"completeRollback\":false,\"diff\":[\"nightshift-trial-v2-bay-weather-storm\"]}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    }
+  ]
+}
