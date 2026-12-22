@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "at": "2026-12-22T16:29:00+08:00",
+    "phase": "首轮脚本试跑（--one，竖屏402x776/未登录）",
+    "kind": "测试夹具失败，不是产品缺陷",
+    "environment": "离线 game.invalid + 模拟 SDK + 合成存档；桌面 Chrome 模拟视口"
+  },
+  "summary": { "completed": false, "pass": 10, "fail": 1, "fatal": true },
+  "failure": {
+    "item": "HUD 显示存活人数与淘汰轮",
+    "error": "page.evaluate: TypeError: Cannot read properties of undefined (reading 'p')",
+    "stack": "at exhaust (game.invalid:4319:21)\n at telemetry (game.invalid:4490:2)\n at Object.hud (game.invalid:5755:37)\n at verifyMain (tests/b1-elimination-browser.cjs:323:28)",
+    "cause": "测试夹具直接调用 telemetry()，但 boot 替换移除了 requestAnimationFrame(loop)，相机 eye 未初始化；exhaust() 读取 eye.p 失败。",
+    "fix": "在 hud() 捕获前先调用产品 camera()，不改动产品代码和断言。"
+  },
+  "passedBeforeFailure": [
+    "合成账号与旧档就绪",
+    "首页原有入口与更多赛制入口存在可达",
+    "经典计时入口默认折叠但保留",
+    "赛制预览说明地图时长胜负与重试",
+    "二级面板可滚动且操作按钮可达",
+    "面板滚动后开始按钮仍可点击",
+    "关闭按钮关闭二级面板",
+    "Escape 可关闭二级面板",
+    "真实入口开始淘汰赛并六车发车",
+    "淘汰赛不进入计时、每日或杯赛"
+  ],
+  "note": "首轮失败证据保留；修正夹具后从完整矩阵重新执行。"
+}

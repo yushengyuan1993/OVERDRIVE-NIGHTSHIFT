@@ -1,0 +1,295 @@
+{
+  "meta": {
+    "at": "2026-12-22T09:48:02.052Z",
+    "node": "v22.23.4",
+    "chrome": "Google Chrome 159.0.8154.113",
+    "htmlSha256": "c04211e99ba90d78d5a24d4ebea6eceb1f4012c065e175b7cd381c4462d263c8",
+    "mode": "离线 game.invalid + 内存桩模拟 SDK + 合成存档；桌面 Chrome 模拟视口，非实体手机；未验证微信内置浏览器",
+    "environment": "竖屏402x776触控 / 横屏776x402触控 / PC1280x800PC × 登录/未登录；账号 10007 为合成账号",
+    "evidencePolicy": "真实入口/按钮=Playwright 点击；CDP 触点与键盘=浏览器输入事件；注入探针=在浏览器内布置边界和读取真实函数状态；画布文本/绘制计数=包装产品真实绘制函数；非实体手机实测；玩家主观体验未执行",
+    "noRealCloud": true
+  },
+  "summary": {
+    "total": 46,
+    "pass": 44,
+    "fail": 2
+  },
+  "results": [
+    {
+      "item": "竖屏402x776/未登录 合成账号与旧档就绪",
+      "ok": true,
+      "detail": "{\"loggedIn\":false,\"course\":\"port\"}",
+      "evidence": "合成上下文"
+    },
+    {
+      "item": "竖屏402x776/未登录 首页原有入口与更多赛制入口存在可达",
+      "ok": true,
+      "detail": "{\"standard\":{\"visible\":true,\"reachable\":true,\"font\":\"14px\"},\"sprint\":{\"visible\":true,\"reachable\":true,\"font\":\"14px\"},\"cupButton\":{\"visible\":true,\"reachable\":true,\"font\":\"14px\"},\"trial\":{\"visible\":true,\"reachable\":true,\"font\":\"16px\"},\"dailyButton\":{\"visible\":true,\"reachable\":true,\"font\":\"11px\"},\"moreModes\":{\"visible\":true,\"reachable\":true,\"font\":\"14px\"}}",
+      "evidence": "DOM 几何"
+    },
+    {
+      "item": "竖屏402x776/未登录 经典计时入口默认折叠但可展开操作",
+      "ok": true,
+      "detail": "{\"expanded\":\"true\",\"panelDisplay\":\"none\",\"text\":\"经典规则计时\",\"reachable\":true}",
+      "evidence": "DOM 几何+真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 赛制面板标题与关闭按钮布局不重叠",
+      "ok": false,
+      "detail": "{\"title\":{\"x\":43.0625,\"y\":277.125,\"w\":92,\"h\":34.5},\"close\":{\"x\":314.921875,\"y\":272.375,\"w\":44,\"h\":44},\"overlap\":false,\"titleText\":\"更多赛制\"}",
+      "evidence": "DOM 几何+截图"
+    },
+    {
+      "item": "竖屏402x776/未登录 赛制面板标题单行且关闭按钮为右上角 44px 图标",
+      "ok": false,
+      "detail": "{\"title\":{\"x\":43.0625,\"y\":277.125,\"w\":92,\"h\":34.5},\"close\":{\"x\":314.921875,\"y\":272.375,\"w\":44,\"h\":44},\"titleText\":\"更多赛制\"}",
+      "evidence": "DOM 几何"
+    },
+    {
+      "item": "竖屏402x776/未登录 赛制预览说明地图时长胜负与重试",
+      "ok": true,
+      "detail": " 更多赛制× 末位淘汰赛 夜港高架 · 约 2–3 分钟每圈淘汰最后一位车手，坚持到最后获胜。出局后可以重试。 开始淘汰赛 ",
+      "evidence": "真实页面文本"
+    },
+    {
+      "item": "竖屏402x776/未登录 二级面板可滚动且操作按钮可达",
+      "ok": true,
+      "detail": "{\"overflow\":\"auto\",\"scroll\":[287,287],\"start\":true,\"close\":true}",
+      "evidence": "DOM 几何"
+    },
+    {
+      "item": "竖屏402x776/未登录 面板滚动后开始按钮仍可点击",
+      "ok": true,
+      "detail": "{\"x\":43.0625,\"y\":447.625,\"w\":315.859375,\"h\":56}",
+      "evidence": "滚动+命中测试"
+    },
+    {
+      "item": "竖屏402x776/未登录 关闭按钮关闭二级面板",
+      "ok": true,
+      "detail": "已关闭",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 Escape 可关闭二级面板",
+      "ok": true,
+      "detail": "已关闭",
+      "evidence": "真实键盘"
+    },
+    {
+      "item": "竖屏402x776/未登录 真实入口开始淘汰赛并六车发车",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"alive\":6,\"round\":1,\"laps\":5,\"ids\":[0,1,2,3,4,5]}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 淘汰赛不进入计时、每日或杯赛",
+      "ok": true,
+      "detail": "{\"trial\":false,\"daily\":false,\"cup\":false,\"rule\":1}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 HUD 显示存活人数与淘汰轮",
+      "ok": true,
+      "detail": "[\"/ 6\",\"存活 6 · 淘汰轮\",\"1 / 5\",\"KM/H\"]",
+      "evidence": "画布文本捕获"
+    },
+    {
+      "item": "竖屏402x776/未登录 末位危险提示可读",
+      "ok": true,
+      "detail": "{\"msg\":\"危险 · 当前末位\",\"notice\":\"危险 · 当前末位\",\"danger\":true,\"rank\":6,\"alive\":6,\"events\":[]}",
+      "evidence": "注入探针布置末位状态"
+    },
+    {
+      "item": "竖屏402x776/未登录 过线前暂停保持六车且显示当前赛制",
+      "ok": true,
+      "detail": "{\"phase\":\"paused\",\"alive\":6,\"caption\":\"夜港高架 · 晴朗 · 末位淘汰赛\",\"stats\":[\"当前排名6 / 6\",\"已行驶2.00 km\",\"比赛用时00:00.000\"]}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 首轮淘汰后存活数变为五并发出反馈",
+      "ok": true,
+      "detail": "{\"alive\":5,\"round\":2,\"msg\":\"剩余 5 位车手\",\"eliminated\":[5]}",
+      "evidence": "注入探针布置过线"
+    },
+    {
+      "item": "竖屏402x776/未登录 淘汰后 HUD 存活数更新",
+      "ok": true,
+      "detail": "[\"/ 5\",\"存活 5 · 淘汰轮\",\"2 / 5\",\"KM/H\"]",
+      "evidence": "画布文本捕获"
+    },
+    {
+      "item": "竖屏402x776/未登录 暂停重开恢复六车且保留淘汰赛",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"alive\":6,\"ids\":[0,1,2,3,4,5]}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 切后台释放触点并暂停",
+      "ok": true,
+      "detail": "{\"heldBefore\":[2],\"phase\":\"paused\",\"heldAfter\":[]}",
+      "evidence": "CDP 触点+合成可见性事件"
+    },
+    {
+      "item": "竖屏402x776/未登录 方向变化不改变淘汰赛状态且无残留输入",
+      "ok": true,
+      "detail": "{\"before\":[\"count\",6],\"rotated\":[\"paused\",6],\"restored\":[\"count\",6,0]}",
+      "evidence": "视口变化+真实 resize"
+    },
+    {
+      "item": "竖屏402x776/未登录 同帧过线按插值与稳定 ID 排序",
+      "ok": true,
+      "detail": "{\"loser\":5,\"time\":0.5,\"count\":1,\"afterRepeat\":1,\"stable\":true}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 出局车不影响名次、碰撞、尾流、超车与音效",
+      "ok": true,
+      "detail": "{\"rankIgnored\":1,\"collisionIgnored\":true,\"wakeIgnored\":true,\"passIgnored\":true,\"audioIgnored\":true,\"model5\":5,\"drawnEliminated\":0,\"draws\":2,\"aiDots\":8,\"heroDots\":2,\"audioSamples\":16}",
+      "evidence": "注入探针布置淘汰车贴身"
+    },
+    {
+      "item": "竖屏402x776/未登录 出局车不绘制于比赛画面和小地图",
+      "ok": true,
+      "detail": "{\"drawn\":0,\"totalDraws\":2,\"aiDots\":8,\"heroDots\":2,\"model5\":5}",
+      "evidence": "注入探针画布调用捕获"
+    },
+    {
+      "item": "竖屏402x776/未登录 五轮决胜存活数 6→5→4→3→2→1",
+      "ok": true,
+      "detail": "{\"counts\":[6,5,4,3,2,1],\"ids\":[0,1,2,3,4,5]}",
+      "evidence": "注入探针布置真实物理过线"
+    },
+    {
+      "item": "竖屏402x776/未登录 全程领先夺冠名次与结算",
+      "ok": true,
+      "detail": "{\"result\":{\"position\":1,\"reason\":\"win\",\"won\":true,\"time\":0.035202226936094434,\"distance\":10140},\"text\":\"获胜 · 第 1 名\",\"stats\":[\"本局用时00:00.035\",\"已行驶10.14 km\",\"说明本局不计生涯奖励\"]}",
+      "evidence": "注入探针+真实结算面板"
+    },
+    {
+      "item": "竖屏402x776/未登录 玩家首轮出局显示第六名",
+      "ok": true,
+      "detail": "{\"result\":{\"position\":6,\"reason\":\"eliminated\",\"won\":false,\"time\":0.0018828949606727683,\"distance\":2018.1517595545745},\"text\":\"已淘汰 · 第 6 名\"}",
+      "evidence": "注入探针+真实结算面板"
+    },
+    {
+      "item": "竖屏402x776/未登录 决赛出局显示第二名",
+      "ok": true,
+      "detail": "{\"counts\":[6,5,4,3,2,1],\"result\":{\"position\":2,\"reason\":\"eliminated\",\"won\":false,\"time\":0.03520195526420283,\"distance\":10130.150609126196},\"text\":\"已淘汰 · 第 2 名\"}",
+      "evidence": "注入探针+真实结算面板"
+    },
+    {
+      "item": "竖屏402x776/未登录 返回首页清除淘汰赛状态",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"mode\":\"race\",\"alive\":null,\"course\":\"port\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 淘汰赛后普通竞速恢复六车全程",
+      "ok": true,
+      "detail": "{\"mode\":\"race\",\"hud\":[\"/ 6\",\"1 / 6\",\"KM/H\"]}",
+      "evidence": "真实按钮+画布文本"
+    },
+    {
+      "item": "竖屏402x776/未登录 淘汰赛未污染既有纪录、影子、杯赛、生涯、云存档与身份数据",
+      "ok": true,
+      "detail": "{\"before\":19401,\"after\":19401,\"equal\":true}",
+      "evidence": "本地存储全量快照"
+    },
+    {
+      "item": "竖屏402x776/未登录 模拟 SDK 未见写类或每日成绩请求",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "模拟SDK"
+    },
+    {
+      "item": "竖屏402x776/未登录 无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "竖屏402x776/未登录 CDP 真实触点命中关闭按钮并关闭面板",
+      "ok": true,
+      "detail": "{\"point\":{\"x\":336.921875,\"y\":294.375}}",
+      "evidence": "CDP 真实触点"
+    },
+    {
+      "item": "竖屏402x776/未登录 CDP 真实触点命中开始按钮并进入淘汰赛",
+      "ok": true,
+      "detail": "{\"point\":{\"x\":200.9921875,\"y\":475.625},\"phase\":\"count\",\"mode\":\"elimination\",\"alive\":6}",
+      "evidence": "CDP 真实触点"
+    },
+    {
+      "item": "竖屏402x776/未登录 触控复核无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "竖屏402x776/未登录 普通竞速入口保持六车标准赛",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"mode\":\"race\",\"cars\":6}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 普通竞速仍写 v1 纪录并增加生涯场次",
+      "ok": true,
+      "detail": "{\"pb\":171.59251318201532,\"time\":171.59251318201532,\"key\":\"nightshift-record-v1-weather-auto-standard-6\",\"races\":41}",
+      "evidence": "真实入口+注入探针完赛"
+    },
+    {
+      "item": "竖屏402x776/未登录 短局入口与赛程隔离保持",
+      "ok": true,
+      "detail": "{\"sprint\":true,\"key\":\"nightshift-record-v1-weather-auto\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 锦标赛入口读取旧赛季且不进入淘汰赛",
+      "ok": true,
+      "detail": "{\"cup\":true,\"mode\":\"race\",\"phase\":\"count\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 首页单圈计时仍为 v2",
+      "ok": true,
+      "detail": "{\"trial\":true,\"rule\":2,\"best\":null}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 更多工具经典计时仍为 v1",
+      "ok": true,
+      "detail": "{\"trial\":true,\"rule\":1,\"best\":null}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 每日挑战仍固定 v1 且不进入淘汰赛",
+      "ok": true,
+      "detail": "{\"rule\":1,\"key\":\"nightshift-trial-v1-random-R1-0000001\",\"daily\":true,\"mode\":\"race\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 每日成绩回调完整且不写 v2 计时",
+      "ok": true,
+      "detail": "{\"timeMs\":31485,\"samples\":755}",
+      "evidence": "真实按钮+回调探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 既有玩法仅产生预期存档变化且身份保持不变",
+      "ok": true,
+      "detail": "{\"races\":41,\"rounds\":1,\"guest\":\"B1-TOURIST-00000001\",\"v1\":null,\"v2\":null}",
+      "evidence": "本地存储快照"
+    },
+    {
+      "item": "竖屏402x776/未登录 既有功能未触发云覆盖写入或账号写请求",
+      "ok": true,
+      "detail": "[\"current_challenge\",\"my_rank\",\"claim_entry\",\"submit_result\"]",
+      "evidence": "模拟SDK"
+    },
+    {
+      "item": "竖屏402x776/未登录 既有功能回归无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    }
+  ]
+}

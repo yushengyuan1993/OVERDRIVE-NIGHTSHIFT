@@ -115,7 +115,7 @@ dialog h3{font-size:16px;color:var(--cyan);margin-bottom:5px}
 dialog p{font-size:15px;color:#d0dded;line-height:1.65;margin:0 0 18px}
 dialog button{width:100%;margin-top:10px;min-height:48px}
 /* 短屏（含竖屏）通用：dialog 内容超高时自身可滚动，底部关闭/操作入口固定可达 */
-#account,#daily,#acConfirm,#career,#series,#routes,#mixer{overflow-y:auto;overscroll-behavior:contain}
+#account,#daily,#acConfirm,#career,#series,#routes,#mixer,#modes{overflow-y:auto;overscroll-behavior:contain}
 /* 生涯列表在短屏（含竖屏）可滚动，避免成就/收藏项被裁切 */
 #careerList{max-height:56cqh;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain}
 #account[open],#acConfirm[open]{display:flex;flex-direction:column}
@@ -410,6 +410,7 @@ dialog button{width:100%;margin-top:10px;min-height:48px}
 .careerHead{display:flex;align-items:center;justify-content:space-between}
 .careerHead h2{margin:0;font-size:23px}
 #careerClose{width:44px;font-size:23px}
+#modes #modesClose{flex:0 0 44px;width:44px;height:44px;min-height:44px;margin:0;font-size:23px}
 .licence{margin:12px 0 15px;border:1px solid #78e9f869;border-radius:10px;overflow:hidden;background:linear-gradient(125deg,#133556,#172056a8),repeating-linear-gradient(120deg,transparent 0 9px,#61d9ff19 9px 13px)}
 .licence>div{display:flex;justify-content:space-between;align-items:center;padding:13px 15px}
 #driverLevel{font:italic 950 25px Arial;color:var(--lime)}
@@ -787,6 +788,7 @@ dialog:not(.award){max-width:calc(100cqw - 2 * max(6px,var(--left),var(--right))
           <button id="standard" aria-pressed="true">标准赛<small>2–3 分钟</small></button>
           <button id="sprint" aria-pressed="false">短局<small>约 1 分钟</small></button>
           <button id="cupButton" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v5c0 5-3 8-6 8s-6-3-6-8zM6 5H2c0 5 2 7 5 7m11-7h4c0 5-2 7-5 7m5 9H7m5-5v5"/></svg>锦标赛</button>
+          <button id="moreModes" aria-haspopup="dialog">更多<small>赛制</small></button>
         </div>
         <button class="primary" id="start">开始比赛<svg viewBox="0 0 32 32"><path d="m6 8 8 8-8 8m10-16 8 8-8 8"/></svg></button>
         <button class="secondary" id="trial" title="单人跑一圈，挑战自己的最佳影子">
@@ -879,6 +881,12 @@ dialog:not(.award){max-width:calc(100cqw - 2 * max(6px,var(--left),var(--right))
     </div>
   </section>
   <button id="skipFinish" hidden>点按跳过</button>
+  <dialog id="modes" aria-labelledby="modesTitle">
+    <div class="careerHead"><h2 id="modesTitle">更多赛制</h2><button id="modesClose" class="icon" aria-label="关闭赛制选择">×</button></div>
+    <h3>末位淘汰赛</h3>
+    <p>夜港高架 · 约 2–3 分钟<br>每圈淘汰最后一位车手，坚持到最后获胜。出局后可以重试。</p>
+    <button id="eliminationStart" class="primary">开始淘汰赛</button>
+  </dialog>
   <dialog id="career" aria-labelledby="careerTitle">
     <div class="careerHead"><h2 id="careerTitle">车手生涯</h2><button id="careerClose" class="icon" aria-label="关闭生涯">×</button></div>
     <div class="licence">
@@ -1304,7 +1312,7 @@ const synth=(()=>{
     // 最近的对手复用一个振荡器，距离和相对速度分别控制声像与多普勒变化。
     let rival,nearest=28;
     for(const car of cars){
-      if(!car.id||car.finish)continue;
+      if(!car.id||car.finish||car.eliminated)continue;
       const gap=abs(car.d-hero.d);
       if(gap<nearest){rival=car;nearest=gap}
     }
@@ -1710,7 +1718,7 @@ function handlingAt(d){
  return clamp(weather.grip*mix(1,grip,clamp((weather.grip-.76)/.24)),.76,1.02);
 }
 let course,courseIndex,theme,track,L,LAPS,pads,path2D,road,rails,buildings,bends;
-let sprint=false,cup=null,difficulty=1;
+let sprint=false,cup=null,difficulty=1,elimination=null;
 const levels=['休闲','专业','极限'];
 // 计时赛始终沿用原规则。锦标赛报名时固定难度，旧赛季按专业级继续。
 const raceLevel=()=>trial?1:cup?cup.level??1:difficulty;
@@ -2080,7 +2088,7 @@ function rewardDrift(tier,linked=false,perfectExit=false){
 }
 function checkPasses(){
  for(const rival of cars){
-   if(!rival.id)continue;
+   if(!rival.id||rival.eliminated)continue;
    const gap=rival.d-hero.d,side=abs(rival.x-hero.x);
    // 必须从后方超过，碰撞挤过不计。每圈每位对手最多奖励一次。
    if(rival.gap>0&&gap<=0&&!hero.cool&&!rival.cool&&!rival.finish&&rival.passed!==lapTimes.length){
@@ -2132,13 +2140,17 @@ function trialDelta(){
  return (hero.finish||elapsed)-mix(a[i][0],a[i+1][0],p-i)/1000;
 }
 function say(s,d=1.15){msg=s;msgEnd=elapsed+d;events.push('say')}
-function resetRace(timed=false,rule=TRIAL_RULE_V1){
+function resetRace(timed=false,rule=TRIAL_RULE_V1,mode='race'){
  if(timed&&rule!==TRIAL_RULE_V1&&rule!==TRIAL_RULE_V2)throw new Error('Unsupported trial rule');
  // 日赛版本由服务端限定，任何调用均不能将其切换到 v2。
  activeTrialRule=timed&&!dailyRun?rule:TRIAL_RULE_V1;
+ if(mode!=='race'&&mode!=='elimination')throw new Error('Unsupported race mode');
+ if(mode==='elimination'&&(timed||dailyRun||cup||course.id!=='port'))throw new Error('Invalid elimination mode');
+ elimination=mode==='elimination'?createElimination([0,1,2,3,4,5],L):null;
+ if(elimination)elimination.config={mode:'elimination',course:course.id,rule:'ordinary-current',participants:[0,1,2,3,4,5],distance:L*5};
  steeringPointers.clear();steeringLightsDirty=false;
  finishProgress=-1;
- trial=timed;LAPS=trial?1:raceLaps();
+ trial=timed;LAPS=trial?1:elimination?5:raceLaps();
  trace=trial?[[0,0,0,0]]:[];ghost=null;tapDir=tapLeft=0;
  cars=(trial?colors.slice(0,1):colors).map((_,i)=>({id:i,d:[0,8,13,19,26,31][i],x:[0,-4.5,4,0,-4,4][i],
    v:0,dx:0,steer:0,power:0,cool:0,push:0,pad:-999,finish:0,boost:false,aim:0,slide:0,exitBoost:0}));
@@ -2161,7 +2173,7 @@ function pilot(c,dt){
  // 每种策略先选线再避让。防守车只在后车还没接近时守内线，不横切并排车辆。
  let front=null,back=null;
  for(const o of cars){
-   if(c===o||o.finish)continue;
+   if(c===o||o.finish||o.eliminated)continue;
    if(o.d>c.d&&(!front||o.d<front.d))front=o;
    if(o.d<c.d&&(!back||o.d>back.d))back=o;
  }
@@ -2190,7 +2202,7 @@ function pilot(c,dt){
  }
  // 并排时保持横向间距，前车封住去路时提前收油。
  for(const o of cars){
-   if(o===c||o.finish||abs(c.d-o.d)>8||abs(target-o.x)>3.5)continue;
+   if(o===c||o.finish||o.eliminated||abs(c.d-o.d)>8||abs(target-o.x)>3.5)continue;
    target=o.x+(c.x>o.x?3.5:-3.5);
  }
  c.aim=clamp(target,-7,7);
@@ -2339,7 +2351,7 @@ function human(c,dt){
  const response=handlingAt(c.d);
  drift.angle=mix(drift.angle,drift.dir,dt*(drift.dir?8:6*response));
  const slide=abs(drift.angle);
- const wake=!trial&&cars.some(o=>!o.finish&&o.d-c.d>4&&o.d-c.d<28&&abs(o.x-c.x)<2.7);
+ const wake=!trial&&cars.some(o=>!o.finish&&!o.eliminated&&o.d-c.d>4&&o.d-c.d<28&&abs(o.x-c.x)<2.7);
  slip=mix(slip,wake?1:0,dt*5);
  const overdrive=drive.left>0&&!brake;
  const nitro=!overdrive&&running('nitro')&&!brake&&charge>(c.boost?.002:.14);
@@ -2394,10 +2406,11 @@ function human(c,dt){
  if(holdingBrake&&c.dx*drift.dir<0)c.dx*=max(0,1-dt*6);
 }
 function simulate(dt){
- const last=hero.d,lastX=hero.x;
+ const last=hero.d,lastX=hero.x,moves=[];let eliminatedThisStep=0;
  elapsed+=dt;hit=max(0,hit-dt*2.6);
  updateWeather(dt);
  for(const c of cars){
+   if(c.eliminated)continue;
    c.power=max(0,c.power-dt);c.cool=max(0,c.cool-dt);
    if(c.id)pilot(c,dt);else human(c,dt);
    c.x+=(c.dx+c.push)*dt;c.push*=Math.exp(-7*dt);
@@ -2418,11 +2431,20 @@ function simulate(dt){
        if(!c.id){charge=min(1,charge+.19);events.push('pad');say('加速带  +19%')}
      }
    }
-   if(!c.finish && c.d>=L*LAPS)c.finish=elapsed-dt*(c.d-L*LAPS)/(c.d-was);
+   if(elimination)moves.push({id:c.id,from:was,to:c.d});
+   else if(!c.finish && c.d>=L*LAPS)c.finish=elapsed-dt*(c.d-L*LAPS)/(c.d-was);
+ }
+ if(elimination){
+   const count=elimination.eliminated.length;
+   advanceElimination(elimination,moves,elapsed-dt,dt);
+   for(const row of elimination.eliminated.slice(count))cars.find(c=>c.id===row.id).eliminated=true;
+   eliminatedThisStep=elimination.eliminated.length-count;
+   if(elimination.result)rank=elimination.result.position;
+   else if(elimination.eliminated.length>count)say('剩余 '+elimination.active.size+' 位车手',1);
  }
  for(let i=0;i<cars.length;i++)for(let j=i+1;j<cars.length;j++){
    const a=cars[i],b=cars[j],z=b.d-a.d,x=b.x-a.x;
-   if(a.finish||b.finish||abs(z)>4.1||abs(x)>2.83)continue;
+   if(a.finish||b.finish||a.eliminated||b.eliminated||abs(z)>4.1||abs(x)>2.83)continue;
    const push=(x>0?1:-1)*(2.83-abs(x))*.47;
    a.x=clamp(a.x-push,-8.4,8.4);b.x=clamp(b.x+push,-8.4,8.4);
    if(a.cool<=0&&b.cool<=0){
@@ -2446,18 +2468,61 @@ function simulate(dt){
  drive.peak=max(drive.peak,hero.v);
  if(weather.rain>.35)drive.wetWin=true;
  if(trial)sampleTrial(last,lastX,dt);
- else{
+ else if(!elimination?.result){
    checkPasses();
    const oldRank=rank;
-   rank=1+cars.filter(o=>hero.finish?o.finish&&o.finish<hero.finish:o.d>hero.d).length;
-   if(rank<oldRank){drive.passes+=oldRank-rank;events.push('pass')}
+   rank=1+cars.filter(o=>!o.eliminated&&(hero.finish?o.finish&&o.finish<hero.finish:o.d>hero.d)).length;
+   if(elimination){
+     const danger=rank===elimination.active.size;
+     if(danger&&!elimination.danger)say('危险 · 当前末位',.9);
+     elimination.danger=danger;
+   }
+   if(rank<oldRank&&!eliminatedThisStep){drive.passes+=oldRank-rank;events.push('pass')}
  }
  if(floor(hero.d/L)>floor(last/L)){
    const crossing=elapsed-dt*(hero.d%L)/(hero.d-last);
    lapTimes.push(crossing-lapTimes.reduce((a,x)=>a+x,0));
-   if(!hero.finish){events.push('lap');say(lapTimes.length===LAPS-1?'最后一圈':'第 '+(lapTimes.length+1)+' 圈',1.65)}
+   if(!hero.finish&&!elimination){events.push('lap');say(lapTimes.length===LAPS-1?'最后一圈':'第 '+(lapTimes.length+1)+' 圈',1.65)}
  }
 }
+// B1 淘汰核心独立于界面和渲染；过线事件按时间及稳定车手 ID 排序。
+function createElimination(ids,lapLength){
+ if(!Array.isArray(ids)||ids.length<2||new Set(ids).size!==ids.length||!ids.includes(0)||!(lapLength>0))throw new Error('Invalid elimination configuration');
+ return {active:new Set(ids),crossings:new Map(ids.map(id=>[id,new Map()])),lapLength,round:1,eliminated:[],result:null,lastDecision:0};
+}
+function advanceElimination(state,moves,start,dt){
+ if(state.result)return;
+ const events=[];
+ for(const move of moves){
+   if(!state.active.has(move.id)||!Number.isFinite(move.from)||!Number.isFinite(move.to)||move.to<=move.from)continue;
+   for(let lap=Math.floor(move.from/state.lapLength)+1;lap*state.lapLength<=move.to;lap++){
+     events.push({id:move.id,lap,time:start+dt*(lap*state.lapLength-move.from)/(move.to-move.from)});
+   }
+ }
+ events.sort((a,b)=>a.time-b.time||a.id-b.id||a.lap-b.lap);
+ for(const event of events){
+   if(!state.active.has(event.id))continue;
+   const crossed=state.crossings.get(event.id);
+   if(!crossed.has(event.lap))crossed.set(event.lap,event.time);
+   while(!state.result&&state.active.size>1){
+     const count=state.active.size;
+     const passed=[...state.active].filter(id=>state.crossings.get(id).has(state.round))
+       .map(id=>({id,time:state.crossings.get(id).get(state.round)})).sort((a,b)=>a.time-b.time||a.id-b.id);
+     if(passed.length<count-1)break;
+     const safe=new Set(passed.slice(0,count-1).map(x=>x.id));
+     const loser=[...state.active].find(id=>!safe.has(id));
+     const when=Math.max(state.lastDecision,passed[count-2].time);
+     state.lastDecision=when;state.active.delete(loser);state.eliminated.push({id:loser,position:count,time:when});state.round++;
+     if(loser===0||state.active.size===1){
+       const move=moves.find(m=>m.id===0),t=dt>0?Math.max(0,Math.min(1,(when-start)/dt)):0;
+       const distance=move?move.from+(move.to-move.from)*t:0;
+       state.result={position:loser===0?count:1,reason:loser===0?'eliminated':'win',won:loser!==0,time:when,distance};
+     }
+   }
+   if(state.result)break;
+ }
+}
+// B1 ELIMINATION END
 // ENGINE
 const moreTools=$('moreTools'),toolsBar=moreTools.parentElement;
 function closeMoreTools(){toolsBar.classList.remove('more-open');moreTools.setAttribute('aria-expanded','false')}
@@ -3989,7 +4054,7 @@ function scenePass(reflect){
  drawScenery(pos,basis);
  setRacerPass(pos,basis);
  for(const car of cars){
-   if(!car.id&&noseView())continue;
+   if(car.eliminated||!car.id&&noseView())continue;
    const a=anchors[car.id],distance=dot(sub(a.p,pos),cam.f);
    if(distance< -3||distance>395)continue;
    const model=modelOf(car),lod=reflect?0:!car.id?2:distance<36*scale3D?1:0;
@@ -4022,7 +4087,7 @@ function render(){
  }
  if(phase==='garage'){renderGarage();return}
  ghost=sampleGhost();camera();
- for(const c of cars)spots.set([c.x,visualDistance(c),Number(c.boost||c.power>0||!c.id&&drive.left>0)],c.id*3);
+ for(const c of cars)spots.set(c.eliminated?[1e6,1e6,0]:[c.x,visualDistance(c),Number(c.boost||c.power>0||!c.id&&drive.left>0)],c.id*3);
  scenePass(true);scenePass(false);drawWeather();post();
 }
 let safeTop=0,safeLeft=0,safeRight=0,padTop=0,padGap=0;
@@ -4249,7 +4314,7 @@ function exhaust(){
  ctx.save();ctx.globalCompositeOperation='lighter';
  const tier=driftTier(),spark=tierColors[tier];
  for(const c of cars){
-   if(!c.id&&noseView())continue;
+   if(c.eliminated||!c.id&&noseView())continue;
    const od=!c.id&&drive.left>0;
    const a=anchors[c.id],fast=c.power>0||c.boost||od;
    if(dot(sub(eye,a.p),a.f)>0)continue;
@@ -4339,6 +4404,7 @@ function minimap(x,y,size){
    dot2(px,py,5/size,'#061225');dot2(px,py,3.5/size,cyan);
  }
  for(const c of [...cars].reverse()){
+   if(c.eliminated)continue;
    const [px,py]=path2D[floor(mod(c.d,L)/6)];
    dot2(px,py,(c.id?4:6)/size,'#0a1021');
    dot2(px,py,(c.id?2.9:4.5)/size,c.id?colors[modelOf(c)][2]:acid);
@@ -4456,10 +4522,10 @@ function telemetry(){
    text('第 '+min(3,1+floor(hero.d*3/L))+' 段  /  3',m,top+(mini?16:25),mini?13:16,white,'left',750);
  }else{
    text(rank,m,top,mini?43:68,acid,'left',950,true);
-   text('/ 6',m+(mini?32:48),top+5,mini?16:24,white,'left',800,true);
+   text('/ '+(elimination?elimination.active.size:6),m+(mini?32:48),top+5,mini?16:24,white,'left',800,true);
    const lx=m+(mini?76:120),lap=min(LAPS,1+floor(hero.d/L));
-   text(cup?'第 '+(cup.rounds.length+1)+'/'+cup.size+' 站':'LAP',lx,top-9,12,dim,'left',800,true);
-   text(lap+' / '+LAPS+(cup?' 圈':''),lx,top+11,mini?19:25,white,'left',900,true);
+   text(elimination?'存活 '+elimination.active.size+' · 淘汰轮':cup?'第 '+(cup.rounds.length+1)+'/'+cup.size+' 站':'LAP',lx,top-9,12,dim,'left',800,true);
+   text((elimination?min(5,elimination.round):lap)+' / '+LAPS+(cup?' 圈':''),lx,top+11,mini?19:25,white,'left',900,true);
  }
  const leftTime=narrow||sideHud,tx=leftTime?m:W*.5,ty=leftTime?72+offset:top-6;
  text(fmt(hero.finish||elapsed),tx,ty,leftTime?17:low?20:28,white,leftTime?'left':'center',800,true);
@@ -5068,11 +5134,11 @@ function choose(delta){
  if(phase!=='home'||$('guide').open||$('series').open||$('career').open||$('routes').open)return;
  loadCourse(courseIndex+(course.code&&delta<0?0:delta));resetRace();controls();synth.cue('click');
 }
-function start(timed=false,run=null,preferred=TRIAL_RULE_V2){
+function start(timed=false,run=null,preferred=TRIAL_RULE_V2,mode='race'){
  if($('panel').open)$('panel').close();
  dailyRun=run;activeTrialRule=trialRuleFor(run,preferred);readRecord(activeTrialRule);
  $('dailyStatus').hidden=true;
- release();resetRace(timed,activeTrialRule);phase='count';lastTime=performance.now();acc=0;
+ release();resetRace(timed,activeTrialRule,mode);phase='count';lastTime=performance.now();acc=0;
  controls();synth.cue('tick');announce('倒计时，准备起跑');
 }
 function home(){
@@ -5231,9 +5297,9 @@ function pause(){
  if(phase!=='race'&&phase!=='count')return;
  previous=phase;phase='paused';release();synth.update(0,false,0,false);
  $('advance').hidden=true;
- $('caption').textContent=course.name+' · '+weatherName(weather.id)+' · '+(dailyRun?'每日挑战':trial?'单圈计时 · '+(activeTrialRule===TRIAL_RULE_V1?'经典规则':'新规则'):levels[raceLevel()]+' · '+raceLabel());$('result').textContent='比赛已暂停';
+ $('caption').textContent=course.name+' · '+weatherName(weather.id)+' · '+(elimination?'末位淘汰赛':dailyRun?'每日挑战':trial?'单圈计时 · '+(activeTrialRule===TRIAL_RULE_V1?'经典规则':'新规则'):levels[raceLevel()]+' · '+raceLabel());$('result').textContent='比赛已暂停';
  $('resume').hidden=false;$('again').className='secondary';$('again').textContent=trial?'重新计时':'重新比赛';
- showStats([trial?['计时最佳',trialBest?fmt(trialBest.time):'首次计时']:['当前排名',rank+' / 6'],['已行驶',(hero.d/1000).toFixed(2)+' km'],['比赛用时',fmt(elapsed)]]);
+ showStats([trial?['计时最佳',trialBest?fmt(trialBest.time):'首次计时']:['当前排名',rank+' / '+(elimination?elimination.active.size:6)],['已行驶',(hero.d/1000).toFixed(2)+' km'],['比赛用时',fmt(elapsed)]]);
  controls();$('panel').showModal();
 }
 function resume(){
@@ -5288,6 +5354,13 @@ function raceResult(){
  recap.textContent='完美漂移 '+drive.perfect+'  ·  最佳连击 ×'+drive.best+'  ·  超频 '+drive.uses+' 次';
  $('stats').append(laps,recap);
 }
+function eliminationResult(){
+ const result=elimination.result;
+ $('caption').textContent=course.name+' · 末位淘汰赛';
+ $('result').textContent=result.reason==='win'?'获胜 · 第 1 名':'已淘汰 · 第 '+result.position+' 名';
+ $('again').textContent='再试一次';$('again').className='primary';$('advance').hidden=true;
+ showStats([['本局用时',fmt(result.time)],['已行驶',(result.distance/1000).toFixed(2)+' km'],['说明','本局不计生涯奖励']]);
+}
 function rewardLine(){
  const line=document.createElement('span');
  line.className='prizeLine';line.textContent=drive.payout;
@@ -5297,6 +5370,7 @@ function finish(){
  if(phase==='finish')return;
  phase='finish';release();synth.update(0,false,0,false);
  $('resume').hidden=true;
+ if(elimination){eliminationResult();announce($('result').textContent);controls();$('panel').showModal();return}
  if(course.code)rememberRoute(course.code);
  const newRecord=!cup&&(trial?trialBest&&hero.finish<trialBest.time:pb&&hero.finish<pb);
  if(cup)scoreRound();else if(trial)timeTrialResult();else raceResult();
@@ -5337,11 +5411,14 @@ $('advance').onclick=()=>{
  loadCourse(courseIndex+1);start();
 };
 $('start').onclick=()=>start();$('trial').onclick=()=>start(true);
+$('moreModes').onclick=()=>{if(phase==='home')$('modes').showModal()};
+$('modesClose').onclick=()=>$('modes').close();
+$('eliminationStart').onclick=()=>{if(phase!=='home')return;$('modes').close();loadCourse(0);start(false,null,TRIAL_RULE_V1,'elimination')};
 $('legacyTrial').onclick=()=>{if(phase==='home')start(true,null,TRIAL_RULE_V1)};
 $('again').onclick=()=>{
  // 暂停重开仍是同一次未提交的挑战。完成后回榜，下一次开赛需重新领取凭证。
  if(phase==='finish'&&dailyRun){home();$('dailyButton').click();return}
- start(trial,dailyRun,activeTrialRule);
+ start(trial,dailyRun,activeTrialRule,elimination?'elimination':'race');
 };
 $('resume').onclick=resume;
 $('exit').onclick=home;$('view').onclick=changeView;
@@ -5555,7 +5632,7 @@ function update(dt){
  }
  if(phase!=='race')return;
  acc+=dt;
- while(acc>=frameStep&&!hero.finish){simulate(frameStep);acc-=frameStep}
+ while(acc>=frameStep&&!hero.finish&&!elimination?.result){simulate(frameStep);acc-=frameStep}
  if(steeringLightsDirty){
    for(const id of ['left','right']){
      const button=$(id),strength=steeringStrength(id);
@@ -5567,7 +5644,7 @@ function update(dt){
  }
  for(const event of events){if(event==='say')announce(msg);else synth.cue(event)}
  events.length=0;
- if(hero.finish){finish();return}
+ if(hero.finish||elimination?.result){finish();return}
  synth.update(hero.v/98,hero.boost||hero.power>0||drive.left>0,hero.steer,true,abs(drift.angle));
 }
 // 连续低帧优先降低倒影和远车细节，持续流畅后分级恢复，避免临界帧率反复切换。
