@@ -20,11 +20,15 @@ const QUICK = process.argv.includes('--quick');
 fs.mkdirSync(OUT, { recursive: true });
 
 function makeOldSave() {
-  const samples = [];
-  for (let i = 0; i <= 676; i++) samples.push([Math.round(120000 * i / 676), 0, 0, 0]);
+  const samples = [], newer = [];
+  for (let i = 0; i <= 676; i++) {
+    samples.push([Math.round(120000 * i / 676), 0, 0, 0]);
+    newer.push([Math.round(180000 * i / 676), 0, 0, 0]);
+  }
   return {
     'nightshift-record-v1-weather-auto-standard-6': JSON.stringify({ pb: 55000, lap: 27000 }),
     'nightshift-trial-v1-port': JSON.stringify({ time: 120, samples }),
+    'nightshift-trial-v2-port': JSON.stringify({ time: 180, samples: newer }),
     'nightshift-career-v1': JSON.stringify({
       xp: 4200, credits: 9000, races: 31, trials: 6, wins: 12, cups: 2, meters: 126000,
       drift: 1800, peak: 470, passes: 40, perfect: 60, clean: 5, wet: 3, sweep: 1, expert: 2, owned: ['no77'],
@@ -59,7 +63,7 @@ window.__probe={
     events:events.slice(),elapsed,trial:!!trial,cup:!!cup,daily:!!dailyRun,rotation,reverse,immersive,
     soundPressed:$('sound').getAttribute('aria-pressed'),bends:bends.slice(0,4).map(b=>({start:b.start,end:b.end,dir:b.dir}))};},
   saveState(){return {playerKey:window.__dailyProbe?.playerKey()??null,pb,lapRecord,
-    recordKey:recordKey(),trialKey:trialKey(trialRuleFor(dailyRun)),
+    recordKey:recordKey(),trialKey:trialKey(trialRuleFor(dailyRun)),previewKey:trialKey(2),activeKey:trialKey(activeTrialRule),
     trialBest:trialBest?{time:trialBest.time,samples:trialBest.samples.length,valid:validTrial(trialBest)}:null,
     career:{...career,owned:career.owned.slice()},achievements:milestones().map(m=>({name:m[0],value:m[2],target:m[3],ok:m[2]>=m[3]})),
     seasons:[...seasons.entries()].map(([size,s])=>({size,rounds:s.rounds.length,complete:completeCup(s)})),boardSize,
@@ -348,12 +352,21 @@ async function verifyMatrix(browser, vp, loggedIn, oldSave) {
 
     if (oldSave) {
       const save = await page.evaluate(() => window.__probe.saveState());
-      check(save.pb === 55000 && save.trialBest?.valid === true && save.trialBest.samples === 677 &&
+      check(save.pb === 55000 && save.previewKey === 'nightshift-trial-v2-port' && save.trialBest?.valid === true &&
+        save.trialBest.samples === 677 && save.trialBest.time === 180 &&
         save.achievements.length === 7 && save.achievements.every(a => a.ok) &&
         save.seasons.some(x => x.size === 3 && !x.complete) && save.playerKey === 'LEGACY-TOURIST-0001',
-        `${env} 旧档纪录/影子/成就/杯赛/游客身份被读取`, JSON.stringify({
-          pb: save.pb, trial: save.trialBest, ach: save.achievements.length, cup: save.seasons, player: save.playerKey,
+        `${env} 首页 v2 新纪录/影子/成就/杯赛/游客身份被读取`, JSON.stringify({
+          pb: save.pb, preview: save.previewKey, trial: save.trialBest, ach: save.achievements.length, cup: save.seasons, player: save.playerKey,
         }), '注入探针', env);
+      await page.evaluate(() => window.__probe.goHome());
+      await page.click('#moreTools');
+      await page.click('#legacyTrial');
+      const legacy = await page.evaluate(() => window.__probe.saveState());
+      check(legacy.activeKey === 'nightshift-trial-v1-port' && legacy.trialBest?.valid === true &&
+        legacy.trialBest.samples === 677 && legacy.trialBest.time === 120,
+        `${env} 经典入口读取 v1 旧影子`, JSON.stringify({ key: legacy.activeKey, trial: legacy.trialBest }), '真实按钮', env);
+      await page.evaluate(() => window.__probe.goHome());
       const snap1 = await page.evaluate(() => window.__probe.localSnapshot());
       check(JSON.stringify(snap0) === JSON.stringify(snap1), `${env} A4 验证过程未改写旧档键`,
         `keys=${snap0.length}`, '注入探针', env);

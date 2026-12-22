@@ -13,16 +13,20 @@ const add = (item, ok, detail) => results.push({ item, ok: !!ok, detail: detail 
 
 // 旧档真实格式来自 overdrive.html：
 // recordKey() = nightshift-record-v1 + (port 无后缀) + suffix('auto') + '-standard-6'（difficulty=1 无 level 后缀）
-// v1 trialKey = nightshift-trial-v1-port（trialClimate 为 clear 时 suffix 为空）
+// v1 trialKey = nightshift-trial-v1-port，v2 trialKey = nightshift-trial-v2-port（trialClimate 为 clear 时 suffix 为空）
 // validTrial 要求 {time, samples:[ms,x*100,steer*100,yaw*1000]}，长度 L/3+1=677，首帧 0、末帧=round(time*1000)
 // cupKey(3) = nightshift-cup-v1-3，validCup 要求 size/start/rounds，每轮 order 为 6 名车手排列
 function makeOldSave() {
-  const samples = [];
-  const total = 120000;
-  for (let i = 0; i <= 676; i++) samples.push([Math.round(total * i / 676), 0, 0, 0]);
+  const samples = [], newer = [];
+  const total = 120000, totalV2 = 180000;
+  for (let i = 0; i <= 676; i++) {
+    samples.push([Math.round(total * i / 676), 0, 0, 0]);
+    newer.push([Math.round(totalV2 * i / 676), 0, 0, 0]);
+  }
   return {
     'nightshift-record-v1-weather-auto-standard-6': JSON.stringify({ pb: 55000, lap: 27000 }),
     'nightshift-trial-v1-port': JSON.stringify({ time: 120, samples }),
+    'nightshift-trial-v2-port': JSON.stringify({ time: 180, samples: newer }),
     'nightshift-career-v1': JSON.stringify({
       xp: 4200, credits: 9000, races: 31, trials: 6, wins: 12, cups: 2, meters: 126000,
       drift: 1800, peak: 470, passes: 40, perfect: 60, clean: 5, wet: 3, sweep: 1, expert: 2, owned: ['no77']
@@ -64,8 +68,8 @@ window.__probe={
     link:!!drive?.link,pending:!!drive?.pendingLinkReward,d:hero?.d,x:hero?.x,v:hero?.v,dx:hero?.dx,
     driftDir:drift?.dir??0,held:[...held.entries()],keys:[...keys],tapDir,tapLeft,
     energy:drive?.energy??0,charge,boost:hero?.boost??0,impacts:drive?.impacts??0,events:events.slice(),
-    elapsed,trial,cup:!!cup,daily:!!dailyRun,rotation,reverse,bends:bends.slice(0,4).map(b=>({start:b.start,end:b.end,dir:b.dir}))};},
-  saveState(){return {playerKey:window.__dailyProbe?.playerKey()??null,pb,lapRecord,recordKey:recordKey(),trialKey:trialKey(trialRuleFor(dailyRun)),
+    elapsed,trial,rule:activeTrialRule,trialKey:trialKey(activeTrialRule),cup:!!cup,daily:!!dailyRun,rotation,reverse,bends:bends.slice(0,4).map(b=>({start:b.start,end:b.end,dir:b.dir}))};},
+  saveState(){return {playerKey:window.__dailyProbe?.playerKey()??null,pb,lapRecord,recordKey:recordKey(),trialKey:trialKey(trialRuleFor(dailyRun)),previewKey:trialKey(2),
     trialBest:trialBest?{time:trialBest.time,samples:trialBest.samples.length,valid:validTrial(trialBest)}:null,
     career:{...career,owned:career.owned.slice()},achievements:milestones().map(m=>({name:m[0],value:m[2],target:m[3],ok:m[2]>=m[3]})),
     seasons:[...seasons.entries()].map(([size,s])=>({size,rounds:s.rounds.length,complete:completeCup(s)})),boardSize,
@@ -138,13 +142,13 @@ if (process.argv.includes('--selftest-false')) {
     try {
       // 1) 旧档必须被游戏读取：recordKey/trialKey、PB、有效影子、七成就、未完成杯赛、游客身份。
       const save = await page.evaluate(() => window.__probe.saveState());
-      add('旧档键名 recordKey/trialKey 与实际读取路径一致',
-        save.recordKey === 'nightshift-record-v1-weather-auto-standard-6' && save.trialKey === 'nightshift-trial-v1-port',
-        `record=${save.recordKey} trial=${save.trialKey}`);
+      add('旧档键名 recordKey 与首页 v2 预览键一致',
+        save.recordKey === 'nightshift-record-v1-weather-auto-standard-6' && save.previewKey === 'nightshift-trial-v2-port',
+        `record=${save.recordKey} preview=${save.previewKey}`);
       add('旧档纪录 PB 与单圈纪录被读取', save.pb === 55000 && save.lapRecord === 27000,
         `pb=${save.pb} lap=${save.lapRecord}`);
-      add('旧档影子 677 点完整有效影子被读取且 validTrial=true',
-        !!save.trialBest && save.trialBest.valid === true && save.trialBest.samples === 677 && save.trialBest.time === 120,
+      add('首页 v2 影子 677 点完整有效且 validTrial=true',
+        !!save.trialBest && save.trialBest.valid === true && save.trialBest.samples === 677 && save.trialBest.time === 180,
         `trialBest=${JSON.stringify(save.trialBest)}`);
       const ach = save.achievements;
       add('旧档成就 milestones() 七项旧成就均为已达成',
@@ -161,9 +165,21 @@ if (process.argv.includes('--selftest-false')) {
         JSON.stringify(save.career));
       await page.click('#trial');
       const trial = await page.evaluate(() => window.__probe.state());
-      add('旧档读取 进入单圈计时后 PB 影子链路可用',
-        trial.trial === true && trial.d >= 0,
-        `trial=${trial.trial} d=${trial.d}`);
+      add('首页单圈计时入口使用 v2 且 PB 影子链路可用',
+        trial.trial === true && trial.rule === 2 && trial.d >= 0,
+        `trial=${trial.trial} rule=${trial.rule} d=${trial.d}`);
+      await page.evaluate(() => window.__probe.goHome());
+      await page.click('#moreTools');
+      await page.click('#legacyTrial');
+      const legacy = await page.evaluate(() => window.__probe.state());
+      add('经典入口读取 v1 旧影子和旧物理键',
+        legacy.trial === true && legacy.rule === 1 && legacy.trialKey === 'nightshift-trial-v1-port',
+        `trial=${legacy.trial} rule=${legacy.rule} key=${legacy.trialKey}`);
+      const legacySave = await page.evaluate(() => window.__probe.saveState());
+      add('旧档影子 677 点完整有效影子在经典入口被读取且 validTrial=true',
+        !!legacySave.trialBest && legacySave.trialBest.valid === true &&
+        legacySave.trialBest.samples === 677 && legacySave.trialBest.time === 120,
+        `trialBest=${JSON.stringify(legacySave.trialBest)}`);
 
       // 2) 每日挑战：隔离页面 + 模拟 SDK，真实走完 claim_entry → submit_result 回调。
       await page.evaluate(() => window.__probe.goHome());

@@ -7,6 +7,7 @@ const runtime=vm.runInNewContext([
  Object.defineProperties(store,{getItem:{value:k=>Object.hasOwn(store,k)?store[k]:null},setItem:{value:(k,v)=>{store[k]=String(v)}},removeItem:{value:k=>{delete store[k]}}});
  let course={id:'port',level:'入门',laps:6},dailyRun=null,difficulty=1,sprint=true,L=6,trialBest=null,pb=0,lapRecord=0;
  const raceClimate=()=> 'clear',trialClimate=()=>dailyRun?.climate||'clear',raceLaps=()=>6;
+ const TRIAL_RULE_V1=1,TRIAL_RULE_V2=2;let activeTrialRule=1;
  const sampleStep=3,selections=new Map(),abs=Math.abs,showForecast=()=>{},showTrialTime=()=>{},$=()=>({textContent:''});`,
  part('const suffix=id=>','function showRouteLabel()'),part('function validTrial(','function sampleGhost()'),part('function readRecord(','function showTrialTime()'),
  `({store,trialKey,readRecord,rememberRoute,readBest,saveBest,trialRuleFor:typeof trialRuleFor==='function'?trialRuleFor:null,
@@ -28,7 +29,7 @@ runtime.readRecord(2);assert.equal(runtime.getBest().time,2.4,'新规则独立�
 runtime.setDaily({climate:'clear'});assert.equal(runtime.trialRuleFor({climate:'clear'}),1,'每日赛固定旧规则');runtime.readRecord(runtime.trialRuleFor({climate:'clear'}));assert.equal(runtime.getBest().time,3);
 runtime.setDaily({climate:'rain'});assert.equal(runtime.trialKey(1),'nightshift-trial-v1-port-weather-rain','每日天气隔离');
 runtime.readRecord(1);assert.equal(runtime.getBest(),null,'另一天气不存在时不能读取晴天影子');
-runtime.setDaily(null);assert.equal(runtime.trialRuleFor(null),1,'当前版本尚未启用新计时');
+runtime.setDaily(null);assert.equal(runtime.trialRuleFor(null),2,'普通计时默认使用 v2');assert.equal(runtime.trialRuleFor(null,1),1,'经典规则入口继续使用 v1');assert.throws(()=>runtime.trialRuleFor(null,3),'未知版本不能用于普通计时');
 runtime.setCourse('random-R1-0000001');assert.equal(runtime.trialKey(2,'clear'),'nightshift-trial-v2-random-R1-0000001');
 const stale='R1-0000001',other='R1-0000002';
 runtime.store['nightshift-trial-v1-random-'+stale]=JSON.stringify(old);

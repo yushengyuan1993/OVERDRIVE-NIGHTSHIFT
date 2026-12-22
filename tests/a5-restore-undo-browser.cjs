@@ -57,6 +57,7 @@ window.__probe={
   get(k){return localStorage.getItem(k)},
   set(k,v){localStorage.setItem(k,v)},
   del(k){localStorage.removeItem(k)},
+  readRule(rule){readRecord(rule);return this.state()},
   keys(){return Object.keys(localStorage)},
   rpc(){return window.__rpcCalls||[]}
 };
@@ -243,7 +244,7 @@ async function verifyCombo(browser, vp, loggedIn, screenshots) {
     await page.locator('#acRefresh').click();
     await page.waitForLoadState('domcontentloaded');
     await page.waitForFunction(() => window.__probeReady, { timeout: 20000 });
-    const cache = await page.evaluate(() => window.__probe.state());
+    const cache = await page.evaluate(() => window.__probe.readRule(1));
     add(`${tag} 刷新后游戏内缓存读取撤销值`, cache.trialBest === BASE_TIME && cache.trialValid && cache.career === 1111,
       JSON.stringify({ trialBest: cache.trialBest, valid: cache.trialValid, career: cache.career }));
 

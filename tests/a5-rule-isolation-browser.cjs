@@ -54,7 +54,7 @@ window.__probe={
   },
   state(){
     return {phase,msg,notice:$('notice').textContent,daily:!!dailyRun,rule:activeTrialRule,
-      trialKey:trialKey(activeTrialRule),trialBest:trialBest?trialBest.time:null,
+      trialKey:trialKey(activeTrialRule),previewKey:trialKey(2),trialBest:trialBest?trialBest.time:null,
       trialValid:trialBest?validTrial(trialBest):false,pb,lapRecord,
       courseId:course.id,courseCode:course.code,climate:raceClimate(),trialClimate:trialClimate(),
       trialText:$('trialBest').textContent,trialWeather:$('trialWeather').textContent,
@@ -62,7 +62,7 @@ window.__probe={
       cupValid:validCup(readBest(cupKey(3)),3),career:readBest('nightshift-career-v1')?.credits??null};
   },
   read(rule){readRecord(rule);return this.state()},
-  startTrial(){start(true)},restart(){start(trial,dailyRun)},home(){home()},
+  startTrial(){start(true)},restart(){start(trial,dailyRun,activeTrialRule)},home(){home()},
   weather(){ $('weather').click() },next(){choose(1)},prev(){choose(-1)},
   loadRandom(code){selectRoute(generateCourse(parseInt(code.slice(3),36)));return course.id},
   setBook(o){stars.splice(0,stars.length,...o.s);recent.splice(0,recent.length,...o.r);
@@ -160,6 +160,19 @@ async function makePage(browser, vp, loggedIn) {
 
 const st = page => page.evaluate(() => window.__probe.state());
 const ev = (page, fn, ...args) => page.evaluate(({ fn, args }) => window.__probe[fn](...args), { fn, args });
+async function openLegacy(page) {
+  const expanded = await page.locator('#moreTools').getAttribute('aria-expanded');
+  if (expanded !== 'true') await page.locator('#moreTools').click();
+  await page.waitForTimeout(50);
+  await page.locator('#legacyTrial').click();
+  await page.waitForTimeout(80);
+}
+async function restartViaButton(page) {
+  await page.locator('#pause').click();
+  await page.waitForTimeout(50);
+  await page.locator('#again').click();
+  await page.waitForTimeout(80);
+}
 
 async function verifyCombo(browser, vp, loggedIn, screenshots) {
   const tag = `${vp.name}/${loggedIn ? '登录' : '未登录'}`;
@@ -171,9 +184,10 @@ async function verifyCombo(browser, vp, loggedIn, screenshots) {
     const boot = await st(page);
     add(`${tag} 预置新旧键均写入`, info.keys.filter(k => k.includes('-v2-')).length === 5 && info.keys.length === 10,
       JSON.stringify(info.lengths) + ' keys=' + info.keys.length, '注入探针');
-    add(`${tag} 首页固定 v1 影子`, boot.trialKey === 'nightshift-trial-v1-port' && boot.trialBest === 11.1 && boot.trialValid,
-      JSON.stringify({ key: boot.trialKey, time: boot.trialBest, valid: boot.trialValid }), '注入探针');
-    add(`${tag} v2 影子未混入首页`, boot.trialBest !== 22.2, 'time=' + boot.trialBest, '注入探针');
+    add(`${tag} 首页固定 v2 新规则预览`, boot.previewKey === 'nightshift-trial-v2-port' &&
+      boot.trialBest === 22.2 && boot.trialValid && boot.trialWeather.includes('新规则'),
+      JSON.stringify({ key: boot.previewKey, time: boot.trialBest, valid: boot.trialValid, weather: boot.trialWeather }), '注入探针');
+    add(`${tag} v1 影子未混入首页`, boot.trialBest !== 11.1, 'time=' + boot.trialBest, '注入探针');
     add(`${tag} 旧存档杯赛与生涯可读`, boot.cupValid === true && boot.career === 12345,
       JSON.stringify({ cup: boot.cupValid, credits: boot.career }), '注入探针');
     add(`${tag} PB 读取 v1 纪录`, boot.pb === 61000 && boot.lapRecord === 29500,
@@ -185,54 +199,99 @@ async function verifyCombo(browser, vp, loggedIn, screenshots) {
     const clear = await st(page);
     await ev(page, 'weather');
     const rain = await st(page);
-    add(`${tag} 天气切换读取 v1 雨战影子`, rain.climate === 'rain' && rain.trialKey === 'nightshift-trial-v1-port-weather-rain' &&
-      rain.trialBest === 33.3 && rain.trialValid,
-      JSON.stringify({ climate: rain.climate, key: rain.trialKey, time: rain.trialBest, clear: clear.trialBest }), '注入探针');
-    add(`${tag} 天气切换不读 v2 雨战`, rain.trialBest !== 44.4, 'time=' + rain.trialBest, '注入探针');
+    add(`${tag} 天气切换读取 v2 雨战新影子`, rain.climate === 'rain' && rain.previewKey === 'nightshift-trial-v2-port-weather-rain' &&
+      rain.trialBest === 44.4 && rain.trialValid && rain.trialWeather.includes('新规则'),
+      JSON.stringify({ climate: rain.climate, key: rain.previewKey, time: rain.trialBest, clear: clear.trialBest }), '注入探针');
+    add(`${tag} 天气切换不读 v1 雨战`, rain.trialBest !== 33.3, 'time=' + rain.trialBest, '注入探针');
     add(`${tag} 雨战 PB 来自 v1 纪录`, rain.pb === 63000 && rain.lapRecord === 30500,
       JSON.stringify({ pb: rain.pb, lap: rain.lapRecord }), '注入探针');
 
     log('weather checked');
-    // 普通计时进入与重开：规则保持 v1。
+    // 普通计时进入与重开：首页默认 v2；经典入口保留 v1。
     await page.locator('#trial').click();
     await page.waitForTimeout(80);
     const trial = await st(page);
-    add(`${tag} 普通计时进入保持 v1`, ['count', 'race'].includes(trial.phase) && trial.rule === 1 &&
-      trial.trialKey === 'nightshift-trial-v1-port-weather-rain' && trial.trialBest === 33.3,
-      JSON.stringify({ phase: trial.phase, rule: trial.rule, key: trial.trialKey, time: trial.trialBest }), '注入探针');
-    await ev(page, 'restart');
+    add(`${tag} 普通计时进入保持 v2`, ['count', 'race'].includes(trial.phase) && trial.rule === 2 &&
+      trial.trialKey === 'nightshift-trial-v2-port-weather-rain' && trial.trialBest === 44.4,
+      JSON.stringify({ phase: trial.phase, rule: trial.rule, key: trial.trialKey, time: trial.trialBest }), '真实按钮');
+    await restartViaButton(page);
     const again = await st(page);
-    add(`${tag} 普通计时重开仍用 v1`, again.rule === 1 && again.trialKey === trial.trialKey && again.trialBest === 33.3,
-      JSON.stringify({ rule: again.rule, key: again.trialKey, time: again.trialBest }), '注入探针');
+    add(`${tag} 普通计时重开仍用 v2`, again.rule === 2 && again.trialKey === trial.trialKey && again.trialBest === 44.4,
+      JSON.stringify({ rule: again.rule, key: again.trialKey, time: again.trialBest }), '真实按钮');
     await page.locator('#pause').click();
     await page.locator('#exit').click();
     const back = await st(page);
-    add(`${tag} 退出计时回首页读 v1`, back.phase === 'home' && !back.daily && back.trialKey === 'nightshift-trial-v1-port-weather-rain' &&
-      back.trialBest === 33.3, JSON.stringify({ phase: back.phase, key: back.trialKey, time: back.trialBest }), '注入探针');
+    add(`${tag} 退出计时回首页读 v2`, back.phase === 'home' && !back.daily &&
+      back.previewKey === 'nightshift-trial-v2-port-weather-rain' && back.trialBest === 44.4 &&
+      back.trialWeather.includes('新规则'),
+      JSON.stringify({ phase: back.phase, key: back.previewKey, time: back.trialBest, weather: back.trialWeather }), '真实按钮');
+
+    await openLegacy(page);
+    const legacy = await st(page);
+    add(`${tag} 经典入口进入保持 v1`, ['count', 'race'].includes(legacy.phase) && legacy.rule === 1 &&
+      legacy.trialKey === 'nightshift-trial-v1-port-weather-rain' && legacy.trialBest === 33.3,
+      JSON.stringify({ phase: legacy.phase, rule: legacy.rule, key: legacy.trialKey, time: legacy.trialBest }), '真实按钮');
+    await restartViaButton(page);
+    const legacyAgain = await st(page);
+    add(`${tag} 经典入口重开仍用 v1`, legacyAgain.rule === 1 && legacyAgain.trialKey === legacy.trialKey && legacyAgain.trialBest === 33.3,
+      JSON.stringify({ rule: legacyAgain.rule, key: legacyAgain.trialKey, time: legacyAgain.trialBest }), '真实按钮');
+    await page.locator('#pause').click();
+    await page.locator('#exit').click();
+    const legacyBack = await st(page);
+    add(`${tag} 经典退出回首页恢复 v2 预览`, legacyBack.phase === 'home' &&
+      legacyBack.previewKey === 'nightshift-trial-v2-port-weather-rain' && legacyBack.trialBest === 44.4 &&
+      legacyBack.trialWeather.includes('新规则'),
+      JSON.stringify({ phase: legacyBack.phase, key: legacyBack.previewKey, time: legacyBack.trialBest }), '真实按钮');
 
     log('trial checked');
     // 地图切换：固定图 bay 的 v1/v2 不混淆。
     await page.locator('#next').click();
     const bay = await st(page);
-    add(`${tag} 地图切换读取 v1 海湾影子`, bay.courseId === 'bay' && bay.trialBest === 55.5 && bay.trialValid,
-      JSON.stringify({ id: bay.courseId, time: bay.trialBest, valid: bay.trialValid }), '注入探针');
-    add(`${tag} 海湾不读 v2 影子`, bay.trialBest !== 66.6, 'time=' + bay.trialBest, '注入探针');
+    add(`${tag} 地图切换读取 v2 海湾影子`, bay.courseId === 'bay' && bay.previewKey === 'nightshift-trial-v2-bay' &&
+      bay.trialBest === 66.6 && bay.trialValid,
+      JSON.stringify({ id: bay.courseId, key: bay.previewKey, time: bay.trialBest, valid: bay.trialValid }), '真实按钮');
+    add(`${tag} 海湾不读 v1 影子`, bay.trialBest !== 55.5, 'time=' + bay.trialBest, '注入探针');
+    await openLegacy(page);
+    const bayLegacy = await st(page);
+    add(`${tag} 经典入口读取 v1 海湾影子`, bayLegacy.rule === 1 && bayLegacy.trialKey === 'nightshift-trial-v1-bay' &&
+      bayLegacy.trialBest === 55.5 && bayLegacy.trialValid,
+      JSON.stringify({ rule: bayLegacy.rule, key: bayLegacy.trialKey, time: bayLegacy.trialBest }), '真实按钮');
+    await page.locator('#pause').click();
+    await page.locator('#exit').click();
     await page.locator('#prev').click();
     const port = await st(page);
-    add(`${tag} 返回夜港恢复 v1 雨战影子`, port.courseId === 'port' && port.trialBest === 33.3,
-      JSON.stringify({ id: port.courseId, time: port.trialBest }), '注入探针');
+    add(`${tag} 返回夜港恢复 v2 雨战影子`, port.courseId === 'port' && port.previewKey === 'nightshift-trial-v2-port-weather-rain' &&
+      port.trialBest === 44.4,
+      JSON.stringify({ id: port.courseId, key: port.previewKey, time: port.trialBest }), '真实按钮');
 
     log('map checked');
     // 随机地图：不同地图码与版本互不混淆。
     await ev(page, 'loadRandom', 'R1-0000001');
     const rnd1 = await st(page);
+    add(`${tag} 随机地图按码取首页 v2 影子`, rnd1.courseId === 'random-R1-0000001' &&
+      rnd1.previewKey === 'nightshift-trial-v2-random-R1-0000001' && rnd1.trialBest === 88.8 && rnd1.trialValid,
+      JSON.stringify({ key: rnd1.previewKey, time: rnd1.trialBest }), '注入探针');
+    add(`${tag} 随机地图首页不读 v1 影子`, rnd1.trialBest !== 77.7, 'time=' + rnd1.trialBest, '注入探针');
+    await openLegacy(page);
+    const rnd1Legacy = await st(page);
+    add(`${tag} 经典入口随机地图取 v1 影子`, rnd1Legacy.rule === 1 &&
+      rnd1Legacy.trialKey === 'nightshift-trial-v1-random-R1-0000001' && rnd1Legacy.trialBest === 77.7,
+      JSON.stringify({ rule: rnd1Legacy.rule, key: rnd1Legacy.trialKey, time: rnd1Legacy.trialBest }), '真实按钮');
+    await page.locator('#pause').click();
+    await page.locator('#exit').click();
     await ev(page, 'loadRandom', 'R1-0000002');
     const rnd2 = await st(page);
-    add(`${tag} 随机地图按码取各自 v1 影子`, rnd1.courseId === 'random-R1-0000001' && rnd1.trialBest === 77.7 &&
-      rnd2.courseId === 'random-R1-0000002' && rnd2.trialBest === 99.9,
-      JSON.stringify({ one: rnd1.trialBest, two: rnd2.trialBest, valid: [rnd1.trialValid, rnd2.trialValid] }), '注入探针');
-    add(`${tag} 随机地图不读 v2 影子`, rnd1.trialBest !== 88.8 && rnd2.trialBest !== 100.1,
-      JSON.stringify({ one: rnd1.trialBest, two: rnd2.trialBest }), '注入探针');
+    add(`${tag} 另一随机地图按码取首页 v2 影子`, rnd2.courseId === 'random-R1-0000002' &&
+      rnd2.previewKey === 'nightshift-trial-v2-random-R1-0000002' && rnd2.trialBest === 100.1 && rnd2.trialValid &&
+      rnd2.trialBest !== 99.9,
+      JSON.stringify({ key: rnd2.previewKey, time: rnd2.trialBest }), '注入探针');
+    await openLegacy(page);
+    const rnd2Legacy = await st(page);
+    add(`${tag} 经典入口另一随机地图取 v1 影子`, rnd2Legacy.rule === 1 &&
+      rnd2Legacy.trialKey === 'nightshift-trial-v1-random-R1-0000002' && rnd2Legacy.trialBest === 99.9,
+      JSON.stringify({ rule: rnd2Legacy.rule, key: rnd2Legacy.trialKey, time: rnd2Legacy.trialBest }), '真实按钮');
+    await page.locator('#pause').click();
+    await page.locator('#exit').click();
 
     log('random checked');
     // 每日挑战：真实 UI 进入，服务端版本仍为 1，读取随机图 v1 影子。
@@ -249,10 +308,10 @@ async function verifyCombo(browser, vp, loggedIn, screenshots) {
     await page.locator('#pause').click();
     await page.locator('#exit').click();
     const afterDaily = await st(page);
-    // 退出后仍停留在每日地图，这是当前产品行为；关键是该图继续读 v1 影子而非 v2。
-    add(`${tag} 每日挑战退出恢复普通 v1`, afterDaily.phase === 'home' && !afterDaily.daily && afterDaily.rule === 1 &&
-      afterDaily.trialKey === 'nightshift-trial-v1-random-R1-0000001' && afterDaily.trialBest === 77.7,
-      JSON.stringify({ phase: afterDaily.phase, daily: afterDaily.daily, key: afterDaily.trialKey, time: afterDaily.trialBest }), '注入探针');
+    // 退出后仍停留在每日地图，这是当前产品行为；首页预览恢复 v2，而日赛本身仍固定 v1。
+    add(`${tag} 每日挑战退出恢复首页 v2 预览`, afterDaily.phase === 'home' && !afterDaily.daily &&
+      afterDaily.previewKey === 'nightshift-trial-v2-random-R1-0000001' && afterDaily.trialBest === 88.8,
+      JSON.stringify({ phase: afterDaily.phase, daily: afterDaily.daily, key: afterDaily.previewKey, time: afterDaily.trialBest }), '真实按钮');
     const calls = await ev(page, 'rpc');
     add(`${tag} 模拟 SDK 未见成绩提交`, !calls.some(c => c.name === 'submit_result'),
       JSON.stringify(calls.map(c => c.name)), '模拟SDK');

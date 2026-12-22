@@ -252,10 +252,16 @@
     "evidence": "注入探针"
   },
   {
-    "item": "矩阵 竖屏360x540/登录/旧档 旧纪录/影子被读取",
+    "item": "矩阵 竖屏360x540/登录/旧档 首页 v2 新纪录/影子被读取",
     "ok": true,
-    "detail": "pb=55000 trialBest={\"time\":120,\"samples\":677,\"valid\":true}",
+    "detail": "pb=55000 preview=nightshift-trial-v2-port trialBest={\"time\":180,\"samples\":677,\"valid\":true}",
     "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏360x540/登录/旧档 经典入口读取 v1 旧影子",
+    "ok": true,
+    "detail": "key=nightshift-trial-v1-port trialBest={\"time\":120,\"samples\":677,\"valid\":true}",
+    "evidence": "真实按钮"
   },
   {
     "item": "矩阵 竖屏360x540/登录/旧档 七项旧成就被读取",
@@ -378,10 +384,16 @@
     "evidence": "注入探针"
   },
   {
-    "item": "矩阵 竖屏360x540/未登录/旧档 旧纪录/影子被读取",
+    "item": "矩阵 竖屏360x540/未登录/旧档 首页 v2 新纪录/影子被读取",
     "ok": true,
-    "detail": "pb=55000 trialBest={\"time\":120,\"samples\":677,\"valid\":true}",
+    "detail": "pb=55000 preview=nightshift-trial-v2-port trialBest={\"time\":180,\"samples\":677,\"valid\":true}",
     "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏360x540/未登录/旧档 经典入口读取 v1 旧影子",
+    "ok": true,
+    "detail": "key=nightshift-trial-v1-port trialBest={\"time\":120,\"samples\":677,\"valid\":true}",
+    "evidence": "真实按钮"
   },
   {
     "item": "矩阵 竖屏360x540/未登录/旧档 七项旧成就被读取",
@@ -492,10 +504,16 @@
     "evidence": "注入探针"
   },
   {
-    "item": "矩阵 竖屏402x776/登录/旧档 旧纪录/影子被读取",
+    "item": "矩阵 竖屏402x776/登录/旧档 首页 v2 新纪录/影子被读取",
     "ok": true,
-    "detail": "pb=55000 trialBest={\"time\":120,\"samples\":677,\"valid\":true}",
+    "detail": "pb=55000 preview=nightshift-trial-v2-port trialBest={\"time\":180,\"samples\":677,\"valid\":true}",
     "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏402x776/登录/旧档 经典入口读取 v1 旧影子",
+    "ok": true,
+    "detail": "key=nightshift-trial-v1-port trialBest={\"time\":120,\"samples\":677,\"valid\":true}",
+    "evidence": "真实按钮"
   },
   {
     "item": "矩阵 竖屏402x776/登录/旧档 七项旧成就被读取",
@@ -618,10 +636,16 @@
     "evidence": "注入探针"
   },
   {
-    "item": "矩阵 竖屏402x776/未登录/旧档 旧纪录/影子被读取",
+    "item": "矩阵 竖屏402x776/未登录/旧档 首页 v2 新纪录/影子被读取",
     "ok": true,
-    "detail": "pb=55000 trialBest={\"time\":120,\"samples\":677,\"valid\":true}",
+    "detail": "pb=55000 preview=nightshift-trial-v2-port trialBest={\"time\":180,\"samples\":677,\"valid\":true}",
     "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 竖屏402x776/未登录/旧档 经典入口读取 v1 旧影子",
+    "ok": true,
+    "detail": "key=nightshift-trial-v1-port trialBest={\"time\":120,\"samples\":677,\"valid\":true}",
+    "evidence": "真实按钮"
   },
   {
     "item": "矩阵 竖屏402x776/未登录/旧档 七项旧成就被读取",
@@ -732,10 +756,16 @@
     "evidence": "注入探针"
   },
   {
-    "item": "矩阵 横屏776x402/登录/旧档 旧纪录/影子被读取",
+    "item": "矩阵 横屏776x402/登录/旧档 首页 v2 新纪录/影子被读取",
     "ok": true,
-    "detail": "pb=55000 trialBest={\"time\":120,\"samples\":677,\"valid\":true}",
+    "detail": "pb=55000 preview=nightshift-trial-v2-port trialBest={\"time\":180,\"samples\":677,\"valid\":true}",
     "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏776x402/登录/旧档 经典入口读取 v1 旧影子",
+    "ok": true,
+    "detail": "key=nightshift-trial-v1-port trialBest={\"time\":120,\"samples\":677,\"valid\":true}",
+    "evidence": "真实按钮"
   },
   {
     "item": "矩阵 横屏776x402/登录/旧档 七项旧成就被读取",
@@ -858,10 +888,16 @@
     "evidence": "注入探针"
   },
   {
-    "item": "矩阵 横屏776x402/未登录/旧档 旧纪录/影子被读取",
+    "item": "矩阵 横屏776x402/未登录/旧档 首页 v2 新纪录/影子被读取",
     "ok": true,
-    "detail": "pb=55000 trialBest={\"time\":120,\"samples\":677,\"valid\":true}",
+    "detail": "pb=55000 preview=nightshift-trial-v2-port trialBest={\"time\":180,\"samples\":677,\"valid\":true}",
     "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏776x402/未登录/旧档 经典入口读取 v1 旧影子",
+    "ok": true,
+    "detail": "key=nightshift-trial-v1-port trialBest={\"time\":120,\"samples\":677,\"valid\":true}",
+    "evidence": "真实按钮"
   },
   {
     "item": "矩阵 横屏776x402/未登录/旧档 七项旧成就被读取",
@@ -972,10 +1008,16 @@
     "evidence": "注入探针"
   },
   {
-    "item": "矩阵 横屏744x340/登录/旧档 旧纪录/影子被读取",
+    "item": "矩阵 横屏744x340/登录/旧档 首页 v2 新纪录/影子被读取",
     "ok": true,
-    "detail": "pb=55000 trialBest={\"time\":120,\"samples\":677,\"valid\":true}",
+    "detail": "pb=55000 preview=nightshift-trial-v2-port trialBest={\"time\":180,\"samples\":677,\"valid\":true}",
     "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏744x340/登录/旧档 经典入口读取 v1 旧影子",
+    "ok": true,
+    "detail": "key=nightshift-trial-v1-port trialBest={\"time\":120,\"samples\":677,\"valid\":true}",
+    "evidence": "真实按钮"
   },
   {
     "item": "矩阵 横屏744x340/登录/旧档 七项旧成就被读取",
@@ -1098,10 +1140,16 @@
     "evidence": "注入探针"
   },
   {
-    "item": "矩阵 横屏744x340/未登录/旧档 旧纪录/影子被读取",
+    "item": "矩阵 横屏744x340/未登录/旧档 首页 v2 新纪录/影子被读取",
     "ok": true,
-    "detail": "pb=55000 trialBest={\"time\":120,\"samples\":677,\"valid\":true}",
+    "detail": "pb=55000 preview=nightshift-trial-v2-port trialBest={\"time\":180,\"samples\":677,\"valid\":true}",
     "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 横屏744x340/未登录/旧档 经典入口读取 v1 旧影子",
+    "ok": true,
+    "detail": "key=nightshift-trial-v1-port trialBest={\"time\":120,\"samples\":677,\"valid\":true}",
+    "evidence": "真实按钮"
   },
   {
     "item": "矩阵 横屏744x340/未登录/旧档 七项旧成就被读取",
@@ -1194,10 +1242,16 @@
     "evidence": "注入探针"
   },
   {
-    "item": "矩阵 PC1280x800/登录/旧档 旧纪录/影子被读取",
+    "item": "矩阵 PC1280x800/登录/旧档 首页 v2 新纪录/影子被读取",
     "ok": true,
-    "detail": "pb=55000 trialBest={\"time\":120,\"samples\":677,\"valid\":true}",
+    "detail": "pb=55000 preview=nightshift-trial-v2-port trialBest={\"time\":180,\"samples\":677,\"valid\":true}",
     "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 PC1280x800/登录/旧档 经典入口读取 v1 旧影子",
+    "ok": true,
+    "detail": "key=nightshift-trial-v1-port trialBest={\"time\":120,\"samples\":677,\"valid\":true}",
+    "evidence": "真实按钮"
   },
   {
     "item": "矩阵 PC1280x800/登录/旧档 七项旧成就被读取",
@@ -1284,10 +1338,16 @@
     "evidence": "注入探针"
   },
   {
-    "item": "矩阵 PC1280x800/未登录/旧档 旧纪录/影子被读取",
+    "item": "矩阵 PC1280x800/未登录/旧档 首页 v2 新纪录/影子被读取",
     "ok": true,
-    "detail": "pb=55000 trialBest={\"time\":120,\"samples\":677,\"valid\":true}",
+    "detail": "pb=55000 preview=nightshift-trial-v2-port trialBest={\"time\":180,\"samples\":677,\"valid\":true}",
     "evidence": "注入探针"
+  },
+  {
+    "item": "矩阵 PC1280x800/未登录/旧档 经典入口读取 v1 旧影子",
+    "ok": true,
+    "detail": "key=nightshift-trial-v1-port trialBest={\"time\":120,\"samples\":677,\"valid\":true}",
+    "evidence": "真实按钮"
   },
   {
     "item": "矩阵 PC1280x800/未登录/旧档 七项旧成就被读取",

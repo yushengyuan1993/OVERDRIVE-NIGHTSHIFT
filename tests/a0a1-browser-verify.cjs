@@ -12,11 +12,15 @@ const SYNTH = { token: 'SYNTH-VERIFY', no: 10099, user: 'verify_driver' };
 
 // 与 supplement 相同的真实旧档格式（recordKey/trialKey/validTrial/cupKey 按 overdrive.html 构造）。
 function makeOldSave() {
-  const samples = [];
-  for (let i = 0; i <= 676; i++) samples.push([Math.round(120000 * i / 676), 0, 0, 0]);
+  const samples = [], newer = [];
+  for (let i = 0; i <= 676; i++) {
+    samples.push([Math.round(120000 * i / 676), 0, 0, 0]);
+    newer.push([Math.round(180000 * i / 676), 0, 0, 0]);
+  }
   return {
     'nightshift-record-v1-weather-auto-standard-6': JSON.stringify({ pb: 55000, lap: 27000 }),
     'nightshift-trial-v1-port': JSON.stringify({ time: 120, samples }),
+    'nightshift-trial-v2-port': JSON.stringify({ time: 180, samples: newer }),
     'nightshift-career-v1': JSON.stringify({
       xp: 4200, credits: 9000, races: 31, trials: 6, wins: 12, cups: 2, meters: 126000,
       drift: 1800, peak: 470, passes: 40, perfect: 60, clean: 5, wet: 3, sweep: 1, expert: 2, owned: ['no77']
@@ -42,7 +46,7 @@ window.__probe={
     lapTimes:lapTimes?.slice()??[],traceLen:trace?.length??0,
     bends:bends.slice(0,4).map(b=>({start:b.start,end:b.end,dir:b.dir}))};},
   saveState(){return {playerKey:window.__dailyProbe?.playerKey()??null,pb,lapRecord,
-    recordKey:recordKey(),trialKey:trialKey(trialRuleFor(dailyRun)),
+    recordKey:recordKey(),trialKey:trialKey(trialRuleFor(dailyRun)),previewKey:trialKey(2),activeKey:trialKey(activeTrialRule),
     trialBest:trialBest?{time:trialBest.time,samples:trialBest.samples.length,valid:validTrial(trialBest)}:null,
     career:{...career,owned:career.owned.slice()},achievements:milestones().map(m=>({name:m[0],value:m[2],target:m[3],ok:m[2]>=m[3]})),
     seasons:[...seasons.entries()].map(([size,s])=>({size,rounds:s.rounds.length,complete:completeCup(s)})),boardSize,
@@ -223,8 +227,17 @@ async function verifyMatrix(browser, vp, opts) {
 
     if (opts.oldSave) {
       const s = await page.evaluate(() => window.__probe.saveState());
-      add(`矩阵 ${tag} 旧纪录/影子被读取`, s.pb === 55000 && s.trialBest?.valid === true && s.trialBest.samples === 677,
-        `pb=${s.pb} trialBest=${JSON.stringify(s.trialBest)}`, '注入探针');
+      add(`矩阵 ${tag} 首页 v2 新纪录/影子被读取`, s.pb === 55000 && s.previewKey === 'nightshift-trial-v2-port' &&
+        s.trialBest?.valid === true && s.trialBest.samples === 677 && s.trialBest.time === 180,
+        `pb=${s.pb} preview=${s.previewKey} trialBest=${JSON.stringify(s.trialBest)}`, '注入探针');
+      await page.evaluate(() => window.__probe.goHome());
+      await page.click('#moreTools');
+      await page.click('#legacyTrial');
+      const legacy = await page.evaluate(() => window.__probe.saveState());
+      add(`矩阵 ${tag} 经典入口读取 v1 旧影子`, legacy.activeKey === 'nightshift-trial-v1-port' &&
+        legacy.trialBest?.valid === true && legacy.trialBest.samples === 677 && legacy.trialBest.time === 120,
+        `key=${legacy.activeKey} trialBest=${JSON.stringify(legacy.trialBest)}`, '真实按钮');
+      await page.evaluate(() => window.__probe.goHome());
       add(`矩阵 ${tag} 七项旧成就被读取`, s.achievements.length === 7 && s.achievements.every(a => a.ok),
         s.achievements.map(a => a.ok).join(','), '注入探针');
       add(`矩阵 ${tag} 未完成杯赛/游客身份保持`, s.boardSize === 3 && s.seasons.some(x => x.size === 3 && !x.complete) && s.playerKey === 'LEGACY-TOURIST-0001',

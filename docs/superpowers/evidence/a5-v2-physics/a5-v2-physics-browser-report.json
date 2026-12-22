@@ -1,0 +1,1025 @@
+{
+  "meta": {
+    "at": "2026-12-22T07:38:00.172Z",
+    "node": "v22.23.4",
+    "chrome": "Google Chrome 159.0.8154.113",
+    "mode": "离线 game.invalid + 内存桩模拟 SDK + 合成存档；物理场景使用测试注入，玩家入口使用真实按钮；桌面 Chrome 模拟视口，非实体手机",
+    "htmlSha256": "ec10b20e6822c0b1de24c8eccdb825cd3b0db8ca010d5f231839c84d9559274d",
+    "environment": "竖屏402x776触控 / 横屏776x402触控 / PC1280x800PC × 登录/未登录"
+  },
+  "summary": {
+    "total": 168,
+    "pass": 168,
+    "fail": 0
+  },
+  "results": [
+    {
+      "item": "竖屏402x776/未登录 首页玩家入口预览读取 v2 新影子",
+      "ok": true,
+      "detail": "{\"key\":\"nightshift-trial-v2-port\",\"time\":23.456,\"pb\":61000}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 旧杯赛与生涯数据可读",
+      "ok": true,
+      "detail": "{\"cup\":true,\"credits\":7777}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 v2 release 对齐普通竞速",
+      "ok": true,
+      "detail": "{\"race\":1.8566074406021595,\"v2\":1.8566074406021595}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 v1 release 保留旧物理",
+      "ok": true,
+      "detail": "{\"v1\":2.8487519024196626,\"v2\":1.8566074406021595}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 每日传入 v2 仍走 v1（release）",
+      "ok": true,
+      "detail": "{\"rule\":1,\"x\":2.8487519024196626,\"v1\":2.8487519024196626}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 v2 reverse 对齐普通竞速",
+      "ok": true,
+      "detail": "{\"race\":-1.2534505119938701,\"v2\":-1.2534505119938701}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 v1 reverse 保留旧物理",
+      "ok": true,
+      "detail": "{\"v1\":0.6162809622544658,\"v2\":-1.2534505119938701}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 每日传入 v2 仍走 v1（reverse）",
+      "ok": true,
+      "detail": "{\"rule\":1,\"x\":0.6162809622544658,\"v1\":0.6162809622544658}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 高速/偏线 {\"speed\":120} v2 对齐竞速",
+      "ok": true,
+      "detail": "{\"race\":-1.2916355739085588,\"v2\":-1.2916355739085588}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 高速/偏线 {\"start\":7} v2 对齐竞速",
+      "ok": true,
+      "detail": "{\"race\":5.509856501195671,\"v2\":5.509856501195671}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 高速/偏线 {\"start\":-7} v2 对齐竞速",
+      "ok": true,
+      "detail": "{\"race\":-8.158657380610663,\"v2\":-8.158657380610663}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 v2 路面响应对齐竞速且固定图 v1 保留旧路面",
+      "ok": true,
+      "detail": "{\"v2\":0.94,\"race\":0.94,\"v1\":1}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 v2 未隐式开启 A1-A4 且保持基准车/专业难度",
+      "ok": true,
+      "detail": "{\"rule\":2,\"link\":false,\"brake\":false,\"exit\":false,\"neutral\":false}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 v2 未知规则报错",
+      "ok": true,
+      "detail": "resetRace(true,3) 抛出",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 v2 基础漂移仍可用",
+      "ok": true,
+      "detail": "{\"dir\":1,\"total\":52.83403521828318,\"angle\":0.9943407582463154,\"rule\":2}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 v1 完整单圈轨迹与三段时间",
+      "ok": true,
+      "detail": "{\"finish\":28.484764487215845,\"len\":677,\"segments\":[10294,8879,9312]}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 v1 影子与实时差距可读取",
+      "ok": true,
+      "detail": "{\"ghost\":true,\"delta\":-0.6776177563920776,\"setup\":\"均衡\",\"level\":1,\"energy\":0,\"left\":0}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 v2 完整单圈轨迹与三段时间",
+      "ok": true,
+      "detail": "{\"finish\":28.52657610428294,\"len\":677,\"segments\":[10327,8878,9322]}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 v2 影子与实时差距可读取",
+      "ok": true,
+      "detail": "{\"ghost\":true,\"delta\":-0.6197119478585282,\"setup\":\"均衡\",\"level\":1,\"energy\":0,\"left\":0}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 v2 注入赛可暂停且规则不漂移",
+      "ok": true,
+      "detail": "{\"before\":{\"rule\":2,\"elapsed\":0,\"d\":0,\"phase\":\"race\"},\"after\":{\"phase\":\"paused\",\"rule\":2,\"elapsed\":0}}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 继续后仍保留注入 v2",
+      "ok": true,
+      "detail": "{\"phase\":\"race\",\"rule\":2}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 暂停重开保持当前 v2 规则",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":2,\"key\":\"nightshift-trial-v2-port\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 首页单圈计时真实入口为 v2",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":2,\"key\":\"nightshift-trial-v2-port\",\"time\":23.456}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 经典规则计时真实入口为 v1",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":1,\"key\":\"nightshift-trial-v1-port\",\"time\":12.345}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 每日挑战显式 v2 参数被强制 v1",
+      "ok": true,
+      "detail": "{\"enter\":{\"rule\":1,\"key\":\"nightshift-trial-v1-port\",\"daily\":true},\"forced\":{\"rule\":1,\"key\":\"nightshift-trial-v1-port\",\"daily\":true}}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 v1 影子/PB/杯赛/身份未被 v2 试验改写",
+      "ok": true,
+      "detail": "{\"same\":true,\"v2RecordKeys\":[]}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 模拟 SDK 未见写类调用",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "模拟SDK"
+    },
+    {
+      "item": "竖屏402x776/未登录 无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "竖屏402x776/登录 首页玩家入口预览读取 v2 新影子",
+      "ok": true,
+      "detail": "{\"key\":\"nightshift-trial-v2-port\",\"time\":23.456,\"pb\":61000}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 旧杯赛与生涯数据可读",
+      "ok": true,
+      "detail": "{\"cup\":true,\"credits\":7777}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 v2 release 对齐普通竞速",
+      "ok": true,
+      "detail": "{\"race\":1.8566074406021595,\"v2\":1.8566074406021595}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 v1 release 保留旧物理",
+      "ok": true,
+      "detail": "{\"v1\":2.8487519024196626,\"v2\":1.8566074406021595}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 每日传入 v2 仍走 v1（release）",
+      "ok": true,
+      "detail": "{\"rule\":1,\"x\":2.8487519024196626,\"v1\":2.8487519024196626}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 v2 reverse 对齐普通竞速",
+      "ok": true,
+      "detail": "{\"race\":-1.2534505119938701,\"v2\":-1.2534505119938701}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 v1 reverse 保留旧物理",
+      "ok": true,
+      "detail": "{\"v1\":0.6162809622544658,\"v2\":-1.2534505119938701}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 每日传入 v2 仍走 v1（reverse）",
+      "ok": true,
+      "detail": "{\"rule\":1,\"x\":0.6162809622544658,\"v1\":0.6162809622544658}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 高速/偏线 {\"speed\":120} v2 对齐竞速",
+      "ok": true,
+      "detail": "{\"race\":-1.2916355739085588,\"v2\":-1.2916355739085588}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 高速/偏线 {\"start\":7} v2 对齐竞速",
+      "ok": true,
+      "detail": "{\"race\":5.509856501195671,\"v2\":5.509856501195671}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 高速/偏线 {\"start\":-7} v2 对齐竞速",
+      "ok": true,
+      "detail": "{\"race\":-8.158657380610663,\"v2\":-8.158657380610663}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 v2 路面响应对齐竞速且固定图 v1 保留旧路面",
+      "ok": true,
+      "detail": "{\"v2\":0.94,\"race\":0.94,\"v1\":1}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 v2 未隐式开启 A1-A4 且保持基准车/专业难度",
+      "ok": true,
+      "detail": "{\"rule\":2,\"link\":false,\"brake\":false,\"exit\":false,\"neutral\":false}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 v2 未知规则报错",
+      "ok": true,
+      "detail": "resetRace(true,3) 抛出",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 v2 基础漂移仍可用",
+      "ok": true,
+      "detail": "{\"dir\":1,\"total\":52.83403521828318,\"angle\":0.9943407582463154,\"rule\":2}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 v1 完整单圈轨迹与三段时间",
+      "ok": true,
+      "detail": "{\"finish\":28.484764487215845,\"len\":677,\"segments\":[10294,8879,9312]}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 v1 影子与实时差距可读取",
+      "ok": true,
+      "detail": "{\"ghost\":true,\"delta\":-0.6776177563920776,\"setup\":\"均衡\",\"level\":1,\"energy\":0,\"left\":0}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 v2 完整单圈轨迹与三段时间",
+      "ok": true,
+      "detail": "{\"finish\":28.52657610428294,\"len\":677,\"segments\":[10327,8878,9322]}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 v2 影子与实时差距可读取",
+      "ok": true,
+      "detail": "{\"ghost\":true,\"delta\":-0.6197119478585282,\"setup\":\"均衡\",\"level\":1,\"energy\":0,\"left\":0}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 v2 注入赛可暂停且规则不漂移",
+      "ok": true,
+      "detail": "{\"before\":{\"rule\":2,\"elapsed\":0,\"d\":0,\"phase\":\"race\"},\"after\":{\"phase\":\"paused\",\"rule\":2,\"elapsed\":0}}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 继续后仍保留注入 v2",
+      "ok": true,
+      "detail": "{\"phase\":\"race\",\"rule\":2}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 暂停重开保持当前 v2 规则",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":2,\"key\":\"nightshift-trial-v2-port\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 首页单圈计时真实入口为 v2",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":2,\"key\":\"nightshift-trial-v2-port\",\"time\":23.456}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 经典规则计时真实入口为 v1",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":1,\"key\":\"nightshift-trial-v1-port\",\"time\":12.345}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 每日挑战显式 v2 参数被强制 v1",
+      "ok": true,
+      "detail": "{\"enter\":{\"rule\":1,\"key\":\"nightshift-trial-v1-port\",\"daily\":true},\"forced\":{\"rule\":1,\"key\":\"nightshift-trial-v1-port\",\"daily\":true}}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 v1 影子/PB/杯赛/身份未被 v2 试验改写",
+      "ok": true,
+      "detail": "{\"same\":true,\"v2RecordKeys\":[]}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 模拟 SDK 未见写类调用",
+      "ok": true,
+      "detail": "[\"resolve_session\"]",
+      "evidence": "模拟SDK"
+    },
+    {
+      "item": "竖屏402x776/登录 无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "横屏776x402/未登录 首页玩家入口预览读取 v2 新影子",
+      "ok": true,
+      "detail": "{\"key\":\"nightshift-trial-v2-port\",\"time\":23.456,\"pb\":61000}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 旧杯赛与生涯数据可读",
+      "ok": true,
+      "detail": "{\"cup\":true,\"credits\":7777}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 v2 release 对齐普通竞速",
+      "ok": true,
+      "detail": "{\"race\":1.8566074406021595,\"v2\":1.8566074406021595}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 v1 release 保留旧物理",
+      "ok": true,
+      "detail": "{\"v1\":2.8487519024196626,\"v2\":1.8566074406021595}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 每日传入 v2 仍走 v1（release）",
+      "ok": true,
+      "detail": "{\"rule\":1,\"x\":2.8487519024196626,\"v1\":2.8487519024196626}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 v2 reverse 对齐普通竞速",
+      "ok": true,
+      "detail": "{\"race\":-1.2534505119938701,\"v2\":-1.2534505119938701}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 v1 reverse 保留旧物理",
+      "ok": true,
+      "detail": "{\"v1\":0.6162809622544658,\"v2\":-1.2534505119938701}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 每日传入 v2 仍走 v1（reverse）",
+      "ok": true,
+      "detail": "{\"rule\":1,\"x\":0.6162809622544658,\"v1\":0.6162809622544658}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 高速/偏线 {\"speed\":120} v2 对齐竞速",
+      "ok": true,
+      "detail": "{\"race\":-1.2916355739085588,\"v2\":-1.2916355739085588}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 高速/偏线 {\"start\":7} v2 对齐竞速",
+      "ok": true,
+      "detail": "{\"race\":5.509856501195671,\"v2\":5.509856501195671}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 高速/偏线 {\"start\":-7} v2 对齐竞速",
+      "ok": true,
+      "detail": "{\"race\":-8.158657380610663,\"v2\":-8.158657380610663}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 v2 路面响应对齐竞速且固定图 v1 保留旧路面",
+      "ok": true,
+      "detail": "{\"v2\":0.94,\"race\":0.94,\"v1\":1}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 v2 未隐式开启 A1-A4 且保持基准车/专业难度",
+      "ok": true,
+      "detail": "{\"rule\":2,\"link\":false,\"brake\":false,\"exit\":false,\"neutral\":false}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 v2 未知规则报错",
+      "ok": true,
+      "detail": "resetRace(true,3) 抛出",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 v2 基础漂移仍可用",
+      "ok": true,
+      "detail": "{\"dir\":1,\"total\":52.83403521828318,\"angle\":0.9943407582463154,\"rule\":2}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 v1 完整单圈轨迹与三段时间",
+      "ok": true,
+      "detail": "{\"finish\":28.484764487215845,\"len\":677,\"segments\":[10294,8879,9312]}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 v1 影子与实时差距可读取",
+      "ok": true,
+      "detail": "{\"ghost\":true,\"delta\":-0.6776177563920776,\"setup\":\"均衡\",\"level\":1,\"energy\":0,\"left\":0}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 v2 完整单圈轨迹与三段时间",
+      "ok": true,
+      "detail": "{\"finish\":28.52657610428294,\"len\":677,\"segments\":[10327,8878,9322]}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 v2 影子与实时差距可读取",
+      "ok": true,
+      "detail": "{\"ghost\":true,\"delta\":-0.6197119478585282,\"setup\":\"均衡\",\"level\":1,\"energy\":0,\"left\":0}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 v2 注入赛可暂停且规则不漂移",
+      "ok": true,
+      "detail": "{\"before\":{\"rule\":2,\"elapsed\":0,\"d\":0,\"phase\":\"race\"},\"after\":{\"phase\":\"paused\",\"rule\":2,\"elapsed\":0}}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 继续后仍保留注入 v2",
+      "ok": true,
+      "detail": "{\"phase\":\"race\",\"rule\":2}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 暂停重开保持当前 v2 规则",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":2,\"key\":\"nightshift-trial-v2-port\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 首页单圈计时真实入口为 v2",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":2,\"key\":\"nightshift-trial-v2-port\",\"time\":23.456}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 经典规则计时真实入口为 v1",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":1,\"key\":\"nightshift-trial-v1-port\",\"time\":12.345}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 每日挑战显式 v2 参数被强制 v1",
+      "ok": true,
+      "detail": "{\"enter\":{\"rule\":1,\"key\":\"nightshift-trial-v1-port\",\"daily\":true},\"forced\":{\"rule\":1,\"key\":\"nightshift-trial-v1-port\",\"daily\":true}}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 v1 影子/PB/杯赛/身份未被 v2 试验改写",
+      "ok": true,
+      "detail": "{\"same\":true,\"v2RecordKeys\":[]}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 模拟 SDK 未见写类调用",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "模拟SDK"
+    },
+    {
+      "item": "横屏776x402/未登录 无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "横屏776x402/登录 首页玩家入口预览读取 v2 新影子",
+      "ok": true,
+      "detail": "{\"key\":\"nightshift-trial-v2-port\",\"time\":23.456,\"pb\":61000}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 旧杯赛与生涯数据可读",
+      "ok": true,
+      "detail": "{\"cup\":true,\"credits\":7777}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 v2 release 对齐普通竞速",
+      "ok": true,
+      "detail": "{\"race\":1.8566074406021595,\"v2\":1.8566074406021595}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 v1 release 保留旧物理",
+      "ok": true,
+      "detail": "{\"v1\":2.8487519024196626,\"v2\":1.8566074406021595}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 每日传入 v2 仍走 v1（release）",
+      "ok": true,
+      "detail": "{\"rule\":1,\"x\":2.8487519024196626,\"v1\":2.8487519024196626}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 v2 reverse 对齐普通竞速",
+      "ok": true,
+      "detail": "{\"race\":-1.2534505119938701,\"v2\":-1.2534505119938701}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 v1 reverse 保留旧物理",
+      "ok": true,
+      "detail": "{\"v1\":0.6162809622544658,\"v2\":-1.2534505119938701}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 每日传入 v2 仍走 v1（reverse）",
+      "ok": true,
+      "detail": "{\"rule\":1,\"x\":0.6162809622544658,\"v1\":0.6162809622544658}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 高速/偏线 {\"speed\":120} v2 对齐竞速",
+      "ok": true,
+      "detail": "{\"race\":-1.2916355739085588,\"v2\":-1.2916355739085588}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 高速/偏线 {\"start\":7} v2 对齐竞速",
+      "ok": true,
+      "detail": "{\"race\":5.509856501195671,\"v2\":5.509856501195671}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 高速/偏线 {\"start\":-7} v2 对齐竞速",
+      "ok": true,
+      "detail": "{\"race\":-8.158657380610663,\"v2\":-8.158657380610663}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 v2 路面响应对齐竞速且固定图 v1 保留旧路面",
+      "ok": true,
+      "detail": "{\"v2\":0.94,\"race\":0.94,\"v1\":1}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 v2 未隐式开启 A1-A4 且保持基准车/专业难度",
+      "ok": true,
+      "detail": "{\"rule\":2,\"link\":false,\"brake\":false,\"exit\":false,\"neutral\":false}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 v2 未知规则报错",
+      "ok": true,
+      "detail": "resetRace(true,3) 抛出",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 v2 基础漂移仍可用",
+      "ok": true,
+      "detail": "{\"dir\":1,\"total\":52.83403521828318,\"angle\":0.9943407582463154,\"rule\":2}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 v1 完整单圈轨迹与三段时间",
+      "ok": true,
+      "detail": "{\"finish\":28.484764487215845,\"len\":677,\"segments\":[10294,8879,9312]}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 v1 影子与实时差距可读取",
+      "ok": true,
+      "detail": "{\"ghost\":true,\"delta\":-0.6776177563920776,\"setup\":\"均衡\",\"level\":1,\"energy\":0,\"left\":0}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 v2 完整单圈轨迹与三段时间",
+      "ok": true,
+      "detail": "{\"finish\":28.52657610428294,\"len\":677,\"segments\":[10327,8878,9322]}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 v2 影子与实时差距可读取",
+      "ok": true,
+      "detail": "{\"ghost\":true,\"delta\":-0.6197119478585282,\"setup\":\"均衡\",\"level\":1,\"energy\":0,\"left\":0}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 v2 注入赛可暂停且规则不漂移",
+      "ok": true,
+      "detail": "{\"before\":{\"rule\":2,\"elapsed\":0,\"d\":0,\"phase\":\"race\"},\"after\":{\"phase\":\"paused\",\"rule\":2,\"elapsed\":0}}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/登录 继续后仍保留注入 v2",
+      "ok": true,
+      "detail": "{\"phase\":\"race\",\"rule\":2}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/登录 暂停重开保持当前 v2 规则",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":2,\"key\":\"nightshift-trial-v2-port\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/登录 首页单圈计时真实入口为 v2",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":2,\"key\":\"nightshift-trial-v2-port\",\"time\":23.456}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/登录 经典规则计时真实入口为 v1",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":1,\"key\":\"nightshift-trial-v1-port\",\"time\":12.345}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/登录 每日挑战显式 v2 参数被强制 v1",
+      "ok": true,
+      "detail": "{\"enter\":{\"rule\":1,\"key\":\"nightshift-trial-v1-port\",\"daily\":true},\"forced\":{\"rule\":1,\"key\":\"nightshift-trial-v1-port\",\"daily\":true}}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 v1 影子/PB/杯赛/身份未被 v2 试验改写",
+      "ok": true,
+      "detail": "{\"same\":true,\"v2RecordKeys\":[]}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 模拟 SDK 未见写类调用",
+      "ok": true,
+      "detail": "[\"resolve_session\"]",
+      "evidence": "模拟SDK"
+    },
+    {
+      "item": "横屏776x402/登录 无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "PC1280x800/未登录 首页玩家入口预览读取 v2 新影子",
+      "ok": true,
+      "detail": "{\"key\":\"nightshift-trial-v2-port\",\"time\":23.456,\"pb\":61000}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 旧杯赛与生涯数据可读",
+      "ok": true,
+      "detail": "{\"cup\":true,\"credits\":7777}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 v2 release 对齐普通竞速",
+      "ok": true,
+      "detail": "{\"race\":1.8566074406021595,\"v2\":1.8566074406021595}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 v1 release 保留旧物理",
+      "ok": true,
+      "detail": "{\"v1\":2.8487519024196626,\"v2\":1.8566074406021595}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 每日传入 v2 仍走 v1（release）",
+      "ok": true,
+      "detail": "{\"rule\":1,\"x\":2.8487519024196626,\"v1\":2.8487519024196626}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 v2 reverse 对齐普通竞速",
+      "ok": true,
+      "detail": "{\"race\":-1.2534505119938701,\"v2\":-1.2534505119938701}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 v1 reverse 保留旧物理",
+      "ok": true,
+      "detail": "{\"v1\":0.6162809622544658,\"v2\":-1.2534505119938701}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 每日传入 v2 仍走 v1（reverse）",
+      "ok": true,
+      "detail": "{\"rule\":1,\"x\":0.6162809622544658,\"v1\":0.6162809622544658}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 高速/偏线 {\"speed\":120} v2 对齐竞速",
+      "ok": true,
+      "detail": "{\"race\":-1.2916355739085588,\"v2\":-1.2916355739085588}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 高速/偏线 {\"start\":7} v2 对齐竞速",
+      "ok": true,
+      "detail": "{\"race\":5.509856501195671,\"v2\":5.509856501195671}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 高速/偏线 {\"start\":-7} v2 对齐竞速",
+      "ok": true,
+      "detail": "{\"race\":-8.158657380610663,\"v2\":-8.158657380610663}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 v2 路面响应对齐竞速且固定图 v1 保留旧路面",
+      "ok": true,
+      "detail": "{\"v2\":0.94,\"race\":0.94,\"v1\":1}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 v2 未隐式开启 A1-A4 且保持基准车/专业难度",
+      "ok": true,
+      "detail": "{\"rule\":2,\"link\":false,\"brake\":false,\"exit\":false,\"neutral\":false}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 v2 未知规则报错",
+      "ok": true,
+      "detail": "resetRace(true,3) 抛出",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 v2 基础漂移仍可用",
+      "ok": true,
+      "detail": "{\"dir\":1,\"total\":52.83403521828318,\"angle\":0.9943407582463154,\"rule\":2}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 v1 完整单圈轨迹与三段时间",
+      "ok": true,
+      "detail": "{\"finish\":28.484764487215845,\"len\":677,\"segments\":[10294,8879,9312]}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 v1 影子与实时差距可读取",
+      "ok": true,
+      "detail": "{\"ghost\":true,\"delta\":-0.6776177563920776,\"setup\":\"均衡\",\"level\":1,\"energy\":0,\"left\":0}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 v2 完整单圈轨迹与三段时间",
+      "ok": true,
+      "detail": "{\"finish\":28.52657610428294,\"len\":677,\"segments\":[10327,8878,9322]}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 v2 影子与实时差距可读取",
+      "ok": true,
+      "detail": "{\"ghost\":true,\"delta\":-0.6197119478585282,\"setup\":\"均衡\",\"level\":1,\"energy\":0,\"left\":0}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 v2 注入赛可暂停且规则不漂移",
+      "ok": true,
+      "detail": "{\"before\":{\"rule\":2,\"elapsed\":0,\"d\":0,\"phase\":\"race\"},\"after\":{\"phase\":\"paused\",\"rule\":2,\"elapsed\":0}}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 继续后仍保留注入 v2",
+      "ok": true,
+      "detail": "{\"phase\":\"race\",\"rule\":2}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 暂停重开保持当前 v2 规则",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":2,\"key\":\"nightshift-trial-v2-port\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 首页单圈计时真实入口为 v2",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":2,\"key\":\"nightshift-trial-v2-port\",\"time\":23.456}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 经典规则计时真实入口为 v1",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":1,\"key\":\"nightshift-trial-v1-port\",\"time\":12.345}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 每日挑战显式 v2 参数被强制 v1",
+      "ok": true,
+      "detail": "{\"enter\":{\"rule\":1,\"key\":\"nightshift-trial-v1-port\",\"daily\":true},\"forced\":{\"rule\":1,\"key\":\"nightshift-trial-v1-port\",\"daily\":true}}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 v1 影子/PB/杯赛/身份未被 v2 试验改写",
+      "ok": true,
+      "detail": "{\"same\":true,\"v2RecordKeys\":[]}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 模拟 SDK 未见写类调用",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "模拟SDK"
+    },
+    {
+      "item": "PC1280x800/未登录 无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "PC1280x800/登录 首页玩家入口预览读取 v2 新影子",
+      "ok": true,
+      "detail": "{\"key\":\"nightshift-trial-v2-port\",\"time\":23.456,\"pb\":61000}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 旧杯赛与生涯数据可读",
+      "ok": true,
+      "detail": "{\"cup\":true,\"credits\":7777}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 v2 release 对齐普通竞速",
+      "ok": true,
+      "detail": "{\"race\":1.8566074406021595,\"v2\":1.8566074406021595}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 v1 release 保留旧物理",
+      "ok": true,
+      "detail": "{\"v1\":2.8487519024196626,\"v2\":1.8566074406021595}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 每日传入 v2 仍走 v1（release）",
+      "ok": true,
+      "detail": "{\"rule\":1,\"x\":2.8487519024196626,\"v1\":2.8487519024196626}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 v2 reverse 对齐普通竞速",
+      "ok": true,
+      "detail": "{\"race\":-1.2534505119938701,\"v2\":-1.2534505119938701}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 v1 reverse 保留旧物理",
+      "ok": true,
+      "detail": "{\"v1\":0.6162809622544658,\"v2\":-1.2534505119938701}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 每日传入 v2 仍走 v1（reverse）",
+      "ok": true,
+      "detail": "{\"rule\":1,\"x\":0.6162809622544658,\"v1\":0.6162809622544658}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 高速/偏线 {\"speed\":120} v2 对齐竞速",
+      "ok": true,
+      "detail": "{\"race\":-1.2916355739085588,\"v2\":-1.2916355739085588}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 高速/偏线 {\"start\":7} v2 对齐竞速",
+      "ok": true,
+      "detail": "{\"race\":5.509856501195671,\"v2\":5.509856501195671}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 高速/偏线 {\"start\":-7} v2 对齐竞速",
+      "ok": true,
+      "detail": "{\"race\":-8.158657380610663,\"v2\":-8.158657380610663}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 v2 路面响应对齐竞速且固定图 v1 保留旧路面",
+      "ok": true,
+      "detail": "{\"v2\":0.94,\"race\":0.94,\"v1\":1}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 v2 未隐式开启 A1-A4 且保持基准车/专业难度",
+      "ok": true,
+      "detail": "{\"rule\":2,\"link\":false,\"brake\":false,\"exit\":false,\"neutral\":false}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 v2 未知规则报错",
+      "ok": true,
+      "detail": "resetRace(true,3) 抛出",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 v2 基础漂移仍可用",
+      "ok": true,
+      "detail": "{\"dir\":1,\"total\":52.83403521828318,\"angle\":0.9943407582463154,\"rule\":2}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 v1 完整单圈轨迹与三段时间",
+      "ok": true,
+      "detail": "{\"finish\":28.484764487215845,\"len\":677,\"segments\":[10294,8879,9312]}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 v1 影子与实时差距可读取",
+      "ok": true,
+      "detail": "{\"ghost\":true,\"delta\":-0.6776177563920776,\"setup\":\"均衡\",\"level\":1,\"energy\":0,\"left\":0}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 v2 完整单圈轨迹与三段时间",
+      "ok": true,
+      "detail": "{\"finish\":28.52657610428294,\"len\":677,\"segments\":[10327,8878,9322]}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 v2 影子与实时差距可读取",
+      "ok": true,
+      "detail": "{\"ghost\":true,\"delta\":-0.6197119478585282,\"setup\":\"均衡\",\"level\":1,\"energy\":0,\"left\":0}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 v2 注入赛可暂停且规则不漂移",
+      "ok": true,
+      "detail": "{\"before\":{\"rule\":2,\"elapsed\":0,\"d\":0,\"phase\":\"race\"},\"after\":{\"phase\":\"paused\",\"rule\":2,\"elapsed\":0}}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/登录 继续后仍保留注入 v2",
+      "ok": true,
+      "detail": "{\"phase\":\"race\",\"rule\":2}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/登录 暂停重开保持当前 v2 规则",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":2,\"key\":\"nightshift-trial-v2-port\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/登录 首页单圈计时真实入口为 v2",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":2,\"key\":\"nightshift-trial-v2-port\",\"time\":23.456}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/登录 经典规则计时真实入口为 v1",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":1,\"key\":\"nightshift-trial-v1-port\",\"time\":12.345}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/登录 每日挑战显式 v2 参数被强制 v1",
+      "ok": true,
+      "detail": "{\"enter\":{\"rule\":1,\"key\":\"nightshift-trial-v1-port\",\"daily\":true},\"forced\":{\"rule\":1,\"key\":\"nightshift-trial-v1-port\",\"daily\":true}}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 v1 影子/PB/杯赛/身份未被 v2 试验改写",
+      "ok": true,
+      "detail": "{\"same\":true,\"v2RecordKeys\":[]}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 模拟 SDK 未见写类调用",
+      "ok": true,
+      "detail": "[\"resolve_session\"]",
+      "evidence": "模拟SDK"
+    },
+    {
+      "item": "PC1280x800/登录 无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    }
+  ]
+}

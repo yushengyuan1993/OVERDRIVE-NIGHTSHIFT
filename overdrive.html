@@ -824,6 +824,7 @@ dialog:not(.award){max-width:calc(100cqw - 2 * max(6px,var(--left),var(--right))
       <button id="garageButton" aria-controls="garage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 3-6h12l3 6v7H3zm0 0h18M5 18v2m14-2v2M6 14h2m8 0h2"/></svg>车库</button>
       <button class="icon" id="moreTools" aria-label="更多工具" aria-expanded="false" aria-controls="morePanel" title="更多工具"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg></button>
       <div class="morePanel" id="morePanel" role="group" aria-label="更多工具">
+        <button class="icon" id="legacyTrial" title="经典规则单圈计时" aria-label="经典规则单圈计时"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 0v4m0 8 3-4"/></svg><span>经典规则计时</span></button>
         <button class="icon" id="sound" title="开启声音" aria-label="声音" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9v6h5l6 5V4L7 9z"/><path class="off" d="M17 10l5 5m0-5-5 5"/><path class="on" d="M16.5 8q4 4 0 8m3-11q6 7 0 14"/></svg><span>声音</span></button>
         <button class="icon" id="help" title="驾驶说明" aria-label="驾驶说明" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14m0 3h.01"/></svg><span>驾驶说明</span></button>
         <button class="icon" id="flipScreen" hidden aria-label="翻转横屏方向" title="翻转横屏方向"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 0 1 16-4l2 3m0-5v5h-5M21 14a9 9 0 0 1-16 4l-2-3m0 5v-5h5"/></svg><span>翻转方向</span></button>
@@ -1689,6 +1690,10 @@ const pavements=[
  {name:'黑曜岩',extra:'冷却钢板',response:1,section:1,ranges:[[1140,1434],[2034,2208]]}
 ];
 let pavement,sections;
+// 规则版本与地图码、云快照格式分别管理；v2 暂只供隔离验证。
+const TRIAL_RULE_V1=1,TRIAL_RULE_V2=2;
+let activeTrialRule=TRIAL_RULE_V1;
+const modernHandling=()=>!trial||activeTrialRule===TRIAL_RULE_V2;
 function pavementAt(d,lead=0){
  const s=mod(d,L);
  for(const [a,b] of sections){
@@ -1700,7 +1705,7 @@ function pavementAt(d,lead=0){
 }
 function handlingAt(d){
  // 旧图计时保持原有影子物理。天气愈严苛，路面影响愈弱，暴雪完全沿用原值。
- if(trial&&!course.code)return weather.grip;
+ if(trial&&!modernHandling()&&!course.code)return weather.grip;
  const grip=mix(pavement.response,pavement.section,pavementAt(d));
  return clamp(weather.grip*mix(1,grip,clamp((weather.grip-.76)/.24)),.76,1.02);
 }
@@ -2127,7 +2132,10 @@ function trialDelta(){
  return (hero.finish||elapsed)-mix(a[i][0],a[i+1][0],p-i)/1000;
 }
 function say(s,d=1.15){msg=s;msgEnd=elapsed+d;events.push('say')}
-function resetRace(timed=false){
+function resetRace(timed=false,rule=TRIAL_RULE_V1){
+ if(timed&&rule!==TRIAL_RULE_V1&&rule!==TRIAL_RULE_V2)throw new Error('Unsupported trial rule');
+ // 日赛版本由服务端限定，任何调用均不能将其切换到 v2。
+ activeTrialRule=timed&&!dailyRun?rule:TRIAL_RULE_V1;
  steeringPointers.clear();steeringLightsDirty=false;
  finishProgress=-1;
  trial=timed;LAPS=trial?1:raceLaps();
@@ -2260,7 +2268,7 @@ function human(c,dt){
  // 正常按住仍用原来的入漂节奏。松手快速回正，反打只在消除旧方向时提速。
  // 计时赛沿用旧响应，确保相同输入可复现已有影子。
  let turnRate=10;
- if(!trial){
+ if(modernHandling()){
    if(!steer)turnRate=28;
    else if(steer*c.steer<0)turnRate=32;
  }
@@ -2351,7 +2359,7 @@ function human(c,dt){
  // 漂移时保留侧向惯性，车头朝弯内偏转。靠近内侧护栏时减小转向，松手后平滑恢复抓地力。
  const sideForce=clamp(k*c.v*c.v*.083,-15.6,15.6);
  // 高速时只收敛小幅修正，持续转向保留满舵能力。
- const trim=trial?1:1-.18*clamp((c.v-78)/38)*(1-abs(c.steer));
+ const trim=modernHandling()?1-.18*clamp((c.v-78)/38)*(1-abs(c.steer)):1;
  const grip=c.steer*trim*(10.2+min(7,c.v*.078))*sqrt(s.turn)-sideForce;
  const carve=c.steer*(10.5-8*clamp(c.steer*c.x/6))-.62*sideForce;
  let lateral=mix(grip,carve,slide)+weather.gust;
@@ -2368,13 +2376,13 @@ function human(c,dt){
    if(!steer)lateral=lateral*.42-c.x*.48;
    if(c.x*lateral>0)lateral*=1-clamp((abs(c.x)-5.6)/2.4);
    lateral-=Math.sign(c.x)*max(0,abs(c.x)-7)*5;
- }else if(!trial&&level===1&&c.x*steer>=0&&c.x*lateral>0){
+ }else if(modernHandling()&&level===1&&c.x*steer>=0&&c.x*lateral>0){
    // 专业仅在最后约 1.6 米减缓向护栏的侧移，包括松手后的外滑，反打时不介入。
    lateral*=1-.5*clamp((abs(c.x)-6.8)/1.6);
  }
  // 刚按下时快速响应，持续转向逐步回到原有惯性，避免长弯过早贴到内侧。
  let rate=6.8;
- if(!trial){
+ if(modernHandling()){
    if(!steer)rate=20;
    else if(steer*c.dx<0)rate=26;
    else rate=mix(16,rate,abs(c.steer));
@@ -4572,6 +4580,7 @@ function controls(){
  const onTrack=playing||phase==='paused';
  if(driving!==onTrack){driving=onTrack;resize()}
  $('garage').hidden=phase!=='garage';$('garageButton').hidden=$('difficulty').hidden=$('careerButton').hidden=!home;
+ $('legacyTrial').hidden=!home;
  app.querySelector('.top').hidden=phase==='garage';
  $('home').hidden=$('brand').hidden=$('shade').hidden=$('help').hidden=!home;
  $('pause').hidden=$('view').hidden=!playing;
@@ -4617,13 +4626,11 @@ function announce(v){$('notice').textContent=v}
 // 短局保留原圈数及历史纪录。标准赛按圈数隔离，单圈计时与两种赛程无关。
 const suffix=id=>id==='clear'?'':'-weather-'+id;
 const recordKey=(id=raceClimate())=>'nightshift-record-v1'+(course.id==='port'?'':'-'+course.id)+suffix(id)+(sprint?'':'-standard-'+course.laps)+(difficulty===1?'':'-level-'+difficulty);
-// 规则版本与地图码、云快照格式分别管理。v2 键先预留，运行时仍固定 v1。
-const TRIAL_RULE_V1=1,TRIAL_RULE_V2=2;
-let activeTrialRule=TRIAL_RULE_V1;
-function trialRuleFor(run){
- // 每日赛在服务端扩版前始终使用 v1；普通计时也尚未启用 v2。
+// 每日赛固定 v1；普通计时默认 v2，也可从经典入口选择 v1。
+function trialRuleFor(run,preferred=TRIAL_RULE_V2){
  if(run)return TRIAL_RULE_V1;
- return TRIAL_RULE_V1;
+ if(preferred!==TRIAL_RULE_V1&&preferred!==TRIAL_RULE_V2)throw new Error('Unsupported trial rule');
+ return preferred;
 }
 function trialKey(rule,id=trialClimate()){
  if(rule!==TRIAL_RULE_V1&&rule!==TRIAL_RULE_V2)throw new Error('Unsupported trial rule');
@@ -5039,7 +5046,7 @@ function showForecast(){
  $('weatherMode').textContent=weatherName(mode);$('forecast').textContent=detail;
  $('weatherIcon').setAttribute('d',weatherIcons[icon]||weatherIcons.wind);
  $('weather').setAttribute('aria-label',weatherName(mode)+'，'+detail+'。点击切换天气');
- $('trialWeather').textContent=weatherName(trialClimate());
+ $('trialWeather').textContent='新规则 · '+weatherName(trialClimate());
 }
 function setLength(short){
  if(phase!=='home'||sprint===short)return;
@@ -5061,22 +5068,22 @@ function choose(delta){
  if(phase!=='home'||$('guide').open||$('series').open||$('career').open||$('routes').open)return;
  loadCourse(courseIndex+(course.code&&delta<0?0:delta));resetRace();controls();synth.cue('click');
 }
-function start(timed=false,run=null){
+function start(timed=false,run=null,preferred=TRIAL_RULE_V2){
  if($('panel').open)$('panel').close();
- dailyRun=run;activeTrialRule=trialRuleFor(run);readRecord(activeTrialRule);
+ dailyRun=run;activeTrialRule=trialRuleFor(run,preferred);readRecord(activeTrialRule);
  $('dailyStatus').hidden=true;
- release();resetRace(timed);phase='count';lastTime=performance.now();acc=0;
+ release();resetRace(timed,activeTrialRule);phase='count';lastTime=performance.now();acc=0;
  controls();synth.cue('tick');announce('倒计时，准备起跑');
 }
 function home(){
  $('panel').close();release();
- if(dailyRun){dailyRun=null;readRecord(trialRuleFor(dailyRun))}
+ dailyRun=null;
  $('dailyStatus').hidden=true;
  if(cup){
    cup=null;
    if(returnGenerated||courseIndex!==returnCourse)loadCourse(returnCourse,returnGenerated);else readRecord(trialRuleFor(dailyRun));
    returnGenerated=null;
- }
+ }else readRecord(trialRuleFor(null));
  resetRace();phase='home';
  synth.update(0,false,0,false);controls();
 }
@@ -5224,7 +5231,7 @@ function pause(){
  if(phase!=='race'&&phase!=='count')return;
  previous=phase;phase='paused';release();synth.update(0,false,0,false);
  $('advance').hidden=true;
- $('caption').textContent=course.name+' · '+weatherName(weather.id)+' · '+(dailyRun?'每日挑战':trial?'单圈计时':levels[raceLevel()]+' · '+raceLabel());$('result').textContent='比赛已暂停';
+ $('caption').textContent=course.name+' · '+weatherName(weather.id)+' · '+(dailyRun?'每日挑战':trial?'单圈计时 · '+(activeTrialRule===TRIAL_RULE_V1?'经典规则':'新规则'):levels[raceLevel()]+' · '+raceLabel());$('result').textContent='比赛已暂停';
  $('resume').hidden=false;$('again').className='secondary';$('again').textContent=trial?'重新计时':'重新比赛';
  showStats([trial?['计时最佳',trialBest?fmt(trialBest.time):'首次计时']:['当前排名',rank+' / 6'],['已行驶',(hero.d/1000).toFixed(2)+' km'],['比赛用时',fmt(elapsed)]]);
  controls();$('panel').showModal();
@@ -5240,7 +5247,7 @@ function timeTrialResult(){
    trialBest={time:hero.finish,samples:trace};
    saveBest(trialKey(activeTrialRule),trialBest);showTrialTime();
  }
- $('caption').textContent=course.name+' · '+weatherName(weather.mode)+' · 单圈计时';
+ $('caption').textContent=course.name+' · '+weatherName(weather.mode)+' · 单圈计时 · '+(activeTrialRule===TRIAL_RULE_V1?'经典规则':'新规则');
  const diff=old?(Math.round(hero.finish*1000)-Math.round(old.time*1000))/1000:0;
  $('result').textContent=!old?'首圈完成 · 影子已保存':diff===0?'与最佳持平':
    (record?'新纪录 · 快 ':'比最佳慢 ')+abs(diff).toFixed(3)+' 秒';
@@ -5330,10 +5337,11 @@ $('advance').onclick=()=>{
  loadCourse(courseIndex+1);start();
 };
 $('start').onclick=()=>start();$('trial').onclick=()=>start(true);
+$('legacyTrial').onclick=()=>{if(phase==='home')start(true,null,TRIAL_RULE_V1)};
 $('again').onclick=()=>{
  // 暂停重开仍是同一次未提交的挑战。完成后回榜，下一次开赛需重新领取凭证。
  if(phase==='finish'&&dailyRun){home();$('dailyButton').click();return}
- start(trial,dailyRun);
+ start(trial,dailyRun,activeTrialRule);
 };
 $('resume').onclick=resume;
 $('exit').onclick=home;$('view').onclick=changeView;

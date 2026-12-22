@@ -2,11 +2,11 @@
   "meta": {
     "node": "v22.23.4",
     "source": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/overdrive.html",
-    "at": "2026-12-22T01:36:20.503Z"
+    "at": "2026-12-22T07:41:30.240Z"
   },
   "summary": {
-    "total": 360,
-    "pass": 360,
+    "total": 370,
+    "pass": 370,
     "fail": 0,
     "byEvidence": {
       "注入探针": {
@@ -19,6 +19,10 @@
       },
       "模拟SDK": {
         "pass": 30,
+        "fail": 0
+      },
+      "真实按钮": {
+        "pass": 10,
         "fail": 0
       },
       "真实键盘事件": {
@@ -190,16 +194,23 @@
       "env": "竖屏360x540/未登录/旧档"
     },
     {
-      "item": "竖屏360x540/未登录/旧档 旧档纪录/影子/成就/杯赛/游客身份被读取",
+      "item": "竖屏360x540/未登录/旧档 首页 v2 新纪录/影子/成就/杯赛/游客身份被读取",
       "ok": true,
-      "detail": "{\"pb\":55000,\"trial\":{\"time\":120,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
+      "detail": "{\"pb\":55000,\"preview\":\"nightshift-trial-v2-port\",\"trial\":{\"time\":180,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
       "evidence": "注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 经典入口读取 v1 旧影子",
+      "ok": true,
+      "detail": "{\"key\":\"nightshift-trial-v1-port\",\"trial\":{\"time\":120,\"samples\":677,\"valid\":true}}",
+      "evidence": "真实按钮",
       "env": "竖屏360x540/未登录/旧档"
     },
     {
       "item": "竖屏360x540/未登录/旧档 A3 验证过程未改写旧档键",
       "ok": true,
-      "detail": "keys=7",
+      "detail": "keys=8",
       "evidence": "注入探针",
       "env": "竖屏360x540/未登录/旧档"
     },
@@ -365,16 +376,23 @@
       "env": "竖屏360x540/登录/旧档"
     },
     {
-      "item": "竖屏360x540/登录/旧档 旧档纪录/影子/成就/杯赛/游客身份被读取",
+      "item": "竖屏360x540/登录/旧档 首页 v2 新纪录/影子/成就/杯赛/游客身份被读取",
       "ok": true,
-      "detail": "{\"pb\":55000,\"trial\":{\"time\":120,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
+      "detail": "{\"pb\":55000,\"preview\":\"nightshift-trial-v2-port\",\"trial\":{\"time\":180,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
       "evidence": "注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 经典入口读取 v1 旧影子",
+      "ok": true,
+      "detail": "{\"key\":\"nightshift-trial-v1-port\",\"trial\":{\"time\":120,\"samples\":677,\"valid\":true}}",
+      "evidence": "真实按钮",
       "env": "竖屏360x540/登录/旧档"
     },
     {
       "item": "竖屏360x540/登录/旧档 A3 验证过程未改写旧档键",
       "ok": true,
-      "detail": "keys=9",
+      "detail": "keys=10",
       "evidence": "注入探针",
       "env": "竖屏360x540/登录/旧档"
     },
@@ -540,16 +558,23 @@
       "env": "竖屏402x776/未登录/旧档"
     },
     {
-      "item": "竖屏402x776/未登录/旧档 旧档纪录/影子/成就/杯赛/游客身份被读取",
+      "item": "竖屏402x776/未登录/旧档 首页 v2 新纪录/影子/成就/杯赛/游客身份被读取",
       "ok": true,
-      "detail": "{\"pb\":55000,\"trial\":{\"time\":120,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
+      "detail": "{\"pb\":55000,\"preview\":\"nightshift-trial-v2-port\",\"trial\":{\"time\":180,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
       "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 经典入口读取 v1 旧影子",
+      "ok": true,
+      "detail": "{\"key\":\"nightshift-trial-v1-port\",\"trial\":{\"time\":120,\"samples\":677,\"valid\":true}}",
+      "evidence": "真实按钮",
       "env": "竖屏402x776/未登录/旧档"
     },
     {
       "item": "竖屏402x776/未登录/旧档 A3 验证过程未改写旧档键",
       "ok": true,
-      "detail": "keys=7",
+      "detail": "keys=8",
       "evidence": "注入探针",
       "env": "竖屏402x776/未登录/旧档"
     },
@@ -715,16 +740,23 @@
       "env": "竖屏402x776/登录/旧档"
     },
     {
-      "item": "竖屏402x776/登录/旧档 旧档纪录/影子/成就/杯赛/游客身份被读取",
+      "item": "竖屏402x776/登录/旧档 首页 v2 新纪录/影子/成就/杯赛/游客身份被读取",
       "ok": true,
-      "detail": "{\"pb\":55000,\"trial\":{\"time\":120,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
+      "detail": "{\"pb\":55000,\"preview\":\"nightshift-trial-v2-port\",\"trial\":{\"time\":180,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
       "evidence": "注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 经典入口读取 v1 旧影子",
+      "ok": true,
+      "detail": "{\"key\":\"nightshift-trial-v1-port\",\"trial\":{\"time\":120,\"samples\":677,\"valid\":true}}",
+      "evidence": "真实按钮",
       "env": "竖屏402x776/登录/旧档"
     },
     {
       "item": "竖屏402x776/登录/旧档 A3 验证过程未改写旧档键",
       "ok": true,
-      "detail": "keys=9",
+      "detail": "keys=10",
       "evidence": "注入探针",
       "env": "竖屏402x776/登录/旧档"
     },
@@ -890,16 +922,23 @@
       "env": "横屏776x402/未登录/旧档"
     },
     {
-      "item": "横屏776x402/未登录/旧档 旧档纪录/影子/成就/杯赛/游客身份被读取",
+      "item": "横屏776x402/未登录/旧档 首页 v2 新纪录/影子/成就/杯赛/游客身份被读取",
       "ok": true,
-      "detail": "{\"pb\":55000,\"trial\":{\"time\":120,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
+      "detail": "{\"pb\":55000,\"preview\":\"nightshift-trial-v2-port\",\"trial\":{\"time\":180,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
       "evidence": "注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 经典入口读取 v1 旧影子",
+      "ok": true,
+      "detail": "{\"key\":\"nightshift-trial-v1-port\",\"trial\":{\"time\":120,\"samples\":677,\"valid\":true}}",
+      "evidence": "真实按钮",
       "env": "横屏776x402/未登录/旧档"
     },
     {
       "item": "横屏776x402/未登录/旧档 A3 验证过程未改写旧档键",
       "ok": true,
-      "detail": "keys=7",
+      "detail": "keys=8",
       "evidence": "注入探针",
       "env": "横屏776x402/未登录/旧档"
     },
@@ -1065,16 +1104,23 @@
       "env": "横屏776x402/登录/旧档"
     },
     {
-      "item": "横屏776x402/登录/旧档 旧档纪录/影子/成就/杯赛/游客身份被读取",
+      "item": "横屏776x402/登录/旧档 首页 v2 新纪录/影子/成就/杯赛/游客身份被读取",
       "ok": true,
-      "detail": "{\"pb\":55000,\"trial\":{\"time\":120,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
+      "detail": "{\"pb\":55000,\"preview\":\"nightshift-trial-v2-port\",\"trial\":{\"time\":180,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
       "evidence": "注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 经典入口读取 v1 旧影子",
+      "ok": true,
+      "detail": "{\"key\":\"nightshift-trial-v1-port\",\"trial\":{\"time\":120,\"samples\":677,\"valid\":true}}",
+      "evidence": "真实按钮",
       "env": "横屏776x402/登录/旧档"
     },
     {
       "item": "横屏776x402/登录/旧档 A3 验证过程未改写旧档键",
       "ok": true,
-      "detail": "keys=9",
+      "detail": "keys=10",
       "evidence": "注入探针",
       "env": "横屏776x402/登录/旧档"
     },
@@ -1240,16 +1286,23 @@
       "env": "横屏744x340/未登录/旧档"
     },
     {
-      "item": "横屏744x340/未登录/旧档 旧档纪录/影子/成就/杯赛/游客身份被读取",
+      "item": "横屏744x340/未登录/旧档 首页 v2 新纪录/影子/成就/杯赛/游客身份被读取",
       "ok": true,
-      "detail": "{\"pb\":55000,\"trial\":{\"time\":120,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
+      "detail": "{\"pb\":55000,\"preview\":\"nightshift-trial-v2-port\",\"trial\":{\"time\":180,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
       "evidence": "注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 经典入口读取 v1 旧影子",
+      "ok": true,
+      "detail": "{\"key\":\"nightshift-trial-v1-port\",\"trial\":{\"time\":120,\"samples\":677,\"valid\":true}}",
+      "evidence": "真实按钮",
       "env": "横屏744x340/未登录/旧档"
     },
     {
       "item": "横屏744x340/未登录/旧档 A3 验证过程未改写旧档键",
       "ok": true,
-      "detail": "keys=7",
+      "detail": "keys=8",
       "evidence": "注入探针",
       "env": "横屏744x340/未登录/旧档"
     },
@@ -1415,16 +1468,23 @@
       "env": "横屏744x340/登录/旧档"
     },
     {
-      "item": "横屏744x340/登录/旧档 旧档纪录/影子/成就/杯赛/游客身份被读取",
+      "item": "横屏744x340/登录/旧档 首页 v2 新纪录/影子/成就/杯赛/游客身份被读取",
       "ok": true,
-      "detail": "{\"pb\":55000,\"trial\":{\"time\":120,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
+      "detail": "{\"pb\":55000,\"preview\":\"nightshift-trial-v2-port\",\"trial\":{\"time\":180,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
       "evidence": "注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 经典入口读取 v1 旧影子",
+      "ok": true,
+      "detail": "{\"key\":\"nightshift-trial-v1-port\",\"trial\":{\"time\":120,\"samples\":677,\"valid\":true}}",
+      "evidence": "真实按钮",
       "env": "横屏744x340/登录/旧档"
     },
     {
       "item": "横屏744x340/登录/旧档 A3 验证过程未改写旧档键",
       "ok": true,
-      "detail": "keys=9",
+      "detail": "keys=10",
       "evidence": "注入探针",
       "env": "横屏744x340/登录/旧档"
     },
@@ -1590,16 +1650,23 @@
       "env": "PC1280x800/未登录/旧档"
     },
     {
-      "item": "PC1280x800/未登录/旧档 旧档纪录/影子/成就/杯赛/游客身份被读取",
+      "item": "PC1280x800/未登录/旧档 首页 v2 新纪录/影子/成就/杯赛/游客身份被读取",
       "ok": true,
-      "detail": "{\"pb\":55000,\"trial\":{\"time\":120,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
+      "detail": "{\"pb\":55000,\"preview\":\"nightshift-trial-v2-port\",\"trial\":{\"time\":180,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
       "evidence": "注入探针",
+      "env": "PC1280x800/未登录/旧档"
+    },
+    {
+      "item": "PC1280x800/未登录/旧档 经典入口读取 v1 旧影子",
+      "ok": true,
+      "detail": "{\"key\":\"nightshift-trial-v1-port\",\"trial\":{\"time\":120,\"samples\":677,\"valid\":true}}",
+      "evidence": "真实按钮",
       "env": "PC1280x800/未登录/旧档"
     },
     {
       "item": "PC1280x800/未登录/旧档 A3 验证过程未改写旧档键",
       "ok": true,
-      "detail": "keys=7",
+      "detail": "keys=8",
       "evidence": "注入探针",
       "env": "PC1280x800/未登录/旧档"
     },
@@ -1765,16 +1832,23 @@
       "env": "PC1280x800/登录/旧档"
     },
     {
-      "item": "PC1280x800/登录/旧档 旧档纪录/影子/成就/杯赛/游客身份被读取",
+      "item": "PC1280x800/登录/旧档 首页 v2 新纪录/影子/成就/杯赛/游客身份被读取",
       "ok": true,
-      "detail": "{\"pb\":55000,\"trial\":{\"time\":120,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
+      "detail": "{\"pb\":55000,\"preview\":\"nightshift-trial-v2-port\",\"trial\":{\"time\":180,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
       "evidence": "注入探针",
+      "env": "PC1280x800/登录/旧档"
+    },
+    {
+      "item": "PC1280x800/登录/旧档 经典入口读取 v1 旧影子",
+      "ok": true,
+      "detail": "{\"key\":\"nightshift-trial-v1-port\",\"trial\":{\"time\":120,\"samples\":677,\"valid\":true}}",
+      "evidence": "真实按钮",
       "env": "PC1280x800/登录/旧档"
     },
     {
       "item": "PC1280x800/登录/旧档 A3 验证过程未改写旧档键",
       "ok": true,
-      "detail": "keys=9",
+      "detail": "keys=10",
       "evidence": "注入探针",
       "env": "PC1280x800/登录/旧档"
     },
