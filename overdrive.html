@@ -1998,7 +1998,8 @@ const drivers=[
  {name:'流星',style:'抢带',lane:-3.6,pace:-1.4,reach:30},
  {name:'夜隼',style:'追击',lane:3.6,pace:1,reach:26}
 ];
-const keys=new Set(),held=new Map();
+const keys=new Set(),held=new Map(),steeringPointers=new Map();
+let steeringLightsDirty=false;
 function running(key){
  if(keys.has(key))return true;
  for(const action of held.values())if(action===key)return true;
@@ -2120,6 +2121,7 @@ function trialDelta(){
 }
 function say(s,d=1.15){msg=s;msgEnd=elapsed+d;events.push('say')}
 function resetRace(timed=false){
+ steeringPointers.clear();steeringLightsDirty=false;
  finishProgress=-1;
  trial=timed;LAPS=trial?1:raceLaps();
  trace=trial?[[0,0,0,0]]:[];ghost=null;tapDir=tapLeft=0;
@@ -2130,6 +2132,7 @@ function resetRace(timed=false){
  drive={energy:0,left:0,fx:0,brake:0,uses:0,tap:false,start:false,chain:0,best:0,until:0,bend:null,perfect:0,close:0,
    rush:0,kick:0,flyby:0,peak:0,passes:0,impacts:0,wetWin:false,
    linkEnabled:!timed&&!cup&&!dailyRun,brakeEnabled:!timed&&!cup&&!dailyRun,exitEnabled:!timed&&!cup&&!dailyRun,
+   neutralEnabled:!timed&&!cup&&!dailyRun,
    link:null,pendingLinkReward:null,exitRelease:null,exitResult:null,exitCueBend:null};
  resetWeather();
  drift={dir:0,angle:0,time:0,distance:0,total:0,lock:0,inside:0,guide:0,apex:0,bend:0};
@@ -2231,13 +2234,19 @@ function endDrift(clean,perfectExit=false){
  drift.dir=0;drift.lock=.24;drift.brakeTicks=0;drive.exitRelease=null;
 }
 function human(c,dt){
+ // 仅在中线持续停留约 60ms 才停舵；保留触点以便滑出后继续控制。
+ for(const [id,pointer] of steeringPointers){
+   if(pointer.within&&!pointer.neutral&&++pointer.ticks>=8){
+     pointer.neutral=true;held.set(id,'neutral');tapLeft=0;steeringLightsDirty=true;
+   }
+ }
  const s=c.setup;
  const brake=running('brake'),left=running('left'),right=running('right');
  if(brake&&drive.brakeEnabled){c.power=0;drive.left=0}
  drive.brake=mix(drive.brake,Number(brake),dt*12);
  if(!trial)updateDrive(c,dt,brake);
  // 同一帧内按下又松开的点按也能完成一次微调，长按和反向输入直接生效。
- const steer=left||right?Number(right)-Number(left):tapLeft>0?tapDir:0;
+ const steer=left||right?Number(right)-Number(left):[...held.values()].includes('neutral')?0:tapLeft>0?tapDir:0;
  tapLeft=max(0,tapLeft-dt);
  const k=ahead(c.d+4).k;
  if(drive.exitRelease&&(left||right||brake||c.cool))drive.exitRelease=null;
@@ -4545,7 +4554,7 @@ function steerTap(action){
  tapDir=action==='left'?-1:1;tapLeft=.075;
 }
 function release(){
- keys.clear();held.clear();downCodes.clear();swipe=null;tapLeft=0;
+ keys.clear();held.clear();steeringPointers.clear();steeringLightsDirty=false;downCodes.clear();swipe=null;tapLeft=0;
  if(drive){if(drift?.brakeTicks)endDrift(false);drive.tap=false;drive.link=null;drive.pendingLinkReward=null;drive.exitRelease=null;drive.exitResult=null}
  for(const btn of $('touch').querySelectorAll('button'))btn.classList.remove('lit');
 }
@@ -5431,7 +5440,7 @@ function hold(id,action){
  if(action==='brake')brakePress();
  if(action==='nitro')nitroPress();
  if(action)held.set(id,action);else held.delete(id);
- if(before)$(before).classList.toggle('lit',[...held.values()].includes(before));
+ if(before&&before!=='neutral')$(before).classList.toggle('lit',[...held.values()].includes(before));
  if(action){steerTap(action);$(action).classList.add('lit')}
 }
 for(const id of ['left','right','brake','nitro']){
@@ -5439,11 +5448,19 @@ for(const id of ['left','right','brake','nitro']){
  button.addEventListener('pointerdown',ev=>{
    if(ev.button!==0)return;
    ev.preventDefault();button.setPointerCapture(ev.pointerId);hold(ev.pointerId,id);
+   if((id==='left'||id==='right')&&drive?.neutralEnabled)steeringPointers.set(ev.pointerId,{zone:false,within:false,neutral:false,ticks:0});
  });
  if(id==='left'||id==='right')button.addEventListener('pointermove',ev=>{
    if(!held.has(ev.pointerId))return;
    const box=gameBox($('steering')),dx=gamePoint(ev.clientX,ev.clientY).x-box.left-box.width/2;
-   if(abs(dx)>4)hold(ev.pointerId,dx<0?'left':'right');
+   const pointer=steeringPointers.get(ev.pointerId),distance=abs(dx);
+   if(!pointer){if(distance>4)hold(ev.pointerId,dx<0?'left':'right');return}
+   if(distance<=4){pointer.zone=true;pointer.within=true;return}
+   pointer.within=false;pointer.ticks=0;
+   // 进入中线后采用更大的退出阈值，避免边缘抖动反复切换。
+   if(distance>(pointer.zone?8:4)){
+     pointer.zone=false;pointer.neutral=false;hold(ev.pointerId,dx<0?'left':'right');
+   }
  });
  for(const type of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(type,ev=>{
    if(!held.has(ev.pointerId))return;
@@ -5453,7 +5470,7 @@ for(const id of ['left','right','brake','nitro']){
      if(id==='left'||id==='right'){tapLeft=0;if(drive){drive.link=null;drive.pendingLinkReward=null}}
    }
    const action=held.get(ev.pointerId);
-   hold(ev.pointerId,null);
+   steeringPointers.delete(ev.pointerId);hold(ev.pointerId,null);
    if(type==='pointerup'&&(action==='left'||action==='right'))steerRelease(action);
  });
 }
@@ -5500,6 +5517,10 @@ function update(dt){
  if(phase!=='race')return;
  acc+=dt;
  while(acc>=frameStep&&!hero.finish){simulate(frameStep);acc-=frameStep}
+ if(steeringLightsDirty){
+   for(const id of ['left','right'])$(id).classList.toggle('lit',[...held.values()].includes(id));
+   steeringLightsDirty=false;
+ }
  for(const event of events){if(event==='say')announce(msg);else synth.cue(event)}
  events.length=0;
  if(hero.finish){finish();return}

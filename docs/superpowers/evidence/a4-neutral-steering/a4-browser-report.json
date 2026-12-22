@@ -1,0 +1,3630 @@
+{
+  "meta": {
+    "title": "A4 滑回中线停舵浏览器验证",
+    "at": "2026-12-22T02:03:44.409Z",
+    "node": "v22.23.4",
+    "source": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/overdrive.html",
+    "quick": false,
+    "evidencePolicy": "CDP多触点=真实触摸事件与 touchMove；单指释放=向按钮派发 PointerEvent pointerup/cancel/lostpointercapture 保留其余触点；真实键盘事件=PC 键盘；注入探针=浏览器内真实引擎固定物理步；模拟SDK=内存桩无云端；桌面模拟视口与竖屏内旋转不是实体设备实测；玩家体验未执行"
+  },
+  "summary": {
+    "total": 512,
+    "pass": 512,
+    "fail": 0,
+    "byEvidence": {
+      "注入探针": {
+        "pass": 121,
+        "fail": 0
+      },
+      "CDP多触点 + 注入探针": {
+        "pass": 312,
+        "fail": 0
+      },
+      "模拟SDK": {
+        "pass": 30,
+        "fail": 0
+      },
+      "真实键盘事件 + 注入探针": {
+        "pass": 22,
+        "fail": 0
+      },
+      "CDP多触点 + 单指释放 + 注入探针": {
+        "pass": 27,
+        "fail": 0
+      }
+    },
+    "quick": false,
+    "unexecuted": [
+      "实体手机、手机默认 Chrome、微信内置浏览器、真实硬件旋转、真实设备低帧手感未执行",
+      "玩家主观手感、滑回中线的舒适度与是否愿意继续使用未执行",
+      "真实账号登录、真实云端跨设备端到端与真实成绩提交未执行",
+      "PC1280x800 触点取消与旋转：PC 无触控输入，未执行"
+    ]
+  },
+  "results": [
+    {
+      "item": "竖屏360x540/未登录/净档 普通竞速启用 A4 中线停舵",
+      "ok": true,
+      "detail": "neutralEnabled=true",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 right 起手后按住保持原方向",
+      "ok": true,
+      "detail": "held=[[2,\"right\"]] tapLeft=0.058333333333333334",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 right 起手滑回中线 7/8 步停舵并保留指针",
+      "ok": true,
+      "detail": "7步=right 8步=[[2,\"neutral\"]] taps=0 ptr=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 right 中线停舵后方向键高亮熄灭",
+      "ok": true,
+      "detail": "{\"left\":false,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 right 停舵按物理惯性回正且不瞬移",
+      "ok": true,
+      "detail": "steer 0.7666666666666666→0.5877777777777777 x 0.19777715387643066→0.23085685251195553",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 right 中线 ±6 px 抖动不反复切换",
+      "ok": true,
+      "detail": "neutral/neutral",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 right 滑出中线恢复转向与高亮",
+      "ok": true,
+      "detail": "held=right lit={\"left\":false,\"right\":true,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 right 抬手清理触点与高亮",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 left 起手后按住保持原方向",
+      "ok": true,
+      "detail": "held=[[3,\"left\"]] tapLeft=0.058333333333333334",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 left 起手滑回中线 7/8 步停舵并保留指针",
+      "ok": true,
+      "detail": "7步=left 8步=[[3,\"neutral\"]] taps=0 ptr=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 left 中线停舵后方向键高亮熄灭",
+      "ok": true,
+      "detail": "{\"left\":false,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 left 停舵按物理惯性回正且不瞬移",
+      "ok": true,
+      "detail": "steer -0.4079021442136508→-0.31272497723046555 x -0.3260177438095414→-0.3911718820916329",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 left 中线 ±6 px 抖动不反复切换",
+      "ok": true,
+      "detail": "neutral/neutral",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 left 滑出中线恢复转向与高亮",
+      "ok": true,
+      "detail": "held=left lit={\"left\":true,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 left 抬手清理触点与高亮",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 快速跨中线立即反打",
+      "ok": true,
+      "detail": "held=[[4,\"left\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 普通计时 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[5,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 每日挑战 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[6,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 锦标赛 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[7,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "模拟SDK",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 普通竞速启用 A4 中线停舵",
+      "ok": true,
+      "detail": "neutralEnabled=true",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 right 起手后按住保持原方向",
+      "ok": true,
+      "detail": "held=[[2,\"right\"]] tapLeft=0.058333333333333334",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 right 起手滑回中线 7/8 步停舵并保留指针",
+      "ok": true,
+      "detail": "7步=right 8步=[[2,\"neutral\"]] taps=0 ptr=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 right 中线停舵后方向键高亮熄灭",
+      "ok": true,
+      "detail": "{\"left\":false,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 right 停舵按物理惯性回正且不瞬移",
+      "ok": true,
+      "detail": "steer 0.7666666666666666→0.5877777777777777 x 0.19777715387643066→0.23085685251195553",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 right 中线 ±6 px 抖动不反复切换",
+      "ok": true,
+      "detail": "neutral/neutral",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 right 滑出中线恢复转向与高亮",
+      "ok": true,
+      "detail": "held=right lit={\"left\":false,\"right\":true,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 right 抬手清理触点与高亮",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 left 起手后按住保持原方向",
+      "ok": true,
+      "detail": "held=[[3,\"left\"]] tapLeft=0.058333333333333334",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 left 起手滑回中线 7/8 步停舵并保留指针",
+      "ok": true,
+      "detail": "7步=left 8步=[[3,\"neutral\"]] taps=0 ptr=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 left 中线停舵后方向键高亮熄灭",
+      "ok": true,
+      "detail": "{\"left\":false,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 left 停舵按物理惯性回正且不瞬移",
+      "ok": true,
+      "detail": "steer -0.4079021442136508→-0.31272497723046555 x -0.3260177438095414→-0.3911718820916329",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 left 中线 ±6 px 抖动不反复切换",
+      "ok": true,
+      "detail": "neutral/neutral",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 left 滑出中线恢复转向与高亮",
+      "ok": true,
+      "detail": "held=left lit={\"left\":true,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 left 抬手清理触点与高亮",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 快速跨中线立即反打",
+      "ok": true,
+      "detail": "held=[[4,\"left\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 普通计时 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[5,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 每日挑战 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[6,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 锦标赛 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[7,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 旧档纪录/影子/成就/杯赛/游客身份被读取",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"trial\":{\"time\":120,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 A4 验证过程未改写旧档键",
+      "ok": true,
+      "detail": "keys=7",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "模拟SDK",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 普通竞速启用 A4 中线停舵",
+      "ok": true,
+      "detail": "neutralEnabled=true",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 right 起手后按住保持原方向",
+      "ok": true,
+      "detail": "held=[[2,\"right\"]] tapLeft=0.058333333333333334",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 right 起手滑回中线 7/8 步停舵并保留指针",
+      "ok": true,
+      "detail": "7步=right 8步=[[2,\"neutral\"]] taps=0 ptr=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 right 中线停舵后方向键高亮熄灭",
+      "ok": true,
+      "detail": "{\"left\":false,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 right 停舵按物理惯性回正且不瞬移",
+      "ok": true,
+      "detail": "steer 0.7666666666666666→0.5877777777777777 x 0.19777715387643066→0.23085685251195553",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 right 中线 ±6 px 抖动不反复切换",
+      "ok": true,
+      "detail": "neutral/neutral",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 right 滑出中线恢复转向与高亮",
+      "ok": true,
+      "detail": "held=right lit={\"left\":false,\"right\":true,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 right 抬手清理触点与高亮",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 left 起手后按住保持原方向",
+      "ok": true,
+      "detail": "held=[[3,\"left\"]] tapLeft=0.058333333333333334",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 left 起手滑回中线 7/8 步停舵并保留指针",
+      "ok": true,
+      "detail": "7步=left 8步=[[3,\"neutral\"]] taps=0 ptr=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 left 中线停舵后方向键高亮熄灭",
+      "ok": true,
+      "detail": "{\"left\":false,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 left 停舵按物理惯性回正且不瞬移",
+      "ok": true,
+      "detail": "steer -0.4079021442136508→-0.31272497723046555 x -0.3260177438095414→-0.3911718820916329",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 left 中线 ±6 px 抖动不反复切换",
+      "ok": true,
+      "detail": "neutral/neutral",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 left 滑出中线恢复转向与高亮",
+      "ok": true,
+      "detail": "held=left lit={\"left\":true,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 left 抬手清理触点与高亮",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 快速跨中线立即反打",
+      "ok": true,
+      "detail": "held=[[4,\"left\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 普通计时 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[5,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 每日挑战 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[6,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 锦标赛 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[7,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 合成登录会话经模拟 SDK 解析",
+      "ok": true,
+      "detail": "[{\"name\":\"resolve_session\",\"p\":{\"p_token\":\"SYNTH-A4-VERIFY\"}}]",
+      "evidence": "模拟SDK",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[\"resolve_session\"]",
+      "evidence": "模拟SDK",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 普通竞速启用 A4 中线停舵",
+      "ok": true,
+      "detail": "neutralEnabled=true",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 right 起手后按住保持原方向",
+      "ok": true,
+      "detail": "held=[[2,\"right\"]] tapLeft=0.058333333333333334",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 right 起手滑回中线 7/8 步停舵并保留指针",
+      "ok": true,
+      "detail": "7步=right 8步=[[2,\"neutral\"]] taps=0 ptr=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 right 中线停舵后方向键高亮熄灭",
+      "ok": true,
+      "detail": "{\"left\":false,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 right 停舵按物理惯性回正且不瞬移",
+      "ok": true,
+      "detail": "steer 0.7666666666666666→0.5877777777777777 x 0.19777715387643066→0.23085685251195553",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 right 中线 ±6 px 抖动不反复切换",
+      "ok": true,
+      "detail": "neutral/neutral",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 right 滑出中线恢复转向与高亮",
+      "ok": true,
+      "detail": "held=right lit={\"left\":false,\"right\":true,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 right 抬手清理触点与高亮",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 left 起手后按住保持原方向",
+      "ok": true,
+      "detail": "held=[[3,\"left\"]] tapLeft=0.058333333333333334",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 left 起手滑回中线 7/8 步停舵并保留指针",
+      "ok": true,
+      "detail": "7步=left 8步=[[3,\"neutral\"]] taps=0 ptr=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 left 中线停舵后方向键高亮熄灭",
+      "ok": true,
+      "detail": "{\"left\":false,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 left 停舵按物理惯性回正且不瞬移",
+      "ok": true,
+      "detail": "steer -0.4079021442136508→-0.31272497723046555 x -0.3260177438095414→-0.3911718820916329",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 left 中线 ±6 px 抖动不反复切换",
+      "ok": true,
+      "detail": "neutral/neutral",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 left 滑出中线恢复转向与高亮",
+      "ok": true,
+      "detail": "held=left lit={\"left\":true,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 left 抬手清理触点与高亮",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 快速跨中线立即反打",
+      "ok": true,
+      "detail": "held=[[4,\"left\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 普通计时 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[5,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 每日挑战 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[6,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 锦标赛 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[7,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 旧档纪录/影子/成就/杯赛/游客身份被读取",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"trial\":{\"time\":120,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 A4 验证过程未改写旧档键",
+      "ok": true,
+      "detail": "keys=9",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 合成登录会话经模拟 SDK 解析",
+      "ok": true,
+      "detail": "[{\"name\":\"resolve_session\",\"p\":{\"p_token\":\"SYNTH-A4-VERIFY\"}}]",
+      "evidence": "模拟SDK",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[\"resolve_session\"]",
+      "evidence": "模拟SDK",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 普通竞速启用 A4 中线停舵",
+      "ok": true,
+      "detail": "neutralEnabled=true",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 right 起手后按住保持原方向",
+      "ok": true,
+      "detail": "held=[[2,\"right\"]] tapLeft=0.058333333333333334",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 right 起手滑回中线 7/8 步停舵并保留指针",
+      "ok": true,
+      "detail": "7步=right 8步=[[2,\"neutral\"]] taps=0 ptr=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 right 中线停舵后方向键高亮熄灭",
+      "ok": true,
+      "detail": "{\"left\":false,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 right 停舵按物理惯性回正且不瞬移",
+      "ok": true,
+      "detail": "steer 0.7666666666666666→0.5877777777777777 x 0.19777715387643066→0.23085685251195553",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 right 中线 ±6 px 抖动不反复切换",
+      "ok": true,
+      "detail": "neutral/neutral",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 right 滑出中线恢复转向与高亮",
+      "ok": true,
+      "detail": "held=right lit={\"left\":false,\"right\":true,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 right 抬手清理触点与高亮",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 left 起手后按住保持原方向",
+      "ok": true,
+      "detail": "held=[[3,\"left\"]] tapLeft=0.058333333333333334",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 left 起手滑回中线 7/8 步停舵并保留指针",
+      "ok": true,
+      "detail": "7步=left 8步=[[3,\"neutral\"]] taps=0 ptr=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 left 中线停舵后方向键高亮熄灭",
+      "ok": true,
+      "detail": "{\"left\":false,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 left 停舵按物理惯性回正且不瞬移",
+      "ok": true,
+      "detail": "steer -0.4079021442136508→-0.31272497723046555 x -0.3260177438095414→-0.3911718820916329",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 left 中线 ±6 px 抖动不反复切换",
+      "ok": true,
+      "detail": "neutral/neutral",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 left 滑出中线恢复转向与高亮",
+      "ok": true,
+      "detail": "held=left lit={\"left\":true,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 left 抬手清理触点与高亮",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 快速跨中线立即反打",
+      "ok": true,
+      "detail": "held=[[4,\"left\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 普通计时 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[5,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 每日挑战 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[6,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 锦标赛 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[7,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "模拟SDK",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 普通竞速启用 A4 中线停舵",
+      "ok": true,
+      "detail": "neutralEnabled=true",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 right 起手后按住保持原方向",
+      "ok": true,
+      "detail": "held=[[2,\"right\"]] tapLeft=0.058333333333333334",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 right 起手滑回中线 7/8 步停舵并保留指针",
+      "ok": true,
+      "detail": "7步=right 8步=[[2,\"neutral\"]] taps=0 ptr=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 right 中线停舵后方向键高亮熄灭",
+      "ok": true,
+      "detail": "{\"left\":false,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 right 停舵按物理惯性回正且不瞬移",
+      "ok": true,
+      "detail": "steer 0.7666666666666666→0.5877777777777777 x 0.19777715387643066→0.23085685251195553",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 right 中线 ±6 px 抖动不反复切换",
+      "ok": true,
+      "detail": "neutral/neutral",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 right 滑出中线恢复转向与高亮",
+      "ok": true,
+      "detail": "held=right lit={\"left\":false,\"right\":true,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 right 抬手清理触点与高亮",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 left 起手后按住保持原方向",
+      "ok": true,
+      "detail": "held=[[3,\"left\"]] tapLeft=0.058333333333333334",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 left 起手滑回中线 7/8 步停舵并保留指针",
+      "ok": true,
+      "detail": "7步=left 8步=[[3,\"neutral\"]] taps=0 ptr=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 left 中线停舵后方向键高亮熄灭",
+      "ok": true,
+      "detail": "{\"left\":false,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 left 停舵按物理惯性回正且不瞬移",
+      "ok": true,
+      "detail": "steer -0.4079021442136508→-0.31272497723046555 x -0.3260177438095414→-0.3911718820916329",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 left 中线 ±6 px 抖动不反复切换",
+      "ok": true,
+      "detail": "neutral/neutral",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 left 滑出中线恢复转向与高亮",
+      "ok": true,
+      "detail": "held=left lit={\"left\":true,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 left 抬手清理触点与高亮",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 快速跨中线立即反打",
+      "ok": true,
+      "detail": "held=[[4,\"left\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 普通计时 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[5,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 每日挑战 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[6,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 锦标赛 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[7,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 旧档纪录/影子/成就/杯赛/游客身份被读取",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"trial\":{\"time\":120,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 A4 验证过程未改写旧档键",
+      "ok": true,
+      "detail": "keys=7",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "模拟SDK",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 普通竞速启用 A4 中线停舵",
+      "ok": true,
+      "detail": "neutralEnabled=true",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 right 起手后按住保持原方向",
+      "ok": true,
+      "detail": "held=[[2,\"right\"]] tapLeft=0.058333333333333334",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 right 起手滑回中线 7/8 步停舵并保留指针",
+      "ok": true,
+      "detail": "7步=right 8步=[[2,\"neutral\"]] taps=0 ptr=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 right 中线停舵后方向键高亮熄灭",
+      "ok": true,
+      "detail": "{\"left\":false,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 right 停舵按物理惯性回正且不瞬移",
+      "ok": true,
+      "detail": "steer 0.7666666666666666→0.5877777777777777 x 0.19777715387643066→0.23085685251195553",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 right 中线 ±6 px 抖动不反复切换",
+      "ok": true,
+      "detail": "neutral/neutral",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 right 滑出中线恢复转向与高亮",
+      "ok": true,
+      "detail": "held=right lit={\"left\":false,\"right\":true,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 right 抬手清理触点与高亮",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 left 起手后按住保持原方向",
+      "ok": true,
+      "detail": "held=[[3,\"left\"]] tapLeft=0.058333333333333334",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 left 起手滑回中线 7/8 步停舵并保留指针",
+      "ok": true,
+      "detail": "7步=left 8步=[[3,\"neutral\"]] taps=0 ptr=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 left 中线停舵后方向键高亮熄灭",
+      "ok": true,
+      "detail": "{\"left\":false,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 left 停舵按物理惯性回正且不瞬移",
+      "ok": true,
+      "detail": "steer -0.4079021442136508→-0.31272497723046555 x -0.3260177438095414→-0.3911718820916329",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 left 中线 ±6 px 抖动不反复切换",
+      "ok": true,
+      "detail": "neutral/neutral",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 left 滑出中线恢复转向与高亮",
+      "ok": true,
+      "detail": "held=left lit={\"left\":true,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 left 抬手清理触点与高亮",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 快速跨中线立即反打",
+      "ok": true,
+      "detail": "held=[[4,\"left\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 普通计时 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[5,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 每日挑战 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[6,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 锦标赛 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[7,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 合成登录会话经模拟 SDK 解析",
+      "ok": true,
+      "detail": "[{\"name\":\"resolve_session\",\"p\":{\"p_token\":\"SYNTH-A4-VERIFY\"}}]",
+      "evidence": "模拟SDK",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[\"resolve_session\"]",
+      "evidence": "模拟SDK",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 普通竞速启用 A4 中线停舵",
+      "ok": true,
+      "detail": "neutralEnabled=true",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 right 起手后按住保持原方向",
+      "ok": true,
+      "detail": "held=[[2,\"right\"]] tapLeft=0.058333333333333334",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 right 起手滑回中线 7/8 步停舵并保留指针",
+      "ok": true,
+      "detail": "7步=right 8步=[[2,\"neutral\"]] taps=0 ptr=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 right 中线停舵后方向键高亮熄灭",
+      "ok": true,
+      "detail": "{\"left\":false,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 right 停舵按物理惯性回正且不瞬移",
+      "ok": true,
+      "detail": "steer 0.7666666666666666→0.5877777777777777 x 0.19777715387643066→0.23085685251195553",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 right 中线 ±6 px 抖动不反复切换",
+      "ok": true,
+      "detail": "neutral/neutral",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 right 滑出中线恢复转向与高亮",
+      "ok": true,
+      "detail": "held=right lit={\"left\":false,\"right\":true,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 right 抬手清理触点与高亮",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 left 起手后按住保持原方向",
+      "ok": true,
+      "detail": "held=[[3,\"left\"]] tapLeft=0.058333333333333334",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 left 起手滑回中线 7/8 步停舵并保留指针",
+      "ok": true,
+      "detail": "7步=left 8步=[[3,\"neutral\"]] taps=0 ptr=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 left 中线停舵后方向键高亮熄灭",
+      "ok": true,
+      "detail": "{\"left\":false,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 left 停舵按物理惯性回正且不瞬移",
+      "ok": true,
+      "detail": "steer -0.4079021442136508→-0.31272497723046555 x -0.3260177438095414→-0.3911718820916329",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 left 中线 ±6 px 抖动不反复切换",
+      "ok": true,
+      "detail": "neutral/neutral",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 left 滑出中线恢复转向与高亮",
+      "ok": true,
+      "detail": "held=left lit={\"left\":true,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 left 抬手清理触点与高亮",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 快速跨中线立即反打",
+      "ok": true,
+      "detail": "held=[[4,\"left\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 普通计时 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[5,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 每日挑战 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[6,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 锦标赛 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[7,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 旧档纪录/影子/成就/杯赛/游客身份被读取",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"trial\":{\"time\":120,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 A4 验证过程未改写旧档键",
+      "ok": true,
+      "detail": "keys=9",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 合成登录会话经模拟 SDK 解析",
+      "ok": true,
+      "detail": "[{\"name\":\"resolve_session\",\"p\":{\"p_token\":\"SYNTH-A4-VERIFY\"}}]",
+      "evidence": "模拟SDK",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[\"resolve_session\"]",
+      "evidence": "模拟SDK",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 普通竞速启用 A4 中线停舵",
+      "ok": true,
+      "detail": "neutralEnabled=true",
+      "evidence": "注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 right 起手后按住保持原方向",
+      "ok": true,
+      "detail": "held=[[2,\"right\"]] tapLeft=0.058333333333333334",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 right 起手滑回中线 7/8 步停舵并保留指针",
+      "ok": true,
+      "detail": "7步=right 8步=[[2,\"neutral\"]] taps=0 ptr=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 right 中线停舵后方向键高亮熄灭",
+      "ok": true,
+      "detail": "{\"left\":false,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 right 停舵按物理惯性回正且不瞬移",
+      "ok": true,
+      "detail": "steer 0.7666666666666666→0.5877777777777777 x 0.19777715387643066→0.23085685251195553",
+      "evidence": "注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 right 中线 ±6 px 抖动不反复切换",
+      "ok": true,
+      "detail": "neutral/neutral",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 right 滑出中线恢复转向与高亮",
+      "ok": true,
+      "detail": "held=right lit={\"left\":false,\"right\":true,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 right 抬手清理触点与高亮",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 left 起手后按住保持原方向",
+      "ok": true,
+      "detail": "held=[[3,\"left\"]] tapLeft=0.058333333333333334",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 left 起手滑回中线 7/8 步停舵并保留指针",
+      "ok": true,
+      "detail": "7步=left 8步=[[3,\"neutral\"]] taps=0 ptr=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 left 中线停舵后方向键高亮熄灭",
+      "ok": true,
+      "detail": "{\"left\":false,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 left 停舵按物理惯性回正且不瞬移",
+      "ok": true,
+      "detail": "steer -0.4079021442136508→-0.31272497723046555 x -0.3260177438095414→-0.3911718820916329",
+      "evidence": "注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 left 中线 ±6 px 抖动不反复切换",
+      "ok": true,
+      "detail": "neutral/neutral",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 left 滑出中线恢复转向与高亮",
+      "ok": true,
+      "detail": "held=left lit={\"left\":true,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 left 抬手清理触点与高亮",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 快速跨中线立即反打",
+      "ok": true,
+      "detail": "held=[[4,\"left\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 普通计时 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[5,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 每日挑战 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[6,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 锦标赛 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[7,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "模拟SDK",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 普通竞速启用 A4 中线停舵",
+      "ok": true,
+      "detail": "neutralEnabled=true",
+      "evidence": "注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 right 起手后按住保持原方向",
+      "ok": true,
+      "detail": "held=[[2,\"right\"]] tapLeft=0.058333333333333334",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 right 起手滑回中线 7/8 步停舵并保留指针",
+      "ok": true,
+      "detail": "7步=right 8步=[[2,\"neutral\"]] taps=0 ptr=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 right 中线停舵后方向键高亮熄灭",
+      "ok": true,
+      "detail": "{\"left\":false,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 right 停舵按物理惯性回正且不瞬移",
+      "ok": true,
+      "detail": "steer 0.7666666666666666→0.5877777777777777 x 0.19777715387643066→0.23085685251195553",
+      "evidence": "注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 right 中线 ±6 px 抖动不反复切换",
+      "ok": true,
+      "detail": "neutral/neutral",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 right 滑出中线恢复转向与高亮",
+      "ok": true,
+      "detail": "held=right lit={\"left\":false,\"right\":true,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 right 抬手清理触点与高亮",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 left 起手后按住保持原方向",
+      "ok": true,
+      "detail": "held=[[3,\"left\"]] tapLeft=0.058333333333333334",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 left 起手滑回中线 7/8 步停舵并保留指针",
+      "ok": true,
+      "detail": "7步=left 8步=[[3,\"neutral\"]] taps=0 ptr=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 left 中线停舵后方向键高亮熄灭",
+      "ok": true,
+      "detail": "{\"left\":false,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 left 停舵按物理惯性回正且不瞬移",
+      "ok": true,
+      "detail": "steer -0.4079021442136508→-0.31272497723046555 x -0.3260177438095414→-0.3911718820916329",
+      "evidence": "注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 left 中线 ±6 px 抖动不反复切换",
+      "ok": true,
+      "detail": "neutral/neutral",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 left 滑出中线恢复转向与高亮",
+      "ok": true,
+      "detail": "held=left lit={\"left\":true,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 left 抬手清理触点与高亮",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 快速跨中线立即反打",
+      "ok": true,
+      "detail": "held=[[4,\"left\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 普通计时 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[5,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 每日挑战 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[6,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 锦标赛 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[7,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 旧档纪录/影子/成就/杯赛/游客身份被读取",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"trial\":{\"time\":120,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
+      "evidence": "注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 A4 验证过程未改写旧档键",
+      "ok": true,
+      "detail": "keys=7",
+      "evidence": "注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "模拟SDK",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 普通竞速启用 A4 中线停舵",
+      "ok": true,
+      "detail": "neutralEnabled=true",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 right 起手后按住保持原方向",
+      "ok": true,
+      "detail": "held=[[2,\"right\"]] tapLeft=0.058333333333333334",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 right 起手滑回中线 7/8 步停舵并保留指针",
+      "ok": true,
+      "detail": "7步=right 8步=[[2,\"neutral\"]] taps=0 ptr=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 right 中线停舵后方向键高亮熄灭",
+      "ok": true,
+      "detail": "{\"left\":false,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 right 停舵按物理惯性回正且不瞬移",
+      "ok": true,
+      "detail": "steer 0.7666666666666666→0.5877777777777777 x 0.19777715387643066→0.23085685251195553",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 right 中线 ±6 px 抖动不反复切换",
+      "ok": true,
+      "detail": "neutral/neutral",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 right 滑出中线恢复转向与高亮",
+      "ok": true,
+      "detail": "held=right lit={\"left\":false,\"right\":true,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 right 抬手清理触点与高亮",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 left 起手后按住保持原方向",
+      "ok": true,
+      "detail": "held=[[3,\"left\"]] tapLeft=0.058333333333333334",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 left 起手滑回中线 7/8 步停舵并保留指针",
+      "ok": true,
+      "detail": "7步=left 8步=[[3,\"neutral\"]] taps=0 ptr=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 left 中线停舵后方向键高亮熄灭",
+      "ok": true,
+      "detail": "{\"left\":false,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 left 停舵按物理惯性回正且不瞬移",
+      "ok": true,
+      "detail": "steer -0.4079021442136508→-0.31272497723046555 x -0.3260177438095414→-0.3911718820916329",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 left 中线 ±6 px 抖动不反复切换",
+      "ok": true,
+      "detail": "neutral/neutral",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 left 滑出中线恢复转向与高亮",
+      "ok": true,
+      "detail": "held=left lit={\"left\":true,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 left 抬手清理触点与高亮",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 快速跨中线立即反打",
+      "ok": true,
+      "detail": "held=[[4,\"left\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 普通计时 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[5,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 每日挑战 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[6,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 锦标赛 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[7,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 合成登录会话经模拟 SDK 解析",
+      "ok": true,
+      "detail": "[{\"name\":\"resolve_session\",\"p\":{\"p_token\":\"SYNTH-A4-VERIFY\"}}]",
+      "evidence": "模拟SDK",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[\"resolve_session\"]",
+      "evidence": "模拟SDK",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 普通竞速启用 A4 中线停舵",
+      "ok": true,
+      "detail": "neutralEnabled=true",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 right 起手后按住保持原方向",
+      "ok": true,
+      "detail": "held=[[2,\"right\"]] tapLeft=0.058333333333333334",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 right 起手滑回中线 7/8 步停舵并保留指针",
+      "ok": true,
+      "detail": "7步=right 8步=[[2,\"neutral\"]] taps=0 ptr=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 right 中线停舵后方向键高亮熄灭",
+      "ok": true,
+      "detail": "{\"left\":false,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 right 停舵按物理惯性回正且不瞬移",
+      "ok": true,
+      "detail": "steer 0.7666666666666666→0.5877777777777777 x 0.19777715387643066→0.23085685251195553",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 right 中线 ±6 px 抖动不反复切换",
+      "ok": true,
+      "detail": "neutral/neutral",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 right 滑出中线恢复转向与高亮",
+      "ok": true,
+      "detail": "held=right lit={\"left\":false,\"right\":true,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 right 抬手清理触点与高亮",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 left 起手后按住保持原方向",
+      "ok": true,
+      "detail": "held=[[3,\"left\"]] tapLeft=0.058333333333333334",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 left 起手滑回中线 7/8 步停舵并保留指针",
+      "ok": true,
+      "detail": "7步=left 8步=[[3,\"neutral\"]] taps=0 ptr=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 left 中线停舵后方向键高亮熄灭",
+      "ok": true,
+      "detail": "{\"left\":false,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 left 停舵按物理惯性回正且不瞬移",
+      "ok": true,
+      "detail": "steer -0.4079021442136508→-0.31272497723046555 x -0.3260177438095414→-0.3911718820916329",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 left 中线 ±6 px 抖动不反复切换",
+      "ok": true,
+      "detail": "neutral/neutral",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 left 滑出中线恢复转向与高亮",
+      "ok": true,
+      "detail": "held=left lit={\"left\":true,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 left 抬手清理触点与高亮",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 快速跨中线立即反打",
+      "ok": true,
+      "detail": "held=[[4,\"left\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 普通计时 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[5,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 每日挑战 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[6,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 锦标赛 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[7,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 旧档纪录/影子/成就/杯赛/游客身份被读取",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"trial\":{\"time\":120,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 A4 验证过程未改写旧档键",
+      "ok": true,
+      "detail": "keys=9",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 合成登录会话经模拟 SDK 解析",
+      "ok": true,
+      "detail": "[{\"name\":\"resolve_session\",\"p\":{\"p_token\":\"SYNTH-A4-VERIFY\"}}]",
+      "evidence": "模拟SDK",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[\"resolve_session\"]",
+      "evidence": "模拟SDK",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 普通竞速启用 A4 中线停舵",
+      "ok": true,
+      "detail": "neutralEnabled=true",
+      "evidence": "注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 right 起手后按住保持原方向",
+      "ok": true,
+      "detail": "held=[[2,\"right\"]] tapLeft=0.058333333333333334",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 right 起手滑回中线 7/8 步停舵并保留指针",
+      "ok": true,
+      "detail": "7步=right 8步=[[2,\"neutral\"]] taps=0 ptr=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 right 中线停舵后方向键高亮熄灭",
+      "ok": true,
+      "detail": "{\"left\":false,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 right 停舵按物理惯性回正且不瞬移",
+      "ok": true,
+      "detail": "steer 0.7666666666666666→0.5877777777777777 x 0.19777715387643066→0.23085685251195553",
+      "evidence": "注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 right 中线 ±6 px 抖动不反复切换",
+      "ok": true,
+      "detail": "neutral/neutral",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 right 滑出中线恢复转向与高亮",
+      "ok": true,
+      "detail": "held=right lit={\"left\":false,\"right\":true,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 right 抬手清理触点与高亮",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 left 起手后按住保持原方向",
+      "ok": true,
+      "detail": "held=[[3,\"left\"]] tapLeft=0.058333333333333334",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 left 起手滑回中线 7/8 步停舵并保留指针",
+      "ok": true,
+      "detail": "7步=left 8步=[[3,\"neutral\"]] taps=0 ptr=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 left 中线停舵后方向键高亮熄灭",
+      "ok": true,
+      "detail": "{\"left\":false,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 left 停舵按物理惯性回正且不瞬移",
+      "ok": true,
+      "detail": "steer -0.4079021442136508→-0.31272497723046555 x -0.3260177438095414→-0.3911718820916329",
+      "evidence": "注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 left 中线 ±6 px 抖动不反复切换",
+      "ok": true,
+      "detail": "neutral/neutral",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 left 滑出中线恢复转向与高亮",
+      "ok": true,
+      "detail": "held=left lit={\"left\":true,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 left 抬手清理触点与高亮",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 快速跨中线立即反打",
+      "ok": true,
+      "detail": "held=[[4,\"left\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 普通计时 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[5,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 每日挑战 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[6,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 锦标赛 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[7,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "模拟SDK",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 普通竞速启用 A4 中线停舵",
+      "ok": true,
+      "detail": "neutralEnabled=true",
+      "evidence": "注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 right 起手后按住保持原方向",
+      "ok": true,
+      "detail": "held=[[2,\"right\"]] tapLeft=0.058333333333333334",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 right 起手滑回中线 7/8 步停舵并保留指针",
+      "ok": true,
+      "detail": "7步=right 8步=[[2,\"neutral\"]] taps=0 ptr=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 right 中线停舵后方向键高亮熄灭",
+      "ok": true,
+      "detail": "{\"left\":false,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 right 停舵按物理惯性回正且不瞬移",
+      "ok": true,
+      "detail": "steer 0.7666666666666666→0.5877777777777777 x 0.19777715387643066→0.23085685251195553",
+      "evidence": "注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 right 中线 ±6 px 抖动不反复切换",
+      "ok": true,
+      "detail": "neutral/neutral",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 right 滑出中线恢复转向与高亮",
+      "ok": true,
+      "detail": "held=right lit={\"left\":false,\"right\":true,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 right 抬手清理触点与高亮",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 left 起手后按住保持原方向",
+      "ok": true,
+      "detail": "held=[[3,\"left\"]] tapLeft=0.058333333333333334",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 left 起手滑回中线 7/8 步停舵并保留指针",
+      "ok": true,
+      "detail": "7步=left 8步=[[3,\"neutral\"]] taps=0 ptr=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 left 中线停舵后方向键高亮熄灭",
+      "ok": true,
+      "detail": "{\"left\":false,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 left 停舵按物理惯性回正且不瞬移",
+      "ok": true,
+      "detail": "steer -0.4079021442136508→-0.31272497723046555 x -0.3260177438095414→-0.3911718820916329",
+      "evidence": "注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 left 中线 ±6 px 抖动不反复切换",
+      "ok": true,
+      "detail": "neutral/neutral",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 left 滑出中线恢复转向与高亮",
+      "ok": true,
+      "detail": "held=left lit={\"left\":true,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 left 抬手清理触点与高亮",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 快速跨中线立即反打",
+      "ok": true,
+      "detail": "held=[[4,\"left\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 普通计时 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[5,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 每日挑战 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[6,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 锦标赛 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[7,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 旧档纪录/影子/成就/杯赛/游客身份被读取",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"trial\":{\"time\":120,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
+      "evidence": "注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 A4 验证过程未改写旧档键",
+      "ok": true,
+      "detail": "keys=7",
+      "evidence": "注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "模拟SDK",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 普通竞速启用 A4 中线停舵",
+      "ok": true,
+      "detail": "neutralEnabled=true",
+      "evidence": "注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 right 起手后按住保持原方向",
+      "ok": true,
+      "detail": "held=[[2,\"right\"]] tapLeft=0.058333333333333334",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 right 起手滑回中线 7/8 步停舵并保留指针",
+      "ok": true,
+      "detail": "7步=right 8步=[[2,\"neutral\"]] taps=0 ptr=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 right 中线停舵后方向键高亮熄灭",
+      "ok": true,
+      "detail": "{\"left\":false,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 right 停舵按物理惯性回正且不瞬移",
+      "ok": true,
+      "detail": "steer 0.7666666666666666→0.5877777777777777 x 0.19777715387643066→0.23085685251195553",
+      "evidence": "注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 right 中线 ±6 px 抖动不反复切换",
+      "ok": true,
+      "detail": "neutral/neutral",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 right 滑出中线恢复转向与高亮",
+      "ok": true,
+      "detail": "held=right lit={\"left\":false,\"right\":true,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 right 抬手清理触点与高亮",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 left 起手后按住保持原方向",
+      "ok": true,
+      "detail": "held=[[3,\"left\"]] tapLeft=0.058333333333333334",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 left 起手滑回中线 7/8 步停舵并保留指针",
+      "ok": true,
+      "detail": "7步=left 8步=[[3,\"neutral\"]] taps=0 ptr=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 left 中线停舵后方向键高亮熄灭",
+      "ok": true,
+      "detail": "{\"left\":false,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 left 停舵按物理惯性回正且不瞬移",
+      "ok": true,
+      "detail": "steer -0.4079021442136508→-0.31272497723046555 x -0.3260177438095414→-0.3911718820916329",
+      "evidence": "注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 left 中线 ±6 px 抖动不反复切换",
+      "ok": true,
+      "detail": "neutral/neutral",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 left 滑出中线恢复转向与高亮",
+      "ok": true,
+      "detail": "held=left lit={\"left\":true,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 left 抬手清理触点与高亮",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 快速跨中线立即反打",
+      "ok": true,
+      "detail": "held=[[4,\"left\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 普通计时 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[5,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 每日挑战 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[6,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 锦标赛 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[7,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 合成登录会话经模拟 SDK 解析",
+      "ok": true,
+      "detail": "[{\"name\":\"resolve_session\",\"p\":{\"p_token\":\"SYNTH-A4-VERIFY\"}}]",
+      "evidence": "模拟SDK",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[\"resolve_session\"]",
+      "evidence": "模拟SDK",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 普通竞速启用 A4 中线停舵",
+      "ok": true,
+      "detail": "neutralEnabled=true",
+      "evidence": "注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 right 起手后按住保持原方向",
+      "ok": true,
+      "detail": "held=[[2,\"right\"]] tapLeft=0.058333333333333334",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 right 起手滑回中线 7/8 步停舵并保留指针",
+      "ok": true,
+      "detail": "7步=right 8步=[[2,\"neutral\"]] taps=0 ptr=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 right 中线停舵后方向键高亮熄灭",
+      "ok": true,
+      "detail": "{\"left\":false,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 right 停舵按物理惯性回正且不瞬移",
+      "ok": true,
+      "detail": "steer 0.7666666666666666→0.5877777777777777 x 0.19777715387643066→0.23085685251195553",
+      "evidence": "注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 right 中线 ±6 px 抖动不反复切换",
+      "ok": true,
+      "detail": "neutral/neutral",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 right 滑出中线恢复转向与高亮",
+      "ok": true,
+      "detail": "held=right lit={\"left\":false,\"right\":true,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 right 抬手清理触点与高亮",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 left 起手后按住保持原方向",
+      "ok": true,
+      "detail": "held=[[3,\"left\"]] tapLeft=0.058333333333333334",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 left 起手滑回中线 7/8 步停舵并保留指针",
+      "ok": true,
+      "detail": "7步=left 8步=[[3,\"neutral\"]] taps=0 ptr=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 left 中线停舵后方向键高亮熄灭",
+      "ok": true,
+      "detail": "{\"left\":false,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 left 停舵按物理惯性回正且不瞬移",
+      "ok": true,
+      "detail": "steer -0.4079021442136508→-0.31272497723046555 x -0.3260177438095414→-0.3911718820916329",
+      "evidence": "注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 left 中线 ±6 px 抖动不反复切换",
+      "ok": true,
+      "detail": "neutral/neutral",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 left 滑出中线恢复转向与高亮",
+      "ok": true,
+      "detail": "held=left lit={\"left\":true,\"right\":false,\"brake\":false,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 left 抬手清理触点与高亮",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 快速跨中线立即反打",
+      "ok": true,
+      "detail": "held=[[4,\"left\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 普通计时 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[5,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 每日挑战 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[6,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 锦标赛 中线停留保持原触控规则",
+      "ok": true,
+      "detail": "held=[[7,\"right\"]] neutralEnabled=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 旧档纪录/影子/成就/杯赛/游客身份被读取",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"trial\":{\"time\":120,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
+      "evidence": "注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 A4 验证过程未改写旧档键",
+      "ok": true,
+      "detail": "keys=9",
+      "evidence": "注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 合成登录会话经模拟 SDK 解析",
+      "ok": true,
+      "detail": "[{\"name\":\"resolve_session\",\"p\":{\"p_token\":\"SYNTH-A4-VERIFY\"}}]",
+      "evidence": "模拟SDK",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[\"resolve_session\"]",
+      "evidence": "模拟SDK",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "PC1280x800/未登录/净档 普通竞速启用 A4 中线停舵",
+      "ok": true,
+      "detail": "neutralEnabled=true",
+      "evidence": "注入探针",
+      "env": "PC1280x800/未登录/净档"
+    },
+    {
+      "item": "PC1280x800/未登录/净档 PC 键盘按住保持原有转向",
+      "ok": true,
+      "detail": "keys=[\"right\"] lit={\"left\":false,\"right\":false,\"brake\":false,\"nitro\":false}（PC 键盘不驱动触控高亮）",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/未登录/净档"
+    },
+    {
+      "item": "PC1280x800/未登录/净档 PC 键盘抬起无粘键",
+      "ok": true,
+      "detail": "",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/未登录/净档"
+    },
+    {
+      "item": "PC1280x800/未登录/净档 普通计时 保持原键盘规则",
+      "ok": true,
+      "detail": "",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/未登录/净档"
+    },
+    {
+      "item": "PC1280x800/未登录/净档 每日挑战 保持原键盘规则",
+      "ok": true,
+      "detail": "",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/未登录/净档"
+    },
+    {
+      "item": "PC1280x800/未登录/净档 锦标赛 保持原键盘规则",
+      "ok": true,
+      "detail": "",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/未登录/净档"
+    },
+    {
+      "item": "PC1280x800/未登录/净档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "模拟SDK",
+      "env": "PC1280x800/未登录/净档"
+    },
+    {
+      "item": "PC1280x800/未登录/净档 无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "PC1280x800/未登录/净档"
+    },
+    {
+      "item": "PC1280x800/未登录/旧档 普通竞速启用 A4 中线停舵",
+      "ok": true,
+      "detail": "neutralEnabled=true",
+      "evidence": "注入探针",
+      "env": "PC1280x800/未登录/旧档"
+    },
+    {
+      "item": "PC1280x800/未登录/旧档 PC 键盘按住保持原有转向",
+      "ok": true,
+      "detail": "keys=[\"right\"] lit={\"left\":false,\"right\":false,\"brake\":false,\"nitro\":false}（PC 键盘不驱动触控高亮）",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/未登录/旧档"
+    },
+    {
+      "item": "PC1280x800/未登录/旧档 PC 键盘抬起无粘键",
+      "ok": true,
+      "detail": "",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/未登录/旧档"
+    },
+    {
+      "item": "PC1280x800/未登录/旧档 普通计时 保持原键盘规则",
+      "ok": true,
+      "detail": "",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/未登录/旧档"
+    },
+    {
+      "item": "PC1280x800/未登录/旧档 每日挑战 保持原键盘规则",
+      "ok": true,
+      "detail": "",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/未登录/旧档"
+    },
+    {
+      "item": "PC1280x800/未登录/旧档 锦标赛 保持原键盘规则",
+      "ok": true,
+      "detail": "",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/未登录/旧档"
+    },
+    {
+      "item": "PC1280x800/未登录/旧档 旧档纪录/影子/成就/杯赛/游客身份被读取",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"trial\":{\"time\":120,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
+      "evidence": "注入探针",
+      "env": "PC1280x800/未登录/旧档"
+    },
+    {
+      "item": "PC1280x800/未登录/旧档 A4 验证过程未改写旧档键",
+      "ok": true,
+      "detail": "keys=7",
+      "evidence": "注入探针",
+      "env": "PC1280x800/未登录/旧档"
+    },
+    {
+      "item": "PC1280x800/未登录/旧档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "模拟SDK",
+      "env": "PC1280x800/未登录/旧档"
+    },
+    {
+      "item": "PC1280x800/未登录/旧档 无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "PC1280x800/未登录/旧档"
+    },
+    {
+      "item": "PC1280x800/登录/净档 普通竞速启用 A4 中线停舵",
+      "ok": true,
+      "detail": "neutralEnabled=true",
+      "evidence": "注入探针",
+      "env": "PC1280x800/登录/净档"
+    },
+    {
+      "item": "PC1280x800/登录/净档 PC 键盘按住保持原有转向",
+      "ok": true,
+      "detail": "keys=[\"right\"] lit={\"left\":false,\"right\":false,\"brake\":false,\"nitro\":false}（PC 键盘不驱动触控高亮）",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/净档"
+    },
+    {
+      "item": "PC1280x800/登录/净档 PC 键盘抬起无粘键",
+      "ok": true,
+      "detail": "",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/净档"
+    },
+    {
+      "item": "PC1280x800/登录/净档 普通计时 保持原键盘规则",
+      "ok": true,
+      "detail": "",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/净档"
+    },
+    {
+      "item": "PC1280x800/登录/净档 每日挑战 保持原键盘规则",
+      "ok": true,
+      "detail": "",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/净档"
+    },
+    {
+      "item": "PC1280x800/登录/净档 锦标赛 保持原键盘规则",
+      "ok": true,
+      "detail": "",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/净档"
+    },
+    {
+      "item": "PC1280x800/登录/净档 合成登录会话经模拟 SDK 解析",
+      "ok": true,
+      "detail": "[{\"name\":\"resolve_session\",\"p\":{\"p_token\":\"SYNTH-A4-VERIFY\"}}]",
+      "evidence": "模拟SDK",
+      "env": "PC1280x800/登录/净档"
+    },
+    {
+      "item": "PC1280x800/登录/净档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[\"resolve_session\"]",
+      "evidence": "模拟SDK",
+      "env": "PC1280x800/登录/净档"
+    },
+    {
+      "item": "PC1280x800/登录/净档 无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "PC1280x800/登录/净档"
+    },
+    {
+      "item": "PC1280x800/登录/旧档 普通竞速启用 A4 中线停舵",
+      "ok": true,
+      "detail": "neutralEnabled=true",
+      "evidence": "注入探针",
+      "env": "PC1280x800/登录/旧档"
+    },
+    {
+      "item": "PC1280x800/登录/旧档 PC 键盘按住保持原有转向",
+      "ok": true,
+      "detail": "keys=[\"right\"] lit={\"left\":false,\"right\":false,\"brake\":false,\"nitro\":false}（PC 键盘不驱动触控高亮）",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/旧档"
+    },
+    {
+      "item": "PC1280x800/登录/旧档 PC 键盘抬起无粘键",
+      "ok": true,
+      "detail": "",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/旧档"
+    },
+    {
+      "item": "PC1280x800/登录/旧档 普通计时 保持原键盘规则",
+      "ok": true,
+      "detail": "",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/旧档"
+    },
+    {
+      "item": "PC1280x800/登录/旧档 每日挑战 保持原键盘规则",
+      "ok": true,
+      "detail": "",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/旧档"
+    },
+    {
+      "item": "PC1280x800/登录/旧档 锦标赛 保持原键盘规则",
+      "ok": true,
+      "detail": "",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/旧档"
+    },
+    {
+      "item": "PC1280x800/登录/旧档 旧档纪录/影子/成就/杯赛/游客身份被读取",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"trial\":{\"time\":120,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
+      "evidence": "注入探针",
+      "env": "PC1280x800/登录/旧档"
+    },
+    {
+      "item": "PC1280x800/登录/旧档 A4 验证过程未改写旧档键",
+      "ok": true,
+      "detail": "keys=9",
+      "evidence": "注入探针",
+      "env": "PC1280x800/登录/旧档"
+    },
+    {
+      "item": "PC1280x800/登录/旧档 合成登录会话经模拟 SDK 解析",
+      "ok": true,
+      "detail": "[{\"name\":\"resolve_session\",\"p\":{\"p_token\":\"SYNTH-A4-VERIFY\"}}]",
+      "evidence": "模拟SDK",
+      "env": "PC1280x800/登录/旧档"
+    },
+    {
+      "item": "PC1280x800/登录/旧档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[\"resolve_session\"]",
+      "evidence": "模拟SDK",
+      "env": "PC1280x800/登录/旧档"
+    },
+    {
+      "item": "PC1280x800/登录/旧档 无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "PC1280x800/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 普通竞速开启中线停舵",
+      "ok": true,
+      "detail": "",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 方向中线停舵 + 另一手nitro并持",
+      "ok": true,
+      "detail": "held=[[2,\"neutral\"],[3,\"nitro\"]] lit={\"left\":false,\"right\":false,\"brake\":false,\"nitro\":true}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 nitro 不同松手顺序无粘键（dir-first）",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 方向中线停舵 + 另一手nitro并持",
+      "ok": true,
+      "detail": "held=[[4,\"neutral\"],[5,\"nitro\"]] lit={\"left\":false,\"right\":false,\"brake\":false,\"nitro\":true}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 nitro 不同松手顺序无粘键（other-first）",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 方向中线停舵 + 另一手brake并持",
+      "ok": true,
+      "detail": "held=[[6,\"neutral\"],[7,\"brake\"]] lit={\"left\":false,\"right\":false,\"brake\":true,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 brake 不同松手顺序无粘键（dir-first）",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 方向中线停舵 + 另一手brake并持",
+      "ok": true,
+      "detail": "held=[[8,\"neutral\"],[9,\"brake\"]] lit={\"left\":false,\"right\":false,\"brake\":true,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 brake 不同松手顺序无粘键（other-first）",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 原有点按微调仍生效",
+      "ok": true,
+      "detail": "tapLeft=0.075 tapDir=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 点按补偿自然结束无残留",
+      "ok": true,
+      "detail": "held=[] tapLeft=0",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 静止按住右侧仍得到原有舵量",
+      "ok": true,
+      "detail": "held=right dx=6.19264507039811",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 取消前处于中性状态",
+      "ok": true,
+      "detail": "",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 触点取消清理中性指针与高亮",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 丢失捕获清理指针",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 暂停统一释放无粘键",
+      "ok": true,
+      "detail": "phase=paused held=[]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 失焦统一释放无粘键",
+      "ok": true,
+      "detail": "phase=paused held=[]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 旋转 +90° 触发统一释放且无粘键",
+      "ok": true,
+      "detail": "rotation=1 held=[]",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 旋转 +90° 生效",
+      "ok": true,
+      "detail": "rotation=1",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 旋转 +90° 屏幕→游戏坐标换算正确",
+      "ok": true,
+      "detail": "dx=0.000 box={\"left\":23.265625,\"top\":319.640625,\"right\":223.265625,\"bottom\":392,\"width\":200,\"height\":72.359375,\"W\":776,\"H\":402,\"rotation\":1}",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 旋转 +90° 右侧起手命中",
+      "ok": true,
+      "detail": "",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 旋转 +90° 滑回中线停舵",
+      "ok": true,
+      "detail": "held=[[16,\"neutral\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 旋转 +90° 滑出恢复右侧",
+      "ok": true,
+      "detail": "",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 旋转 +90° 左侧起手停舵",
+      "ok": true,
+      "detail": "",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 旋转 +90° 滑出恢复左侧",
+      "ok": true,
+      "detail": "",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 旋转 −90° 触发统一释放且无粘键",
+      "ok": true,
+      "detail": "rotation=-1 held=[]",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 旋转 −90° 生效",
+      "ok": true,
+      "detail": "rotation=-1",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 旋转 −90° 屏幕→游戏坐标换算正确",
+      "ok": true,
+      "detail": "dx=0.000 box={\"left\":23.265625,\"top\":319.640625,\"right\":223.265625,\"bottom\":392,\"width\":200,\"height\":72.359375,\"W\":776,\"H\":402,\"rotation\":-1}",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 旋转 −90° 右侧起手命中",
+      "ok": true,
+      "detail": "",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 旋转 −90° 滑回中线停舵",
+      "ok": true,
+      "detail": "held=[[19,\"neutral\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 旋转 −90° 滑出恢复右侧",
+      "ok": true,
+      "detail": "",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 旋转 −90° 左侧起手停舵",
+      "ok": true,
+      "detail": "",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 旋转 −90° 滑出恢复左侧",
+      "ok": true,
+      "detail": "",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 退出旋转后无粘键",
+      "ok": true,
+      "detail": "",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 中线停舵后松手不误报完美出弯",
+      "ok": true,
+      "detail": "exitRelease=null msg=完美漂移  65 m notice=完美漂移  65 m",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 A3 正常主动松手仍报完美出弯",
+      "ok": true,
+      "detail": "msg=完美出弯 notice=完美出弯",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 停舵自动出漂不误报完美出弯",
+      "ok": true,
+      "detail": "dir=0 msg=完美漂移  65 m",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 停舵后滑出恢复方向控制",
+      "ok": true,
+      "detail": "",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 A2 轻刹仍正常",
+      "ok": true,
+      "detail": "ticks=14 dir=1→1",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 A1 连漂候选已建立",
+      "ok": true,
+      "detail": "chain=1",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 A1 连漂期间按住方向不被停舵干扰",
+      "ok": true,
+      "detail": "held=[[27,\"right\"]] chain=2",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档详细 详细场景无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/净档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 普通竞速开启中线停舵",
+      "ok": true,
+      "detail": "",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 方向中线停舵 + 另一手nitro并持",
+      "ok": true,
+      "detail": "held=[[2,\"neutral\"],[3,\"nitro\"]] lit={\"left\":false,\"right\":false,\"brake\":false,\"nitro\":true}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 nitro 不同松手顺序无粘键（dir-first）",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 方向中线停舵 + 另一手nitro并持",
+      "ok": true,
+      "detail": "held=[[4,\"neutral\"],[5,\"nitro\"]] lit={\"left\":false,\"right\":false,\"brake\":false,\"nitro\":true}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 nitro 不同松手顺序无粘键（other-first）",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 方向中线停舵 + 另一手brake并持",
+      "ok": true,
+      "detail": "held=[[6,\"neutral\"],[7,\"brake\"]] lit={\"left\":false,\"right\":false,\"brake\":true,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 brake 不同松手顺序无粘键（dir-first）",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 方向中线停舵 + 另一手brake并持",
+      "ok": true,
+      "detail": "held=[[8,\"neutral\"],[9,\"brake\"]] lit={\"left\":false,\"right\":false,\"brake\":true,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 brake 不同松手顺序无粘键（other-first）",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 原有点按微调仍生效",
+      "ok": true,
+      "detail": "tapLeft=0.075 tapDir=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 点按补偿自然结束无残留",
+      "ok": true,
+      "detail": "held=[] tapLeft=0",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 静止按住右侧仍得到原有舵量",
+      "ok": true,
+      "detail": "held=right dx=6.19264507039811",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 取消前处于中性状态",
+      "ok": true,
+      "detail": "",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 触点取消清理中性指针与高亮",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 丢失捕获清理指针",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 暂停统一释放无粘键",
+      "ok": true,
+      "detail": "phase=paused held=[]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 失焦统一释放无粘键",
+      "ok": true,
+      "detail": "phase=paused held=[]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 旋转 +90° 触发统一释放且无粘键",
+      "ok": true,
+      "detail": "rotation=1 held=[]",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 旋转 +90° 生效",
+      "ok": true,
+      "detail": "rotation=1",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 旋转 +90° 屏幕→游戏坐标换算正确",
+      "ok": true,
+      "detail": "dx=0.000 box={\"left\":23.265625,\"top\":319.640625,\"right\":223.265625,\"bottom\":392,\"width\":200,\"height\":72.359375,\"W\":776,\"H\":402,\"rotation\":1}",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 旋转 +90° 右侧起手命中",
+      "ok": true,
+      "detail": "",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 旋转 +90° 滑回中线停舵",
+      "ok": true,
+      "detail": "held=[[16,\"neutral\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 旋转 +90° 滑出恢复右侧",
+      "ok": true,
+      "detail": "",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 旋转 +90° 左侧起手停舵",
+      "ok": true,
+      "detail": "",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 旋转 +90° 滑出恢复左侧",
+      "ok": true,
+      "detail": "",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 旋转 −90° 触发统一释放且无粘键",
+      "ok": true,
+      "detail": "rotation=-1 held=[]",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 旋转 −90° 生效",
+      "ok": true,
+      "detail": "rotation=-1",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 旋转 −90° 屏幕→游戏坐标换算正确",
+      "ok": true,
+      "detail": "dx=0.000 box={\"left\":23.265625,\"top\":319.640625,\"right\":223.265625,\"bottom\":392,\"width\":200,\"height\":72.359375,\"W\":776,\"H\":402,\"rotation\":-1}",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 旋转 −90° 右侧起手命中",
+      "ok": true,
+      "detail": "",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 旋转 −90° 滑回中线停舵",
+      "ok": true,
+      "detail": "held=[[18,\"neutral\"]]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 旋转 −90° 滑出恢复右侧",
+      "ok": true,
+      "detail": "",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 旋转 −90° 左侧起手停舵",
+      "ok": true,
+      "detail": "",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 旋转 −90° 滑出恢复左侧",
+      "ok": true,
+      "detail": "",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 退出旋转后无粘键",
+      "ok": true,
+      "detail": "",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 中线停舵后松手不误报完美出弯",
+      "ok": true,
+      "detail": "exitRelease=null msg=完美漂移  65 m notice=完美漂移  65 m",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 A3 正常主动松手仍报完美出弯",
+      "ok": true,
+      "detail": "msg=完美出弯 notice=完美出弯",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 停舵自动出漂不误报完美出弯",
+      "ok": true,
+      "detail": "dir=0 msg=完美漂移  65 m",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 停舵后滑出恢复方向控制",
+      "ok": true,
+      "detail": "",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 A2 轻刹仍正常",
+      "ok": true,
+      "detail": "ticks=14 dir=1→1",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 A1 连漂候选已建立",
+      "ok": true,
+      "detail": "chain=1",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 A1 连漂期间按住方向不被停舵干扰",
+      "ok": true,
+      "detail": "held=[[25,\"right\"]] chain=2",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档详细 详细场景无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/旧档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 普通竞速开启中线停舵",
+      "ok": true,
+      "detail": "",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 方向中线停舵 + 另一手nitro并持",
+      "ok": true,
+      "detail": "held=[[2,\"neutral\"],[3,\"nitro\"]] lit={\"left\":false,\"right\":false,\"brake\":false,\"nitro\":true}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 nitro 不同松手顺序无粘键（dir-first）",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 方向中线停舵 + 另一手nitro并持",
+      "ok": true,
+      "detail": "held=[[4,\"neutral\"],[5,\"nitro\"]] lit={\"left\":false,\"right\":false,\"brake\":false,\"nitro\":true}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 nitro 不同松手顺序无粘键（other-first）",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 方向中线停舵 + 另一手brake并持",
+      "ok": true,
+      "detail": "held=[[6,\"neutral\"],[7,\"brake\"]] lit={\"left\":false,\"right\":false,\"brake\":true,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 brake 不同松手顺序无粘键（dir-first）",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 方向中线停舵 + 另一手brake并持",
+      "ok": true,
+      "detail": "held=[[8,\"neutral\"],[9,\"brake\"]] lit={\"left\":false,\"right\":false,\"brake\":true,\"nitro\":false}",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 brake 不同松手顺序无粘键（other-first）",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 原有点按微调仍生效",
+      "ok": true,
+      "detail": "tapLeft=0.075 tapDir=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 点按补偿自然结束无残留",
+      "ok": true,
+      "detail": "held=[] tapLeft=0",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 静止按住右侧仍得到原有舵量",
+      "ok": true,
+      "detail": "held=right dx=6.19264507039811",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 取消前处于中性状态",
+      "ok": true,
+      "detail": "",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 触点取消清理中性指针与高亮",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 丢失捕获清理指针",
+      "ok": true,
+      "detail": "held=[]",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 暂停统一释放无粘键",
+      "ok": true,
+      "detail": "phase=paused held=[]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 失焦统一释放无粘键",
+      "ok": true,
+      "detail": "phase=paused held=[]",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 中线停舵后松手不误报完美出弯",
+      "ok": true,
+      "detail": "exitRelease=null msg=完美漂移  65 m notice=完美漂移  65 m",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 A3 正常主动松手仍报完美出弯",
+      "ok": true,
+      "detail": "msg=完美出弯 notice=完美出弯",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 停舵自动出漂不误报完美出弯",
+      "ok": true,
+      "detail": "dir=0 msg=完美漂移  65 m",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 停舵后滑出恢复方向控制",
+      "ok": true,
+      "detail": "",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 A2 轻刹仍正常",
+      "ok": true,
+      "detail": "ticks=14 dir=1→1",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 A1 连漂候选已建立",
+      "ok": true,
+      "detail": "chain=1",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 A1 连漂期间按住方向不被停舵干扰",
+      "ok": true,
+      "detail": "held=[[21,\"right\"]] chain=2",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "横屏776x402/登录/净档详细 详细场景无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/净档详细"
+    },
+    {
+      "item": "PC1280x800/登录/净档详细 普通竞速开启中线停舵",
+      "ok": true,
+      "detail": "",
+      "evidence": "注入探针",
+      "env": "PC1280x800/登录/净档详细"
+    },
+    {
+      "item": "PC1280x800/登录/净档详细 A3 正常主动松手仍报完美出弯",
+      "ok": true,
+      "detail": "msg=完美出弯",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/净档详细"
+    },
+    {
+      "item": "PC1280x800/登录/净档详细 A2 轻刹仍正常",
+      "ok": true,
+      "detail": "ticks=14 dir=1→1",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/净档详细"
+    },
+    {
+      "item": "PC1280x800/登录/净档详细 A1 连漂候选已建立",
+      "ok": true,
+      "detail": "chain=1",
+      "evidence": "注入探针",
+      "env": "PC1280x800/登录/净档详细"
+    },
+    {
+      "item": "PC1280x800/登录/净档详细 详细场景无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "注入探针",
+      "env": "PC1280x800/登录/净档详细"
+    }
+  ]
+}
