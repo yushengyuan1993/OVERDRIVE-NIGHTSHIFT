@@ -2023,8 +2023,14 @@ function gainEnergy(amount){
 }
 // 只接受一次新的按下。提前长按不能抢起步，氮气用尽也能主动点燃已满的超频。
 function nitroPress(){
- if(trial||running('nitro'))return;
+ if(trial||running('nitro')||drive.brakeEnabled&&running('brake'))return;
  if(phase==='race'||phase==='count'&&timeLeft<=.23)drive.tap=true;
+}
+// 消费刹车按下前缓存的氮气动作，避免同一物理步内点按后松刹误点火。
+function brakePress(){
+ if(!drive?.brakeEnabled||phase!=='race'&&phase!=='count')return;
+ drive.tap=false;
+ if(hero){hero.power=0;drive.left=0}
 }
 function updateDrive(c,dt,brake){
  drive.left=max(0,drive.left-dt);
@@ -2122,7 +2128,7 @@ function resetRace(timed=false){
  hero=cars[0];elapsed=0;rank=cars.length;lapTimes=[];slip=hit=burst=0;
  drive={energy:0,left:0,fx:0,brake:0,uses:0,tap:false,start:false,chain:0,best:0,until:0,bend:null,perfect:0,close:0,
    rush:0,kick:0,flyby:0,peak:0,passes:0,impacts:0,wetWin:false,
-   linkEnabled:!timed&&!cup&&!dailyRun,link:null,pendingLinkReward:null};
+   linkEnabled:!timed&&!cup&&!dailyRun,brakeEnabled:!timed&&!cup&&!dailyRun,link:null,pendingLinkReward:null};
  resetWeather();
  drift={dir:0,angle:0,time:0,distance:0,total:0,lock:0,inside:0,guide:0,apex:0,bend:0};
  charge=.64;msg='';msgEnd=0;events.length=0;timeLeft=3;
@@ -2204,11 +2210,12 @@ function endDrift(clean){
  }
  if(!clean){breakChain();drive.link=null;drive.pendingLinkReward=null}
  else if(!tier&&drive.link?.entered)drive.link=null;
- drift.dir=0;drift.lock=.24;
+ drift.dir=0;drift.lock=.24;drift.brakeTicks=0;
 }
 function human(c,dt){
  const s=c.setup;
  const brake=running('brake'),left=running('left'),right=running('right');
+ if(brake&&drive.brakeEnabled){c.power=0;drive.left=0}
  drive.brake=mix(drive.brake,Number(brake),dt*12);
  if(!trial)updateDrive(c,dt,brake);
  // 同一帧内按下又松开的点按也能完成一次微调，长按和反向输入直接生效。
@@ -2233,8 +2240,21 @@ function human(c,dt){
    else if(!link.entered&&steer===link.to.dir&&!(left&&right))link.switched=true;
  }
  if(drift.dir){
-   if(brake||c.cool>0||c.v<weather.entry-6)endDrift(false);
-   else if(steer===-drift.dir){
+   const lap=floor((c.d+4)/L),pos=mod(c.d+4,L);
+   const current=bends.find(b=>lap*L+b.start===drift.bend&&b.dir===drift.dir&&pos>=b.start-8&&pos<b.end+8);
+   // 每段漂移只允许一次轻刹资格，最多 14 个固定物理步；中断必须立即生效。
+   if(brake){
+     if(drive.brakeEnabled&&!c.cool&&c.v>=weather.entry&&steer===drift.dir&&current&&k*drift.dir>=.0025&&
+        (drift.brakeTicks>0||!drift.brakeUsed)){
+       drift.brakeUsed=true;drift.brakeTicks=(drift.brakeTicks||0)+1;
+       if(drift.brakeTicks>14)endDrift(false);
+     }else endDrift(false);
+   }else if(drift.brakeTicks){
+     if(c.cool||c.v<weather.entry||steer!==drift.dir||!current||k*drift.dir<.0025)endDrift(false);
+     else drift.brakeTicks=0;
+   }
+   if(drift.dir&&!brake&&(c.cool>0||c.v<weather.entry-6))endDrift(false);
+   else if(drift.dir&&!brake&&steer===-drift.dir){
      const link=drive.linkEnabled&&driftTier()?linkTarget(c):null,pos=mod(c.d+4,L);
      if(link&&pos>=link.from.end-18&&pos<=link.from.end&&!(left&&right)){
        link.switched=true;
@@ -2242,7 +2262,7 @@ function human(c,dt){
        drive.pendingLinkReward={tier:driftTier(),drift:{...drift},linked:completedLink};
        drift.dir=0;drift.lock=.24;drive.link=link;
      }else endDrift(false);
-   }else if(!steer||k*drift.dir<.0025){
+   }else if(drift.dir&&!brake&&(!steer||k*drift.dir<.0025)){
      const link=drive.linkEnabled&&steer===drift.dir&&driftTier()?linkTarget(c):null;
      endDrift(true);
      if(link){
@@ -2255,11 +2275,13 @@ function human(c,dt){
    const link=drive.link,linkEntry=link&&link.switched&&!link.entered&&bend===link.to&&lap===link.lap&&d<=link.to.start+24;
    if(!brake&&!c.cool&&(!drift.lock||linkEntry)&&c.v>=weather.entry&&k*steer>.0045&&c.steer*steer>.74){
      drift.dir=steer;drift.time=drift.distance=drift.apex=drift.insideTime=0;
+     drift.brakeTicks=0;drift.brakeUsed=false;
      drift.bend=lap*L+(bend?.start??floor(d/80)*80);
      if(linkEntry)link.entered=true;
    }
  }
- if(drift.dir){
+ const holdingBrake=brake&&drift.dir&&drift.brakeTicks>0;
+ if(drift.dir&&!holdingBrake){
    const prev=driftTier();
    drift.time+=dt*s.slide;drift.distance+=c.v*dt;drift.total+=c.v*dt;
    const inside=c.x*drift.dir;
@@ -2276,8 +2298,8 @@ function human(c,dt){
  const nitro=!overdrive&&running('nitro')&&!brake&&charge>(c.boost?.002:.14);
  if(nitro&&!c.boost)events.push('boost');
  c.boost=nitro;
- charge=clamp(charge+dt*((nitro?-.244:.023+slip*.15)+(drift.dir?.105*(1+weather.bonus):0)));
- gainEnergy(dt*(slip*.034+(drift.dir?.019:0)));
+ charge=clamp(charge+dt*((nitro?-.244:.023+slip*.15)+(drift.dir&&!holdingBrake?.105*(1+weather.bonus):0)));
+ gainEnergy(dt*(slip*.034+(drift.dir&&!holdingBrake?.019:0)));
  const boost=nitro||c.power>0||overdrive;
  // 用固定时间步平滑镜头反馈，暂停或改变渲染帧率时，视野和加速脉冲都不会跳变。
  drive.rush=mix(drive.rush,clamp((c.v-48)/76),dt*4.5);
@@ -2321,6 +2343,8 @@ function human(c,dt){
  // 刹车至少维持原来的抓地响应，不能拖慢同时进行的反打。
  const lateralRate=mix(rate,3.8,slide)*response*s.turn;
  c.dx=mix(c.dx,lateral,dt*(brake?max(9,lateralRate):lateralRate));
+ // 轻刹逐步削弱朝弯外的速度，不将车辆强制吸向道路中心。
+ if(holdingBrake&&c.dx*drift.dir<0)c.dx*=max(0,1-dt*6);
 }
 function simulate(dt){
  const last=hero.d,lastX=hero.x;
@@ -2343,7 +2367,7 @@ function simulate(dt){
    const t=mod(c.d,L);
    for(const [p,x] of pads){
      if(t>=p&&t<p+14&&abs(c.x-x)<2.8&&c.d-c.pad>18){
-       c.power=1.12;c.pad=c.d;
+       c.power=!c.id&&drive.brakeEnabled&&running('brake')?0:1.12;c.pad=c.d;
        if(!c.id){charge=min(1,charge+.19);events.push('pad');say('加速带  +19%')}
      }
    }
@@ -4475,7 +4499,7 @@ function steerTap(action){
 }
 function release(){
  keys.clear();held.clear();downCodes.clear();swipe=null;tapLeft=0;
- if(drive){drive.tap=false;drive.link=null;drive.pendingLinkReward=null}
+ if(drive){if(drift?.brakeTicks)endDrift(false);drive.tap=false;drive.link=null;drive.pendingLinkReward=null}
  for(const btn of $('touch').querySelectorAll('button'))btn.classList.remove('lit');
 }
 function controls(){
@@ -5326,7 +5350,7 @@ document.addEventListener('keydown',e=>{
  const action=bind[k];
  if(action){
    e.preventDefault();
-   if(!e.repeat){steerTap(action);if(action==='nitro')nitroPress()}
+   if(!e.repeat){steerTap(action);if(action==='brake')brakePress();if(action==='nitro')nitroPress()}
    downCodes.add(k);keys.add(action);
  }else if(!e.repeat&&(k==='Escape'||k==='KeyP')){
    e.preventDefault();pause();
@@ -5356,6 +5380,7 @@ app.addEventListener('pointercancel',()=>{swipe=null});
 function hold(id,action){
  const before=held.get(id);
  if(before===action)return;
+ if(action==='brake')brakePress();
  if(action==='nitro')nitroPress();
  if(action)held.set(id,action);else held.delete(id);
  if(before)$(before).classList.toggle('lit',[...held.values()].includes(before));
@@ -5374,7 +5399,10 @@ for(const id of ['left','right','brake','nitro']){
  });
  for(const type of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(type,ev=>{
    if(!held.has(ev.pointerId))return;
-   if(type!=='pointerup'&&(id==='left'||id==='right')){tapLeft=0;if(drive){drive.link=null;drive.pendingLinkReward=null}}
+   if(type!=='pointerup'){
+     if(drift?.brakeTicks)endDrift(false);
+     if(id==='left'||id==='right'){tapLeft=0;if(drive){drive.link=null;drive.pendingLinkReward=null}}
+   }
    hold(ev.pointerId,null);
  });
 }

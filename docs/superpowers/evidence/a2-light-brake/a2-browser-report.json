@@ -1,0 +1,2508 @@
+{
+  "meta": {
+    "title": "A2 轻刹收线浏览器验证",
+    "generatedAt": "2026-12-22T01:09:16.291Z",
+    "node": "v22.23.4",
+    "source": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/overdrive.html",
+    "sourceSha256": "de284b32f6b85d3a17af85fc43ef4b817d078f49d25eb465d9e329fb521c1a22",
+    "browser": "系统 Chrome（Playwright channel=chrome，桌面模拟视口）",
+    "network": "Playwright offline + 本地页面 + 模拟 SDK；未访问线上、未领取凭证、未提交成绩、未修改真实玩家数据",
+    "login": "合成账号 10099 / a2_verify；未使用玩家账号 10007",
+    "viewports": [
+      {
+        "name": "竖屏360x540",
+        "w": 360,
+        "h": 540,
+        "touch": true
+      },
+      {
+        "name": "竖屏402x776",
+        "w": 402,
+        "h": 776,
+        "touch": true
+      },
+      {
+        "name": "横屏776x402",
+        "w": 776,
+        "h": 402,
+        "touch": true
+      },
+      {
+        "name": "横屏744x340",
+        "w": 744,
+        "h": 340,
+        "touch": true
+      },
+      {
+        "name": "PC1280x800",
+        "w": 1280,
+        "h": 800,
+        "touch": false
+      }
+    ],
+    "evidencePolicy": "CDP多触点=真实触摸事件；单指释放=对真实 pointerId 派发 pointerup 以保留另一手指；真实键盘事件=PC 键盘；注入探针=浏览器内真实引擎固定物理步；桌面模拟视口=桌面 Chrome 模拟尺寸，不是手机真机；玩家体验未执行",
+    "unexecuted": [
+      "PC1280x800/登录/详细 触点取消：PC 无触控输入，未执行",
+      "PC1280x800/登录/详细 屏幕方向切换：PC 固定视口，未执行",
+      "实体手机/微信内核/真实旋转/真实设备低帧手感未执行",
+      "玩家主观体验未执行"
+    ]
+  },
+  "summary": {
+    "total": 344,
+    "pass": 344,
+    "fail": 0,
+    "byEvidence": {
+      "注入探针": {
+        "pass": 112,
+        "fail": 0
+      },
+      "CDP多触点 + 注入探针": {
+        "pass": 126,
+        "fail": 0
+      },
+      "模拟SDK": {
+        "pass": 34,
+        "fail": 0
+      },
+      "真实键盘事件": {
+        "pass": 4,
+        "fail": 0
+      },
+      "真实键盘事件 + 注入探针": {
+        "pass": 34,
+        "fail": 0
+      },
+      "单指释放 + 注入探针": {
+        "pass": 24,
+        "fail": 0
+      },
+      "CDP多触点 + 单指释放 + 注入探针": {
+        "pass": 3,
+        "fail": 0
+      },
+      "CDP多触点": {
+        "pass": 3,
+        "fail": 0
+      },
+      "CDP多触点 + 桌面模拟视口": {
+        "pass": 3,
+        "fail": 0
+      },
+      "真实键盘事件 + 单指释放 + 注入探针": {
+        "pass": 1,
+        "fail": 0
+      }
+    }
+  },
+  "results": [
+    {
+      "item": "竖屏360x540/登录/旧档 四方向/刹车/氮气触控区可见且≥44px",
+      "ok": true,
+      "detail": "min=70.1 vis=[true,true,true,true]",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 普通竞速启用 A2 轻刹",
+      "ok": true,
+      "detail": "brakeEnabled=true",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 方向与刹车同时操作 1 步保留漂移并制动",
+      "ok": true,
+      "detail": "ticks=1 dir=1 v 78.00→77.61",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 松刹 1 步续漂",
+      "ok": true,
+      "detail": "dir=1 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 15 步长刹中断原漂移",
+      "ok": true,
+      "detail": "dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 普通计时 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 每日挑战 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 锦标赛 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 旧档纪录/影子/成就/杯赛/游客身份被读取",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"trial\":{\"time\":120,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 A2 验证过程未改写旧档键",
+      "ok": true,
+      "detail": "keys=9",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 合成登录会话经模拟 SDK 解析",
+      "ok": true,
+      "detail": "[{\"name\":\"resolve_session\",\"p\":{\"p_token\":\"SYNTH-A2-VERIFY\"}}]",
+      "evidence": "模拟SDK",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[\"resolve_session\"]",
+      "evidence": "模拟SDK",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/旧档 无脚本错误",
+      "ok": true,
+      "detail": "none",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 四方向/刹车/氮气触控区可见且≥44px",
+      "ok": true,
+      "detail": "min=70.1 vis=[true,true,true,true]",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 普通竞速启用 A2 轻刹",
+      "ok": true,
+      "detail": "brakeEnabled=true",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 方向与刹车同时操作 1 步保留漂移并制动",
+      "ok": true,
+      "detail": "ticks=1 dir=1 v 78.00→77.61",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 松刹 1 步续漂",
+      "ok": true,
+      "detail": "dir=1 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 15 步长刹中断原漂移",
+      "ok": true,
+      "detail": "dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 普通计时 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 每日挑战 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 锦标赛 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 合成登录会话经模拟 SDK 解析",
+      "ok": true,
+      "detail": "[{\"name\":\"resolve_session\",\"p\":{\"p_token\":\"SYNTH-A2-VERIFY\"}}]",
+      "evidence": "模拟SDK",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[\"resolve_session\"]",
+      "evidence": "模拟SDK",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/登录/净档 无脚本错误",
+      "ok": true,
+      "detail": "none",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 四方向/刹车/氮气触控区可见且≥44px",
+      "ok": true,
+      "detail": "min=70.1 vis=[true,true,true,true]",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 普通竞速启用 A2 轻刹",
+      "ok": true,
+      "detail": "brakeEnabled=true",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 方向与刹车同时操作 1 步保留漂移并制动",
+      "ok": true,
+      "detail": "ticks=1 dir=1 v 78.00→77.61",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 松刹 1 步续漂",
+      "ok": true,
+      "detail": "dir=1 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 15 步长刹中断原漂移",
+      "ok": true,
+      "detail": "dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 普通计时 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 每日挑战 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 锦标赛 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 旧档纪录/影子/成就/杯赛/游客身份被读取",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"trial\":{\"time\":120,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 A2 验证过程未改写旧档键",
+      "ok": true,
+      "detail": "keys=7",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "模拟SDK",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/旧档 无脚本错误",
+      "ok": true,
+      "detail": "none",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/未登录/旧档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 四方向/刹车/氮气触控区可见且≥44px",
+      "ok": true,
+      "detail": "min=70.1 vis=[true,true,true,true]",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 普通竞速启用 A2 轻刹",
+      "ok": true,
+      "detail": "brakeEnabled=true",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 方向与刹车同时操作 1 步保留漂移并制动",
+      "ok": true,
+      "detail": "ticks=1 dir=1 v 78.00→77.61",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 松刹 1 步续漂",
+      "ok": true,
+      "detail": "dir=1 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 15 步长刹中断原漂移",
+      "ok": true,
+      "detail": "dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 普通计时 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 每日挑战 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 锦标赛 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "模拟SDK",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏360x540/未登录/净档 无脚本错误",
+      "ok": true,
+      "detail": "none",
+      "evidence": "注入探针",
+      "env": "竖屏360x540/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 四方向/刹车/氮气触控区可见且≥44px",
+      "ok": true,
+      "detail": "min=77.1 vis=[true,true,true,true]",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 普通竞速启用 A2 轻刹",
+      "ok": true,
+      "detail": "brakeEnabled=true",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 方向与刹车同时操作 1 步保留漂移并制动",
+      "ok": true,
+      "detail": "ticks=1 dir=1 v 78.00→77.61",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 松刹 1 步续漂",
+      "ok": true,
+      "detail": "dir=1 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 15 步长刹中断原漂移",
+      "ok": true,
+      "detail": "dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 普通计时 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 每日挑战 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 锦标赛 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 旧档纪录/影子/成就/杯赛/游客身份被读取",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"trial\":{\"time\":120,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 A2 验证过程未改写旧档键",
+      "ok": true,
+      "detail": "keys=9",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 合成登录会话经模拟 SDK 解析",
+      "ok": true,
+      "detail": "[{\"name\":\"resolve_session\",\"p\":{\"p_token\":\"SYNTH-A2-VERIFY\"}}]",
+      "evidence": "模拟SDK",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[\"resolve_session\"]",
+      "evidence": "模拟SDK",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/旧档 无脚本错误",
+      "ok": true,
+      "detail": "none",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 四方向/刹车/氮气触控区可见且≥44px",
+      "ok": true,
+      "detail": "min=77.1 vis=[true,true,true,true]",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 普通竞速启用 A2 轻刹",
+      "ok": true,
+      "detail": "brakeEnabled=true",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 方向与刹车同时操作 1 步保留漂移并制动",
+      "ok": true,
+      "detail": "ticks=1 dir=1 v 78.00→77.61",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 松刹 1 步续漂",
+      "ok": true,
+      "detail": "dir=1 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 15 步长刹中断原漂移",
+      "ok": true,
+      "detail": "dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 普通计时 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 每日挑战 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 锦标赛 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 合成登录会话经模拟 SDK 解析",
+      "ok": true,
+      "detail": "[{\"name\":\"resolve_session\",\"p\":{\"p_token\":\"SYNTH-A2-VERIFY\"}}]",
+      "evidence": "模拟SDK",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[\"resolve_session\"]",
+      "evidence": "模拟SDK",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/净档 无脚本错误",
+      "ok": true,
+      "detail": "none",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 四方向/刹车/氮气触控区可见且≥44px",
+      "ok": true,
+      "detail": "min=77.1 vis=[true,true,true,true]",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 普通竞速启用 A2 轻刹",
+      "ok": true,
+      "detail": "brakeEnabled=true",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 方向与刹车同时操作 1 步保留漂移并制动",
+      "ok": true,
+      "detail": "ticks=1 dir=1 v 78.00→77.61",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 松刹 1 步续漂",
+      "ok": true,
+      "detail": "dir=1 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 15 步长刹中断原漂移",
+      "ok": true,
+      "detail": "dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 普通计时 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 每日挑战 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 锦标赛 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 旧档纪录/影子/成就/杯赛/游客身份被读取",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"trial\":{\"time\":120,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 A2 验证过程未改写旧档键",
+      "ok": true,
+      "detail": "keys=7",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "模拟SDK",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/旧档 无脚本错误",
+      "ok": true,
+      "detail": "none",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/旧档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 四方向/刹车/氮气触控区可见且≥44px",
+      "ok": true,
+      "detail": "min=77.1 vis=[true,true,true,true]",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 普通竞速启用 A2 轻刹",
+      "ok": true,
+      "detail": "brakeEnabled=true",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 方向与刹车同时操作 1 步保留漂移并制动",
+      "ok": true,
+      "detail": "ticks=1 dir=1 v 78.00→77.61",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 松刹 1 步续漂",
+      "ok": true,
+      "detail": "dir=1 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 15 步长刹中断原漂移",
+      "ok": true,
+      "detail": "dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 普通计时 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 每日挑战 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 锦标赛 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "模拟SDK",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/未登录/净档 无脚本错误",
+      "ok": true,
+      "detail": "none",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 四方向/刹车/氮气触控区可见且≥44px",
+      "ok": true,
+      "detail": "min=72.4 vis=[true,true,true,true]",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 普通竞速启用 A2 轻刹",
+      "ok": true,
+      "detail": "brakeEnabled=true",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 方向与刹车同时操作 1 步保留漂移并制动",
+      "ok": true,
+      "detail": "ticks=1 dir=1 v 78.00→77.61",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 松刹 1 步续漂",
+      "ok": true,
+      "detail": "dir=1 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 15 步长刹中断原漂移",
+      "ok": true,
+      "detail": "dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 普通计时 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 每日挑战 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 锦标赛 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 旧档纪录/影子/成就/杯赛/游客身份被读取",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"trial\":{\"time\":120,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 A2 验证过程未改写旧档键",
+      "ok": true,
+      "detail": "keys=9",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 合成登录会话经模拟 SDK 解析",
+      "ok": true,
+      "detail": "[{\"name\":\"resolve_session\",\"p\":{\"p_token\":\"SYNTH-A2-VERIFY\"}}]",
+      "evidence": "模拟SDK",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[\"resolve_session\"]",
+      "evidence": "模拟SDK",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/旧档 无脚本错误",
+      "ok": true,
+      "detail": "none",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/旧档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 四方向/刹车/氮气触控区可见且≥44px",
+      "ok": true,
+      "detail": "min=72.4 vis=[true,true,true,true]",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 普通竞速启用 A2 轻刹",
+      "ok": true,
+      "detail": "brakeEnabled=true",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 方向与刹车同时操作 1 步保留漂移并制动",
+      "ok": true,
+      "detail": "ticks=1 dir=1 v 78.00→77.61",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 松刹 1 步续漂",
+      "ok": true,
+      "detail": "dir=1 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 15 步长刹中断原漂移",
+      "ok": true,
+      "detail": "dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 普通计时 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 每日挑战 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 锦标赛 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 合成登录会话经模拟 SDK 解析",
+      "ok": true,
+      "detail": "[{\"name\":\"resolve_session\",\"p\":{\"p_token\":\"SYNTH-A2-VERIFY\"}}]",
+      "evidence": "模拟SDK",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[\"resolve_session\"]",
+      "evidence": "模拟SDK",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/登录/净档 无脚本错误",
+      "ok": true,
+      "detail": "none",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 四方向/刹车/氮气触控区可见且≥44px",
+      "ok": true,
+      "detail": "min=72.4 vis=[true,true,true,true]",
+      "evidence": "注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 普通竞速启用 A2 轻刹",
+      "ok": true,
+      "detail": "brakeEnabled=true",
+      "evidence": "注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 方向与刹车同时操作 1 步保留漂移并制动",
+      "ok": true,
+      "detail": "ticks=1 dir=1 v 78.00→77.61",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 松刹 1 步续漂",
+      "ok": true,
+      "detail": "dir=1 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 15 步长刹中断原漂移",
+      "ok": true,
+      "detail": "dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 普通计时 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 每日挑战 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 锦标赛 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 旧档纪录/影子/成就/杯赛/游客身份被读取",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"trial\":{\"time\":120,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
+      "evidence": "注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 A2 验证过程未改写旧档键",
+      "ok": true,
+      "detail": "keys=7",
+      "evidence": "注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "模拟SDK",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/旧档 无脚本错误",
+      "ok": true,
+      "detail": "none",
+      "evidence": "注入探针",
+      "env": "横屏776x402/未登录/旧档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 四方向/刹车/氮气触控区可见且≥44px",
+      "ok": true,
+      "detail": "min=72.4 vis=[true,true,true,true]",
+      "evidence": "注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 普通竞速启用 A2 轻刹",
+      "ok": true,
+      "detail": "brakeEnabled=true",
+      "evidence": "注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 方向与刹车同时操作 1 步保留漂移并制动",
+      "ok": true,
+      "detail": "ticks=1 dir=1 v 78.00→77.61",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 松刹 1 步续漂",
+      "ok": true,
+      "detail": "dir=1 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 15 步长刹中断原漂移",
+      "ok": true,
+      "detail": "dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 普通计时 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 每日挑战 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 锦标赛 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "模拟SDK",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏776x402/未登录/净档 无脚本错误",
+      "ok": true,
+      "detail": "none",
+      "evidence": "注入探针",
+      "env": "横屏776x402/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 四方向/刹车/氮气触控区可见且≥44px",
+      "ok": true,
+      "detail": "min=62.0 vis=[true,true,true,true]",
+      "evidence": "注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 普通竞速启用 A2 轻刹",
+      "ok": true,
+      "detail": "brakeEnabled=true",
+      "evidence": "注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 方向与刹车同时操作 1 步保留漂移并制动",
+      "ok": true,
+      "detail": "ticks=1 dir=1 v 78.00→77.61",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 松刹 1 步续漂",
+      "ok": true,
+      "detail": "dir=1 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 15 步长刹中断原漂移",
+      "ok": true,
+      "detail": "dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 普通计时 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 每日挑战 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 锦标赛 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 旧档纪录/影子/成就/杯赛/游客身份被读取",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"trial\":{\"time\":120,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
+      "evidence": "注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 A2 验证过程未改写旧档键",
+      "ok": true,
+      "detail": "keys=9",
+      "evidence": "注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 合成登录会话经模拟 SDK 解析",
+      "ok": true,
+      "detail": "[{\"name\":\"resolve_session\",\"p\":{\"p_token\":\"SYNTH-A2-VERIFY\"}}]",
+      "evidence": "模拟SDK",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[\"resolve_session\"]",
+      "evidence": "模拟SDK",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/旧档 无脚本错误",
+      "ok": true,
+      "detail": "none",
+      "evidence": "注入探针",
+      "env": "横屏744x340/登录/旧档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 四方向/刹车/氮气触控区可见且≥44px",
+      "ok": true,
+      "detail": "min=62.0 vis=[true,true,true,true]",
+      "evidence": "注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 普通竞速启用 A2 轻刹",
+      "ok": true,
+      "detail": "brakeEnabled=true",
+      "evidence": "注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 方向与刹车同时操作 1 步保留漂移并制动",
+      "ok": true,
+      "detail": "ticks=1 dir=1 v 78.00→77.61",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 松刹 1 步续漂",
+      "ok": true,
+      "detail": "dir=1 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 15 步长刹中断原漂移",
+      "ok": true,
+      "detail": "dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 普通计时 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 每日挑战 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 锦标赛 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 合成登录会话经模拟 SDK 解析",
+      "ok": true,
+      "detail": "[{\"name\":\"resolve_session\",\"p\":{\"p_token\":\"SYNTH-A2-VERIFY\"}}]",
+      "evidence": "模拟SDK",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[\"resolve_session\"]",
+      "evidence": "模拟SDK",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/登录/净档 无脚本错误",
+      "ok": true,
+      "detail": "none",
+      "evidence": "注入探针",
+      "env": "横屏744x340/登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 四方向/刹车/氮气触控区可见且≥44px",
+      "ok": true,
+      "detail": "min=62.0 vis=[true,true,true,true]",
+      "evidence": "注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 普通竞速启用 A2 轻刹",
+      "ok": true,
+      "detail": "brakeEnabled=true",
+      "evidence": "注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 方向与刹车同时操作 1 步保留漂移并制动",
+      "ok": true,
+      "detail": "ticks=1 dir=1 v 78.00→77.61",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 松刹 1 步续漂",
+      "ok": true,
+      "detail": "dir=1 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 15 步长刹中断原漂移",
+      "ok": true,
+      "detail": "dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 普通计时 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 每日挑战 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 锦标赛 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 旧档纪录/影子/成就/杯赛/游客身份被读取",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"trial\":{\"time\":120,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
+      "evidence": "注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 A2 验证过程未改写旧档键",
+      "ok": true,
+      "detail": "keys=7",
+      "evidence": "注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "模拟SDK",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/旧档 无脚本错误",
+      "ok": true,
+      "detail": "none",
+      "evidence": "注入探针",
+      "env": "横屏744x340/未登录/旧档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 四方向/刹车/氮气触控区可见且≥44px",
+      "ok": true,
+      "detail": "min=62.0 vis=[true,true,true,true]",
+      "evidence": "注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 普通竞速启用 A2 轻刹",
+      "ok": true,
+      "detail": "brakeEnabled=true",
+      "evidence": "注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 方向与刹车同时操作 1 步保留漂移并制动",
+      "ok": true,
+      "detail": "ticks=1 dir=1 v 78.00→77.61",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 松刹 1 步续漂",
+      "ok": true,
+      "detail": "dir=1 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 15 步长刹中断原漂移",
+      "ok": true,
+      "detail": "dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 普通计时 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 每日挑战 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 锦标赛 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "模拟SDK",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "横屏744x340/未登录/净档 无脚本错误",
+      "ok": true,
+      "detail": "none",
+      "evidence": "注入探针",
+      "env": "横屏744x340/未登录/净档"
+    },
+    {
+      "item": "PC1280x800/登录/旧档 PC 键盘映射可用",
+      "ok": true,
+      "detail": "ArrowRight/ArrowLeft/s/Space",
+      "evidence": "真实键盘事件",
+      "env": "PC1280x800/登录/旧档"
+    },
+    {
+      "item": "PC1280x800/登录/旧档 普通竞速启用 A2 轻刹",
+      "ok": true,
+      "detail": "brakeEnabled=true",
+      "evidence": "注入探针",
+      "env": "PC1280x800/登录/旧档"
+    },
+    {
+      "item": "PC1280x800/登录/旧档 方向与刹车同时操作 1 步保留漂移并制动",
+      "ok": true,
+      "detail": "ticks=1 dir=1 v 78.00→77.61",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/旧档"
+    },
+    {
+      "item": "PC1280x800/登录/旧档 松刹 1 步续漂",
+      "ok": true,
+      "detail": "dir=1 ticks=0",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/旧档"
+    },
+    {
+      "item": "PC1280x800/登录/旧档 15 步长刹中断原漂移",
+      "ok": true,
+      "detail": "dir=0 ticks=0",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/旧档"
+    },
+    {
+      "item": "PC1280x800/登录/旧档 普通计时 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/旧档"
+    },
+    {
+      "item": "PC1280x800/登录/旧档 每日挑战 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/旧档"
+    },
+    {
+      "item": "PC1280x800/登录/旧档 锦标赛 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/旧档"
+    },
+    {
+      "item": "PC1280x800/登录/旧档 旧档纪录/影子/成就/杯赛/游客身份被读取",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"trial\":{\"time\":120,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
+      "evidence": "注入探针",
+      "env": "PC1280x800/登录/旧档"
+    },
+    {
+      "item": "PC1280x800/登录/旧档 A2 验证过程未改写旧档键",
+      "ok": true,
+      "detail": "keys=9",
+      "evidence": "注入探针",
+      "env": "PC1280x800/登录/旧档"
+    },
+    {
+      "item": "PC1280x800/登录/旧档 合成登录会话经模拟 SDK 解析",
+      "ok": true,
+      "detail": "[{\"name\":\"resolve_session\",\"p\":{\"p_token\":\"SYNTH-A2-VERIFY\"}}]",
+      "evidence": "模拟SDK",
+      "env": "PC1280x800/登录/旧档"
+    },
+    {
+      "item": "PC1280x800/登录/旧档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[\"resolve_session\"]",
+      "evidence": "模拟SDK",
+      "env": "PC1280x800/登录/旧档"
+    },
+    {
+      "item": "PC1280x800/登录/旧档 无脚本错误",
+      "ok": true,
+      "detail": "none",
+      "evidence": "注入探针",
+      "env": "PC1280x800/登录/旧档"
+    },
+    {
+      "item": "PC1280x800/登录/净档 PC 键盘映射可用",
+      "ok": true,
+      "detail": "ArrowRight/ArrowLeft/s/Space",
+      "evidence": "真实键盘事件",
+      "env": "PC1280x800/登录/净档"
+    },
+    {
+      "item": "PC1280x800/登录/净档 普通竞速启用 A2 轻刹",
+      "ok": true,
+      "detail": "brakeEnabled=true",
+      "evidence": "注入探针",
+      "env": "PC1280x800/登录/净档"
+    },
+    {
+      "item": "PC1280x800/登录/净档 方向与刹车同时操作 1 步保留漂移并制动",
+      "ok": true,
+      "detail": "ticks=1 dir=1 v 78.00→77.61",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/净档"
+    },
+    {
+      "item": "PC1280x800/登录/净档 松刹 1 步续漂",
+      "ok": true,
+      "detail": "dir=1 ticks=0",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/净档"
+    },
+    {
+      "item": "PC1280x800/登录/净档 15 步长刹中断原漂移",
+      "ok": true,
+      "detail": "dir=0 ticks=0",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/净档"
+    },
+    {
+      "item": "PC1280x800/登录/净档 普通计时 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/净档"
+    },
+    {
+      "item": "PC1280x800/登录/净档 每日挑战 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/净档"
+    },
+    {
+      "item": "PC1280x800/登录/净档 锦标赛 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/净档"
+    },
+    {
+      "item": "PC1280x800/登录/净档 合成登录会话经模拟 SDK 解析",
+      "ok": true,
+      "detail": "[{\"name\":\"resolve_session\",\"p\":{\"p_token\":\"SYNTH-A2-VERIFY\"}}]",
+      "evidence": "模拟SDK",
+      "env": "PC1280x800/登录/净档"
+    },
+    {
+      "item": "PC1280x800/登录/净档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[\"resolve_session\"]",
+      "evidence": "模拟SDK",
+      "env": "PC1280x800/登录/净档"
+    },
+    {
+      "item": "PC1280x800/登录/净档 无脚本错误",
+      "ok": true,
+      "detail": "none",
+      "evidence": "注入探针",
+      "env": "PC1280x800/登录/净档"
+    },
+    {
+      "item": "PC1280x800/未登录/旧档 PC 键盘映射可用",
+      "ok": true,
+      "detail": "ArrowRight/ArrowLeft/s/Space",
+      "evidence": "真实键盘事件",
+      "env": "PC1280x800/未登录/旧档"
+    },
+    {
+      "item": "PC1280x800/未登录/旧档 普通竞速启用 A2 轻刹",
+      "ok": true,
+      "detail": "brakeEnabled=true",
+      "evidence": "注入探针",
+      "env": "PC1280x800/未登录/旧档"
+    },
+    {
+      "item": "PC1280x800/未登录/旧档 方向与刹车同时操作 1 步保留漂移并制动",
+      "ok": true,
+      "detail": "ticks=1 dir=1 v 78.00→77.61",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/未登录/旧档"
+    },
+    {
+      "item": "PC1280x800/未登录/旧档 松刹 1 步续漂",
+      "ok": true,
+      "detail": "dir=1 ticks=0",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/未登录/旧档"
+    },
+    {
+      "item": "PC1280x800/未登录/旧档 15 步长刹中断原漂移",
+      "ok": true,
+      "detail": "dir=0 ticks=0",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/未登录/旧档"
+    },
+    {
+      "item": "PC1280x800/未登录/旧档 普通计时 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/未登录/旧档"
+    },
+    {
+      "item": "PC1280x800/未登录/旧档 每日挑战 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/未登录/旧档"
+    },
+    {
+      "item": "PC1280x800/未登录/旧档 锦标赛 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/未登录/旧档"
+    },
+    {
+      "item": "PC1280x800/未登录/旧档 旧档纪录/影子/成就/杯赛/游客身份被读取",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"trial\":{\"time\":120,\"samples\":677,\"valid\":true},\"ach\":7,\"cup\":[{\"size\":3,\"rounds\":1,\"complete\":false}],\"player\":\"LEGACY-TOURIST-0001\"}",
+      "evidence": "注入探针",
+      "env": "PC1280x800/未登录/旧档"
+    },
+    {
+      "item": "PC1280x800/未登录/旧档 A2 验证过程未改写旧档键",
+      "ok": true,
+      "detail": "keys=7",
+      "evidence": "注入探针",
+      "env": "PC1280x800/未登录/旧档"
+    },
+    {
+      "item": "PC1280x800/未登录/旧档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "模拟SDK",
+      "env": "PC1280x800/未登录/旧档"
+    },
+    {
+      "item": "PC1280x800/未登录/旧档 无脚本错误",
+      "ok": true,
+      "detail": "none",
+      "evidence": "注入探针",
+      "env": "PC1280x800/未登录/旧档"
+    },
+    {
+      "item": "PC1280x800/未登录/净档 PC 键盘映射可用",
+      "ok": true,
+      "detail": "ArrowRight/ArrowLeft/s/Space",
+      "evidence": "真实键盘事件",
+      "env": "PC1280x800/未登录/净档"
+    },
+    {
+      "item": "PC1280x800/未登录/净档 普通竞速启用 A2 轻刹",
+      "ok": true,
+      "detail": "brakeEnabled=true",
+      "evidence": "注入探针",
+      "env": "PC1280x800/未登录/净档"
+    },
+    {
+      "item": "PC1280x800/未登录/净档 方向与刹车同时操作 1 步保留漂移并制动",
+      "ok": true,
+      "detail": "ticks=1 dir=1 v 78.00→77.61",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/未登录/净档"
+    },
+    {
+      "item": "PC1280x800/未登录/净档 松刹 1 步续漂",
+      "ok": true,
+      "detail": "dir=1 ticks=0",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/未登录/净档"
+    },
+    {
+      "item": "PC1280x800/未登录/净档 15 步长刹中断原漂移",
+      "ok": true,
+      "detail": "dir=0 ticks=0",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/未登录/净档"
+    },
+    {
+      "item": "PC1280x800/未登录/净档 普通计时 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/未登录/净档"
+    },
+    {
+      "item": "PC1280x800/未登录/净档 每日挑战 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/未登录/净档"
+    },
+    {
+      "item": "PC1280x800/未登录/净档 锦标赛 保持原刹车规则",
+      "ok": true,
+      "detail": "brakeEnabled=false dir=0 ticks=0",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/未登录/净档"
+    },
+    {
+      "item": "PC1280x800/未登录/净档 未触发写类 RPC",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "模拟SDK",
+      "env": "PC1280x800/未登录/净档"
+    },
+    {
+      "item": "PC1280x800/未登录/净档 无脚本错误",
+      "ok": true,
+      "detail": "none",
+      "evidence": "注入探针",
+      "env": "PC1280x800/未登录/净档"
+    },
+    {
+      "item": "竖屏402x776/登录/详细 1 个物理步轻刹/长刹判定",
+      "ok": true,
+      "detail": "dir=1 ticks=1 time 0.8→0.8 distance 60→60 v 78.00→77.61",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/详细"
+    },
+    {
+      "item": "竖屏402x776/登录/详细 1 步松刹后续漂",
+      "ok": true,
+      "detail": "dir=1 ticks=0",
+      "evidence": "单指释放 + 注入探针",
+      "env": "竖屏402x776/登录/详细"
+    },
+    {
+      "item": "竖屏402x776/登录/详细 14 个物理步轻刹/长刹判定",
+      "ok": true,
+      "detail": "dir=1 ticks=14 time 0.8→0.8 distance 60→60 v 78.00→72.52",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/详细"
+    },
+    {
+      "item": "竖屏402x776/登录/详细 14 步松刹后续漂",
+      "ok": true,
+      "detail": "dir=1 ticks=0",
+      "evidence": "单指释放 + 注入探针",
+      "env": "竖屏402x776/登录/详细"
+    },
+    {
+      "item": "竖屏402x776/登录/详细 15 个物理步轻刹/长刹判定",
+      "ok": true,
+      "detail": "dir=0 ticks=0 time 0.8→0.8 distance 60→60 v 78.00→72.13",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/详细"
+    },
+    {
+      "item": "竖屏402x776/登录/详细 15 步松刹后不继承旧漂移",
+      "ok": true,
+      "detail": "dir=0 time=0.8",
+      "evidence": "单指释放 + 注入探针",
+      "env": "竖屏402x776/登录/详细"
+    },
+    {
+      "item": "竖屏402x776/登录/详细 60 个物理步轻刹/长刹判定",
+      "ok": true,
+      "detail": "dir=0 ticks=0 time 0.8→0.8 distance 60→60 v 78.00→54.50",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/详细"
+    },
+    {
+      "item": "竖屏402x776/登录/详细 60 步松刹后不继承旧漂移",
+      "ok": true,
+      "detail": "dir=1 time=0.008333333333333333",
+      "evidence": "单指释放 + 注入探针",
+      "env": "竖屏402x776/登录/详细"
+    },
+    {
+      "item": "竖屏402x776/登录/详细 连续轻刹不能无限保漂",
+      "ok": true,
+      "detail": "first=1/1 resumed=1/0 second=0/0",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "竖屏402x776/登录/详细"
+    },
+    {
+      "item": "竖屏402x776/登录/详细 冰原长弯对照无碰撞干扰",
+      "ok": true,
+      "detail": "{\"none\":{\"d\":776.2956460602187,\"x\":4.944613300662642,\"v\":75.01626953003942,\"impacts\":0,\"ticks\":123,\"dir\":1},\"short\":{\"d\":776.1227750521449,\"x\":5.287415870101498,\"v\":73.72752583610153,\"impacts\":0,\"ticks\":127,\"dir\":1},\"long\":{\"d\":776.2449058962551,\"x\":6.8051529083795606,\"v\":67.05469266912502,\"impacts\":0,\"ticks\":146,\"dir\":1}}",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/详细"
+    },
+    {
+      "item": "竖屏402x776/登录/详细 冰原短刹减少外偏且不加速",
+      "ok": true,
+      "detail": "x 4.945→5.287 v 75.016→73.728",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/详细"
+    },
+    {
+      "item": "竖屏402x776/登录/详细 冰原长刹减速强于短刹",
+      "ok": true,
+      "detail": "v short=73.728 long=67.055",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/详细"
+    },
+    {
+      "item": "竖屏402x776/登录/详细 刹车优先于氮气点火",
+      "ok": true,
+      "detail": "tap=false left=0 uses=0 boost=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/详细"
+    },
+    {
+      "item": "竖屏402x776/登录/详细 松刹不重放旧氮气按压",
+      "ok": true,
+      "detail": "uses=0",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/详细"
+    },
+    {
+      "item": "竖屏402x776/登录/详细 刹车取消超频与既有冲刺",
+      "ok": true,
+      "detail": "left=0 power=0 uses=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/详细"
+    },
+    {
+      "item": "竖屏402x776/登录/详细 刹车经过加速带保留补给但不保留冲刺",
+      "ok": true,
+      "detail": "events=[\"pad\",\"say\",\"pass\"] power 0→0 energy=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/详细"
+    },
+    {
+      "item": "竖屏402x776/登录/详细 刹车清除 A1 衔接但不撤回奖励",
+      "ok": true,
+      "detail": "link true→false chain 1→1 dir=-1 ticks=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/详细"
+    },
+    {
+      "item": "竖屏402x776/登录/详细 轻刹中反向立即中断",
+      "ok": true,
+      "detail": "dir 1→0",
+      "evidence": "单指释放 + 注入探针",
+      "env": "竖屏402x776/登录/详细"
+    },
+    {
+      "item": "竖屏402x776/登录/详细 轻刹后掉速立即中断",
+      "ok": true,
+      "detail": "dir 1→0 v=20.175",
+      "evidence": "单指释放 + 注入探针",
+      "env": "竖屏402x776/登录/详细"
+    },
+    {
+      "item": "竖屏402x776/登录/详细 轻刹中撞墙立即中断",
+      "ok": true,
+      "detail": "impacts=1 dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/详细"
+    },
+    {
+      "item": "竖屏402x776/登录/详细 轻刹中撞车立即中断",
+      "ok": true,
+      "detail": "impacts=1 dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/登录/详细"
+    },
+    {
+      "item": "竖屏402x776/登录/详细 暂停/恢复清除轻刹资格",
+      "ok": true,
+      "detail": "pause{paused/0/0/0} resume{race/0/0}",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/详细"
+    },
+    {
+      "item": "竖屏402x776/登录/详细 失焦清除轻刹资格",
+      "ok": true,
+      "detail": "phase=paused dir=0 ticks=0 held=0",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/详细"
+    },
+    {
+      "item": "竖屏402x776/登录/详细 触点取消清除轻刹资格",
+      "ok": true,
+      "detail": "pid=31 dir=0 ticks=0 held=0",
+      "evidence": "CDP多触点",
+      "env": "竖屏402x776/登录/详细"
+    },
+    {
+      "item": "竖屏402x776/登录/详细 重开清除轻刹与跨局状态",
+      "ok": true,
+      "detail": "phase=count dir=0 ticks=0 best=0",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/详细"
+    },
+    {
+      "item": "竖屏402x776/登录/详细 回首页清除轻刹与跨局状态",
+      "ok": true,
+      "detail": "phase=home dir=0 ticks=0 best=0",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/详细"
+    },
+    {
+      "item": "竖屏402x776/登录/详细 屏幕方向切换清除轻刹资格",
+      "ok": true,
+      "detail": "402x776→776x402 dir 1→0 ticks 1→0 phase=paused",
+      "evidence": "CDP多触点 + 桌面模拟视口",
+      "env": "竖屏402x776/登录/详细"
+    },
+    {
+      "item": "竖屏402x776/登录/详细 详细场景未触发写类 RPC",
+      "ok": true,
+      "detail": "[\"resolve_session\"]",
+      "evidence": "模拟SDK",
+      "env": "竖屏402x776/登录/详细"
+    },
+    {
+      "item": "竖屏402x776/登录/详细 无脚本错误",
+      "ok": true,
+      "detail": "none",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/登录/详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/详细 1 个物理步轻刹/长刹判定",
+      "ok": true,
+      "detail": "dir=1 ticks=1 time 0.8→0.8 distance 60→60 v 78.00→77.61",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/详细 1 步松刹后续漂",
+      "ok": true,
+      "detail": "dir=1 ticks=0",
+      "evidence": "单指释放 + 注入探针",
+      "env": "竖屏402x776/未登录/详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/详细 14 个物理步轻刹/长刹判定",
+      "ok": true,
+      "detail": "dir=1 ticks=14 time 0.8→0.8 distance 60→60 v 78.00→72.52",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/详细 14 步松刹后续漂",
+      "ok": true,
+      "detail": "dir=1 ticks=0",
+      "evidence": "单指释放 + 注入探针",
+      "env": "竖屏402x776/未登录/详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/详细 15 个物理步轻刹/长刹判定",
+      "ok": true,
+      "detail": "dir=0 ticks=0 time 0.8→0.8 distance 60→60 v 78.00→72.13",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/详细 15 步松刹后不继承旧漂移",
+      "ok": true,
+      "detail": "dir=0 time=0.8",
+      "evidence": "单指释放 + 注入探针",
+      "env": "竖屏402x776/未登录/详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/详细 60 个物理步轻刹/长刹判定",
+      "ok": true,
+      "detail": "dir=0 ticks=0 time 0.8→0.8 distance 60→60 v 78.00→54.50",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/详细 60 步松刹后不继承旧漂移",
+      "ok": true,
+      "detail": "dir=1 time=0.008333333333333333",
+      "evidence": "单指释放 + 注入探针",
+      "env": "竖屏402x776/未登录/详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/详细 连续轻刹不能无限保漂",
+      "ok": true,
+      "detail": "first=1/1 resumed=1/0 second=0/0",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "竖屏402x776/未登录/详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/详细 冰原长弯对照无碰撞干扰",
+      "ok": true,
+      "detail": "{\"none\":{\"d\":776.2956460602187,\"x\":4.944613300662642,\"v\":75.01626953003942,\"impacts\":0,\"ticks\":123,\"dir\":1},\"short\":{\"d\":776.1227750521449,\"x\":5.287415870101498,\"v\":73.72752583610153,\"impacts\":0,\"ticks\":127,\"dir\":1},\"long\":{\"d\":776.2449058962551,\"x\":6.8051529083795606,\"v\":67.05469266912502,\"impacts\":0,\"ticks\":146,\"dir\":1}}",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/详细 冰原短刹减少外偏且不加速",
+      "ok": true,
+      "detail": "x 4.945→5.287 v 75.016→73.728",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/详细 冰原长刹减速强于短刹",
+      "ok": true,
+      "detail": "v short=73.728 long=67.055",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/详细 刹车优先于氮气点火",
+      "ok": true,
+      "detail": "tap=false left=0 uses=0 boost=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/详细 松刹不重放旧氮气按压",
+      "ok": true,
+      "detail": "uses=0",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/详细 刹车取消超频与既有冲刺",
+      "ok": true,
+      "detail": "left=0 power=0 uses=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/详细 刹车经过加速带保留补给但不保留冲刺",
+      "ok": true,
+      "detail": "events=[\"pad\",\"say\",\"pass\"] power 0→0 energy=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/详细 刹车清除 A1 衔接但不撤回奖励",
+      "ok": true,
+      "detail": "link true→false chain 1→1 dir=-1 ticks=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/详细 轻刹中反向立即中断",
+      "ok": true,
+      "detail": "dir 1→0",
+      "evidence": "单指释放 + 注入探针",
+      "env": "竖屏402x776/未登录/详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/详细 轻刹后掉速立即中断",
+      "ok": true,
+      "detail": "dir 1→0 v=20.175",
+      "evidence": "单指释放 + 注入探针",
+      "env": "竖屏402x776/未登录/详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/详细 轻刹中撞墙立即中断",
+      "ok": true,
+      "detail": "impacts=1 dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/详细 轻刹中撞车立即中断",
+      "ok": true,
+      "detail": "impacts=1 dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "竖屏402x776/未登录/详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/详细 暂停/恢复清除轻刹资格",
+      "ok": true,
+      "detail": "pause{paused/0/0/0} resume{race/0/0}",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/详细 失焦清除轻刹资格",
+      "ok": true,
+      "detail": "phase=paused dir=0 ticks=0 held=0",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/详细 触点取消清除轻刹资格",
+      "ok": true,
+      "detail": "pid=31 dir=0 ticks=0 held=0",
+      "evidence": "CDP多触点",
+      "env": "竖屏402x776/未登录/详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/详细 重开清除轻刹与跨局状态",
+      "ok": true,
+      "detail": "phase=count dir=0 ticks=0 best=0",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/详细 回首页清除轻刹与跨局状态",
+      "ok": true,
+      "detail": "phase=home dir=0 ticks=0 best=0",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/详细 屏幕方向切换清除轻刹资格",
+      "ok": true,
+      "detail": "402x776→776x402 dir 1→0 ticks 1→0 phase=paused",
+      "evidence": "CDP多触点 + 桌面模拟视口",
+      "env": "竖屏402x776/未登录/详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/详细 详细场景未触发写类 RPC",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "模拟SDK",
+      "env": "竖屏402x776/未登录/详细"
+    },
+    {
+      "item": "竖屏402x776/未登录/详细 无脚本错误",
+      "ok": true,
+      "detail": "none",
+      "evidence": "注入探针",
+      "env": "竖屏402x776/未登录/详细"
+    },
+    {
+      "item": "横屏776x402/登录/详细 1 个物理步轻刹/长刹判定",
+      "ok": true,
+      "detail": "dir=1 ticks=1 time 0.8→0.8 distance 60→60 v 78.00→77.61",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/详细"
+    },
+    {
+      "item": "横屏776x402/登录/详细 1 步松刹后续漂",
+      "ok": true,
+      "detail": "dir=1 ticks=0",
+      "evidence": "单指释放 + 注入探针",
+      "env": "横屏776x402/登录/详细"
+    },
+    {
+      "item": "横屏776x402/登录/详细 14 个物理步轻刹/长刹判定",
+      "ok": true,
+      "detail": "dir=1 ticks=14 time 0.8→0.8 distance 60→60 v 78.00→72.52",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/详细"
+    },
+    {
+      "item": "横屏776x402/登录/详细 14 步松刹后续漂",
+      "ok": true,
+      "detail": "dir=1 ticks=0",
+      "evidence": "单指释放 + 注入探针",
+      "env": "横屏776x402/登录/详细"
+    },
+    {
+      "item": "横屏776x402/登录/详细 15 个物理步轻刹/长刹判定",
+      "ok": true,
+      "detail": "dir=0 ticks=0 time 0.8→0.8 distance 60→60 v 78.00→72.13",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/详细"
+    },
+    {
+      "item": "横屏776x402/登录/详细 15 步松刹后不继承旧漂移",
+      "ok": true,
+      "detail": "dir=0 time=0.8",
+      "evidence": "单指释放 + 注入探针",
+      "env": "横屏776x402/登录/详细"
+    },
+    {
+      "item": "横屏776x402/登录/详细 60 个物理步轻刹/长刹判定",
+      "ok": true,
+      "detail": "dir=0 ticks=0 time 0.8→0.8 distance 60→60 v 78.00→54.50",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/详细"
+    },
+    {
+      "item": "横屏776x402/登录/详细 60 步松刹后不继承旧漂移",
+      "ok": true,
+      "detail": "dir=1 time=0.008333333333333333",
+      "evidence": "单指释放 + 注入探针",
+      "env": "横屏776x402/登录/详细"
+    },
+    {
+      "item": "横屏776x402/登录/详细 连续轻刹不能无限保漂",
+      "ok": true,
+      "detail": "first=1/1 resumed=1/0 second=0/0",
+      "evidence": "CDP多触点 + 单指释放 + 注入探针",
+      "env": "横屏776x402/登录/详细"
+    },
+    {
+      "item": "横屏776x402/登录/详细 冰原长弯对照无碰撞干扰",
+      "ok": true,
+      "detail": "{\"none\":{\"d\":776.2956460602187,\"x\":4.944613300662642,\"v\":75.01626953003942,\"impacts\":0,\"ticks\":123,\"dir\":1},\"short\":{\"d\":776.1227750521449,\"x\":5.287415870101498,\"v\":73.72752583610153,\"impacts\":0,\"ticks\":127,\"dir\":1},\"long\":{\"d\":776.2449058962551,\"x\":6.8051529083795606,\"v\":67.05469266912502,\"impacts\":0,\"ticks\":146,\"dir\":1}}",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/详细"
+    },
+    {
+      "item": "横屏776x402/登录/详细 冰原短刹减少外偏且不加速",
+      "ok": true,
+      "detail": "x 4.945→5.287 v 75.016→73.728",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/详细"
+    },
+    {
+      "item": "横屏776x402/登录/详细 冰原长刹减速强于短刹",
+      "ok": true,
+      "detail": "v short=73.728 long=67.055",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/详细"
+    },
+    {
+      "item": "横屏776x402/登录/详细 刹车优先于氮气点火",
+      "ok": true,
+      "detail": "tap=false left=0 uses=0 boost=false",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/详细"
+    },
+    {
+      "item": "横屏776x402/登录/详细 松刹不重放旧氮气按压",
+      "ok": true,
+      "detail": "uses=0",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/详细"
+    },
+    {
+      "item": "横屏776x402/登录/详细 刹车取消超频与既有冲刺",
+      "ok": true,
+      "detail": "left=0 power=0 uses=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/详细"
+    },
+    {
+      "item": "横屏776x402/登录/详细 刹车经过加速带保留补给但不保留冲刺",
+      "ok": true,
+      "detail": "events=[\"pad\",\"say\",\"pass\"] power 0→0 energy=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/详细"
+    },
+    {
+      "item": "横屏776x402/登录/详细 刹车清除 A1 衔接但不撤回奖励",
+      "ok": true,
+      "detail": "link true→false chain 1→1 dir=-1 ticks=1",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/详细"
+    },
+    {
+      "item": "横屏776x402/登录/详细 轻刹中反向立即中断",
+      "ok": true,
+      "detail": "dir 1→0",
+      "evidence": "单指释放 + 注入探针",
+      "env": "横屏776x402/登录/详细"
+    },
+    {
+      "item": "横屏776x402/登录/详细 轻刹后掉速立即中断",
+      "ok": true,
+      "detail": "dir 1→0 v=20.175",
+      "evidence": "单指释放 + 注入探针",
+      "env": "横屏776x402/登录/详细"
+    },
+    {
+      "item": "横屏776x402/登录/详细 轻刹中撞墙立即中断",
+      "ok": true,
+      "detail": "impacts=1 dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/详细"
+    },
+    {
+      "item": "横屏776x402/登录/详细 轻刹中撞车立即中断",
+      "ok": true,
+      "detail": "impacts=1 dir=0 ticks=0",
+      "evidence": "CDP多触点 + 注入探针",
+      "env": "横屏776x402/登录/详细"
+    },
+    {
+      "item": "横屏776x402/登录/详细 暂停/恢复清除轻刹资格",
+      "ok": true,
+      "detail": "pause{paused/0/0/0} resume{race/0/0}",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/详细"
+    },
+    {
+      "item": "横屏776x402/登录/详细 失焦清除轻刹资格",
+      "ok": true,
+      "detail": "phase=paused dir=0 ticks=0 held=0",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/详细"
+    },
+    {
+      "item": "横屏776x402/登录/详细 触点取消清除轻刹资格",
+      "ok": true,
+      "detail": "pid=31 dir=0 ticks=0 held=0",
+      "evidence": "CDP多触点",
+      "env": "横屏776x402/登录/详细"
+    },
+    {
+      "item": "横屏776x402/登录/详细 重开清除轻刹与跨局状态",
+      "ok": true,
+      "detail": "phase=count dir=0 ticks=0 best=0",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/详细"
+    },
+    {
+      "item": "横屏776x402/登录/详细 回首页清除轻刹与跨局状态",
+      "ok": true,
+      "detail": "phase=home dir=0 ticks=0 best=0",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/详细"
+    },
+    {
+      "item": "横屏776x402/登录/详细 屏幕方向切换清除轻刹资格",
+      "ok": true,
+      "detail": "776x402→402x776 dir 1→0 ticks 1→0 phase=paused",
+      "evidence": "CDP多触点 + 桌面模拟视口",
+      "env": "横屏776x402/登录/详细"
+    },
+    {
+      "item": "横屏776x402/登录/详细 详细场景未触发写类 RPC",
+      "ok": true,
+      "detail": "[\"resolve_session\"]",
+      "evidence": "模拟SDK",
+      "env": "横屏776x402/登录/详细"
+    },
+    {
+      "item": "横屏776x402/登录/详细 无脚本错误",
+      "ok": true,
+      "detail": "none",
+      "evidence": "注入探针",
+      "env": "横屏776x402/登录/详细"
+    },
+    {
+      "item": "PC1280x800/登录/详细 1 个物理步轻刹/长刹判定",
+      "ok": true,
+      "detail": "dir=1 ticks=1 time 0.8→0.8 distance 60→60 v 78.00→77.61",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/详细"
+    },
+    {
+      "item": "PC1280x800/登录/详细 1 步松刹后续漂",
+      "ok": true,
+      "detail": "dir=1 ticks=0",
+      "evidence": "单指释放 + 注入探针",
+      "env": "PC1280x800/登录/详细"
+    },
+    {
+      "item": "PC1280x800/登录/详细 14 个物理步轻刹/长刹判定",
+      "ok": true,
+      "detail": "dir=1 ticks=14 time 0.8→0.8 distance 60→60 v 78.00→72.52",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/详细"
+    },
+    {
+      "item": "PC1280x800/登录/详细 14 步松刹后续漂",
+      "ok": true,
+      "detail": "dir=1 ticks=0",
+      "evidence": "单指释放 + 注入探针",
+      "env": "PC1280x800/登录/详细"
+    },
+    {
+      "item": "PC1280x800/登录/详细 15 个物理步轻刹/长刹判定",
+      "ok": true,
+      "detail": "dir=0 ticks=0 time 0.8→0.8 distance 60→60 v 78.00→72.13",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/详细"
+    },
+    {
+      "item": "PC1280x800/登录/详细 15 步松刹后不继承旧漂移",
+      "ok": true,
+      "detail": "dir=0 time=0.8",
+      "evidence": "单指释放 + 注入探针",
+      "env": "PC1280x800/登录/详细"
+    },
+    {
+      "item": "PC1280x800/登录/详细 60 个物理步轻刹/长刹判定",
+      "ok": true,
+      "detail": "dir=0 ticks=0 time 0.8→0.8 distance 60→60 v 78.00→54.50",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/详细"
+    },
+    {
+      "item": "PC1280x800/登录/详细 60 步松刹后不继承旧漂移",
+      "ok": true,
+      "detail": "dir=1 time=0.008333333333333333",
+      "evidence": "单指释放 + 注入探针",
+      "env": "PC1280x800/登录/详细"
+    },
+    {
+      "item": "PC1280x800/登录/详细 连续轻刹不能无限保漂",
+      "ok": true,
+      "detail": "first=1/1 resumed=1/0 second=0/0",
+      "evidence": "真实键盘事件 + 单指释放 + 注入探针",
+      "env": "PC1280x800/登录/详细"
+    },
+    {
+      "item": "PC1280x800/登录/详细 冰原长弯对照无碰撞干扰",
+      "ok": true,
+      "detail": "{\"none\":{\"d\":776.2956460602187,\"x\":4.944613300662642,\"v\":75.01626953003942,\"impacts\":0,\"ticks\":123,\"dir\":1},\"short\":{\"d\":776.1227750521449,\"x\":5.287415870101498,\"v\":73.72752583610153,\"impacts\":0,\"ticks\":127,\"dir\":1},\"long\":{\"d\":776.2449058962551,\"x\":6.8051529083795606,\"v\":67.05469266912502,\"impacts\":0,\"ticks\":146,\"dir\":1}}",
+      "evidence": "注入探针",
+      "env": "PC1280x800/登录/详细"
+    },
+    {
+      "item": "PC1280x800/登录/详细 冰原短刹减少外偏且不加速",
+      "ok": true,
+      "detail": "x 4.945→5.287 v 75.016→73.728",
+      "evidence": "注入探针",
+      "env": "PC1280x800/登录/详细"
+    },
+    {
+      "item": "PC1280x800/登录/详细 冰原长刹减速强于短刹",
+      "ok": true,
+      "detail": "v short=73.728 long=67.055",
+      "evidence": "注入探针",
+      "env": "PC1280x800/登录/详细"
+    },
+    {
+      "item": "PC1280x800/登录/详细 刹车优先于氮气点火",
+      "ok": true,
+      "detail": "tap=false left=0 uses=0 boost=false",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/详细"
+    },
+    {
+      "item": "PC1280x800/登录/详细 松刹不重放旧氮气按压",
+      "ok": true,
+      "detail": "uses=0",
+      "evidence": "注入探针",
+      "env": "PC1280x800/登录/详细"
+    },
+    {
+      "item": "PC1280x800/登录/详细 刹车取消超频与既有冲刺",
+      "ok": true,
+      "detail": "left=0 power=0 uses=0",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/详细"
+    },
+    {
+      "item": "PC1280x800/登录/详细 刹车经过加速带保留补给但不保留冲刺",
+      "ok": true,
+      "detail": "events=[\"pad\",\"say\",\"pass\"] power 0→0 energy=1",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/详细"
+    },
+    {
+      "item": "PC1280x800/登录/详细 刹车清除 A1 衔接但不撤回奖励",
+      "ok": true,
+      "detail": "link true→false chain 1→1 dir=-1 ticks=1",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/详细"
+    },
+    {
+      "item": "PC1280x800/登录/详细 轻刹中反向立即中断",
+      "ok": true,
+      "detail": "dir 1→0",
+      "evidence": "单指释放 + 注入探针",
+      "env": "PC1280x800/登录/详细"
+    },
+    {
+      "item": "PC1280x800/登录/详细 轻刹后掉速立即中断",
+      "ok": true,
+      "detail": "dir 1→0 v=20.175",
+      "evidence": "单指释放 + 注入探针",
+      "env": "PC1280x800/登录/详细"
+    },
+    {
+      "item": "PC1280x800/登录/详细 轻刹中撞墙立即中断",
+      "ok": true,
+      "detail": "impacts=1 dir=0 ticks=0",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/详细"
+    },
+    {
+      "item": "PC1280x800/登录/详细 轻刹中撞车立即中断",
+      "ok": true,
+      "detail": "impacts=1 dir=0 ticks=0",
+      "evidence": "真实键盘事件 + 注入探针",
+      "env": "PC1280x800/登录/详细"
+    },
+    {
+      "item": "PC1280x800/登录/详细 暂停/恢复清除轻刹资格",
+      "ok": true,
+      "detail": "pause{paused/0/0/0} resume{race/0/0}",
+      "evidence": "注入探针",
+      "env": "PC1280x800/登录/详细"
+    },
+    {
+      "item": "PC1280x800/登录/详细 失焦清除轻刹资格",
+      "ok": true,
+      "detail": "phase=paused dir=0 ticks=0 held=0",
+      "evidence": "注入探针",
+      "env": "PC1280x800/登录/详细"
+    },
+    {
+      "item": "PC1280x800/登录/详细 重开清除轻刹与跨局状态",
+      "ok": true,
+      "detail": "phase=count dir=0 ticks=0 best=0",
+      "evidence": "注入探针",
+      "env": "PC1280x800/登录/详细"
+    },
+    {
+      "item": "PC1280x800/登录/详细 回首页清除轻刹与跨局状态",
+      "ok": true,
+      "detail": "phase=home dir=0 ticks=0 best=0",
+      "evidence": "注入探针",
+      "env": "PC1280x800/登录/详细"
+    },
+    {
+      "item": "PC1280x800/登录/详细 详细场景未触发写类 RPC",
+      "ok": true,
+      "detail": "[\"resolve_session\"]",
+      "evidence": "模拟SDK",
+      "env": "PC1280x800/登录/详细"
+    },
+    {
+      "item": "PC1280x800/登录/详细 无脚本错误",
+      "ok": true,
+      "detail": "none",
+      "evidence": "注入探针",
+      "env": "PC1280x800/登录/详细"
+    }
+  ]
+}
