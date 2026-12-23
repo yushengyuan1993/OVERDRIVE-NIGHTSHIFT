@@ -1,0 +1,153 @@
+{
+  "meta": {
+    "at": "2026-12-23T09:02:47.811Z",
+    "node": "v22.23.4",
+    "url": "https://overdrive-nightshift-63026.app.workbuddy.host/?sharecode=QRQW5M6N5G",
+    "onlineSha256": "f610752204f356f9ba578cba0b1c466ae59141180b1f8661d192be38928db1cf",
+    "deploySha256": "f610752204f356f9ba578cba0b1c466ae59141180b1f8661d192be38928db1cf",
+    "rawEqDeploy": true,
+    "mode": "真实线上 HTML + 注入只读探针 + 模拟 SDK + 合成 localStorage；未登录、未提交成绩、未覆盖真实存档、未写真实云端",
+    "isolation": "fresh context, document route fulfilled with online HTML + probe, SDK from CDN route stub, write RPC blocked"
+  },
+  "source": {
+    "iceWarning": true,
+    "mesaContours": true,
+    "iceMarkerColor": true,
+    "mesaWallColor": true,
+    "iceWarningCall": true,
+    "mesaContoursCall": true,
+    "bayPassage": true,
+    "bayExposure": true,
+    "bayShelter": true,
+    "tunnelKind13": true,
+    "trialLossWindow": true,
+    "recapClass": true,
+    "bayLighthouse": true,
+    "chapterTabs": true,
+    "chapterKey": true,
+    "checkpointStart": true,
+    "pursuitStart": true,
+    "descentStart": true,
+    "legacyTrial": true,
+    "v2": true,
+    "supported": true
+  },
+  "compat": {
+    "pb": 55000,
+    "lapRecord": 27000,
+    "careerRaces": 31,
+    "cup": true,
+    "key1": "nightshift-trial-v1-port",
+    "key2": "nightshift-trial-v2-port",
+    "homeRule": 2,
+    "dailyRule": 1,
+    "chapterRaw": null,
+    "sampleStep": 3,
+    "bayShelter": [
+      [
+        0.56,
+        0.64
+      ]
+    ],
+    "iceRanges": [
+      [
+        942,
+        1248
+      ]
+    ],
+    "bayLighthouse": true,
+    "bayTunnel": true,
+    "trialLossWindow": true
+  },
+  "summary": {
+    "total": 14,
+    "pass": 14,
+    "fail": 0
+  },
+  "results": [
+    {
+      "item": "线上原始 HTML 与部署产物字节一致",
+      "ok": true,
+      "detail": "{\"online\":\"f610752204f356f9ba578cba0b1c466ae59141180b1f8661d192be38928db1cf\",\"deploy\":\"f610752204f356f9ba578cba0b1c466ae59141180b1f8661d192be38928db1cf\"}",
+      "evidence": "sha256 只读比对"
+    },
+    {
+      "item": "线上产物含 D3/D4 与 D2/E1/D1/C/B3/B2/B1/A5 既有标记",
+      "ok": true,
+      "detail": "{\"iceWarning\":true,\"mesaContours\":true,\"iceMarkerColor\":true,\"mesaWallColor\":true,\"iceWarningCall\":true,\"mesaContoursCall\":true,\"bayPassage\":true,\"bayExposure\":true,\"bayShelter\":true,\"tunnelKind13\":true,\"trialLossWindow\":true,\"recapClass\":true,\"bayLighthouse\":true,\"chapterTabs\":true,\"chapterKey\":true,\"checkpointStart\":true,\"pursuitStart\":true,\"descentStart\":true,\"legacyTrial\":true,\"v2\":true,\"supported\":true}",
+      "evidence": "HTML 源码只读"
+    },
+    {
+      "item": "线上旧成绩/影子键/杯赛与每日 v1 兼容且无章节档",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"lapRecord\":27000,\"careerRaces\":31,\"cup\":true,\"key1\":\"nightshift-trial-v1-port\",\"key2\":\"nightshift-trial-v2-port\",\"homeRule\":2,\"dailyRule\":1,\"chapterRaw\":null,\"sampleStep\":3,\"bayShelter\":[[0.56,0.64]],\"iceRanges\":[[942,1248]],\"bayLighthouse\":true,\"bayTunnel\":true,\"trialLossWindow\":true}",
+      "evidence": "只读函数评估+合成存档"
+    },
+    {
+      "item": "线上首页原有入口与换图/开赛/生涯/更多赛制入口可见可达",
+      "ok": true,
+      "detail": "{\"standard\":{\"visible\":true,\"inViewport\":true,\"hit\":true},\"sprint\":{\"visible\":true,\"inViewport\":true,\"hit\":true},\"cupButton\":{\"visible\":true,\"inViewport\":true,\"hit\":true},\"trial\":{\"visible\":true,\"inViewport\":true,\"hit\":true},\"dailyButton\":{\"visible\":true,\"inViewport\":true,\"hit\":true},\"moreModes\":{\"visible\":true,\"inViewport\":true,\"hit\":true},\"careerButton\":{\"visible\":true,\"inViewport\":true,\"hit\":true},\"next\":{\"visible\":true,\"inViewport\":true,\"hit\":true},\"start\":{\"visible\":true,\"inViewport\":true,\"hit\":true}}",
+      "evidence": "DOM 几何+命中"
+    },
+    {
+      "item": "线上真实换图开赛进入固定极光冰原且 942 m 冰段起点不变",
+      "ok": true,
+      "detail": "{\"course\":\"ice\",\"L\":2280,\"iceStart\":942,\"surface\":[[942,1248]],\"phase\":\"count\"}",
+      "evidence": "真实按钮+只读探针"
+    },
+    {
+      "item": "线上 [只读探针] 冰原 870/906 m 雪花标记几何、净空与着色器正常",
+      "ok": true,
+      "detail": "{\"d\":830,\"course\":\"ice\",\"vertices\":576,\"onScreen\":576,\"featureColor\":432,\"sceneFeatureColor\":432,\"clearanceViolations\":0,\"roadOcclusion\":0,\"hudOverlap\":0,\"groups\":{\"m870\":288,\"m906\":288},\"narrow\":{\"m870\":12.100011086958117,\"m906\":12.10002311463371},\"glError\":0,\"shader\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}}",
+      "evidence": "[只读探针] 注入位置；非真实驾驶"
+    },
+    {
+      "item": "线上真实换图开赛进入固定赤岩峡谷",
+      "ok": true,
+      "detail": "{\"course\":\"mesa\",\"L\":2082,\"phase\":\"count\"}",
+      "evidence": "真实按钮+只读探针"
+    },
+    {
+      "item": "线上 [只读探针] 峡谷 570/690/810 m 岩壁轮廓 35→23→35 m、净空与着色器正常",
+      "ok": true,
+      "detail": "{\"d\":480,\"course\":\"mesa\",\"vertices\":144,\"onScreen\":144,\"featureColor\":144,\"sceneFeatureColor\":144,\"clearanceViolations\":0,\"roadOcclusion\":0,\"hudOverlap\":0,\"groups\":{\"b570\":30,\"b690\":60,\"b810\":30},\"narrow\":{\"b570\":35.087457530604176,\"b690\":24.82235223640972,\"b810\":35.000022176743975},\"glError\":0,\"shader\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}}",
+      "evidence": "[只读探针] 注入位置；非真实驾驶"
+    },
+    {
+      "item": "线上更多赛制入口仍完整（雾岭下行/追击/续时）",
+      "ok": true,
+      "detail": "{\"hasDescent\":true,\"hasPursuit\":true,\"hasCheckpoint\":true}",
+      "evidence": "真实面板"
+    },
+    {
+      "item": "线上生涯「章节」入口与两章六关正常",
+      "ok": true,
+      "detail": "{\"visible\":true,\"hit\":true,\"rows\":[\"冲上领奖台  未通关\",\"连续弯道  未通关\",\"最后车手  未通关\",\"争分夺秒  未通关\",\"雨中驰行  未通关\",\"追上烈风  未通关\"]}",
+      "evidence": "真实按钮+只读文本"
+    },
+    {
+      "item": "线上核查未触发写类云请求",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "模拟SDK"
+    },
+    {
+      "item": "线上核查写类 RPC 拦截计数为 0",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "网络路由拦截"
+    },
+    {
+      "item": "线上核查无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "线上竖屏首页换图与开赛按钮可见可达",
+      "ok": true,
+      "detail": "{\"next\":{\"visible\":true,\"hit\":true},\"start\":{\"visible\":true,\"hit\":true},\"errs\":[]}",
+      "evidence": "DOM 几何+命中"
+    }
+  ]
+}
