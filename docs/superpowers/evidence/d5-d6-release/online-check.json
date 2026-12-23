@@ -1,0 +1,161 @@
+{
+  "meta": {
+    "at": "2026-12-23T09:57:08.165Z",
+    "node": "v22.23.4",
+    "url": "https://overdrive-nightshift-63026.app.workbuddy.host/?sharecode=QRQW5M6N5G",
+    "onlineSha256": "ea6b5004a0d91154a2831f4fbcec62ed3e2f717d01d582c5dd7efb4a994cbea3",
+    "deploySha256": "ea6b5004a0d91154a2831f4fbcec62ed3e2f717d01d582c5dd7efb4a994cbea3",
+    "rawEqDeploy": true,
+    "mode": "真实线上 HTML + 注入只读探针 + 模拟 SDK + 合成 localStorage；未登录、未提交成绩、未覆盖真实存档、未写真实云端",
+    "isolation": "fresh context, document route fulfilled with online HTML + probe, SDK from CDN route stub, write RPC blocked"
+  },
+  "source": {
+    "orbitRingOffsets": true,
+    "orbitOffsets": true,
+    "orbitCall": true,
+    "lavaTint": true,
+    "lavaAmber": true,
+    "iceWarning": true,
+    "mesaContours": true,
+    "bayPassage": true,
+    "bayExposure": true,
+    "trialLossWindow": true,
+    "bayLighthouse": true,
+    "chapterTabs": true,
+    "chapterKey": true,
+    "checkpointStart": true,
+    "pursuitStart": true,
+    "descentStart": true,
+    "legacyTrial": true,
+    "v2": true,
+    "supported": true
+  },
+  "compat": {
+    "pb": 55000,
+    "lapRecord": 27000,
+    "careerRaces": 31,
+    "cup": true,
+    "key1": "nightshift-trial-v1-port",
+    "key2": "nightshift-trial-v2-port",
+    "homeRule": 2,
+    "dailyRule": 1,
+    "chapterRaw": null,
+    "sampleStep": 3,
+    "bayShelter": [
+      [
+        0.56,
+        0.64
+      ]
+    ],
+    "iceRanges": [
+      [
+        942,
+        1248
+      ]
+    ],
+    "bayLighthouse": true,
+    "bayTunnel": true,
+    "trialLossWindow": true,
+    "iceWarning": true,
+    "mesaContours": true,
+    "orbitRingOffsets": true,
+    "lavaTint": true
+  },
+  "summary": {
+    "total": 15,
+    "pass": 15,
+    "fail": 0
+  },
+  "results": [
+    {
+      "item": "线上原始 HTML 与部署产物字节一致",
+      "ok": true,
+      "detail": "{\"online\":\"ea6b5004a0d91154a2831f4fbcec62ed3e2f717d01d582c5dd7efb4a994cbea3\",\"deploy\":\"ea6b5004a0d91154a2831f4fbcec62ed3e2f717d01d582c5dd7efb4a994cbea3\"}",
+      "evidence": "sha256 只读比对"
+    },
+    {
+      "item": "线上产物含 D5/D6 与 D3/D4/D2/E1/D1/C/B3/B2/B1/A5 既有标记",
+      "ok": true,
+      "detail": "{\"orbitRingOffsets\":true,\"orbitOffsets\":true,\"orbitCall\":true,\"lavaTint\":true,\"lavaAmber\":true,\"iceWarning\":true,\"mesaContours\":true,\"bayPassage\":true,\"bayExposure\":true,\"trialLossWindow\":true,\"bayLighthouse\":true,\"chapterTabs\":true,\"chapterKey\":true,\"checkpointStart\":true,\"pursuitStart\":true,\"descentStart\":true,\"legacyTrial\":true,\"v2\":true,\"supported\":true}",
+      "evidence": "HTML 源码只读"
+    },
+    {
+      "item": "线上旧成绩/影子键/杯赛与每日 v1 兼容且无章节档",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"lapRecord\":27000,\"careerRaces\":31,\"cup\":true,\"key1\":\"nightshift-trial-v1-port\",\"key2\":\"nightshift-trial-v2-port\",\"homeRule\":2,\"dailyRule\":1,\"chapterRaw\":null,\"sampleStep\":3,\"bayShelter\":[[0.56,0.64]],\"iceRanges\":[[942,1248]],\"bayLighthouse\":true,\"bayTunnel\":true,\"trialLossWindow\":true,\"iceWarning\":true,\"mesaContours\":true,\"orbitRingOffsets\":true,\"lavaTint\":true}",
+      "evidence": "只读函数评估+合成存档"
+    },
+    {
+      "item": "线上首页原有入口与换图/开赛/生涯/更多赛制入口可见可达",
+      "ok": true,
+      "detail": "{\"standard\":{\"visible\":true,\"inViewport\":true,\"hit\":true},\"sprint\":{\"visible\":true,\"inViewport\":true,\"hit\":true},\"cupButton\":{\"visible\":true,\"inViewport\":true,\"hit\":true},\"trial\":{\"visible\":true,\"inViewport\":true,\"hit\":true},\"dailyButton\":{\"visible\":true,\"inViewport\":true,\"hit\":true},\"moreModes\":{\"visible\":true,\"inViewport\":true,\"hit\":true},\"careerButton\":{\"visible\":true,\"inViewport\":true,\"hit\":true},\"next\":{\"visible\":true,\"inViewport\":true,\"hit\":true},\"start\":{\"visible\":true,\"inViewport\":true,\"hit\":true}}",
+      "evidence": "DOM 几何+命中"
+    },
+    {
+      "item": "线上真实换图开赛进入固定星环天际且 32/24 m 间距与琥珀配色生效",
+      "ok": true,
+      "detail": "{\"course\":\"orbit\",\"L\":2514,\"offsets\":[0,32,56],\"tint\":\"#ff4404\",\"phase\":\"count\"}",
+      "evidence": "真实按钮+只读探针"
+    },
+    {
+      "item": "线上 [只读探针] 星环 9 个锚点间距、净空与着色器正常",
+      "ok": true,
+      "detail": "{\"d\":30,\"course\":\"orbit\",\"vertices\":3240,\"sceneVertices\":31032,\"onScreen\":2758,\"featureColor\":1080,\"sceneFeatureColor\":648,\"clearanceViolations\":0,\"roadOcclusion\":0,\"hudOverlap\":391,\"amberPx\":4612,\"ringPx\":52071,\"anchors\":[{\"d\":90,\"err\":0},{\"d\":122,\"err\":0},{\"d\":146,\"err\":0},{\"d\":1055.9,\"err\":0},{\"d\":1087.9,\"err\":0},{\"d\":1111.9,\"err\":0},{\"d\":1986.1,\"err\":0},{\"d\":2018.1,\"err\":0},{\"d\":2042.1,\"err\":0}],\"glError\":0,\"shader\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}}",
+      "evidence": "[只读探针] 注入位置；非真实驾驶"
+    },
+    {
+      "item": "线上真实换图开赛进入固定熔芯裂谷",
+      "ok": true,
+      "detail": "{\"course\":\"rift\",\"L\":2670,\"phase\":\"count\"}",
+      "evidence": "真实按钮+只读探针"
+    },
+    {
+      "item": "线上 [只读探针] 熔芯琥珀熔岩顶点、画面像素、净空与着色器正常",
+      "ok": true,
+      "detail": "{\"d\":140,\"course\":\"rift\",\"vertices\":2952,\"sceneVertices\":13983,\"onScreen\":2755,\"featureColor\":252,\"sceneFeatureColor\":1188,\"clearanceViolations\":0,\"roadOcclusion\":0,\"hudOverlap\":144,\"amberPx\":7494,\"ringPx\":7935,\"anchors\":null,\"glError\":0,\"shader\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}}",
+      "evidence": "[只读探针] 注入位置；非真实驾驶"
+    },
+    {
+      "item": "线上 D3 雪花标记与 D4 峡谷轮廓保持",
+      "ok": true,
+      "detail": "{\"ice\":{\"featureColor\":432,\"clearance\":0},\"mesa\":{\"featureColor\":144,\"clearance\":0}}",
+      "evidence": "[只读探针] 注入位置"
+    },
+    {
+      "item": "线上更多赛制入口仍完整（雾岭下行/追击/续时）",
+      "ok": true,
+      "detail": "{\"hasDescent\":true,\"hasPursuit\":true,\"hasCheckpoint\":true}",
+      "evidence": "真实面板"
+    },
+    {
+      "item": "线上生涯「章节」入口与两章六关正常",
+      "ok": true,
+      "detail": "{\"visible\":true,\"hit\":true,\"rows\":[\"冲上领奖台  未通关\",\"连续弯道  未通关\",\"最后车手  未通关\",\"争分夺秒  未通关\",\"雨中驰行  未通关\",\"追上烈风  未通关\"]}",
+      "evidence": "真实按钮+只读文本"
+    },
+    {
+      "item": "线上核查未触发写类云请求",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "模拟SDK"
+    },
+    {
+      "item": "线上核查写类 RPC 拦截计数为 0",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "网络路由拦截"
+    },
+    {
+      "item": "线上核查无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "线上竖屏首页换图与开赛按钮可见可达",
+      "ok": true,
+      "detail": "{\"next\":{\"visible\":true,\"hit\":true},\"start\":{\"visible\":true,\"hit\":true},\"errs\":[]}",
+      "evidence": "DOM 几何+命中"
+    }
+  ]
+}
