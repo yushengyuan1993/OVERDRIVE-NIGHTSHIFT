@@ -3638,11 +3638,14 @@ function liner(x,z,rotation){
  for(let j=0;j<2;j++)block(a,0,17,-17+j*9,4,7,5,'#d4442c');
  for(const s of [-1,1])quad(point(a,s*7.5,0,31),point(a,s*7.5,4,31),point(a,0,4,43),point(a,0,0,39),steel);
 }
+// 固定熔芯的熔岩偏琥珀色，保留随机路线原色；刹车灯与预警色不改。
+function lavaTint(original,fixed){return course.id==='rift'&&!course.code?fixed:original}
+function orbitRingOffsets(){return course.code?[0,24,48]:[0,32,56]}
 function falls(p,side,height,width){
  for(let i=0;i<9;i++){
    const a=mv(p,side,width*(i/9-.5)),b=mv(a,side,width/9);
    const low=-height*(1+.16*sin(i*4));
-   quad(a,b,mv(b,UP,low),mv(a,UP,low),theme===5?'#ff500a':theme===2||course.open?'#5abdeb':'#d88248',0,8,[i/9,0,(i+1)/9,height/36]);
+   quad(a,b,mv(b,UP,low),mv(a,UP,low),theme===5?lavaTint('#ff500a','#d88727'):theme===2||course.open?'#5abdeb':'#d88248',0,8,[i/9,0,(i+1)/9,height/36]);
  }
 }
 function escarpment(d,sign,ice){
@@ -3660,7 +3663,7 @@ function escarpment(d,sign,ice){
      p=r;q=s;
    }
    block(b,x+sign*2,height*.5-14,0,8,height+28,13,col);
-   block(b,x,height-1,0,8.5,1.6,13,ice?'#bdffff':theme===3?'#ff9055':'#ff590c',.77);
+   block(b,x,height-1,0,8.5,1.6,13,ice?'#bdffff':theme===3?'#ff9055':lavaTint('#ff590c','#d88727'),.77);
    if(ice){
      const tip=point(b,x+sign*4,height+9);
      for(let k=0;k<5;k++){
@@ -3703,8 +3706,8 @@ function volcano(p){
  for(let j=0;j<16;j++){
    const rim=i=>cone(i,83+3*sin(i*4),14);
    quad(cone(j,0,59),cone(j+1,0,59),rim(j+1),rim(j),'#411323');
-   beam(rim(j),rim(j+1),2.1,'#ff821b',1);
-   if(j%2===0)beam(rim(j),cone(j,0,61),1.8,'#ff4404',1);
+   beam(rim(j),rim(j+1),2.1,lavaTint('#ff821b','#e6a149'),1);
+   if(j%2===0)beam(rim(j),cone(j,0,61),1.8,lavaTint('#ff4404','#d88727'),1);
  }
  for(let j=0;j<105;j++){
    const a=cone(j,83,rand()*11),v=[(rand()-.5)*68,(rand()-.5)*68];
@@ -3895,7 +3898,7 @@ function scenicDetails(){
    // 断开的双层光环留出天空，暗色分段给高速驶过的玩家提供距离参照。
    for(const start of [90,L*.42,L*.79]){
      for(let i=0;i<3;i++){
-       const d=start+24*i;
+       const d=start+orbitRingOffsets()[i];
        if(shelterAt(d))continue;
        const a=at(d),rim=(n,r,z)=>point(a,r*cos(n*PI/18),r*sin(n*PI/18),z);
        for(let j=0;j<18;j++){
@@ -3945,7 +3948,7 @@ function scenicDetails(){
      // 多边形截面沿高度变化，分别形成冰晶、风蚀石柱和发光玄武岩。
      const ice=theme===2,lava=theme===5;
      const rock=ice?'#4085bd':lava?'#321832':'#9c3929';
-     const light=ice?'#81ffec':lava?'#ff5e12':'#ffb066';
+     const light=ice?'#81ffec':lava?lavaTint('#ff5e12','#d88727'):'#ffb066';
      const ring=(y,r)=>Array.from({length:6},(_,j)=>point(a,x+side*y*.084+r*cos(j*PI/3),y,r*sin(j*PI/3)));
      let base=ring(-24,3.2);
      function band(y,r,c,lit=0){

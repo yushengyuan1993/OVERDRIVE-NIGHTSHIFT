@@ -1,0 +1,1272 @@
+{
+  "method": {
+    "browser": "桌面 Chrome 159 (Playwright channel=chrome, SwiftShader WebGL2)",
+    "network": "离线 game.invalid + 模拟 SDK + 合成存档",
+    "controls": "替换 rAF 主循环，以固定 1/60 物理步 + 固定按键序列驱动；reducedMotion=reduce；scale3D=1；星环 clear 60 m 起点与熔芯 clear 80 m 起点；同设备/视口/起始位置/输入",
+    "frameSampling": "每场景 60 帧预热后采样 240 帧（星环 60→约 350 m、熔芯 80→约 370 m），对每帧 render()+telemetry() 墙钟耗时取中位数与 P95",
+    "switchSampling": "连续 loadCourse(4/5) 12 次与 24 次，取耗时中位数/P95；WebGL2 原型 create/delete 计数记录活动对象数",
+    "caveat": "SwiftShader CPU 光栅化，不代表真实 GPU；动态画质自适应关闭以保证可比性；每视口基线与当前交替重复 7 轮取中位数"
+  },
+  "viewports": {
+    "竖屏402x776": {
+      "baseline": {
+        "orbitBarriers": 121998,
+        "riftBarriers": 110601,
+        "orbitCounts": {
+          "rails": 121998,
+          "road": 2730,
+          "detail": 3240,
+          "landmark": 31032,
+          "total": 159000
+        },
+        "riftCounts": {
+          "rails": 110601,
+          "road": 2904,
+          "detail": 2952,
+          "landmark": 13983,
+          "total": 130440
+        },
+        "orbitMedian": 0.4,
+        "orbitP95": 0.6,
+        "riftMedian": 0.3,
+        "riftP95": 0.5,
+        "switch12Median": 48,
+        "switch12P95": 348.9,
+        "switch24Median": 39.1,
+        "gl0": {
+          "buffer": 7,
+          "vertexArray": 7,
+          "texture": 7,
+          "framebuffer": 4,
+          "program": 7,
+          "shader": 0,
+          "created": 52,
+          "deleted": 20
+        },
+        "gl12": {
+          "buffer": 7,
+          "vertexArray": 7,
+          "texture": 7,
+          "framebuffer": 4,
+          "program": 7,
+          "shader": 0,
+          "created": 124,
+          "deleted": 92
+        },
+        "gl24": {
+          "buffer": 7,
+          "vertexArray": 7,
+          "texture": 7,
+          "framebuffer": 4,
+          "program": 7,
+          "shader": 0,
+          "created": 268,
+          "deleted": 236
+        },
+        "glShader": {
+          "programs": 7,
+          "linked": 7,
+          "linkFailures": 0
+        },
+        "trials": [
+          {
+            "orbit": {
+              "n": 240,
+              "median": 0.4,
+              "p95": 0.6,
+              "mean": 0.455,
+              "min": 0.3,
+              "max": 0.9,
+              "d": 417.5
+            },
+            "rift": {
+              "n": 240,
+              "median": 0.4,
+              "p95": 0.5,
+              "mean": 0.359,
+              "min": 0.1,
+              "max": 0.9,
+              "d": 435.6
+            },
+            "sw12": {
+              "n": 12,
+              "median": 61.1,
+              "p95": 395.3,
+              "mean": 93.492,
+              "min": 42.2,
+              "max": 395.3
+            },
+            "sw24": {
+              "n": 24,
+              "median": 42.8,
+              "p95": 94.8,
+              "mean": 48.625,
+              "min": 37.2,
+              "max": 96
+            }
+          },
+          {
+            "orbit": {
+              "n": 240,
+              "median": 0.6,
+              "p95": 1,
+              "mean": 0.66,
+              "min": 0.2,
+              "max": 3.6,
+              "d": 417.5
+            },
+            "rift": {
+              "n": 240,
+              "median": 0.4,
+              "p95": 0.6,
+              "mean": 0.44,
+              "min": 0.3,
+              "max": 1.3,
+              "d": 435.6
+            },
+            "sw12": {
+              "n": 12,
+              "median": 56.7,
+              "p95": 86.8,
+              "mean": 57.675,
+              "min": 45.6,
+              "max": 86.8
+            },
+            "sw24": {
+              "n": 24,
+              "median": 49.5,
+              "p95": 60.6,
+              "mean": 50.975,
+              "min": 45,
+              "max": 61.9
+            }
+          },
+          {
+            "orbit": {
+              "n": 240,
+              "median": 0.5,
+              "p95": 0.7,
+              "mean": 0.499,
+              "min": 0.2,
+              "max": 1.2,
+              "d": 417.5
+            },
+            "rift": {
+              "n": 240,
+              "median": 0.3,
+              "p95": 0.5,
+              "mean": 0.333,
+              "min": 0.1,
+              "max": 0.5,
+              "d": 435.6
+            },
+            "sw12": {
+              "n": 12,
+              "median": 59.6,
+              "p95": 359.8,
+              "mean": 82.233,
+              "min": 44.3,
+              "max": 359.8
+            },
+            "sw24": {
+              "n": 24,
+              "median": 45,
+              "p95": 57,
+              "mean": 47.317,
+              "min": 40.3,
+              "max": 61.3
+            }
+          },
+          {
+            "orbit": {
+              "n": 240,
+              "median": 0.3,
+              "p95": 0.5,
+              "mean": 0.335,
+              "min": 0.1,
+              "max": 0.8,
+              "d": 417.5
+            },
+            "rift": {
+              "n": 240,
+              "median": 0.3,
+              "p95": 0.4,
+              "mean": 0.302,
+              "min": 0.1,
+              "max": 1.2,
+              "d": 435.6
+            },
+            "sw12": {
+              "n": 12,
+              "median": 46.6,
+              "p95": 375,
+              "mean": 72.083,
+              "min": 37.1,
+              "max": 375
+            },
+            "sw24": {
+              "n": 24,
+              "median": 38.8,
+              "p95": 48.1,
+              "mean": 39.387,
+              "min": 34.2,
+              "max": 49.3
+            }
+          },
+          {
+            "orbit": {
+              "n": 240,
+              "median": 0.4,
+              "p95": 0.7,
+              "mean": 0.397,
+              "min": 0.2,
+              "max": 0.8,
+              "d": 417.5
+            },
+            "rift": {
+              "n": 240,
+              "median": 0.3,
+              "p95": 0.5,
+              "mean": 0.325,
+              "min": 0.1,
+              "max": 1.1,
+              "d": 435.6
+            },
+            "sw12": {
+              "n": 12,
+              "median": 47.5,
+              "p95": 344.4,
+              "mean": 68.858,
+              "min": 35.1,
+              "max": 344.4
+            },
+            "sw24": {
+              "n": 24,
+              "median": 38.3,
+              "p95": 47.6,
+              "mean": 38.721,
+              "min": 34.9,
+              "max": 47.8
+            }
+          },
+          {
+            "orbit": {
+              "n": 240,
+              "median": 0.4,
+              "p95": 0.6,
+              "mean": 0.409,
+              "min": 0.2,
+              "max": 0.8,
+              "d": 417.5
+            },
+            "rift": {
+              "n": 240,
+              "median": 0.3,
+              "p95": 0.5,
+              "mean": 0.353,
+              "min": 0.2,
+              "max": 1.1,
+              "d": 435.6
+            },
+            "sw12": {
+              "n": 12,
+              "median": 46.1,
+              "p95": 348.9,
+              "mean": 69.125,
+              "min": 35.6,
+              "max": 348.9
+            },
+            "sw24": {
+              "n": 24,
+              "median": 38.1,
+              "p95": 47.1,
+              "mean": 39.35,
+              "min": 34.6,
+              "max": 48.6
+            }
+          },
+          {
+            "orbit": {
+              "n": 240,
+              "median": 0.4,
+              "p95": 0.6,
+              "mean": 0.406,
+              "min": 0.1,
+              "max": 0.9,
+              "d": 417.5
+            },
+            "rift": {
+              "n": 240,
+              "median": 0.3,
+              "p95": 0.4,
+              "mean": 0.318,
+              "min": 0.2,
+              "max": 0.7,
+              "d": 435.6
+            },
+            "sw12": {
+              "n": 12,
+              "median": 48,
+              "p95": 345.7,
+              "mean": 72.175,
+              "min": 38.2,
+              "max": 345.7
+            },
+            "sw24": {
+              "n": 24,
+              "median": 39.1,
+              "p95": 47.4,
+              "mean": 40.517,
+              "min": 35.6,
+              "max": 51.6
+            }
+          }
+        ]
+      },
+      "current": {
+        "orbitBarriers": 121998,
+        "riftBarriers": 110601,
+        "orbitCounts": {
+          "rails": 121998,
+          "road": 2730,
+          "detail": 3240,
+          "landmark": 31032,
+          "total": 159000
+        },
+        "riftCounts": {
+          "rails": 110601,
+          "road": 2904,
+          "detail": 2952,
+          "landmark": 13983,
+          "total": 130440
+        },
+        "orbitMedian": 0.4,
+        "orbitP95": 0.7,
+        "riftMedian": 0.4,
+        "riftP95": 0.5,
+        "switch12Median": 54.5,
+        "switch12P95": 315.7,
+        "switch24Median": 40.2,
+        "gl0": {
+          "buffer": 7,
+          "vertexArray": 7,
+          "texture": 7,
+          "framebuffer": 4,
+          "program": 7,
+          "shader": 0,
+          "created": 52,
+          "deleted": 20
+        },
+        "gl12": {
+          "buffer": 7,
+          "vertexArray": 7,
+          "texture": 7,
+          "framebuffer": 4,
+          "program": 7,
+          "shader": 0,
+          "created": 124,
+          "deleted": 92
+        },
+        "gl24": {
+          "buffer": 7,
+          "vertexArray": 7,
+          "texture": 7,
+          "framebuffer": 4,
+          "program": 7,
+          "shader": 0,
+          "created": 268,
+          "deleted": 236
+        },
+        "glShader": {
+          "programs": 7,
+          "linked": 7,
+          "linkFailures": 0
+        },
+        "trials": [
+          {
+            "orbit": {
+              "n": 240,
+              "median": 0.6,
+              "p95": 1.2,
+              "mean": 0.707,
+              "min": 0.3,
+              "max": 6.5,
+              "d": 417.5
+            },
+            "rift": {
+              "n": 240,
+              "median": 0.5,
+              "p95": 1.2,
+              "mean": 0.642,
+              "min": 0.3,
+              "max": 6.8,
+              "d": 435.6
+            },
+            "sw12": {
+              "n": 12,
+              "median": 57.8,
+              "p95": 259.2,
+              "mean": 75.95,
+              "min": 47.7,
+              "max": 259.2
+            },
+            "sw24": {
+              "n": 24,
+              "median": 45.8,
+              "p95": 58,
+              "mean": 47.596,
+              "min": 41.1,
+              "max": 70.3
+            }
+          },
+          {
+            "orbit": {
+              "n": 240,
+              "median": 0.6,
+              "p95": 1,
+              "mean": 0.593,
+              "min": 0.2,
+              "max": 4.6,
+              "d": 417.5
+            },
+            "rift": {
+              "n": 240,
+              "median": 0.4,
+              "p95": 1,
+              "mean": 0.445,
+              "min": 0.2,
+              "max": 1.6,
+              "d": 435.6
+            },
+            "sw12": {
+              "n": 12,
+              "median": 63.4,
+              "p95": 313.6,
+              "mean": 80.333,
+              "min": 49.4,
+              "max": 313.6
+            },
+            "sw24": {
+              "n": 24,
+              "median": 50.3,
+              "p95": 62.7,
+              "mean": 51.429,
+              "min": 44.2,
+              "max": 83
+            }
+          },
+          {
+            "orbit": {
+              "n": 240,
+              "median": 0.5,
+              "p95": 0.8,
+              "mean": 0.512,
+              "min": 0.2,
+              "max": 1.4,
+              "d": 417.5
+            },
+            "rift": {
+              "n": 240,
+              "median": 0.4,
+              "p95": 0.5,
+              "mean": 0.399,
+              "min": 0.2,
+              "max": 1.4,
+              "d": 435.6
+            },
+            "sw12": {
+              "n": 12,
+              "median": 54.5,
+              "p95": 315.7,
+              "mean": 74.025,
+              "min": 42.4,
+              "max": 315.7
+            },
+            "sw24": {
+              "n": 24,
+              "median": 40.2,
+              "p95": 49.1,
+              "mean": 42.9,
+              "min": 36.8,
+              "max": 73.8
+            }
+          },
+          {
+            "orbit": {
+              "n": 240,
+              "median": 0.4,
+              "p95": 0.6,
+              "mean": 0.43,
+              "min": 0.2,
+              "max": 0.9,
+              "d": 417.5
+            },
+            "rift": {
+              "n": 240,
+              "median": 0.3,
+              "p95": 0.4,
+              "mean": 0.316,
+              "min": 0.1,
+              "max": 1.3,
+              "d": 435.6
+            },
+            "sw12": {
+              "n": 12,
+              "median": 54.5,
+              "p95": 336.5,
+              "mean": 75.558,
+              "min": 38.7,
+              "max": 336.5
+            },
+            "sw24": {
+              "n": 24,
+              "median": 39,
+              "p95": 48.5,
+              "mean": 39.883,
+              "min": 34.8,
+              "max": 58.3
+            }
+          },
+          {
+            "orbit": {
+              "n": 240,
+              "median": 0.4,
+              "p95": 0.7,
+              "mean": 0.449,
+              "min": 0.2,
+              "max": 0.9,
+              "d": 417.5
+            },
+            "rift": {
+              "n": 240,
+              "median": 0.3,
+              "p95": 0.4,
+              "mean": 0.323,
+              "min": 0.1,
+              "max": 1,
+              "d": 435.6
+            },
+            "sw12": {
+              "n": 12,
+              "median": 46.6,
+              "p95": 313.2,
+              "mean": 66.55,
+              "min": 36.3,
+              "max": 313.2
+            },
+            "sw24": {
+              "n": 24,
+              "median": 37.8,
+              "p95": 48.1,
+              "mean": 38.862,
+              "min": 33.8,
+              "max": 48.2
+            }
+          },
+          {
+            "orbit": {
+              "n": 240,
+              "median": 0.4,
+              "p95": 0.7,
+              "mean": 0.435,
+              "min": 0.2,
+              "max": 0.8,
+              "d": 417.5
+            },
+            "rift": {
+              "n": 240,
+              "median": 0.4,
+              "p95": 0.5,
+              "mean": 0.405,
+              "min": 0.2,
+              "max": 0.8,
+              "d": 435.6
+            },
+            "sw12": {
+              "n": 12,
+              "median": 47.9,
+              "p95": 332.5,
+              "mean": 70.883,
+              "min": 38.8,
+              "max": 332.5
+            },
+            "sw24": {
+              "n": 24,
+              "median": 36.9,
+              "p95": 49.7,
+              "mean": 38.5,
+              "min": 33.3,
+              "max": 54.1
+            }
+          },
+          {
+            "orbit": {
+              "n": 240,
+              "median": 0.4,
+              "p95": 0.7,
+              "mean": 0.437,
+              "min": 0.1,
+              "max": 1.1,
+              "d": 417.5
+            },
+            "rift": {
+              "n": 240,
+              "median": 0.3,
+              "p95": 0.4,
+              "mean": 0.327,
+              "min": 0.1,
+              "max": 0.8,
+              "d": 435.6
+            },
+            "sw12": {
+              "n": 12,
+              "median": 50,
+              "p95": 347.2,
+              "mean": 74.45,
+              "min": 40.8,
+              "max": 347.2
+            },
+            "sw24": {
+              "n": 24,
+              "median": 40.3,
+              "p95": 53.4,
+              "mean": 43.204,
+              "min": 36.3,
+              "max": 83.1
+            }
+          }
+        ]
+      }
+    },
+    "PC1280x800": {
+      "baseline": {
+        "orbitBarriers": 121998,
+        "riftBarriers": 110601,
+        "orbitCounts": {
+          "rails": 121998,
+          "road": 2730,
+          "detail": 3240,
+          "landmark": 31032,
+          "total": 159000
+        },
+        "riftCounts": {
+          "rails": 110601,
+          "road": 2904,
+          "detail": 2952,
+          "landmark": 13983,
+          "total": 130440
+        },
+        "orbitMedian": 0.5,
+        "orbitP95": 0.7,
+        "riftMedian": 0.4,
+        "riftP95": 0.5,
+        "switch12Median": 54.2,
+        "switch12P95": 927.7,
+        "switch24Median": 43.1,
+        "gl0": {
+          "buffer": 7,
+          "vertexArray": 7,
+          "texture": 7,
+          "framebuffer": 4,
+          "program": 7,
+          "shader": 0,
+          "created": 52,
+          "deleted": 20
+        },
+        "gl12": {
+          "buffer": 7,
+          "vertexArray": 7,
+          "texture": 7,
+          "framebuffer": 4,
+          "program": 7,
+          "shader": 0,
+          "created": 124,
+          "deleted": 92
+        },
+        "gl24": {
+          "buffer": 7,
+          "vertexArray": 7,
+          "texture": 7,
+          "framebuffer": 4,
+          "program": 7,
+          "shader": 0,
+          "created": 268,
+          "deleted": 236
+        },
+        "glShader": {
+          "programs": 7,
+          "linked": 7,
+          "linkFailures": 0
+        },
+        "trials": [
+          {
+            "orbit": {
+              "n": 240,
+              "median": 0.5,
+              "p95": 0.8,
+              "mean": 0.497,
+              "min": 0.2,
+              "max": 1.2,
+              "d": 417.5
+            },
+            "rift": {
+              "n": 240,
+              "median": 0.4,
+              "p95": 0.5,
+              "mean": 0.394,
+              "min": 0.2,
+              "max": 1,
+              "d": 435.6
+            },
+            "sw12": {
+              "n": 12,
+              "median": 57.5,
+              "p95": 927.7,
+              "mean": 129.417,
+              "min": 46.8,
+              "max": 927.7
+            },
+            "sw24": {
+              "n": 24,
+              "median": 43.3,
+              "p95": 63.5,
+              "mean": 46.167,
+              "min": 38,
+              "max": 67.3
+            }
+          },
+          {
+            "orbit": {
+              "n": 240,
+              "median": 0.5,
+              "p95": 0.7,
+              "mean": 0.475,
+              "min": 0.2,
+              "max": 1,
+              "d": 417.5
+            },
+            "rift": {
+              "n": 240,
+              "median": 0.4,
+              "p95": 0.6,
+              "mean": 0.399,
+              "min": 0.2,
+              "max": 1.1,
+              "d": 435.6
+            },
+            "sw12": {
+              "n": 12,
+              "median": 54.5,
+              "p95": 966,
+              "mean": 127.183,
+              "min": 43,
+              "max": 966
+            },
+            "sw24": {
+              "n": 24,
+              "median": 43.1,
+              "p95": 59.6,
+              "mean": 45.363,
+              "min": 40.3,
+              "max": 65.5
+            }
+          },
+          {
+            "orbit": {
+              "n": 240,
+              "median": 0.4,
+              "p95": 0.7,
+              "mean": 0.425,
+              "min": 0.2,
+              "max": 1,
+              "d": 417.5
+            },
+            "rift": {
+              "n": 240,
+              "median": 0.3,
+              "p95": 0.5,
+              "mean": 0.346,
+              "min": 0.2,
+              "max": 0.8,
+              "d": 435.6
+            },
+            "sw12": {
+              "n": 12,
+              "median": 51.2,
+              "p95": 932.6,
+              "mean": 121.158,
+              "min": 39.3,
+              "max": 932.6
+            },
+            "sw24": {
+              "n": 24,
+              "median": 39.3,
+              "p95": 50.6,
+              "mean": 41.479,
+              "min": 36.5,
+              "max": 59.3
+            }
+          },
+          {
+            "orbit": {
+              "n": 240,
+              "median": 0.4,
+              "p95": 0.7,
+              "mean": 0.449,
+              "min": 0.2,
+              "max": 1.1,
+              "d": 417.5
+            },
+            "rift": {
+              "n": 240,
+              "median": 0.3,
+              "p95": 0.5,
+              "mean": 0.35,
+              "min": 0.2,
+              "max": 1.2,
+              "d": 435.6
+            },
+            "sw12": {
+              "n": 12,
+              "median": 46.5,
+              "p95": 904.6,
+              "mean": 116.025,
+              "min": 38.3,
+              "max": 904.6
+            },
+            "sw24": {
+              "n": 24,
+              "median": 38.7,
+              "p95": 53.3,
+              "mean": 40.733,
+              "min": 35.4,
+              "max": 71
+            }
+          },
+          {
+            "orbit": {
+              "n": 240,
+              "median": 0.4,
+              "p95": 0.6,
+              "mean": 0.371,
+              "min": 0.2,
+              "max": 0.9,
+              "d": 417.5
+            },
+            "rift": {
+              "n": 240,
+              "median": 0.3,
+              "p95": 0.5,
+              "mean": 0.357,
+              "min": 0.1,
+              "max": 1,
+              "d": 435.6
+            },
+            "sw12": {
+              "n": 12,
+              "median": 44.9,
+              "p95": 723.2,
+              "mean": 111.375,
+              "min": 33.8,
+              "max": 723.2
+            },
+            "sw24": {
+              "n": 24,
+              "median": 36.9,
+              "p95": 53.7,
+              "mean": 39.221,
+              "min": 33.7,
+              "max": 68.7
+            }
+          },
+          {
+            "orbit": {
+              "n": 240,
+              "median": 0.5,
+              "p95": 0.7,
+              "mean": 0.479,
+              "min": 0.2,
+              "max": 1,
+              "d": 417.5
+            },
+            "rift": {
+              "n": 240,
+              "median": 0.4,
+              "p95": 0.7,
+              "mean": 0.45,
+              "min": 0.2,
+              "max": 0.9,
+              "d": 435.6
+            },
+            "sw12": {
+              "n": 12,
+              "median": 54.2,
+              "p95": 925.8,
+              "mean": 124.45,
+              "min": 44.1,
+              "max": 925.8
+            },
+            "sw24": {
+              "n": 24,
+              "median": 45.1,
+              "p95": 58.2,
+              "mean": 46.867,
+              "min": 39.5,
+              "max": 65.4
+            }
+          },
+          {
+            "orbit": {
+              "n": 240,
+              "median": 0.5,
+              "p95": 0.8,
+              "mean": 0.544,
+              "min": 0.2,
+              "max": 1.2,
+              "d": 417.5
+            },
+            "rift": {
+              "n": 240,
+              "median": 0.6,
+              "p95": 1.3,
+              "mean": 0.675,
+              "min": 0.3,
+              "max": 3.5,
+              "d": 435.6
+            },
+            "sw12": {
+              "n": 12,
+              "median": 58.6,
+              "p95": 970.2,
+              "mean": 130.425,
+              "min": 44.5,
+              "max": 970.2
+            },
+            "sw24": {
+              "n": 24,
+              "median": 45.5,
+              "p95": 58.2,
+              "mean": 47.704,
+              "min": 41.4,
+              "max": 67.1
+            }
+          }
+        ]
+      },
+      "current": {
+        "orbitBarriers": 121998,
+        "riftBarriers": 110601,
+        "orbitCounts": {
+          "rails": 121998,
+          "road": 2730,
+          "detail": 3240,
+          "landmark": 31032,
+          "total": 159000
+        },
+        "riftCounts": {
+          "rails": 110601,
+          "road": 2904,
+          "detail": 2952,
+          "landmark": 13983,
+          "total": 130440
+        },
+        "orbitMedian": 0.5,
+        "orbitP95": 0.8,
+        "riftMedian": 0.4,
+        "riftP95": 0.6,
+        "switch12Median": 47.9,
+        "switch12P95": 921.3,
+        "switch24Median": 39.3,
+        "gl0": {
+          "buffer": 7,
+          "vertexArray": 7,
+          "texture": 7,
+          "framebuffer": 4,
+          "program": 7,
+          "shader": 0,
+          "created": 52,
+          "deleted": 20
+        },
+        "gl12": {
+          "buffer": 7,
+          "vertexArray": 7,
+          "texture": 7,
+          "framebuffer": 4,
+          "program": 7,
+          "shader": 0,
+          "created": 124,
+          "deleted": 92
+        },
+        "gl24": {
+          "buffer": 7,
+          "vertexArray": 7,
+          "texture": 7,
+          "framebuffer": 4,
+          "program": 7,
+          "shader": 0,
+          "created": 268,
+          "deleted": 236
+        },
+        "glShader": {
+          "programs": 7,
+          "linked": 7,
+          "linkFailures": 0
+        },
+        "trials": [
+          {
+            "orbit": {
+              "n": 240,
+              "median": 0.5,
+              "p95": 0.7,
+              "mean": 0.496,
+              "min": 0.2,
+              "max": 1,
+              "d": 417.5
+            },
+            "rift": {
+              "n": 240,
+              "median": 0.4,
+              "p95": 0.6,
+              "mean": 0.404,
+              "min": 0.2,
+              "max": 1.3,
+              "d": 435.6
+            },
+            "sw12": {
+              "n": 12,
+              "median": 50.7,
+              "p95": 961.5,
+              "mean": 126.85,
+              "min": 43.2,
+              "max": 961.5
+            },
+            "sw24": {
+              "n": 24,
+              "median": 45.2,
+              "p95": 59.5,
+              "mean": 46.483,
+              "min": 40.9,
+              "max": 59.7
+            }
+          },
+          {
+            "orbit": {
+              "n": 240,
+              "median": 0.5,
+              "p95": 1,
+              "mean": 0.558,
+              "min": 0.2,
+              "max": 2,
+              "d": 417.5
+            },
+            "rift": {
+              "n": 240,
+              "median": 0.4,
+              "p95": 0.6,
+              "mean": 0.423,
+              "min": 0.2,
+              "max": 1.8,
+              "d": 435.6
+            },
+            "sw12": {
+              "n": 12,
+              "median": 51.3,
+              "p95": 921.3,
+              "mean": 125.542,
+              "min": 42.5,
+              "max": 921.3
+            },
+            "sw24": {
+              "n": 24,
+              "median": 43.1,
+              "p95": 57.4,
+              "mean": 44.675,
+              "min": 39.9,
+              "max": 59.5
+            }
+          },
+          {
+            "orbit": {
+              "n": 240,
+              "median": 0.5,
+              "p95": 0.8,
+              "mean": 0.483,
+              "min": 0.2,
+              "max": 0.9,
+              "d": 417.5
+            },
+            "rift": {
+              "n": 240,
+              "median": 0.4,
+              "p95": 0.6,
+              "mean": 0.386,
+              "min": 0.2,
+              "max": 1,
+              "d": 435.6
+            },
+            "sw12": {
+              "n": 12,
+              "median": 45.5,
+              "p95": 893,
+              "mean": 114.825,
+              "min": 37.8,
+              "max": 893
+            },
+            "sw24": {
+              "n": 24,
+              "median": 39.1,
+              "p95": 51.2,
+              "mean": 40.158,
+              "min": 35.3,
+              "max": 53.8
+            }
+          },
+          {
+            "orbit": {
+              "n": 240,
+              "median": 0.5,
+              "p95": 0.8,
+              "mean": 0.483,
+              "min": 0.2,
+              "max": 1.8,
+              "d": 417.5
+            },
+            "rift": {
+              "n": 240,
+              "median": 0.3,
+              "p95": 0.5,
+              "mean": 0.354,
+              "min": 0.2,
+              "max": 0.9,
+              "d": 435.6
+            },
+            "sw12": {
+              "n": 12,
+              "median": 47.9,
+              "p95": 888.2,
+              "mean": 115.833,
+              "min": 37.9,
+              "max": 888.2
+            },
+            "sw24": {
+              "n": 24,
+              "median": 36.9,
+              "p95": 48.5,
+              "mean": 38.417,
+              "min": 34.4,
+              "max": 53.5
+            }
+          },
+          {
+            "orbit": {
+              "n": 240,
+              "median": 0.5,
+              "p95": 1,
+              "mean": 0.551,
+              "min": 0.2,
+              "max": 2.4,
+              "d": 417.5
+            },
+            "rift": {
+              "n": 240,
+              "median": 0.4,
+              "p95": 0.5,
+              "mean": 0.367,
+              "min": 0.2,
+              "max": 0.8,
+              "d": 435.6
+            },
+            "sw12": {
+              "n": 12,
+              "median": 42.2,
+              "p95": 853.2,
+              "mean": 111.767,
+              "min": 36.9,
+              "max": 853.2
+            },
+            "sw24": {
+              "n": 24,
+              "median": 38.4,
+              "p95": 47.4,
+              "mean": 38.929,
+              "min": 34.1,
+              "max": 52.4
+            }
+          },
+          {
+            "orbit": {
+              "n": 240,
+              "median": 0.4,
+              "p95": 0.7,
+              "mean": 0.427,
+              "min": 0.1,
+              "max": 0.9,
+              "d": 417.5
+            },
+            "rift": {
+              "n": 240,
+              "median": 0.3,
+              "p95": 0.5,
+              "mean": 0.342,
+              "min": 0.1,
+              "max": 0.9,
+              "d": 435.6
+            },
+            "sw12": {
+              "n": 12,
+              "median": 46.1,
+              "p95": 923.5,
+              "mean": 119.133,
+              "min": 39.7,
+              "max": 923.5
+            },
+            "sw24": {
+              "n": 24,
+              "median": 39.3,
+              "p95": 49.9,
+              "mean": 40.229,
+              "min": 35.1,
+              "max": 53.6
+            }
+          },
+          {
+            "orbit": {
+              "n": 240,
+              "median": 0.6,
+              "p95": 1.5,
+              "mean": 0.726,
+              "min": 0.2,
+              "max": 3.1,
+              "d": 417.5
+            },
+            "rift": {
+              "n": 240,
+              "median": 0.5,
+              "p95": 0.7,
+              "mean": 0.469,
+              "min": 0.2,
+              "max": 1,
+              "d": 435.6
+            },
+            "sw12": {
+              "n": 12,
+              "median": 56.5,
+              "p95": 927.1,
+              "mean": 125.758,
+              "min": 45,
+              "max": 927.1
+            },
+            "sw24": {
+              "n": 24,
+              "median": 44,
+              "p95": 60.6,
+              "mean": 46.625,
+              "min": 40.7,
+              "max": 62.1
+            }
+          }
+        ]
+      }
+    }
+  }
+}

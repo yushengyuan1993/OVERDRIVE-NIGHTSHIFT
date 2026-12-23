@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "at": "2026-12-23T09:31:25.579Z",
+    "elapsedMs": 76115,
+    "node": "v22.23.4",
+    "browser": "桌面 Chrome 159 via Playwright channel=chrome（WebGL2/SwiftShader）",
+    "env": "离线 game.invalid + 模拟 SDK + 合成存档；合成测试账号 10007；桌面模拟不描述为实体手机实测",
+    "part": "d6-probe",
+    "shots": false,
+    "productSha256": "d632949c85357f58b76e1e3942935bf5cc423297ad1109afc7e915e9b6e15c72",
+    "baselineSha256": "7980504ca031a89e4faa08a795ff601cbcde1f58c32bbd3d132f3df058c6b1a6"
+  },
+  "summary": {
+    "total": 3,
+    "pass": 3,
+    "fail": 0
+  },
+  "results": [
+    {
+      "item": "竖屏402x776 [探针] 熔芯熔岩配色 条件矩阵与距离扫掠全部通过",
+      "ok": true,
+      "detail": "{\"okCount\":39,\"count\":39,\"obsDs\":[140,300,440],\"climates\":[\"clear\",\"ash\"],\"views\":[0,1],\"reduced\":[false,true],\"sweep\":[80,140,300,440,620,840,1000],\"anchorCheck\":null}",
+      "evidence": "[探针] 注入位置"
+    },
+    {
+      "item": "横屏776x402 [探针] 熔芯熔岩配色 条件矩阵与距离扫掠全部通过",
+      "ok": true,
+      "detail": "{\"okCount\":39,\"count\":39,\"obsDs\":[140,300,440],\"climates\":[\"clear\",\"ash\"],\"views\":[0,1],\"reduced\":[false,true],\"sweep\":[80,140,300,440,620,840,1000],\"anchorCheck\":null}",
+      "evidence": "[探针] 注入位置"
+    },
+    {
+      "item": "PC1280x800 [探针] 熔芯熔岩配色 条件矩阵与距离扫掠全部通过",
+      "ok": true,
+      "detail": "{\"okCount\":39,\"count\":39,\"obsDs\":[140,300,440],\"climates\":[\"clear\",\"ash\"],\"views\":[0,1],\"reduced\":[false,true],\"sweep\":[80,140,300,440,620,840,1000],\"anchorCheck\":null}",
+      "evidence": "[探针] 注入位置"
+    }
+  ],
+  "d5Log": null,
+  "d6Log": null,
+  "perf": null,
+  "local": null
+}
