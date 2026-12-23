@@ -59,7 +59,8 @@ window.__probe={
    const amber=new Set(['216,135,39','230,161,73']);
    const all=[];
    for(const [arr,src] of [[feat,'feat'],[scene,'scene']])for(let i=0;i<arr.length;i+=13)all.push({v:arr.slice(i,i+3),col:colorOf(arr,i),src});
-   const target=v=>kind==='port'?(v.col===chevron||v.col===plate):amber.has(v.col);
+   const oldColor=kind==='ice'?'80,190,210':kind==='mesa'?'165,87,61':null;
+   const target=v=>kind==='port'?(v.col===chevron||v.col===plate):kind==='rift'?amber.has(v.col):v.col===oldColor;
    let onScreen=0,featureColor=0,sceneFeatureColor=0,clearanceViolations=0,roadOcclusion=0,hudOverlap=0,markerDirOk=false;
    const hudImg=ctx.getImageData(0,0,hud.width,hud.height).data,sx=hud.width/W,sy=hud.height/H;
    const markerGroups={};
