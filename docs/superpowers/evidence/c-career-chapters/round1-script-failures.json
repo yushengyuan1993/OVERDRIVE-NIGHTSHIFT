@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-23",
+  "note": "C 章节浏览器验证首轮失败均为测试脚本/探针/夹具问题，逐项修正后重跑全绿；未删除、放宽或绕过产品断言，未修改产品代码。",
+  "categories": [
+    {"round": 1, "count": 15, "causes": [
+      "state() 未返回 chapterRaw",
+      "chapterList 选择器误用 article:nth-child（含 h3 标题）而非 article:nth-of-type",
+      "verifyStages 仅解锁两章首关，第三关被产品正确锁定",
+      "starCase 以 mode='race' 重置导致 elimination/checkpointRun/pursuit 为 null",
+      "verifyStars 结束态未回 home 即打开生涯弹窗",
+      "third-script SAVE_FORMAT/writeBackup 作用域错误",
+      "finishCalls 为页面累计计数而非单局增量",
+      "starCase 未按关卡区分二星/三星条件（port-podium 需连漂×2，bay-clean 一星需无碰撞）",
+      "openCareerChapter 未关闭旧弹窗导致刷新失败",
+      "bayFreeProbes 未清 chapterRun 导致自由海湾误判允许（探针残留）",
+      "verifyRegression 误点 #start（普通比赛）而非 #trial（v2 计时），且未展开 #moreTools 即点 #legacyTrial",
+      "seasonIndices 的 r1 校验期望写成 0，实际 clearRoute 返回 false"
+    ]},
+    {"round": 2, "count": 9, "causes": [
+      "starCase 中 const [rank,...] 遮蔽外层 let rank",
+      "自由追击期望 6 车，实际双方 2 车",
+      "driveChapter 未使用曲率+避让的真实按键策略，撞车导致 S 弯连漂/无碰撞目标未达成",
+      "组合同步 #moreTools/#trial 点击遗漏"
+    ]},
+    {"round": 3, "count": 2, "causes": [
+      "driveChapter 倒计时步进浮点余量导致开赛多跑约 3 秒",
+      "verifyRegression 未展开 #moreTools 即点 #legacyTrial"
+    ]},
+    {"round": 4, "count": 1, "causes": [
+      "driveChapter 起步即按氮气，与起点车流碰撞；改为 d>80 且无近车时按氮气后 0 碰撞完赛"
+    ]}
+  ],
+  "finalQuickCombo": "64/64",
+  "productCodeChanged": false
+}

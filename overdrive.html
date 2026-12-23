@@ -904,7 +904,7 @@ dialog:not(.award){max-width:calc(100cqw - 2 * max(6px,var(--left),var(--right))
       <span id="xpText"></span><span id="xpTrack"><i></i></span>
     </div>
     <div id="careerTabs" role="group" aria-label="生涯分类">
-      <button>档案</button><button>成就</button><button>收藏</button>
+      <button>档案</button><button>成就</button><button>收藏</button><button>章节</button>
     </div>
     <div id="careerList"></div>
     <p id="careerHint" role="status"></p>
@@ -1736,7 +1736,7 @@ function handlingAt(d){
  return clamp(weather.grip*mix(1,grip,clamp((weather.grip-.76)/.24)),.76,1.02);
 }
 let course,courseIndex,theme,track,L,LAPS,pads,path2D,road,rails,buildings,bends;
-let sprint=false,cup=null,difficulty=1,elimination=null,descentSession=null,pursuit=null,checkpointRun=null;
+let sprint=false,cup=null,difficulty=1,elimination=null,descentSession=null,pursuit=null,checkpointRun=null,chapterRun=null;
 const levels=['休闲','专业','极限'];
 // 计时赛始终沿用原规则。锦标赛报名时固定难度，旧赛季按专业级继续。
 const raceLevel=()=>trial?1:cup?cup.level??1:difficulty;
@@ -2129,6 +2129,7 @@ function rewardDrift(tier,linked=false,perfectExit=false){
  // 每段弯道最多结算一次。连续贴近内线且无碰撞才计入完美漂移。
  const perfect=drift.apex>=.24;
  if(drive.bend!==drift.bend){
+   if(chapterRun?.id==='port-link'&&linked&&bends.length>=2&&drift.bend%L===bends[1].start)chapterRun.linkDone=true;
    drive.bend=drift.bend;drive.chain++;drive.until=elapsed+3.8;
    drive.best=max(drive.best,drive.chain);
    if(perfect){drive.perfect++;charge=clamp(charge+.09)}
@@ -2201,8 +2202,9 @@ function resetRace(timed=false,rule=TRIAL_RULE_V1,mode='race'){
  if(mode!=='race'&&mode!=='elimination'&&mode!=='descent'&&mode!=='pursuit'&&mode!=='checkpoint')throw new Error('Unsupported race mode');
  if((mode==='descent')!==!!course.open||(course.open&&(timed||dailyRun||cup)))throw new Error('Invalid open course mode');
  if(mode==='elimination'&&(timed||dailyRun||cup||course.id!=='port'))throw new Error('Invalid elimination mode');
- if(mode==='pursuit'&&(timed||dailyRun||cup||course.id!=='port'))throw new Error('Invalid pursuit mode');
- if(mode==='checkpoint'&&(timed||dailyRun||cup||course.id!=='port'))throw new Error('Invalid checkpoint mode');
+ const chapterBay=course.id==='bay'&&((mode==='pursuit'&&chapterRun?.id==='bay-pursuit')||(mode==='checkpoint'&&chapterRun?.id==='bay-time'));
+ if(mode==='pursuit'&&(timed||dailyRun||cup||(course.id!=='port'&&!chapterBay)))throw new Error('Invalid pursuit mode');
+ if(mode==='checkpoint'&&(timed||dailyRun||cup||(course.id!=='port'&&!chapterBay)))throw new Error('Invalid checkpoint mode');
  elimination=mode==='elimination'?createElimination([0,1,2,3,4,5],L):null;
  descentSession=mode==='descent'?{mode,course:course.id,rule:'ordinary-current',participants:[0,1,2,3,4,5],distance:L,result:null}:null;
  pursuit=mode==='pursuit'?createPursuit(L):null;
@@ -2212,11 +2214,12 @@ function resetRace(timed=false,rule=TRIAL_RULE_V1,mode='race'){
  if(elimination)elimination.config={mode:'elimination',course:course.id,rule:'ordinary-current',participants:[0,1,2,3,4,5],distance:L*5};
  steeringPointers.clear();steeringLightsDirty=false;
  finishProgress=-1;
- trial=timed;LAPS=trial||course.open||pursuit||checkpointRun?1:elimination?5:raceLaps();
+ if(chapterRun)chapterRun.linkDone=false;
+ trial=timed;LAPS=elimination?5:trial||course.open||pursuit||checkpointRun||chapterRun?1:raceLaps();
  trace=trial?[[0,0,0,0]]:[];ghost=null;tapDir=tapLeft=0;
  cars=(trial||checkpointRun?colors.slice(0,1):pursuit?colors.slice(0,2):colors).map((_,i)=>({id:i,d:[0,8,13,19,26,31][i],x:[0,-4.5,4,0,-4,4][i],
    v:0,dx:0,steer:0,power:0,cool:0,push:0,pad:-999,finish:0,boost:false,aim:0,slide:0,exitBoost:0}));
- if(pursuit)cars[1].d=80;
+ if(pursuit)cars[1].d=chapterRun?.id==='bay-pursuit'?25:80;
  for(const c of cars)c.setup=setups[trial?0:modelOf(c)];
  hero=cars[0];elapsed=0;rank=cars.length;lapTimes=[];slip=hit=burst=0;
  drive={energy:0,left:0,fx:0,brake:0,uses:0,tap:false,start:false,chain:0,best:0,until:0,bend:null,perfect:0,close:0,
@@ -4600,8 +4603,8 @@ function finishBanner(){
    ctx.fillRect(sign*(w-(i+1)*a),-size*.62+j*a,sign*a,a);
  }
  ctx.globalAlpha=1;
- text(checkpointRun?(checkpointRun.result.won?'挑战完成':'时间耗尽'):pursuit?(pursuit.result.reason==='won'?'追击成功':pursuit.result.reason==='lost'?'未追上':'平局'):rank===1?'冠军':'第 '+rank+' 名',0,-size*.055,size*.64,col,'center',950);
- text(fmt(checkpointRun?checkpointRun.result.time:pursuit?pursuit.result.time:hero.finish),0,size*.4,size*.29,white,'center',850);
+ text(chapterRun?(chapterRun.outcome.stars?'任务完成':'任务未达成'):checkpointRun?(checkpointRun.result.won?'挑战完成':'时间耗尽'):pursuit?(pursuit.result.reason==='won'?'追击成功':pursuit.result.reason==='lost'?'未追上':'平局'):rank===1?'冠军':'第 '+rank+' 名',0,-size*.055,size*.64,col,'center',950);
+ text(fmt(chapterRun?chapterRun.outcome.time:checkpointRun?checkpointRun.result.time:pursuit?pursuit.result.time:hero.finish),0,size*.4,size*.29,white,'center',850);
  ctx.restore();
 }
 function powerGauge(x,y,mini){
@@ -5051,6 +5054,75 @@ let careerSaved=true,careerTab=0;
  career.wins=min(career.wins,career.races);
  if(Array.isArray(saved?.owned))career.owned=catalog.filter(o=>saved.owned.includes(o.id)).map(o=>o.id);
 }
+// 章节进度与奖励放在同一版本化记录中，损坏或未来版本不自动覆盖。
+function newChapterProgress(){return {version:1,stages:{},awarded:[]}}
+function validChapterProgress(value){
+ const id=s=>typeof s==='string'&&/^[a-z0-9-]{1,64}$/.test(s);
+ if(!value||typeof value!=='object'||Array.isArray(value)||value.version!==1||!value.stages||typeof value.stages!=='object'||Array.isArray(value.stages)||!Array.isArray(value.awarded))return false;
+ if(value.awarded.some(x=>!id(x))||new Set(value.awarded).size!==value.awarded.length)return false;
+ return Object.entries(value.stages).every(([key,row])=>id(key)&&row&&typeof row==='object'&&!Array.isArray(row)&&Number.isInteger(row.stars)&&row.stars>=1&&row.stars<=3&&(row.bestTimeMs===undefined||Number.isSafeInteger(row.bestTimeMs)&&row.bestTimeMs>0));
+}
+function completeChapterStage(progress,stageId,stars,timeMs,rewardId){
+ const id=s=>typeof s==='string'&&/^[a-z0-9-]{1,64}$/.test(s);
+ if(!validChapterProgress(progress)||!id(stageId)||!id(rewardId)||!Number.isInteger(stars)||stars<1||stars>3||!Number.isSafeInteger(timeMs)||timeMs<=0)throw new Error('Invalid chapter progress');
+ const next=JSON.parse(JSON.stringify(progress)),old=next.stages[stageId];
+ next.stages[stageId]={...old,stars:Math.max(old?.stars||0,stars),bestTimeMs:Math.min(old?.bestTimeMs??timeMs,timeMs)};
+ const granted=!next.awarded.includes(rewardId);
+ if(granted)next.awarded.push(rewardId);
+ return {progress:next,granted};
+}
+// C CHAPTER PROGRESS END
+const chapterProgressKey='nightshift-chapters-v1';
+function loadChapterProgress(){
+ let raw;try{raw=localStorage.getItem(chapterProgressKey)}catch{return {status:'unavailable'}}
+ if(raw===null)return {status:'empty',progress:newChapterProgress()};
+ let progress;try{progress=JSON.parse(raw)}catch{return {status:'invalid'}}
+ return validChapterProgress(progress)?{status:'ok',progress}:{status:'invalid'};
+}
+function commitChapterProgress(stageId,stars,timeMs,rewardId){
+ const current=loadChapterProgress();
+ if(!current.progress)return {saved:false,granted:false,status:current.status};
+ const next=completeChapterStage(current.progress,stageId,stars,timeMs,rewardId),raw=JSON.stringify(next.progress);
+ try{
+   localStorage.setItem(chapterProgressKey,raw);
+   // 读回失败或不一致时不宣称发奖，重试前必须重新读取真实存档。
+   if(localStorage.getItem(chapterProgressKey)!==raw)return {saved:false,granted:false,status:'unverified'};
+ }catch{return {saved:false,granted:false,status:'unavailable'}}
+ try{
+   let m={};try{m=JSON.parse(localStorage.getItem('nightshift-save-meta-v1')||'{}')||{}}catch{}
+   if(!m.keys||typeof m.keys!=='object')m.keys={};
+   m.keys[chapterProgressKey]=new Date().toISOString();localStorage.setItem('nightshift-save-meta-v1',JSON.stringify(m));
+ }catch{}
+ return {saved:true,granted:next.granted,progress:next.progress};
+}
+// C CHAPTER STORAGE END
+
+// 六关使用稳定 ID，所有判定只取本局实时事件，不推断历史行为。
+const chapterStages=[
+ {id:'port-podium',chapter:'夜港高架',name:'冲上领奖台',course:0,mode:'race',reward:'title-port-podium',goal:'竞速前三',bonus:'连漂 ×2',extra:'无碰撞'},
+ {id:'port-link',chapter:'夜港高架',name:'连续弯道',course:0,mode:'race',reward:'title-port-link',goal:'首组 S 弯完成连漂并完赛',bonus:'至少 1 次完美漂移',extra:'无碰撞'},
+ {id:'port-elimination',chapter:'夜港高架',name:'最后车手',course:0,mode:'elimination',reward:'title-port-elimination',goal:'淘汰赛夺冠',bonus:'连漂 ×2',extra:'无碰撞'},
+ {id:'bay-time',chapter:'落日海湾',name:'争分夺秒',course:1,mode:'checkpoint',reward:'title-bay-time',goal:'限时抵达终点',bonus:'完成 1 次漂移',extra:'完赛剩余至少 2 秒'},
+ {id:'bay-clean',chapter:'落日海湾',name:'雨中驰行',course:1,mode:'race',weather:'rain',reward:'title-bay-clean',goal:'雨中无碰撞完赛',bonus:'完成 1 次漂移',extra:'竞速前三'},
+ {id:'bay-pursuit',chapter:'落日海湾',name:'追上烈风',course:1,mode:'pursuit',reward:'title-bay-pursuit',goal:'追击获胜',bonus:'完成 1 次漂移',extra:'无碰撞'}
+];
+function chapterUnlocked(progress,id){
+ const i=chapterStages.findIndex(s=>s.id===id);if(i<0)return false;
+ return i%3===0||Number(progress?.stages?.[chapterStages[i-1].id]?.stars)>0;
+}
+function chapterStars(id,m){
+ let goal=false,bonus=false,extra=false;
+ switch(id){
+   case 'port-podium':goal=m.finished&&m.rank<=3;bonus=m.best>=2;extra=m.impacts===0;break;
+   case 'port-link':goal=m.finished&&m.link===true;bonus=m.perfect>=1;extra=m.impacts===0;break;
+   case 'port-elimination':goal=m.won===true;bonus=m.best>=2;extra=m.impacts===0;break;
+   case 'bay-time':goal=m.finished;bonus=m.best>=1;extra=m.remaining>=2;break;
+   case 'bay-clean':goal=m.finished&&m.impacts===0;bonus=m.best>=1;extra=m.rank<=3;break;
+   case 'bay-pursuit':goal=m.won===true;bonus=m.best>=1;extra=m.impacts===0;break;
+ }
+ return !goal?0:!bonus?1:!extra?2:3;
+}
+// C CHAPTER RULES END
 const owned=id=>career.owned.includes(id);
 const availableNumber=(model,value)=>value===model||catalog.some(o=>o.number!==undefined&&o.number===value&&owned(o.id));
 const driverLevel=()=>1+floor(career.xp/500);
@@ -5134,7 +5206,7 @@ function showCareer(tab){
      progress.textContent=value>=target?'✓ 达成':value+' / '+target;
      row.append(label(name,detail,'b'),progress);list.append(row);
    }
- }else for(const item of catalog){
+ }else if(tab===2)for(const item of catalog){
    const row=document.createElement('article'),chip=document.createElement('i'),button=document.createElement('button');
    if(item.number)chip.textContent=decalNumbers[item.number];
    else chip.style.background='linear-gradient(140deg,#ffffffad,transparent 55%),'+item.color;
@@ -5147,8 +5219,23 @@ function showCareer(tab){
      synth.cue('unlock');showCareer(2);announce(item.name+' 已解锁，前往车库装备');
    };
    row.append(chip,label(item.name,item.item,'b'),button);list.append(row);
+ }else{
+   const saved=loadChapterProgress();
+   if(!saved.progress){
+     const notice=document.createElement('p');notice.textContent='章节存档无法读取，暂不能开始任务。请检查本地存储或恢复可用存档。';list.append(notice);
+   }else for(const stage of chapterStages){
+     if(stage.id==='port-podium'||stage.id==='bay-time'){
+       const heading=document.createElement('h3');heading.textContent=stage.chapter;list.append(heading);
+     }
+     const row=document.createElement('article'),button=document.createElement('button');
+     const stars=saved.progress.stages[stage.id]?.stars||0,unlocked=chapterUnlocked(saved.progress,stage.id);
+     button.textContent=unlocked?(stars?'再挑战':'开始'):'未解锁';button.disabled=!unlocked;
+     button.setAttribute('aria-label',stage.name+' '+button.textContent);
+     button.onclick=()=>startChapter(stage.id);
+     row.append(label(stage.name+'  '+('★'.repeat(stars)||'未通关'),stage.goal+' · 二星：'+stage.bonus+' · 三星：'+stage.extra+' · 称号「'+stage.name+'」'+(saved.progress.awarded.includes(stage.reward)?' 已获得':''),'b'),button);list.append(row);
+   }
  }
- const tips=['完赛获得经验和奖金。名次、完美漂移、超车和无碰撞都会增加奖励。','成绩在本机保存。单圈计时计入里程和极速，单独统计完赛圈数。','用奖金解锁外观，前往车库装备。所有赛车通用。'];
+ const tips=['完赛获得经验和奖金。名次、完美漂移、超车和无碰撞都会增加奖励。','成绩在本机保存。单圈计时计入里程和极速，单独统计完赛圈数。','用奖金解锁外观，前往车库装备。所有赛车通用。','每章依次解锁任务；达成目标获得一星，依次完成额外条件可获得更多星。章节称号在此展示。'];
  $('careerHint').textContent=(careerSaved?'':'仅本页保存，刷新后进度会丢失。')+tips[tab];
 }
 $('careerButton').onclick=()=>{release();showCareer(careerTab);$('career').showModal()};
@@ -5324,6 +5411,17 @@ function choose(delta){
  if(phase!=='home'||$('guide').open||$('series').open||$('career').open||$('routes').open)return;
  loadCourse(courseIndex+(course.code&&delta<0?0:delta));resetRace();controls();synth.cue('click');
 }
+function startChapter(id){
+ if(phase!=='home')return;
+ const stage=chapterStages.find(s=>s.id===id),saved=loadChapterProgress();
+ if(!stage||!saved.progress||!chapterUnlocked(saved.progress,id)){showCareer(3);return}
+ const old=course,climate=old.code?selections.get(old.id):undefined,target=courses[stage.course];
+ descentReturn={index:courseIndex,generated:old.code?old:null,chapter:{difficulty,weatherKey:target.id,weatherValue:selections.get(target.id)}};
+ $('career').close();loadCourse(stage.course);
+ if(old.code&&climate!==undefined)selections.set(old.id,climate);
+ selections.set(target.id,stage.weather||'clear');difficulty=stage.id==='bay-pursuit'?0:1;updateLevel();
+ chapterRun={id,linkDone:false};start(false,null,TRIAL_RULE_V1,stage.mode);
+}
 function start(timed=false,run=null,preferred=TRIAL_RULE_V2,mode='race'){
  if($('panel').open)$('panel').close();
  dailyRun=run;activeTrialRule=trialRuleFor(run,preferred);readRecord(activeTrialRule);
@@ -5336,7 +5434,12 @@ function home(){
  dailyRun=null;
  $('dailyStatus').hidden=true;
  if(descentReturn){
-   const saved=descentReturn;descentReturn=null;loadCourse(saved.index,saved.generated);
+   const saved=descentReturn;descentReturn=null;
+   if(saved.chapter){
+     const c=saved.chapter;if(c.weatherValue===undefined)selections.delete(c.weatherKey);else selections.set(c.weatherKey,c.weatherValue);
+     difficulty=c.difficulty;updateLevel();chapterRun=null;
+   }
+   loadCourse(saved.index,saved.generated);
  }else if(cup){
    cup=null;
    if(returnGenerated||courseIndex!==returnCourse)loadCourse(returnCourse,returnGenerated);else readRecord(trialRuleFor(dailyRun));
@@ -5581,10 +5684,29 @@ function rewardLine(){
  line.className='prizeLine';line.textContent=drive.payout;
  return line;
 }
+function chapterResult(){
+ const stage=chapterStages.find(s=>s.id===chapterRun.id),result=elimination?.result||checkpointRun?.result||pursuit?.result;
+ const time=result?.time||hero.finish,stars=chapterStars(stage.id,{
+   finished:result?result.reason==='finished'||result.won===true:!!hero.finish,won:result?.won,
+   rank,link:chapterRun.linkDone,best:drive.best,perfect:drive.perfect,impacts:drive.impacts,remaining:checkpointRun?.remaining||0
+ });
+ const saved=stars?commitChapterProgress(stage.id,stars,Math.max(1,Math.round(time*1000)),stage.reward):null;
+ chapterRun.outcome={stars,time};
+ $('caption').textContent=stage.chapter+' · '+stage.name;
+ $('result').textContent=stars?'任务完成 · '+stars+' 星':'任务未达成';
+ $('again').textContent='再试一次';$('again').className='primary';$('advance').hidden=true;
+ const rows=[['本局用时',fmt(time)],['本局评价',stars?'★'.repeat(stars):'未达成']];
+ if(saved?.saved){
+   rows.push(['历史最高','★'.repeat(saved.progress.stages[stage.id].stars)]);
+   rows.push(['称号「'+stage.name+'」',saved.granted?'已获得':'此前已获得']);
+ }else if(stars)rows.push(['存档','保存失败，请检查本地存储后重试']);
+ rows.push(['说明','章节任务不计入常规竞速奖励']);showStats(rows);
+}
 function finish(){
  if(phase==='finish')return;
  phase='finish';release();synth.update(0,false,0,false);
  $('resume').hidden=true;
+ if(chapterRun){chapterResult();announce($('result').textContent);controls();if(elimination||reduced.matches)$('panel').showModal();else{finishProgress=0;$('skipFinish').hidden=false}return}
  if(elimination){eliminationResult();announce($('result').textContent);controls();$('panel').showModal();return}
  if(checkpointRun){checkpointResult();announce($('result').textContent);controls();if(reduced.matches)$('panel').showModal();else{finishProgress=0;$('skipFinish').hidden=false}return}
  if(pursuit){pursuitResult();announce($('result').textContent);controls();if(reduced.matches)$('panel').showModal();else{finishProgress=0;$('skipFinish').hidden=false}return}

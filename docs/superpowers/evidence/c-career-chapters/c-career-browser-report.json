@@ -1,0 +1,2321 @@
+{
+  "meta": {
+    "at": "2026-12-23T06:21:40.374Z",
+    "node": "v22.23.4",
+    "htmlSha256": "2f23ec3044396599627397c72f3b821cf828761cbb073606c3a267e8d886f3a9",
+    "part": "all",
+    "one": false,
+    "env": "桌面 Chrome Playwright 模拟 402×776 / 776×402 / 1280×800；离线 game.invalid + 内存桩 SDK + 合成存档 10007；非实体真机、非微信内核"
+  },
+  "summary": {
+    "total": 384,
+    "passed": 384,
+    "failed": 0
+  },
+  "results": [
+    {
+      "item": "竖屏402x776/未登录 合成账号与旧档就绪且无章节档",
+      "ok": true,
+      "detail": "{\"loggedIn\":false,\"course\":\"port\",\"status\":\"empty\"}",
+      "evidence": "合成上下文"
+    },
+    {
+      "item": "竖屏402x776/未登录 首页生涯入口可达",
+      "ok": true,
+      "detail": "{\"x\":103.5,\"y\":14,\"w\":77.265625,\"h\":44}",
+      "evidence": "DOM 几何"
+    },
+    {
+      "item": "竖屏402x776/未登录 生涯「章节」标签可达且四标签不溢出",
+      "ok": true,
+      "detail": "{\"tabs\":{\"x\":28.0625,\"y\":194.21875,\"w\":345.875,\"h\":44},\"tabBtn\":{\"x\":291.96875,\"y\":194.21875,\"w\":81.96875,\"h\":44},\"close\":{\"x\":329.9375,\"y\":40.21875,\"w\":44,\"h\":44},\"viewport\":402}",
+      "evidence": "真实触点+DOM 几何"
+    },
+    {
+      "item": "竖屏402x776/未登录 两章六关顺序、目标文案与称号展示正确",
+      "ok": true,
+      "detail": "{\"headings\":[\"夜港高架\",\"落日海湾\"],\"titles\":[\"冲上领奖台  未通关\",\"连续弯道  未通关\",\"最后车手  未通关\",\"争分夺秒  未通关\",\"雨中驰行  未通关\",\"追上烈风  未通关\"],\"details\":[\"竞速前三 · 二星：连漂 ×2 · 三星：无碰撞 · 称号「冲上领奖台」\",\"首组 S 弯完成连漂并完赛 · 二星：至少 1 次完美漂移 · 三星：无碰撞 · 称号「连续弯道」\",\"淘汰赛夺冠 · 二星：连漂 ×2 · 三星：无碰撞 · 称号「最后车手」\",\"限时抵达终点 · 二星：完成 1 次漂移 · 三星：完赛剩余至少 2 秒 · 称号「争分夺秒」\",\"雨中无碰撞完赛 · 二星：完成 1 次漂移 · 三星：竞速前三 · 称号「雨中驰行」\",\"追击获胜 · 二星：完成 1 次漂移 · 三星：无碰撞 · 称号「追上烈风」\"],\"hint\":\"每章依次解锁任务；达成目标获得一星，依次完成额外条件可获得更多星。章节称号在此展示。\"}",
+      "evidence": "真实文本"
+    },
+    {
+      "item": "竖屏402x776/未登录 关卡顺序解锁：空档仅两章首关可进入",
+      "ok": true,
+      "detail": "[{\"title\":\"冲上领奖台  未通关\",\"button\":\"开始\",\"disabled\":false,\"reachable\":true},{\"title\":\"连续弯道  未通关\",\"button\":\"未解锁\",\"disabled\":true,\"reachable\":true},{\"title\":\"最后车手  未通关\",\"button\":\"未解锁\",\"disabled\":true,\"reachable\":true},{\"title\":\"争分夺秒  未通关\",\"button\":\"开始\",\"disabled\":false,\"reachable\":true},{\"title\":\"雨中驰行  未通关\",\"button\":\"未解锁\",\"disabled\":true,\"reachable\":true},{\"title\":\"追上烈风  未通关\",\"button\":\"未解锁\",\"disabled\":true,\"reachable\":true}]",
+      "evidence": "DOM 几何+禁用态"
+    },
+    {
+      "item": "竖屏402x776/未登录 章节面板可滚动、无按钮遮挡",
+      "ok": true,
+      "detail": "{\"list\":{\"scrollHeight\":478,\"clientHeight\":435,\"overflowY\":\"auto\"},\"reachable\":[true,true,true,true,true,true]}",
+      "evidence": "DOM 几何"
+    },
+    {
+      "item": "竖屏402x776/未登录 锁定关卡点击不进入比赛",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"careerTab\":3}",
+      "evidence": "真实触点"
+    },
+    {
+      "item": "竖屏402x776/未登录 关卡顺序解锁：前关通过后本章下一关解锁且跨章独立",
+      "ok": true,
+      "detail": "{\"afterFirst\":[{\"b\":\"再挑战\",\"d\":false},{\"b\":\"开始\",\"d\":false},{\"b\":\"未解锁\",\"d\":true},{\"b\":\"开始\",\"d\":false},{\"b\":\"未解锁\",\"d\":true},{\"b\":\"未解锁\",\"d\":true}],\"afterSecond\":[{\"b\":\"再挑战\",\"d\":false},{\"b\":\"再挑战\",\"d\":false},{\"b\":\"开始\",\"d\":false},{\"b\":\"开始\",\"d\":false},{\"b\":\"未解锁\",\"d\":true},{\"b\":\"未解锁\",\"d\":true}]}",
+      "evidence": "真实 finish()+章节页"
+    },
+    {
+      "item": "竖屏402x776/未登录 入口验证无云覆盖写入/无脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[],\"errs\":[]}",
+      "evidence": "模拟SDK+控制台"
+    },
+    {
+      "item": "竖屏402x776/登录 合成账号与旧档就绪且无章节档",
+      "ok": true,
+      "detail": "{\"loggedIn\":true,\"no\":10007,\"course\":\"port\",\"status\":\"empty\"}",
+      "evidence": "合成上下文"
+    },
+    {
+      "item": "竖屏402x776/登录 首页生涯入口可达",
+      "ok": true,
+      "detail": "{\"x\":103.5,\"y\":14,\"w\":77.265625,\"h\":44}",
+      "evidence": "DOM 几何"
+    },
+    {
+      "item": "竖屏402x776/登录 生涯「章节」标签可达且四标签不溢出",
+      "ok": true,
+      "detail": "{\"tabs\":{\"x\":28.0625,\"y\":194.21875,\"w\":345.875,\"h\":44},\"tabBtn\":{\"x\":294.0033874511719,\"y\":195.3109130859375,\"w\":77.89950561523438,\"h\":41.815673828125},\"close\":{\"x\":329.9375,\"y\":40.21875,\"w\":44,\"h\":44},\"viewport\":402}",
+      "evidence": "真实触点+DOM 几何"
+    },
+    {
+      "item": "竖屏402x776/登录 两章六关顺序、目标文案与称号展示正确",
+      "ok": true,
+      "detail": "{\"headings\":[\"夜港高架\",\"落日海湾\"],\"titles\":[\"冲上领奖台  未通关\",\"连续弯道  未通关\",\"最后车手  未通关\",\"争分夺秒  未通关\",\"雨中驰行  未通关\",\"追上烈风  未通关\"],\"details\":[\"竞速前三 · 二星：连漂 ×2 · 三星：无碰撞 · 称号「冲上领奖台」\",\"首组 S 弯完成连漂并完赛 · 二星：至少 1 次完美漂移 · 三星：无碰撞 · 称号「连续弯道」\",\"淘汰赛夺冠 · 二星：连漂 ×2 · 三星：无碰撞 · 称号「最后车手」\",\"限时抵达终点 · 二星：完成 1 次漂移 · 三星：完赛剩余至少 2 秒 · 称号「争分夺秒」\",\"雨中无碰撞完赛 · 二星：完成 1 次漂移 · 三星：竞速前三 · 称号「雨中驰行」\",\"追击获胜 · 二星：完成 1 次漂移 · 三星：无碰撞 · 称号「追上烈风」\"],\"hint\":\"每章依次解锁任务；达成目标获得一星，依次完成额外条件可获得更多星。章节称号在此展示。\"}",
+      "evidence": "真实文本"
+    },
+    {
+      "item": "竖屏402x776/登录 关卡顺序解锁：空档仅两章首关可进入",
+      "ok": true,
+      "detail": "[{\"title\":\"冲上领奖台  未通关\",\"button\":\"开始\",\"disabled\":false,\"reachable\":true},{\"title\":\"连续弯道  未通关\",\"button\":\"未解锁\",\"disabled\":true,\"reachable\":true},{\"title\":\"最后车手  未通关\",\"button\":\"未解锁\",\"disabled\":true,\"reachable\":true},{\"title\":\"争分夺秒  未通关\",\"button\":\"开始\",\"disabled\":false,\"reachable\":true},{\"title\":\"雨中驰行  未通关\",\"button\":\"未解锁\",\"disabled\":true,\"reachable\":true},{\"title\":\"追上烈风  未通关\",\"button\":\"未解锁\",\"disabled\":true,\"reachable\":true}]",
+      "evidence": "DOM 几何+禁用态"
+    },
+    {
+      "item": "竖屏402x776/登录 章节面板可滚动、无按钮遮挡",
+      "ok": true,
+      "detail": "{\"list\":{\"scrollHeight\":478,\"clientHeight\":435,\"overflowY\":\"auto\"},\"reachable\":[true,true,true,true,true,true]}",
+      "evidence": "DOM 几何"
+    },
+    {
+      "item": "竖屏402x776/登录 锁定关卡点击不进入比赛",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"careerTab\":3}",
+      "evidence": "真实触点"
+    },
+    {
+      "item": "竖屏402x776/登录 关卡顺序解锁：前关通过后本章下一关解锁且跨章独立",
+      "ok": true,
+      "detail": "{\"afterFirst\":[{\"b\":\"再挑战\",\"d\":false},{\"b\":\"开始\",\"d\":false},{\"b\":\"未解锁\",\"d\":true},{\"b\":\"开始\",\"d\":false},{\"b\":\"未解锁\",\"d\":true},{\"b\":\"未解锁\",\"d\":true}],\"afterSecond\":[{\"b\":\"再挑战\",\"d\":false},{\"b\":\"再挑战\",\"d\":false},{\"b\":\"开始\",\"d\":false},{\"b\":\"开始\",\"d\":false},{\"b\":\"未解锁\",\"d\":true},{\"b\":\"未解锁\",\"d\":true}]}",
+      "evidence": "真实 finish()+章节页"
+    },
+    {
+      "item": "竖屏402x776/登录 入口验证无云覆盖写入/无脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[\"resolve_session\"],\"errs\":[]}",
+      "evidence": "模拟SDK+控制台"
+    },
+    {
+      "item": "横屏776x402/未登录 合成账号与旧档就绪且无章节档",
+      "ok": true,
+      "detail": "{\"loggedIn\":false,\"course\":\"port\",\"status\":\"empty\"}",
+      "evidence": "合成上下文"
+    },
+    {
+      "item": "横屏776x402/未登录 首页生涯入口可达",
+      "ok": true,
+      "detail": "{\"x\":373.3125,\"y\":6,\"w\":96.265625,\"h\":44}",
+      "evidence": "DOM 几何"
+    },
+    {
+      "item": "横屏776x402/未登录 生涯「章节」标签可达且四标签不溢出",
+      "ok": true,
+      "detail": "{\"tabs\":{\"x\":28,\"y\":148.5,\"w\":259.1875,\"h\":44},\"tabBtn\":{\"x\":225.46180725097656,\"y\":149.59217834472656,\"w\":60.15452575683594,\"h\":41.81562805175781},\"close\":{\"x\":243.1875,\"y\":23.5,\"w\":44,\"h\":44},\"viewport\":776}",
+      "evidence": "真实触点+DOM 几何"
+    },
+    {
+      "item": "横屏776x402/未登录 两章六关顺序、目标文案与称号展示正确",
+      "ok": true,
+      "detail": "{\"headings\":[\"夜港高架\",\"落日海湾\"],\"titles\":[\"冲上领奖台  未通关\",\"连续弯道  未通关\",\"最后车手  未通关\",\"争分夺秒  未通关\",\"雨中驰行  未通关\",\"追上烈风  未通关\"],\"details\":[\"竞速前三 · 二星：连漂 ×2 · 三星：无碰撞 · 称号「冲上领奖台」\",\"首组 S 弯完成连漂并完赛 · 二星：至少 1 次完美漂移 · 三星：无碰撞 · 称号「连续弯道」\",\"淘汰赛夺冠 · 二星：连漂 ×2 · 三星：无碰撞 · 称号「最后车手」\",\"限时抵达终点 · 二星：完成 1 次漂移 · 三星：完赛剩余至少 2 秒 · 称号「争分夺秒」\",\"雨中无碰撞完赛 · 二星：完成 1 次漂移 · 三星：竞速前三 · 称号「雨中驰行」\",\"追击获胜 · 二星：完成 1 次漂移 · 三星：无碰撞 · 称号「追上烈风」\"],\"hint\":\"每章依次解锁任务；达成目标获得一星，依次完成额外条件可获得更多星。章节称号在此展示。\"}",
+      "evidence": "真实文本"
+    },
+    {
+      "item": "横屏776x402/未登录 关卡顺序解锁：空档仅两章首关可进入",
+      "ok": true,
+      "detail": "[{\"title\":\"冲上领奖台  未通关\",\"button\":\"开始\",\"disabled\":false,\"reachable\":true},{\"title\":\"连续弯道  未通关\",\"button\":\"未解锁\",\"disabled\":true,\"reachable\":true},{\"title\":\"最后车手  未通关\",\"button\":\"未解锁\",\"disabled\":true,\"reachable\":true},{\"title\":\"争分夺秒  未通关\",\"button\":\"开始\",\"disabled\":false,\"reachable\":true},{\"title\":\"雨中驰行  未通关\",\"button\":\"未解锁\",\"disabled\":true,\"reachable\":true},{\"title\":\"追上烈风  未通关\",\"button\":\"未解锁\",\"disabled\":true,\"reachable\":true}]",
+      "evidence": "DOM 几何+禁用态"
+    },
+    {
+      "item": "横屏776x402/未登录 章节面板可滚动、无按钮遮挡",
+      "ok": true,
+      "detail": "{\"list\":{\"scrollHeight\":402,\"clientHeight\":355,\"overflowY\":\"auto\"},\"reachable\":[true,true,true,true,true,true]}",
+      "evidence": "DOM 几何"
+    },
+    {
+      "item": "横屏776x402/未登录 锁定关卡点击不进入比赛",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"careerTab\":3}",
+      "evidence": "真实触点"
+    },
+    {
+      "item": "横屏776x402/未登录 关卡顺序解锁：前关通过后本章下一关解锁且跨章独立",
+      "ok": true,
+      "detail": "{\"afterFirst\":[{\"b\":\"再挑战\",\"d\":false},{\"b\":\"开始\",\"d\":false},{\"b\":\"未解锁\",\"d\":true},{\"b\":\"开始\",\"d\":false},{\"b\":\"未解锁\",\"d\":true},{\"b\":\"未解锁\",\"d\":true}],\"afterSecond\":[{\"b\":\"再挑战\",\"d\":false},{\"b\":\"再挑战\",\"d\":false},{\"b\":\"开始\",\"d\":false},{\"b\":\"开始\",\"d\":false},{\"b\":\"未解锁\",\"d\":true},{\"b\":\"未解锁\",\"d\":true}]}",
+      "evidence": "真实 finish()+章节页"
+    },
+    {
+      "item": "横屏776x402/未登录 入口验证无云覆盖写入/无脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[],\"errs\":[]}",
+      "evidence": "模拟SDK+控制台"
+    },
+    {
+      "item": "横屏776x402/登录 合成账号与旧档就绪且无章节档",
+      "ok": true,
+      "detail": "{\"loggedIn\":true,\"no\":10007,\"course\":\"port\",\"status\":\"empty\"}",
+      "evidence": "合成上下文"
+    },
+    {
+      "item": "横屏776x402/登录 首页生涯入口可达",
+      "ok": true,
+      "detail": "{\"x\":373.3125,\"y\":6,\"w\":96.265625,\"h\":44}",
+      "evidence": "DOM 几何"
+    },
+    {
+      "item": "横屏776x402/登录 生涯「章节」标签可达且四标签不溢出",
+      "ok": true,
+      "detail": "{\"tabs\":{\"x\":28,\"y\":148.5,\"w\":259.1875,\"h\":44},\"tabBtn\":{\"x\":223.890625,\"y\":148.5,\"w\":63.296875,\"h\":44},\"close\":{\"x\":243.1875,\"y\":23.5,\"w\":44,\"h\":44},\"viewport\":776}",
+      "evidence": "真实触点+DOM 几何"
+    },
+    {
+      "item": "横屏776x402/登录 两章六关顺序、目标文案与称号展示正确",
+      "ok": true,
+      "detail": "{\"headings\":[\"夜港高架\",\"落日海湾\"],\"titles\":[\"冲上领奖台  未通关\",\"连续弯道  未通关\",\"最后车手  未通关\",\"争分夺秒  未通关\",\"雨中驰行  未通关\",\"追上烈风  未通关\"],\"details\":[\"竞速前三 · 二星：连漂 ×2 · 三星：无碰撞 · 称号「冲上领奖台」\",\"首组 S 弯完成连漂并完赛 · 二星：至少 1 次完美漂移 · 三星：无碰撞 · 称号「连续弯道」\",\"淘汰赛夺冠 · 二星：连漂 ×2 · 三星：无碰撞 · 称号「最后车手」\",\"限时抵达终点 · 二星：完成 1 次漂移 · 三星：完赛剩余至少 2 秒 · 称号「争分夺秒」\",\"雨中无碰撞完赛 · 二星：完成 1 次漂移 · 三星：竞速前三 · 称号「雨中驰行」\",\"追击获胜 · 二星：完成 1 次漂移 · 三星：无碰撞 · 称号「追上烈风」\"],\"hint\":\"每章依次解锁任务；达成目标获得一星，依次完成额外条件可获得更多星。章节称号在此展示。\"}",
+      "evidence": "真实文本"
+    },
+    {
+      "item": "横屏776x402/登录 关卡顺序解锁：空档仅两章首关可进入",
+      "ok": true,
+      "detail": "[{\"title\":\"冲上领奖台  未通关\",\"button\":\"开始\",\"disabled\":false,\"reachable\":true},{\"title\":\"连续弯道  未通关\",\"button\":\"未解锁\",\"disabled\":true,\"reachable\":true},{\"title\":\"最后车手  未通关\",\"button\":\"未解锁\",\"disabled\":true,\"reachable\":true},{\"title\":\"争分夺秒  未通关\",\"button\":\"开始\",\"disabled\":false,\"reachable\":true},{\"title\":\"雨中驰行  未通关\",\"button\":\"未解锁\",\"disabled\":true,\"reachable\":true},{\"title\":\"追上烈风  未通关\",\"button\":\"未解锁\",\"disabled\":true,\"reachable\":true}]",
+      "evidence": "DOM 几何+禁用态"
+    },
+    {
+      "item": "横屏776x402/登录 章节面板可滚动、无按钮遮挡",
+      "ok": true,
+      "detail": "{\"list\":{\"scrollHeight\":402,\"clientHeight\":355,\"overflowY\":\"auto\"},\"reachable\":[true,true,true,true,true,true]}",
+      "evidence": "DOM 几何"
+    },
+    {
+      "item": "横屏776x402/登录 锁定关卡点击不进入比赛",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"careerTab\":3}",
+      "evidence": "真实触点"
+    },
+    {
+      "item": "横屏776x402/登录 关卡顺序解锁：前关通过后本章下一关解锁且跨章独立",
+      "ok": true,
+      "detail": "{\"afterFirst\":[{\"b\":\"再挑战\",\"d\":false},{\"b\":\"开始\",\"d\":false},{\"b\":\"未解锁\",\"d\":true},{\"b\":\"开始\",\"d\":false},{\"b\":\"未解锁\",\"d\":true},{\"b\":\"未解锁\",\"d\":true}],\"afterSecond\":[{\"b\":\"再挑战\",\"d\":false},{\"b\":\"再挑战\",\"d\":false},{\"b\":\"开始\",\"d\":false},{\"b\":\"开始\",\"d\":false},{\"b\":\"未解锁\",\"d\":true},{\"b\":\"未解锁\",\"d\":true}]}",
+      "evidence": "真实 finish()+章节页"
+    },
+    {
+      "item": "横屏776x402/登录 入口验证无云覆盖写入/无脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[\"resolve_session\"],\"errs\":[]}",
+      "evidence": "模拟SDK+控制台"
+    },
+    {
+      "item": "PC1280x800/未登录 合成账号与旧档就绪且无章节档",
+      "ok": true,
+      "detail": "{\"loggedIn\":false,\"course\":\"port\",\"status\":\"empty\"}",
+      "evidence": "合成上下文"
+    },
+    {
+      "item": "PC1280x800/未登录 首页生涯入口可达",
+      "ok": true,
+      "detail": "{\"x\":843.109375,\"y\":28,\"w\":96.265625,\"h\":44}",
+      "evidence": "DOM 几何"
+    },
+    {
+      "item": "PC1280x800/未登录 生涯「章节」标签可达且四标签不溢出",
+      "ok": true,
+      "detail": "{\"tabs\":{\"x\":430.5,\"y\":199.5,\"w\":419,\"h\":44},\"tabBtn\":{\"x\":749.25,\"y\":199.5,\"w\":100.25,\"h\":44},\"close\":{\"x\":805.5,\"y\":45.5,\"w\":44,\"h\":44},\"viewport\":1280}",
+      "evidence": "真实触点+DOM 几何"
+    },
+    {
+      "item": "PC1280x800/未登录 两章六关顺序、目标文案与称号展示正确",
+      "ok": true,
+      "detail": "{\"headings\":[\"夜港高架\",\"落日海湾\"],\"titles\":[\"冲上领奖台  未通关\",\"连续弯道  未通关\",\"最后车手  未通关\",\"争分夺秒  未通关\",\"雨中驰行  未通关\",\"追上烈风  未通关\"],\"details\":[\"竞速前三 · 二星：连漂 ×2 · 三星：无碰撞 · 称号「冲上领奖台」\",\"首组 S 弯完成连漂并完赛 · 二星：至少 1 次完美漂移 · 三星：无碰撞 · 称号「连续弯道」\",\"淘汰赛夺冠 · 二星：连漂 ×2 · 三星：无碰撞 · 称号「最后车手」\",\"限时抵达终点 · 二星：完成 1 次漂移 · 三星：完赛剩余至少 2 秒 · 称号「争分夺秒」\",\"雨中无碰撞完赛 · 二星：完成 1 次漂移 · 三星：竞速前三 · 称号「雨中驰行」\",\"追击获胜 · 二星：完成 1 次漂移 · 三星：无碰撞 · 称号「追上烈风」\"],\"hint\":\"每章依次解锁任务；达成目标获得一星，依次完成额外条件可获得更多星。章节称号在此展示。\"}",
+      "evidence": "真实文本"
+    },
+    {
+      "item": "PC1280x800/未登录 关卡顺序解锁：空档仅两章首关可进入",
+      "ok": true,
+      "detail": "[{\"title\":\"冲上领奖台  未通关\",\"button\":\"开始\",\"disabled\":false,\"reachable\":true},{\"title\":\"连续弯道  未通关\",\"button\":\"未解锁\",\"disabled\":true,\"reachable\":true},{\"title\":\"最后车手  未通关\",\"button\":\"未解锁\",\"disabled\":true,\"reachable\":true},{\"title\":\"争分夺秒  未通关\",\"button\":\"开始\",\"disabled\":false,\"reachable\":true},{\"title\":\"雨中驰行  未通关\",\"button\":\"未解锁\",\"disabled\":true,\"reachable\":true},{\"title\":\"追上烈风  未通关\",\"button\":\"未解锁\",\"disabled\":true,\"reachable\":true}]",
+      "evidence": "DOM 几何+禁用态"
+    },
+    {
+      "item": "PC1280x800/未登录 章节面板可滚动、无按钮遮挡",
+      "ok": true,
+      "detail": "{\"list\":{\"scrollHeight\":478,\"clientHeight\":448,\"overflowY\":\"auto\"},\"reachable\":[true,true,true,true,true,true]}",
+      "evidence": "DOM 几何"
+    },
+    {
+      "item": "PC1280x800/未登录 锁定关卡点击不进入比赛",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"careerTab\":3}",
+      "evidence": "真实触点"
+    },
+    {
+      "item": "PC1280x800/未登录 关卡顺序解锁：前关通过后本章下一关解锁且跨章独立",
+      "ok": true,
+      "detail": "{\"afterFirst\":[{\"b\":\"再挑战\",\"d\":false},{\"b\":\"开始\",\"d\":false},{\"b\":\"未解锁\",\"d\":true},{\"b\":\"开始\",\"d\":false},{\"b\":\"未解锁\",\"d\":true},{\"b\":\"未解锁\",\"d\":true}],\"afterSecond\":[{\"b\":\"再挑战\",\"d\":false},{\"b\":\"再挑战\",\"d\":false},{\"b\":\"开始\",\"d\":false},{\"b\":\"开始\",\"d\":false},{\"b\":\"未解锁\",\"d\":true},{\"b\":\"未解锁\",\"d\":true}]}",
+      "evidence": "真实 finish()+章节页"
+    },
+    {
+      "item": "PC1280x800/未登录 入口验证无云覆盖写入/无脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[],\"errs\":[]}",
+      "evidence": "模拟SDK+控制台"
+    },
+    {
+      "item": "PC1280x800/登录 合成账号与旧档就绪且无章节档",
+      "ok": true,
+      "detail": "{\"loggedIn\":true,\"no\":10007,\"course\":\"port\",\"status\":\"empty\"}",
+      "evidence": "合成上下文"
+    },
+    {
+      "item": "PC1280x800/登录 首页生涯入口可达",
+      "ok": true,
+      "detail": "{\"x\":843.109375,\"y\":28,\"w\":96.265625,\"h\":44}",
+      "evidence": "DOM 几何"
+    },
+    {
+      "item": "PC1280x800/登录 生涯「章节」标签可达且四标签不溢出",
+      "ok": true,
+      "detail": "{\"tabs\":{\"x\":430.5,\"y\":199.5,\"w\":419,\"h\":44},\"tabBtn\":{\"x\":749.25,\"y\":199.5,\"w\":100.25,\"h\":44},\"close\":{\"x\":805.5,\"y\":45.5,\"w\":44,\"h\":44},\"viewport\":1280}",
+      "evidence": "真实触点+DOM 几何"
+    },
+    {
+      "item": "PC1280x800/登录 两章六关顺序、目标文案与称号展示正确",
+      "ok": true,
+      "detail": "{\"headings\":[\"夜港高架\",\"落日海湾\"],\"titles\":[\"冲上领奖台  未通关\",\"连续弯道  未通关\",\"最后车手  未通关\",\"争分夺秒  未通关\",\"雨中驰行  未通关\",\"追上烈风  未通关\"],\"details\":[\"竞速前三 · 二星：连漂 ×2 · 三星：无碰撞 · 称号「冲上领奖台」\",\"首组 S 弯完成连漂并完赛 · 二星：至少 1 次完美漂移 · 三星：无碰撞 · 称号「连续弯道」\",\"淘汰赛夺冠 · 二星：连漂 ×2 · 三星：无碰撞 · 称号「最后车手」\",\"限时抵达终点 · 二星：完成 1 次漂移 · 三星：完赛剩余至少 2 秒 · 称号「争分夺秒」\",\"雨中无碰撞完赛 · 二星：完成 1 次漂移 · 三星：竞速前三 · 称号「雨中驰行」\",\"追击获胜 · 二星：完成 1 次漂移 · 三星：无碰撞 · 称号「追上烈风」\"],\"hint\":\"每章依次解锁任务；达成目标获得一星，依次完成额外条件可获得更多星。章节称号在此展示。\"}",
+      "evidence": "真实文本"
+    },
+    {
+      "item": "PC1280x800/登录 关卡顺序解锁：空档仅两章首关可进入",
+      "ok": true,
+      "detail": "[{\"title\":\"冲上领奖台  未通关\",\"button\":\"开始\",\"disabled\":false,\"reachable\":true},{\"title\":\"连续弯道  未通关\",\"button\":\"未解锁\",\"disabled\":true,\"reachable\":true},{\"title\":\"最后车手  未通关\",\"button\":\"未解锁\",\"disabled\":true,\"reachable\":true},{\"title\":\"争分夺秒  未通关\",\"button\":\"开始\",\"disabled\":false,\"reachable\":true},{\"title\":\"雨中驰行  未通关\",\"button\":\"未解锁\",\"disabled\":true,\"reachable\":true},{\"title\":\"追上烈风  未通关\",\"button\":\"未解锁\",\"disabled\":true,\"reachable\":true}]",
+      "evidence": "DOM 几何+禁用态"
+    },
+    {
+      "item": "PC1280x800/登录 章节面板可滚动、无按钮遮挡",
+      "ok": true,
+      "detail": "{\"list\":{\"scrollHeight\":478,\"clientHeight\":448,\"overflowY\":\"auto\"},\"reachable\":[true,true,true,true,true,true]}",
+      "evidence": "DOM 几何"
+    },
+    {
+      "item": "PC1280x800/登录 锁定关卡点击不进入比赛",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"careerTab\":3}",
+      "evidence": "真实触点"
+    },
+    {
+      "item": "PC1280x800/登录 关卡顺序解锁：前关通过后本章下一关解锁且跨章独立",
+      "ok": true,
+      "detail": "{\"afterFirst\":[{\"b\":\"再挑战\",\"d\":false},{\"b\":\"开始\",\"d\":false},{\"b\":\"未解锁\",\"d\":true},{\"b\":\"开始\",\"d\":false},{\"b\":\"未解锁\",\"d\":true},{\"b\":\"未解锁\",\"d\":true}],\"afterSecond\":[{\"b\":\"再挑战\",\"d\":false},{\"b\":\"再挑战\",\"d\":false},{\"b\":\"开始\",\"d\":false},{\"b\":\"开始\",\"d\":false},{\"b\":\"未解锁\",\"d\":true},{\"b\":\"未解锁\",\"d\":true}]}",
+      "evidence": "真实 finish()+章节页"
+    },
+    {
+      "item": "PC1280x800/登录 入口验证无云覆盖写入/无脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[\"resolve_session\"],\"errs\":[]}",
+      "evidence": "模拟SDK+控制台"
+    },
+    {
+      "item": "竖屏402x776/未登录 前关通过后本章下一关解锁且跨章独立",
+      "ok": true,
+      "detail": "[{\"title\":\"冲上领奖台  ★\",\"button\":\"再挑战\",\"disabled\":false},{\"title\":\"连续弯道  ★\",\"button\":\"再挑战\",\"disabled\":false},{\"title\":\"最后车手  ★\",\"button\":\"再挑战\",\"disabled\":false},{\"title\":\"争分夺秒  ★\",\"button\":\"再挑战\",\"disabled\":false},{\"title\":\"雨中驰行  ★\",\"button\":\"再挑战\",\"disabled\":false},{\"title\":\"追上烈风  ★\",\"button\":\"再挑战\",\"disabled\":false}]",
+      "evidence": "真实章节页"
+    },
+    {
+      "item": "竖屏402x776/未登录 冲上领奖台 真实入口开赛与地图/天气/难度/赛制匹配",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"course\":\"port\",\"climate\":\"clear\",\"difficulty\":1,\"LAPS\":1,\"cars\":6,\"carD\":[0,8,13,19,26,31],\"mode\":\"race\",\"cp\":null,\"pursuit\":null}",
+      "evidence": "真实章节按钮+探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 冲上领奖台 暂停冻结计时、继续、重开复位",
+      "ok": true,
+      "detail": "{\"step1\":\"race\",\"paused\":\"paused\",\"elapsedPaused\":0.591666666666667,\"stillPaused\":0.591666666666667,\"resumed\":\"race\",\"restarted\":{\"phase\":\"count\",\"elapsed\":0,\"id\":\"port-podium\"}}",
+      "evidence": "真实暂停/继续/重开按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 冲上领奖台 退出恢复赛前地图/天气/难度、清除章节标记",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\"},\"restored\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\",\"chapterRun\":null}}",
+      "evidence": "真实退出按钮+存储快照"
+    },
+    {
+      "item": "竖屏402x776/未登录 冲上领奖台 连续真实按键驾驶完成比赛并判定本局事件",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"elapsed\":22.45,\"rank\":1,\"outcome\":{\"stars\":1,\"time\":22.445805729764764},\"goalOk\":true,\"attempts\":1,\"stars\":1,\"linkDone\":false,\"drive\":{\"best\":0,\"impacts\":0,\"uses\":0,\"perfect\":0},\"finishCalls\":1,\"monotonic\":true,\"noOffRoad\":true,\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"firstSamples\":[{\"d\":10.8,\"x\":0.65,\"t\":1.01,\"impacts\":0},{\"d\":42.5,\"x\":0.57,\"t\":2.01,\"impacts\":0},{\"d\":88.8,\"x\":-1.03,\"t\":3.01,\"impacts\":0}],\"impactSamples\":[],\"samples\":22}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "竖屏402x776/未登录 连续弯道 真实入口开赛与地图/天气/难度/赛制匹配",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"course\":\"port\",\"climate\":\"clear\",\"difficulty\":1,\"LAPS\":1,\"cars\":6,\"carD\":[0,8,13,19,26,31],\"mode\":\"race\",\"cp\":null,\"pursuit\":null}",
+      "evidence": "真实章节按钮+探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 连续弯道 暂停冻结计时、继续、重开复位",
+      "ok": true,
+      "detail": "{\"step1\":\"race\",\"paused\":\"paused\",\"elapsedPaused\":0.591666666666667,\"stillPaused\":0.591666666666667,\"resumed\":\"race\",\"restarted\":{\"phase\":\"count\",\"elapsed\":0,\"id\":\"port-link\"}}",
+      "evidence": "真实暂停/继续/重开按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 连续弯道 退出恢复赛前地图/天气/难度、清除章节标记",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\"},\"restored\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\",\"chapterRun\":null}}",
+      "evidence": "真实退出按钮+存储快照"
+    },
+    {
+      "item": "竖屏402x776/未登录 连续弯道 连续真实按键驾驶完成比赛并判定本局事件",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"elapsed\":22.12,\"rank\":1,\"outcome\":{\"stars\":2,\"time\":22.12110615802165},\"goalOk\":true,\"attempts\":1,\"stars\":2,\"linkDone\":true,\"drive\":{\"best\":2,\"impacts\":1,\"uses\":0,\"perfect\":2},\"finishCalls\":2,\"monotonic\":true,\"noOffRoad\":true,\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"firstSamples\":[{\"d\":19,\"x\":0.44,\"t\":1.01,\"impacts\":0},{\"d\":32.4,\"x\":-0.91,\"t\":1.36,\"impacts\":1},{\"d\":60.2,\"x\":-1.83,\"t\":2.01,\"impacts\":1}],\"impactSamples\":[{\"d\":32.4,\"x\":-0.91,\"t\":1.36,\"impacts\":1}],\"samples\":23}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "竖屏402x776/未登录 最后车手 真实入口开赛与地图/天气/难度/赛制匹配",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"course\":\"port\",\"climate\":\"clear\",\"difficulty\":1,\"LAPS\":5,\"cars\":6,\"carD\":[0,8,13,19,26,31],\"mode\":\"elimination\",\"cp\":null,\"pursuit\":null}",
+      "evidence": "真实章节按钮+探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 最后车手 暂停冻结计时、继续、重开复位",
+      "ok": true,
+      "detail": "{\"step1\":\"race\",\"paused\":\"paused\",\"elapsedPaused\":0.591666666666667,\"stillPaused\":0.591666666666667,\"resumed\":\"race\",\"restarted\":{\"phase\":\"count\",\"elapsed\":0,\"id\":\"port-elimination\"}}",
+      "evidence": "真实暂停/继续/重开按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 最后车手 退出恢复赛前地图/天气/难度、清除章节标记",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\"},\"restored\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\",\"chapterRun\":null}}",
+      "evidence": "真实退出按钮+存储快照"
+    },
+    {
+      "item": "竖屏402x776/未登录 最后车手 连续真实按键驾驶完成比赛并判定本局事件",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"elapsed\":106.35,\"rank\":1,\"outcome\":{\"stars\":1,\"time\":106.34476411435445},\"goalOk\":true,\"attempts\":1,\"stars\":1,\"linkDone\":false,\"drive\":{\"best\":0,\"impacts\":0,\"uses\":0,\"perfect\":0},\"elimination\":{\"position\":1,\"reason\":\"win\",\"won\":true,\"time\":106.34476411435445,\"distance\":10140},\"finishCalls\":3,\"monotonic\":true,\"noOffRoad\":true,\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"firstSamples\":[{\"d\":10.8,\"x\":0.65,\"t\":1.01,\"impacts\":0},{\"d\":42.5,\"x\":0.57,\"t\":2.01,\"impacts\":0},{\"d\":88.8,\"x\":-1.03,\"t\":3.01,\"impacts\":0}],\"impactSamples\":[],\"samples\":106}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "竖屏402x776/未登录 争分夺秒 真实入口开赛与地图/天气/难度/赛制匹配",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"course\":\"bay\",\"climate\":\"clear\",\"difficulty\":1,\"LAPS\":1,\"cars\":1,\"carD\":[0],\"mode\":\"checkpoint\",\"cp\":{\"config\":{\"mode\":\"checkpoint\",\"course\":\"bay\",\"rule\":\"ordinary-current\",\"participants\":[0],\"distance\":1998},\"points\":[499.5,999,1498.5],\"remaining\":9,\"bonus\":7,\"next\":0,\"result\":null},\"pursuit\":null}",
+      "evidence": "真实章节按钮+探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 争分夺秒 暂停冻结计时、继续、重开复位",
+      "ok": true,
+      "detail": "{\"step1\":\"race\",\"paused\":\"paused\",\"elapsedPaused\":0.591666666666667,\"stillPaused\":0.591666666666667,\"resumed\":\"race\",\"restarted\":{\"phase\":\"count\",\"elapsed\":0,\"id\":\"bay-time\"}}",
+      "evidence": "真实暂停/继续/重开按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 争分夺秒 退出恢复赛前地图/天气/难度、清除章节标记",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\"},\"restored\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\",\"chapterRun\":null}}",
+      "evidence": "真实退出按钮+存储快照"
+    },
+    {
+      "item": "竖屏402x776/未登录 争分夺秒 连续真实按键驾驶完成比赛并判定本局事件",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"elapsed\":24.31,\"rank\":1,\"outcome\":{\"stars\":1,\"time\":24.3037171060425},\"goalOk\":true,\"attempts\":1,\"stars\":1,\"linkDone\":false,\"drive\":{\"best\":0,\"impacts\":1,\"uses\":0,\"perfect\":0},\"checkpoint\":{\"reason\":\"finished\",\"won\":true,\"time\":24.3037171060425,\"distance\":1998},\"finishCalls\":4,\"monotonic\":true,\"noOffRoad\":true,\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"firstSamples\":[{\"d\":10.8,\"x\":-0.02,\"t\":1.01,\"impacts\":0},{\"d\":42.5,\"x\":-0.08,\"t\":2.01,\"impacts\":0},{\"d\":95.8,\"x\":-0.03,\"t\":3.01,\"impacts\":0}],\"impactSamples\":[{\"d\":834.9,\"x\":-8.31,\"t\":11.39,\"impacts\":1}],\"samples\":25}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "竖屏402x776/未登录 雨中驰行 真实入口开赛与地图/天气/难度/赛制匹配",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"course\":\"bay\",\"climate\":\"rain\",\"difficulty\":1,\"LAPS\":1,\"cars\":6,\"carD\":[0,8,13,19,26,31],\"mode\":\"race\",\"cp\":null,\"pursuit\":null}",
+      "evidence": "真实章节按钮+探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 雨中驰行 暂停冻结计时、继续、重开复位",
+      "ok": true,
+      "detail": "{\"step1\":\"race\",\"paused\":\"paused\",\"elapsedPaused\":0.591666666666667,\"stillPaused\":0.591666666666667,\"resumed\":\"race\",\"restarted\":{\"phase\":\"count\",\"elapsed\":0,\"id\":\"bay-clean\"}}",
+      "evidence": "真实暂停/继续/重开按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 雨中驰行 退出恢复赛前地图/天气/难度、清除章节标记",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\"},\"restored\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\",\"chapterRun\":null}}",
+      "evidence": "真实退出按钮+存储快照"
+    },
+    {
+      "item": "竖屏402x776/未登录 雨中驰行 连续真实按键驾驶完成比赛并判定本局事件",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"elapsed\":23.33,\"rank\":1,\"outcome\":{\"stars\":1,\"time\":23.332445680885176},\"goalOk\":true,\"attempts\":1,\"stars\":1,\"linkDone\":false,\"drive\":{\"best\":0,\"impacts\":0,\"uses\":0,\"perfect\":0},\"finishCalls\":5,\"monotonic\":true,\"noOffRoad\":true,\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"firstSamples\":[{\"d\":10.8,\"x\":0.41,\"t\":1.01,\"impacts\":0},{\"d\":42.5,\"x\":0.36,\"t\":2.01,\"impacts\":0},{\"d\":95.8,\"x\":0.37,\"t\":3.01,\"impacts\":0}],\"impactSamples\":[],\"samples\":23}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "竖屏402x776/未登录 追上烈风 真实入口开赛与地图/天气/难度/赛制匹配",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"course\":\"bay\",\"climate\":\"clear\",\"difficulty\":0,\"LAPS\":1,\"cars\":2,\"carD\":[0,25],\"mode\":\"pursuit\",\"cp\":null,\"pursuit\":{\"config\":{\"mode\":\"pursuit\",\"course\":\"bay\",\"rule\":\"ordinary-current\",\"participants\":[0,1],\"distance\":1998},\"result\":null}}",
+      "evidence": "真实章节按钮+探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 追上烈风 暂停冻结计时、继续、重开复位",
+      "ok": true,
+      "detail": "{\"step1\":\"race\",\"paused\":\"paused\",\"elapsedPaused\":0.591666666666667,\"stillPaused\":0.591666666666667,\"resumed\":\"race\",\"restarted\":{\"phase\":\"count\",\"elapsed\":0,\"id\":\"bay-pursuit\"}}",
+      "evidence": "真实暂停/继续/重开按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 追上烈风 退出恢复赛前地图/天气/难度、清除章节标记",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\"},\"restored\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\",\"chapterRun\":null}}",
+      "evidence": "真实退出按钮+存储快照"
+    },
+    {
+      "item": "竖屏402x776/未登录 追上烈风 连续真实按键驾驶完成比赛并判定本局事件",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"elapsed\":23.97,\"rank\":1,\"outcome\":{\"stars\":1,\"time\":23.96466302824849},\"goalOk\":true,\"attempts\":1,\"stars\":1,\"linkDone\":false,\"drive\":{\"best\":0,\"impacts\":0,\"uses\":0,\"perfect\":0},\"pursuit\":{\"reason\":\"won\",\"won\":true,\"time\":23.96466302824849,\"distance\":1998},\"finishCalls\":6,\"monotonic\":true,\"noOffRoad\":true,\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"firstSamples\":[{\"d\":10.8,\"x\":-0.01,\"t\":1.01,\"impacts\":0},{\"d\":42.5,\"x\":-0.02,\"t\":2.01,\"impacts\":0},{\"d\":95.8,\"x\":-0.03,\"t\":3.01,\"impacts\":0}],\"impactSamples\":[],\"samples\":23}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "竖屏402x776/未登录 六关流程无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "竖屏402x776/登录 前关通过后本章下一关解锁且跨章独立",
+      "ok": true,
+      "detail": "[{\"title\":\"冲上领奖台  ★\",\"button\":\"再挑战\",\"disabled\":false},{\"title\":\"连续弯道  ★\",\"button\":\"再挑战\",\"disabled\":false},{\"title\":\"最后车手  ★\",\"button\":\"再挑战\",\"disabled\":false},{\"title\":\"争分夺秒  ★\",\"button\":\"再挑战\",\"disabled\":false},{\"title\":\"雨中驰行  ★\",\"button\":\"再挑战\",\"disabled\":false},{\"title\":\"追上烈风  ★\",\"button\":\"再挑战\",\"disabled\":false}]",
+      "evidence": "真实章节页"
+    },
+    {
+      "item": "竖屏402x776/登录 冲上领奖台 真实入口开赛与地图/天气/难度/赛制匹配",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"course\":\"port\",\"climate\":\"clear\",\"difficulty\":1,\"LAPS\":1,\"cars\":6,\"carD\":[0,8,13,19,26,31],\"mode\":\"race\",\"cp\":null,\"pursuit\":null}",
+      "evidence": "真实章节按钮+探针"
+    },
+    {
+      "item": "竖屏402x776/登录 冲上领奖台 暂停冻结计时、继续、重开复位",
+      "ok": true,
+      "detail": "{\"step1\":\"race\",\"paused\":\"paused\",\"elapsedPaused\":0.591666666666667,\"stillPaused\":0.591666666666667,\"resumed\":\"race\",\"restarted\":{\"phase\":\"count\",\"elapsed\":0,\"id\":\"port-podium\"}}",
+      "evidence": "真实暂停/继续/重开按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 冲上领奖台 退出恢复赛前地图/天气/难度、清除章节标记",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\"},\"restored\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\",\"chapterRun\":null}}",
+      "evidence": "真实退出按钮+存储快照"
+    },
+    {
+      "item": "竖屏402x776/登录 冲上领奖台 连续真实按键驾驶完成比赛并判定本局事件",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"elapsed\":22.45,\"rank\":1,\"outcome\":{\"stars\":1,\"time\":22.445805729764764},\"goalOk\":true,\"attempts\":1,\"stars\":1,\"linkDone\":false,\"drive\":{\"best\":0,\"impacts\":0,\"uses\":0,\"perfect\":0},\"finishCalls\":1,\"monotonic\":true,\"noOffRoad\":true,\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"firstSamples\":[{\"d\":10.8,\"x\":0.65,\"t\":1.01,\"impacts\":0},{\"d\":42.5,\"x\":0.57,\"t\":2.01,\"impacts\":0},{\"d\":88.8,\"x\":-1.03,\"t\":3.01,\"impacts\":0}],\"impactSamples\":[],\"samples\":22}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "竖屏402x776/登录 连续弯道 真实入口开赛与地图/天气/难度/赛制匹配",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"course\":\"port\",\"climate\":\"clear\",\"difficulty\":1,\"LAPS\":1,\"cars\":6,\"carD\":[0,8,13,19,26,31],\"mode\":\"race\",\"cp\":null,\"pursuit\":null}",
+      "evidence": "真实章节按钮+探针"
+    },
+    {
+      "item": "竖屏402x776/登录 连续弯道 暂停冻结计时、继续、重开复位",
+      "ok": true,
+      "detail": "{\"step1\":\"race\",\"paused\":\"paused\",\"elapsedPaused\":0.591666666666667,\"stillPaused\":0.591666666666667,\"resumed\":\"race\",\"restarted\":{\"phase\":\"count\",\"elapsed\":0,\"id\":\"port-link\"}}",
+      "evidence": "真实暂停/继续/重开按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 连续弯道 退出恢复赛前地图/天气/难度、清除章节标记",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\"},\"restored\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\",\"chapterRun\":null}}",
+      "evidence": "真实退出按钮+存储快照"
+    },
+    {
+      "item": "竖屏402x776/登录 连续弯道 连续真实按键驾驶完成比赛并判定本局事件",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"elapsed\":22.12,\"rank\":1,\"outcome\":{\"stars\":2,\"time\":22.12110615802165},\"goalOk\":true,\"attempts\":1,\"stars\":2,\"linkDone\":true,\"drive\":{\"best\":2,\"impacts\":1,\"uses\":0,\"perfect\":2},\"finishCalls\":2,\"monotonic\":true,\"noOffRoad\":true,\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"firstSamples\":[{\"d\":19,\"x\":0.44,\"t\":1.01,\"impacts\":0},{\"d\":32.4,\"x\":-0.91,\"t\":1.36,\"impacts\":1},{\"d\":60.2,\"x\":-1.83,\"t\":2.01,\"impacts\":1}],\"impactSamples\":[{\"d\":32.4,\"x\":-0.91,\"t\":1.36,\"impacts\":1}],\"samples\":23}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "竖屏402x776/登录 最后车手 真实入口开赛与地图/天气/难度/赛制匹配",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"course\":\"port\",\"climate\":\"clear\",\"difficulty\":1,\"LAPS\":5,\"cars\":6,\"carD\":[0,8,13,19,26,31],\"mode\":\"elimination\",\"cp\":null,\"pursuit\":null}",
+      "evidence": "真实章节按钮+探针"
+    },
+    {
+      "item": "竖屏402x776/登录 最后车手 暂停冻结计时、继续、重开复位",
+      "ok": true,
+      "detail": "{\"step1\":\"race\",\"paused\":\"paused\",\"elapsedPaused\":0.591666666666667,\"stillPaused\":0.591666666666667,\"resumed\":\"race\",\"restarted\":{\"phase\":\"count\",\"elapsed\":0,\"id\":\"port-elimination\"}}",
+      "evidence": "真实暂停/继续/重开按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 最后车手 退出恢复赛前地图/天气/难度、清除章节标记",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\"},\"restored\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\",\"chapterRun\":null}}",
+      "evidence": "真实退出按钮+存储快照"
+    },
+    {
+      "item": "竖屏402x776/登录 最后车手 连续真实按键驾驶完成比赛并判定本局事件",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"elapsed\":106.35,\"rank\":1,\"outcome\":{\"stars\":1,\"time\":106.34476411435445},\"goalOk\":true,\"attempts\":1,\"stars\":1,\"linkDone\":false,\"drive\":{\"best\":0,\"impacts\":0,\"uses\":0,\"perfect\":0},\"elimination\":{\"position\":1,\"reason\":\"win\",\"won\":true,\"time\":106.34476411435445,\"distance\":10140},\"finishCalls\":3,\"monotonic\":true,\"noOffRoad\":true,\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"firstSamples\":[{\"d\":10.8,\"x\":0.65,\"t\":1.01,\"impacts\":0},{\"d\":42.5,\"x\":0.57,\"t\":2.01,\"impacts\":0},{\"d\":88.8,\"x\":-1.03,\"t\":3.01,\"impacts\":0}],\"impactSamples\":[],\"samples\":106}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "竖屏402x776/登录 争分夺秒 真实入口开赛与地图/天气/难度/赛制匹配",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"course\":\"bay\",\"climate\":\"clear\",\"difficulty\":1,\"LAPS\":1,\"cars\":1,\"carD\":[0],\"mode\":\"checkpoint\",\"cp\":{\"config\":{\"mode\":\"checkpoint\",\"course\":\"bay\",\"rule\":\"ordinary-current\",\"participants\":[0],\"distance\":1998},\"points\":[499.5,999,1498.5],\"remaining\":9,\"bonus\":7,\"next\":0,\"result\":null},\"pursuit\":null}",
+      "evidence": "真实章节按钮+探针"
+    },
+    {
+      "item": "竖屏402x776/登录 争分夺秒 暂停冻结计时、继续、重开复位",
+      "ok": true,
+      "detail": "{\"step1\":\"race\",\"paused\":\"paused\",\"elapsedPaused\":0.591666666666667,\"stillPaused\":0.591666666666667,\"resumed\":\"race\",\"restarted\":{\"phase\":\"count\",\"elapsed\":0,\"id\":\"bay-time\"}}",
+      "evidence": "真实暂停/继续/重开按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 争分夺秒 退出恢复赛前地图/天气/难度、清除章节标记",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\"},\"restored\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\",\"chapterRun\":null}}",
+      "evidence": "真实退出按钮+存储快照"
+    },
+    {
+      "item": "竖屏402x776/登录 争分夺秒 连续真实按键驾驶完成比赛并判定本局事件",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"elapsed\":24.31,\"rank\":1,\"outcome\":{\"stars\":1,\"time\":24.3037171060425},\"goalOk\":true,\"attempts\":1,\"stars\":1,\"linkDone\":false,\"drive\":{\"best\":0,\"impacts\":1,\"uses\":0,\"perfect\":0},\"checkpoint\":{\"reason\":\"finished\",\"won\":true,\"time\":24.3037171060425,\"distance\":1998},\"finishCalls\":4,\"monotonic\":true,\"noOffRoad\":true,\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"firstSamples\":[{\"d\":10.8,\"x\":-0.02,\"t\":1.01,\"impacts\":0},{\"d\":42.5,\"x\":-0.08,\"t\":2.01,\"impacts\":0},{\"d\":95.8,\"x\":-0.03,\"t\":3.01,\"impacts\":0}],\"impactSamples\":[{\"d\":834.9,\"x\":-8.31,\"t\":11.39,\"impacts\":1}],\"samples\":25}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "竖屏402x776/登录 雨中驰行 真实入口开赛与地图/天气/难度/赛制匹配",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"course\":\"bay\",\"climate\":\"rain\",\"difficulty\":1,\"LAPS\":1,\"cars\":6,\"carD\":[0,8,13,19,26,31],\"mode\":\"race\",\"cp\":null,\"pursuit\":null}",
+      "evidence": "真实章节按钮+探针"
+    },
+    {
+      "item": "竖屏402x776/登录 雨中驰行 暂停冻结计时、继续、重开复位",
+      "ok": true,
+      "detail": "{\"step1\":\"race\",\"paused\":\"paused\",\"elapsedPaused\":0.591666666666667,\"stillPaused\":0.591666666666667,\"resumed\":\"race\",\"restarted\":{\"phase\":\"count\",\"elapsed\":0,\"id\":\"bay-clean\"}}",
+      "evidence": "真实暂停/继续/重开按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 雨中驰行 退出恢复赛前地图/天气/难度、清除章节标记",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\"},\"restored\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\",\"chapterRun\":null}}",
+      "evidence": "真实退出按钮+存储快照"
+    },
+    {
+      "item": "竖屏402x776/登录 雨中驰行 连续真实按键驾驶完成比赛并判定本局事件",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"elapsed\":23.33,\"rank\":1,\"outcome\":{\"stars\":1,\"time\":23.332445680885176},\"goalOk\":true,\"attempts\":1,\"stars\":1,\"linkDone\":false,\"drive\":{\"best\":0,\"impacts\":0,\"uses\":0,\"perfect\":0},\"finishCalls\":5,\"monotonic\":true,\"noOffRoad\":true,\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"firstSamples\":[{\"d\":10.8,\"x\":0.41,\"t\":1.01,\"impacts\":0},{\"d\":42.5,\"x\":0.36,\"t\":2.01,\"impacts\":0},{\"d\":95.8,\"x\":0.37,\"t\":3.01,\"impacts\":0}],\"impactSamples\":[],\"samples\":23}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "竖屏402x776/登录 追上烈风 真实入口开赛与地图/天气/难度/赛制匹配",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"course\":\"bay\",\"climate\":\"clear\",\"difficulty\":0,\"LAPS\":1,\"cars\":2,\"carD\":[0,25],\"mode\":\"pursuit\",\"cp\":null,\"pursuit\":{\"config\":{\"mode\":\"pursuit\",\"course\":\"bay\",\"rule\":\"ordinary-current\",\"participants\":[0,1],\"distance\":1998},\"result\":null}}",
+      "evidence": "真实章节按钮+探针"
+    },
+    {
+      "item": "竖屏402x776/登录 追上烈风 暂停冻结计时、继续、重开复位",
+      "ok": true,
+      "detail": "{\"step1\":\"race\",\"paused\":\"paused\",\"elapsedPaused\":0.591666666666667,\"stillPaused\":0.591666666666667,\"resumed\":\"race\",\"restarted\":{\"phase\":\"count\",\"elapsed\":0,\"id\":\"bay-pursuit\"}}",
+      "evidence": "真实暂停/继续/重开按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 追上烈风 退出恢复赛前地图/天气/难度、清除章节标记",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\"},\"restored\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\",\"chapterRun\":null}}",
+      "evidence": "真实退出按钮+存储快照"
+    },
+    {
+      "item": "竖屏402x776/登录 追上烈风 连续真实按键驾驶完成比赛并判定本局事件",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"elapsed\":23.97,\"rank\":1,\"outcome\":{\"stars\":1,\"time\":23.96466302824849},\"goalOk\":true,\"attempts\":1,\"stars\":1,\"linkDone\":false,\"drive\":{\"best\":0,\"impacts\":0,\"uses\":0,\"perfect\":0},\"pursuit\":{\"reason\":\"won\",\"won\":true,\"time\":23.96466302824849,\"distance\":1998},\"finishCalls\":6,\"monotonic\":true,\"noOffRoad\":true,\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"firstSamples\":[{\"d\":10.8,\"x\":-0.01,\"t\":1.01,\"impacts\":0},{\"d\":42.5,\"x\":-0.02,\"t\":2.01,\"impacts\":0},{\"d\":95.8,\"x\":-0.03,\"t\":3.01,\"impacts\":0}],\"impactSamples\":[],\"samples\":23}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "竖屏402x776/登录 六关流程无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "横屏776x402/未登录 前关通过后本章下一关解锁且跨章独立",
+      "ok": true,
+      "detail": "[{\"title\":\"冲上领奖台  ★\",\"button\":\"再挑战\",\"disabled\":false},{\"title\":\"连续弯道  ★\",\"button\":\"再挑战\",\"disabled\":false},{\"title\":\"最后车手  ★\",\"button\":\"再挑战\",\"disabled\":false},{\"title\":\"争分夺秒  ★\",\"button\":\"再挑战\",\"disabled\":false},{\"title\":\"雨中驰行  ★\",\"button\":\"再挑战\",\"disabled\":false},{\"title\":\"追上烈风  ★\",\"button\":\"再挑战\",\"disabled\":false}]",
+      "evidence": "真实章节页"
+    },
+    {
+      "item": "横屏776x402/未登录 冲上领奖台 真实入口开赛与地图/天气/难度/赛制匹配",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"course\":\"port\",\"climate\":\"clear\",\"difficulty\":1,\"LAPS\":1,\"cars\":6,\"carD\":[0,8,13,19,26,31],\"mode\":\"race\",\"cp\":null,\"pursuit\":null}",
+      "evidence": "真实章节按钮+探针"
+    },
+    {
+      "item": "横屏776x402/未登录 冲上领奖台 暂停冻结计时、继续、重开复位",
+      "ok": true,
+      "detail": "{\"step1\":\"race\",\"paused\":\"paused\",\"elapsedPaused\":0.591666666666667,\"stillPaused\":0.591666666666667,\"resumed\":\"race\",\"restarted\":{\"phase\":\"count\",\"elapsed\":0,\"id\":\"port-podium\"}}",
+      "evidence": "真实暂停/继续/重开按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 冲上领奖台 退出恢复赛前地图/天气/难度、清除章节标记",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\"},\"restored\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\",\"chapterRun\":null}}",
+      "evidence": "真实退出按钮+存储快照"
+    },
+    {
+      "item": "横屏776x402/未登录 冲上领奖台 连续真实按键驾驶完成比赛并判定本局事件",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"elapsed\":22.45,\"rank\":1,\"outcome\":{\"stars\":1,\"time\":22.445805729764764},\"goalOk\":true,\"attempts\":1,\"stars\":1,\"linkDone\":false,\"drive\":{\"best\":0,\"impacts\":0,\"uses\":0,\"perfect\":0},\"finishCalls\":1,\"monotonic\":true,\"noOffRoad\":true,\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"firstSamples\":[{\"d\":10.8,\"x\":0.65,\"t\":1.01,\"impacts\":0},{\"d\":42.5,\"x\":0.57,\"t\":2.01,\"impacts\":0},{\"d\":88.8,\"x\":-1.03,\"t\":3.01,\"impacts\":0}],\"impactSamples\":[],\"samples\":22}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "横屏776x402/未登录 连续弯道 真实入口开赛与地图/天气/难度/赛制匹配",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"course\":\"port\",\"climate\":\"clear\",\"difficulty\":1,\"LAPS\":1,\"cars\":6,\"carD\":[0,8,13,19,26,31],\"mode\":\"race\",\"cp\":null,\"pursuit\":null}",
+      "evidence": "真实章节按钮+探针"
+    },
+    {
+      "item": "横屏776x402/未登录 连续弯道 暂停冻结计时、继续、重开复位",
+      "ok": true,
+      "detail": "{\"step1\":\"race\",\"paused\":\"paused\",\"elapsedPaused\":0.591666666666667,\"stillPaused\":0.591666666666667,\"resumed\":\"race\",\"restarted\":{\"phase\":\"count\",\"elapsed\":0,\"id\":\"port-link\"}}",
+      "evidence": "真实暂停/继续/重开按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 连续弯道 退出恢复赛前地图/天气/难度、清除章节标记",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\"},\"restored\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\",\"chapterRun\":null}}",
+      "evidence": "真实退出按钮+存储快照"
+    },
+    {
+      "item": "横屏776x402/未登录 连续弯道 连续真实按键驾驶完成比赛并判定本局事件",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"elapsed\":22.12,\"rank\":1,\"outcome\":{\"stars\":2,\"time\":22.12110615802165},\"goalOk\":true,\"attempts\":1,\"stars\":2,\"linkDone\":true,\"drive\":{\"best\":2,\"impacts\":1,\"uses\":0,\"perfect\":2},\"finishCalls\":2,\"monotonic\":true,\"noOffRoad\":true,\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"firstSamples\":[{\"d\":19,\"x\":0.44,\"t\":1.01,\"impacts\":0},{\"d\":32.4,\"x\":-0.91,\"t\":1.36,\"impacts\":1},{\"d\":60.2,\"x\":-1.83,\"t\":2.01,\"impacts\":1}],\"impactSamples\":[{\"d\":32.4,\"x\":-0.91,\"t\":1.36,\"impacts\":1}],\"samples\":23}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "横屏776x402/未登录 最后车手 真实入口开赛与地图/天气/难度/赛制匹配",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"course\":\"port\",\"climate\":\"clear\",\"difficulty\":1,\"LAPS\":5,\"cars\":6,\"carD\":[0,8,13,19,26,31],\"mode\":\"elimination\",\"cp\":null,\"pursuit\":null}",
+      "evidence": "真实章节按钮+探针"
+    },
+    {
+      "item": "横屏776x402/未登录 最后车手 暂停冻结计时、继续、重开复位",
+      "ok": true,
+      "detail": "{\"step1\":\"race\",\"paused\":\"paused\",\"elapsedPaused\":0.591666666666667,\"stillPaused\":0.591666666666667,\"resumed\":\"race\",\"restarted\":{\"phase\":\"count\",\"elapsed\":0,\"id\":\"port-elimination\"}}",
+      "evidence": "真实暂停/继续/重开按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 最后车手 退出恢复赛前地图/天气/难度、清除章节标记",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\"},\"restored\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\",\"chapterRun\":null}}",
+      "evidence": "真实退出按钮+存储快照"
+    },
+    {
+      "item": "横屏776x402/未登录 最后车手 连续真实按键驾驶完成比赛并判定本局事件",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"elapsed\":106.35,\"rank\":1,\"outcome\":{\"stars\":1,\"time\":106.34476411435445},\"goalOk\":true,\"attempts\":1,\"stars\":1,\"linkDone\":false,\"drive\":{\"best\":0,\"impacts\":0,\"uses\":0,\"perfect\":0},\"elimination\":{\"position\":1,\"reason\":\"win\",\"won\":true,\"time\":106.34476411435445,\"distance\":10140},\"finishCalls\":3,\"monotonic\":true,\"noOffRoad\":true,\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"firstSamples\":[{\"d\":10.8,\"x\":0.65,\"t\":1.01,\"impacts\":0},{\"d\":42.5,\"x\":0.57,\"t\":2.01,\"impacts\":0},{\"d\":88.8,\"x\":-1.03,\"t\":3.01,\"impacts\":0}],\"impactSamples\":[],\"samples\":106}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "横屏776x402/未登录 争分夺秒 真实入口开赛与地图/天气/难度/赛制匹配",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"course\":\"bay\",\"climate\":\"clear\",\"difficulty\":1,\"LAPS\":1,\"cars\":1,\"carD\":[0],\"mode\":\"checkpoint\",\"cp\":{\"config\":{\"mode\":\"checkpoint\",\"course\":\"bay\",\"rule\":\"ordinary-current\",\"participants\":[0],\"distance\":1998},\"points\":[499.5,999,1498.5],\"remaining\":9,\"bonus\":7,\"next\":0,\"result\":null},\"pursuit\":null}",
+      "evidence": "真实章节按钮+探针"
+    },
+    {
+      "item": "横屏776x402/未登录 争分夺秒 暂停冻结计时、继续、重开复位",
+      "ok": true,
+      "detail": "{\"step1\":\"race\",\"paused\":\"paused\",\"elapsedPaused\":0.591666666666667,\"stillPaused\":0.591666666666667,\"resumed\":\"race\",\"restarted\":{\"phase\":\"count\",\"elapsed\":0,\"id\":\"bay-time\"}}",
+      "evidence": "真实暂停/继续/重开按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 争分夺秒 退出恢复赛前地图/天气/难度、清除章节标记",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\"},\"restored\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\",\"chapterRun\":null}}",
+      "evidence": "真实退出按钮+存储快照"
+    },
+    {
+      "item": "横屏776x402/未登录 争分夺秒 连续真实按键驾驶完成比赛并判定本局事件",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"elapsed\":24.31,\"rank\":1,\"outcome\":{\"stars\":1,\"time\":24.3037171060425},\"goalOk\":true,\"attempts\":1,\"stars\":1,\"linkDone\":false,\"drive\":{\"best\":0,\"impacts\":1,\"uses\":0,\"perfect\":0},\"checkpoint\":{\"reason\":\"finished\",\"won\":true,\"time\":24.3037171060425,\"distance\":1998},\"finishCalls\":4,\"monotonic\":true,\"noOffRoad\":true,\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"firstSamples\":[{\"d\":10.8,\"x\":-0.02,\"t\":1.01,\"impacts\":0},{\"d\":42.5,\"x\":-0.08,\"t\":2.01,\"impacts\":0},{\"d\":95.8,\"x\":-0.03,\"t\":3.01,\"impacts\":0}],\"impactSamples\":[{\"d\":834.9,\"x\":-8.31,\"t\":11.39,\"impacts\":1}],\"samples\":25}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "横屏776x402/未登录 雨中驰行 真实入口开赛与地图/天气/难度/赛制匹配",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"course\":\"bay\",\"climate\":\"rain\",\"difficulty\":1,\"LAPS\":1,\"cars\":6,\"carD\":[0,8,13,19,26,31],\"mode\":\"race\",\"cp\":null,\"pursuit\":null}",
+      "evidence": "真实章节按钮+探针"
+    },
+    {
+      "item": "横屏776x402/未登录 雨中驰行 暂停冻结计时、继续、重开复位",
+      "ok": true,
+      "detail": "{\"step1\":\"race\",\"paused\":\"paused\",\"elapsedPaused\":0.591666666666667,\"stillPaused\":0.591666666666667,\"resumed\":\"race\",\"restarted\":{\"phase\":\"count\",\"elapsed\":0,\"id\":\"bay-clean\"}}",
+      "evidence": "真实暂停/继续/重开按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 雨中驰行 退出恢复赛前地图/天气/难度、清除章节标记",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\"},\"restored\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\",\"chapterRun\":null}}",
+      "evidence": "真实退出按钮+存储快照"
+    },
+    {
+      "item": "横屏776x402/未登录 雨中驰行 连续真实按键驾驶完成比赛并判定本局事件",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"elapsed\":23.33,\"rank\":1,\"outcome\":{\"stars\":1,\"time\":23.332445680885176},\"goalOk\":true,\"attempts\":1,\"stars\":1,\"linkDone\":false,\"drive\":{\"best\":0,\"impacts\":0,\"uses\":0,\"perfect\":0},\"finishCalls\":5,\"monotonic\":true,\"noOffRoad\":true,\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"firstSamples\":[{\"d\":10.8,\"x\":0.41,\"t\":1.01,\"impacts\":0},{\"d\":42.5,\"x\":0.36,\"t\":2.01,\"impacts\":0},{\"d\":95.8,\"x\":0.37,\"t\":3.01,\"impacts\":0}],\"impactSamples\":[],\"samples\":23}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "横屏776x402/未登录 追上烈风 真实入口开赛与地图/天气/难度/赛制匹配",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"course\":\"bay\",\"climate\":\"clear\",\"difficulty\":0,\"LAPS\":1,\"cars\":2,\"carD\":[0,25],\"mode\":\"pursuit\",\"cp\":null,\"pursuit\":{\"config\":{\"mode\":\"pursuit\",\"course\":\"bay\",\"rule\":\"ordinary-current\",\"participants\":[0,1],\"distance\":1998},\"result\":null}}",
+      "evidence": "真实章节按钮+探针"
+    },
+    {
+      "item": "横屏776x402/未登录 追上烈风 暂停冻结计时、继续、重开复位",
+      "ok": true,
+      "detail": "{\"step1\":\"race\",\"paused\":\"paused\",\"elapsedPaused\":0.591666666666667,\"stillPaused\":0.591666666666667,\"resumed\":\"race\",\"restarted\":{\"phase\":\"count\",\"elapsed\":0,\"id\":\"bay-pursuit\"}}",
+      "evidence": "真实暂停/继续/重开按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 追上烈风 退出恢复赛前地图/天气/难度、清除章节标记",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\"},\"restored\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\",\"chapterRun\":null}}",
+      "evidence": "真实退出按钮+存储快照"
+    },
+    {
+      "item": "横屏776x402/未登录 追上烈风 连续真实按键驾驶完成比赛并判定本局事件",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"elapsed\":23.97,\"rank\":1,\"outcome\":{\"stars\":1,\"time\":23.96466302824849},\"goalOk\":true,\"attempts\":1,\"stars\":1,\"linkDone\":false,\"drive\":{\"best\":0,\"impacts\":0,\"uses\":0,\"perfect\":0},\"pursuit\":{\"reason\":\"won\",\"won\":true,\"time\":23.96466302824849,\"distance\":1998},\"finishCalls\":6,\"monotonic\":true,\"noOffRoad\":true,\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"firstSamples\":[{\"d\":10.8,\"x\":-0.01,\"t\":1.01,\"impacts\":0},{\"d\":42.5,\"x\":-0.02,\"t\":2.01,\"impacts\":0},{\"d\":95.8,\"x\":-0.03,\"t\":3.01,\"impacts\":0}],\"impactSamples\":[],\"samples\":23}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "横屏776x402/未登录 六关流程无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "横屏776x402/登录 前关通过后本章下一关解锁且跨章独立",
+      "ok": true,
+      "detail": "[{\"title\":\"冲上领奖台  ★\",\"button\":\"再挑战\",\"disabled\":false},{\"title\":\"连续弯道  ★\",\"button\":\"再挑战\",\"disabled\":false},{\"title\":\"最后车手  ★\",\"button\":\"再挑战\",\"disabled\":false},{\"title\":\"争分夺秒  ★\",\"button\":\"再挑战\",\"disabled\":false},{\"title\":\"雨中驰行  ★\",\"button\":\"再挑战\",\"disabled\":false},{\"title\":\"追上烈风  ★\",\"button\":\"再挑战\",\"disabled\":false}]",
+      "evidence": "真实章节页"
+    },
+    {
+      "item": "横屏776x402/登录 冲上领奖台 真实入口开赛与地图/天气/难度/赛制匹配",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"course\":\"port\",\"climate\":\"clear\",\"difficulty\":1,\"LAPS\":1,\"cars\":6,\"carD\":[0,8,13,19,26,31],\"mode\":\"race\",\"cp\":null,\"pursuit\":null}",
+      "evidence": "真实章节按钮+探针"
+    },
+    {
+      "item": "横屏776x402/登录 冲上领奖台 暂停冻结计时、继续、重开复位",
+      "ok": true,
+      "detail": "{\"step1\":\"race\",\"paused\":\"paused\",\"elapsedPaused\":0.591666666666667,\"stillPaused\":0.591666666666667,\"resumed\":\"race\",\"restarted\":{\"phase\":\"count\",\"elapsed\":0,\"id\":\"port-podium\"}}",
+      "evidence": "真实暂停/继续/重开按钮"
+    },
+    {
+      "item": "横屏776x402/登录 冲上领奖台 退出恢复赛前地图/天气/难度、清除章节标记",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\"},\"restored\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\",\"chapterRun\":null}}",
+      "evidence": "真实退出按钮+存储快照"
+    },
+    {
+      "item": "横屏776x402/登录 冲上领奖台 连续真实按键驾驶完成比赛并判定本局事件",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"elapsed\":22.45,\"rank\":1,\"outcome\":{\"stars\":1,\"time\":22.445805729764764},\"goalOk\":true,\"attempts\":1,\"stars\":1,\"linkDone\":false,\"drive\":{\"best\":0,\"impacts\":0,\"uses\":0,\"perfect\":0},\"finishCalls\":1,\"monotonic\":true,\"noOffRoad\":true,\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"firstSamples\":[{\"d\":10.8,\"x\":0.65,\"t\":1.01,\"impacts\":0},{\"d\":42.5,\"x\":0.57,\"t\":2.01,\"impacts\":0},{\"d\":88.8,\"x\":-1.03,\"t\":3.01,\"impacts\":0}],\"impactSamples\":[],\"samples\":22}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "横屏776x402/登录 连续弯道 真实入口开赛与地图/天气/难度/赛制匹配",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"course\":\"port\",\"climate\":\"clear\",\"difficulty\":1,\"LAPS\":1,\"cars\":6,\"carD\":[0,8,13,19,26,31],\"mode\":\"race\",\"cp\":null,\"pursuit\":null}",
+      "evidence": "真实章节按钮+探针"
+    },
+    {
+      "item": "横屏776x402/登录 连续弯道 暂停冻结计时、继续、重开复位",
+      "ok": true,
+      "detail": "{\"step1\":\"race\",\"paused\":\"paused\",\"elapsedPaused\":0.591666666666667,\"stillPaused\":0.591666666666667,\"resumed\":\"race\",\"restarted\":{\"phase\":\"count\",\"elapsed\":0,\"id\":\"port-link\"}}",
+      "evidence": "真实暂停/继续/重开按钮"
+    },
+    {
+      "item": "横屏776x402/登录 连续弯道 退出恢复赛前地图/天气/难度、清除章节标记",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\"},\"restored\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\",\"chapterRun\":null}}",
+      "evidence": "真实退出按钮+存储快照"
+    },
+    {
+      "item": "横屏776x402/登录 连续弯道 连续真实按键驾驶完成比赛并判定本局事件",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"elapsed\":22.12,\"rank\":1,\"outcome\":{\"stars\":2,\"time\":22.12110615802165},\"goalOk\":true,\"attempts\":1,\"stars\":2,\"linkDone\":true,\"drive\":{\"best\":2,\"impacts\":1,\"uses\":0,\"perfect\":2},\"finishCalls\":2,\"monotonic\":true,\"noOffRoad\":true,\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"firstSamples\":[{\"d\":19,\"x\":0.44,\"t\":1.01,\"impacts\":0},{\"d\":32.4,\"x\":-0.91,\"t\":1.36,\"impacts\":1},{\"d\":60.2,\"x\":-1.83,\"t\":2.01,\"impacts\":1}],\"impactSamples\":[{\"d\":32.4,\"x\":-0.91,\"t\":1.36,\"impacts\":1}],\"samples\":23}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "横屏776x402/登录 最后车手 真实入口开赛与地图/天气/难度/赛制匹配",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"course\":\"port\",\"climate\":\"clear\",\"difficulty\":1,\"LAPS\":5,\"cars\":6,\"carD\":[0,8,13,19,26,31],\"mode\":\"elimination\",\"cp\":null,\"pursuit\":null}",
+      "evidence": "真实章节按钮+探针"
+    },
+    {
+      "item": "横屏776x402/登录 最后车手 暂停冻结计时、继续、重开复位",
+      "ok": true,
+      "detail": "{\"step1\":\"race\",\"paused\":\"paused\",\"elapsedPaused\":0.591666666666667,\"stillPaused\":0.591666666666667,\"resumed\":\"race\",\"restarted\":{\"phase\":\"count\",\"elapsed\":0,\"id\":\"port-elimination\"}}",
+      "evidence": "真实暂停/继续/重开按钮"
+    },
+    {
+      "item": "横屏776x402/登录 最后车手 退出恢复赛前地图/天气/难度、清除章节标记",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\"},\"restored\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\",\"chapterRun\":null}}",
+      "evidence": "真实退出按钮+存储快照"
+    },
+    {
+      "item": "横屏776x402/登录 最后车手 连续真实按键驾驶完成比赛并判定本局事件",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"elapsed\":106.35,\"rank\":1,\"outcome\":{\"stars\":1,\"time\":106.34476411435445},\"goalOk\":true,\"attempts\":1,\"stars\":1,\"linkDone\":false,\"drive\":{\"best\":0,\"impacts\":0,\"uses\":0,\"perfect\":0},\"elimination\":{\"position\":1,\"reason\":\"win\",\"won\":true,\"time\":106.34476411435445,\"distance\":10140},\"finishCalls\":3,\"monotonic\":true,\"noOffRoad\":true,\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"firstSamples\":[{\"d\":10.8,\"x\":0.65,\"t\":1.01,\"impacts\":0},{\"d\":42.5,\"x\":0.57,\"t\":2.01,\"impacts\":0},{\"d\":88.8,\"x\":-1.03,\"t\":3.01,\"impacts\":0}],\"impactSamples\":[],\"samples\":106}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "横屏776x402/登录 争分夺秒 真实入口开赛与地图/天气/难度/赛制匹配",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"course\":\"bay\",\"climate\":\"clear\",\"difficulty\":1,\"LAPS\":1,\"cars\":1,\"carD\":[0],\"mode\":\"checkpoint\",\"cp\":{\"config\":{\"mode\":\"checkpoint\",\"course\":\"bay\",\"rule\":\"ordinary-current\",\"participants\":[0],\"distance\":1998},\"points\":[499.5,999,1498.5],\"remaining\":9,\"bonus\":7,\"next\":0,\"result\":null},\"pursuit\":null}",
+      "evidence": "真实章节按钮+探针"
+    },
+    {
+      "item": "横屏776x402/登录 争分夺秒 暂停冻结计时、继续、重开复位",
+      "ok": true,
+      "detail": "{\"step1\":\"race\",\"paused\":\"paused\",\"elapsedPaused\":0.591666666666667,\"stillPaused\":0.591666666666667,\"resumed\":\"race\",\"restarted\":{\"phase\":\"count\",\"elapsed\":0,\"id\":\"bay-time\"}}",
+      "evidence": "真实暂停/继续/重开按钮"
+    },
+    {
+      "item": "横屏776x402/登录 争分夺秒 退出恢复赛前地图/天气/难度、清除章节标记",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\"},\"restored\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\",\"chapterRun\":null}}",
+      "evidence": "真实退出按钮+存储快照"
+    },
+    {
+      "item": "横屏776x402/登录 争分夺秒 连续真实按键驾驶完成比赛并判定本局事件",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"elapsed\":24.31,\"rank\":1,\"outcome\":{\"stars\":1,\"time\":24.3037171060425},\"goalOk\":true,\"attempts\":1,\"stars\":1,\"linkDone\":false,\"drive\":{\"best\":0,\"impacts\":1,\"uses\":0,\"perfect\":0},\"checkpoint\":{\"reason\":\"finished\",\"won\":true,\"time\":24.3037171060425,\"distance\":1998},\"finishCalls\":4,\"monotonic\":true,\"noOffRoad\":true,\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"firstSamples\":[{\"d\":10.8,\"x\":-0.02,\"t\":1.01,\"impacts\":0},{\"d\":42.5,\"x\":-0.08,\"t\":2.01,\"impacts\":0},{\"d\":95.8,\"x\":-0.03,\"t\":3.01,\"impacts\":0}],\"impactSamples\":[{\"d\":834.9,\"x\":-8.31,\"t\":11.39,\"impacts\":1}],\"samples\":25}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "横屏776x402/登录 雨中驰行 真实入口开赛与地图/天气/难度/赛制匹配",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"course\":\"bay\",\"climate\":\"rain\",\"difficulty\":1,\"LAPS\":1,\"cars\":6,\"carD\":[0,8,13,19,26,31],\"mode\":\"race\",\"cp\":null,\"pursuit\":null}",
+      "evidence": "真实章节按钮+探针"
+    },
+    {
+      "item": "横屏776x402/登录 雨中驰行 暂停冻结计时、继续、重开复位",
+      "ok": true,
+      "detail": "{\"step1\":\"race\",\"paused\":\"paused\",\"elapsedPaused\":0.591666666666667,\"stillPaused\":0.591666666666667,\"resumed\":\"race\",\"restarted\":{\"phase\":\"count\",\"elapsed\":0,\"id\":\"bay-clean\"}}",
+      "evidence": "真实暂停/继续/重开按钮"
+    },
+    {
+      "item": "横屏776x402/登录 雨中驰行 退出恢复赛前地图/天气/难度、清除章节标记",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\"},\"restored\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\",\"chapterRun\":null}}",
+      "evidence": "真实退出按钮+存储快照"
+    },
+    {
+      "item": "横屏776x402/登录 雨中驰行 连续真实按键驾驶完成比赛并判定本局事件",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"elapsed\":23.33,\"rank\":1,\"outcome\":{\"stars\":1,\"time\":23.332445680885176},\"goalOk\":true,\"attempts\":1,\"stars\":1,\"linkDone\":false,\"drive\":{\"best\":0,\"impacts\":0,\"uses\":0,\"perfect\":0},\"finishCalls\":5,\"monotonic\":true,\"noOffRoad\":true,\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"firstSamples\":[{\"d\":10.8,\"x\":0.41,\"t\":1.01,\"impacts\":0},{\"d\":42.5,\"x\":0.36,\"t\":2.01,\"impacts\":0},{\"d\":95.8,\"x\":0.37,\"t\":3.01,\"impacts\":0}],\"impactSamples\":[],\"samples\":23}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "横屏776x402/登录 追上烈风 真实入口开赛与地图/天气/难度/赛制匹配",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"course\":\"bay\",\"climate\":\"clear\",\"difficulty\":0,\"LAPS\":1,\"cars\":2,\"carD\":[0,25],\"mode\":\"pursuit\",\"cp\":null,\"pursuit\":{\"config\":{\"mode\":\"pursuit\",\"course\":\"bay\",\"rule\":\"ordinary-current\",\"participants\":[0,1],\"distance\":1998},\"result\":null}}",
+      "evidence": "真实章节按钮+探针"
+    },
+    {
+      "item": "横屏776x402/登录 追上烈风 暂停冻结计时、继续、重开复位",
+      "ok": true,
+      "detail": "{\"step1\":\"race\",\"paused\":\"paused\",\"elapsedPaused\":0.591666666666667,\"stillPaused\":0.591666666666667,\"resumed\":\"race\",\"restarted\":{\"phase\":\"count\",\"elapsed\":0,\"id\":\"bay-pursuit\"}}",
+      "evidence": "真实暂停/继续/重开按钮"
+    },
+    {
+      "item": "横屏776x402/登录 追上烈风 退出恢复赛前地图/天气/难度、清除章节标记",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\"},\"restored\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\",\"chapterRun\":null}}",
+      "evidence": "真实退出按钮+存储快照"
+    },
+    {
+      "item": "横屏776x402/登录 追上烈风 连续真实按键驾驶完成比赛并判定本局事件",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"elapsed\":23.97,\"rank\":1,\"outcome\":{\"stars\":1,\"time\":23.96466302824849},\"goalOk\":true,\"attempts\":1,\"stars\":1,\"linkDone\":false,\"drive\":{\"best\":0,\"impacts\":0,\"uses\":0,\"perfect\":0},\"pursuit\":{\"reason\":\"won\",\"won\":true,\"time\":23.96466302824849,\"distance\":1998},\"finishCalls\":6,\"monotonic\":true,\"noOffRoad\":true,\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"firstSamples\":[{\"d\":10.8,\"x\":-0.01,\"t\":1.01,\"impacts\":0},{\"d\":42.5,\"x\":-0.02,\"t\":2.01,\"impacts\":0},{\"d\":95.8,\"x\":-0.03,\"t\":3.01,\"impacts\":0}],\"impactSamples\":[],\"samples\":23}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "横屏776x402/登录 六关流程无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "PC1280x800/未登录 前关通过后本章下一关解锁且跨章独立",
+      "ok": true,
+      "detail": "[{\"title\":\"冲上领奖台  ★\",\"button\":\"再挑战\",\"disabled\":false},{\"title\":\"连续弯道  ★\",\"button\":\"再挑战\",\"disabled\":false},{\"title\":\"最后车手  ★\",\"button\":\"再挑战\",\"disabled\":false},{\"title\":\"争分夺秒  ★\",\"button\":\"再挑战\",\"disabled\":false},{\"title\":\"雨中驰行  ★\",\"button\":\"再挑战\",\"disabled\":false},{\"title\":\"追上烈风  ★\",\"button\":\"再挑战\",\"disabled\":false}]",
+      "evidence": "真实章节页"
+    },
+    {
+      "item": "PC1280x800/未登录 冲上领奖台 真实入口开赛与地图/天气/难度/赛制匹配",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"course\":\"port\",\"climate\":\"clear\",\"difficulty\":1,\"LAPS\":1,\"cars\":6,\"carD\":[0,8,13,19,26,31],\"mode\":\"race\",\"cp\":null,\"pursuit\":null}",
+      "evidence": "真实章节按钮+探针"
+    },
+    {
+      "item": "PC1280x800/未登录 冲上领奖台 暂停冻结计时、继续、重开复位",
+      "ok": true,
+      "detail": "{\"step1\":\"race\",\"paused\":\"paused\",\"elapsedPaused\":0.591666666666667,\"stillPaused\":0.591666666666667,\"resumed\":\"race\",\"restarted\":{\"phase\":\"count\",\"elapsed\":0,\"id\":\"port-podium\"}}",
+      "evidence": "真实暂停/继续/重开按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 冲上领奖台 退出恢复赛前地图/天气/难度、清除章节标记",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\"},\"restored\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\",\"chapterRun\":null}}",
+      "evidence": "真实退出按钮+存储快照"
+    },
+    {
+      "item": "PC1280x800/未登录 冲上领奖台 连续真实按键驾驶完成比赛并判定本局事件",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"elapsed\":22.45,\"rank\":1,\"outcome\":{\"stars\":1,\"time\":22.445805729764764},\"goalOk\":true,\"attempts\":1,\"stars\":1,\"linkDone\":false,\"drive\":{\"best\":0,\"impacts\":0,\"uses\":0,\"perfect\":0},\"finishCalls\":1,\"monotonic\":true,\"noOffRoad\":true,\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"firstSamples\":[{\"d\":10.8,\"x\":0.65,\"t\":1.01,\"impacts\":0},{\"d\":42.5,\"x\":0.57,\"t\":2.01,\"impacts\":0},{\"d\":88.8,\"x\":-1.03,\"t\":3.01,\"impacts\":0}],\"impactSamples\":[],\"samples\":22}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "PC1280x800/未登录 连续弯道 真实入口开赛与地图/天气/难度/赛制匹配",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"course\":\"port\",\"climate\":\"clear\",\"difficulty\":1,\"LAPS\":1,\"cars\":6,\"carD\":[0,8,13,19,26,31],\"mode\":\"race\",\"cp\":null,\"pursuit\":null}",
+      "evidence": "真实章节按钮+探针"
+    },
+    {
+      "item": "PC1280x800/未登录 连续弯道 暂停冻结计时、继续、重开复位",
+      "ok": true,
+      "detail": "{\"step1\":\"race\",\"paused\":\"paused\",\"elapsedPaused\":0.591666666666667,\"stillPaused\":0.591666666666667,\"resumed\":\"race\",\"restarted\":{\"phase\":\"count\",\"elapsed\":0,\"id\":\"port-link\"}}",
+      "evidence": "真实暂停/继续/重开按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 连续弯道 退出恢复赛前地图/天气/难度、清除章节标记",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\"},\"restored\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\",\"chapterRun\":null}}",
+      "evidence": "真实退出按钮+存储快照"
+    },
+    {
+      "item": "PC1280x800/未登录 连续弯道 连续真实按键驾驶完成比赛并判定本局事件",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"elapsed\":22.12,\"rank\":1,\"outcome\":{\"stars\":2,\"time\":22.12110615802165},\"goalOk\":true,\"attempts\":1,\"stars\":2,\"linkDone\":true,\"drive\":{\"best\":2,\"impacts\":1,\"uses\":0,\"perfect\":2},\"finishCalls\":2,\"monotonic\":true,\"noOffRoad\":true,\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"firstSamples\":[{\"d\":19,\"x\":0.44,\"t\":1.01,\"impacts\":0},{\"d\":32.4,\"x\":-0.91,\"t\":1.36,\"impacts\":1},{\"d\":60.2,\"x\":-1.83,\"t\":2.01,\"impacts\":1}],\"impactSamples\":[{\"d\":32.4,\"x\":-0.91,\"t\":1.36,\"impacts\":1}],\"samples\":23}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "PC1280x800/未登录 最后车手 真实入口开赛与地图/天气/难度/赛制匹配",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"course\":\"port\",\"climate\":\"clear\",\"difficulty\":1,\"LAPS\":5,\"cars\":6,\"carD\":[0,8,13,19,26,31],\"mode\":\"elimination\",\"cp\":null,\"pursuit\":null}",
+      "evidence": "真实章节按钮+探针"
+    },
+    {
+      "item": "PC1280x800/未登录 最后车手 暂停冻结计时、继续、重开复位",
+      "ok": true,
+      "detail": "{\"step1\":\"race\",\"paused\":\"paused\",\"elapsedPaused\":0.591666666666667,\"stillPaused\":0.591666666666667,\"resumed\":\"race\",\"restarted\":{\"phase\":\"count\",\"elapsed\":0,\"id\":\"port-elimination\"}}",
+      "evidence": "真实暂停/继续/重开按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 最后车手 退出恢复赛前地图/天气/难度、清除章节标记",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\"},\"restored\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\",\"chapterRun\":null}}",
+      "evidence": "真实退出按钮+存储快照"
+    },
+    {
+      "item": "PC1280x800/未登录 最后车手 连续真实按键驾驶完成比赛并判定本局事件",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"elapsed\":106.35,\"rank\":1,\"outcome\":{\"stars\":1,\"time\":106.34476411435445},\"goalOk\":true,\"attempts\":1,\"stars\":1,\"linkDone\":false,\"drive\":{\"best\":0,\"impacts\":0,\"uses\":0,\"perfect\":0},\"elimination\":{\"position\":1,\"reason\":\"win\",\"won\":true,\"time\":106.34476411435445,\"distance\":10140},\"finishCalls\":3,\"monotonic\":true,\"noOffRoad\":true,\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"firstSamples\":[{\"d\":10.8,\"x\":0.65,\"t\":1.01,\"impacts\":0},{\"d\":42.5,\"x\":0.57,\"t\":2.01,\"impacts\":0},{\"d\":88.8,\"x\":-1.03,\"t\":3.01,\"impacts\":0}],\"impactSamples\":[],\"samples\":106}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "PC1280x800/未登录 争分夺秒 真实入口开赛与地图/天气/难度/赛制匹配",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"course\":\"bay\",\"climate\":\"clear\",\"difficulty\":1,\"LAPS\":1,\"cars\":1,\"carD\":[0],\"mode\":\"checkpoint\",\"cp\":{\"config\":{\"mode\":\"checkpoint\",\"course\":\"bay\",\"rule\":\"ordinary-current\",\"participants\":[0],\"distance\":1998},\"points\":[499.5,999,1498.5],\"remaining\":9,\"bonus\":7,\"next\":0,\"result\":null},\"pursuit\":null}",
+      "evidence": "真实章节按钮+探针"
+    },
+    {
+      "item": "PC1280x800/未登录 争分夺秒 暂停冻结计时、继续、重开复位",
+      "ok": true,
+      "detail": "{\"step1\":\"race\",\"paused\":\"paused\",\"elapsedPaused\":0.591666666666667,\"stillPaused\":0.591666666666667,\"resumed\":\"race\",\"restarted\":{\"phase\":\"count\",\"elapsed\":0,\"id\":\"bay-time\"}}",
+      "evidence": "真实暂停/继续/重开按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 争分夺秒 退出恢复赛前地图/天气/难度、清除章节标记",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\"},\"restored\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\",\"chapterRun\":null}}",
+      "evidence": "真实退出按钮+存储快照"
+    },
+    {
+      "item": "PC1280x800/未登录 争分夺秒 连续真实按键驾驶完成比赛并判定本局事件",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"elapsed\":24.31,\"rank\":1,\"outcome\":{\"stars\":1,\"time\":24.3037171060425},\"goalOk\":true,\"attempts\":1,\"stars\":1,\"linkDone\":false,\"drive\":{\"best\":0,\"impacts\":1,\"uses\":0,\"perfect\":0},\"checkpoint\":{\"reason\":\"finished\",\"won\":true,\"time\":24.3037171060425,\"distance\":1998},\"finishCalls\":4,\"monotonic\":true,\"noOffRoad\":true,\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"firstSamples\":[{\"d\":10.8,\"x\":-0.02,\"t\":1.01,\"impacts\":0},{\"d\":42.5,\"x\":-0.08,\"t\":2.01,\"impacts\":0},{\"d\":95.8,\"x\":-0.03,\"t\":3.01,\"impacts\":0}],\"impactSamples\":[{\"d\":834.9,\"x\":-8.31,\"t\":11.39,\"impacts\":1}],\"samples\":25}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "PC1280x800/未登录 雨中驰行 真实入口开赛与地图/天气/难度/赛制匹配",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"course\":\"bay\",\"climate\":\"rain\",\"difficulty\":1,\"LAPS\":1,\"cars\":6,\"carD\":[0,8,13,19,26,31],\"mode\":\"race\",\"cp\":null,\"pursuit\":null}",
+      "evidence": "真实章节按钮+探针"
+    },
+    {
+      "item": "PC1280x800/未登录 雨中驰行 暂停冻结计时、继续、重开复位",
+      "ok": true,
+      "detail": "{\"step1\":\"race\",\"paused\":\"paused\",\"elapsedPaused\":0.591666666666667,\"stillPaused\":0.591666666666667,\"resumed\":\"race\",\"restarted\":{\"phase\":\"count\",\"elapsed\":0,\"id\":\"bay-clean\"}}",
+      "evidence": "真实暂停/继续/重开按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 雨中驰行 退出恢复赛前地图/天气/难度、清除章节标记",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\"},\"restored\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\",\"chapterRun\":null}}",
+      "evidence": "真实退出按钮+存储快照"
+    },
+    {
+      "item": "PC1280x800/未登录 雨中驰行 连续真实按键驾驶完成比赛并判定本局事件",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"elapsed\":23.33,\"rank\":1,\"outcome\":{\"stars\":1,\"time\":23.332445680885176},\"goalOk\":true,\"attempts\":1,\"stars\":1,\"linkDone\":false,\"drive\":{\"best\":0,\"impacts\":0,\"uses\":0,\"perfect\":0},\"finishCalls\":5,\"monotonic\":true,\"noOffRoad\":true,\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"firstSamples\":[{\"d\":10.8,\"x\":0.41,\"t\":1.01,\"impacts\":0},{\"d\":42.5,\"x\":0.36,\"t\":2.01,\"impacts\":0},{\"d\":95.8,\"x\":0.37,\"t\":3.01,\"impacts\":0}],\"impactSamples\":[],\"samples\":23}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "PC1280x800/未登录 追上烈风 真实入口开赛与地图/天气/难度/赛制匹配",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"course\":\"bay\",\"climate\":\"clear\",\"difficulty\":0,\"LAPS\":1,\"cars\":2,\"carD\":[0,25],\"mode\":\"pursuit\",\"cp\":null,\"pursuit\":{\"config\":{\"mode\":\"pursuit\",\"course\":\"bay\",\"rule\":\"ordinary-current\",\"participants\":[0,1],\"distance\":1998},\"result\":null}}",
+      "evidence": "真实章节按钮+探针"
+    },
+    {
+      "item": "PC1280x800/未登录 追上烈风 暂停冻结计时、继续、重开复位",
+      "ok": true,
+      "detail": "{\"step1\":\"race\",\"paused\":\"paused\",\"elapsedPaused\":0.591666666666667,\"stillPaused\":0.591666666666667,\"resumed\":\"race\",\"restarted\":{\"phase\":\"count\",\"elapsed\":0,\"id\":\"bay-pursuit\"}}",
+      "evidence": "真实暂停/继续/重开按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 追上烈风 退出恢复赛前地图/天气/难度、清除章节标记",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\"},\"restored\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\",\"chapterRun\":null}}",
+      "evidence": "真实退出按钮+存储快照"
+    },
+    {
+      "item": "PC1280x800/未登录 追上烈风 连续真实按键驾驶完成比赛并判定本局事件",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"elapsed\":23.97,\"rank\":1,\"outcome\":{\"stars\":1,\"time\":23.96466302824849},\"goalOk\":true,\"attempts\":1,\"stars\":1,\"linkDone\":false,\"drive\":{\"best\":0,\"impacts\":0,\"uses\":0,\"perfect\":0},\"pursuit\":{\"reason\":\"won\",\"won\":true,\"time\":23.96466302824849,\"distance\":1998},\"finishCalls\":6,\"monotonic\":true,\"noOffRoad\":true,\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"firstSamples\":[{\"d\":10.8,\"x\":-0.01,\"t\":1.01,\"impacts\":0},{\"d\":42.5,\"x\":-0.02,\"t\":2.01,\"impacts\":0},{\"d\":95.8,\"x\":-0.03,\"t\":3.01,\"impacts\":0}],\"impactSamples\":[],\"samples\":23}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "PC1280x800/未登录 六关流程无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "PC1280x800/登录 前关通过后本章下一关解锁且跨章独立",
+      "ok": true,
+      "detail": "[{\"title\":\"冲上领奖台  ★\",\"button\":\"再挑战\",\"disabled\":false},{\"title\":\"连续弯道  ★\",\"button\":\"再挑战\",\"disabled\":false},{\"title\":\"最后车手  ★\",\"button\":\"再挑战\",\"disabled\":false},{\"title\":\"争分夺秒  ★\",\"button\":\"再挑战\",\"disabled\":false},{\"title\":\"雨中驰行  ★\",\"button\":\"再挑战\",\"disabled\":false},{\"title\":\"追上烈风  ★\",\"button\":\"再挑战\",\"disabled\":false}]",
+      "evidence": "真实章节页"
+    },
+    {
+      "item": "PC1280x800/登录 冲上领奖台 真实入口开赛与地图/天气/难度/赛制匹配",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"course\":\"port\",\"climate\":\"clear\",\"difficulty\":1,\"LAPS\":1,\"cars\":6,\"carD\":[0,8,13,19,26,31],\"mode\":\"race\",\"cp\":null,\"pursuit\":null}",
+      "evidence": "真实章节按钮+探针"
+    },
+    {
+      "item": "PC1280x800/登录 冲上领奖台 暂停冻结计时、继续、重开复位",
+      "ok": true,
+      "detail": "{\"step1\":\"race\",\"paused\":\"paused\",\"elapsedPaused\":0.591666666666667,\"stillPaused\":0.591666666666667,\"resumed\":\"race\",\"restarted\":{\"phase\":\"count\",\"elapsed\":0,\"id\":\"port-podium\"}}",
+      "evidence": "真实暂停/继续/重开按钮"
+    },
+    {
+      "item": "PC1280x800/登录 冲上领奖台 退出恢复赛前地图/天气/难度、清除章节标记",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\"},\"restored\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\",\"chapterRun\":null}}",
+      "evidence": "真实退出按钮+存储快照"
+    },
+    {
+      "item": "PC1280x800/登录 冲上领奖台 连续真实按键驾驶完成比赛并判定本局事件",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"elapsed\":22.45,\"rank\":1,\"outcome\":{\"stars\":1,\"time\":22.445805729764764},\"goalOk\":true,\"attempts\":1,\"stars\":1,\"linkDone\":false,\"drive\":{\"best\":0,\"impacts\":0,\"uses\":0,\"perfect\":0},\"finishCalls\":1,\"monotonic\":true,\"noOffRoad\":true,\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"firstSamples\":[{\"d\":10.8,\"x\":0.65,\"t\":1.01,\"impacts\":0},{\"d\":42.5,\"x\":0.57,\"t\":2.01,\"impacts\":0},{\"d\":88.8,\"x\":-1.03,\"t\":3.01,\"impacts\":0}],\"impactSamples\":[],\"samples\":22}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "PC1280x800/登录 连续弯道 真实入口开赛与地图/天气/难度/赛制匹配",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"course\":\"port\",\"climate\":\"clear\",\"difficulty\":1,\"LAPS\":1,\"cars\":6,\"carD\":[0,8,13,19,26,31],\"mode\":\"race\",\"cp\":null,\"pursuit\":null}",
+      "evidence": "真实章节按钮+探针"
+    },
+    {
+      "item": "PC1280x800/登录 连续弯道 暂停冻结计时、继续、重开复位",
+      "ok": true,
+      "detail": "{\"step1\":\"race\",\"paused\":\"paused\",\"elapsedPaused\":0.591666666666667,\"stillPaused\":0.591666666666667,\"resumed\":\"race\",\"restarted\":{\"phase\":\"count\",\"elapsed\":0,\"id\":\"port-link\"}}",
+      "evidence": "真实暂停/继续/重开按钮"
+    },
+    {
+      "item": "PC1280x800/登录 连续弯道 退出恢复赛前地图/天气/难度、清除章节标记",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\"},\"restored\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\",\"chapterRun\":null}}",
+      "evidence": "真实退出按钮+存储快照"
+    },
+    {
+      "item": "PC1280x800/登录 连续弯道 连续真实按键驾驶完成比赛并判定本局事件",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"elapsed\":22.12,\"rank\":1,\"outcome\":{\"stars\":2,\"time\":22.12110615802165},\"goalOk\":true,\"attempts\":1,\"stars\":2,\"linkDone\":true,\"drive\":{\"best\":2,\"impacts\":1,\"uses\":0,\"perfect\":2},\"finishCalls\":2,\"monotonic\":true,\"noOffRoad\":true,\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"firstSamples\":[{\"d\":19,\"x\":0.44,\"t\":1.01,\"impacts\":0},{\"d\":32.4,\"x\":-0.91,\"t\":1.36,\"impacts\":1},{\"d\":60.2,\"x\":-1.83,\"t\":2.01,\"impacts\":1}],\"impactSamples\":[{\"d\":32.4,\"x\":-0.91,\"t\":1.36,\"impacts\":1}],\"samples\":23}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "PC1280x800/登录 最后车手 真实入口开赛与地图/天气/难度/赛制匹配",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"course\":\"port\",\"climate\":\"clear\",\"difficulty\":1,\"LAPS\":5,\"cars\":6,\"carD\":[0,8,13,19,26,31],\"mode\":\"elimination\",\"cp\":null,\"pursuit\":null}",
+      "evidence": "真实章节按钮+探针"
+    },
+    {
+      "item": "PC1280x800/登录 最后车手 暂停冻结计时、继续、重开复位",
+      "ok": true,
+      "detail": "{\"step1\":\"race\",\"paused\":\"paused\",\"elapsedPaused\":0.591666666666667,\"stillPaused\":0.591666666666667,\"resumed\":\"race\",\"restarted\":{\"phase\":\"count\",\"elapsed\":0,\"id\":\"port-elimination\"}}",
+      "evidence": "真实暂停/继续/重开按钮"
+    },
+    {
+      "item": "PC1280x800/登录 最后车手 退出恢复赛前地图/天气/难度、清除章节标记",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\"},\"restored\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\",\"chapterRun\":null}}",
+      "evidence": "真实退出按钮+存储快照"
+    },
+    {
+      "item": "PC1280x800/登录 最后车手 连续真实按键驾驶完成比赛并判定本局事件",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"elapsed\":106.35,\"rank\":1,\"outcome\":{\"stars\":1,\"time\":106.34476411435445},\"goalOk\":true,\"attempts\":1,\"stars\":1,\"linkDone\":false,\"drive\":{\"best\":0,\"impacts\":0,\"uses\":0,\"perfect\":0},\"elimination\":{\"position\":1,\"reason\":\"win\",\"won\":true,\"time\":106.34476411435445,\"distance\":10140},\"finishCalls\":3,\"monotonic\":true,\"noOffRoad\":true,\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"firstSamples\":[{\"d\":10.8,\"x\":0.65,\"t\":1.01,\"impacts\":0},{\"d\":42.5,\"x\":0.57,\"t\":2.01,\"impacts\":0},{\"d\":88.8,\"x\":-1.03,\"t\":3.01,\"impacts\":0}],\"impactSamples\":[],\"samples\":106}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "PC1280x800/登录 争分夺秒 真实入口开赛与地图/天气/难度/赛制匹配",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"course\":\"bay\",\"climate\":\"clear\",\"difficulty\":1,\"LAPS\":1,\"cars\":1,\"carD\":[0],\"mode\":\"checkpoint\",\"cp\":{\"config\":{\"mode\":\"checkpoint\",\"course\":\"bay\",\"rule\":\"ordinary-current\",\"participants\":[0],\"distance\":1998},\"points\":[499.5,999,1498.5],\"remaining\":9,\"bonus\":7,\"next\":0,\"result\":null},\"pursuit\":null}",
+      "evidence": "真实章节按钮+探针"
+    },
+    {
+      "item": "PC1280x800/登录 争分夺秒 暂停冻结计时、继续、重开复位",
+      "ok": true,
+      "detail": "{\"step1\":\"race\",\"paused\":\"paused\",\"elapsedPaused\":0.591666666666667,\"stillPaused\":0.591666666666667,\"resumed\":\"race\",\"restarted\":{\"phase\":\"count\",\"elapsed\":0,\"id\":\"bay-time\"}}",
+      "evidence": "真实暂停/继续/重开按钮"
+    },
+    {
+      "item": "PC1280x800/登录 争分夺秒 退出恢复赛前地图/天气/难度、清除章节标记",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\"},\"restored\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\",\"chapterRun\":null}}",
+      "evidence": "真实退出按钮+存储快照"
+    },
+    {
+      "item": "PC1280x800/登录 争分夺秒 连续真实按键驾驶完成比赛并判定本局事件",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"elapsed\":24.31,\"rank\":1,\"outcome\":{\"stars\":1,\"time\":24.3037171060425},\"goalOk\":true,\"attempts\":1,\"stars\":1,\"linkDone\":false,\"drive\":{\"best\":0,\"impacts\":1,\"uses\":0,\"perfect\":0},\"checkpoint\":{\"reason\":\"finished\",\"won\":true,\"time\":24.3037171060425,\"distance\":1998},\"finishCalls\":4,\"monotonic\":true,\"noOffRoad\":true,\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"firstSamples\":[{\"d\":10.8,\"x\":-0.02,\"t\":1.01,\"impacts\":0},{\"d\":42.5,\"x\":-0.08,\"t\":2.01,\"impacts\":0},{\"d\":95.8,\"x\":-0.03,\"t\":3.01,\"impacts\":0}],\"impactSamples\":[{\"d\":834.9,\"x\":-8.31,\"t\":11.39,\"impacts\":1}],\"samples\":25}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "PC1280x800/登录 雨中驰行 真实入口开赛与地图/天气/难度/赛制匹配",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"course\":\"bay\",\"climate\":\"rain\",\"difficulty\":1,\"LAPS\":1,\"cars\":6,\"carD\":[0,8,13,19,26,31],\"mode\":\"race\",\"cp\":null,\"pursuit\":null}",
+      "evidence": "真实章节按钮+探针"
+    },
+    {
+      "item": "PC1280x800/登录 雨中驰行 暂停冻结计时、继续、重开复位",
+      "ok": true,
+      "detail": "{\"step1\":\"race\",\"paused\":\"paused\",\"elapsedPaused\":0.591666666666667,\"stillPaused\":0.591666666666667,\"resumed\":\"race\",\"restarted\":{\"phase\":\"count\",\"elapsed\":0,\"id\":\"bay-clean\"}}",
+      "evidence": "真实暂停/继续/重开按钮"
+    },
+    {
+      "item": "PC1280x800/登录 雨中驰行 退出恢复赛前地图/天气/难度、清除章节标记",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\"},\"restored\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\",\"chapterRun\":null}}",
+      "evidence": "真实退出按钮+存储快照"
+    },
+    {
+      "item": "PC1280x800/登录 雨中驰行 连续真实按键驾驶完成比赛并判定本局事件",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"elapsed\":23.33,\"rank\":1,\"outcome\":{\"stars\":1,\"time\":23.332445680885176},\"goalOk\":true,\"attempts\":1,\"stars\":1,\"linkDone\":false,\"drive\":{\"best\":0,\"impacts\":0,\"uses\":0,\"perfect\":0},\"finishCalls\":5,\"monotonic\":true,\"noOffRoad\":true,\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"firstSamples\":[{\"d\":10.8,\"x\":0.41,\"t\":1.01,\"impacts\":0},{\"d\":42.5,\"x\":0.36,\"t\":2.01,\"impacts\":0},{\"d\":95.8,\"x\":0.37,\"t\":3.01,\"impacts\":0}],\"impactSamples\":[],\"samples\":23}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "PC1280x800/登录 追上烈风 真实入口开赛与地图/天气/难度/赛制匹配",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"course\":\"bay\",\"climate\":\"clear\",\"difficulty\":0,\"LAPS\":1,\"cars\":2,\"carD\":[0,25],\"mode\":\"pursuit\",\"cp\":null,\"pursuit\":{\"config\":{\"mode\":\"pursuit\",\"course\":\"bay\",\"rule\":\"ordinary-current\",\"participants\":[0,1],\"distance\":1998},\"result\":null}}",
+      "evidence": "真实章节按钮+探针"
+    },
+    {
+      "item": "PC1280x800/登录 追上烈风 暂停冻结计时、继续、重开复位",
+      "ok": true,
+      "detail": "{\"step1\":\"race\",\"paused\":\"paused\",\"elapsedPaused\":0.591666666666667,\"stillPaused\":0.591666666666667,\"resumed\":\"race\",\"restarted\":{\"phase\":\"count\",\"elapsed\":0,\"id\":\"bay-pursuit\"}}",
+      "evidence": "真实暂停/继续/重开按钮"
+    },
+    {
+      "item": "PC1280x800/登录 追上烈风 退出恢复赛前地图/天气/难度、清除章节标记",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\"},\"restored\":{\"course\":\"port\",\"difficulty\":2,\"bay\":\"storm\",\"port\":\"snow\",\"chapterRun\":null}}",
+      "evidence": "真实退出按钮+存储快照"
+    },
+    {
+      "item": "PC1280x800/登录 追上烈风 连续真实按键驾驶完成比赛并判定本局事件",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"elapsed\":23.97,\"rank\":1,\"outcome\":{\"stars\":1,\"time\":23.96466302824849},\"goalOk\":true,\"attempts\":1,\"stars\":1,\"linkDone\":false,\"drive\":{\"best\":0,\"impacts\":0,\"uses\":0,\"perfect\":0},\"pursuit\":{\"reason\":\"won\",\"won\":true,\"time\":23.96466302824849,\"distance\":1998},\"finishCalls\":6,\"monotonic\":true,\"noOffRoad\":true,\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"firstSamples\":[{\"d\":10.8,\"x\":-0.01,\"t\":1.01,\"impacts\":0},{\"d\":42.5,\"x\":-0.02,\"t\":2.01,\"impacts\":0},{\"d\":95.8,\"x\":-0.03,\"t\":3.01,\"impacts\":0}],\"impactSamples\":[],\"samples\":23}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "PC1280x800/登录 六关流程无脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "竖屏402x776/未登录 [探针] 一星目标未达成时 0 星、不发奖、不写章节档",
+      "ok": true,
+      "detail": "{\"stars\":0,\"result\":\"任务未达成\",\"stats\":[\"本局用时00:00.000\",\"本局评价未达成\",\"说明章节任务不计入常规竞速奖励\"],\"raw\":null}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 [探针] one 条件对应 1 星与称号一次性发放",
+      "ok": true,
+      "detail": "{\"stars\":1,\"result\":\"任务完成 · 1 星\",\"stats\":[\"本局用时00:30.000\",\"本局评价★\",\"历史最高★\",\"称号「冲上领奖台」已获得\",\"说明章节任务不计入常规竞速奖励\"],\"progress\":{\"version\":1,\"stages\":{\"port-podium\":{\"stars\":1,\"bestTimeMs\":30000}},\"awarded\":[\"title-port-podium\"]}}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 [探针] two 条件对应 2 星与称号一次性发放",
+      "ok": true,
+      "detail": "{\"stars\":2,\"result\":\"任务完成 · 2 星\",\"stats\":[\"本局用时00:30.000\",\"本局评价★★\",\"历史最高★★\",\"称号「冲上领奖台」此前已获得\",\"说明章节任务不计入常规竞速奖励\"],\"progress\":{\"version\":1,\"stages\":{\"port-podium\":{\"stars\":2,\"bestTimeMs\":30000}},\"awarded\":[\"title-port-podium\"]}}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 [探针] three 条件对应 3 星与称号一次性发放",
+      "ok": true,
+      "detail": "{\"stars\":3,\"result\":\"任务完成 · 3 星\",\"stats\":[\"本局用时00:30.000\",\"本局评价★★★\",\"历史最高★★★\",\"称号「冲上领奖台」此前已获得\",\"说明章节任务不计入常规竞速奖励\"],\"progress\":{\"version\":1,\"stages\":{\"port-podium\":{\"stars\":3,\"bestTimeMs\":30000}},\"awarded\":[\"title-port-podium\"]}}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 [探针] 三星后一星重跑不降最高星、不重复发奖且显示此前已获得",
+      "ok": true,
+      "detail": "{\"stars\":1,\"progress\":{\"version\":1,\"stages\":{\"port-podium\":{\"stars\":3,\"bestTimeMs\":30000}},\"awarded\":[\"title-port-podium\"]},\"stats\":[\"本局用时00:30.000\",\"本局评价★\",\"历史最高★★★\",\"称号「冲上领奖台」此前已获得\",\"说明章节任务不计入常规竞速奖励\"]}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 [探针] 冲上领奖台 失败/一星/三星与称号「冲上领奖台」幂等",
+      "ok": true,
+      "detail": "{\"fail\":0,\"one\":1,\"three\":3,\"awarded\":[\"title-port-podium\"]}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 [探针] 连续弯道 失败/一星/三星与称号「连续弯道」幂等",
+      "ok": true,
+      "detail": "{\"fail\":0,\"one\":1,\"three\":3,\"awarded\":[\"title-port-podium\",\"title-port-link\"]}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 [探针] 最后车手 失败/一星/三星与称号「最后车手」幂等",
+      "ok": true,
+      "detail": "{\"fail\":0,\"one\":1,\"three\":3,\"awarded\":[\"title-port-podium\",\"title-port-link\",\"title-port-elimination\"]}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 [探针] 争分夺秒 失败/一星/三星与称号「争分夺秒」幂等",
+      "ok": true,
+      "detail": "{\"fail\":0,\"one\":1,\"three\":3,\"awarded\":[\"title-port-podium\",\"title-port-link\",\"title-port-elimination\",\"title-bay-time\"]}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 [探针] 雨中驰行 失败/一星/三星与称号「雨中驰行」幂等",
+      "ok": true,
+      "detail": "{\"fail\":0,\"one\":1,\"three\":3,\"awarded\":[\"title-port-podium\",\"title-port-link\",\"title-port-elimination\",\"title-bay-time\",\"title-bay-clean\"]}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 [探针] 追上烈风 失败/一星/三星与称号「追上烈风」幂等",
+      "ok": true,
+      "detail": "{\"fail\":0,\"one\":1,\"three\":3,\"awarded\":[\"title-port-podium\",\"title-port-link\",\"title-port-elimination\",\"title-bay-time\",\"title-bay-clean\",\"title-bay-pursuit\"]}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 章节页显示六关最高星级与全部已获得称号",
+      "ok": true,
+      "detail": "[{\"title\":\"冲上领奖台  ★★★\",\"tail\":\"· 三星：无碰撞 · 称号「冲上领奖台」 已获得\",\"button\":\"再挑战\"},{\"title\":\"连续弯道  ★★★\",\"tail\":\" · 三星：无碰撞 · 称号「连续弯道」 已获得\",\"button\":\"再挑战\"},{\"title\":\"最后车手  ★★★\",\"tail\":\" · 三星：无碰撞 · 称号「最后车手」 已获得\",\"button\":\"再挑战\"},{\"title\":\"争分夺秒  ★★★\",\"tail\":\"赛剩余至少 2 秒 · 称号「争分夺秒」 已获得\",\"button\":\"再挑战\"},{\"title\":\"雨中驰行  ★★★\",\"tail\":\"· 三星：竞速前三 · 称号「雨中驰行」 已获得\",\"button\":\"再挑战\"},{\"title\":\"追上烈风  ★★★\",\"tail\":\" · 三星：无碰撞 · 称号「追上烈风」 已获得\",\"button\":\"再挑战\"}]",
+      "evidence": "真实章节页"
+    },
+    {
+      "item": "竖屏402x776/未登录 章节进度不影响旧生涯/成绩/杯赛/收藏/每日且无云覆盖写入",
+      "ok": true,
+      "detail": "{\"legacyKeys\":[\"nightshift-career-v1\",\"nightshift-record-v1-weather-auto-standard-6\",\"nightshift-cup-v1-3\",\"nightshift-cup-v1-6\",\"nightshift-favorites-v1\",\"nightshift-daily-player\"],\"rpc\":[],\"errs\":[]}",
+      "evidence": "存储快照+模拟SDK"
+    },
+    {
+      "item": "竖屏402x776/登录 [探针] 一星目标未达成时 0 星、不发奖、不写章节档",
+      "ok": true,
+      "detail": "{\"stars\":0,\"result\":\"任务未达成\",\"stats\":[\"本局用时00:00.000\",\"本局评价未达成\",\"说明章节任务不计入常规竞速奖励\"],\"raw\":null}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "竖屏402x776/登录 [探针] one 条件对应 1 星与称号一次性发放",
+      "ok": true,
+      "detail": "{\"stars\":1,\"result\":\"任务完成 · 1 星\",\"stats\":[\"本局用时00:30.000\",\"本局评价★\",\"历史最高★\",\"称号「冲上领奖台」已获得\",\"说明章节任务不计入常规竞速奖励\"],\"progress\":{\"version\":1,\"stages\":{\"port-podium\":{\"stars\":1,\"bestTimeMs\":30000}},\"awarded\":[\"title-port-podium\"]}}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "竖屏402x776/登录 [探针] two 条件对应 2 星与称号一次性发放",
+      "ok": true,
+      "detail": "{\"stars\":2,\"result\":\"任务完成 · 2 星\",\"stats\":[\"本局用时00:30.000\",\"本局评价★★\",\"历史最高★★\",\"称号「冲上领奖台」此前已获得\",\"说明章节任务不计入常规竞速奖励\"],\"progress\":{\"version\":1,\"stages\":{\"port-podium\":{\"stars\":2,\"bestTimeMs\":30000}},\"awarded\":[\"title-port-podium\"]}}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "竖屏402x776/登录 [探针] three 条件对应 3 星与称号一次性发放",
+      "ok": true,
+      "detail": "{\"stars\":3,\"result\":\"任务完成 · 3 星\",\"stats\":[\"本局用时00:30.000\",\"本局评价★★★\",\"历史最高★★★\",\"称号「冲上领奖台」此前已获得\",\"说明章节任务不计入常规竞速奖励\"],\"progress\":{\"version\":1,\"stages\":{\"port-podium\":{\"stars\":3,\"bestTimeMs\":30000}},\"awarded\":[\"title-port-podium\"]}}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "竖屏402x776/登录 [探针] 三星后一星重跑不降最高星、不重复发奖且显示此前已获得",
+      "ok": true,
+      "detail": "{\"stars\":1,\"progress\":{\"version\":1,\"stages\":{\"port-podium\":{\"stars\":3,\"bestTimeMs\":30000}},\"awarded\":[\"title-port-podium\"]},\"stats\":[\"本局用时00:30.000\",\"本局评价★\",\"历史最高★★★\",\"称号「冲上领奖台」此前已获得\",\"说明章节任务不计入常规竞速奖励\"]}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "竖屏402x776/登录 [探针] 冲上领奖台 失败/一星/三星与称号「冲上领奖台」幂等",
+      "ok": true,
+      "detail": "{\"fail\":0,\"one\":1,\"three\":3,\"awarded\":[\"title-port-podium\"]}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "竖屏402x776/登录 [探针] 连续弯道 失败/一星/三星与称号「连续弯道」幂等",
+      "ok": true,
+      "detail": "{\"fail\":0,\"one\":1,\"three\":3,\"awarded\":[\"title-port-podium\",\"title-port-link\"]}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "竖屏402x776/登录 [探针] 最后车手 失败/一星/三星与称号「最后车手」幂等",
+      "ok": true,
+      "detail": "{\"fail\":0,\"one\":1,\"three\":3,\"awarded\":[\"title-port-podium\",\"title-port-link\",\"title-port-elimination\"]}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "竖屏402x776/登录 [探针] 争分夺秒 失败/一星/三星与称号「争分夺秒」幂等",
+      "ok": true,
+      "detail": "{\"fail\":0,\"one\":1,\"three\":3,\"awarded\":[\"title-port-podium\",\"title-port-link\",\"title-port-elimination\",\"title-bay-time\"]}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "竖屏402x776/登录 [探针] 雨中驰行 失败/一星/三星与称号「雨中驰行」幂等",
+      "ok": true,
+      "detail": "{\"fail\":0,\"one\":1,\"three\":3,\"awarded\":[\"title-port-podium\",\"title-port-link\",\"title-port-elimination\",\"title-bay-time\",\"title-bay-clean\"]}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "竖屏402x776/登录 [探针] 追上烈风 失败/一星/三星与称号「追上烈风」幂等",
+      "ok": true,
+      "detail": "{\"fail\":0,\"one\":1,\"three\":3,\"awarded\":[\"title-port-podium\",\"title-port-link\",\"title-port-elimination\",\"title-bay-time\",\"title-bay-clean\",\"title-bay-pursuit\"]}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "竖屏402x776/登录 章节页显示六关最高星级与全部已获得称号",
+      "ok": true,
+      "detail": "[{\"title\":\"冲上领奖台  ★★★\",\"tail\":\"· 三星：无碰撞 · 称号「冲上领奖台」 已获得\",\"button\":\"再挑战\"},{\"title\":\"连续弯道  ★★★\",\"tail\":\" · 三星：无碰撞 · 称号「连续弯道」 已获得\",\"button\":\"再挑战\"},{\"title\":\"最后车手  ★★★\",\"tail\":\" · 三星：无碰撞 · 称号「最后车手」 已获得\",\"button\":\"再挑战\"},{\"title\":\"争分夺秒  ★★★\",\"tail\":\"赛剩余至少 2 秒 · 称号「争分夺秒」 已获得\",\"button\":\"再挑战\"},{\"title\":\"雨中驰行  ★★★\",\"tail\":\"· 三星：竞速前三 · 称号「雨中驰行」 已获得\",\"button\":\"再挑战\"},{\"title\":\"追上烈风  ★★★\",\"tail\":\" · 三星：无碰撞 · 称号「追上烈风」 已获得\",\"button\":\"再挑战\"}]",
+      "evidence": "真实章节页"
+    },
+    {
+      "item": "竖屏402x776/登录 章节进度不影响旧生涯/成绩/杯赛/收藏/每日且无云覆盖写入",
+      "ok": true,
+      "detail": "{\"legacyKeys\":[\"nightshift-career-v1\",\"nightshift-record-v1-weather-auto-standard-6\",\"nightshift-cup-v1-3\",\"nightshift-cup-v1-6\",\"nightshift-favorites-v1\",\"nightshift-daily-player\"],\"rpc\":[\"resolve_session\"],\"errs\":[]}",
+      "evidence": "存储快照+模拟SDK"
+    },
+    {
+      "item": "横屏776x402/未登录 [探针] 一星目标未达成时 0 星、不发奖、不写章节档",
+      "ok": true,
+      "detail": "{\"stars\":0,\"result\":\"任务未达成\",\"stats\":[\"本局用时00:00.000\",\"本局评价未达成\",\"说明章节任务不计入常规竞速奖励\"],\"raw\":null}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "横屏776x402/未登录 [探针] one 条件对应 1 星与称号一次性发放",
+      "ok": true,
+      "detail": "{\"stars\":1,\"result\":\"任务完成 · 1 星\",\"stats\":[\"本局用时00:30.000\",\"本局评价★\",\"历史最高★\",\"称号「冲上领奖台」已获得\",\"说明章节任务不计入常规竞速奖励\"],\"progress\":{\"version\":1,\"stages\":{\"port-podium\":{\"stars\":1,\"bestTimeMs\":30000}},\"awarded\":[\"title-port-podium\"]}}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "横屏776x402/未登录 [探针] two 条件对应 2 星与称号一次性发放",
+      "ok": true,
+      "detail": "{\"stars\":2,\"result\":\"任务完成 · 2 星\",\"stats\":[\"本局用时00:30.000\",\"本局评价★★\",\"历史最高★★\",\"称号「冲上领奖台」此前已获得\",\"说明章节任务不计入常规竞速奖励\"],\"progress\":{\"version\":1,\"stages\":{\"port-podium\":{\"stars\":2,\"bestTimeMs\":30000}},\"awarded\":[\"title-port-podium\"]}}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "横屏776x402/未登录 [探针] three 条件对应 3 星与称号一次性发放",
+      "ok": true,
+      "detail": "{\"stars\":3,\"result\":\"任务完成 · 3 星\",\"stats\":[\"本局用时00:30.000\",\"本局评价★★★\",\"历史最高★★★\",\"称号「冲上领奖台」此前已获得\",\"说明章节任务不计入常规竞速奖励\"],\"progress\":{\"version\":1,\"stages\":{\"port-podium\":{\"stars\":3,\"bestTimeMs\":30000}},\"awarded\":[\"title-port-podium\"]}}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "横屏776x402/未登录 [探针] 三星后一星重跑不降最高星、不重复发奖且显示此前已获得",
+      "ok": true,
+      "detail": "{\"stars\":1,\"progress\":{\"version\":1,\"stages\":{\"port-podium\":{\"stars\":3,\"bestTimeMs\":30000}},\"awarded\":[\"title-port-podium\"]},\"stats\":[\"本局用时00:30.000\",\"本局评价★\",\"历史最高★★★\",\"称号「冲上领奖台」此前已获得\",\"说明章节任务不计入常规竞速奖励\"]}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "横屏776x402/未登录 [探针] 冲上领奖台 失败/一星/三星与称号「冲上领奖台」幂等",
+      "ok": true,
+      "detail": "{\"fail\":0,\"one\":1,\"three\":3,\"awarded\":[\"title-port-podium\"]}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "横屏776x402/未登录 [探针] 连续弯道 失败/一星/三星与称号「连续弯道」幂等",
+      "ok": true,
+      "detail": "{\"fail\":0,\"one\":1,\"three\":3,\"awarded\":[\"title-port-podium\",\"title-port-link\"]}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "横屏776x402/未登录 [探针] 最后车手 失败/一星/三星与称号「最后车手」幂等",
+      "ok": true,
+      "detail": "{\"fail\":0,\"one\":1,\"three\":3,\"awarded\":[\"title-port-podium\",\"title-port-link\",\"title-port-elimination\"]}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "横屏776x402/未登录 [探针] 争分夺秒 失败/一星/三星与称号「争分夺秒」幂等",
+      "ok": true,
+      "detail": "{\"fail\":0,\"one\":1,\"three\":3,\"awarded\":[\"title-port-podium\",\"title-port-link\",\"title-port-elimination\",\"title-bay-time\"]}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "横屏776x402/未登录 [探针] 雨中驰行 失败/一星/三星与称号「雨中驰行」幂等",
+      "ok": true,
+      "detail": "{\"fail\":0,\"one\":1,\"three\":3,\"awarded\":[\"title-port-podium\",\"title-port-link\",\"title-port-elimination\",\"title-bay-time\",\"title-bay-clean\"]}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "横屏776x402/未登录 [探针] 追上烈风 失败/一星/三星与称号「追上烈风」幂等",
+      "ok": true,
+      "detail": "{\"fail\":0,\"one\":1,\"three\":3,\"awarded\":[\"title-port-podium\",\"title-port-link\",\"title-port-elimination\",\"title-bay-time\",\"title-bay-clean\",\"title-bay-pursuit\"]}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "横屏776x402/未登录 章节页显示六关最高星级与全部已获得称号",
+      "ok": true,
+      "detail": "[{\"title\":\"冲上领奖台  ★★★\",\"tail\":\"· 三星：无碰撞 · 称号「冲上领奖台」 已获得\",\"button\":\"再挑战\"},{\"title\":\"连续弯道  ★★★\",\"tail\":\" · 三星：无碰撞 · 称号「连续弯道」 已获得\",\"button\":\"再挑战\"},{\"title\":\"最后车手  ★★★\",\"tail\":\" · 三星：无碰撞 · 称号「最后车手」 已获得\",\"button\":\"再挑战\"},{\"title\":\"争分夺秒  ★★★\",\"tail\":\"赛剩余至少 2 秒 · 称号「争分夺秒」 已获得\",\"button\":\"再挑战\"},{\"title\":\"雨中驰行  ★★★\",\"tail\":\"· 三星：竞速前三 · 称号「雨中驰行」 已获得\",\"button\":\"再挑战\"},{\"title\":\"追上烈风  ★★★\",\"tail\":\" · 三星：无碰撞 · 称号「追上烈风」 已获得\",\"button\":\"再挑战\"}]",
+      "evidence": "真实章节页"
+    },
+    {
+      "item": "横屏776x402/未登录 章节进度不影响旧生涯/成绩/杯赛/收藏/每日且无云覆盖写入",
+      "ok": true,
+      "detail": "{\"legacyKeys\":[\"nightshift-career-v1\",\"nightshift-record-v1-weather-auto-standard-6\",\"nightshift-cup-v1-3\",\"nightshift-cup-v1-6\",\"nightshift-favorites-v1\",\"nightshift-daily-player\"],\"rpc\":[],\"errs\":[]}",
+      "evidence": "存储快照+模拟SDK"
+    },
+    {
+      "item": "横屏776x402/登录 [探针] 一星目标未达成时 0 星、不发奖、不写章节档",
+      "ok": true,
+      "detail": "{\"stars\":0,\"result\":\"任务未达成\",\"stats\":[\"本局用时00:00.000\",\"本局评价未达成\",\"说明章节任务不计入常规竞速奖励\"],\"raw\":null}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "横屏776x402/登录 [探针] one 条件对应 1 星与称号一次性发放",
+      "ok": true,
+      "detail": "{\"stars\":1,\"result\":\"任务完成 · 1 星\",\"stats\":[\"本局用时00:30.000\",\"本局评价★\",\"历史最高★\",\"称号「冲上领奖台」已获得\",\"说明章节任务不计入常规竞速奖励\"],\"progress\":{\"version\":1,\"stages\":{\"port-podium\":{\"stars\":1,\"bestTimeMs\":30000}},\"awarded\":[\"title-port-podium\"]}}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "横屏776x402/登录 [探针] two 条件对应 2 星与称号一次性发放",
+      "ok": true,
+      "detail": "{\"stars\":2,\"result\":\"任务完成 · 2 星\",\"stats\":[\"本局用时00:30.000\",\"本局评价★★\",\"历史最高★★\",\"称号「冲上领奖台」此前已获得\",\"说明章节任务不计入常规竞速奖励\"],\"progress\":{\"version\":1,\"stages\":{\"port-podium\":{\"stars\":2,\"bestTimeMs\":30000}},\"awarded\":[\"title-port-podium\"]}}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "横屏776x402/登录 [探针] three 条件对应 3 星与称号一次性发放",
+      "ok": true,
+      "detail": "{\"stars\":3,\"result\":\"任务完成 · 3 星\",\"stats\":[\"本局用时00:30.000\",\"本局评价★★★\",\"历史最高★★★\",\"称号「冲上领奖台」此前已获得\",\"说明章节任务不计入常规竞速奖励\"],\"progress\":{\"version\":1,\"stages\":{\"port-podium\":{\"stars\":3,\"bestTimeMs\":30000}},\"awarded\":[\"title-port-podium\"]}}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "横屏776x402/登录 [探针] 三星后一星重跑不降最高星、不重复发奖且显示此前已获得",
+      "ok": true,
+      "detail": "{\"stars\":1,\"progress\":{\"version\":1,\"stages\":{\"port-podium\":{\"stars\":3,\"bestTimeMs\":30000}},\"awarded\":[\"title-port-podium\"]},\"stats\":[\"本局用时00:30.000\",\"本局评价★\",\"历史最高★★★\",\"称号「冲上领奖台」此前已获得\",\"说明章节任务不计入常规竞速奖励\"]}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "横屏776x402/登录 [探针] 冲上领奖台 失败/一星/三星与称号「冲上领奖台」幂等",
+      "ok": true,
+      "detail": "{\"fail\":0,\"one\":1,\"three\":3,\"awarded\":[\"title-port-podium\"]}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "横屏776x402/登录 [探针] 连续弯道 失败/一星/三星与称号「连续弯道」幂等",
+      "ok": true,
+      "detail": "{\"fail\":0,\"one\":1,\"three\":3,\"awarded\":[\"title-port-podium\",\"title-port-link\"]}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "横屏776x402/登录 [探针] 最后车手 失败/一星/三星与称号「最后车手」幂等",
+      "ok": true,
+      "detail": "{\"fail\":0,\"one\":1,\"three\":3,\"awarded\":[\"title-port-podium\",\"title-port-link\",\"title-port-elimination\"]}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "横屏776x402/登录 [探针] 争分夺秒 失败/一星/三星与称号「争分夺秒」幂等",
+      "ok": true,
+      "detail": "{\"fail\":0,\"one\":1,\"three\":3,\"awarded\":[\"title-port-podium\",\"title-port-link\",\"title-port-elimination\",\"title-bay-time\"]}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "横屏776x402/登录 [探针] 雨中驰行 失败/一星/三星与称号「雨中驰行」幂等",
+      "ok": true,
+      "detail": "{\"fail\":0,\"one\":1,\"three\":3,\"awarded\":[\"title-port-podium\",\"title-port-link\",\"title-port-elimination\",\"title-bay-time\",\"title-bay-clean\"]}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "横屏776x402/登录 [探针] 追上烈风 失败/一星/三星与称号「追上烈风」幂等",
+      "ok": true,
+      "detail": "{\"fail\":0,\"one\":1,\"three\":3,\"awarded\":[\"title-port-podium\",\"title-port-link\",\"title-port-elimination\",\"title-bay-time\",\"title-bay-clean\",\"title-bay-pursuit\"]}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "横屏776x402/登录 章节页显示六关最高星级与全部已获得称号",
+      "ok": true,
+      "detail": "[{\"title\":\"冲上领奖台  ★★★\",\"tail\":\"· 三星：无碰撞 · 称号「冲上领奖台」 已获得\",\"button\":\"再挑战\"},{\"title\":\"连续弯道  ★★★\",\"tail\":\" · 三星：无碰撞 · 称号「连续弯道」 已获得\",\"button\":\"再挑战\"},{\"title\":\"最后车手  ★★★\",\"tail\":\" · 三星：无碰撞 · 称号「最后车手」 已获得\",\"button\":\"再挑战\"},{\"title\":\"争分夺秒  ★★★\",\"tail\":\"赛剩余至少 2 秒 · 称号「争分夺秒」 已获得\",\"button\":\"再挑战\"},{\"title\":\"雨中驰行  ★★★\",\"tail\":\"· 三星：竞速前三 · 称号「雨中驰行」 已获得\",\"button\":\"再挑战\"},{\"title\":\"追上烈风  ★★★\",\"tail\":\" · 三星：无碰撞 · 称号「追上烈风」 已获得\",\"button\":\"再挑战\"}]",
+      "evidence": "真实章节页"
+    },
+    {
+      "item": "横屏776x402/登录 章节进度不影响旧生涯/成绩/杯赛/收藏/每日且无云覆盖写入",
+      "ok": true,
+      "detail": "{\"legacyKeys\":[\"nightshift-career-v1\",\"nightshift-record-v1-weather-auto-standard-6\",\"nightshift-cup-v1-3\",\"nightshift-cup-v1-6\",\"nightshift-favorites-v1\",\"nightshift-daily-player\"],\"rpc\":[\"resolve_session\"],\"errs\":[]}",
+      "evidence": "存储快照+模拟SDK"
+    },
+    {
+      "item": "PC1280x800/未登录 [探针] 一星目标未达成时 0 星、不发奖、不写章节档",
+      "ok": true,
+      "detail": "{\"stars\":0,\"result\":\"任务未达成\",\"stats\":[\"本局用时00:00.000\",\"本局评价未达成\",\"说明章节任务不计入常规竞速奖励\"],\"raw\":null}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "PC1280x800/未登录 [探针] one 条件对应 1 星与称号一次性发放",
+      "ok": true,
+      "detail": "{\"stars\":1,\"result\":\"任务完成 · 1 星\",\"stats\":[\"本局用时00:30.000\",\"本局评价★\",\"历史最高★\",\"称号「冲上领奖台」已获得\",\"说明章节任务不计入常规竞速奖励\"],\"progress\":{\"version\":1,\"stages\":{\"port-podium\":{\"stars\":1,\"bestTimeMs\":30000}},\"awarded\":[\"title-port-podium\"]}}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "PC1280x800/未登录 [探针] two 条件对应 2 星与称号一次性发放",
+      "ok": true,
+      "detail": "{\"stars\":2,\"result\":\"任务完成 · 2 星\",\"stats\":[\"本局用时00:30.000\",\"本局评价★★\",\"历史最高★★\",\"称号「冲上领奖台」此前已获得\",\"说明章节任务不计入常规竞速奖励\"],\"progress\":{\"version\":1,\"stages\":{\"port-podium\":{\"stars\":2,\"bestTimeMs\":30000}},\"awarded\":[\"title-port-podium\"]}}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "PC1280x800/未登录 [探针] three 条件对应 3 星与称号一次性发放",
+      "ok": true,
+      "detail": "{\"stars\":3,\"result\":\"任务完成 · 3 星\",\"stats\":[\"本局用时00:30.000\",\"本局评价★★★\",\"历史最高★★★\",\"称号「冲上领奖台」此前已获得\",\"说明章节任务不计入常规竞速奖励\"],\"progress\":{\"version\":1,\"stages\":{\"port-podium\":{\"stars\":3,\"bestTimeMs\":30000}},\"awarded\":[\"title-port-podium\"]}}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "PC1280x800/未登录 [探针] 三星后一星重跑不降最高星、不重复发奖且显示此前已获得",
+      "ok": true,
+      "detail": "{\"stars\":1,\"progress\":{\"version\":1,\"stages\":{\"port-podium\":{\"stars\":3,\"bestTimeMs\":30000}},\"awarded\":[\"title-port-podium\"]},\"stats\":[\"本局用时00:30.000\",\"本局评价★\",\"历史最高★★★\",\"称号「冲上领奖台」此前已获得\",\"说明章节任务不计入常规竞速奖励\"]}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "PC1280x800/未登录 [探针] 冲上领奖台 失败/一星/三星与称号「冲上领奖台」幂等",
+      "ok": true,
+      "detail": "{\"fail\":0,\"one\":1,\"three\":3,\"awarded\":[\"title-port-podium\"]}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "PC1280x800/未登录 [探针] 连续弯道 失败/一星/三星与称号「连续弯道」幂等",
+      "ok": true,
+      "detail": "{\"fail\":0,\"one\":1,\"three\":3,\"awarded\":[\"title-port-podium\",\"title-port-link\"]}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "PC1280x800/未登录 [探针] 最后车手 失败/一星/三星与称号「最后车手」幂等",
+      "ok": true,
+      "detail": "{\"fail\":0,\"one\":1,\"three\":3,\"awarded\":[\"title-port-podium\",\"title-port-link\",\"title-port-elimination\"]}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "PC1280x800/未登录 [探针] 争分夺秒 失败/一星/三星与称号「争分夺秒」幂等",
+      "ok": true,
+      "detail": "{\"fail\":0,\"one\":1,\"three\":3,\"awarded\":[\"title-port-podium\",\"title-port-link\",\"title-port-elimination\",\"title-bay-time\"]}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "PC1280x800/未登录 [探针] 雨中驰行 失败/一星/三星与称号「雨中驰行」幂等",
+      "ok": true,
+      "detail": "{\"fail\":0,\"one\":1,\"three\":3,\"awarded\":[\"title-port-podium\",\"title-port-link\",\"title-port-elimination\",\"title-bay-time\",\"title-bay-clean\"]}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "PC1280x800/未登录 [探针] 追上烈风 失败/一星/三星与称号「追上烈风」幂等",
+      "ok": true,
+      "detail": "{\"fail\":0,\"one\":1,\"three\":3,\"awarded\":[\"title-port-podium\",\"title-port-link\",\"title-port-elimination\",\"title-bay-time\",\"title-bay-clean\",\"title-bay-pursuit\"]}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "PC1280x800/未登录 章节页显示六关最高星级与全部已获得称号",
+      "ok": true,
+      "detail": "[{\"title\":\"冲上领奖台  ★★★\",\"tail\":\"· 三星：无碰撞 · 称号「冲上领奖台」 已获得\",\"button\":\"再挑战\"},{\"title\":\"连续弯道  ★★★\",\"tail\":\" · 三星：无碰撞 · 称号「连续弯道」 已获得\",\"button\":\"再挑战\"},{\"title\":\"最后车手  ★★★\",\"tail\":\" · 三星：无碰撞 · 称号「最后车手」 已获得\",\"button\":\"再挑战\"},{\"title\":\"争分夺秒  ★★★\",\"tail\":\"赛剩余至少 2 秒 · 称号「争分夺秒」 已获得\",\"button\":\"再挑战\"},{\"title\":\"雨中驰行  ★★★\",\"tail\":\"· 三星：竞速前三 · 称号「雨中驰行」 已获得\",\"button\":\"再挑战\"},{\"title\":\"追上烈风  ★★★\",\"tail\":\" · 三星：无碰撞 · 称号「追上烈风」 已获得\",\"button\":\"再挑战\"}]",
+      "evidence": "真实章节页"
+    },
+    {
+      "item": "PC1280x800/未登录 章节进度不影响旧生涯/成绩/杯赛/收藏/每日且无云覆盖写入",
+      "ok": true,
+      "detail": "{\"legacyKeys\":[\"nightshift-career-v1\",\"nightshift-record-v1-weather-auto-standard-6\",\"nightshift-cup-v1-3\",\"nightshift-cup-v1-6\",\"nightshift-favorites-v1\",\"nightshift-daily-player\"],\"rpc\":[],\"errs\":[]}",
+      "evidence": "存储快照+模拟SDK"
+    },
+    {
+      "item": "PC1280x800/登录 [探针] 一星目标未达成时 0 星、不发奖、不写章节档",
+      "ok": true,
+      "detail": "{\"stars\":0,\"result\":\"任务未达成\",\"stats\":[\"本局用时00:00.000\",\"本局评价未达成\",\"说明章节任务不计入常规竞速奖励\"],\"raw\":null}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "PC1280x800/登录 [探针] one 条件对应 1 星与称号一次性发放",
+      "ok": true,
+      "detail": "{\"stars\":1,\"result\":\"任务完成 · 1 星\",\"stats\":[\"本局用时00:30.000\",\"本局评价★\",\"历史最高★\",\"称号「冲上领奖台」已获得\",\"说明章节任务不计入常规竞速奖励\"],\"progress\":{\"version\":1,\"stages\":{\"port-podium\":{\"stars\":1,\"bestTimeMs\":30000}},\"awarded\":[\"title-port-podium\"]}}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "PC1280x800/登录 [探针] two 条件对应 2 星与称号一次性发放",
+      "ok": true,
+      "detail": "{\"stars\":2,\"result\":\"任务完成 · 2 星\",\"stats\":[\"本局用时00:30.000\",\"本局评价★★\",\"历史最高★★\",\"称号「冲上领奖台」此前已获得\",\"说明章节任务不计入常规竞速奖励\"],\"progress\":{\"version\":1,\"stages\":{\"port-podium\":{\"stars\":2,\"bestTimeMs\":30000}},\"awarded\":[\"title-port-podium\"]}}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "PC1280x800/登录 [探针] three 条件对应 3 星与称号一次性发放",
+      "ok": true,
+      "detail": "{\"stars\":3,\"result\":\"任务完成 · 3 星\",\"stats\":[\"本局用时00:30.000\",\"本局评价★★★\",\"历史最高★★★\",\"称号「冲上领奖台」此前已获得\",\"说明章节任务不计入常规竞速奖励\"],\"progress\":{\"version\":1,\"stages\":{\"port-podium\":{\"stars\":3,\"bestTimeMs\":30000}},\"awarded\":[\"title-port-podium\"]}}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "PC1280x800/登录 [探针] 三星后一星重跑不降最高星、不重复发奖且显示此前已获得",
+      "ok": true,
+      "detail": "{\"stars\":1,\"progress\":{\"version\":1,\"stages\":{\"port-podium\":{\"stars\":3,\"bestTimeMs\":30000}},\"awarded\":[\"title-port-podium\"]},\"stats\":[\"本局用时00:30.000\",\"本局评价★\",\"历史最高★★★\",\"称号「冲上领奖台」此前已获得\",\"说明章节任务不计入常规竞速奖励\"]}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "PC1280x800/登录 [探针] 冲上领奖台 失败/一星/三星与称号「冲上领奖台」幂等",
+      "ok": true,
+      "detail": "{\"fail\":0,\"one\":1,\"three\":3,\"awarded\":[\"title-port-podium\"]}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "PC1280x800/登录 [探针] 连续弯道 失败/一星/三星与称号「连续弯道」幂等",
+      "ok": true,
+      "detail": "{\"fail\":0,\"one\":1,\"three\":3,\"awarded\":[\"title-port-podium\",\"title-port-link\"]}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "PC1280x800/登录 [探针] 最后车手 失败/一星/三星与称号「最后车手」幂等",
+      "ok": true,
+      "detail": "{\"fail\":0,\"one\":1,\"three\":3,\"awarded\":[\"title-port-podium\",\"title-port-link\",\"title-port-elimination\"]}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "PC1280x800/登录 [探针] 争分夺秒 失败/一星/三星与称号「争分夺秒」幂等",
+      "ok": true,
+      "detail": "{\"fail\":0,\"one\":1,\"three\":3,\"awarded\":[\"title-port-podium\",\"title-port-link\",\"title-port-elimination\",\"title-bay-time\"]}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "PC1280x800/登录 [探针] 雨中驰行 失败/一星/三星与称号「雨中驰行」幂等",
+      "ok": true,
+      "detail": "{\"fail\":0,\"one\":1,\"three\":3,\"awarded\":[\"title-port-podium\",\"title-port-link\",\"title-port-elimination\",\"title-bay-time\",\"title-bay-clean\"]}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "PC1280x800/登录 [探针] 追上烈风 失败/一星/三星与称号「追上烈风」幂等",
+      "ok": true,
+      "detail": "{\"fail\":0,\"one\":1,\"three\":3,\"awarded\":[\"title-port-podium\",\"title-port-link\",\"title-port-elimination\",\"title-bay-time\",\"title-bay-clean\",\"title-bay-pursuit\"]}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "PC1280x800/登录 章节页显示六关最高星级与全部已获得称号",
+      "ok": true,
+      "detail": "[{\"title\":\"冲上领奖台  ★★★\",\"tail\":\"· 三星：无碰撞 · 称号「冲上领奖台」 已获得\",\"button\":\"再挑战\"},{\"title\":\"连续弯道  ★★★\",\"tail\":\" · 三星：无碰撞 · 称号「连续弯道」 已获得\",\"button\":\"再挑战\"},{\"title\":\"最后车手  ★★★\",\"tail\":\" · 三星：无碰撞 · 称号「最后车手」 已获得\",\"button\":\"再挑战\"},{\"title\":\"争分夺秒  ★★★\",\"tail\":\"赛剩余至少 2 秒 · 称号「争分夺秒」 已获得\",\"button\":\"再挑战\"},{\"title\":\"雨中驰行  ★★★\",\"tail\":\"· 三星：竞速前三 · 称号「雨中驰行」 已获得\",\"button\":\"再挑战\"},{\"title\":\"追上烈风  ★★★\",\"tail\":\" · 三星：无碰撞 · 称号「追上烈风」 已获得\",\"button\":\"再挑战\"}]",
+      "evidence": "真实章节页"
+    },
+    {
+      "item": "PC1280x800/登录 章节进度不影响旧生涯/成绩/杯赛/收藏/每日且无云覆盖写入",
+      "ok": true,
+      "detail": "{\"legacyKeys\":[\"nightshift-career-v1\",\"nightshift-record-v1-weather-auto-standard-6\",\"nightshift-cup-v1-3\",\"nightshift-cup-v1-6\",\"nightshift-favorites-v1\",\"nightshift-daily-player\"],\"rpc\":[\"resolve_session\"],\"errs\":[]}",
+      "evidence": "存储快照+模拟SDK"
+    },
+    {
+      "item": "竖屏402x776/未登录 旧档无章节键时视为空章节、旧成就与生涯不被迁移",
+      "ok": true,
+      "detail": "{\"stars\":[\"冲上领奖台  未通关\",\"连续弯道  未通关\",\"最后车手  未通关\",\"争分夺秒  未通关\",\"雨中驰行  未通关\",\"追上烈风  未通关\"],\"raw\":null}",
+      "evidence": "真实章节页"
+    },
+    {
+      "item": "竖屏402x776/未登录 [探针] 本地存储写入失败时不宣称获得称号且保留原档",
+      "ok": true,
+      "detail": "{\"stars\":3,\"stats\":[\"本局用时00:30.000\",\"本局评价★★★\",\"存档保存失败，请检查本地存储后重试\",\"说明章节任务不计入常规竞速奖励\"],\"raw\":null}",
+      "evidence": "真实 finish()+存储故障注入"
+    },
+    {
+      "item": "竖屏402x776/未登录 损坏章节档提示且不被覆盖",
+      "ok": true,
+      "detail": "{\"text\":\"章节存档无法读取，暂不能开始任务。请检查本地存储或恢复可用存档。\",\"raw\":\"{broken\"}",
+      "evidence": "真实章节页"
+    },
+    {
+      "item": "竖屏402x776/未登录 [探针] 损坏档下完成任务不覆盖原始数据且不宣称发奖",
+      "ok": true,
+      "detail": "{\"stats\":[\"本局用时00:30.000\",\"本局评价★★★\",\"存档保存失败，请检查本地存储后重试\",\"说明章节任务不计入常规竞速奖励\"],\"raw\":\"{broken\"}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 未来版本章节档提示且不被覆盖",
+      "ok": true,
+      "detail": "{\"text\":\"章节存档无法读取，暂不能开始任务。请检查本地存储或恢复可用存档。\",\"raw\":\"{\\\"version\\\":99,\\\"stages\\\":{},\\\"awarded\\\":[]}\"}",
+      "evidence": "真实章节页"
+    },
+    {
+      "item": "竖屏402x776/未登录 模拟云快照收集章节键、恢复与撤销后章节页从本地重读",
+      "ok": true,
+      "detail": "{\"chapterInCloud\":true,\"applied\":{\"written\":8,\"back\":true},\"undone\":{\"written\":8,\"removed\":0,\"preserved\":0,\"legacy\":false},\"afterApply\":{\"title\":\"冲上领奖台  ★\",\"detail\":\"竞速前三 · 二星：连漂 ×2 · 三星：无碰撞 · 称号「冲上领奖台」\",\"button\":\"再挑战\",\"disabled\":false,\"aria\":\"冲上领奖台 再挑战\",\"rect\":{\"x\":295.9375,\"y\":291.71875,\"w\":78,\"h\":44},\"reachable\":true},\"afterUndo\":{\"title\":\"冲上领奖台  ★★★\",\"detail\":\"竞速前三 · 二星：连漂 ×2 · 三星：无碰撞 · 称号「冲上领奖台」 已获得\",\"button\":\"再挑战\",\"disabled\":false,\"aria\":\"冲上领奖台 再挑战\",\"rect\":{\"x\":295.9375,\"y\":261.71875,\"w\":78,\"h\":44},\"reachable\":true}}",
+      "evidence": "模拟云存档+真实章节页"
+    },
+    {
+      "item": "竖屏402x776/未登录 离线可玩且自由赛制设置未被章节改变",
+      "ok": true,
+      "detail": "{\"freeP\":{\"mode\":\"pursuit\",\"cars\":2,\"carD\":[0,80],\"L\":2028,\"LAPS\":1,\"difficulty\":1},\"freeC\":{\"mode\":\"checkpoint\",\"remaining\":9,\"bonus\":7,\"points\":[507,1014,1521]},\"bayFree\":{\"pursuit\":\"blocked\",\"checkpoint\":\"blocked\"}}",
+      "evidence": "真实主循环+离线上下文"
+    },
+    {
+      "item": "竖屏402x776/未登录 存储与兼容验证无云覆盖写入、无脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[],\"errs\":[]}",
+      "evidence": "模拟SDK+控制台"
+    },
+    {
+      "item": "竖屏402x776/登录 旧档无章节键时视为空章节、旧成就与生涯不被迁移",
+      "ok": true,
+      "detail": "{\"stars\":[\"冲上领奖台  未通关\",\"连续弯道  未通关\",\"最后车手  未通关\",\"争分夺秒  未通关\",\"雨中驰行  未通关\",\"追上烈风  未通关\"],\"raw\":null}",
+      "evidence": "真实章节页"
+    },
+    {
+      "item": "竖屏402x776/登录 [探针] 本地存储写入失败时不宣称获得称号且保留原档",
+      "ok": true,
+      "detail": "{\"stars\":3,\"stats\":[\"本局用时00:30.000\",\"本局评价★★★\",\"存档保存失败，请检查本地存储后重试\",\"说明章节任务不计入常规竞速奖励\"],\"raw\":null}",
+      "evidence": "真实 finish()+存储故障注入"
+    },
+    {
+      "item": "竖屏402x776/登录 损坏章节档提示且不被覆盖",
+      "ok": true,
+      "detail": "{\"text\":\"章节存档无法读取，暂不能开始任务。请检查本地存储或恢复可用存档。\",\"raw\":\"{broken\"}",
+      "evidence": "真实章节页"
+    },
+    {
+      "item": "竖屏402x776/登录 [探针] 损坏档下完成任务不覆盖原始数据且不宣称发奖",
+      "ok": true,
+      "detail": "{\"stats\":[\"本局用时00:30.000\",\"本局评价★★★\",\"存档保存失败，请检查本地存储后重试\",\"说明章节任务不计入常规竞速奖励\"],\"raw\":\"{broken\"}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "竖屏402x776/登录 未来版本章节档提示且不被覆盖",
+      "ok": true,
+      "detail": "{\"text\":\"章节存档无法读取，暂不能开始任务。请检查本地存储或恢复可用存档。\",\"raw\":\"{\\\"version\\\":99,\\\"stages\\\":{},\\\"awarded\\\":[]}\"}",
+      "evidence": "真实章节页"
+    },
+    {
+      "item": "竖屏402x776/登录 模拟云快照收集章节键、恢复与撤销后章节页从本地重读",
+      "ok": true,
+      "detail": "{\"chapterInCloud\":true,\"applied\":{\"written\":8,\"back\":true},\"undone\":{\"written\":8,\"removed\":0,\"preserved\":0,\"legacy\":false},\"afterApply\":{\"title\":\"冲上领奖台  ★\",\"detail\":\"竞速前三 · 二星：连漂 ×2 · 三星：无碰撞 · 称号「冲上领奖台」\",\"button\":\"再挑战\",\"disabled\":false,\"aria\":\"冲上领奖台 再挑战\",\"rect\":{\"x\":295.9375,\"y\":291.71875,\"w\":78,\"h\":44},\"reachable\":true},\"afterUndo\":{\"title\":\"冲上领奖台  ★★★\",\"detail\":\"竞速前三 · 二星：连漂 ×2 · 三星：无碰撞 · 称号「冲上领奖台」 已获得\",\"button\":\"再挑战\",\"disabled\":false,\"aria\":\"冲上领奖台 再挑战\",\"rect\":{\"x\":295.9375,\"y\":261.71875,\"w\":78,\"h\":44},\"reachable\":true}}",
+      "evidence": "模拟云存档+真实章节页"
+    },
+    {
+      "item": "竖屏402x776/登录 离线可玩且自由赛制设置未被章节改变",
+      "ok": true,
+      "detail": "{\"freeP\":{\"mode\":\"pursuit\",\"cars\":2,\"carD\":[0,80],\"L\":2028,\"LAPS\":1,\"difficulty\":1},\"freeC\":{\"mode\":\"checkpoint\",\"remaining\":9,\"bonus\":7,\"points\":[507,1014,1521]},\"bayFree\":{\"pursuit\":\"blocked\",\"checkpoint\":\"blocked\"}}",
+      "evidence": "真实主循环+离线上下文"
+    },
+    {
+      "item": "竖屏402x776/登录 存储与兼容验证无云覆盖写入、无脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[\"resolve_session\"],\"errs\":[]}",
+      "evidence": "模拟SDK+控制台"
+    },
+    {
+      "item": "横屏776x402/未登录 旧档无章节键时视为空章节、旧成就与生涯不被迁移",
+      "ok": true,
+      "detail": "{\"stars\":[\"冲上领奖台  未通关\",\"连续弯道  未通关\",\"最后车手  未通关\",\"争分夺秒  未通关\",\"雨中驰行  未通关\",\"追上烈风  未通关\"],\"raw\":null}",
+      "evidence": "真实章节页"
+    },
+    {
+      "item": "横屏776x402/未登录 [探针] 本地存储写入失败时不宣称获得称号且保留原档",
+      "ok": true,
+      "detail": "{\"stars\":3,\"stats\":[\"本局用时00:30.000\",\"本局评价★★★\",\"存档保存失败，请检查本地存储后重试\",\"说明章节任务不计入常规竞速奖励\"],\"raw\":null}",
+      "evidence": "真实 finish()+存储故障注入"
+    },
+    {
+      "item": "横屏776x402/未登录 损坏章节档提示且不被覆盖",
+      "ok": true,
+      "detail": "{\"text\":\"章节存档无法读取，暂不能开始任务。请检查本地存储或恢复可用存档。\",\"raw\":\"{broken\"}",
+      "evidence": "真实章节页"
+    },
+    {
+      "item": "横屏776x402/未登录 [探针] 损坏档下完成任务不覆盖原始数据且不宣称发奖",
+      "ok": true,
+      "detail": "{\"stats\":[\"本局用时00:30.000\",\"本局评价★★★\",\"存档保存失败，请检查本地存储后重试\",\"说明章节任务不计入常规竞速奖励\"],\"raw\":\"{broken\"}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "横屏776x402/未登录 未来版本章节档提示且不被覆盖",
+      "ok": true,
+      "detail": "{\"text\":\"章节存档无法读取，暂不能开始任务。请检查本地存储或恢复可用存档。\",\"raw\":\"{\\\"version\\\":99,\\\"stages\\\":{},\\\"awarded\\\":[]}\"}",
+      "evidence": "真实章节页"
+    },
+    {
+      "item": "横屏776x402/未登录 模拟云快照收集章节键、恢复与撤销后章节页从本地重读",
+      "ok": true,
+      "detail": "{\"chapterInCloud\":true,\"applied\":{\"written\":8,\"back\":true},\"undone\":{\"written\":8,\"removed\":0,\"preserved\":0,\"legacy\":false},\"afterApply\":{\"title\":\"冲上领奖台  ★\",\"detail\":\"竞速前三 · 二星：连漂 ×2 · 三星：无碰撞 · 称号「冲上领奖台」\",\"button\":\"再挑战\",\"disabled\":false,\"aria\":\"冲上领奖台 再挑战\",\"rect\":{\"x\":670,\"y\":56.5,\"w\":78,\"h\":44},\"reachable\":true},\"afterUndo\":{\"title\":\"冲上领奖台  ★★★\",\"detail\":\"竞速前三 · 二星：连漂 ×2 · 三星：无碰撞 · 称号「冲上领奖台」 已获得\",\"button\":\"再挑战\",\"disabled\":false,\"aria\":\"冲上领奖台 再挑战\",\"rect\":{\"x\":670,\"y\":14.5,\"w\":78,\"h\":44},\"reachable\":true}}",
+      "evidence": "模拟云存档+真实章节页"
+    },
+    {
+      "item": "横屏776x402/未登录 离线可玩且自由赛制设置未被章节改变",
+      "ok": true,
+      "detail": "{\"freeP\":{\"mode\":\"pursuit\",\"cars\":2,\"carD\":[0,80],\"L\":2028,\"LAPS\":1,\"difficulty\":1},\"freeC\":{\"mode\":\"checkpoint\",\"remaining\":9,\"bonus\":7,\"points\":[507,1014,1521]},\"bayFree\":{\"pursuit\":\"blocked\",\"checkpoint\":\"blocked\"}}",
+      "evidence": "真实主循环+离线上下文"
+    },
+    {
+      "item": "横屏776x402/未登录 存储与兼容验证无云覆盖写入、无脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[],\"errs\":[]}",
+      "evidence": "模拟SDK+控制台"
+    },
+    {
+      "item": "横屏776x402/登录 旧档无章节键时视为空章节、旧成就与生涯不被迁移",
+      "ok": true,
+      "detail": "{\"stars\":[\"冲上领奖台  未通关\",\"连续弯道  未通关\",\"最后车手  未通关\",\"争分夺秒  未通关\",\"雨中驰行  未通关\",\"追上烈风  未通关\"],\"raw\":null}",
+      "evidence": "真实章节页"
+    },
+    {
+      "item": "横屏776x402/登录 [探针] 本地存储写入失败时不宣称获得称号且保留原档",
+      "ok": true,
+      "detail": "{\"stars\":3,\"stats\":[\"本局用时00:30.000\",\"本局评价★★★\",\"存档保存失败，请检查本地存储后重试\",\"说明章节任务不计入常规竞速奖励\"],\"raw\":null}",
+      "evidence": "真实 finish()+存储故障注入"
+    },
+    {
+      "item": "横屏776x402/登录 损坏章节档提示且不被覆盖",
+      "ok": true,
+      "detail": "{\"text\":\"章节存档无法读取，暂不能开始任务。请检查本地存储或恢复可用存档。\",\"raw\":\"{broken\"}",
+      "evidence": "真实章节页"
+    },
+    {
+      "item": "横屏776x402/登录 [探针] 损坏档下完成任务不覆盖原始数据且不宣称发奖",
+      "ok": true,
+      "detail": "{\"stats\":[\"本局用时00:30.000\",\"本局评价★★★\",\"存档保存失败，请检查本地存储后重试\",\"说明章节任务不计入常规竞速奖励\"],\"raw\":\"{broken\"}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "横屏776x402/登录 未来版本章节档提示且不被覆盖",
+      "ok": true,
+      "detail": "{\"text\":\"章节存档无法读取，暂不能开始任务。请检查本地存储或恢复可用存档。\",\"raw\":\"{\\\"version\\\":99,\\\"stages\\\":{},\\\"awarded\\\":[]}\"}",
+      "evidence": "真实章节页"
+    },
+    {
+      "item": "横屏776x402/登录 模拟云快照收集章节键、恢复与撤销后章节页从本地重读",
+      "ok": true,
+      "detail": "{\"chapterInCloud\":true,\"applied\":{\"written\":8,\"back\":true},\"undone\":{\"written\":8,\"removed\":0,\"preserved\":0,\"legacy\":false},\"afterApply\":{\"title\":\"冲上领奖台  ★\",\"detail\":\"竞速前三 · 二星：连漂 ×2 · 三星：无碰撞 · 称号「冲上领奖台」\",\"button\":\"再挑战\",\"disabled\":false,\"aria\":\"冲上领奖台 再挑战\",\"rect\":{\"x\":670,\"y\":56.5,\"w\":78,\"h\":44},\"reachable\":true},\"afterUndo\":{\"title\":\"冲上领奖台  ★★★\",\"detail\":\"竞速前三 · 二星：连漂 ×2 · 三星：无碰撞 · 称号「冲上领奖台」 已获得\",\"button\":\"再挑战\",\"disabled\":false,\"aria\":\"冲上领奖台 再挑战\",\"rect\":{\"x\":670,\"y\":14.5,\"w\":78,\"h\":44},\"reachable\":true}}",
+      "evidence": "模拟云存档+真实章节页"
+    },
+    {
+      "item": "横屏776x402/登录 离线可玩且自由赛制设置未被章节改变",
+      "ok": true,
+      "detail": "{\"freeP\":{\"mode\":\"pursuit\",\"cars\":2,\"carD\":[0,80],\"L\":2028,\"LAPS\":1,\"difficulty\":1},\"freeC\":{\"mode\":\"checkpoint\",\"remaining\":9,\"bonus\":7,\"points\":[507,1014,1521]},\"bayFree\":{\"pursuit\":\"blocked\",\"checkpoint\":\"blocked\"}}",
+      "evidence": "真实主循环+离线上下文"
+    },
+    {
+      "item": "横屏776x402/登录 存储与兼容验证无云覆盖写入、无脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[\"resolve_session\"],\"errs\":[]}",
+      "evidence": "模拟SDK+控制台"
+    },
+    {
+      "item": "PC1280x800/未登录 旧档无章节键时视为空章节、旧成就与生涯不被迁移",
+      "ok": true,
+      "detail": "{\"stars\":[\"冲上领奖台  未通关\",\"连续弯道  未通关\",\"最后车手  未通关\",\"争分夺秒  未通关\",\"雨中驰行  未通关\",\"追上烈风  未通关\"],\"raw\":null}",
+      "evidence": "真实章节页"
+    },
+    {
+      "item": "PC1280x800/未登录 [探针] 本地存储写入失败时不宣称获得称号且保留原档",
+      "ok": true,
+      "detail": "{\"stars\":3,\"stats\":[\"本局用时00:30.000\",\"本局评价★★★\",\"存档保存失败，请检查本地存储后重试\",\"说明章节任务不计入常规竞速奖励\"],\"raw\":null}",
+      "evidence": "真实 finish()+存储故障注入"
+    },
+    {
+      "item": "PC1280x800/未登录 损坏章节档提示且不被覆盖",
+      "ok": true,
+      "detail": "{\"text\":\"章节存档无法读取，暂不能开始任务。请检查本地存储或恢复可用存档。\",\"raw\":\"{broken\"}",
+      "evidence": "真实章节页"
+    },
+    {
+      "item": "PC1280x800/未登录 [探针] 损坏档下完成任务不覆盖原始数据且不宣称发奖",
+      "ok": true,
+      "detail": "{\"stats\":[\"本局用时00:30.000\",\"本局评价★★★\",\"存档保存失败，请检查本地存储后重试\",\"说明章节任务不计入常规竞速奖励\"],\"raw\":\"{broken\"}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "PC1280x800/未登录 未来版本章节档提示且不被覆盖",
+      "ok": true,
+      "detail": "{\"text\":\"章节存档无法读取，暂不能开始任务。请检查本地存储或恢复可用存档。\",\"raw\":\"{\\\"version\\\":99,\\\"stages\\\":{},\\\"awarded\\\":[]}\"}",
+      "evidence": "真实章节页"
+    },
+    {
+      "item": "PC1280x800/未登录 模拟云快照收集章节键、恢复与撤销后章节页从本地重读",
+      "ok": true,
+      "detail": "{\"chapterInCloud\":true,\"applied\":{\"written\":8,\"back\":true},\"undone\":{\"written\":8,\"removed\":0,\"preserved\":0,\"legacy\":false},\"afterApply\":{\"title\":\"冲上领奖台  ★\",\"detail\":\"竞速前三 · 二星：连漂 ×2 · 三星：无碰撞 · 称号「冲上领奖台」\",\"button\":\"再挑战\",\"disabled\":false,\"aria\":\"冲上领奖台 再挑战\",\"rect\":{\"x\":771.5,\"y\":297,\"w\":78,\"h\":44},\"reachable\":true},\"afterUndo\":{\"title\":\"冲上领奖台  ★★★\",\"detail\":\"竞速前三 · 二星：连漂 ×2 · 三星：无碰撞 · 称号「冲上领奖台」 已获得\",\"button\":\"再挑战\",\"disabled\":false,\"aria\":\"冲上领奖台 再挑战\",\"rect\":{\"x\":771.5,\"y\":280,\"w\":78,\"h\":44},\"reachable\":true}}",
+      "evidence": "模拟云存档+真实章节页"
+    },
+    {
+      "item": "PC1280x800/未登录 离线可玩且自由赛制设置未被章节改变",
+      "ok": true,
+      "detail": "{\"freeP\":{\"mode\":\"pursuit\",\"cars\":2,\"carD\":[0,80],\"L\":2028,\"LAPS\":1,\"difficulty\":1},\"freeC\":{\"mode\":\"checkpoint\",\"remaining\":9,\"bonus\":7,\"points\":[507,1014,1521]},\"bayFree\":{\"pursuit\":\"blocked\",\"checkpoint\":\"blocked\"}}",
+      "evidence": "真实主循环+离线上下文"
+    },
+    {
+      "item": "PC1280x800/未登录 存储与兼容验证无云覆盖写入、无脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[],\"errs\":[]}",
+      "evidence": "模拟SDK+控制台"
+    },
+    {
+      "item": "PC1280x800/登录 旧档无章节键时视为空章节、旧成就与生涯不被迁移",
+      "ok": true,
+      "detail": "{\"stars\":[\"冲上领奖台  未通关\",\"连续弯道  未通关\",\"最后车手  未通关\",\"争分夺秒  未通关\",\"雨中驰行  未通关\",\"追上烈风  未通关\"],\"raw\":null}",
+      "evidence": "真实章节页"
+    },
+    {
+      "item": "PC1280x800/登录 [探针] 本地存储写入失败时不宣称获得称号且保留原档",
+      "ok": true,
+      "detail": "{\"stars\":3,\"stats\":[\"本局用时00:30.000\",\"本局评价★★★\",\"存档保存失败，请检查本地存储后重试\",\"说明章节任务不计入常规竞速奖励\"],\"raw\":null}",
+      "evidence": "真实 finish()+存储故障注入"
+    },
+    {
+      "item": "PC1280x800/登录 损坏章节档提示且不被覆盖",
+      "ok": true,
+      "detail": "{\"text\":\"章节存档无法读取，暂不能开始任务。请检查本地存储或恢复可用存档。\",\"raw\":\"{broken\"}",
+      "evidence": "真实章节页"
+    },
+    {
+      "item": "PC1280x800/登录 [探针] 损坏档下完成任务不覆盖原始数据且不宣称发奖",
+      "ok": true,
+      "detail": "{\"stats\":[\"本局用时00:30.000\",\"本局评价★★★\",\"存档保存失败，请检查本地存储后重试\",\"说明章节任务不计入常规竞速奖励\"],\"raw\":\"{broken\"}",
+      "evidence": "真实 finish()+探针"
+    },
+    {
+      "item": "PC1280x800/登录 未来版本章节档提示且不被覆盖",
+      "ok": true,
+      "detail": "{\"text\":\"章节存档无法读取，暂不能开始任务。请检查本地存储或恢复可用存档。\",\"raw\":\"{\\\"version\\\":99,\\\"stages\\\":{},\\\"awarded\\\":[]}\"}",
+      "evidence": "真实章节页"
+    },
+    {
+      "item": "PC1280x800/登录 模拟云快照收集章节键、恢复与撤销后章节页从本地重读",
+      "ok": true,
+      "detail": "{\"chapterInCloud\":true,\"applied\":{\"written\":8,\"back\":true},\"undone\":{\"written\":8,\"removed\":0,\"preserved\":0,\"legacy\":false},\"afterApply\":{\"title\":\"冲上领奖台  ★\",\"detail\":\"竞速前三 · 二星：连漂 ×2 · 三星：无碰撞 · 称号「冲上领奖台」\",\"button\":\"再挑战\",\"disabled\":false,\"aria\":\"冲上领奖台 再挑战\",\"rect\":{\"x\":771.5,\"y\":297,\"w\":78,\"h\":44},\"reachable\":true},\"afterUndo\":{\"title\":\"冲上领奖台  ★★★\",\"detail\":\"竞速前三 · 二星：连漂 ×2 · 三星：无碰撞 · 称号「冲上领奖台」 已获得\",\"button\":\"再挑战\",\"disabled\":false,\"aria\":\"冲上领奖台 再挑战\",\"rect\":{\"x\":771.5,\"y\":280,\"w\":78,\"h\":44},\"reachable\":true}}",
+      "evidence": "模拟云存档+真实章节页"
+    },
+    {
+      "item": "PC1280x800/登录 离线可玩且自由赛制设置未被章节改变",
+      "ok": true,
+      "detail": "{\"freeP\":{\"mode\":\"pursuit\",\"cars\":2,\"carD\":[0,80],\"L\":2028,\"LAPS\":1,\"difficulty\":1},\"freeC\":{\"mode\":\"checkpoint\",\"remaining\":9,\"bonus\":7,\"points\":[507,1014,1521]},\"bayFree\":{\"pursuit\":\"blocked\",\"checkpoint\":\"blocked\"}}",
+      "evidence": "真实主循环+离线上下文"
+    },
+    {
+      "item": "PC1280x800/登录 存储与兼容验证无云覆盖写入、无脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[\"resolve_session\"],\"errs\":[]}",
+      "evidence": "模拟SDK+控制台"
+    },
+    {
+      "item": "竖屏402x776/未登录 B1 末位淘汰五轮 6→5→4→3→2→1 与旧成绩不变",
+      "ok": true,
+      "detail": "{\"counts\":[6,5,4,3,2,1],\"result\":{\"position\":1,\"reason\":\"win\",\"won\":true,\"time\":0.035202226936094434,\"distance\":10140},\"phase\":\"finish\"}",
+      "evidence": "主循环"
+    },
+    {
+      "item": "竖屏402x776/未登录 B3 自由追击仍夜港 80 m 双车专业难度",
+      "ok": true,
+      "detail": "{\"mode\":\"pursuit\",\"course\":\"port\",\"carD\":[0,80],\"difficulty\":1}",
+      "evidence": "真实入口"
+    },
+    {
+      "item": "竖屏402x776/未登录 B3 自由续时仍夜港 9 秒 + 7 秒三点",
+      "ok": true,
+      "detail": "{\"mode\":\"checkpoint\",\"course\":\"port\",\"cp\":{\"config\":{\"mode\":\"checkpoint\",\"course\":\"port\",\"rule\":\"ordinary-current\",\"participants\":[0],\"distance\":2028},\"points\":[507,1014,1521],\"remaining\":9,\"bonus\":7,\"next\":0,\"result\":null}}",
+      "evidence": "真实入口"
+    },
+    {
+      "item": "竖屏402x776/未登录 A5 经典 v1 计时入口不变",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"trial\":true,\"preferred\":1}",
+      "evidence": "真实入口"
+    },
+    {
+      "item": "竖屏402x776/未登录 A5 首页 v2 计时入口不变",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"trial\":true,\"preferred\":2}",
+      "evidence": "真实入口"
+    },
+    {
+      "item": "竖屏402x776/未登录 未完成锦标赛与旧档读取正常",
+      "ok": true,
+      "detail": "{\"open\":true,\"title\":\"第 1 站完成 · 总排名第 1 名\",\"info\":\"专业 · 夜港高架 · 第 1 名 · 2100:00.000\",\"boardSize\":3,\"savedRounds\":1,\"nextIndex\":2}",
+      "evidence": "真实面板"
+    },
+    {
+      "item": "竖屏402x776/未登录 旧三站与六站顺序及 R1 校验不变",
+      "ok": true,
+      "detail": "{\"three\":[5,1,3],\"six\":[5,0,1,2,3,4],\"r1\":false}",
+      "evidence": "核心函数"
+    },
+    {
+      "item": "竖屏402x776/未登录 回归无云覆盖写入、无脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[],\"errs\":[]}",
+      "evidence": "模拟SDK+控制台"
+    },
+    {
+      "item": "竖屏402x776/登录 B1 末位淘汰五轮 6→5→4→3→2→1 与旧成绩不变",
+      "ok": true,
+      "detail": "{\"counts\":[6,5,4,3,2,1],\"result\":{\"position\":1,\"reason\":\"win\",\"won\":true,\"time\":0.035202226936094434,\"distance\":10140},\"phase\":\"finish\"}",
+      "evidence": "主循环"
+    },
+    {
+      "item": "竖屏402x776/登录 B3 自由追击仍夜港 80 m 双车专业难度",
+      "ok": true,
+      "detail": "{\"mode\":\"pursuit\",\"course\":\"port\",\"carD\":[0,80],\"difficulty\":1}",
+      "evidence": "真实入口"
+    },
+    {
+      "item": "竖屏402x776/登录 B3 自由续时仍夜港 9 秒 + 7 秒三点",
+      "ok": true,
+      "detail": "{\"mode\":\"checkpoint\",\"course\":\"port\",\"cp\":{\"config\":{\"mode\":\"checkpoint\",\"course\":\"port\",\"rule\":\"ordinary-current\",\"participants\":[0],\"distance\":2028},\"points\":[507,1014,1521],\"remaining\":9,\"bonus\":7,\"next\":0,\"result\":null}}",
+      "evidence": "真实入口"
+    },
+    {
+      "item": "竖屏402x776/登录 A5 经典 v1 计时入口不变",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"trial\":true,\"preferred\":1}",
+      "evidence": "真实入口"
+    },
+    {
+      "item": "竖屏402x776/登录 A5 首页 v2 计时入口不变",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"trial\":true,\"preferred\":2}",
+      "evidence": "真实入口"
+    },
+    {
+      "item": "竖屏402x776/登录 未完成锦标赛与旧档读取正常",
+      "ok": true,
+      "detail": "{\"open\":true,\"title\":\"第 1 站完成 · 总排名第 1 名\",\"info\":\"专业 · 夜港高架 · 第 1 名 · 2100:00.000\",\"boardSize\":3,\"savedRounds\":1,\"nextIndex\":2}",
+      "evidence": "真实面板"
+    },
+    {
+      "item": "竖屏402x776/登录 旧三站与六站顺序及 R1 校验不变",
+      "ok": true,
+      "detail": "{\"three\":[5,1,3],\"six\":[5,0,1,2,3,4],\"r1\":false}",
+      "evidence": "核心函数"
+    },
+    {
+      "item": "竖屏402x776/登录 回归无云覆盖写入、无脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[\"resolve_session\"],\"errs\":[]}",
+      "evidence": "模拟SDK+控制台"
+    },
+    {
+      "item": "横屏776x402/未登录 B1 末位淘汰五轮 6→5→4→3→2→1 与旧成绩不变",
+      "ok": true,
+      "detail": "{\"counts\":[6,5,4,3,2,1],\"result\":{\"position\":1,\"reason\":\"win\",\"won\":true,\"time\":0.035202226936094434,\"distance\":10140},\"phase\":\"finish\"}",
+      "evidence": "主循环"
+    },
+    {
+      "item": "横屏776x402/未登录 B3 自由追击仍夜港 80 m 双车专业难度",
+      "ok": true,
+      "detail": "{\"mode\":\"pursuit\",\"course\":\"port\",\"carD\":[0,80],\"difficulty\":1}",
+      "evidence": "真实入口"
+    },
+    {
+      "item": "横屏776x402/未登录 B3 自由续时仍夜港 9 秒 + 7 秒三点",
+      "ok": true,
+      "detail": "{\"mode\":\"checkpoint\",\"course\":\"port\",\"cp\":{\"config\":{\"mode\":\"checkpoint\",\"course\":\"port\",\"rule\":\"ordinary-current\",\"participants\":[0],\"distance\":2028},\"points\":[507,1014,1521],\"remaining\":9,\"bonus\":7,\"next\":0,\"result\":null}}",
+      "evidence": "真实入口"
+    },
+    {
+      "item": "横屏776x402/未登录 A5 经典 v1 计时入口不变",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"trial\":true,\"preferred\":1}",
+      "evidence": "真实入口"
+    },
+    {
+      "item": "横屏776x402/未登录 A5 首页 v2 计时入口不变",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"trial\":true,\"preferred\":2}",
+      "evidence": "真实入口"
+    },
+    {
+      "item": "横屏776x402/未登录 未完成锦标赛与旧档读取正常",
+      "ok": true,
+      "detail": "{\"open\":true,\"title\":\"第 1 站完成 · 总排名第 1 名\",\"info\":\"专业 · 夜港高架 · 第 1 名 · 2100:00.000\",\"boardSize\":3,\"savedRounds\":1,\"nextIndex\":2}",
+      "evidence": "真实面板"
+    },
+    {
+      "item": "横屏776x402/未登录 旧三站与六站顺序及 R1 校验不变",
+      "ok": true,
+      "detail": "{\"three\":[5,1,3],\"six\":[5,0,1,2,3,4],\"r1\":false}",
+      "evidence": "核心函数"
+    },
+    {
+      "item": "横屏776x402/未登录 回归无云覆盖写入、无脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[],\"errs\":[]}",
+      "evidence": "模拟SDK+控制台"
+    },
+    {
+      "item": "横屏776x402/登录 B1 末位淘汰五轮 6→5→4→3→2→1 与旧成绩不变",
+      "ok": true,
+      "detail": "{\"counts\":[6,5,4,3,2,1],\"result\":{\"position\":1,\"reason\":\"win\",\"won\":true,\"time\":0.035202226936094434,\"distance\":10140},\"phase\":\"finish\"}",
+      "evidence": "主循环"
+    },
+    {
+      "item": "横屏776x402/登录 B3 自由追击仍夜港 80 m 双车专业难度",
+      "ok": true,
+      "detail": "{\"mode\":\"pursuit\",\"course\":\"port\",\"carD\":[0,80],\"difficulty\":1}",
+      "evidence": "真实入口"
+    },
+    {
+      "item": "横屏776x402/登录 B3 自由续时仍夜港 9 秒 + 7 秒三点",
+      "ok": true,
+      "detail": "{\"mode\":\"checkpoint\",\"course\":\"port\",\"cp\":{\"config\":{\"mode\":\"checkpoint\",\"course\":\"port\",\"rule\":\"ordinary-current\",\"participants\":[0],\"distance\":2028},\"points\":[507,1014,1521],\"remaining\":9,\"bonus\":7,\"next\":0,\"result\":null}}",
+      "evidence": "真实入口"
+    },
+    {
+      "item": "横屏776x402/登录 A5 经典 v1 计时入口不变",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"trial\":true,\"preferred\":1}",
+      "evidence": "真实入口"
+    },
+    {
+      "item": "横屏776x402/登录 A5 首页 v2 计时入口不变",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"trial\":true,\"preferred\":2}",
+      "evidence": "真实入口"
+    },
+    {
+      "item": "横屏776x402/登录 未完成锦标赛与旧档读取正常",
+      "ok": true,
+      "detail": "{\"open\":true,\"title\":\"第 1 站完成 · 总排名第 1 名\",\"info\":\"专业 · 夜港高架 · 第 1 名 · 2100:00.000\",\"boardSize\":3,\"savedRounds\":1,\"nextIndex\":2}",
+      "evidence": "真实面板"
+    },
+    {
+      "item": "横屏776x402/登录 旧三站与六站顺序及 R1 校验不变",
+      "ok": true,
+      "detail": "{\"three\":[5,1,3],\"six\":[5,0,1,2,3,4],\"r1\":false}",
+      "evidence": "核心函数"
+    },
+    {
+      "item": "横屏776x402/登录 回归无云覆盖写入、无脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[\"resolve_session\"],\"errs\":[]}",
+      "evidence": "模拟SDK+控制台"
+    },
+    {
+      "item": "PC1280x800/未登录 B1 末位淘汰五轮 6→5→4→3→2→1 与旧成绩不变",
+      "ok": true,
+      "detail": "{\"counts\":[6,5,4,3,2,1],\"result\":{\"position\":1,\"reason\":\"win\",\"won\":true,\"time\":0.035202226936094434,\"distance\":10140},\"phase\":\"finish\"}",
+      "evidence": "主循环"
+    },
+    {
+      "item": "PC1280x800/未登录 B3 自由追击仍夜港 80 m 双车专业难度",
+      "ok": true,
+      "detail": "{\"mode\":\"pursuit\",\"course\":\"port\",\"carD\":[0,80],\"difficulty\":1}",
+      "evidence": "真实入口"
+    },
+    {
+      "item": "PC1280x800/未登录 B3 自由续时仍夜港 9 秒 + 7 秒三点",
+      "ok": true,
+      "detail": "{\"mode\":\"checkpoint\",\"course\":\"port\",\"cp\":{\"config\":{\"mode\":\"checkpoint\",\"course\":\"port\",\"rule\":\"ordinary-current\",\"participants\":[0],\"distance\":2028},\"points\":[507,1014,1521],\"remaining\":9,\"bonus\":7,\"next\":0,\"result\":null}}",
+      "evidence": "真实入口"
+    },
+    {
+      "item": "PC1280x800/未登录 A5 经典 v1 计时入口不变",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"trial\":true,\"preferred\":1}",
+      "evidence": "真实入口"
+    },
+    {
+      "item": "PC1280x800/未登录 A5 首页 v2 计时入口不变",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"trial\":true,\"preferred\":2}",
+      "evidence": "真实入口"
+    },
+    {
+      "item": "PC1280x800/未登录 未完成锦标赛与旧档读取正常",
+      "ok": true,
+      "detail": "{\"open\":true,\"title\":\"第 1 站完成 · 总排名第 1 名\",\"info\":\"专业 · 夜港高架 · 第 1 名 · 2100:00.000\",\"boardSize\":3,\"savedRounds\":1,\"nextIndex\":2}",
+      "evidence": "真实面板"
+    },
+    {
+      "item": "PC1280x800/未登录 旧三站与六站顺序及 R1 校验不变",
+      "ok": true,
+      "detail": "{\"three\":[5,1,3],\"six\":[5,0,1,2,3,4],\"r1\":false}",
+      "evidence": "核心函数"
+    },
+    {
+      "item": "PC1280x800/未登录 回归无云覆盖写入、无脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[],\"errs\":[]}",
+      "evidence": "模拟SDK+控制台"
+    },
+    {
+      "item": "PC1280x800/登录 B1 末位淘汰五轮 6→5→4→3→2→1 与旧成绩不变",
+      "ok": true,
+      "detail": "{\"counts\":[6,5,4,3,2,1],\"result\":{\"position\":1,\"reason\":\"win\",\"won\":true,\"time\":0.035202226936094434,\"distance\":10140},\"phase\":\"finish\"}",
+      "evidence": "主循环"
+    },
+    {
+      "item": "PC1280x800/登录 B3 自由追击仍夜港 80 m 双车专业难度",
+      "ok": true,
+      "detail": "{\"mode\":\"pursuit\",\"course\":\"port\",\"carD\":[0,80],\"difficulty\":1}",
+      "evidence": "真实入口"
+    },
+    {
+      "item": "PC1280x800/登录 B3 自由续时仍夜港 9 秒 + 7 秒三点",
+      "ok": true,
+      "detail": "{\"mode\":\"checkpoint\",\"course\":\"port\",\"cp\":{\"config\":{\"mode\":\"checkpoint\",\"course\":\"port\",\"rule\":\"ordinary-current\",\"participants\":[0],\"distance\":2028},\"points\":[507,1014,1521],\"remaining\":9,\"bonus\":7,\"next\":0,\"result\":null}}",
+      "evidence": "真实入口"
+    },
+    {
+      "item": "PC1280x800/登录 A5 经典 v1 计时入口不变",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"trial\":true,\"preferred\":1}",
+      "evidence": "真实入口"
+    },
+    {
+      "item": "PC1280x800/登录 A5 首页 v2 计时入口不变",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"trial\":true,\"preferred\":2}",
+      "evidence": "真实入口"
+    },
+    {
+      "item": "PC1280x800/登录 未完成锦标赛与旧档读取正常",
+      "ok": true,
+      "detail": "{\"open\":true,\"title\":\"第 1 站完成 · 总排名第 1 名\",\"info\":\"专业 · 夜港高架 · 第 1 名 · 2100:00.000\",\"boardSize\":3,\"savedRounds\":1,\"nextIndex\":2}",
+      "evidence": "真实面板"
+    },
+    {
+      "item": "PC1280x800/登录 旧三站与六站顺序及 R1 校验不变",
+      "ok": true,
+      "detail": "{\"three\":[5,1,3],\"six\":[5,0,1,2,3,4],\"r1\":false}",
+      "evidence": "核心函数"
+    },
+    {
+      "item": "PC1280x800/登录 回归无云覆盖写入、无脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[\"resolve_session\"],\"errs\":[]}",
+      "evidence": "模拟SDK+控制台"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{"at":"2026-12-23T05:03:26Z","suites":[
+  {"name":"cloud-save-ux","exit":0,"ok":true,"tail":"边界：桌面 Chrome 模拟视口 + 内存 mock SDK，非实体真机/微信内核；未连接真实云端，未使用真实玩家存档。"},
+  {"name":"nonrace-layout","exit":0,"ok":true,"tail":"ALL nonrace layout checks passed"},
+  {"name":"top-menu-bar","exit":0,"ok":true,"tail":"91/91 通过"},
+  {"name":"logged-in-ui","exit":0,"ok":true,"tail":"全部登录态 UI 分支验证通过（本地模拟、合成账号，非真实账号/云端）"},
+  {"name":"portrait-zoom-button","exit":0,"ok":true,"tail":"全部通过（桌面 Chrome 模拟视口，非实体真机）"},
+  {"name":"text-selection-guard","exit":0,"ok":true,"tail":"总计 113 项：113 PASS / 0 FAIL"},
+  {"name":"wechat-longpress","exit":0,"ok":true,"tail":"总计 18 项：18 PASS / 0 FAIL"},
+  {"name":"device-verification","exit":1,"ok":false,"tail":"真机不可自动化（须按清单在实体设备执行）：真实成绩写入云端、真实跨日换题、真机 GPU 帧率与渲染。"}]}
