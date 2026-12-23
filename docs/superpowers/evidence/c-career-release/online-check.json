@@ -1,0 +1,145 @@
+{
+  "meta": {
+    "at": "2026-12-23T06:26:00.229Z",
+    "node": "v22.23.4",
+    "url": "https://overdrive-nightshift-63026.app.workbuddy.host/?sharecode=QRQW5M6N5G",
+    "onlineSha256": "50e1bd12e3433587b86084e175d6b5ebed6bc7f03e70bbc11976886657295125",
+    "deploySha256": "50e1bd12e3433587b86084e175d6b5ebed6bc7f03e70bbc11976886657295125",
+    "rawEqDeploy": true,
+    "mode": "真实线上 HTML + 注入只读探针 + 模拟 SDK + 合成 localStorage；未登录、未提交成绩、未覆盖真实存档、未写真实云端",
+    "isolation": "fresh context, document route fulfilled with online HTML + probe, SDK from CDN route stub, write RPC blocked"
+  },
+  "source": {
+    "careerTabs": true,
+    "chapterProgressKey": true,
+    "validChapterProgress": true,
+    "completeChapterStage": true,
+    "loadChapterProgress": true,
+    "commitChapterProgress": true,
+    "chapterStages": true,
+    "chapterUnlocked": true,
+    "chapterStars": true,
+    "startChapter": true,
+    "chapterResult": true,
+    "chapterRun": true,
+    "checkpointStart": true,
+    "pursuitStart": true,
+    "descentStart": true,
+    "eliminationStart": true,
+    "legacyTrial": true,
+    "v2": true,
+    "supported": true
+  },
+  "compat": {
+    "pb": 55000,
+    "lapRecord": 27000,
+    "careerRaces": 31,
+    "cup": true,
+    "key1": "nightshift-trial-v1-port",
+    "key2": "nightshift-trial-v2-port",
+    "homeRule": 2,
+    "dailyRule": 1,
+    "chapterKey": "nightshift-chapters-v1",
+    "chapterRaw": null,
+    "stageCount": 6,
+    "stageIds": [
+      "port-podium",
+      "port-link",
+      "port-elimination",
+      "bay-time",
+      "bay-clean",
+      "bay-pursuit"
+    ]
+  },
+  "summary": {
+    "total": 14,
+    "pass": 14,
+    "fail": 0
+  },
+  "results": [
+    {
+      "item": "线上原始 HTML 与部署产物字节一致",
+      "ok": true,
+      "detail": "{\"online\":\"50e1bd12e3433587b86084e175d6b5ebed6bc7f03e70bbc11976886657295125\",\"deploy\":\"50e1bd12e3433587b86084e175d6b5ebed6bc7f03e70bbc11976886657295125\"}",
+      "evidence": "sha256 只读比对"
+    },
+    {
+      "item": "线上产物含 C 章节存储/判定核心与 B3/B2/B1/A5 既有标记",
+      "ok": true,
+      "detail": "{\"careerTabs\":true,\"chapterProgressKey\":true,\"validChapterProgress\":true,\"completeChapterStage\":true,\"loadChapterProgress\":true,\"commitChapterProgress\":true,\"chapterStages\":true,\"chapterUnlocked\":true,\"chapterStars\":true,\"startChapter\":true,\"chapterResult\":true,\"chapterRun\":true,\"checkpointStart\":true,\"pursuitStart\":true,\"descentStart\":true,\"eliminationStart\":true,\"legacyTrial\":true,\"v2\":true,\"supported\":true}",
+      "evidence": "HTML 源码只读"
+    },
+    {
+      "item": "线上旧成绩/影子键/杯赛与每日 v1 保持兼容，章节独立键且无章节档",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"lapRecord\":27000,\"careerRaces\":31,\"cup\":true,\"key1\":\"nightshift-trial-v1-port\",\"key2\":\"nightshift-trial-v2-port\",\"homeRule\":2,\"dailyRule\":1,\"chapterKey\":\"nightshift-chapters-v1\",\"chapterRaw\":null,\"stageCount\":6,\"stageIds\":[\"port-podium\",\"port-link\",\"port-elimination\",\"bay-time\",\"bay-clean\",\"bay-pursuit\"]}",
+      "evidence": "只读函数评估+合成存档"
+    },
+    {
+      "item": "线上首页原有入口与生涯/更多赛制入口可见可达",
+      "ok": true,
+      "detail": "{\"standard\":{\"visible\":true,\"inViewport\":true,\"hit\":true},\"sprint\":{\"visible\":true,\"inViewport\":true,\"hit\":true},\"cupButton\":{\"visible\":true,\"inViewport\":true,\"hit\":true},\"trial\":{\"visible\":true,\"inViewport\":true,\"hit\":true},\"dailyButton\":{\"visible\":true,\"inViewport\":true,\"hit\":true},\"moreModes\":{\"visible\":true,\"inViewport\":true,\"hit\":true},\"careerButton\":{\"visible\":true,\"inViewport\":true,\"hit\":true}}",
+      "evidence": "DOM 几何+命中"
+    },
+    {
+      "item": "线上生涯弹窗含「章节」标签且可见可达",
+      "ok": true,
+      "detail": "{\"text\":\"章节\",\"visible\":true,\"hit\":true}",
+      "evidence": "DOM 几何+命中"
+    },
+    {
+      "item": "线上章节页两章六关、目标文案、星级/称号与顺序解锁正确",
+      "ok": true,
+      "detail": "{\"headings\":[\"夜港高架\",\"落日海湾\"],\"rows\":[{\"title\":\"冲上领奖台  未通关\",\"detail\":\"竞速前三 · 二星：连漂 ×2 · 三星：无碰撞 · 称号「冲上领奖台」\",\"button\":\"开始\",\"disabled\":false},{\"title\":\"连续弯道  未通关\",\"detail\":\"首组 S 弯完成连漂并完赛 · 二星：至少 1 次完美漂移 · 三星：无碰撞 · 称号「连续弯道」\",\"button\":\"未解锁\",\"disabled\":true},{\"title\":\"最后车手  未通关\",\"detail\":\"淘汰赛夺冠 · 二星：连漂 ×2 · 三星：无碰撞 · 称号「最后车手」\",\"button\":\"未解锁\",\"disabled\":true},{\"title\":\"争分夺秒  未通关\",\"detail\":\"限时抵达终点 · 二星：完成 1 次漂移 · 三星：完赛剩余至少 2 秒 · 称号「争分夺秒」\",\"button\":\"开始\",\"disabled\":false},{\"title\":\"雨中驰行  未通关\",\"detail\":\"雨中无碰撞完赛 · 二星：完成 1 次漂移 · 三星：竞速前三 · 称号「雨中驰行」\",\"button\":\"未解锁\",\"disabled\":true},{\"title\":\"追上烈风  未通关\",\"detail\":\"追击获胜 · 二星：完成 1 次漂移 · 三星：无碰撞 · 称号「追上烈风」\",\"button\":\"未解锁\",\"disabled\":true}],\"hint\":\"每章依次解锁任务；达成目标获得一星，依次完成额外条件可获得更多星。章节称号在此展示。\",\"tabsPressed\":[\"false\",\"false\",\"false\",\"true\"]}",
+      "evidence": "真实页面文本+DOM"
+    },
+    {
+      "item": "线上章节页六关按钮与关闭按钮在 PC 视口可见可达",
+      "ok": true,
+      "detail": "{\"buttons\":[{\"text\":\"开始\",\"visible\":true,\"hit\":true,\"h\":44},{\"text\":\"未解锁\",\"visible\":true,\"hit\":true,\"h\":44},{\"text\":\"未解锁\",\"visible\":true,\"hit\":true,\"h\":44},{\"text\":\"开始\",\"visible\":true,\"hit\":true,\"h\":44},{\"text\":\"未解锁\",\"visible\":true,\"hit\":true,\"h\":44},{\"text\":\"未解锁\",\"visible\":true,\"hit\":true,\"h\":44}],\"close\":{\"visible\":true,\"hit\":true}}",
+      "evidence": "DOM 几何+命中"
+    },
+    {
+      "item": "线上真实入口进入章节首关且隔离常规赛制",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"chapter\":{\"id\":\"port-podium\",\"linkDone\":false},\"courseId\":\"port\",\"LAPS\":1,\"returnChapter\":{\"chapter\":{\"difficulty\":1,\"weatherKey\":\"port\"}},\"chapterRaw\":null}",
+      "evidence": "真实按钮+只读探针"
+    },
+    {
+      "item": "线上章节首关倒计时后开跑且 HUD 正常输出",
+      "ok": true,
+      "detail": "{\"phase\":\"race\",\"carD\":[0,8,13,19,26,31],\"hud\":\"6 | / 6 | LAP | 1 / 1 | 00:00.008 | 晴朗 | 超频  0% | 单圈  00:00.008 | 1 | KM/H | N₂O    64% | GO!\"}",
+      "evidence": "只读主循环推进+HUD文本"
+    },
+    {
+      "item": "线上核查未触发写类云请求",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "模拟SDK"
+    },
+    {
+      "item": "线上核查写类 RPC 拦截计数为 0",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "网络路由拦截"
+    },
+    {
+      "item": "线上核查无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "线上竖屏章节页滚动/按钮与关闭按钮可见可达",
+      "ok": true,
+      "detail": "{\"tab\":{\"visible\":true,\"hit\":true},\"close\":{\"visible\":true,\"hit\":true},\"buttons\":[{\"text\":\"开始\",\"visible\":true,\"hit\":true,\"h\":44},{\"text\":\"未解锁\",\"visible\":true,\"hit\":true,\"h\":44},{\"text\":\"未解锁\",\"visible\":true,\"hit\":true,\"h\":44},{\"text\":\"开始\",\"visible\":true,\"hit\":true,\"h\":44},{\"text\":\"未解锁\",\"visible\":true,\"hit\":true,\"h\":44},{\"text\":\"未解锁\",\"visible\":true,\"hit\":true,\"h\":44}],\"errs\":[]}",
+      "evidence": "DOM 几何+命中"
+    },
+    {
+      "item": "线上未来版本章节档不覆盖且提示无法读取",
+      "ok": true,
+      "detail": "{\"rows\":0,\"text\":\"章节存档无法读取，暂不能开始任务。请检查本地存储或恢复可用存档。\",\"raw\":\"{\\\"version\\\":99,\\\"stages\\\":{},\\\"awarded\\\":[]}\"}",
+      "evidence": "合成坏档+真实页面文本"
+    }
+  ]
+}
