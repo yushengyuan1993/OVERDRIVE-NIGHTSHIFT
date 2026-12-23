@@ -3767,6 +3767,17 @@ function forestLandscape(){
  quad(point(a,13,-2,-210),point(a,200,-2,-210),point(a,200,-2,210),point(a,13,-2,210),'#38758b',.1,6);
  return upload(true);
 }
+// 固定海湾最后弯道外侧的灯塔只生成静态场景网格，不触碰赛道及随机路线。
+function bayLighthouse(){
+ const a=at(L*.89),x=32;
+ block(a,x,2,0,11,4,11,'#633849');
+ block(a,x,8,0,8,8,8,'#f5dfc0');
+ block(a,x,14,0,7,4,7,'#c95343');
+ block(a,x,20,0,6.5,8,6.5,'#f5dfc0');
+ block(a,x,25,0,6.8,2,6.8,'#c95343');
+ block(a,x,29,0,5,6,5,'#fff3ad',.8);
+ block(a,x,33,0,7,2,7,'#c95343');
+}
 function landmarks(){
  if(course.code)return routeLandmarks();
  for(const section of shelters[course.id]||[])passage(...section);
@@ -3783,6 +3794,7 @@ function landmarks(){
    case 'bay':
      viaduct(.038,.185);viaduct(.218,.404);
      liner(-69,149,.4);liner(-411,101,1.2);liner(-159,-159,-.8);
+     bayLighthouse();
      break;
    case 'ice':
      for(const s of [.052,.18,.462,.637,.867])escarpment(s*L,s<.4?1:-1,true);

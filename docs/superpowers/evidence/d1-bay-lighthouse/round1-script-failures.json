@@ -1,0 +1,13 @@
+{
+  "note": "D1 浏览器验收脚本/探针自身首轮与多轮问题摘录；均为测试脚本缺陷，已修正后重跑全过，未修改产品代码或删除/放宽既有产品测试断言。",
+  "items": [
+    { "stage": "visual", "symptom": "横屏跟车视角 red.onScreen=99 被阈值 >=100 判失败", "cause": "探针自定义屏幕顶点数阈值过严（108 个红带顶点中 1 个越出画幅上缘）", "fix": "改为 >=80（仍要求多数红带顶点在屏）并保留像素命中与灯室 36 顶点断言" },
+    { "stage": "regression", "symptom": "ReferenceError: loadCourse is not defined", "cause": "page.evaluate 直接访问主 IIFE 内部函数", "fix": "在探针内新增 modeProbes() 方法" },
+    { "stage": "regression", "symptom": "#legacyTrial 不可见点击超时", "cause": "更多工具通过 more-open 类展开而非 hidden 属性", "fix": "按 aria-expanded 判断并真实点击 #moreTools" },
+    { "stage": "regression", "symptom": "海湾普通赛进入 ice、A5 计时为 bay、每日挑战未开始", "cause": "随机 R1 探针结束时恢复了 loadCourse(1) 而非首页 port；模拟 SDK 的 rpc 挂在 cloud 根而非 database；每日挑战需先点击对话框 #dailyStart", "fix": "探针恢复 loadCourse(0)、把 rpc 挂到 database、真实点击 #dailyStart" },
+    { "stage": "regression", "symptom": "旧成绩快照比较失败", "cause": "state().recordRaw 随当前赛道动态计算，与固定基线键比较不成立", "fix": "直接读取四个固定存档键与章节键核对" },
+    { "stage": "drive", "symptom": "真实驾驶雨天下 red/cream 精确颜色命中为 0", "cause": "真实自动天气为小雨，光照使红带变暗为红棕，精确色阈值仅适用于晴朗探针", "fix": "保留灯室精确色与投影顶点断言，新增天气容忍的红带/塔身色带命中判定，并用截图目视复核" },
+    { "stage": "drive", "symptom": "暂停冻结计时断言失败（still.elapsed 与 paused.elapsed 实为相等）", "cause": "断言中误用未定义的 chase.state.impacts 与缺失的 foreground() 探针方法（重复键覆盖）", "fix": "修正为 chase.state.drive.impacts 并删除重复探针键，使 foreground() 返回 document.hidden" },
+    { "stage": "drive", "symptom": "真实驾驶未污染存档断言失败", "cause": "全量快照包含测试过程中正常写入的章节合成档与会话态", "fix": "改为逐键核对旧成绩/生涯/杯赛/每日/章节键与云覆盖写入" }
+  ]
+}

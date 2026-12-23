@@ -1,0 +1,692 @@
+{
+  "meta": {
+    "at": "2026-12-23T07:12:03.541Z",
+    "elapsedMs": 45742,
+    "node": "v22.23.4",
+    "browser": "桌面 Chrome 159 via Playwright channel=chrome（WebGL2/SwiftShader）",
+    "env": "离线 game.invalid + 模拟 SDK + 合成存档；合成测试账号 10007；桌面模拟不描述为实体手机实测",
+    "part": "perf",
+    "shots": false,
+    "productSha256": "8b6dbbdd0816b610428c1f35eeee961b0f4b8896b3fb6c2dc5b7952892049fff",
+    "baselineSha256": "2f23ec3044396599627397c72f3b821cf828761cbb073606c3a267e8d886f3a9"
+  },
+  "summary": {
+    "total": 9,
+    "pass": 9,
+    "fail": 0
+  },
+  "results": [
+    {
+      "item": "基线源码为 0f6f6d4 提交中的 overdrive.html",
+      "ok": true,
+      "detail": "{\"baselineSha\":\"2f23ec3044396599627397c72f3b821cf828761cbb073606c3a267e8d886f3a9\",\"expected\":\"2f23ec3044396599627397c72f3b821cf828761cbb073606c3a267e8d886f3a9\"}",
+      "evidence": "git show 只读比对"
+    },
+    {
+      "item": "竖屏402x776 帧时间中位数/P95 与基线相当（无性能明显退化）",
+      "ok": true,
+      "detail": "{\"baseline\":{\"start\":[0.5,0.8],\"lighthouse\":[0.4,1]},\"current\":{\"start\":[0.5,0.8],\"lighthouse\":[0.4,0.7]}}",
+      "evidence": "同条件 3 轮交替采样"
+    },
+    {
+      "item": "竖屏402x776 切图耗时与基线相当",
+      "ok": true,
+      "detail": "{\"baseline\":[65.6,57.8],\"current\":[66.2,56.4]}",
+      "evidence": "12/24 次切图"
+    },
+    {
+      "item": "竖屏402x776 反复切图后 WebGL 活动资源无泄漏且与基线一致",
+      "ok": true,
+      "detail": "{\"baseline\":[{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":20},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":140,\"deleted\":92},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":284,\"deleted\":236}],\"current\":[{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":20},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":140,\"deleted\":92},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":284,\"deleted\":236}]}",
+      "evidence": "WebGL2 create/delete 计数"
+    },
+    {
+      "item": "竖屏402x776 灯塔仅增加固定海湾护栏网格 252 顶点",
+      "ok": true,
+      "detail": "{\"baseline\":79548,\"current\":79800,\"delta\":252}",
+      "evidence": "rails.count"
+    },
+    {
+      "item": "PC1280x800 帧时间中位数/P95 与基线相当（无性能明显退化）",
+      "ok": true,
+      "detail": "{\"baseline\":{\"start\":[0.6,1],\"lighthouse\":[0.4,1.6]},\"current\":{\"start\":[0.5,0.9],\"lighthouse\":[0.4,1.8]}}",
+      "evidence": "同条件 3 轮交替采样"
+    },
+    {
+      "item": "PC1280x800 切图耗时与基线相当",
+      "ok": true,
+      "detail": "{\"baseline\":[69.8,65],\"current\":[73,65.8]}",
+      "evidence": "12/24 次切图"
+    },
+    {
+      "item": "PC1280x800 反复切图后 WebGL 活动资源无泄漏且与基线一致",
+      "ok": true,
+      "detail": "{\"baseline\":[{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":20},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":140,\"deleted\":92},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":284,\"deleted\":236}],\"current\":[{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":20},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":140,\"deleted\":92},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":284,\"deleted\":236}]}",
+      "evidence": "WebGL2 create/delete 计数"
+    },
+    {
+      "item": "PC1280x800 灯塔仅增加固定海湾护栏网格 252 顶点",
+      "ok": true,
+      "detail": "{\"baseline\":79548,\"current\":79800,\"delta\":252}",
+      "evidence": "rails.count"
+    }
+  ],
+  "driveLog": null,
+  "perf": {
+    "method": {
+      "browser": "桌面 Chrome 159 (Playwright channel=chrome, SwiftShader WebGL2)",
+      "network": "离线 game.invalid + 模拟 SDK + 合成存档",
+      "controls": "替换 rAF 主循环，以固定 1/60 物理步 + 固定按键序列驱动；reducedMotion=reduce；scale3D=1；海湾 clear 天气；同设备/视口/起始位置/输入",
+      "frameSampling": "每轮 60 帧预热后采样 300 帧（起跑段）与 240 帧（末段灯塔 d=1550, v=72），对每帧 render()+telemetry() 墙钟耗时取中位数与 P95",
+      "switchSampling": "连续 loadCourse(1/0) 12 次与 24 次，取耗时中位数/P95；WebGL2 原型 create/delete 计数记录活动对象数",
+      "caveat": "SwiftShader CPU 光栅化，不代表真实 GPU；动态画质自适应关闭以保证可比性；每视口基线与当前交替重复 3 轮取中位数"
+    },
+    "viewports": {
+      "竖屏402x776": {
+        "baseline": {
+          "barriers": 79548,
+          "startMedian": 0.5,
+          "startP95": 0.8,
+          "lighthouseMedian": 0.4,
+          "lighthouseP95": 1,
+          "switch12Median": 65.6,
+          "switch12P95": 244.2,
+          "switch24Median": 57.8,
+          "gl0": {
+            "buffer": 15,
+            "vertexArray": 15,
+            "texture": 7,
+            "framebuffer": 4,
+            "program": 7,
+            "shader": 0,
+            "created": 68,
+            "deleted": 20
+          },
+          "gl12": {
+            "buffer": 15,
+            "vertexArray": 15,
+            "texture": 7,
+            "framebuffer": 4,
+            "program": 7,
+            "shader": 0,
+            "created": 140,
+            "deleted": 92
+          },
+          "gl24": {
+            "buffer": 15,
+            "vertexArray": 15,
+            "texture": 7,
+            "framebuffer": 4,
+            "program": 7,
+            "shader": 0,
+            "created": 284,
+            "deleted": 236
+          },
+          "trials": [
+            {
+              "start": {
+                "n": 300,
+                "median": 0.5,
+                "p95": 1,
+                "mean": 0.545,
+                "min": 0.2,
+                "max": 1.9,
+                "d": 372.2
+              },
+              "lighthouse": {
+                "n": 240,
+                "median": 0.6,
+                "p95": 2,
+                "mean": 0.791,
+                "min": 0.2,
+                "max": 4.5,
+                "d": 1872.3
+              },
+              "sw12": {
+                "n": 12,
+                "median": 66.1,
+                "p95": 204.6,
+                "mean": 75.225,
+                "min": 20.4,
+                "max": 204.6
+              },
+              "sw24": {
+                "n": 24,
+                "median": 54.6,
+                "p95": 142.3,
+                "mean": 48.821,
+                "min": 18.2,
+                "max": 187.6
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.4,
+                "p95": 0.6,
+                "mean": 0.401,
+                "min": 0.1,
+                "max": 1.3,
+                "d": 372.2
+              },
+              "lighthouse": {
+                "n": 240,
+                "median": 0.4,
+                "p95": 1,
+                "mean": 0.503,
+                "min": 0.1,
+                "max": 3.5,
+                "d": 1872.3
+              },
+              "sw12": {
+                "n": 12,
+                "median": 62.9,
+                "p95": 289.6,
+                "mean": 69.367,
+                "min": 21.5,
+                "max": 289.6
+              },
+              "sw24": {
+                "n": 24,
+                "median": 57.8,
+                "p95": 71.3,
+                "mean": 43.529,
+                "min": 19.8,
+                "max": 78.2
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.5,
+                "p95": 0.8,
+                "mean": 0.502,
+                "min": 0.2,
+                "max": 1.1,
+                "d": 372.2
+              },
+              "lighthouse": {
+                "n": 240,
+                "median": 0.4,
+                "p95": 0.5,
+                "mean": 0.399,
+                "min": 0.2,
+                "max": 1.2,
+                "d": 1872.3
+              },
+              "sw12": {
+                "n": 12,
+                "median": 65.6,
+                "p95": 244.2,
+                "mean": 69.95,
+                "min": 21.3,
+                "max": 244.2
+              },
+              "sw24": {
+                "n": 24,
+                "median": 59.3,
+                "p95": 73.2,
+                "mean": 44.65,
+                "min": 18.9,
+                "max": 80.4
+              }
+            }
+          ]
+        },
+        "current": {
+          "barriers": 79800,
+          "startMedian": 0.5,
+          "startP95": 0.8,
+          "lighthouseMedian": 0.4,
+          "lighthouseP95": 0.7,
+          "switch12Median": 66.2,
+          "switch12P95": 248.6,
+          "switch24Median": 56.4,
+          "gl0": {
+            "buffer": 15,
+            "vertexArray": 15,
+            "texture": 7,
+            "framebuffer": 4,
+            "program": 7,
+            "shader": 0,
+            "created": 68,
+            "deleted": 20
+          },
+          "gl12": {
+            "buffer": 15,
+            "vertexArray": 15,
+            "texture": 7,
+            "framebuffer": 4,
+            "program": 7,
+            "shader": 0,
+            "created": 140,
+            "deleted": 92
+          },
+          "gl24": {
+            "buffer": 15,
+            "vertexArray": 15,
+            "texture": 7,
+            "framebuffer": 4,
+            "program": 7,
+            "shader": 0,
+            "created": 284,
+            "deleted": 236
+          },
+          "trials": [
+            {
+              "start": {
+                "n": 300,
+                "median": 0.6,
+                "p95": 1.4,
+                "mean": 0.646,
+                "min": 0.2,
+                "max": 4.5,
+                "d": 372.2
+              },
+              "lighthouse": {
+                "n": 240,
+                "median": 0.4,
+                "p95": 0.7,
+                "mean": 0.444,
+                "min": 0.2,
+                "max": 1.4,
+                "d": 1872.3
+              },
+              "sw12": {
+                "n": 12,
+                "median": 71.4,
+                "p95": 183.9,
+                "mean": 62.85,
+                "min": 19.2,
+                "max": 183.9
+              },
+              "sw24": {
+                "n": 24,
+                "median": 56.4,
+                "p95": 68.4,
+                "mean": 40.929,
+                "min": 18,
+                "max": 69.2
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.5,
+                "p95": 0.8,
+                "mean": 0.477,
+                "min": 0.2,
+                "max": 1.5,
+                "d": 372.2
+              },
+              "lighthouse": {
+                "n": 240,
+                "median": 0.3,
+                "p95": 0.5,
+                "mean": 0.332,
+                "min": 0.2,
+                "max": 1,
+                "d": 1872.3
+              },
+              "sw12": {
+                "n": 12,
+                "median": 66.2,
+                "p95": 270.5,
+                "mean": 69.55,
+                "min": 19.6,
+                "max": 270.5
+              },
+              "sw24": {
+                "n": 24,
+                "median": 55.9,
+                "p95": 70,
+                "mean": 41.021,
+                "min": 18.2,
+                "max": 70.7
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.4,
+                "p95": 0.7,
+                "mean": 0.464,
+                "min": 0.2,
+                "max": 1.5,
+                "d": 372.2
+              },
+              "lighthouse": {
+                "n": 240,
+                "median": 0.7,
+                "p95": 1.9,
+                "mean": 0.883,
+                "min": 0.4,
+                "max": 3.4,
+                "d": 1872.3
+              },
+              "sw12": {
+                "n": 12,
+                "median": 65.7,
+                "p95": 248.6,
+                "mean": 71.758,
+                "min": 21.2,
+                "max": 248.6
+              },
+              "sw24": {
+                "n": 24,
+                "median": 62.6,
+                "p95": 85.6,
+                "mean": 47.221,
+                "min": 20.2,
+                "max": 86.1
+              }
+            }
+          ]
+        }
+      },
+      "PC1280x800": {
+        "baseline": {
+          "barriers": 79548,
+          "startMedian": 0.6,
+          "startP95": 1,
+          "lighthouseMedian": 0.4,
+          "lighthouseP95": 1.6,
+          "switch12Median": 69.8,
+          "switch12P95": 768.8,
+          "switch24Median": 65,
+          "gl0": {
+            "buffer": 15,
+            "vertexArray": 15,
+            "texture": 7,
+            "framebuffer": 4,
+            "program": 7,
+            "shader": 0,
+            "created": 68,
+            "deleted": 20
+          },
+          "gl12": {
+            "buffer": 15,
+            "vertexArray": 15,
+            "texture": 7,
+            "framebuffer": 4,
+            "program": 7,
+            "shader": 0,
+            "created": 140,
+            "deleted": 92
+          },
+          "gl24": {
+            "buffer": 15,
+            "vertexArray": 15,
+            "texture": 7,
+            "framebuffer": 4,
+            "program": 7,
+            "shader": 0,
+            "created": 284,
+            "deleted": 236
+          },
+          "trials": [
+            {
+              "start": {
+                "n": 300,
+                "median": 0.6,
+                "p95": 1,
+                "mean": 0.897,
+                "min": 0.3,
+                "max": 83.4,
+                "d": 372.2
+              },
+              "lighthouse": {
+                "n": 240,
+                "median": 0.5,
+                "p95": 2.6,
+                "mean": 0.816,
+                "min": 0.2,
+                "max": 18.8,
+                "d": 1872.3
+              },
+              "sw12": {
+                "n": 12,
+                "median": 69.8,
+                "p95": 768.8,
+                "mean": 121.175,
+                "min": 22.6,
+                "max": 768.8
+              },
+              "sw24": {
+                "n": 24,
+                "median": 66.2,
+                "p95": 91,
+                "mean": 51.862,
+                "min": 21.8,
+                "max": 93.9
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.6,
+                "p95": 1,
+                "mean": 0.815,
+                "min": 0.2,
+                "max": 62.4,
+                "d": 372.2
+              },
+              "lighthouse": {
+                "n": 240,
+                "median": 0.4,
+                "p95": 1.6,
+                "mean": 0.754,
+                "min": 0.2,
+                "max": 48.1,
+                "d": 1872.3
+              },
+              "sw12": {
+                "n": 12,
+                "median": 71.4,
+                "p95": 824.1,
+                "mean": 120.333,
+                "min": 23.1,
+                "max": 824.1
+              },
+              "sw24": {
+                "n": 24,
+                "median": 65,
+                "p95": 79,
+                "mean": 48.562,
+                "min": 20.4,
+                "max": 84.9
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.5,
+                "p95": 0.8,
+                "mean": 0.774,
+                "min": 0.3,
+                "max": 69.8,
+                "d": 372.2
+              },
+              "lighthouse": {
+                "n": 240,
+                "median": 0.4,
+                "p95": 1.6,
+                "mean": 0.733,
+                "min": 0.2,
+                "max": 36.7,
+                "d": 1872.3
+              },
+              "sw12": {
+                "n": 12,
+                "median": 67.4,
+                "p95": 764.4,
+                "mean": 113.367,
+                "min": 21.8,
+                "max": 764.4
+              },
+              "sw24": {
+                "n": 24,
+                "median": 61.9,
+                "p95": 95,
+                "mean": 49.771,
+                "min": 19.4,
+                "max": 106.9
+              }
+            }
+          ]
+        },
+        "current": {
+          "barriers": 79800,
+          "startMedian": 0.5,
+          "startP95": 0.9,
+          "lighthouseMedian": 0.4,
+          "lighthouseP95": 1.8,
+          "switch12Median": 73,
+          "switch12P95": 774.1,
+          "switch24Median": 65.8,
+          "gl0": {
+            "buffer": 15,
+            "vertexArray": 15,
+            "texture": 7,
+            "framebuffer": 4,
+            "program": 7,
+            "shader": 0,
+            "created": 68,
+            "deleted": 20
+          },
+          "gl12": {
+            "buffer": 15,
+            "vertexArray": 15,
+            "texture": 7,
+            "framebuffer": 4,
+            "program": 7,
+            "shader": 0,
+            "created": 140,
+            "deleted": 92
+          },
+          "gl24": {
+            "buffer": 15,
+            "vertexArray": 15,
+            "texture": 7,
+            "framebuffer": 4,
+            "program": 7,
+            "shader": 0,
+            "created": 284,
+            "deleted": 236
+          },
+          "trials": [
+            {
+              "start": {
+                "n": 300,
+                "median": 0.5,
+                "p95": 0.9,
+                "mean": 0.778,
+                "min": 0.2,
+                "max": 61.4,
+                "d": 372.2
+              },
+              "lighthouse": {
+                "n": 240,
+                "median": 0.5,
+                "p95": 2.8,
+                "mean": 0.841,
+                "min": 0.2,
+                "max": 29.2,
+                "d": 1872.3
+              },
+              "sw12": {
+                "n": 12,
+                "median": 73,
+                "p95": 803.4,
+                "mean": 121.675,
+                "min": 22.9,
+                "max": 803.4
+              },
+              "sw24": {
+                "n": 24,
+                "median": 66,
+                "p95": 95.7,
+                "mean": 55.896,
+                "min": 21,
+                "max": 109
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.6,
+                "p95": 2.1,
+                "mean": 0.901,
+                "min": 0.3,
+                "max": 7.8,
+                "d": 372.2
+              },
+              "lighthouse": {
+                "n": 240,
+                "median": 0.4,
+                "p95": 1.6,
+                "mean": 0.734,
+                "min": 0.2,
+                "max": 43.1,
+                "d": 1872.3
+              },
+              "sw12": {
+                "n": 12,
+                "median": 72.3,
+                "p95": 108.3,
+                "mean": 57.392,
+                "min": 23.2,
+                "max": 108.3
+              },
+              "sw24": {
+                "n": 24,
+                "median": 65.8,
+                "p95": 87.3,
+                "mean": 52.087,
+                "min": 21.6,
+                "max": 116.2
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.5,
+                "p95": 0.9,
+                "mean": 0.706,
+                "min": 0.2,
+                "max": 48.3,
+                "d": 372.2
+              },
+              "lighthouse": {
+                "n": 240,
+                "median": 0.4,
+                "p95": 1.8,
+                "mean": 0.722,
+                "min": 0.2,
+                "max": 37.9,
+                "d": 1872.3
+              },
+              "sw12": {
+                "n": 12,
+                "median": 73,
+                "p95": 774.1,
+                "mean": 115.6,
+                "min": 21.6,
+                "max": 774.1
+              },
+              "sw24": {
+                "n": 24,
+                "median": 59.1,
+                "p95": 89.2,
+                "mean": 45.975,
+                "min": 19.2,
+                "max": 89.4
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "local": null
+}

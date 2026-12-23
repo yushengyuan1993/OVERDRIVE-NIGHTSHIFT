@@ -1,0 +1,77 @@
+{
+  "meta": {
+    "at": "2026-12-23T06:50:19.040Z",
+    "elapsedMs": 6916,
+    "node": "v22.23.4",
+    "browser": "桌面 Chrome 159 via Playwright channel=chrome（WebGL2/SwiftShader）",
+    "env": "离线 game.invalid + 模拟 SDK + 合成存档；合成测试账号 10007；桌面模拟不描述为实体手机实测",
+    "part": "visual",
+    "shots": true,
+    "productSha256": "8b6dbbdd0816b610428c1f35eeee961b0f4b8896b3fb6c2dc5b7952892049fff",
+    "baselineSha256": "2f23ec3044396599627397c72f3b821cf828761cbb073606c3a267e8d886f3a9"
+  },
+  "summary": {
+    "total": 9,
+    "pass": 9,
+    "fail": 0
+  },
+  "results": [
+    {
+      "item": "竖屏402x776 正常动态效果下灯塔静态可辨且与道路净空一致（[探针]注入位置）",
+      "ok": true,
+      "detail": "{\"0-normal\":{\"d\":1678.3,\"lantern\":36,\"red\":108,\"hits\":{\"lantern\":1111,\"cream\":23,\"red\":405,\"total\":9882},\"roadOverlap\":0},\"1-normal\":{\"d\":1678.3,\"lantern\":36,\"red\":108,\"hits\":{\"lantern\":1269,\"cream\":14,\"red\":729,\"total\":11310},\"roadOverlap\":0}}",
+      "evidence": "[探针] 注入位置+帧缓冲颜色命中"
+    },
+    {
+      "item": "竖屏402x776 减少动态效果下灯塔静态可辨且与道路净空一致（[探针]注入位置）",
+      "ok": true,
+      "detail": "{\"0-reduce\":{\"d\":1678.3,\"lantern\":36,\"red\":108,\"hits\":{\"lantern\":1111,\"cream\":23,\"red\":405,\"total\":9882},\"roadOverlap\":0},\"1-reduce\":{\"d\":1678.3,\"lantern\":36,\"red\":108,\"hits\":{\"lantern\":1269,\"cream\":14,\"red\":729,\"total\":11310},\"roadOverlap\":0}}",
+      "evidence": "[探针] 注入位置+帧缓冲颜色命中"
+    },
+    {
+      "item": "竖屏402x776 减少动态效果不改变灯塔辨识与投影（[探针]）",
+      "ok": true,
+      "detail": "{\"normal\":[1111,1269],\"reduce\":[1111,1269]}",
+      "evidence": "[探针] 注入位置对比"
+    },
+    {
+      "item": "横屏776x402 正常动态效果下灯塔静态可辨且与道路净空一致（[探针]注入位置）",
+      "ok": true,
+      "detail": "{\"0-normal\":{\"d\":1678.3,\"lantern\":36,\"red\":99,\"hits\":{\"lantern\":364,\"cream\":112,\"red\":266,\"total\":4620},\"roadOverlap\":0},\"1-normal\":{\"d\":1678.3,\"lantern\":36,\"red\":108,\"hits\":{\"lantern\":516,\"cream\":64,\"red\":420,\"total\":5310},\"roadOverlap\":0}}",
+      "evidence": "[探针] 注入位置+帧缓冲颜色命中"
+    },
+    {
+      "item": "横屏776x402 减少动态效果下灯塔静态可辨且与道路净空一致（[探针]注入位置）",
+      "ok": true,
+      "detail": "{\"0-reduce\":{\"d\":1678.3,\"lantern\":36,\"red\":99,\"hits\":{\"lantern\":364,\"cream\":112,\"red\":266,\"total\":4620},\"roadOverlap\":0},\"1-reduce\":{\"d\":1678.3,\"lantern\":36,\"red\":108,\"hits\":{\"lantern\":516,\"cream\":64,\"red\":420,\"total\":5310},\"roadOverlap\":0}}",
+      "evidence": "[探针] 注入位置+帧缓冲颜色命中"
+    },
+    {
+      "item": "横屏776x402 减少动态效果不改变灯塔辨识与投影（[探针]）",
+      "ok": true,
+      "detail": "{\"normal\":[364,516],\"reduce\":[364,516]}",
+      "evidence": "[探针] 注入位置对比"
+    },
+    {
+      "item": "PC1280x800 正常动态效果下灯塔静态可辨且与道路净空一致（[探针]注入位置）",
+      "ok": true,
+      "detail": "{\"0-normal\":{\"d\":1678.3,\"lantern\":36,\"red\":108,\"hits\":{\"lantern\":1962,\"cream\":93,\"red\":981,\"total\":18122},\"roadOverlap\":0},\"1-normal\":{\"d\":1678.3,\"lantern\":36,\"red\":108,\"hits\":{\"lantern\":2218,\"cream\":96,\"red\":1395,\"total\":20592},\"roadOverlap\":0}}",
+      "evidence": "[探针] 注入位置+帧缓冲颜色命中"
+    },
+    {
+      "item": "PC1280x800 减少动态效果下灯塔静态可辨且与道路净空一致（[探针]注入位置）",
+      "ok": true,
+      "detail": "{\"0-reduce\":{\"d\":1678.3,\"lantern\":36,\"red\":108,\"hits\":{\"lantern\":1962,\"cream\":93,\"red\":981,\"total\":18122},\"roadOverlap\":0},\"1-reduce\":{\"d\":1678.3,\"lantern\":36,\"red\":108,\"hits\":{\"lantern\":2218,\"cream\":96,\"red\":1395,\"total\":20592},\"roadOverlap\":0}}",
+      "evidence": "[探针] 注入位置+帧缓冲颜色命中"
+    },
+    {
+      "item": "PC1280x800 减少动态效果不改变灯塔辨识与投影（[探针]）",
+      "ok": true,
+      "detail": "{\"normal\":[1962,2218],\"reduce\":[1962,2218]}",
+      "evidence": "[探针] 注入位置对比"
+    }
+  ],
+  "driveLog": null,
+  "perf": null,
+  "local": null
+}

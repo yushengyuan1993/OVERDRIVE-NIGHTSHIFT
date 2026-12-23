@@ -1,0 +1,2380 @@
+{
+  "meta": {
+    "at": "2026-12-23T07:16:09.393Z",
+    "elapsedMs": 233910,
+    "node": "v22.23.4",
+    "browser": "桌面 Chrome 159 via Playwright channel=chrome（WebGL2/SwiftShader）",
+    "env": "离线 game.invalid + 模拟 SDK + 合成存档；合成测试账号 10007；桌面模拟不描述为实体手机实测",
+    "part": "all",
+    "shots": true,
+    "productSha256": "8b6dbbdd0816b610428c1f35eeee961b0f4b8896b3fb6c2dc5b7952892049fff",
+    "baselineSha256": "2f23ec3044396599627397c72f3b821cf828761cbb073606c3a267e8d886f3a9"
+  },
+  "summary": {
+    "total": 174,
+    "pass": 174,
+    "fail": 0
+  },
+  "results": [
+    {
+      "item": "竖屏402x776/未登录 离线合成环境就绪且真实首页入口可见",
+      "ok": true,
+      "detail": "{\"loggedIn\":false,\"course\":\"port\",\"profile\":null,\"token\":\"SYNTH-D1-LIGHTHOUSE-10007\",\"session\":null,\"rpc\":[],\"errs\":[]}",
+      "evidence": "真实页面"
+    },
+    {
+      "item": "竖屏402x776/未登录 真实换图与开赛进入固定海湾普通竞速",
+      "ok": true,
+      "detail": "{\"bayHome\":\"bay\",\"L\":1998,\"phase\":\"race\",\"trial\":false,\"cup\":null,\"daily\":false,\"chapterRun\":null}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 跟车视角真实驾驶在末段弯道可见灯塔（灯室/红带/塔身可辨）",
+      "ok": true,
+      "detail": "{\"before\":{\"d\":1599.7,\"lantern\":0,\"hits\":{\"lantern\":0,\"cream\":0,\"red\":0,\"redBand\":0,\"creamBand\":0,\"total\":0}},\"inBend\":{\"d\":1679.4,\"lantern\":{\"n\":36,\"onScreen\":36,\"x0\":188,\"x1\":225,\"y0\":123,\"y1\":160,\"z0\":108,\"z1\":116},\"red\":{\"n\":108,\"onScreen\":108,\"x0\":180,\"x1\":234,\"y0\":110,\"y1\":232,\"z0\":106,\"z1\":122},\"hits\":{\"lantern\":943,\"cream\":174,\"red\":1,\"redBand\":2929,\"creamBand\":1375,\"total\":10004},\"roadOverlap\":0,\"hudCanvasOnTop\":true},\"after\":{\"d\":1740.8,\"lantern\":0,\"hits\":{\"lantern\":0,\"cream\":0,\"red\":0,\"redBand\":0,\"creamBand\":0,\"total\":0}}}",
+      "evidence": "真实按键连续驾驶+帧缓冲颜色命中"
+    },
+    {
+      "item": "竖屏402x776/未登录 弯前/弯中/出弯后跟车视角均未遮挡道路、车辆或 HUD",
+      "ok": true,
+      "detail": "[{\"frac\":0.8,\"d\":1599.7,\"roadOverlap\":null,\"hudCanvasOnTop\":true},{\"frac\":0.84,\"d\":1679.4,\"roadOverlap\":0,\"hudCanvasOnTop\":true},{\"frac\":0.87,\"d\":1740.8,\"roadOverlap\":null,\"hudCanvasOnTop\":true}]",
+      "evidence": "真实驾驶 + 投影净空"
+    },
+    {
+      "item": "竖屏402x776/未登录 重开并真实切换车头视角后末段弯道灯塔可辨、无遮挡",
+      "ok": true,
+      "detail": "{\"view\":1,\"inBend\":{\"d\":1679.4,\"lantern\":{\"n\":36,\"onScreen\":36,\"x0\":186,\"x1\":226,\"y0\":145,\"y1\":186,\"z0\":100,\"z1\":108},\"red\":{\"n\":108,\"onScreen\":108,\"x0\":178,\"x1\":237,\"y0\":131,\"y1\":263,\"z0\":98,\"z1\":112},\"hits\":{\"lantern\":1094,\"cream\":180,\"red\":0,\"redBand\":3759,\"creamBand\":1384,\"total\":11550},\"roadOverlap\":0}}",
+      "evidence": "真实视角按钮+键盘连续驾驶"
+    },
+    {
+      "item": "竖屏402x776/未登录 暂停冻结计时、继续、切后台输入释放与返回首页",
+      "ok": true,
+      "detail": "{\"paused\":\"paused\",\"pausedElapsed\":21.992,\"still\":21.992,\"resumed\":\"race\",\"bg\":true,\"fg\":false,\"keys\":[],\"held\":[]}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 真实驾驶未污染旧成绩/生涯/杯赛/每日/章节存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[],\"blocked\":[],\"errs\":[],\"keys\":{\"record\":\"{\\\"pb\\\":55000,\\\"lap\\\":27000}\",\"career\":\"{\\\"xp\\\":5000,\\\"credits\\\":12345,\\\"races\\\":40,\\\"wins\\\":15,\\\"owned\\\":[\\\"no77\\\"]}\",\"cup3\":\"{\\\"size\\\":3,\\\"start\\\":0,\\\"level\\\":1,\\\"rounds\\\":[{\\\"order\\\":[0,1,2,3,4,5],\\\"time\\\":126000,\\\"car\\\":0,\\\"paint\\\":0,\\\"flame\\\":0}]}\",\"dailyPlayer\":\"D1-LIGHTHOUSE-TOURIST-00000001\",\"chapter\":null}}",
+      "evidence": "合成存档快照+模拟SDK"
+    },
+    {
+      "item": "竖屏402x776/登录 离线合成环境就绪且真实首页入口可见",
+      "ok": true,
+      "detail": "{\"loggedIn\":true,\"course\":\"port\",\"profile\":{\"account_no\":10007,\"username\":\"d1_lighthouse\"},\"token\":\"SYNTH-D1-LIGHTHOUSE-10007\",\"session\":\"{\\\"token\\\":\\\"SYNTH-D1-LIGHTHOUSE-10007\\\",\\\"expires_at\\\":\\\"2030-01-01T00:00:00.000Z\\\"}\",\"rpc\":[{\"name\":\"resolve_session\",\"p\":{\"p_token\":\"SYNTH-D1-LIGHTHOUSE-10007\"}}],\"errs\":[]}",
+      "evidence": "真实页面"
+    },
+    {
+      "item": "竖屏402x776/登录 真实换图与开赛进入固定海湾普通竞速",
+      "ok": true,
+      "detail": "{\"bayHome\":\"bay\",\"L\":1998,\"phase\":\"race\",\"trial\":false,\"cup\":null,\"daily\":false,\"chapterRun\":null}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 跟车视角真实驾驶在末段弯道可见灯塔（灯室/红带/塔身可辨）",
+      "ok": true,
+      "detail": "{\"before\":{\"d\":1599.7,\"lantern\":0,\"hits\":{\"lantern\":0,\"cream\":0,\"red\":0,\"redBand\":0,\"creamBand\":0,\"total\":0}},\"inBend\":{\"d\":1679.4,\"lantern\":{\"n\":36,\"onScreen\":36,\"x0\":188,\"x1\":225,\"y0\":123,\"y1\":160,\"z0\":108,\"z1\":116},\"red\":{\"n\":108,\"onScreen\":108,\"x0\":180,\"x1\":234,\"y0\":110,\"y1\":232,\"z0\":106,\"z1\":122},\"hits\":{\"lantern\":943,\"cream\":174,\"red\":1,\"redBand\":2929,\"creamBand\":1375,\"total\":10004},\"roadOverlap\":0,\"hudCanvasOnTop\":true},\"after\":{\"d\":1740.8,\"lantern\":0,\"hits\":{\"lantern\":0,\"cream\":0,\"red\":0,\"redBand\":0,\"creamBand\":0,\"total\":0}}}",
+      "evidence": "真实按键连续驾驶+帧缓冲颜色命中"
+    },
+    {
+      "item": "竖屏402x776/登录 弯前/弯中/出弯后跟车视角均未遮挡道路、车辆或 HUD",
+      "ok": true,
+      "detail": "[{\"frac\":0.8,\"d\":1599.7,\"roadOverlap\":null,\"hudCanvasOnTop\":true},{\"frac\":0.84,\"d\":1679.4,\"roadOverlap\":0,\"hudCanvasOnTop\":true},{\"frac\":0.87,\"d\":1740.8,\"roadOverlap\":null,\"hudCanvasOnTop\":true}]",
+      "evidence": "真实驾驶 + 投影净空"
+    },
+    {
+      "item": "竖屏402x776/登录 重开并真实切换车头视角后末段弯道灯塔可辨、无遮挡",
+      "ok": true,
+      "detail": "{\"view\":1,\"inBend\":{\"d\":1679.4,\"lantern\":{\"n\":36,\"onScreen\":36,\"x0\":186,\"x1\":226,\"y0\":145,\"y1\":186,\"z0\":100,\"z1\":108},\"red\":{\"n\":108,\"onScreen\":108,\"x0\":178,\"x1\":237,\"y0\":131,\"y1\":263,\"z0\":98,\"z1\":112},\"hits\":{\"lantern\":1094,\"cream\":180,\"red\":0,\"redBand\":3759,\"creamBand\":1384,\"total\":11550},\"roadOverlap\":0}}",
+      "evidence": "真实视角按钮+键盘连续驾驶"
+    },
+    {
+      "item": "竖屏402x776/登录 暂停冻结计时、继续、切后台输入释放与返回首页",
+      "ok": true,
+      "detail": "{\"paused\":\"paused\",\"pausedElapsed\":21.992,\"still\":21.992,\"resumed\":\"race\",\"bg\":true,\"fg\":false,\"keys\":[],\"held\":[]}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "竖屏402x776/登录 真实驾驶未污染旧成绩/生涯/杯赛/每日/章节存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[\"resolve_session\"],\"blocked\":[],\"errs\":[],\"keys\":{\"record\":\"{\\\"pb\\\":55000,\\\"lap\\\":27000}\",\"career\":\"{\\\"xp\\\":5000,\\\"credits\\\":12345,\\\"races\\\":40,\\\"wins\\\":15,\\\"owned\\\":[\\\"no77\\\"]}\",\"cup3\":\"{\\\"size\\\":3,\\\"start\\\":0,\\\"level\\\":1,\\\"rounds\\\":[{\\\"order\\\":[0,1,2,3,4,5],\\\"time\\\":126000,\\\"car\\\":0,\\\"paint\\\":0,\\\"flame\\\":0}]}\",\"dailyPlayer\":\"D1-LIGHTHOUSE-TOURIST-00000001\",\"chapter\":null}}",
+      "evidence": "合成存档快照+模拟SDK"
+    },
+    {
+      "item": "横屏776x402/未登录 离线合成环境就绪且真实首页入口可见",
+      "ok": true,
+      "detail": "{\"loggedIn\":false,\"course\":\"port\",\"profile\":null,\"token\":\"SYNTH-D1-LIGHTHOUSE-10007\",\"session\":null,\"rpc\":[],\"errs\":[]}",
+      "evidence": "真实页面"
+    },
+    {
+      "item": "横屏776x402/未登录 真实换图与开赛进入固定海湾普通竞速",
+      "ok": true,
+      "detail": "{\"bayHome\":\"bay\",\"L\":1998,\"phase\":\"race\",\"trial\":false,\"cup\":null,\"daily\":false,\"chapterRun\":null}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 跟车视角真实驾驶在末段弯道可见灯塔（灯室/红带/塔身可辨）",
+      "ok": true,
+      "detail": "{\"before\":{\"d\":1599.7,\"lantern\":0,\"hits\":{\"lantern\":0,\"cream\":0,\"red\":0,\"redBand\":1,\"creamBand\":0,\"total\":1}},\"inBend\":{\"d\":1679.4,\"lantern\":{\"n\":36,\"onScreen\":36,\"x0\":383,\"x1\":409,\"y0\":5,\"y1\":31,\"z0\":105,\"z1\":113},\"red\":{\"n\":108,\"onScreen\":99,\"x0\":378,\"x1\":416,\"y0\":1,\"y1\":82,\"z0\":103,\"z1\":119},\"hits\":{\"lantern\":102,\"cream\":167,\"red\":0,\"redBand\":1377,\"creamBand\":595,\"total\":4662},\"roadOverlap\":0,\"hudCanvasOnTop\":true},\"after\":{\"d\":1740.8,\"lantern\":0,\"hits\":{\"lantern\":0,\"cream\":0,\"red\":54,\"redBand\":1380,\"creamBand\":0,\"total\":9306}}}",
+      "evidence": "真实按键连续驾驶+帧缓冲颜色命中"
+    },
+    {
+      "item": "横屏776x402/未登录 弯前/弯中/出弯后跟车视角均未遮挡道路、车辆或 HUD",
+      "ok": true,
+      "detail": "[{\"frac\":0.8,\"d\":1599.7,\"roadOverlap\":0,\"hudCanvasOnTop\":true},{\"frac\":0.84,\"d\":1679.4,\"roadOverlap\":0,\"hudCanvasOnTop\":true},{\"frac\":0.87,\"d\":1740.8,\"roadOverlap\":0,\"hudCanvasOnTop\":true}]",
+      "evidence": "真实驾驶 + 投影净空"
+    },
+    {
+      "item": "横屏776x402/未登录 重开并真实切换车头视角后末段弯道灯塔可辨、无遮挡",
+      "ok": true,
+      "detail": "{\"view\":1,\"inBend\":{\"d\":1679.4,\"lantern\":{\"n\":36,\"onScreen\":36,\"x0\":378,\"x1\":405,\"y0\":41,\"y1\":69,\"z0\":101,\"z1\":109},\"red\":{\"n\":108,\"onScreen\":108,\"x0\":372,\"x1\":412,\"y0\":32,\"y1\":121,\"z0\":99,\"z1\":113},\"hits\":{\"lantern\":319,\"cream\":178,\"red\":0,\"redBand\":1890,\"creamBand\":619,\"total\":5355},\"roadOverlap\":0}}",
+      "evidence": "真实视角按钮+键盘连续驾驶"
+    },
+    {
+      "item": "横屏776x402/未登录 暂停冻结计时、继续、切后台输入释放与返回首页",
+      "ok": true,
+      "detail": "{\"paused\":\"paused\",\"pausedElapsed\":21.992,\"still\":21.992,\"resumed\":\"race\",\"bg\":true,\"fg\":false,\"keys\":[],\"held\":[]}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "横屏776x402/未登录 真实驾驶未污染旧成绩/生涯/杯赛/每日/章节存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[],\"blocked\":[],\"errs\":[],\"keys\":{\"record\":\"{\\\"pb\\\":55000,\\\"lap\\\":27000}\",\"career\":\"{\\\"xp\\\":5000,\\\"credits\\\":12345,\\\"races\\\":40,\\\"wins\\\":15,\\\"owned\\\":[\\\"no77\\\"]}\",\"cup3\":\"{\\\"size\\\":3,\\\"start\\\":0,\\\"level\\\":1,\\\"rounds\\\":[{\\\"order\\\":[0,1,2,3,4,5],\\\"time\\\":126000,\\\"car\\\":0,\\\"paint\\\":0,\\\"flame\\\":0}]}\",\"dailyPlayer\":\"D1-LIGHTHOUSE-TOURIST-00000001\",\"chapter\":null}}",
+      "evidence": "合成存档快照+模拟SDK"
+    },
+    {
+      "item": "横屏776x402/登录 离线合成环境就绪且真实首页入口可见",
+      "ok": true,
+      "detail": "{\"loggedIn\":true,\"course\":\"port\",\"profile\":{\"account_no\":10007,\"username\":\"d1_lighthouse\"},\"token\":\"SYNTH-D1-LIGHTHOUSE-10007\",\"session\":\"{\\\"token\\\":\\\"SYNTH-D1-LIGHTHOUSE-10007\\\",\\\"expires_at\\\":\\\"2030-01-01T00:00:00.000Z\\\"}\",\"rpc\":[{\"name\":\"resolve_session\",\"p\":{\"p_token\":\"SYNTH-D1-LIGHTHOUSE-10007\"}}],\"errs\":[]}",
+      "evidence": "真实页面"
+    },
+    {
+      "item": "横屏776x402/登录 真实换图与开赛进入固定海湾普通竞速",
+      "ok": true,
+      "detail": "{\"bayHome\":\"bay\",\"L\":1998,\"phase\":\"race\",\"trial\":false,\"cup\":null,\"daily\":false,\"chapterRun\":null}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/登录 跟车视角真实驾驶在末段弯道可见灯塔（灯室/红带/塔身可辨）",
+      "ok": true,
+      "detail": "{\"before\":{\"d\":1599.7,\"lantern\":0,\"hits\":{\"lantern\":0,\"cream\":0,\"red\":0,\"redBand\":1,\"creamBand\":0,\"total\":1}},\"inBend\":{\"d\":1679.4,\"lantern\":{\"n\":36,\"onScreen\":36,\"x0\":383,\"x1\":409,\"y0\":5,\"y1\":31,\"z0\":105,\"z1\":113},\"red\":{\"n\":108,\"onScreen\":99,\"x0\":378,\"x1\":416,\"y0\":1,\"y1\":82,\"z0\":103,\"z1\":119},\"hits\":{\"lantern\":102,\"cream\":167,\"red\":0,\"redBand\":1377,\"creamBand\":595,\"total\":4662},\"roadOverlap\":0,\"hudCanvasOnTop\":true},\"after\":{\"d\":1740.8,\"lantern\":0,\"hits\":{\"lantern\":0,\"cream\":0,\"red\":54,\"redBand\":1380,\"creamBand\":0,\"total\":9306}}}",
+      "evidence": "真实按键连续驾驶+帧缓冲颜色命中"
+    },
+    {
+      "item": "横屏776x402/登录 弯前/弯中/出弯后跟车视角均未遮挡道路、车辆或 HUD",
+      "ok": true,
+      "detail": "[{\"frac\":0.8,\"d\":1599.7,\"roadOverlap\":0,\"hudCanvasOnTop\":true},{\"frac\":0.84,\"d\":1679.4,\"roadOverlap\":0,\"hudCanvasOnTop\":true},{\"frac\":0.87,\"d\":1740.8,\"roadOverlap\":0,\"hudCanvasOnTop\":true}]",
+      "evidence": "真实驾驶 + 投影净空"
+    },
+    {
+      "item": "横屏776x402/登录 重开并真实切换车头视角后末段弯道灯塔可辨、无遮挡",
+      "ok": true,
+      "detail": "{\"view\":1,\"inBend\":{\"d\":1679.4,\"lantern\":{\"n\":36,\"onScreen\":36,\"x0\":378,\"x1\":405,\"y0\":41,\"y1\":69,\"z0\":101,\"z1\":109},\"red\":{\"n\":108,\"onScreen\":108,\"x0\":372,\"x1\":412,\"y0\":32,\"y1\":121,\"z0\":99,\"z1\":113},\"hits\":{\"lantern\":319,\"cream\":178,\"red\":0,\"redBand\":1890,\"creamBand\":619,\"total\":5355},\"roadOverlap\":0}}",
+      "evidence": "真实视角按钮+键盘连续驾驶"
+    },
+    {
+      "item": "横屏776x402/登录 暂停冻结计时、继续、切后台输入释放与返回首页",
+      "ok": true,
+      "detail": "{\"paused\":\"paused\",\"pausedElapsed\":21.992,\"still\":21.992,\"resumed\":\"race\",\"bg\":true,\"fg\":false,\"keys\":[],\"held\":[]}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "横屏776x402/登录 真实驾驶未污染旧成绩/生涯/杯赛/每日/章节存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[\"resolve_session\"],\"blocked\":[],\"errs\":[],\"keys\":{\"record\":\"{\\\"pb\\\":55000,\\\"lap\\\":27000}\",\"career\":\"{\\\"xp\\\":5000,\\\"credits\\\":12345,\\\"races\\\":40,\\\"wins\\\":15,\\\"owned\\\":[\\\"no77\\\"]}\",\"cup3\":\"{\\\"size\\\":3,\\\"start\\\":0,\\\"level\\\":1,\\\"rounds\\\":[{\\\"order\\\":[0,1,2,3,4,5],\\\"time\\\":126000,\\\"car\\\":0,\\\"paint\\\":0,\\\"flame\\\":0}]}\",\"dailyPlayer\":\"D1-LIGHTHOUSE-TOURIST-00000001\",\"chapter\":null}}",
+      "evidence": "合成存档快照+模拟SDK"
+    },
+    {
+      "item": "PC1280x800/未登录 离线合成环境就绪且真实首页入口可见",
+      "ok": true,
+      "detail": "{\"loggedIn\":false,\"course\":\"port\",\"profile\":null,\"token\":\"SYNTH-D1-LIGHTHOUSE-10007\",\"session\":null,\"rpc\":[],\"errs\":[]}",
+      "evidence": "真实页面"
+    },
+    {
+      "item": "PC1280x800/未登录 真实换图与开赛进入固定海湾普通竞速",
+      "ok": true,
+      "detail": "{\"bayHome\":\"bay\",\"L\":1998,\"phase\":\"race\",\"trial\":false,\"cup\":null,\"daily\":false,\"chapterRun\":null}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 跟车视角真实驾驶在末段弯道可见灯塔（灯室/红带/塔身可辨）",
+      "ok": true,
+      "detail": "{\"before\":{\"d\":1599.7,\"lantern\":0,\"hits\":{\"lantern\":0,\"cream\":0,\"red\":0,\"redBand\":0,\"creamBand\":0,\"total\":0}},\"inBend\":{\"d\":1679.4,\"lantern\":{\"n\":36,\"onScreen\":36,\"x0\":631,\"x1\":681,\"y0\":53,\"y1\":103,\"z0\":107,\"z1\":116},\"red\":{\"n\":108,\"onScreen\":108,\"x0\":621,\"x1\":695,\"y0\":35,\"y1\":202,\"z0\":105,\"z1\":121},\"hits\":{\"lantern\":1456,\"cream\":428,\"red\":0,\"redBand\":5644,\"creamBand\":2486,\"total\":18204},\"roadOverlap\":0,\"hudCanvasOnTop\":true},\"after\":{\"d\":1740.8,\"lantern\":0,\"hits\":{\"lantern\":0,\"cream\":0,\"red\":133,\"redBand\":7554,\"creamBand\":0,\"total\":39140}}}",
+      "evidence": "真实按键连续驾驶+帧缓冲颜色命中"
+    },
+    {
+      "item": "PC1280x800/未登录 弯前/弯中/出弯后跟车视角均未遮挡道路、车辆或 HUD",
+      "ok": true,
+      "detail": "[{\"frac\":0.8,\"d\":1599.7,\"roadOverlap\":null,\"hudCanvasOnTop\":true},{\"frac\":0.84,\"d\":1679.4,\"roadOverlap\":0,\"hudCanvasOnTop\":true},{\"frac\":0.87,\"d\":1740.8,\"roadOverlap\":0,\"hudCanvasOnTop\":true}]",
+      "evidence": "真实驾驶 + 投影净空"
+    },
+    {
+      "item": "PC1280x800/未登录 重开并真实切换车头视角后末段弯道灯塔可辨、无遮挡",
+      "ok": true,
+      "detail": "{\"view\":1,\"inBend\":{\"d\":1679.4,\"lantern\":{\"n\":36,\"onScreen\":36,\"x0\":620,\"x1\":674,\"y0\":82,\"y1\":138,\"z0\":101,\"z1\":109},\"red\":{\"n\":108,\"onScreen\":108,\"x0\":609,\"x1\":688,\"y0\":64,\"y1\":240,\"z0\":99,\"z1\":113},\"hits\":{\"lantern\":1841,\"cream\":374,\"red\":0,\"redBand\":7034,\"creamBand\":2580,\"total\":20768},\"roadOverlap\":0}}",
+      "evidence": "真实视角按钮+键盘连续驾驶"
+    },
+    {
+      "item": "PC1280x800/未登录 暂停冻结计时、继续、切后台输入释放与返回首页",
+      "ok": true,
+      "detail": "{\"paused\":\"paused\",\"pausedElapsed\":21.992,\"still\":21.992,\"resumed\":\"race\",\"bg\":true,\"fg\":false,\"keys\":[],\"held\":[]}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "PC1280x800/未登录 真实驾驶未污染旧成绩/生涯/杯赛/每日/章节存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[],\"blocked\":[],\"errs\":[],\"keys\":{\"record\":\"{\\\"pb\\\":55000,\\\"lap\\\":27000}\",\"career\":\"{\\\"xp\\\":5000,\\\"credits\\\":12345,\\\"races\\\":40,\\\"wins\\\":15,\\\"owned\\\":[\\\"no77\\\"]}\",\"cup3\":\"{\\\"size\\\":3,\\\"start\\\":0,\\\"level\\\":1,\\\"rounds\\\":[{\\\"order\\\":[0,1,2,3,4,5],\\\"time\\\":126000,\\\"car\\\":0,\\\"paint\\\":0,\\\"flame\\\":0}]}\",\"dailyPlayer\":\"D1-LIGHTHOUSE-TOURIST-00000001\",\"chapter\":null}}",
+      "evidence": "合成存档快照+模拟SDK"
+    },
+    {
+      "item": "PC1280x800/登录 离线合成环境就绪且真实首页入口可见",
+      "ok": true,
+      "detail": "{\"loggedIn\":true,\"course\":\"port\",\"profile\":{\"account_no\":10007,\"username\":\"d1_lighthouse\"},\"token\":\"SYNTH-D1-LIGHTHOUSE-10007\",\"session\":\"{\\\"token\\\":\\\"SYNTH-D1-LIGHTHOUSE-10007\\\",\\\"expires_at\\\":\\\"2030-01-01T00:00:00.000Z\\\"}\",\"rpc\":[{\"name\":\"resolve_session\",\"p\":{\"p_token\":\"SYNTH-D1-LIGHTHOUSE-10007\"}}],\"errs\":[]}",
+      "evidence": "真实页面"
+    },
+    {
+      "item": "PC1280x800/登录 真实换图与开赛进入固定海湾普通竞速",
+      "ok": true,
+      "detail": "{\"bayHome\":\"bay\",\"L\":1998,\"phase\":\"race\",\"trial\":false,\"cup\":null,\"daily\":false,\"chapterRun\":null}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/登录 跟车视角真实驾驶在末段弯道可见灯塔（灯室/红带/塔身可辨）",
+      "ok": true,
+      "detail": "{\"before\":{\"d\":1599.7,\"lantern\":0,\"hits\":{\"lantern\":0,\"cream\":0,\"red\":0,\"redBand\":0,\"creamBand\":0,\"total\":0}},\"inBend\":{\"d\":1679.4,\"lantern\":{\"n\":36,\"onScreen\":36,\"x0\":631,\"x1\":681,\"y0\":53,\"y1\":103,\"z0\":107,\"z1\":116},\"red\":{\"n\":108,\"onScreen\":108,\"x0\":621,\"x1\":695,\"y0\":35,\"y1\":202,\"z0\":105,\"z1\":121},\"hits\":{\"lantern\":1456,\"cream\":428,\"red\":0,\"redBand\":5644,\"creamBand\":2486,\"total\":18204},\"roadOverlap\":0,\"hudCanvasOnTop\":true},\"after\":{\"d\":1740.8,\"lantern\":0,\"hits\":{\"lantern\":0,\"cream\":0,\"red\":133,\"redBand\":7554,\"creamBand\":0,\"total\":39140}}}",
+      "evidence": "真实按键连续驾驶+帧缓冲颜色命中"
+    },
+    {
+      "item": "PC1280x800/登录 弯前/弯中/出弯后跟车视角均未遮挡道路、车辆或 HUD",
+      "ok": true,
+      "detail": "[{\"frac\":0.8,\"d\":1599.7,\"roadOverlap\":null,\"hudCanvasOnTop\":true},{\"frac\":0.84,\"d\":1679.4,\"roadOverlap\":0,\"hudCanvasOnTop\":true},{\"frac\":0.87,\"d\":1740.8,\"roadOverlap\":0,\"hudCanvasOnTop\":true}]",
+      "evidence": "真实驾驶 + 投影净空"
+    },
+    {
+      "item": "PC1280x800/登录 重开并真实切换车头视角后末段弯道灯塔可辨、无遮挡",
+      "ok": true,
+      "detail": "{\"view\":1,\"inBend\":{\"d\":1679.4,\"lantern\":{\"n\":36,\"onScreen\":36,\"x0\":620,\"x1\":674,\"y0\":82,\"y1\":138,\"z0\":101,\"z1\":109},\"red\":{\"n\":108,\"onScreen\":108,\"x0\":609,\"x1\":688,\"y0\":64,\"y1\":240,\"z0\":99,\"z1\":113},\"hits\":{\"lantern\":1841,\"cream\":374,\"red\":0,\"redBand\":7034,\"creamBand\":2580,\"total\":20768},\"roadOverlap\":0}}",
+      "evidence": "真实视角按钮+键盘连续驾驶"
+    },
+    {
+      "item": "PC1280x800/登录 暂停冻结计时、继续、切后台输入释放与返回首页",
+      "ok": true,
+      "detail": "{\"paused\":\"paused\",\"pausedElapsed\":21.992,\"still\":21.992,\"resumed\":\"race\",\"bg\":true,\"fg\":false,\"keys\":[],\"held\":[]}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "PC1280x800/登录 真实驾驶未污染旧成绩/生涯/杯赛/每日/章节存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[\"resolve_session\"],\"blocked\":[],\"errs\":[],\"keys\":{\"record\":\"{\\\"pb\\\":55000,\\\"lap\\\":27000}\",\"career\":\"{\\\"xp\\\":5000,\\\"credits\\\":12345,\\\"races\\\":40,\\\"wins\\\":15,\\\"owned\\\":[\\\"no77\\\"]}\",\"cup3\":\"{\\\"size\\\":3,\\\"start\\\":0,\\\"level\\\":1,\\\"rounds\\\":[{\\\"order\\\":[0,1,2,3,4,5],\\\"time\\\":126000,\\\"car\\\":0,\\\"paint\\\":0,\\\"flame\\\":0}]}\",\"dailyPlayer\":\"D1-LIGHTHOUSE-TOURIST-00000001\",\"chapter\":null}}",
+      "evidence": "合成存档快照+模拟SDK"
+    },
+    {
+      "item": "竖屏402x776 正常动态效果下灯塔静态可辨且与道路净空一致（[探针]注入位置）",
+      "ok": true,
+      "detail": "{\"0-normal\":{\"d\":1678.3,\"lantern\":36,\"red\":108,\"hits\":{\"lantern\":1111,\"cream\":23,\"red\":405,\"redBand\":2583,\"creamBand\":1151,\"total\":9882},\"roadOverlap\":0},\"1-normal\":{\"d\":1678.3,\"lantern\":36,\"red\":108,\"hits\":{\"lantern\":1269,\"cream\":14,\"red\":729,\"redBand\":3610,\"creamBand\":1292,\"total\":11310},\"roadOverlap\":0}}",
+      "evidence": "[探针] 注入位置+帧缓冲颜色命中"
+    },
+    {
+      "item": "竖屏402x776 减少动态效果下灯塔静态可辨且与道路净空一致（[探针]注入位置）",
+      "ok": true,
+      "detail": "{\"0-reduce\":{\"d\":1678.3,\"lantern\":36,\"red\":108,\"hits\":{\"lantern\":1111,\"cream\":23,\"red\":405,\"redBand\":2583,\"creamBand\":1151,\"total\":9882},\"roadOverlap\":0},\"1-reduce\":{\"d\":1678.3,\"lantern\":36,\"red\":108,\"hits\":{\"lantern\":1269,\"cream\":14,\"red\":729,\"redBand\":3610,\"creamBand\":1292,\"total\":11310},\"roadOverlap\":0}}",
+      "evidence": "[探针] 注入位置+帧缓冲颜色命中"
+    },
+    {
+      "item": "竖屏402x776 减少动态效果不改变灯塔辨识与投影（[探针]）",
+      "ok": true,
+      "detail": "{\"normal\":[1111,1269],\"reduce\":[1111,1269]}",
+      "evidence": "[探针] 注入位置对比"
+    },
+    {
+      "item": "横屏776x402 正常动态效果下灯塔静态可辨且与道路净空一致（[探针]注入位置）",
+      "ok": true,
+      "detail": "{\"0-normal\":{\"d\":1678.3,\"lantern\":36,\"red\":99,\"hits\":{\"lantern\":364,\"cream\":112,\"red\":266,\"redBand\":1208,\"creamBand\":568,\"total\":4620},\"roadOverlap\":0},\"1-normal\":{\"d\":1678.3,\"lantern\":36,\"red\":108,\"hits\":{\"lantern\":516,\"cream\":64,\"red\":420,\"redBand\":1803,\"creamBand\":590,\"total\":5310},\"roadOverlap\":0}}",
+      "evidence": "[探针] 注入位置+帧缓冲颜色命中"
+    },
+    {
+      "item": "横屏776x402 减少动态效果下灯塔静态可辨且与道路净空一致（[探针]注入位置）",
+      "ok": true,
+      "detail": "{\"0-reduce\":{\"d\":1678.3,\"lantern\":36,\"red\":99,\"hits\":{\"lantern\":364,\"cream\":112,\"red\":266,\"redBand\":1208,\"creamBand\":568,\"total\":4620},\"roadOverlap\":0},\"1-reduce\":{\"d\":1678.3,\"lantern\":36,\"red\":108,\"hits\":{\"lantern\":516,\"cream\":64,\"red\":420,\"redBand\":1803,\"creamBand\":590,\"total\":5310},\"roadOverlap\":0}}",
+      "evidence": "[探针] 注入位置+帧缓冲颜色命中"
+    },
+    {
+      "item": "横屏776x402 减少动态效果不改变灯塔辨识与投影（[探针]）",
+      "ok": true,
+      "detail": "{\"normal\":[364,516],\"reduce\":[364,516]}",
+      "evidence": "[探针] 注入位置对比"
+    },
+    {
+      "item": "PC1280x800 正常动态效果下灯塔静态可辨且与道路净空一致（[探针]注入位置）",
+      "ok": true,
+      "detail": "{\"0-normal\":{\"d\":1678.3,\"lantern\":36,\"red\":108,\"hits\":{\"lantern\":1962,\"cream\":93,\"red\":981,\"redBand\":5004,\"creamBand\":2134,\"total\":18122},\"roadOverlap\":0},\"1-normal\":{\"d\":1678.3,\"lantern\":36,\"red\":108,\"hits\":{\"lantern\":2218,\"cream\":96,\"red\":1395,\"redBand\":6330,\"creamBand\":2339,\"total\":20592},\"roadOverlap\":0}}",
+      "evidence": "[探针] 注入位置+帧缓冲颜色命中"
+    },
+    {
+      "item": "PC1280x800 减少动态效果下灯塔静态可辨且与道路净空一致（[探针]注入位置）",
+      "ok": true,
+      "detail": "{\"0-reduce\":{\"d\":1678.3,\"lantern\":36,\"red\":108,\"hits\":{\"lantern\":1962,\"cream\":93,\"red\":981,\"redBand\":5004,\"creamBand\":2134,\"total\":18122},\"roadOverlap\":0},\"1-reduce\":{\"d\":1678.3,\"lantern\":36,\"red\":108,\"hits\":{\"lantern\":2218,\"cream\":96,\"red\":1395,\"redBand\":6330,\"creamBand\":2339,\"total\":20592},\"roadOverlap\":0}}",
+      "evidence": "[探针] 注入位置+帧缓冲颜色命中"
+    },
+    {
+      "item": "PC1280x800 减少动态效果不改变灯塔辨识与投影（[探针]）",
+      "ok": true,
+      "detail": "{\"normal\":[1962,2218],\"reduce\":[1962,2218]}",
+      "evidence": "[探针] 注入位置对比"
+    },
+    {
+      "item": "基线源码为 0f6f6d4 提交中的 overdrive.html",
+      "ok": true,
+      "detail": "{\"baselineSha\":\"2f23ec3044396599627397c72f3b821cf828761cbb073606c3a267e8d886f3a9\",\"expected\":\"2f23ec3044396599627397c72f3b821cf828761cbb073606c3a267e8d886f3a9\"}",
+      "evidence": "git show 只读比对"
+    },
+    {
+      "item": "竖屏402x776 帧时间中位数/P95 与基线相当（无性能明显退化）",
+      "ok": true,
+      "detail": "{\"baseline\":{\"start\":[0.5,1.3],\"lighthouse\":[0.8,7.4]},\"current\":{\"start\":[0.6,1.6],\"lighthouse\":[0.6,0.8]}}",
+      "evidence": "同条件 3 轮交替采样"
+    },
+    {
+      "item": "竖屏402x776 切图耗时与基线相当",
+      "ok": true,
+      "detail": "{\"baseline\":[76.9,65.6],\"current\":[66.7,60.7]}",
+      "evidence": "12/24 次切图"
+    },
+    {
+      "item": "竖屏402x776 反复切图后 WebGL 活动资源无泄漏且与基线一致",
+      "ok": true,
+      "detail": "{\"baseline\":[{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":20},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":140,\"deleted\":92},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":284,\"deleted\":236}],\"current\":[{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":20},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":140,\"deleted\":92},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":284,\"deleted\":236}]}",
+      "evidence": "WebGL2 create/delete 计数"
+    },
+    {
+      "item": "竖屏402x776 灯塔仅增加固定海湾护栏网格 252 顶点",
+      "ok": true,
+      "detail": "{\"baseline\":79548,\"current\":79800,\"delta\":252}",
+      "evidence": "rails.count"
+    },
+    {
+      "item": "PC1280x800 帧时间中位数/P95 与基线相当（无性能明显退化）",
+      "ok": true,
+      "detail": "{\"baseline\":{\"start\":[0.5,0.9],\"lighthouse\":[0.5,1.5]},\"current\":{\"start\":[0.5,0.9],\"lighthouse\":[0.4,1.6]}}",
+      "evidence": "同条件 3 轮交替采样"
+    },
+    {
+      "item": "PC1280x800 切图耗时与基线相当",
+      "ok": true,
+      "detail": "{\"baseline\":[72.1,58],\"current\":[71.2,62.2]}",
+      "evidence": "12/24 次切图"
+    },
+    {
+      "item": "PC1280x800 反复切图后 WebGL 活动资源无泄漏且与基线一致",
+      "ok": true,
+      "detail": "{\"baseline\":[{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":20},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":140,\"deleted\":92},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":284,\"deleted\":236}],\"current\":[{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":20},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":140,\"deleted\":92},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":284,\"deleted\":236}]}",
+      "evidence": "WebGL2 create/delete 计数"
+    },
+    {
+      "item": "PC1280x800 灯塔仅增加固定海湾护栏网格 252 顶点",
+      "ok": true,
+      "detail": "{\"baseline\":79548,\"current\":79800,\"delta\":252}",
+      "evidence": "rails.count"
+    },
+    {
+      "item": "竖屏402x776/未登录 旧成绩/生涯/杯赛/每日 v1 与 A5 影子键兼容",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"lapRecord\":27000,\"careerRaces\":40,\"cup\":true,\"key1\":\"nightshift-trial-v1-port\",\"key2\":\"nightshift-trial-v2-port\",\"homeRule\":2,\"dailyRule\":1,\"chapterKey\":\"nightshift-chapters-v1\"}",
+      "evidence": "只读函数评估+合成存档"
+    },
+    {
+      "item": "竖屏402x776/未登录 随机 R1 路线不包含固定海湾灯塔",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0LGDPVR\",\"lantern\":false,\"red\":false,\"cream\":false,\"vertices\":136398}",
+      "evidence": "真实 selectRoute + 网格颜色扫描"
+    },
+    {
+      "item": "竖屏402x776/未登录 海湾普通比赛入口与灯塔所在末段弯道区间一致",
+      "ok": true,
+      "detail": "{\"course\":\"bay\",\"L\":1998,\"rails\":79800,\"lastBend\":{\"start\":1575,\"end\":1844,\"dir\":-1}}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 [探针] 固定海湾 84% 处灯塔可按实际赛道坐标投影且可辨",
+      "ok": true,
+      "detail": "{\"lantern\":{\"n\":36,\"onScreen\":36,\"x0\":186,\"x1\":222,\"y0\":123,\"y1\":160,\"z0\":109,\"z1\":117},\"red\":{\"n\":108,\"onScreen\":108,\"x0\":178,\"x1\":232,\"y0\":110,\"y1\":232,\"z0\":107,\"z1\":122},\"hits\":{\"lantern\":1111,\"cream\":23,\"red\":405,\"redBand\":2583,\"creamBand\":1151,\"total\":9882}}",
+      "evidence": "[探针]注入位置"
+    },
+    {
+      "item": "竖屏402x776/未登录 C 海湾关卡 bay-time 真实入口与赛制、天气、难度不变",
+      "ok": true,
+      "detail": "{\"id\":\"bay-time\",\"course\":\"bay\",\"climate\":\"clear\",\"difficulty\":1,\"cars\":1,\"carD\":[0],\"checkpoint\":9}",
+      "evidence": "真实章节按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 C 海湾关卡 bay-clean 真实入口与赛制、天气、难度不变",
+      "ok": true,
+      "detail": "{\"id\":\"bay-clean\",\"course\":\"bay\",\"climate\":\"rain\",\"difficulty\":1,\"cars\":6,\"carD\":[0,8,13,19,26,31],\"pursuitGap\":8}",
+      "evidence": "真实章节按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 C 海湾关卡 bay-pursuit 真实入口与赛制、天气、难度不变",
+      "ok": true,
+      "detail": "{\"id\":\"bay-pursuit\",\"course\":\"bay\",\"climate\":\"clear\",\"difficulty\":0,\"cars\":2,\"carD\":[0,25],\"pursuitGap\":25}",
+      "evidence": "真实章节按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 A5 首页新规则 v2 计时入口可用",
+      "ok": true,
+      "detail": "{\"trial\":true,\"rule\":2,\"course\":\"bay\",\"LAPS\":1,\"cars\":1}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 A5 更多工具旧规则 v1 单圈入口可用",
+      "ok": true,
+      "detail": "{\"trial\":true,\"rule\":1,\"course\":\"bay\",\"LAPS\":1,\"cars\":1}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 B1/B3 赛制与自由海湾禁入规则保持不变",
+      "ok": true,
+      "detail": "{\"b1\":{\"mode\":\"elimination\",\"LAPS\":5,\"cars\":6,\"gap\":8,\"elimination\":true,\"pursuit\":false,\"checkpoint\":null},\"b3pursuit\":{\"mode\":\"pursuit\",\"LAPS\":1,\"cars\":2,\"gap\":80,\"elimination\":false,\"pursuit\":true,\"checkpoint\":null},\"b3checkpoint\":{\"mode\":\"checkpoint\",\"LAPS\":1,\"cars\":1,\"gap\":null,\"elimination\":false,\"pursuit\":false,\"checkpoint\":{\"remaining\":9,\"points\":3}},\"bayFree\":{\"pursuit\":\"blocked\",\"checkpoint\":\"blocked\"}}",
+      "evidence": "规则探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 B2 雾岭下行与 B3 赛制面板入口可见",
+      "ok": true,
+      "detail": "{\"descent\":\"开始雾岭下行\",\"pursuit\":\"开始追击赛\"}",
+      "evidence": "真实面板"
+    },
+    {
+      "item": "竖屏402x776/未登录 每日挑战入口与 v1 规则保持",
+      "ok": true,
+      "detail": "{\"daily\":true,\"rule\":1,\"course\":\"random-R1-0000001\",\"LAPS\":1}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 三站/六站杯赛顺序与 R1 校验不变",
+      "ok": true,
+      "detail": "{\"three\":[5,1,3],\"six\":[5,0,1,2,3,4],\"r1\":false}",
+      "evidence": "只读函数"
+    },
+    {
+      "item": "竖屏402x776/未登录 离线回归无云覆盖写入、无写类 RPC、无脚本错误且旧存档未变",
+      "ok": true,
+      "detail": "{\"rpc\":[\"current_challenge\",\"my_rank\",\"claim_entry\"],\"blocked\":[],\"errs\":[],\"keys\":{\"record\":\"{\\\"pb\\\":55000,\\\"lap\\\":27000}\",\"career\":\"{\\\"xp\\\":5000,\\\"credits\\\":12345,\\\"races\\\":40,\\\"wins\\\":15,\\\"owned\\\":[\\\"no77\\\"]}\",\"cup3\":\"{\\\"size\\\":3,\\\"start\\\":0,\\\"level\\\":1,\\\"rounds\\\":[{\\\"order\\\":[0,1,2,3,4,5],\\\"time\\\":126000,\\\"car\\\":0,\\\"paint\\\":0,\\\"flame\\\":0}]}\",\"dailyPlayer\":\"D1-LIGHTHOUSE-TOURIST-00000001\",\"chapter\":\"{\\\"version\\\":1,\\\"stages\\\":{\\\"port-podium\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"port-link\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"port-elimination\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"bay-time\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"bay-clean\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"bay-pursuit\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000}},\\\"awarded\\\":[]}\"}}",
+      "evidence": "合成快照+模拟SDK"
+    },
+    {
+      "item": "竖屏402x776/登录 旧成绩/生涯/杯赛/每日 v1 与 A5 影子键兼容",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"lapRecord\":27000,\"careerRaces\":40,\"cup\":true,\"key1\":\"nightshift-trial-v1-port\",\"key2\":\"nightshift-trial-v2-port\",\"homeRule\":2,\"dailyRule\":1,\"chapterKey\":\"nightshift-chapters-v1\"}",
+      "evidence": "只读函数评估+合成存档"
+    },
+    {
+      "item": "竖屏402x776/登录 随机 R1 路线不包含固定海湾灯塔",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0LGDPVR\",\"lantern\":false,\"red\":false,\"cream\":false,\"vertices\":136398}",
+      "evidence": "真实 selectRoute + 网格颜色扫描"
+    },
+    {
+      "item": "竖屏402x776/登录 海湾普通比赛入口与灯塔所在末段弯道区间一致",
+      "ok": true,
+      "detail": "{\"course\":\"bay\",\"L\":1998,\"rails\":79800,\"lastBend\":{\"start\":1575,\"end\":1844,\"dir\":-1}}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "竖屏402x776/登录 [探针] 固定海湾 84% 处灯塔可按实际赛道坐标投影且可辨",
+      "ok": true,
+      "detail": "{\"lantern\":{\"n\":36,\"onScreen\":36,\"x0\":186,\"x1\":222,\"y0\":123,\"y1\":160,\"z0\":109,\"z1\":117},\"red\":{\"n\":108,\"onScreen\":108,\"x0\":178,\"x1\":232,\"y0\":110,\"y1\":232,\"z0\":107,\"z1\":122},\"hits\":{\"lantern\":1111,\"cream\":23,\"red\":405,\"redBand\":2583,\"creamBand\":1151,\"total\":9882}}",
+      "evidence": "[探针]注入位置"
+    },
+    {
+      "item": "竖屏402x776/登录 C 海湾关卡 bay-time 真实入口与赛制、天气、难度不变",
+      "ok": true,
+      "detail": "{\"id\":\"bay-time\",\"course\":\"bay\",\"climate\":\"clear\",\"difficulty\":1,\"cars\":1,\"carD\":[0],\"checkpoint\":9}",
+      "evidence": "真实章节按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 C 海湾关卡 bay-clean 真实入口与赛制、天气、难度不变",
+      "ok": true,
+      "detail": "{\"id\":\"bay-clean\",\"course\":\"bay\",\"climate\":\"rain\",\"difficulty\":1,\"cars\":6,\"carD\":[0,8,13,19,26,31],\"pursuitGap\":8}",
+      "evidence": "真实章节按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 C 海湾关卡 bay-pursuit 真实入口与赛制、天气、难度不变",
+      "ok": true,
+      "detail": "{\"id\":\"bay-pursuit\",\"course\":\"bay\",\"climate\":\"clear\",\"difficulty\":0,\"cars\":2,\"carD\":[0,25],\"pursuitGap\":25}",
+      "evidence": "真实章节按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 A5 首页新规则 v2 计时入口可用",
+      "ok": true,
+      "detail": "{\"trial\":true,\"rule\":2,\"course\":\"bay\",\"LAPS\":1,\"cars\":1}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 A5 更多工具旧规则 v1 单圈入口可用",
+      "ok": true,
+      "detail": "{\"trial\":true,\"rule\":1,\"course\":\"bay\",\"LAPS\":1,\"cars\":1}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 B1/B3 赛制与自由海湾禁入规则保持不变",
+      "ok": true,
+      "detail": "{\"b1\":{\"mode\":\"elimination\",\"LAPS\":5,\"cars\":6,\"gap\":8,\"elimination\":true,\"pursuit\":false,\"checkpoint\":null},\"b3pursuit\":{\"mode\":\"pursuit\",\"LAPS\":1,\"cars\":2,\"gap\":80,\"elimination\":false,\"pursuit\":true,\"checkpoint\":null},\"b3checkpoint\":{\"mode\":\"checkpoint\",\"LAPS\":1,\"cars\":1,\"gap\":null,\"elimination\":false,\"pursuit\":false,\"checkpoint\":{\"remaining\":9,\"points\":3}},\"bayFree\":{\"pursuit\":\"blocked\",\"checkpoint\":\"blocked\"}}",
+      "evidence": "规则探针"
+    },
+    {
+      "item": "竖屏402x776/登录 B2 雾岭下行与 B3 赛制面板入口可见",
+      "ok": true,
+      "detail": "{\"descent\":\"开始雾岭下行\",\"pursuit\":\"开始追击赛\"}",
+      "evidence": "真实面板"
+    },
+    {
+      "item": "竖屏402x776/登录 每日挑战入口与 v1 规则保持",
+      "ok": true,
+      "detail": "{\"daily\":true,\"rule\":1,\"course\":\"random-R1-0000001\",\"LAPS\":1}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 三站/六站杯赛顺序与 R1 校验不变",
+      "ok": true,
+      "detail": "{\"three\":[5,1,3],\"six\":[5,0,1,2,3,4],\"r1\":false}",
+      "evidence": "只读函数"
+    },
+    {
+      "item": "竖屏402x776/登录 离线回归无云覆盖写入、无写类 RPC、无脚本错误且旧存档未变",
+      "ok": true,
+      "detail": "{\"rpc\":[\"resolve_session\",\"current_challenge\",\"my_rank\",\"claim_entry\"],\"blocked\":[],\"errs\":[],\"keys\":{\"record\":\"{\\\"pb\\\":55000,\\\"lap\\\":27000}\",\"career\":\"{\\\"xp\\\":5000,\\\"credits\\\":12345,\\\"races\\\":40,\\\"wins\\\":15,\\\"owned\\\":[\\\"no77\\\"]}\",\"cup3\":\"{\\\"size\\\":3,\\\"start\\\":0,\\\"level\\\":1,\\\"rounds\\\":[{\\\"order\\\":[0,1,2,3,4,5],\\\"time\\\":126000,\\\"car\\\":0,\\\"paint\\\":0,\\\"flame\\\":0}]}\",\"dailyPlayer\":\"D1-LIGHTHOUSE-TOURIST-00000001\",\"chapter\":\"{\\\"version\\\":1,\\\"stages\\\":{\\\"port-podium\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"port-link\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"port-elimination\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"bay-time\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"bay-clean\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"bay-pursuit\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000}},\\\"awarded\\\":[]}\"}}",
+      "evidence": "合成快照+模拟SDK"
+    },
+    {
+      "item": "横屏776x402/未登录 旧成绩/生涯/杯赛/每日 v1 与 A5 影子键兼容",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"lapRecord\":27000,\"careerRaces\":40,\"cup\":true,\"key1\":\"nightshift-trial-v1-port\",\"key2\":\"nightshift-trial-v2-port\",\"homeRule\":2,\"dailyRule\":1,\"chapterKey\":\"nightshift-chapters-v1\"}",
+      "evidence": "只读函数评估+合成存档"
+    },
+    {
+      "item": "横屏776x402/未登录 随机 R1 路线不包含固定海湾灯塔",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0LGDPVR\",\"lantern\":false,\"red\":false,\"cream\":false,\"vertices\":136398}",
+      "evidence": "真实 selectRoute + 网格颜色扫描"
+    },
+    {
+      "item": "横屏776x402/未登录 海湾普通比赛入口与灯塔所在末段弯道区间一致",
+      "ok": true,
+      "detail": "{\"course\":\"bay\",\"L\":1998,\"rails\":79800,\"lastBend\":{\"start\":1575,\"end\":1844,\"dir\":-1}}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "横屏776x402/未登录 [探针] 固定海湾 84% 处灯塔可按实际赛道坐标投影且可辨",
+      "ok": true,
+      "detail": "{\"lantern\":{\"n\":36,\"onScreen\":36,\"x0\":380,\"x1\":406,\"y0\":5,\"y1\":32,\"z0\":106,\"z1\":114},\"red\":{\"n\":108,\"onScreen\":99,\"x0\":375,\"x1\":413,\"y0\":1,\"y1\":82,\"z0\":104,\"z1\":120},\"hits\":{\"lantern\":364,\"cream\":112,\"red\":266,\"redBand\":1208,\"creamBand\":568,\"total\":4620}}",
+      "evidence": "[探针]注入位置"
+    },
+    {
+      "item": "横屏776x402/未登录 C 海湾关卡 bay-time 真实入口与赛制、天气、难度不变",
+      "ok": true,
+      "detail": "{\"id\":\"bay-time\",\"course\":\"bay\",\"climate\":\"clear\",\"difficulty\":1,\"cars\":1,\"carD\":[0],\"checkpoint\":9}",
+      "evidence": "真实章节按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 C 海湾关卡 bay-clean 真实入口与赛制、天气、难度不变",
+      "ok": true,
+      "detail": "{\"id\":\"bay-clean\",\"course\":\"bay\",\"climate\":\"rain\",\"difficulty\":1,\"cars\":6,\"carD\":[0,8,13,19,26,31],\"pursuitGap\":8}",
+      "evidence": "真实章节按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 C 海湾关卡 bay-pursuit 真实入口与赛制、天气、难度不变",
+      "ok": true,
+      "detail": "{\"id\":\"bay-pursuit\",\"course\":\"bay\",\"climate\":\"clear\",\"difficulty\":0,\"cars\":2,\"carD\":[0,25],\"pursuitGap\":25}",
+      "evidence": "真实章节按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 A5 首页新规则 v2 计时入口可用",
+      "ok": true,
+      "detail": "{\"trial\":true,\"rule\":2,\"course\":\"bay\",\"LAPS\":1,\"cars\":1}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 A5 更多工具旧规则 v1 单圈入口可用",
+      "ok": true,
+      "detail": "{\"trial\":true,\"rule\":1,\"course\":\"bay\",\"LAPS\":1,\"cars\":1}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 B1/B3 赛制与自由海湾禁入规则保持不变",
+      "ok": true,
+      "detail": "{\"b1\":{\"mode\":\"elimination\",\"LAPS\":5,\"cars\":6,\"gap\":8,\"elimination\":true,\"pursuit\":false,\"checkpoint\":null},\"b3pursuit\":{\"mode\":\"pursuit\",\"LAPS\":1,\"cars\":2,\"gap\":80,\"elimination\":false,\"pursuit\":true,\"checkpoint\":null},\"b3checkpoint\":{\"mode\":\"checkpoint\",\"LAPS\":1,\"cars\":1,\"gap\":null,\"elimination\":false,\"pursuit\":false,\"checkpoint\":{\"remaining\":9,\"points\":3}},\"bayFree\":{\"pursuit\":\"blocked\",\"checkpoint\":\"blocked\"}}",
+      "evidence": "规则探针"
+    },
+    {
+      "item": "横屏776x402/未登录 B2 雾岭下行与 B3 赛制面板入口可见",
+      "ok": true,
+      "detail": "{\"descent\":\"开始雾岭下行\",\"pursuit\":\"开始追击赛\"}",
+      "evidence": "真实面板"
+    },
+    {
+      "item": "横屏776x402/未登录 每日挑战入口与 v1 规则保持",
+      "ok": true,
+      "detail": "{\"daily\":true,\"rule\":1,\"course\":\"random-R1-0000001\",\"LAPS\":1}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 三站/六站杯赛顺序与 R1 校验不变",
+      "ok": true,
+      "detail": "{\"three\":[5,1,3],\"six\":[5,0,1,2,3,4],\"r1\":false}",
+      "evidence": "只读函数"
+    },
+    {
+      "item": "横屏776x402/未登录 离线回归无云覆盖写入、无写类 RPC、无脚本错误且旧存档未变",
+      "ok": true,
+      "detail": "{\"rpc\":[\"current_challenge\",\"my_rank\",\"claim_entry\"],\"blocked\":[],\"errs\":[],\"keys\":{\"record\":\"{\\\"pb\\\":55000,\\\"lap\\\":27000}\",\"career\":\"{\\\"xp\\\":5000,\\\"credits\\\":12345,\\\"races\\\":40,\\\"wins\\\":15,\\\"owned\\\":[\\\"no77\\\"]}\",\"cup3\":\"{\\\"size\\\":3,\\\"start\\\":0,\\\"level\\\":1,\\\"rounds\\\":[{\\\"order\\\":[0,1,2,3,4,5],\\\"time\\\":126000,\\\"car\\\":0,\\\"paint\\\":0,\\\"flame\\\":0}]}\",\"dailyPlayer\":\"D1-LIGHTHOUSE-TOURIST-00000001\",\"chapter\":\"{\\\"version\\\":1,\\\"stages\\\":{\\\"port-podium\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"port-link\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"port-elimination\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"bay-time\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"bay-clean\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"bay-pursuit\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000}},\\\"awarded\\\":[]}\"}}",
+      "evidence": "合成快照+模拟SDK"
+    },
+    {
+      "item": "横屏776x402/登录 旧成绩/生涯/杯赛/每日 v1 与 A5 影子键兼容",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"lapRecord\":27000,\"careerRaces\":40,\"cup\":true,\"key1\":\"nightshift-trial-v1-port\",\"key2\":\"nightshift-trial-v2-port\",\"homeRule\":2,\"dailyRule\":1,\"chapterKey\":\"nightshift-chapters-v1\"}",
+      "evidence": "只读函数评估+合成存档"
+    },
+    {
+      "item": "横屏776x402/登录 随机 R1 路线不包含固定海湾灯塔",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0LGDPVR\",\"lantern\":false,\"red\":false,\"cream\":false,\"vertices\":136398}",
+      "evidence": "真实 selectRoute + 网格颜色扫描"
+    },
+    {
+      "item": "横屏776x402/登录 海湾普通比赛入口与灯塔所在末段弯道区间一致",
+      "ok": true,
+      "detail": "{\"course\":\"bay\",\"L\":1998,\"rails\":79800,\"lastBend\":{\"start\":1575,\"end\":1844,\"dir\":-1}}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "横屏776x402/登录 [探针] 固定海湾 84% 处灯塔可按实际赛道坐标投影且可辨",
+      "ok": true,
+      "detail": "{\"lantern\":{\"n\":36,\"onScreen\":36,\"x0\":380,\"x1\":406,\"y0\":5,\"y1\":32,\"z0\":106,\"z1\":114},\"red\":{\"n\":108,\"onScreen\":99,\"x0\":375,\"x1\":413,\"y0\":1,\"y1\":82,\"z0\":104,\"z1\":120},\"hits\":{\"lantern\":364,\"cream\":112,\"red\":266,\"redBand\":1208,\"creamBand\":568,\"total\":4620}}",
+      "evidence": "[探针]注入位置"
+    },
+    {
+      "item": "横屏776x402/登录 C 海湾关卡 bay-time 真实入口与赛制、天气、难度不变",
+      "ok": true,
+      "detail": "{\"id\":\"bay-time\",\"course\":\"bay\",\"climate\":\"clear\",\"difficulty\":1,\"cars\":1,\"carD\":[0],\"checkpoint\":9}",
+      "evidence": "真实章节按钮"
+    },
+    {
+      "item": "横屏776x402/登录 C 海湾关卡 bay-clean 真实入口与赛制、天气、难度不变",
+      "ok": true,
+      "detail": "{\"id\":\"bay-clean\",\"course\":\"bay\",\"climate\":\"rain\",\"difficulty\":1,\"cars\":6,\"carD\":[0,8,13,19,26,31],\"pursuitGap\":8}",
+      "evidence": "真实章节按钮"
+    },
+    {
+      "item": "横屏776x402/登录 C 海湾关卡 bay-pursuit 真实入口与赛制、天气、难度不变",
+      "ok": true,
+      "detail": "{\"id\":\"bay-pursuit\",\"course\":\"bay\",\"climate\":\"clear\",\"difficulty\":0,\"cars\":2,\"carD\":[0,25],\"pursuitGap\":25}",
+      "evidence": "真实章节按钮"
+    },
+    {
+      "item": "横屏776x402/登录 A5 首页新规则 v2 计时入口可用",
+      "ok": true,
+      "detail": "{\"trial\":true,\"rule\":2,\"course\":\"bay\",\"LAPS\":1,\"cars\":1}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/登录 A5 更多工具旧规则 v1 单圈入口可用",
+      "ok": true,
+      "detail": "{\"trial\":true,\"rule\":1,\"course\":\"bay\",\"LAPS\":1,\"cars\":1}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/登录 B1/B3 赛制与自由海湾禁入规则保持不变",
+      "ok": true,
+      "detail": "{\"b1\":{\"mode\":\"elimination\",\"LAPS\":5,\"cars\":6,\"gap\":8,\"elimination\":true,\"pursuit\":false,\"checkpoint\":null},\"b3pursuit\":{\"mode\":\"pursuit\",\"LAPS\":1,\"cars\":2,\"gap\":80,\"elimination\":false,\"pursuit\":true,\"checkpoint\":null},\"b3checkpoint\":{\"mode\":\"checkpoint\",\"LAPS\":1,\"cars\":1,\"gap\":null,\"elimination\":false,\"pursuit\":false,\"checkpoint\":{\"remaining\":9,\"points\":3}},\"bayFree\":{\"pursuit\":\"blocked\",\"checkpoint\":\"blocked\"}}",
+      "evidence": "规则探针"
+    },
+    {
+      "item": "横屏776x402/登录 B2 雾岭下行与 B3 赛制面板入口可见",
+      "ok": true,
+      "detail": "{\"descent\":\"开始雾岭下行\",\"pursuit\":\"开始追击赛\"}",
+      "evidence": "真实面板"
+    },
+    {
+      "item": "横屏776x402/登录 每日挑战入口与 v1 规则保持",
+      "ok": true,
+      "detail": "{\"daily\":true,\"rule\":1,\"course\":\"random-R1-0000001\",\"LAPS\":1}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/登录 三站/六站杯赛顺序与 R1 校验不变",
+      "ok": true,
+      "detail": "{\"three\":[5,1,3],\"six\":[5,0,1,2,3,4],\"r1\":false}",
+      "evidence": "只读函数"
+    },
+    {
+      "item": "横屏776x402/登录 离线回归无云覆盖写入、无写类 RPC、无脚本错误且旧存档未变",
+      "ok": true,
+      "detail": "{\"rpc\":[\"resolve_session\",\"current_challenge\",\"my_rank\",\"claim_entry\"],\"blocked\":[],\"errs\":[],\"keys\":{\"record\":\"{\\\"pb\\\":55000,\\\"lap\\\":27000}\",\"career\":\"{\\\"xp\\\":5000,\\\"credits\\\":12345,\\\"races\\\":40,\\\"wins\\\":15,\\\"owned\\\":[\\\"no77\\\"]}\",\"cup3\":\"{\\\"size\\\":3,\\\"start\\\":0,\\\"level\\\":1,\\\"rounds\\\":[{\\\"order\\\":[0,1,2,3,4,5],\\\"time\\\":126000,\\\"car\\\":0,\\\"paint\\\":0,\\\"flame\\\":0}]}\",\"dailyPlayer\":\"D1-LIGHTHOUSE-TOURIST-00000001\",\"chapter\":\"{\\\"version\\\":1,\\\"stages\\\":{\\\"port-podium\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"port-link\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"port-elimination\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"bay-time\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"bay-clean\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"bay-pursuit\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000}},\\\"awarded\\\":[]}\"}}",
+      "evidence": "合成快照+模拟SDK"
+    },
+    {
+      "item": "PC1280x800/未登录 旧成绩/生涯/杯赛/每日 v1 与 A5 影子键兼容",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"lapRecord\":27000,\"careerRaces\":40,\"cup\":true,\"key1\":\"nightshift-trial-v1-port\",\"key2\":\"nightshift-trial-v2-port\",\"homeRule\":2,\"dailyRule\":1,\"chapterKey\":\"nightshift-chapters-v1\"}",
+      "evidence": "只读函数评估+合成存档"
+    },
+    {
+      "item": "PC1280x800/未登录 随机 R1 路线不包含固定海湾灯塔",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0LGDPVR\",\"lantern\":false,\"red\":false,\"cream\":false,\"vertices\":136398}",
+      "evidence": "真实 selectRoute + 网格颜色扫描"
+    },
+    {
+      "item": "PC1280x800/未登录 海湾普通比赛入口与灯塔所在末段弯道区间一致",
+      "ok": true,
+      "detail": "{\"course\":\"bay\",\"L\":1998,\"rails\":79800,\"lastBend\":{\"start\":1575,\"end\":1844,\"dir\":-1}}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "PC1280x800/未登录 [探针] 固定海湾 84% 处灯塔可按实际赛道坐标投影且可辨",
+      "ok": true,
+      "detail": "{\"lantern\":{\"n\":36,\"onScreen\":36,\"x0\":626,\"x1\":676,\"y0\":53,\"y1\":103,\"z0\":108,\"z1\":116},\"red\":{\"n\":108,\"onScreen\":108,\"x0\":616,\"x1\":690,\"y0\":36,\"y1\":201,\"z0\":106,\"z1\":121},\"hits\":{\"lantern\":1962,\"cream\":93,\"red\":981,\"redBand\":5004,\"creamBand\":2134,\"total\":18122}}",
+      "evidence": "[探针]注入位置"
+    },
+    {
+      "item": "PC1280x800/未登录 C 海湾关卡 bay-time 真实入口与赛制、天气、难度不变",
+      "ok": true,
+      "detail": "{\"id\":\"bay-time\",\"course\":\"bay\",\"climate\":\"clear\",\"difficulty\":1,\"cars\":1,\"carD\":[0],\"checkpoint\":9}",
+      "evidence": "真实章节按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 C 海湾关卡 bay-clean 真实入口与赛制、天气、难度不变",
+      "ok": true,
+      "detail": "{\"id\":\"bay-clean\",\"course\":\"bay\",\"climate\":\"rain\",\"difficulty\":1,\"cars\":6,\"carD\":[0,8,13,19,26,31],\"pursuitGap\":8}",
+      "evidence": "真实章节按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 C 海湾关卡 bay-pursuit 真实入口与赛制、天气、难度不变",
+      "ok": true,
+      "detail": "{\"id\":\"bay-pursuit\",\"course\":\"bay\",\"climate\":\"clear\",\"difficulty\":0,\"cars\":2,\"carD\":[0,25],\"pursuitGap\":25}",
+      "evidence": "真实章节按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 A5 首页新规则 v2 计时入口可用",
+      "ok": true,
+      "detail": "{\"trial\":true,\"rule\":2,\"course\":\"bay\",\"LAPS\":1,\"cars\":1}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 A5 更多工具旧规则 v1 单圈入口可用",
+      "ok": true,
+      "detail": "{\"trial\":true,\"rule\":1,\"course\":\"bay\",\"LAPS\":1,\"cars\":1}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 B1/B3 赛制与自由海湾禁入规则保持不变",
+      "ok": true,
+      "detail": "{\"b1\":{\"mode\":\"elimination\",\"LAPS\":5,\"cars\":6,\"gap\":8,\"elimination\":true,\"pursuit\":false,\"checkpoint\":null},\"b3pursuit\":{\"mode\":\"pursuit\",\"LAPS\":1,\"cars\":2,\"gap\":80,\"elimination\":false,\"pursuit\":true,\"checkpoint\":null},\"b3checkpoint\":{\"mode\":\"checkpoint\",\"LAPS\":1,\"cars\":1,\"gap\":null,\"elimination\":false,\"pursuit\":false,\"checkpoint\":{\"remaining\":9,\"points\":3}},\"bayFree\":{\"pursuit\":\"blocked\",\"checkpoint\":\"blocked\"}}",
+      "evidence": "规则探针"
+    },
+    {
+      "item": "PC1280x800/未登录 B2 雾岭下行与 B3 赛制面板入口可见",
+      "ok": true,
+      "detail": "{\"descent\":\"开始雾岭下行\",\"pursuit\":\"开始追击赛\"}",
+      "evidence": "真实面板"
+    },
+    {
+      "item": "PC1280x800/未登录 每日挑战入口与 v1 规则保持",
+      "ok": true,
+      "detail": "{\"daily\":true,\"rule\":1,\"course\":\"random-R1-0000001\",\"LAPS\":1}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 三站/六站杯赛顺序与 R1 校验不变",
+      "ok": true,
+      "detail": "{\"three\":[5,1,3],\"six\":[5,0,1,2,3,4],\"r1\":false}",
+      "evidence": "只读函数"
+    },
+    {
+      "item": "PC1280x800/未登录 离线回归无云覆盖写入、无写类 RPC、无脚本错误且旧存档未变",
+      "ok": true,
+      "detail": "{\"rpc\":[\"current_challenge\",\"my_rank\",\"claim_entry\"],\"blocked\":[],\"errs\":[],\"keys\":{\"record\":\"{\\\"pb\\\":55000,\\\"lap\\\":27000}\",\"career\":\"{\\\"xp\\\":5000,\\\"credits\\\":12345,\\\"races\\\":40,\\\"wins\\\":15,\\\"owned\\\":[\\\"no77\\\"]}\",\"cup3\":\"{\\\"size\\\":3,\\\"start\\\":0,\\\"level\\\":1,\\\"rounds\\\":[{\\\"order\\\":[0,1,2,3,4,5],\\\"time\\\":126000,\\\"car\\\":0,\\\"paint\\\":0,\\\"flame\\\":0}]}\",\"dailyPlayer\":\"D1-LIGHTHOUSE-TOURIST-00000001\",\"chapter\":\"{\\\"version\\\":1,\\\"stages\\\":{\\\"port-podium\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"port-link\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"port-elimination\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"bay-time\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"bay-clean\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"bay-pursuit\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000}},\\\"awarded\\\":[]}\"}}",
+      "evidence": "合成快照+模拟SDK"
+    },
+    {
+      "item": "PC1280x800/登录 旧成绩/生涯/杯赛/每日 v1 与 A5 影子键兼容",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"lapRecord\":27000,\"careerRaces\":40,\"cup\":true,\"key1\":\"nightshift-trial-v1-port\",\"key2\":\"nightshift-trial-v2-port\",\"homeRule\":2,\"dailyRule\":1,\"chapterKey\":\"nightshift-chapters-v1\"}",
+      "evidence": "只读函数评估+合成存档"
+    },
+    {
+      "item": "PC1280x800/登录 随机 R1 路线不包含固定海湾灯塔",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0LGDPVR\",\"lantern\":false,\"red\":false,\"cream\":false,\"vertices\":136398}",
+      "evidence": "真实 selectRoute + 网格颜色扫描"
+    },
+    {
+      "item": "PC1280x800/登录 海湾普通比赛入口与灯塔所在末段弯道区间一致",
+      "ok": true,
+      "detail": "{\"course\":\"bay\",\"L\":1998,\"rails\":79800,\"lastBend\":{\"start\":1575,\"end\":1844,\"dir\":-1}}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "PC1280x800/登录 [探针] 固定海湾 84% 处灯塔可按实际赛道坐标投影且可辨",
+      "ok": true,
+      "detail": "{\"lantern\":{\"n\":36,\"onScreen\":36,\"x0\":626,\"x1\":676,\"y0\":53,\"y1\":103,\"z0\":108,\"z1\":116},\"red\":{\"n\":108,\"onScreen\":108,\"x0\":616,\"x1\":690,\"y0\":36,\"y1\":201,\"z0\":106,\"z1\":121},\"hits\":{\"lantern\":1962,\"cream\":93,\"red\":981,\"redBand\":5004,\"creamBand\":2134,\"total\":18122}}",
+      "evidence": "[探针]注入位置"
+    },
+    {
+      "item": "PC1280x800/登录 C 海湾关卡 bay-time 真实入口与赛制、天气、难度不变",
+      "ok": true,
+      "detail": "{\"id\":\"bay-time\",\"course\":\"bay\",\"climate\":\"clear\",\"difficulty\":1,\"cars\":1,\"carD\":[0],\"checkpoint\":9}",
+      "evidence": "真实章节按钮"
+    },
+    {
+      "item": "PC1280x800/登录 C 海湾关卡 bay-clean 真实入口与赛制、天气、难度不变",
+      "ok": true,
+      "detail": "{\"id\":\"bay-clean\",\"course\":\"bay\",\"climate\":\"rain\",\"difficulty\":1,\"cars\":6,\"carD\":[0,8,13,19,26,31],\"pursuitGap\":8}",
+      "evidence": "真实章节按钮"
+    },
+    {
+      "item": "PC1280x800/登录 C 海湾关卡 bay-pursuit 真实入口与赛制、天气、难度不变",
+      "ok": true,
+      "detail": "{\"id\":\"bay-pursuit\",\"course\":\"bay\",\"climate\":\"clear\",\"difficulty\":0,\"cars\":2,\"carD\":[0,25],\"pursuitGap\":25}",
+      "evidence": "真实章节按钮"
+    },
+    {
+      "item": "PC1280x800/登录 A5 首页新规则 v2 计时入口可用",
+      "ok": true,
+      "detail": "{\"trial\":true,\"rule\":2,\"course\":\"bay\",\"LAPS\":1,\"cars\":1}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/登录 A5 更多工具旧规则 v1 单圈入口可用",
+      "ok": true,
+      "detail": "{\"trial\":true,\"rule\":1,\"course\":\"bay\",\"LAPS\":1,\"cars\":1}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/登录 B1/B3 赛制与自由海湾禁入规则保持不变",
+      "ok": true,
+      "detail": "{\"b1\":{\"mode\":\"elimination\",\"LAPS\":5,\"cars\":6,\"gap\":8,\"elimination\":true,\"pursuit\":false,\"checkpoint\":null},\"b3pursuit\":{\"mode\":\"pursuit\",\"LAPS\":1,\"cars\":2,\"gap\":80,\"elimination\":false,\"pursuit\":true,\"checkpoint\":null},\"b3checkpoint\":{\"mode\":\"checkpoint\",\"LAPS\":1,\"cars\":1,\"gap\":null,\"elimination\":false,\"pursuit\":false,\"checkpoint\":{\"remaining\":9,\"points\":3}},\"bayFree\":{\"pursuit\":\"blocked\",\"checkpoint\":\"blocked\"}}",
+      "evidence": "规则探针"
+    },
+    {
+      "item": "PC1280x800/登录 B2 雾岭下行与 B3 赛制面板入口可见",
+      "ok": true,
+      "detail": "{\"descent\":\"开始雾岭下行\",\"pursuit\":\"开始追击赛\"}",
+      "evidence": "真实面板"
+    },
+    {
+      "item": "PC1280x800/登录 每日挑战入口与 v1 规则保持",
+      "ok": true,
+      "detail": "{\"daily\":true,\"rule\":1,\"course\":\"random-R1-0000001\",\"LAPS\":1}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/登录 三站/六站杯赛顺序与 R1 校验不变",
+      "ok": true,
+      "detail": "{\"three\":[5,1,3],\"six\":[5,0,1,2,3,4],\"r1\":false}",
+      "evidence": "只读函数"
+    },
+    {
+      "item": "PC1280x800/登录 离线回归无云覆盖写入、无写类 RPC、无脚本错误且旧存档未变",
+      "ok": true,
+      "detail": "{\"rpc\":[\"resolve_session\",\"current_challenge\",\"my_rank\",\"claim_entry\"],\"blocked\":[],\"errs\":[],\"keys\":{\"record\":\"{\\\"pb\\\":55000,\\\"lap\\\":27000}\",\"career\":\"{\\\"xp\\\":5000,\\\"credits\\\":12345,\\\"races\\\":40,\\\"wins\\\":15,\\\"owned\\\":[\\\"no77\\\"]}\",\"cup3\":\"{\\\"size\\\":3,\\\"start\\\":0,\\\"level\\\":1,\\\"rounds\\\":[{\\\"order\\\":[0,1,2,3,4,5],\\\"time\\\":126000,\\\"car\\\":0,\\\"paint\\\":0,\\\"flame\\\":0}]}\",\"dailyPlayer\":\"D1-LIGHTHOUSE-TOURIST-00000001\",\"chapter\":\"{\\\"version\\\":1,\\\"stages\\\":{\\\"port-podium\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"port-link\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"port-elimination\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"bay-time\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"bay-clean\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"bay-pursuit\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000}},\\\"awarded\\\":[]}\"}}",
+      "evidence": "合成快照+模拟SDK"
+    },
+    {
+      "item": "本地套件 d1-bay-lighthouse 通过",
+      "ok": true,
+      "detail": "通过：落日海湾灯塔场景接入、几何净空和玩法数据隔离",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 d1-r1-baseline 通过",
+      "ok": true,
+      "detail": "通过：六景观 R1 生成数据与变更前完整样本一致",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 d1-r1-mesh-baseline 通过",
+      "ok": true,
+      "detail": "通过：六景观 R1 护栏及地标几何与变更前一致",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 c-chapter-progress 通过",
+      "ok": true,
+      "detail": "通过：旧档空初始化、最高星、最佳时间、奖励幂等和损坏保护",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 c-chapter-storage 通过",
+      "ok": true,
+      "detail": "通过：旧档保留、写入失败、损坏保护、云快照、恢复及撤销",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 c-chapter-objectives 通过",
+      "ok": true,
+      "detail": "通过：六关目标、指定 S 弯、三星层级和章节内顺序",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 c-chapter-engine 通过",
+      "ok": true,
+      "detail": "通过：任务地图/赛制隔离、单圈和真实 S 弯事件",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 c-chapter-flow 通过",
+      "ok": true,
+      "detail": "通过：章节解锁、结算、重复奖励、旧数据隔离和退出恢复设置",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 c-chapter-continuous 通过",
+      "ok": true,
+      "detail": "通过：落日海湾续时与追击连续物理通关 {\"time\":24.6408617020372,\"remaining\":5.359138297961743,\"pursuit\":24.49118250292611}",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 a5-trial-entry 通过",
+      "ok": true,
+      "detail": "通过：新旧入口、成绩读取、重开、返回与每日版本隔离",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 a5-rule-isolation 通过",
+      "ok": true,
+      "detail": "通过：显式规则、旧影子、天气、新旧键隔离、每日固定 v1 和随机地图清理",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 a5-cloud-rule-isolation 通过",
+      "ok": true,
+      "detail": "通过：新旧规则云快照收集、摘要、已有键恢复和差异比较；另确认现有撤销不删除新增键",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 elimination-core 通过",
+      "ok": true,
+      "detail": "通过：五轮决胜、首轮/决赛出局、同刻排序、插值及提前过线",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 elimination-engine 通过",
+      "ok": true,
+      "detail": "通过：连续比赛、真实物理五轮、淘汰车隔离、玩家冠亚军及重开复位",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 elimination-compat 通过",
+      "ok": true,
+      "detail": "通过：普通竞速、计时、每日、锦标赛固定输入与上线基线一致",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 b2-open-track 通过",
+      "ok": true,
+      "detail": "通过：单程采样、端点方向与旧六图隔离",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 b2-drift 通过",
+      "ok": true,
+      "detail": "通过：两组松林 S 弯连续物理行驶和按键连漂",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 b2-mesh 通过",
+      "ok": true,
+      "detail": "通过：单程道路、护栏与森林场景真实网格生成",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 b2-landmark-geometry 通过",
+      "ok": true,
+      "detail": "通过：瀑布、湖面、大坝、小镇几何及道路净空",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 b2-season-compat 通过",
+      "ok": true,
+      "detail": "通过：旧三站/六站顺序与 R1 校验边界",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 b3-pursuit-core 通过",
+      "ok": true,
+      "detail": "通过：追击先后、同刻平局、被反超、失败距离和幂等",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 b3-pursuit-engine 通过",
+      "ok": true,
+      "detail": "通过：同一步对手先到时玩家无伪造过线记录",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 b3-checkpoint-core 通过",
+      "ok": true,
+      "detail": "通过：过点与超时先后、恰好相等、多个检查点及幂等",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 b3-checkpoint-engine 通过",
+      "ok": true,
+      "detail": "通过：检查点续时、真实物理超时/完赛和重开",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 steering 通过",
+      "ok": true,
+      "detail": "转向、换向、漂移和计时赛检查通过",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 light-brake 通过",
+      "ok": true,
+      "detail": "通过：刹车取消 A1 衔接但不撤回已结算奖励",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 perfect-exit 通过",
+      "ok": true,
+      "detail": "通过：键盘释放与同方向双键",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 neutral-steering 通过",
+      "ok": true,
+      "detail": "通过：中线停舵、反打、键盘并用、独立触点、取消、释放和模式隔离",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 progressive-steering 通过",
+      "ok": true,
+      "detail": "通过：渐进舵量、镜像、满舵、键盘、多指、轻刹、主动出弯与模式隔离",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 daily-challenge 通过",
+      "ok": true,
+      "detail": "全部客户端隔离测试通过",
+      "evidence": "Node 本地测试"
+    }
+  ],
+  "driveLog": [
+    {
+      "tag": "竖屏402x776/未登录",
+      "chase": [
+        {
+          "frac": 0.8,
+          "d": 1599.7,
+          "lantern": 0,
+          "hits": {
+            "lantern": 0,
+            "cream": 0,
+            "red": 0,
+            "redBand": 0,
+            "creamBand": 0,
+            "total": 0
+          },
+          "roadOverlap": null
+        },
+        {
+          "frac": 0.84,
+          "d": 1679.4,
+          "lantern": 36,
+          "hits": {
+            "lantern": 943,
+            "cream": 174,
+            "red": 1,
+            "redBand": 2929,
+            "creamBand": 1375,
+            "total": 10004
+          },
+          "roadOverlap": 0
+        },
+        {
+          "frac": 0.87,
+          "d": 1740.8,
+          "lantern": 0,
+          "hits": {
+            "lantern": 0,
+            "cream": 0,
+            "red": 0,
+            "redBand": 0,
+            "creamBand": 0,
+            "total": 0
+          },
+          "roadOverlap": null
+        }
+      ],
+      "hood": [
+        {
+          "frac": 0.8,
+          "d": 1599.7,
+          "lantern": 0,
+          "hits": {
+            "lantern": 0,
+            "cream": 0,
+            "red": 0,
+            "redBand": 0,
+            "creamBand": 0,
+            "total": 0
+          },
+          "roadOverlap": null
+        },
+        {
+          "frac": 0.84,
+          "d": 1679.4,
+          "lantern": 36,
+          "hits": {
+            "lantern": 1094,
+            "cream": 180,
+            "red": 0,
+            "redBand": 3759,
+            "creamBand": 1384,
+            "total": 11550
+          },
+          "roadOverlap": 0
+        },
+        {
+          "frac": 0.87,
+          "d": 1740.8,
+          "lantern": 0,
+          "hits": {
+            "lantern": 0,
+            "cream": 0,
+            "red": 0,
+            "redBand": 0,
+            "creamBand": 0,
+            "total": 0
+          },
+          "roadOverlap": null
+        }
+      ]
+    },
+    {
+      "tag": "竖屏402x776/登录",
+      "chase": [
+        {
+          "frac": 0.8,
+          "d": 1599.7,
+          "lantern": 0,
+          "hits": {
+            "lantern": 0,
+            "cream": 0,
+            "red": 0,
+            "redBand": 0,
+            "creamBand": 0,
+            "total": 0
+          },
+          "roadOverlap": null
+        },
+        {
+          "frac": 0.84,
+          "d": 1679.4,
+          "lantern": 36,
+          "hits": {
+            "lantern": 943,
+            "cream": 174,
+            "red": 1,
+            "redBand": 2929,
+            "creamBand": 1375,
+            "total": 10004
+          },
+          "roadOverlap": 0
+        },
+        {
+          "frac": 0.87,
+          "d": 1740.8,
+          "lantern": 0,
+          "hits": {
+            "lantern": 0,
+            "cream": 0,
+            "red": 0,
+            "redBand": 0,
+            "creamBand": 0,
+            "total": 0
+          },
+          "roadOverlap": null
+        }
+      ],
+      "hood": [
+        {
+          "frac": 0.8,
+          "d": 1599.7,
+          "lantern": 0,
+          "hits": {
+            "lantern": 0,
+            "cream": 0,
+            "red": 0,
+            "redBand": 0,
+            "creamBand": 0,
+            "total": 0
+          },
+          "roadOverlap": null
+        },
+        {
+          "frac": 0.84,
+          "d": 1679.4,
+          "lantern": 36,
+          "hits": {
+            "lantern": 1094,
+            "cream": 180,
+            "red": 0,
+            "redBand": 3759,
+            "creamBand": 1384,
+            "total": 11550
+          },
+          "roadOverlap": 0
+        },
+        {
+          "frac": 0.87,
+          "d": 1740.8,
+          "lantern": 0,
+          "hits": {
+            "lantern": 0,
+            "cream": 0,
+            "red": 0,
+            "redBand": 0,
+            "creamBand": 0,
+            "total": 0
+          },
+          "roadOverlap": null
+        }
+      ]
+    },
+    {
+      "tag": "横屏776x402/未登录",
+      "chase": [
+        {
+          "frac": 0.8,
+          "d": 1599.7,
+          "lantern": 0,
+          "hits": {
+            "lantern": 0,
+            "cream": 0,
+            "red": 0,
+            "redBand": 1,
+            "creamBand": 0,
+            "total": 1
+          },
+          "roadOverlap": 0
+        },
+        {
+          "frac": 0.84,
+          "d": 1679.4,
+          "lantern": 36,
+          "hits": {
+            "lantern": 102,
+            "cream": 167,
+            "red": 0,
+            "redBand": 1377,
+            "creamBand": 595,
+            "total": 4662
+          },
+          "roadOverlap": 0
+        },
+        {
+          "frac": 0.87,
+          "d": 1740.8,
+          "lantern": 0,
+          "hits": {
+            "lantern": 0,
+            "cream": 0,
+            "red": 54,
+            "redBand": 1380,
+            "creamBand": 0,
+            "total": 9306
+          },
+          "roadOverlap": 0
+        }
+      ],
+      "hood": [
+        {
+          "frac": 0.8,
+          "d": 1599.7,
+          "lantern": 0,
+          "hits": {
+            "lantern": 0,
+            "cream": 0,
+            "red": 0,
+            "redBand": 1,
+            "creamBand": 0,
+            "total": 252
+          },
+          "roadOverlap": 0
+        },
+        {
+          "frac": 0.84,
+          "d": 1679.4,
+          "lantern": 36,
+          "hits": {
+            "lantern": 319,
+            "cream": 178,
+            "red": 0,
+            "redBand": 1890,
+            "creamBand": 619,
+            "total": 5355
+          },
+          "roadOverlap": 0
+        },
+        {
+          "frac": 0.87,
+          "d": 1740.8,
+          "lantern": 0,
+          "hits": {
+            "lantern": 0,
+            "cream": 0,
+            "red": 35,
+            "redBand": 1308,
+            "creamBand": 0,
+            "total": 12733
+          },
+          "roadOverlap": 0
+        }
+      ]
+    },
+    {
+      "tag": "横屏776x402/登录",
+      "chase": [
+        {
+          "frac": 0.8,
+          "d": 1599.7,
+          "lantern": 0,
+          "hits": {
+            "lantern": 0,
+            "cream": 0,
+            "red": 0,
+            "redBand": 1,
+            "creamBand": 0,
+            "total": 1
+          },
+          "roadOverlap": 0
+        },
+        {
+          "frac": 0.84,
+          "d": 1679.4,
+          "lantern": 36,
+          "hits": {
+            "lantern": 102,
+            "cream": 167,
+            "red": 0,
+            "redBand": 1377,
+            "creamBand": 595,
+            "total": 4662
+          },
+          "roadOverlap": 0
+        },
+        {
+          "frac": 0.87,
+          "d": 1740.8,
+          "lantern": 0,
+          "hits": {
+            "lantern": 0,
+            "cream": 0,
+            "red": 54,
+            "redBand": 1380,
+            "creamBand": 0,
+            "total": 9306
+          },
+          "roadOverlap": 0
+        }
+      ],
+      "hood": [
+        {
+          "frac": 0.8,
+          "d": 1599.7,
+          "lantern": 0,
+          "hits": {
+            "lantern": 0,
+            "cream": 0,
+            "red": 0,
+            "redBand": 1,
+            "creamBand": 0,
+            "total": 252
+          },
+          "roadOverlap": 0
+        },
+        {
+          "frac": 0.84,
+          "d": 1679.4,
+          "lantern": 36,
+          "hits": {
+            "lantern": 319,
+            "cream": 178,
+            "red": 0,
+            "redBand": 1890,
+            "creamBand": 619,
+            "total": 5355
+          },
+          "roadOverlap": 0
+        },
+        {
+          "frac": 0.87,
+          "d": 1740.8,
+          "lantern": 0,
+          "hits": {
+            "lantern": 0,
+            "cream": 0,
+            "red": 35,
+            "redBand": 1308,
+            "creamBand": 0,
+            "total": 12733
+          },
+          "roadOverlap": 0
+        }
+      ]
+    },
+    {
+      "tag": "PC1280x800/未登录",
+      "chase": [
+        {
+          "frac": 0.8,
+          "d": 1599.7,
+          "lantern": 0,
+          "hits": {
+            "lantern": 0,
+            "cream": 0,
+            "red": 0,
+            "redBand": 0,
+            "creamBand": 0,
+            "total": 0
+          },
+          "roadOverlap": null
+        },
+        {
+          "frac": 0.84,
+          "d": 1679.4,
+          "lantern": 36,
+          "hits": {
+            "lantern": 1456,
+            "cream": 428,
+            "red": 0,
+            "redBand": 5644,
+            "creamBand": 2486,
+            "total": 18204
+          },
+          "roadOverlap": 0
+        },
+        {
+          "frac": 0.87,
+          "d": 1740.8,
+          "lantern": 0,
+          "hits": {
+            "lantern": 0,
+            "cream": 0,
+            "red": 133,
+            "redBand": 7554,
+            "creamBand": 0,
+            "total": 39140
+          },
+          "roadOverlap": 0
+        }
+      ],
+      "hood": [
+        {
+          "frac": 0.8,
+          "d": 1599.7,
+          "lantern": 0,
+          "hits": {
+            "lantern": 0,
+            "cream": 0,
+            "red": 0,
+            "redBand": 0,
+            "creamBand": 0,
+            "total": 0
+          },
+          "roadOverlap": null
+        },
+        {
+          "frac": 0.84,
+          "d": 1679.4,
+          "lantern": 36,
+          "hits": {
+            "lantern": 1841,
+            "cream": 374,
+            "red": 0,
+            "redBand": 7034,
+            "creamBand": 2580,
+            "total": 20768
+          },
+          "roadOverlap": 0
+        },
+        {
+          "frac": 0.87,
+          "d": 1740.8,
+          "lantern": 0,
+          "hits": {
+            "lantern": 0,
+            "cream": 0,
+            "red": 142,
+            "redBand": 4840,
+            "creamBand": 0,
+            "total": 49560
+          },
+          "roadOverlap": 0
+        }
+      ]
+    },
+    {
+      "tag": "PC1280x800/登录",
+      "chase": [
+        {
+          "frac": 0.8,
+          "d": 1599.7,
+          "lantern": 0,
+          "hits": {
+            "lantern": 0,
+            "cream": 0,
+            "red": 0,
+            "redBand": 0,
+            "creamBand": 0,
+            "total": 0
+          },
+          "roadOverlap": null
+        },
+        {
+          "frac": 0.84,
+          "d": 1679.4,
+          "lantern": 36,
+          "hits": {
+            "lantern": 1456,
+            "cream": 428,
+            "red": 0,
+            "redBand": 5644,
+            "creamBand": 2486,
+            "total": 18204
+          },
+          "roadOverlap": 0
+        },
+        {
+          "frac": 0.87,
+          "d": 1740.8,
+          "lantern": 0,
+          "hits": {
+            "lantern": 0,
+            "cream": 0,
+            "red": 133,
+            "redBand": 7554,
+            "creamBand": 0,
+            "total": 39140
+          },
+          "roadOverlap": 0
+        }
+      ],
+      "hood": [
+        {
+          "frac": 0.8,
+          "d": 1599.7,
+          "lantern": 0,
+          "hits": {
+            "lantern": 0,
+            "cream": 0,
+            "red": 0,
+            "redBand": 0,
+            "creamBand": 0,
+            "total": 0
+          },
+          "roadOverlap": null
+        },
+        {
+          "frac": 0.84,
+          "d": 1679.4,
+          "lantern": 36,
+          "hits": {
+            "lantern": 1841,
+            "cream": 374,
+            "red": 0,
+            "redBand": 7034,
+            "creamBand": 2580,
+            "total": 20768
+          },
+          "roadOverlap": 0
+        },
+        {
+          "frac": 0.87,
+          "d": 1740.8,
+          "lantern": 0,
+          "hits": {
+            "lantern": 0,
+            "cream": 0,
+            "red": 142,
+            "redBand": 4840,
+            "creamBand": 0,
+            "total": 49560
+          },
+          "roadOverlap": 0
+        }
+      ]
+    }
+  ],
+  "perf": {
+    "method": {
+      "browser": "桌面 Chrome 159 (Playwright channel=chrome, SwiftShader WebGL2)",
+      "network": "离线 game.invalid + 模拟 SDK + 合成存档",
+      "controls": "替换 rAF 主循环，以固定 1/60 物理步 + 固定按键序列驱动；reducedMotion=reduce；scale3D=1；海湾 clear 天气；同设备/视口/起始位置/输入",
+      "frameSampling": "每轮 60 帧预热后采样 300 帧（起跑段）与 240 帧（末段灯塔 d=1550, v=72），对每帧 render()+telemetry() 墙钟耗时取中位数与 P95",
+      "switchSampling": "连续 loadCourse(1/0) 12 次与 24 次，取耗时中位数/P95；WebGL2 原型 create/delete 计数记录活动对象数",
+      "caveat": "SwiftShader CPU 光栅化，不代表真实 GPU；动态画质自适应关闭以保证可比性；每视口基线与当前交替重复 3 轮取中位数"
+    },
+    "viewports": {
+      "竖屏402x776": {
+        "baseline": {
+          "barriers": 79548,
+          "startMedian": 0.5,
+          "startP95": 1.3,
+          "lighthouseMedian": 0.8,
+          "lighthouseP95": 7.4,
+          "switch12Median": 76.9,
+          "switch12P95": 180.4,
+          "switch24Median": 65.6,
+          "gl0": {
+            "buffer": 15,
+            "vertexArray": 15,
+            "texture": 7,
+            "framebuffer": 4,
+            "program": 7,
+            "shader": 0,
+            "created": 68,
+            "deleted": 20
+          },
+          "gl12": {
+            "buffer": 15,
+            "vertexArray": 15,
+            "texture": 7,
+            "framebuffer": 4,
+            "program": 7,
+            "shader": 0,
+            "created": 140,
+            "deleted": 92
+          },
+          "gl24": {
+            "buffer": 15,
+            "vertexArray": 15,
+            "texture": 7,
+            "framebuffer": 4,
+            "program": 7,
+            "shader": 0,
+            "created": 284,
+            "deleted": 236
+          },
+          "trials": [
+            {
+              "start": {
+                "n": 300,
+                "median": 0.5,
+                "p95": 1.3,
+                "mean": 0.576,
+                "min": 0.2,
+                "max": 2.1,
+                "d": 372.2
+              },
+              "lighthouse": {
+                "n": 240,
+                "median": 0.8,
+                "p95": 7.4,
+                "mean": 2.583,
+                "min": 0.3,
+                "max": 112,
+                "d": 1872.3
+              },
+              "sw12": {
+                "n": 12,
+                "median": 77.5,
+                "p95": 180.4,
+                "mean": 72.992,
+                "min": 22.1,
+                "max": 180.4
+              },
+              "sw24": {
+                "n": 24,
+                "median": 58.8,
+                "p95": 108.3,
+                "mean": 62.079,
+                "min": 17.8,
+                "max": 239.7
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.5,
+                "p95": 0.9,
+                "mean": 0.517,
+                "min": 0.3,
+                "max": 1.4,
+                "d": 372.2
+              },
+              "lighthouse": {
+                "n": 240,
+                "median": 0.9,
+                "p95": 11.9,
+                "mean": 2.797,
+                "min": 0.4,
+                "max": 82.5,
+                "d": 1872.3
+              },
+              "sw12": {
+                "n": 12,
+                "median": 76.9,
+                "p95": 218.2,
+                "mean": 76.4,
+                "min": 24.8,
+                "max": 218.2
+              },
+              "sw24": {
+                "n": 24,
+                "median": 65.6,
+                "p95": 87,
+                "mean": 60.937,
+                "min": 20.4,
+                "max": 312.1
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.7,
+                "p95": 1.8,
+                "mean": 0.872,
+                "min": 0.4,
+                "max": 3.9,
+                "d": 372.2
+              },
+              "lighthouse": {
+                "n": 240,
+                "median": 0.6,
+                "p95": 1.6,
+                "mean": 0.946,
+                "min": 0.3,
+                "max": 28.3,
+                "d": 1872.3
+              },
+              "sw12": {
+                "n": 12,
+                "median": 76.2,
+                "p95": 114.2,
+                "mean": 63.417,
+                "min": 27.5,
+                "max": 114.2
+              },
+              "sw24": {
+                "n": 24,
+                "median": 83.8,
+                "p95": 336.6,
+                "mean": 117.792,
+                "min": 24.7,
+                "max": 358.6
+              }
+            }
+          ]
+        },
+        "current": {
+          "barriers": 79800,
+          "startMedian": 0.6,
+          "startP95": 1.6,
+          "lighthouseMedian": 0.6,
+          "lighthouseP95": 0.8,
+          "switch12Median": 66.7,
+          "switch12P95": 154.5,
+          "switch24Median": 60.7,
+          "gl0": {
+            "buffer": 15,
+            "vertexArray": 15,
+            "texture": 7,
+            "framebuffer": 4,
+            "program": 7,
+            "shader": 0,
+            "created": 68,
+            "deleted": 20
+          },
+          "gl12": {
+            "buffer": 15,
+            "vertexArray": 15,
+            "texture": 7,
+            "framebuffer": 4,
+            "program": 7,
+            "shader": 0,
+            "created": 140,
+            "deleted": 92
+          },
+          "gl24": {
+            "buffer": 15,
+            "vertexArray": 15,
+            "texture": 7,
+            "framebuffer": 4,
+            "program": 7,
+            "shader": 0,
+            "created": 284,
+            "deleted": 236
+          },
+          "trials": [
+            {
+              "start": {
+                "n": 300,
+                "median": 0.6,
+                "p95": 1.3,
+                "mean": 0.661,
+                "min": 0.2,
+                "max": 4.6,
+                "d": 372.2
+              },
+              "lighthouse": {
+                "n": 240,
+                "median": 0.4,
+                "p95": 0.6,
+                "mean": 0.41,
+                "min": 0.2,
+                "max": 1.3,
+                "d": 1872.3
+              },
+              "sw12": {
+                "n": 12,
+                "median": 66.7,
+                "p95": 206.6,
+                "mean": 66.725,
+                "min": 20.2,
+                "max": 206.6
+              },
+              "sw24": {
+                "n": 24,
+                "median": 59.1,
+                "p95": 69.4,
+                "mean": 43.096,
+                "min": 20.2,
+                "max": 69.6
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.6,
+                "p95": 1.6,
+                "mean": 1.026,
+                "min": 0.4,
+                "max": 35.6,
+                "d": 372.2
+              },
+              "lighthouse": {
+                "n": 240,
+                "median": 0.7,
+                "p95": 1.9,
+                "mean": 0.828,
+                "min": 0.3,
+                "max": 4.7,
+                "d": 1872.3
+              },
+              "sw12": {
+                "n": 12,
+                "median": 64,
+                "p95": 92.4,
+                "mean": 53.725,
+                "min": 21.5,
+                "max": 92.4
+              },
+              "sw24": {
+                "n": 24,
+                "median": 60.7,
+                "p95": 69,
+                "mean": 43.938,
+                "min": 20,
+                "max": 82
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.9,
+                "p95": 3.2,
+                "mean": 1.978,
+                "min": 0.4,
+                "max": 191.5,
+                "d": 372.2
+              },
+              "lighthouse": {
+                "n": 240,
+                "median": 0.6,
+                "p95": 0.8,
+                "mean": 0.605,
+                "min": 0.4,
+                "max": 1.6,
+                "d": 1872.3
+              },
+              "sw12": {
+                "n": 12,
+                "median": 88.5,
+                "p95": 154.5,
+                "mean": 80.517,
+                "min": 29.6,
+                "max": 154.5
+              },
+              "sw24": {
+                "n": 24,
+                "median": 81.8,
+                "p95": 118.1,
+                "mean": 62.517,
+                "min": 26.5,
+                "max": 121.7
+              }
+            }
+          ]
+        }
+      },
+      "PC1280x800": {
+        "baseline": {
+          "barriers": 79548,
+          "startMedian": 0.5,
+          "startP95": 0.9,
+          "lighthouseMedian": 0.5,
+          "lighthouseP95": 1.5,
+          "switch12Median": 72.1,
+          "switch12P95": 728.2,
+          "switch24Median": 58,
+          "gl0": {
+            "buffer": 15,
+            "vertexArray": 15,
+            "texture": 7,
+            "framebuffer": 4,
+            "program": 7,
+            "shader": 0,
+            "created": 68,
+            "deleted": 20
+          },
+          "gl12": {
+            "buffer": 15,
+            "vertexArray": 15,
+            "texture": 7,
+            "framebuffer": 4,
+            "program": 7,
+            "shader": 0,
+            "created": 140,
+            "deleted": 92
+          },
+          "gl24": {
+            "buffer": 15,
+            "vertexArray": 15,
+            "texture": 7,
+            "framebuffer": 4,
+            "program": 7,
+            "shader": 0,
+            "created": 284,
+            "deleted": 236
+          },
+          "trials": [
+            {
+              "start": {
+                "n": 300,
+                "median": 0.6,
+                "p95": 1,
+                "mean": 0.713,
+                "min": 0.3,
+                "max": 35.5,
+                "d": 372.2
+              },
+              "lighthouse": {
+                "n": 240,
+                "median": 0.5,
+                "p95": 2.8,
+                "mean": 0.885,
+                "min": 0.3,
+                "max": 29.2,
+                "d": 1872.3
+              },
+              "sw12": {
+                "n": 12,
+                "median": 77.6,
+                "p95": 147.6,
+                "mean": 68.842,
+                "min": 26.5,
+                "max": 147.6
+              },
+              "sw24": {
+                "n": 24,
+                "median": 69.4,
+                "p95": 91,
+                "mean": 52.283,
+                "min": 23.8,
+                "max": 92.7
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.5,
+                "p95": 0.9,
+                "mean": 1.041,
+                "min": 0.2,
+                "max": 137.6,
+                "d": 372.2
+              },
+              "lighthouse": {
+                "n": 240,
+                "median": 0.3,
+                "p95": 1.5,
+                "mean": 0.672,
+                "min": 0.1,
+                "max": 48.3,
+                "d": 1872.3
+              },
+              "sw12": {
+                "n": 12,
+                "median": 57.2,
+                "p95": 728.2,
+                "mean": 106.217,
+                "min": 19.2,
+                "max": 728.2
+              },
+              "sw24": {
+                "n": 24,
+                "median": 54.2,
+                "p95": 67,
+                "mean": 41.479,
+                "min": 17.4,
+                "max": 89
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.4,
+                "p95": 0.8,
+                "mean": 0.742,
+                "min": 0.2,
+                "max": 86.4,
+                "d": 372.2
+              },
+              "lighthouse": {
+                "n": 240,
+                "median": 0.6,
+                "p95": 1.4,
+                "mean": 0.727,
+                "min": 0.3,
+                "max": 5.4,
+                "d": 1872.3
+              },
+              "sw12": {
+                "n": 12,
+                "median": 72.1,
+                "p95": 744.3,
+                "mean": 112.425,
+                "min": 19.2,
+                "max": 744.3
+              },
+              "sw24": {
+                "n": 24,
+                "median": 58,
+                "p95": 117.9,
+                "mean": 57.271,
+                "min": 18.8,
+                "max": 131.9
+              }
+            }
+          ]
+        },
+        "current": {
+          "barriers": 79800,
+          "startMedian": 0.5,
+          "startP95": 0.9,
+          "lighthouseMedian": 0.4,
+          "lighthouseP95": 1.6,
+          "switch12Median": 71.2,
+          "switch12P95": 735.8,
+          "switch24Median": 62.2,
+          "gl0": {
+            "buffer": 15,
+            "vertexArray": 15,
+            "texture": 7,
+            "framebuffer": 4,
+            "program": 7,
+            "shader": 0,
+            "created": 68,
+            "deleted": 20
+          },
+          "gl12": {
+            "buffer": 15,
+            "vertexArray": 15,
+            "texture": 7,
+            "framebuffer": 4,
+            "program": 7,
+            "shader": 0,
+            "created": 140,
+            "deleted": 92
+          },
+          "gl24": {
+            "buffer": 15,
+            "vertexArray": 15,
+            "texture": 7,
+            "framebuffer": 4,
+            "program": 7,
+            "shader": 0,
+            "created": 284,
+            "deleted": 236
+          },
+          "trials": [
+            {
+              "start": {
+                "n": 300,
+                "median": 0.5,
+                "p95": 0.9,
+                "mean": 0.736,
+                "min": 0.2,
+                "max": 61,
+                "d": 372.2
+              },
+              "lighthouse": {
+                "n": 240,
+                "median": 0.4,
+                "p95": 2.4,
+                "mean": 0.842,
+                "min": 0.2,
+                "max": 39.5,
+                "d": 1872.3
+              },
+              "sw12": {
+                "n": 12,
+                "median": 71.3,
+                "p95": 817,
+                "mean": 119.283,
+                "min": 21.1,
+                "max": 817
+              },
+              "sw24": {
+                "n": 24,
+                "median": 62.2,
+                "p95": 79.7,
+                "mean": 47.692,
+                "min": 19,
+                "max": 85.2
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.4,
+                "p95": 0.8,
+                "mean": 0.743,
+                "min": 0.2,
+                "max": 84.2,
+                "d": 372.2
+              },
+              "lighthouse": {
+                "n": 240,
+                "median": 0.4,
+                "p95": 1.6,
+                "mean": 0.59,
+                "min": 0.2,
+                "max": 30,
+                "d": 1872.3
+              },
+              "sw12": {
+                "n": 12,
+                "median": 62.1,
+                "p95": 735.8,
+                "mean": 106.458,
+                "min": 19,
+                "max": 735.8
+              },
+              "sw24": {
+                "n": 24,
+                "median": 55.7,
+                "p95": 66.4,
+                "mean": 40.704,
+                "min": 18.4,
+                "max": 70.4
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.6,
+                "p95": 1.4,
+                "mean": 0.791,
+                "min": 0.3,
+                "max": 22.8,
+                "d": 372.2
+              },
+              "lighthouse": {
+                "n": 240,
+                "median": 0.6,
+                "p95": 1.5,
+                "mean": 0.751,
+                "min": 0.4,
+                "max": 2.4,
+                "d": 1872.3
+              },
+              "sw12": {
+                "n": 12,
+                "median": 71.2,
+                "p95": 687.6,
+                "mean": 110.8,
+                "min": 22.2,
+                "max": 687.6
+              },
+              "sw24": {
+                "n": 24,
+                "median": 63.8,
+                "p95": 93.8,
+                "mean": 50.775,
+                "min": 21,
+                "max": 98.1
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "local": [
+    {
+      "name": "d1-bay-lighthouse",
+      "ok": true,
+      "tail": "通过：落日海湾灯塔场景接入、几何净空和玩法数据隔离"
+    },
+    {
+      "name": "d1-r1-baseline",
+      "ok": true,
+      "tail": "通过：六景观 R1 生成数据与变更前完整样本一致"
+    },
+    {
+      "name": "d1-r1-mesh-baseline",
+      "ok": true,
+      "tail": "通过：六景观 R1 护栏及地标几何与变更前一致"
+    },
+    {
+      "name": "c-chapter-progress",
+      "ok": true,
+      "tail": "通过：旧档空初始化、最高星、最佳时间、奖励幂等和损坏保护"
+    },
+    {
+      "name": "c-chapter-storage",
+      "ok": true,
+      "tail": "通过：旧档保留、写入失败、损坏保护、云快照、恢复及撤销"
+    },
+    {
+      "name": "c-chapter-objectives",
+      "ok": true,
+      "tail": "通过：六关目标、指定 S 弯、三星层级和章节内顺序"
+    },
+    {
+      "name": "c-chapter-engine",
+      "ok": true,
+      "tail": "通过：任务地图/赛制隔离、单圈和真实 S 弯事件"
+    },
+    {
+      "name": "c-chapter-flow",
+      "ok": true,
+      "tail": "通过：章节解锁、结算、重复奖励、旧数据隔离和退出恢复设置"
+    },
+    {
+      "name": "c-chapter-continuous",
+      "ok": true,
+      "tail": "通过：落日海湾续时与追击连续物理通关 {\"time\":24.6408617020372,\"remaining\":5.359138297961743,\"pursuit\":24.49118250292611}"
+    },
+    {
+      "name": "a5-trial-entry",
+      "ok": true,
+      "tail": "通过：新旧入口、成绩读取、重开、返回与每日版本隔离"
+    },
+    {
+      "name": "a5-rule-isolation",
+      "ok": true,
+      "tail": "通过：显式规则、旧影子、天气、新旧键隔离、每日固定 v1 和随机地图清理"
+    },
+    {
+      "name": "a5-cloud-rule-isolation",
+      "ok": true,
+      "tail": "通过：新旧规则云快照收集、摘要、已有键恢复和差异比较；另确认现有撤销不删除新增键"
+    },
+    {
+      "name": "elimination-core",
+      "ok": true,
+      "tail": "通过：五轮决胜、首轮/决赛出局、同刻排序、插值及提前过线"
+    },
+    {
+      "name": "elimination-engine",
+      "ok": true,
+      "tail": "通过：连续比赛、真实物理五轮、淘汰车隔离、玩家冠亚军及重开复位"
+    },
+    {
+      "name": "elimination-compat",
+      "ok": true,
+      "tail": "通过：普通竞速、计时、每日、锦标赛固定输入与上线基线一致"
+    },
+    {
+      "name": "b2-open-track",
+      "ok": true,
+      "tail": "通过：单程采样、端点方向与旧六图隔离"
+    },
+    {
+      "name": "b2-drift",
+      "ok": true,
+      "tail": "通过：两组松林 S 弯连续物理行驶和按键连漂"
+    },
+    {
+      "name": "b2-mesh",
+      "ok": true,
+      "tail": "通过：单程道路、护栏与森林场景真实网格生成"
+    },
+    {
+      "name": "b2-landmark-geometry",
+      "ok": true,
+      "tail": "通过：瀑布、湖面、大坝、小镇几何及道路净空"
+    },
+    {
+      "name": "b2-season-compat",
+      "ok": true,
+      "tail": "通过：旧三站/六站顺序与 R1 校验边界"
+    },
+    {
+      "name": "b3-pursuit-core",
+      "ok": true,
+      "tail": "通过：追击先后、同刻平局、被反超、失败距离和幂等"
+    },
+    {
+      "name": "b3-pursuit-engine",
+      "ok": true,
+      "tail": "通过：同一步对手先到时玩家无伪造过线记录"
+    },
+    {
+      "name": "b3-checkpoint-core",
+      "ok": true,
+      "tail": "通过：过点与超时先后、恰好相等、多个检查点及幂等"
+    },
+    {
+      "name": "b3-checkpoint-engine",
+      "ok": true,
+      "tail": "通过：检查点续时、真实物理超时/完赛和重开"
+    },
+    {
+      "name": "steering",
+      "ok": true,
+      "tail": "转向、换向、漂移和计时赛检查通过"
+    },
+    {
+      "name": "light-brake",
+      "ok": true,
+      "tail": "通过：刹车取消 A1 衔接但不撤回已结算奖励"
+    },
+    {
+      "name": "perfect-exit",
+      "ok": true,
+      "tail": "通过：键盘释放与同方向双键"
+    },
+    {
+      "name": "neutral-steering",
+      "ok": true,
+      "tail": "通过：中线停舵、反打、键盘并用、独立触点、取消、释放和模式隔离"
+    },
+    {
+      "name": "progressive-steering",
+      "ok": true,
+      "tail": "通过：渐进舵量、镜像、满舵、键盘、多指、轻刹、主动出弯与模式隔离"
+    },
+    {
+      "name": "daily-challenge",
+      "ok": true,
+      "tail": "全部客户端隔离测试通过"
+    }
+  ]
+}
