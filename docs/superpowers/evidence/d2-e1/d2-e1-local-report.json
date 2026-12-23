@@ -1,0 +1,432 @@
+{
+  "meta": {
+    "at": "2026-12-23T07:38:11.080Z",
+    "elapsedMs": 10503,
+    "node": "v22.23.4",
+    "browser": "桌面 Chrome 159 via Playwright channel=chrome（WebGL2/SwiftShader）",
+    "env": "离线 game.invalid + 模拟 SDK + 合成存档；合成测试账号 10007；桌面模拟不描述为实体手机实测",
+    "part": "local",
+    "shots": false,
+    "productSha256": "c00fe99440cfc578ce0bd586720a174211d44b72702282cdf266d8b38c10e0b8",
+    "baselineSha256": "8b6dbbdd0816b610428c1f35eeee961b0f4b8896b3fb6c2dc5b7952892049fff"
+  },
+  "summary": {
+    "total": 37,
+    "pass": 37,
+    "fail": 0
+  },
+  "results": [
+    {
+      "item": "本地套件 d2-bay-tunnel 通过",
+      "ok": true,
+      "detail": "通过：海湾隧道平滑遮蔽、行车净空、场景接入与物理隔离",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 e1-trial-recap 通过",
+      "ok": true,
+      "detail": "通过：120 米失时区间、异常数据、首圈/新纪录、旧三段与每日回调",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 d1-bay-lighthouse 通过",
+      "ok": true,
+      "detail": "通过：落日海湾灯塔场景接入、几何净空和玩法数据隔离",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 d1-r1-baseline 通过",
+      "ok": true,
+      "detail": "通过：六景观 R1 生成数据与变更前完整样本一致",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 d1-r1-mesh-baseline 通过",
+      "ok": true,
+      "detail": "通过：六景观 R1 护栏及地标几何与变更前一致",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 c-chapter-progress 通过",
+      "ok": true,
+      "detail": "通过：旧档空初始化、最高星、最佳时间、奖励幂等和损坏保护",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 c-chapter-storage 通过",
+      "ok": true,
+      "detail": "通过：旧档保留、写入失败、损坏保护、云快照、恢复及撤销",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 c-chapter-objectives 通过",
+      "ok": true,
+      "detail": "通过：六关目标、指定 S 弯、三星层级和章节内顺序",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 c-chapter-engine 通过",
+      "ok": true,
+      "detail": "通过：任务地图/赛制隔离、单圈和真实 S 弯事件",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 c-chapter-flow 通过",
+      "ok": true,
+      "detail": "通过：章节解锁、结算、重复奖励、旧数据隔离和退出恢复设置",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 c-chapter-continuous 通过",
+      "ok": true,
+      "detail": "通过：落日海湾续时与追击连续物理通关 {\"time\":24.6408617020372,\"remaining\":5.359138297961743,\"pursuit\":24.49118250292611}",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 a5-trial-entry 通过",
+      "ok": true,
+      "detail": "通过：新旧入口、成绩读取、重开、返回与每日版本隔离",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 a5-trial-result 通过",
+      "ok": true,
+      "detail": "通过：新旧成绩分别结算、显示、三段比较和每日回调隔离",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 a5-rule-isolation 通过",
+      "ok": true,
+      "detail": "通过：显式规则、旧影子、天气、新旧键隔离、每日固定 v1 和随机地图清理",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 a5-cloud-rule-isolation 通过",
+      "ok": true,
+      "detail": "通过：新旧规则云快照收集、摘要、已有键恢复和差异比较；另确认现有撤销不删除新增键",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 elimination-core 通过",
+      "ok": true,
+      "detail": "通过：五轮决胜、首轮/决赛出局、同刻排序、插值及提前过线",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 elimination-engine 通过",
+      "ok": true,
+      "detail": "通过：连续比赛、真实物理五轮、淘汰车隔离、玩家冠亚军及重开复位",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 elimination-compat 通过",
+      "ok": true,
+      "detail": "通过：普通竞速、计时、每日、锦标赛固定输入与上线基线一致",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 elimination-entry 通过",
+      "ok": true,
+      "detail": "通过：赛制入口、重开、独立结算、返回和历史数据隔离",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 b2-entry 通过",
+      "ok": true,
+      "detail": "通过：单程入口、重开、独立结算与返回恢复",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 b2-open-track 通过",
+      "ok": true,
+      "detail": "通过：单程采样、端点方向与旧六图隔离",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 b2-drift 通过",
+      "ok": true,
+      "detail": "通过：两组松林 S 弯连续物理行驶和按键连漂",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 b2-mesh 通过",
+      "ok": true,
+      "detail": "通过：单程道路、护栏与森林场景真实网格生成",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 b2-landmark-geometry 通过",
+      "ok": true,
+      "detail": "通过：瀑布、湖面、大坝、小镇几何及道路净空",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 b2-season-compat 通过",
+      "ok": true,
+      "detail": "通过：旧三站/六站顺序与 R1 校验边界",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 b3-pursuit-core 通过",
+      "ok": true,
+      "detail": "通过：追击先后、同刻平局、被反超、失败距离和幂等",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 b3-pursuit-engine 通过",
+      "ok": true,
+      "detail": "通过：同一步对手先到时玩家无伪造过线记录",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 b3-pursuit-entry 通过",
+      "ok": true,
+      "detail": "通过：追击入口、重开、独立结算与返回恢复",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 b3-checkpoint-core 通过",
+      "ok": true,
+      "detail": "通过：过点与超时先后、恰好相等、多个检查点及幂等",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 b3-checkpoint-engine 通过",
+      "ok": true,
+      "detail": "通过：检查点续时、真实物理超时/完赛和重开",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 b3-checkpoint-entry 通过",
+      "ok": true,
+      "detail": "通过：续时入口、重开、独立结算与返回恢复",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 steering 通过",
+      "ok": true,
+      "detail": "转向、换向、漂移和计时赛检查通过",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 light-brake 通过",
+      "ok": true,
+      "detail": "通过：刹车取消 A1 衔接但不撤回已结算奖励",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 perfect-exit 通过",
+      "ok": true,
+      "detail": "通过：键盘释放与同方向双键",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 neutral-steering 通过",
+      "ok": true,
+      "detail": "通过：中线停舵、反打、键盘并用、独立触点、取消、释放和模式隔离",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 progressive-steering 通过",
+      "ok": true,
+      "detail": "通过：渐进舵量、镜像、满舵、键盘、多指、轻刹、主动出弯与模式隔离",
+      "evidence": "Node 本地测试"
+    },
+    {
+      "item": "本地套件 daily-challenge 通过",
+      "ok": true,
+      "detail": "全部客户端隔离测试通过",
+      "evidence": "Node 本地测试"
+    }
+  ],
+  "d2DriveLog": null,
+  "d2Perf": null,
+  "e1DriveLog": null,
+  "local": [
+    {
+      "name": "d2-bay-tunnel",
+      "ok": true,
+      "tail": "通过：海湾隧道平滑遮蔽、行车净空、场景接入与物理隔离"
+    },
+    {
+      "name": "e1-trial-recap",
+      "ok": true,
+      "tail": "通过：120 米失时区间、异常数据、首圈/新纪录、旧三段与每日回调"
+    },
+    {
+      "name": "d1-bay-lighthouse",
+      "ok": true,
+      "tail": "通过：落日海湾灯塔场景接入、几何净空和玩法数据隔离"
+    },
+    {
+      "name": "d1-r1-baseline",
+      "ok": true,
+      "tail": "通过：六景观 R1 生成数据与变更前完整样本一致"
+    },
+    {
+      "name": "d1-r1-mesh-baseline",
+      "ok": true,
+      "tail": "通过：六景观 R1 护栏及地标几何与变更前一致"
+    },
+    {
+      "name": "c-chapter-progress",
+      "ok": true,
+      "tail": "通过：旧档空初始化、最高星、最佳时间、奖励幂等和损坏保护"
+    },
+    {
+      "name": "c-chapter-storage",
+      "ok": true,
+      "tail": "通过：旧档保留、写入失败、损坏保护、云快照、恢复及撤销"
+    },
+    {
+      "name": "c-chapter-objectives",
+      "ok": true,
+      "tail": "通过：六关目标、指定 S 弯、三星层级和章节内顺序"
+    },
+    {
+      "name": "c-chapter-engine",
+      "ok": true,
+      "tail": "通过：任务地图/赛制隔离、单圈和真实 S 弯事件"
+    },
+    {
+      "name": "c-chapter-flow",
+      "ok": true,
+      "tail": "通过：章节解锁、结算、重复奖励、旧数据隔离和退出恢复设置"
+    },
+    {
+      "name": "c-chapter-continuous",
+      "ok": true,
+      "tail": "通过：落日海湾续时与追击连续物理通关 {\"time\":24.6408617020372,\"remaining\":5.359138297961743,\"pursuit\":24.49118250292611}"
+    },
+    {
+      "name": "a5-trial-entry",
+      "ok": true,
+      "tail": "通过：新旧入口、成绩读取、重开、返回与每日版本隔离"
+    },
+    {
+      "name": "a5-trial-result",
+      "ok": true,
+      "tail": "通过：新旧成绩分别结算、显示、三段比较和每日回调隔离"
+    },
+    {
+      "name": "a5-rule-isolation",
+      "ok": true,
+      "tail": "通过：显式规则、旧影子、天气、新旧键隔离、每日固定 v1 和随机地图清理"
+    },
+    {
+      "name": "a5-cloud-rule-isolation",
+      "ok": true,
+      "tail": "通过：新旧规则云快照收集、摘要、已有键恢复和差异比较；另确认现有撤销不删除新增键"
+    },
+    {
+      "name": "elimination-core",
+      "ok": true,
+      "tail": "通过：五轮决胜、首轮/决赛出局、同刻排序、插值及提前过线"
+    },
+    {
+      "name": "elimination-engine",
+      "ok": true,
+      "tail": "通过：连续比赛、真实物理五轮、淘汰车隔离、玩家冠亚军及重开复位"
+    },
+    {
+      "name": "elimination-compat",
+      "ok": true,
+      "tail": "通过：普通竞速、计时、每日、锦标赛固定输入与上线基线一致"
+    },
+    {
+      "name": "elimination-entry",
+      "ok": true,
+      "tail": "通过：赛制入口、重开、独立结算、返回和历史数据隔离"
+    },
+    {
+      "name": "b2-entry",
+      "ok": true,
+      "tail": "通过：单程入口、重开、独立结算与返回恢复"
+    },
+    {
+      "name": "b2-open-track",
+      "ok": true,
+      "tail": "通过：单程采样、端点方向与旧六图隔离"
+    },
+    {
+      "name": "b2-drift",
+      "ok": true,
+      "tail": "通过：两组松林 S 弯连续物理行驶和按键连漂"
+    },
+    {
+      "name": "b2-mesh",
+      "ok": true,
+      "tail": "通过：单程道路、护栏与森林场景真实网格生成"
+    },
+    {
+      "name": "b2-landmark-geometry",
+      "ok": true,
+      "tail": "通过：瀑布、湖面、大坝、小镇几何及道路净空"
+    },
+    {
+      "name": "b2-season-compat",
+      "ok": true,
+      "tail": "通过：旧三站/六站顺序与 R1 校验边界"
+    },
+    {
+      "name": "b3-pursuit-core",
+      "ok": true,
+      "tail": "通过：追击先后、同刻平局、被反超、失败距离和幂等"
+    },
+    {
+      "name": "b3-pursuit-engine",
+      "ok": true,
+      "tail": "通过：同一步对手先到时玩家无伪造过线记录"
+    },
+    {
+      "name": "b3-pursuit-entry",
+      "ok": true,
+      "tail": "通过：追击入口、重开、独立结算与返回恢复"
+    },
+    {
+      "name": "b3-checkpoint-core",
+      "ok": true,
+      "tail": "通过：过点与超时先后、恰好相等、多个检查点及幂等"
+    },
+    {
+      "name": "b3-checkpoint-engine",
+      "ok": true,
+      "tail": "通过：检查点续时、真实物理超时/完赛和重开"
+    },
+    {
+      "name": "b3-checkpoint-entry",
+      "ok": true,
+      "tail": "通过：续时入口、重开、独立结算与返回恢复"
+    },
+    {
+      "name": "steering",
+      "ok": true,
+      "tail": "转向、换向、漂移和计时赛检查通过"
+    },
+    {
+      "name": "light-brake",
+      "ok": true,
+      "tail": "通过：刹车取消 A1 衔接但不撤回已结算奖励"
+    },
+    {
+      "name": "perfect-exit",
+      "ok": true,
+      "tail": "通过：键盘释放与同方向双键"
+    },
+    {
+      "name": "neutral-steering",
+      "ok": true,
+      "tail": "通过：中线停舵、反打、键盘并用、独立触点、取消、释放和模式隔离"
+    },
+    {
+      "name": "progressive-steering",
+      "ok": true,
+      "tail": "通过：渐进舵量、镜像、满舵、键盘、多指、轻刹、主动出弯与模式隔离"
+    },
+    {
+      "name": "daily-challenge",
+      "ok": true,
+      "tail": "全部客户端隔离测试通过"
+    }
+  ]
+}

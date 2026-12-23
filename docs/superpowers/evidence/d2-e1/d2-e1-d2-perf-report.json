@@ -1,0 +1,1289 @@
+{
+  "meta": {
+    "at": "2026-12-23T07:53:39.546Z",
+    "elapsedMs": 185143,
+    "node": "v22.23.4",
+    "browser": "桌面 Chrome 159 via Playwright channel=chrome（WebGL2/SwiftShader）",
+    "env": "离线 game.invalid + 模拟 SDK + 合成存档；合成测试账号 10007；桌面模拟不描述为实体手机实测",
+    "part": "d2-perf",
+    "shots": false,
+    "productSha256": "c00fe99440cfc578ce0bd586720a174211d44b72702282cdf266d8b38c10e0b8",
+    "baselineSha256": "8b6dbbdd0816b610428c1f35eeee961b0f4b8896b3fb6c2dc5b7952892049fff"
+  },
+  "summary": {
+    "total": 9,
+    "pass": 9,
+    "fail": 0
+  },
+  "results": [
+    {
+      "item": "基线源码为 76d381e 提交中的 overdrive.html",
+      "ok": true,
+      "detail": "{\"baselineSha\":\"8b6dbbdd0816b610428c1f35eeee961b0f4b8896b3fb6c2dc5b7952892049fff\",\"expected\":\"8b6dbbdd0816b610428c1f35eeee961b0f4b8896b3fb6c2dc5b7952892049fff\"}",
+      "evidence": "git show 只读比对"
+    },
+    {
+      "item": "竖屏402x776 帧时间中位数/P95 与基线相当（隧道无性能明显退化）",
+      "ok": true,
+      "detail": "{\"baseline\":{\"start\":[0.6,1.5],\"tunnel\":[0.5,1.3]},\"current\":{\"start\":[0.6,1.1],\"tunnel\":[0.5,0.7]}}",
+      "evidence": "同条件 3 轮交替采样"
+    },
+    {
+      "item": "竖屏402x776 切图耗时与基线相当",
+      "ok": true,
+      "detail": "{\"baseline\":[77.6,73.4],\"current\":[80.7,70.4]}",
+      "evidence": "12/24 次切图"
+    },
+    {
+      "item": "竖屏402x776 反复切图后 WebGL 活动资源无泄漏且与基线一致",
+      "ok": true,
+      "detail": "{\"baseline\":[{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":20},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":140,\"deleted\":92},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":284,\"deleted\":236}],\"current\":[{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":20},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":140,\"deleted\":92},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":284,\"deleted\":236}],\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}}",
+      "evidence": "WebGL2 create/delete 计数"
+    },
+    {
+      "item": "竖屏402x776 隧道仅增加固定海湾护栏网格 189 顶点",
+      "ok": true,
+      "detail": "{\"baseline\":79800,\"current\":79989,\"delta\":189}",
+      "evidence": "rails.count"
+    },
+    {
+      "item": "PC1280x800 帧时间中位数/P95 与基线相当（隧道无性能明显退化）",
+      "ok": true,
+      "detail": "{\"baseline\":{\"start\":[1,4.5],\"tunnel\":[1.1,5.6]},\"current\":{\"start\":[0.7,1.4],\"tunnel\":[0.6,1]}}",
+      "evidence": "同条件 3 轮交替采样"
+    },
+    {
+      "item": "PC1280x800 切图耗时与基线相当",
+      "ok": true,
+      "detail": "{\"baseline\":[100.8,90.8],\"current\":[123.1,87.1]}",
+      "evidence": "12/24 次切图"
+    },
+    {
+      "item": "PC1280x800 反复切图后 WebGL 活动资源无泄漏且与基线一致",
+      "ok": true,
+      "detail": "{\"baseline\":[{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":20},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":140,\"deleted\":92},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":284,\"deleted\":236}],\"current\":[{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":20},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":140,\"deleted\":92},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":284,\"deleted\":236}],\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}}",
+      "evidence": "WebGL2 create/delete 计数"
+    },
+    {
+      "item": "PC1280x800 隧道仅增加固定海湾护栏网格 189 顶点",
+      "ok": true,
+      "detail": "{\"baseline\":79800,\"current\":79989,\"delta\":189}",
+      "evidence": "rails.count"
+    }
+  ],
+  "d2DriveLog": null,
+  "d2Perf": {
+    "method": {
+      "browser": "桌面 Chrome 159 (Playwright channel=chrome, SwiftShader WebGL2)",
+      "network": "离线 game.invalid + 模拟 SDK + 合成存档",
+      "controls": "替换 rAF 主循环，以固定 1/60 物理步 + 固定按键序列驱动；reducedMotion=reduce；scale3D=1；海湾 clear 天气；同设备/视口/起始位置/输入",
+      "frameSampling": "每轮 60 帧预热后采样 300 帧（起跑段）与 240 帧（隧道段 d=1120, v=72），对每帧 render()+telemetry() 墙钟耗时取中位数与 P95",
+      "switchSampling": "连续 loadCourse(1/0) 12 次与 24 次，取耗时中位数/P95；WebGL2 原型 create/delete 计数记录活动对象数",
+      "caveat": "SwiftShader CPU 光栅化，不代表真实 GPU；动态画质自适应关闭以保证可比性；每视口基线与当前交替重复 3 轮取中位数"
+    },
+    "viewports": {
+      "竖屏402x776": {
+        "baseline": {
+          "barriers": 79800,
+          "startMedian": 0.6,
+          "startP95": 1.5,
+          "tunnelMedian": 0.5,
+          "tunnelP95": 1.3,
+          "switch12Median": 77.6,
+          "switch12P95": 186.1,
+          "switch24Median": 73.4,
+          "gl0": {
+            "buffer": 15,
+            "vertexArray": 15,
+            "texture": 7,
+            "framebuffer": 4,
+            "program": 7,
+            "shader": 0,
+            "created": 68,
+            "deleted": 20
+          },
+          "gl12": {
+            "buffer": 15,
+            "vertexArray": 15,
+            "texture": 7,
+            "framebuffer": 4,
+            "program": 7,
+            "shader": 0,
+            "created": 140,
+            "deleted": 92
+          },
+          "gl24": {
+            "buffer": 15,
+            "vertexArray": 15,
+            "texture": 7,
+            "framebuffer": 4,
+            "program": 7,
+            "shader": 0,
+            "created": 284,
+            "deleted": 236
+          },
+          "glShader": {
+            "programs": 7,
+            "linked": 7,
+            "linkFailures": 0
+          },
+          "trials": [
+            {
+              "start": {
+                "n": 300,
+                "median": 1.3,
+                "p95": 9.1,
+                "mean": 3.314,
+                "min": 0.5,
+                "max": 126.4,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
+                "median": 0.6,
+                "p95": 3.1,
+                "mean": 1.692,
+                "min": 0.3,
+                "max": 151.6,
+                "d": 1443
+              },
+              "sw12": {
+                "n": 12,
+                "median": 143.4,
+                "p95": 429.3,
+                "mean": 177.725,
+                "min": 31.9,
+                "max": 429.3
+              },
+              "sw24": {
+                "n": 24,
+                "median": 92.9,
+                "p95": 179.3,
+                "mean": 92.2,
+                "min": 29,
+                "max": 194
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.6,
+                "p95": 1.5,
+                "mean": 0.801,
+                "min": 0.3,
+                "max": 18.8,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
+                "median": 0.5,
+                "p95": 0.7,
+                "mean": 0.498,
+                "min": 0.2,
+                "max": 1.5,
+                "d": 1443
+              },
+              "sw12": {
+                "n": 12,
+                "median": 69.1,
+                "p95": 119.5,
+                "mean": 58.733,
+                "min": 21.7,
+                "max": 119.5
+              },
+              "sw24": {
+                "n": 24,
+                "median": 67.6,
+                "p95": 105.2,
+                "mean": 61.433,
+                "min": 22.3,
+                "max": 284.9
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.6,
+                "p95": 1.2,
+                "mean": 0.687,
+                "min": 0.2,
+                "max": 3.8,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
+                "median": 0.7,
+                "p95": 1.4,
+                "mean": 0.81,
+                "min": 0.2,
+                "max": 10.9,
+                "d": 1443
+              },
+              "sw12": {
+                "n": 12,
+                "median": 69,
+                "p95": 186.1,
+                "mean": 65.65,
+                "min": 22.1,
+                "max": 186.1
+              },
+              "sw24": {
+                "n": 24,
+                "median": 60.3,
+                "p95": 97.2,
+                "mean": 51.35,
+                "min": 20.3,
+                "max": 125.6
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 1.2,
+                "p95": 6.1,
+                "mean": 2.179,
+                "min": 0.5,
+                "max": 30.9,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
+                "median": 0.5,
+                "p95": 0.7,
+                "mean": 0.508,
+                "min": 0.3,
+                "max": 1.5,
+                "d": 1443
+              },
+              "sw12": {
+                "n": 12,
+                "median": 85.6,
+                "p95": 176.8,
+                "mean": 72.692,
+                "min": 27,
+                "max": 176.8
+              },
+              "sw24": {
+                "n": 24,
+                "median": 74.9,
+                "p95": 95.9,
+                "mean": 56.825,
+                "min": 24.3,
+                "max": 115
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 1,
+                "p95": 3.5,
+                "mean": 1.574,
+                "min": 0.5,
+                "max": 25.3,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
+                "median": 0.6,
+                "p95": 1.6,
+                "mean": 0.653,
+                "min": 0.2,
+                "max": 2.3,
+                "d": 1443
+              },
+              "sw12": {
+                "n": 12,
+                "median": 83.4,
+                "p95": 206.4,
+                "mean": 75.892,
+                "min": 26.7,
+                "max": 206.4
+              },
+              "sw24": {
+                "n": 24,
+                "median": 75.7,
+                "p95": 88.6,
+                "mean": 54.858,
+                "min": 24.7,
+                "max": 90.4
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.6,
+                "p95": 1,
+                "mean": 0.644,
+                "min": 0.3,
+                "max": 2.2,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
+                "median": 0.5,
+                "p95": 1.3,
+                "mean": 0.593,
+                "min": 0.2,
+                "max": 4.5,
+                "d": 1443
+              },
+              "sw12": {
+                "n": 12,
+                "median": 76.8,
+                "p95": 192.5,
+                "mean": 74.658,
+                "min": 24.9,
+                "max": 192.5
+              },
+              "sw24": {
+                "n": 24,
+                "median": 73.4,
+                "p95": 122.8,
+                "mean": 64.263,
+                "min": 24.4,
+                "max": 152.1
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.5,
+                "p95": 1,
+                "mean": 0.595,
+                "min": 0.2,
+                "max": 2,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
+                "median": 0.5,
+                "p95": 0.7,
+                "mean": 0.492,
+                "min": 0.2,
+                "max": 3.4,
+                "d": 1443
+              },
+              "sw12": {
+                "n": 12,
+                "median": 77.6,
+                "p95": 111.3,
+                "mean": 63.825,
+                "min": 24.1,
+                "max": 111.3
+              },
+              "sw24": {
+                "n": 24,
+                "median": 67.2,
+                "p95": 74,
+                "mean": 48.337,
+                "min": 21.4,
+                "max": 80.5
+              }
+            }
+          ]
+        },
+        "current": {
+          "barriers": 79989,
+          "startMedian": 0.6,
+          "startP95": 1.1,
+          "tunnelMedian": 0.5,
+          "tunnelP95": 0.7,
+          "switch12Median": 80.7,
+          "switch12P95": 131.4,
+          "switch24Median": 70.4,
+          "gl0": {
+            "buffer": 15,
+            "vertexArray": 15,
+            "texture": 7,
+            "framebuffer": 4,
+            "program": 7,
+            "shader": 0,
+            "created": 68,
+            "deleted": 20
+          },
+          "gl12": {
+            "buffer": 15,
+            "vertexArray": 15,
+            "texture": 7,
+            "framebuffer": 4,
+            "program": 7,
+            "shader": 0,
+            "created": 140,
+            "deleted": 92
+          },
+          "gl24": {
+            "buffer": 15,
+            "vertexArray": 15,
+            "texture": 7,
+            "framebuffer": 4,
+            "program": 7,
+            "shader": 0,
+            "created": 284,
+            "deleted": 236
+          },
+          "glShader": {
+            "programs": 7,
+            "linked": 7,
+            "linkFailures": 0
+          },
+          "trials": [
+            {
+              "start": {
+                "n": 300,
+                "median": 1.1,
+                "p95": 5.5,
+                "mean": 2.543,
+                "min": 0.5,
+                "max": 232.6,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
+                "median": 0.5,
+                "p95": 1,
+                "mean": 0.563,
+                "min": 0.2,
+                "max": 2.2,
+                "d": 1443
+              },
+              "sw12": {
+                "n": 12,
+                "median": 102.7,
+                "p95": 297.2,
+                "mean": 122.933,
+                "min": 35.4,
+                "max": 297.2
+              },
+              "sw24": {
+                "n": 24,
+                "median": 85.4,
+                "p95": 191.6,
+                "mean": 85.712,
+                "min": 27.6,
+                "max": 257.3
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.6,
+                "p95": 1.1,
+                "mean": 0.686,
+                "min": 0.3,
+                "max": 2.2,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
+                "median": 0.6,
+                "p95": 1.2,
+                "mean": 0.684,
+                "min": 0.3,
+                "max": 3.1,
+                "d": 1443
+              },
+              "sw12": {
+                "n": 12,
+                "median": 80.7,
+                "p95": 117.2,
+                "mean": 66.8,
+                "min": 27.4,
+                "max": 117.2
+              },
+              "sw24": {
+                "n": 24,
+                "median": 70.4,
+                "p95": 102.9,
+                "mean": 55.408,
+                "min": 22.3,
+                "max": 106.1
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.6,
+                "p95": 1.6,
+                "mean": 0.896,
+                "min": 0.4,
+                "max": 14.6,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
+                "median": 0.5,
+                "p95": 0.7,
+                "mean": 0.47,
+                "min": 0.2,
+                "max": 1.7,
+                "d": 1443
+              },
+              "sw12": {
+                "n": 12,
+                "median": 71,
+                "p95": 108.6,
+                "mean": 56.325,
+                "min": 22.6,
+                "max": 108.6
+              },
+              "sw24": {
+                "n": 24,
+                "median": 67.4,
+                "p95": 75.5,
+                "mean": 47.196,
+                "min": 20.6,
+                "max": 77.9
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.5,
+                "p95": 0.8,
+                "mean": 0.528,
+                "min": 0.2,
+                "max": 1.6,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
+                "median": 0.5,
+                "p95": 0.7,
+                "mean": 0.501,
+                "min": 0.3,
+                "max": 1.5,
+                "d": 1443
+              },
+              "sw12": {
+                "n": 12,
+                "median": 73.2,
+                "p95": 235.5,
+                "mean": 73.867,
+                "min": 24.2,
+                "max": 235.5
+              },
+              "sw24": {
+                "n": 24,
+                "median": 67.3,
+                "p95": 112.3,
+                "mean": 56.696,
+                "min": 22,
+                "max": 113.4
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.6,
+                "p95": 1,
+                "mean": 0.651,
+                "min": 0.3,
+                "max": 1.7,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
+                "median": 0.5,
+                "p95": 0.8,
+                "mean": 0.533,
+                "min": 0.2,
+                "max": 1,
+                "d": 1443
+              },
+              "sw12": {
+                "n": 12,
+                "median": 84.8,
+                "p95": 131.4,
+                "mean": 67.967,
+                "min": 27.6,
+                "max": 131.4
+              },
+              "sw24": {
+                "n": 24,
+                "median": 76.9,
+                "p95": 123.6,
+                "mean": 60.933,
+                "min": 25.3,
+                "max": 126.2
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.6,
+                "p95": 1.1,
+                "mean": 0.676,
+                "min": 0.3,
+                "max": 2.4,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
+                "median": 0.4,
+                "p95": 0.6,
+                "mean": 0.435,
+                "min": 0.2,
+                "max": 1.8,
+                "d": 1443
+              },
+              "sw12": {
+                "n": 12,
+                "median": 82,
+                "p95": 116.9,
+                "mean": 67.833,
+                "min": 30.1,
+                "max": 116.9
+              },
+              "sw24": {
+                "n": 24,
+                "median": 73.2,
+                "p95": 123.7,
+                "mean": 58.417,
+                "min": 24.5,
+                "max": 127.5
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.7,
+                "p95": 1.8,
+                "mean": 0.888,
+                "min": 0.3,
+                "max": 11.3,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
+                "median": 0.4,
+                "p95": 0.6,
+                "mean": 0.4,
+                "min": 0.2,
+                "max": 0.9,
+                "d": 1443
+              },
+              "sw12": {
+                "n": 12,
+                "median": 72.5,
+                "p95": 171.8,
+                "mean": 80.433,
+                "min": 26.4,
+                "max": 171.8
+              },
+              "sw24": {
+                "n": 24,
+                "median": 64.2,
+                "p95": 120.8,
+                "mean": 52.575,
+                "min": 21.5,
+                "max": 132.3
+              }
+            }
+          ]
+        }
+      },
+      "PC1280x800": {
+        "baseline": {
+          "barriers": 79800,
+          "startMedian": 1,
+          "startP95": 4.5,
+          "tunnelMedian": 1.1,
+          "tunnelP95": 5.6,
+          "switch12Median": 100.8,
+          "switch12P95": 373.4,
+          "switch24Median": 90.8,
+          "gl0": {
+            "buffer": 15,
+            "vertexArray": 15,
+            "texture": 7,
+            "framebuffer": 4,
+            "program": 7,
+            "shader": 0,
+            "created": 68,
+            "deleted": 20
+          },
+          "gl12": {
+            "buffer": 15,
+            "vertexArray": 15,
+            "texture": 7,
+            "framebuffer": 4,
+            "program": 7,
+            "shader": 0,
+            "created": 140,
+            "deleted": 92
+          },
+          "gl24": {
+            "buffer": 15,
+            "vertexArray": 15,
+            "texture": 7,
+            "framebuffer": 4,
+            "program": 7,
+            "shader": 0,
+            "created": 284,
+            "deleted": 236
+          },
+          "glShader": {
+            "programs": 7,
+            "linked": 7,
+            "linkFailures": 0
+          },
+          "trials": [
+            {
+              "start": {
+                "n": 300,
+                "median": 1,
+                "p95": 3.4,
+                "mean": 1.382,
+                "min": 0.4,
+                "max": 7.6,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
+                "median": 0.5,
+                "p95": 0.6,
+                "mean": 0.463,
+                "min": 0.2,
+                "max": 1.2,
+                "d": 1443
+              },
+              "sw12": {
+                "n": 12,
+                "median": 70.5,
+                "p95": 100.1,
+                "mean": 53.467,
+                "min": 21.9,
+                "max": 100.1
+              },
+              "sw24": {
+                "n": 24,
+                "median": 64.5,
+                "p95": 80.6,
+                "mean": 47.762,
+                "min": 20.4,
+                "max": 84.5
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.7,
+                "p95": 1.6,
+                "mean": 0.825,
+                "min": 0.3,
+                "max": 5.2,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
+                "median": 0.5,
+                "p95": 0.7,
+                "mean": 0.539,
+                "min": 0.2,
+                "max": 17.7,
+                "d": 1443
+              },
+              "sw12": {
+                "n": 12,
+                "median": 82.6,
+                "p95": 132.5,
+                "mean": 67.783,
+                "min": 27.6,
+                "max": 132.5
+              },
+              "sw24": {
+                "n": 24,
+                "median": 78.6,
+                "p95": 160.6,
+                "mean": 69.258,
+                "min": 25.6,
+                "max": 189.1
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 1.2,
+                "p95": 11.5,
+                "mean": 3.21,
+                "min": 0.5,
+                "max": 76.6,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
+                "median": 0.6,
+                "p95": 0.9,
+                "mean": 0.597,
+                "min": 0.4,
+                "max": 1.9,
+                "d": 1443
+              },
+              "sw12": {
+                "n": 12,
+                "median": 100.8,
+                "p95": 295.6,
+                "mean": 107.275,
+                "min": 33.1,
+                "max": 295.6
+              },
+              "sw24": {
+                "n": 24,
+                "median": 90.8,
+                "p95": 294,
+                "mean": 97.442,
+                "min": 27.7,
+                "max": 355.5
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.8,
+                "p95": 1.9,
+                "mean": 0.905,
+                "min": 0.4,
+                "max": 3.4,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
+                "median": 1.5,
+                "p95": 9.3,
+                "mean": 3.355,
+                "min": 0.5,
+                "max": 100.2,
+                "d": 1443
+              },
+              "sw12": {
+                "n": 12,
+                "median": 100.3,
+                "p95": 888.8,
+                "mean": 151.85,
+                "min": 32.2,
+                "max": 888.8
+              },
+              "sw24": {
+                "n": 24,
+                "median": 96.4,
+                "p95": 490.3,
+                "mean": 161.883,
+                "min": 29.5,
+                "max": 564.8
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 1.8,
+                "p95": 12.7,
+                "mean": 4.262,
+                "min": 0.5,
+                "max": 134,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
+                "median": 1.2,
+                "p95": 6.5,
+                "mean": 3.477,
+                "min": 0.5,
+                "max": 154.7,
+                "d": 1443
+              },
+              "sw12": {
+                "n": 12,
+                "median": 322.6,
+                "p95": 1171.9,
+                "mean": 361.233,
+                "min": 72.2,
+                "max": 1171.9
+              },
+              "sw24": {
+                "n": 24,
+                "median": 254.8,
+                "p95": 564.7,
+                "mean": 273.387,
+                "min": 62.6,
+                "max": 622.8
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 1.8,
+                "p95": 7.4,
+                "mean": 2.929,
+                "min": 0.6,
+                "max": 28,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
+                "median": 1.1,
+                "p95": 6.9,
+                "mean": 1.944,
+                "min": 0.4,
+                "max": 16.5,
+                "d": 1443
+              },
+              "sw12": {
+                "n": 12,
+                "median": 219.4,
+                "p95": 658.5,
+                "mean": 248.817,
+                "min": 43.5,
+                "max": 658.5
+              },
+              "sw24": {
+                "n": 24,
+                "median": 265.6,
+                "p95": 697.3,
+                "mean": 297.288,
+                "min": 35.8,
+                "max": 1045.2
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.9,
+                "p95": 4.5,
+                "mean": 1.743,
+                "min": 0.5,
+                "max": 43,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
+                "median": 1.1,
+                "p95": 5.6,
+                "mean": 2.44,
+                "min": 0.4,
+                "max": 149.5,
+                "d": 1443
+              },
+              "sw12": {
+                "n": 12,
+                "median": 107.8,
+                "p95": 373.4,
+                "mean": 134.308,
+                "min": 33.3,
+                "max": 373.4
+              },
+              "sw24": {
+                "n": 24,
+                "median": 89.4,
+                "p95": 115.6,
+                "mean": 71.179,
+                "min": 28.3,
+                "max": 158.4
+              }
+            }
+          ]
+        },
+        "current": {
+          "barriers": 79989,
+          "startMedian": 0.7,
+          "startP95": 1.4,
+          "tunnelMedian": 0.6,
+          "tunnelP95": 1,
+          "switch12Median": 123.1,
+          "switch12P95": 650.6,
+          "switch24Median": 87.1,
+          "gl0": {
+            "buffer": 15,
+            "vertexArray": 15,
+            "texture": 7,
+            "framebuffer": 4,
+            "program": 7,
+            "shader": 0,
+            "created": 68,
+            "deleted": 20
+          },
+          "gl12": {
+            "buffer": 15,
+            "vertexArray": 15,
+            "texture": 7,
+            "framebuffer": 4,
+            "program": 7,
+            "shader": 0,
+            "created": 140,
+            "deleted": 92
+          },
+          "gl24": {
+            "buffer": 15,
+            "vertexArray": 15,
+            "texture": 7,
+            "framebuffer": 4,
+            "program": 7,
+            "shader": 0,
+            "created": 284,
+            "deleted": 236
+          },
+          "glShader": {
+            "programs": 7,
+            "linked": 7,
+            "linkFailures": 0
+          },
+          "trials": [
+            {
+              "start": {
+                "n": 300,
+                "median": 0.5,
+                "p95": 1,
+                "mean": 0.714,
+                "min": 0.2,
+                "max": 54.7,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
+                "median": 0.4,
+                "p95": 0.7,
+                "mean": 0.543,
+                "min": 0.2,
+                "max": 12,
+                "d": 1443
+              },
+              "sw12": {
+                "n": 12,
+                "median": 74,
+                "p95": 799.7,
+                "mean": 121.808,
+                "min": 22.6,
+                "max": 799.7
+              },
+              "sw24": {
+                "n": 24,
+                "median": 67.1,
+                "p95": 73,
+                "mean": 48.467,
+                "min": 21.9,
+                "max": 97.8
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.6,
+                "p95": 0.9,
+                "mean": 0.721,
+                "min": 0.2,
+                "max": 39.9,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
+                "median": 0.4,
+                "p95": 0.7,
+                "mean": 0.575,
+                "min": 0.2,
+                "max": 19.4,
+                "d": 1443
+              },
+              "sw12": {
+                "n": 12,
+                "median": 77.1,
+                "p95": 821.2,
+                "mean": 125.658,
+                "min": 25.9,
+                "max": 821.2
+              },
+              "sw24": {
+                "n": 24,
+                "median": 69.9,
+                "p95": 94.4,
+                "mean": 54.883,
+                "min": 23,
+                "max": 96.1
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.8,
+                "p95": 3.1,
+                "mean": 1.073,
+                "min": 0.3,
+                "max": 8.8,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
+                "median": 0.6,
+                "p95": 1.6,
+                "mean": 0.751,
+                "min": 0.4,
+                "max": 6,
+                "d": 1443
+              },
+              "sw12": {
+                "n": 12,
+                "median": 152.7,
+                "p95": 392.5,
+                "mean": 184.142,
+                "min": 33.4,
+                "max": 392.5
+              },
+              "sw24": {
+                "n": 24,
+                "median": 92.5,
+                "p95": 176.8,
+                "mean": 85.871,
+                "min": 29.4,
+                "max": 223.1
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.7,
+                "p95": 1.4,
+                "mean": 0.833,
+                "min": 0.4,
+                "max": 8.4,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
+                "median": 0.6,
+                "p95": 0.8,
+                "mean": 0.595,
+                "min": 0.3,
+                "max": 2.3,
+                "d": 1443
+              },
+              "sw12": {
+                "n": 12,
+                "median": 123.1,
+                "p95": 650.6,
+                "mean": 205.475,
+                "min": 32.4,
+                "max": 650.6
+              },
+              "sw24": {
+                "n": 24,
+                "median": 95.3,
+                "p95": 144.1,
+                "mean": 73.596,
+                "min": 30.8,
+                "max": 146.8
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.9,
+                "p95": 5.6,
+                "mean": 1.799,
+                "min": 0.4,
+                "max": 36.7,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
+                "median": 1.1,
+                "p95": 7.6,
+                "mean": 2.417,
+                "min": 0.4,
+                "max": 59.7,
+                "d": 1443
+              },
+              "sw12": {
+                "n": 12,
+                "median": 255.1,
+                "p95": 595.9,
+                "mean": 285.975,
+                "min": 40.4,
+                "max": 595.9
+              },
+              "sw24": {
+                "n": 24,
+                "median": 179.7,
+                "p95": 360.6,
+                "mean": 183.067,
+                "min": 29.6,
+                "max": 434.1
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.7,
+                "p95": 1.4,
+                "mean": 0.788,
+                "min": 0.4,
+                "max": 2.9,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
+                "median": 0.6,
+                "p95": 1.5,
+                "mean": 0.786,
+                "min": 0.3,
+                "max": 6.9,
+                "d": 1443
+              },
+              "sw12": {
+                "n": 12,
+                "median": 109.3,
+                "p95": 858.1,
+                "mean": 157.925,
+                "min": 30.6,
+                "max": 858.1
+              },
+              "sw24": {
+                "n": 24,
+                "median": 87.1,
+                "p95": 159.7,
+                "mean": 79.929,
+                "min": 28.8,
+                "max": 199.8
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 1.9,
+                "p95": 9.9,
+                "mean": 3.419,
+                "min": 0.6,
+                "max": 48,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
+                "median": 0.6,
+                "p95": 1,
+                "mean": 0.679,
+                "min": 0.4,
+                "max": 3.7,
+                "d": 1443
+              },
+              "sw12": {
+                "n": 12,
+                "median": 223.3,
+                "p95": 521.5,
+                "mean": 211.35,
+                "min": 29.5,
+                "max": 521.5
+              },
+              "sw24": {
+                "n": 24,
+                "median": 84.1,
+                "p95": 105.5,
+                "mean": 63.671,
+                "min": 28.2,
+                "max": 116.6
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "e1DriveLog": null,
+  "local": null
+}

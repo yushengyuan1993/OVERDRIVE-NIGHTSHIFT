@@ -1740,13 +1740,18 @@ let sprint=false,cup=null,difficulty=1,elimination=null,descentSession=null,purs
 const levels=['休闲','专业','极限'];
 // 计时赛始终沿用原规则。锦标赛报名时固定难度，旧赛季按专业级继续。
 const raceLevel=()=>trial?1:cup?cup.level??1:difficulty;
-const shelters={port:[[.135,.242],[.55,.642]],ice:[[.32,.432],[.713,.79]],orbit:[[.602,.73]],rift:[[.424,.504],[.758,.854]]};
+const shelters={port:[[.135,.242],[.55,.642]],bay:[[.56,.64]],ice:[[.32,.432],[.713,.79]],orbit:[[.602,.73]],rift:[[.424,.504],[.758,.854]]};
 function shelterAt(d){
  const p=mod(d,L);
  for(const [a,b] of course.tunnels||shelters[course.id]||[]){
    if(p>=a*L&&p<=b*L)return clamp(min(p-a*L,b*L-p)/17);
  }
  return 0;
+}
+// 海湾隧道的曝光仅作用于画面；曲线在洞口内外平滑过渡，不影响抓地或计时。
+function bayTunnelExposure(d){
+ if(course.id!=='bay'||course.code||course.open)return 1;
+ const t=shelterAt(d);return 1+.14*t*t*(3-2*t);
 }
 const raceLaps=()=>sprint&&!cup?course.short:course.laps;
 const raceLabel=()=>cup?'锦标赛 · 第 '+(cup.rounds.length+1)+' 站':sprint?'短局':'标准赛';
@@ -2956,6 +2961,14 @@ void main(){
        c+=vec3(.17,.84,1.)*smoothstep(.78,.88,dash)*stripe(lane-.5,.21,.02)*(.3+.7*pulse);
      }
    }
+ }else if(kind==13){
+   // 海湾水下风格的静态洞壁：以路程渐变衔接洞口与内部，避免闪烁。
+   float s=uv.y/trackLen;
+   float interior=smoothstep(.56,.575,s)*(1.-smoothstep(.625,.64,s));
+   float lane=fract(uv.x),seam=fract(uv.y/24.);
+   float light=1.-smoothstep(.025,.07,abs(lane-.5));
+   c=mix(vec3(.42,.66,.67),vec3(.075,.22,.29),interior);
+   c+=vec3(.18,.54,.58)*light+vec3(.04,.16,.18)*(1.-smoothstep(.015,.035,seam));
  }else if(kind==8){
    float streams=field(vec2(uv.x*.19,(uv.y-t*.64)*.085))*.65+.35*field(vec2(uv.x*.52,uv.y*.22-t*.35));
    c*=.52+streams*.86;
@@ -3241,7 +3254,7 @@ void main(){
 const tone=program(screenVS,`
 in vec2 uv;uniform sampler2D src,glow;uniform float power;out vec4 frag;
 uniform vec3 rush;
-uniform float heat,time;
+uniform float heat,time,tunnelGain;
 void main(){
  vec2 p=uv-.5;
  vec2 coord=uv;
@@ -3263,7 +3276,7 @@ void main(){
  vec3 b=texture(glow,uv).rgb;
  color+=b*.39;
  color+=vec3(.14,.055,.22)*rush.z*smoothstep(.32,.67,length(p));
- color*=1.06-.56*dot(p,p);
+ color*=(1.06-.56*dot(p,p))*tunnelGain;
  color=pow(max(color,vec3(0.)),vec3(1.015,1.025,1.01));
  frag=vec4(color,1.);
 }`);
@@ -3308,6 +3321,7 @@ function post(){
  output(null);gl.useProgram(tone.p);
  sampler(tone.u.src,screen);sampler(tone.u.glow,lightB.tex,1);
  const studio=phase==='garage'||!!prizeView;
+ gl.uniform1f(tone.u.tunnelGain,studio||phase==='home'?1:bayTunnelExposure(hero.d));
  gl.uniform1f(tone.u.time,seconds);gl.uniform1f(tone.u.heat,reduced.matches||studio?0:weather.heat);
  const motion=reduced.matches||studio||phase==='home'||phase==='finish'?0:1;
  const shift=motion*drift.angle*.058;
@@ -3778,9 +3792,20 @@ function bayLighthouse(){
  block(a,x,29,0,5,6,5,'#fff3ad',.8);
  block(a,x,33,0,7,2,7,'#c95343');
 }
+// 固定海湾专用隧道，不生成可碰撞实体，不更改赛道中心线。
+function bayPassage(first,last){
+ const steps=Math.ceil((last-first)*L/6),shape=[[-12,-1],[-12,5],[-9,9],[-4,11],[4,11],[9,9],[12,5],[12,-1]];
+ let previous;
+ for(let i=0;i<=steps;i++){
+   const d=mix(first,last,i/steps)*L,a=at(d),edge=shape.map(([x,y])=>point(a,x,y));
+   if(previous)for(let j=0;j<edge.length-1;j++)quad(previous[j],previous[j+1],edge[j+1],edge[j],'#ffffff',0,13,[j,d-(last-first)*L/steps,j+1,d]);
+   if(i===0||i===steps)for(let j=0;j<edge.length-1;j++)beam(edge[j],edge[j+1],.45,'#b7eee7',.8);
+   previous=edge;
+ }
+}
 function landmarks(){
  if(course.code)return routeLandmarks();
- for(const section of shelters[course.id]||[])passage(...section);
+ for(const section of shelters[course.id]||[]){if(course.id==='bay')bayPassage(...section);else passage(...section)}
  switch(course.id){
    case 'port':
      for(const s of [.054,.315,.43,.739,.914])crossing(s*L);
@@ -5614,6 +5639,21 @@ function resume(){
  $('panel').close();release();phase=previous;lastTime=performance.now();
  synth.cue('click');controls();
 }
+// 按距离而非累计时间比较同一段；只报告最大正失时，不推断驾驶原因。
+function trialLossWindow(current,reference,step){
+ if(!Array.isArray(current)||!Array.isArray(reference)||current.length!==reference.length||!Number.isFinite(step)||step<=0||120%step!==0)return null;
+ const width=120/step;if(current.length<=width)return null;
+ for(const samples of [current,reference])for(let i=0;i<samples.length;i++){
+   const t=samples[i]?.[0];if(!Number.isSafeInteger(t)||t<0||(i===0&&t!==0)||(i>0&&t<=samples[i-1][0]))return null;
+ }
+ let best=null;
+ for(let i=0;i+width<current.length;i++){
+   const j=i+width,lossMs=(current[j][0]-current[i][0])-(reference[j][0]-reference[i][0]);
+   if(lossMs>0&&(!best||lossMs>best.lossMs))best={start:i*step,end:j*step,lossMs};
+ }
+ return best;
+}
+// E1 TRIAL RECAP END
 function timeTrialResult(){
  const old=trialBest,record=!old||hero.finish<old.time;
  if(record){
@@ -5632,6 +5672,14 @@ function timeTrialResult(){
    rows.push(['第 '+(i+1)+' 段',fmt(ms/1000),old?(ms-duration(old.samples))/1000:null]);
  }
  showStats(rows);
+ if(old&&!record&&trace.length>120/sampleStep){
+   const loss=trialLossWindow(trace,old.samples,sampleStep);
+   if(loss){
+     const note=document.createElement('p');note.className='raceRecap';
+     note.textContent='本圈失时最多：'+loss.start+'–'+loss.end+' m · 比最佳慢 '+(loss.lossMs/1000).toFixed(3)+' 秒';
+     $('stats').append(note);
+   }
+ }
  $('advance').hidden=true;$('again').textContent='再跑一圈';$('again').className='primary';
  if(dailyRun&&course.code===dailyRun.mapCode){
    $('caption').textContent=course.name+' · '+weatherName(weather.mode)+' · 每日挑战';

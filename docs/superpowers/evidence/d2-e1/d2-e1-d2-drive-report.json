@@ -1,0 +1,1591 @@
+{
+  "meta": {
+    "at": "2026-12-23T07:45:10.993Z",
+    "elapsedMs": 120897,
+    "node": "v22.23.4",
+    "browser": "桌面 Chrome 159 via Playwright channel=chrome（WebGL2/SwiftShader）",
+    "env": "离线 game.invalid + 模拟 SDK + 合成存档；合成测试账号 10007；桌面模拟不描述为实体手机实测",
+    "part": "d2-drive",
+    "shots": true,
+    "productSha256": "c00fe99440cfc578ce0bd586720a174211d44b72702282cdf266d8b38c10e0b8",
+    "baselineSha256": "8b6dbbdd0816b610428c1f35eeee961b0f4b8896b3fb6c2dc5b7952892049fff"
+  },
+  "summary": {
+    "total": 72,
+    "pass": 72,
+    "fail": 0
+  },
+  "results": [
+    {
+      "item": "竖屏402x776-guest-晴-跟车 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":false,\"profile\":null,\"course\":\"bay\",\"L\":1998,\"weather\":\"clear\",\"view\":0,\"reduced\":false}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776-guest-晴-跟车 入口前/入口/内部/出口/出口后五点真实驾驶采样齐全且通道几何无穿模",
+      "ok": true,
+      "detail": "[{\"frac\":0.52,\"d\":1040.6,\"shelter\":0,\"exposure\":1,\"tunnel\":{\"vertices\":126,\"onScreen\":403,\"clearanceViolations\":0,\"minX\":0,\"maxX\":134,\"minY\":234,\"maxY\":322,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.565,\"d\":1129.6,\"shelter\":0.633,\"exposure\":1.0973,\"tunnel\":{\"vertices\":126,\"onScreen\":1221,\"clearanceViolations\":0,\"minX\":2,\"maxX\":401,\"minY\":98,\"maxY\":401,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.6,\"d\":1200,\"shelter\":1,\"exposure\":1.14,\"tunnel\":{\"vertices\":126,\"onScreen\":708,\"clearanceViolations\":0,\"minX\":1,\"maxX\":395,\"minY\":70,\"maxY\":429,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.635,\"d\":1270.2,\"shelter\":0.503,\"exposure\":1.0706,\"tunnel\":{\"vertices\":126,\"onScreen\":78,\"clearanceViolations\":0,\"minX\":233,\"maxX\":399,\"minY\":69,\"maxY\":158,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.68,\"d\":1359.4,\"shelter\":0,\"exposure\":1,\"tunnel\":{\"vertices\":126,\"onScreen\":0,\"clearanceViolations\":0,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}}]",
+      "evidence": "真实按键连续驾驶"
+    },
+    {
+      "item": "竖屏402x776-guest-晴-跟车 洞口亮度平顺、无黑屏/闪白，雨粒与音频遮蔽按通道过渡",
+      "ok": true,
+      "detail": "{\"lumSeq\":[124.62,117.24,129.15,113.99,120.6],\"maxStep\":15.16,\"frames\":[{\"frac\":0.52,\"meanLum\":124.62,\"dark\":0,\"bright\":213,\"rainAmount\":0,\"lensRain\":false,\"echo\":0,\"outside\":1,\"exposure\":1},{\"frac\":0.565,\"meanLum\":117.24,\"dark\":0,\"bright\":856,\"rainAmount\":0,\"lensRain\":false,\"echo\":0.1582,\"outside\":0.4366,\"exposure\":1.0973},{\"frac\":0.6,\"meanLum\":129.15,\"dark\":0,\"bright\":1777,\"rainAmount\":0,\"lensRain\":false,\"echo\":0.25,\"outside\":0.11,\"exposure\":1.14},{\"frac\":0.635,\"meanLum\":113.99,\"dark\":0,\"bright\":870,\"rainAmount\":0,\"lensRain\":false,\"echo\":0.1257,\"outside\":0.5524,\"exposure\":1.0706},{\"frac\":0.68,\"meanLum\":120.6,\"dark\":14,\"bright\":373,\"rainAmount\":0,\"lensRain\":false,\"echo\":0,\"outside\":1,\"exposure\":1}]}",
+      "evidence": "真实驾驶+帧缓冲/遮蔽曲线"
+    },
+    {
+      "item": "竖屏402x776-guest-晴-跟车 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK"
+    },
+    {
+      "item": "竖屏402x776-guest-雨-车头 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":false,\"profile\":null,\"course\":\"bay\",\"L\":1998,\"weather\":\"rain\",\"view\":1,\"reduced\":false}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776-guest-雨-车头 入口前/入口/内部/出口/出口后五点真实驾驶采样齐全且通道几何无穿模",
+      "ok": true,
+      "detail": "[{\"frac\":0.52,\"d\":1039.4,\"shelter\":0,\"exposure\":1,\"tunnel\":{\"vertices\":126,\"onScreen\":202,\"clearanceViolations\":0,\"minX\":0,\"maxX\":86,\"minY\":258,\"maxY\":349,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.565,\"d\":1130.7,\"shelter\":0.6931,\"exposure\":1.1085,\"tunnel\":{\"vertices\":126,\"onScreen\":1119,\"clearanceViolations\":0,\"minX\":3,\"maxX\":390,\"minY\":21,\"maxY\":400,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.6,\"d\":1200.6,\"shelter\":1,\"exposure\":1.14,\"tunnel\":{\"vertices\":126,\"onScreen\":600,\"clearanceViolations\":0,\"minX\":43,\"maxX\":398,\"minY\":34,\"maxY\":380,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.635,\"d\":1269.6,\"shelter\":0.5358,\"exposure\":1.0775,\"tunnel\":{\"vertices\":126,\"onScreen\":0,\"clearanceViolations\":0,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.68,\"d\":1360.6,\"shelter\":0,\"exposure\":1,\"tunnel\":{\"vertices\":126,\"onScreen\":0,\"clearanceViolations\":0,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}}]",
+      "evidence": "真实按键连续驾驶"
+    },
+    {
+      "item": "竖屏402x776-guest-雨-车头 洞口亮度平顺、无黑屏/闪白，雨粒与音频遮蔽按通道过渡",
+      "ok": true,
+      "detail": "{\"lumSeq\":[126.97,115.25,141.72,124.41,129.07],\"maxStep\":26.47,\"frames\":[{\"frac\":0.52,\"meanLum\":126.97,\"dark\":0,\"bright\":98,\"rainAmount\":0.48,\"lensRain\":true,\"echo\":0,\"outside\":1,\"exposure\":1},{\"frac\":0.565,\"meanLum\":115.25,\"dark\":0,\"bright\":856,\"rainAmount\":0.1473,\"lensRain\":false,\"echo\":0.1733,\"outside\":0.3831,\"exposure\":1.1085},{\"frac\":0.6,\"meanLum\":141.72,\"dark\":0,\"bright\":79,\"rainAmount\":0,\"lensRain\":false,\"echo\":0.25,\"outside\":0.11,\"exposure\":1.14},{\"frac\":0.635,\"meanLum\":124.41,\"dark\":0,\"bright\":134,\"rainAmount\":0.2228,\"lensRain\":true,\"echo\":0.134,\"outside\":0.5231,\"exposure\":1.0775},{\"frac\":0.68,\"meanLum\":129.07,\"dark\":0,\"bright\":0,\"rainAmount\":0.48,\"lensRain\":true,\"echo\":0,\"outside\":1,\"exposure\":1}]}",
+      "evidence": "真实驾驶+帧缓冲/遮蔽曲线"
+    },
+    {
+      "item": "竖屏402x776-guest-雨-车头 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK"
+    },
+    {
+      "item": "竖屏402x776-guest-雨-跟车-减少动态 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":false,\"profile\":null,\"course\":\"bay\",\"L\":1998,\"weather\":\"rain\",\"view\":0,\"reduced\":true}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776-guest-雨-跟车-减少动态 入口前/入口/内部/出口/出口后五点真实驾驶采样齐全且通道几何无穿模",
+      "ok": true,
+      "detail": "[{\"frac\":0.52,\"d\":1039.4,\"shelter\":0,\"exposure\":1,\"tunnel\":{\"vertices\":126,\"onScreen\":181,\"clearanceViolations\":0,\"minX\":6,\"maxX\":75,\"minY\":222,\"maxY\":311,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.565,\"d\":1130.7,\"shelter\":0.6931,\"exposure\":1.1085,\"tunnel\":{\"vertices\":126,\"onScreen\":1194,\"clearanceViolations\":0,\"minX\":9,\"maxX\":401,\"minY\":23,\"maxY\":389,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.6,\"d\":1200.6,\"shelter\":1,\"exposure\":1.14,\"tunnel\":{\"vertices\":126,\"onScreen\":693,\"clearanceViolations\":0,\"minX\":10,\"maxX\":394,\"minY\":38,\"maxY\":398,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.635,\"d\":1269.6,\"shelter\":0.5358,\"exposure\":1.0775,\"tunnel\":{\"vertices\":126,\"onScreen\":78,\"clearanceViolations\":0,\"minX\":44,\"maxX\":308,\"minY\":59,\"maxY\":86,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.68,\"d\":1360.6,\"shelter\":0,\"exposure\":1,\"tunnel\":{\"vertices\":126,\"onScreen\":0,\"clearanceViolations\":0,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}}]",
+      "evidence": "真实按键连续驾驶"
+    },
+    {
+      "item": "竖屏402x776-guest-雨-跟车-减少动态 洞口亮度平顺、无黑屏/闪白，雨粒与音频遮蔽按通道过渡",
+      "ok": true,
+      "detail": "{\"lumSeq\":[116.25,113.16,127.27,110.83,121.61],\"maxStep\":16.44,\"frames\":[{\"frac\":0.52,\"meanLum\":116.25,\"dark\":0,\"bright\":118,\"rainAmount\":0.48,\"lensRain\":false,\"echo\":0,\"outside\":1,\"exposure\":1},{\"frac\":0.565,\"meanLum\":113.16,\"dark\":0,\"bright\":1976,\"rainAmount\":0.1473,\"lensRain\":false,\"echo\":0.1733,\"outside\":0.3831,\"exposure\":1.1085},{\"frac\":0.6,\"meanLum\":127.27,\"dark\":0,\"bright\":2870,\"rainAmount\":0,\"lensRain\":false,\"echo\":0.25,\"outside\":0.11,\"exposure\":1.14},{\"frac\":0.635,\"meanLum\":110.83,\"dark\":0,\"bright\":1435,\"rainAmount\":0.2228,\"lensRain\":false,\"echo\":0.134,\"outside\":0.5231,\"exposure\":1.0775},{\"frac\":0.68,\"meanLum\":121.61,\"dark\":340,\"bright\":1089,\"rainAmount\":0.48,\"lensRain\":false,\"echo\":0,\"outside\":1,\"exposure\":1}]}",
+      "evidence": "真实驾驶+帧缓冲/遮蔽曲线"
+    },
+    {
+      "item": "竖屏402x776-guest-雨-跟车-减少动态 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK"
+    },
+    {
+      "item": "竖屏402x776-login-晴-跟车 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":true,\"profile\":{\"account_no\":10007,\"username\":\"d2_e1_recap\"},\"course\":\"bay\",\"L\":1998,\"weather\":\"clear\",\"view\":0,\"reduced\":false}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776-login-晴-跟车 入口前/入口/内部/出口/出口后五点真实驾驶采样齐全且通道几何无穿模",
+      "ok": true,
+      "detail": "[{\"frac\":0.52,\"d\":1040.6,\"shelter\":0,\"exposure\":1,\"tunnel\":{\"vertices\":126,\"onScreen\":403,\"clearanceViolations\":0,\"minX\":0,\"maxX\":134,\"minY\":234,\"maxY\":322,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.565,\"d\":1129.6,\"shelter\":0.633,\"exposure\":1.0973,\"tunnel\":{\"vertices\":126,\"onScreen\":1221,\"clearanceViolations\":0,\"minX\":2,\"maxX\":401,\"minY\":98,\"maxY\":401,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.6,\"d\":1200,\"shelter\":1,\"exposure\":1.14,\"tunnel\":{\"vertices\":126,\"onScreen\":708,\"clearanceViolations\":0,\"minX\":1,\"maxX\":395,\"minY\":70,\"maxY\":429,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.635,\"d\":1270.2,\"shelter\":0.503,\"exposure\":1.0706,\"tunnel\":{\"vertices\":126,\"onScreen\":78,\"clearanceViolations\":0,\"minX\":233,\"maxX\":399,\"minY\":69,\"maxY\":158,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.68,\"d\":1359.4,\"shelter\":0,\"exposure\":1,\"tunnel\":{\"vertices\":126,\"onScreen\":0,\"clearanceViolations\":0,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}}]",
+      "evidence": "真实按键连续驾驶"
+    },
+    {
+      "item": "竖屏402x776-login-晴-跟车 洞口亮度平顺、无黑屏/闪白，雨粒与音频遮蔽按通道过渡",
+      "ok": true,
+      "detail": "{\"lumSeq\":[124.62,117.24,129.15,113.99,120.6],\"maxStep\":15.16,\"frames\":[{\"frac\":0.52,\"meanLum\":124.62,\"dark\":0,\"bright\":213,\"rainAmount\":0,\"lensRain\":false,\"echo\":0,\"outside\":1,\"exposure\":1},{\"frac\":0.565,\"meanLum\":117.24,\"dark\":0,\"bright\":856,\"rainAmount\":0,\"lensRain\":false,\"echo\":0.1582,\"outside\":0.4366,\"exposure\":1.0973},{\"frac\":0.6,\"meanLum\":129.15,\"dark\":0,\"bright\":1777,\"rainAmount\":0,\"lensRain\":false,\"echo\":0.25,\"outside\":0.11,\"exposure\":1.14},{\"frac\":0.635,\"meanLum\":113.99,\"dark\":0,\"bright\":870,\"rainAmount\":0,\"lensRain\":false,\"echo\":0.1257,\"outside\":0.5524,\"exposure\":1.0706},{\"frac\":0.68,\"meanLum\":120.6,\"dark\":14,\"bright\":373,\"rainAmount\":0,\"lensRain\":false,\"echo\":0,\"outside\":1,\"exposure\":1}]}",
+      "evidence": "真实驾驶+帧缓冲/遮蔽曲线"
+    },
+    {
+      "item": "竖屏402x776-login-晴-跟车 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[\"resolve_session\"],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK"
+    },
+    {
+      "item": "竖屏402x776-login-雨-车头 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":true,\"profile\":{\"account_no\":10007,\"username\":\"d2_e1_recap\"},\"course\":\"bay\",\"L\":1998,\"weather\":\"rain\",\"view\":1,\"reduced\":false}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776-login-雨-车头 入口前/入口/内部/出口/出口后五点真实驾驶采样齐全且通道几何无穿模",
+      "ok": true,
+      "detail": "[{\"frac\":0.52,\"d\":1039.4,\"shelter\":0,\"exposure\":1,\"tunnel\":{\"vertices\":126,\"onScreen\":202,\"clearanceViolations\":0,\"minX\":0,\"maxX\":86,\"minY\":258,\"maxY\":349,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.565,\"d\":1130.7,\"shelter\":0.6931,\"exposure\":1.1085,\"tunnel\":{\"vertices\":126,\"onScreen\":1119,\"clearanceViolations\":0,\"minX\":3,\"maxX\":390,\"minY\":21,\"maxY\":400,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.6,\"d\":1200.6,\"shelter\":1,\"exposure\":1.14,\"tunnel\":{\"vertices\":126,\"onScreen\":600,\"clearanceViolations\":0,\"minX\":43,\"maxX\":398,\"minY\":34,\"maxY\":380,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.635,\"d\":1269.6,\"shelter\":0.5358,\"exposure\":1.0775,\"tunnel\":{\"vertices\":126,\"onScreen\":0,\"clearanceViolations\":0,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.68,\"d\":1360.6,\"shelter\":0,\"exposure\":1,\"tunnel\":{\"vertices\":126,\"onScreen\":0,\"clearanceViolations\":0,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}}]",
+      "evidence": "真实按键连续驾驶"
+    },
+    {
+      "item": "竖屏402x776-login-雨-车头 洞口亮度平顺、无黑屏/闪白，雨粒与音频遮蔽按通道过渡",
+      "ok": true,
+      "detail": "{\"lumSeq\":[126.97,115.25,141.72,124.41,129.07],\"maxStep\":26.47,\"frames\":[{\"frac\":0.52,\"meanLum\":126.97,\"dark\":0,\"bright\":98,\"rainAmount\":0.48,\"lensRain\":true,\"echo\":0,\"outside\":1,\"exposure\":1},{\"frac\":0.565,\"meanLum\":115.25,\"dark\":0,\"bright\":856,\"rainAmount\":0.1473,\"lensRain\":false,\"echo\":0.1733,\"outside\":0.3831,\"exposure\":1.1085},{\"frac\":0.6,\"meanLum\":141.72,\"dark\":0,\"bright\":79,\"rainAmount\":0,\"lensRain\":false,\"echo\":0.25,\"outside\":0.11,\"exposure\":1.14},{\"frac\":0.635,\"meanLum\":124.41,\"dark\":0,\"bright\":134,\"rainAmount\":0.2228,\"lensRain\":true,\"echo\":0.134,\"outside\":0.5231,\"exposure\":1.0775},{\"frac\":0.68,\"meanLum\":129.07,\"dark\":0,\"bright\":0,\"rainAmount\":0.48,\"lensRain\":true,\"echo\":0,\"outside\":1,\"exposure\":1}]}",
+      "evidence": "真实驾驶+帧缓冲/遮蔽曲线"
+    },
+    {
+      "item": "竖屏402x776-login-雨-车头 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[\"resolve_session\"],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK"
+    },
+    {
+      "item": "竖屏402x776-login-雨-跟车-减少动态 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":true,\"profile\":{\"account_no\":10007,\"username\":\"d2_e1_recap\"},\"course\":\"bay\",\"L\":1998,\"weather\":\"rain\",\"view\":0,\"reduced\":true}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776-login-雨-跟车-减少动态 入口前/入口/内部/出口/出口后五点真实驾驶采样齐全且通道几何无穿模",
+      "ok": true,
+      "detail": "[{\"frac\":0.52,\"d\":1039.4,\"shelter\":0,\"exposure\":1,\"tunnel\":{\"vertices\":126,\"onScreen\":181,\"clearanceViolations\":0,\"minX\":6,\"maxX\":75,\"minY\":222,\"maxY\":311,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.565,\"d\":1130.7,\"shelter\":0.6931,\"exposure\":1.1085,\"tunnel\":{\"vertices\":126,\"onScreen\":1194,\"clearanceViolations\":0,\"minX\":9,\"maxX\":401,\"minY\":23,\"maxY\":389,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.6,\"d\":1200.6,\"shelter\":1,\"exposure\":1.14,\"tunnel\":{\"vertices\":126,\"onScreen\":693,\"clearanceViolations\":0,\"minX\":10,\"maxX\":394,\"minY\":38,\"maxY\":398,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.635,\"d\":1269.6,\"shelter\":0.5358,\"exposure\":1.0775,\"tunnel\":{\"vertices\":126,\"onScreen\":78,\"clearanceViolations\":0,\"minX\":44,\"maxX\":308,\"minY\":59,\"maxY\":86,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.68,\"d\":1360.6,\"shelter\":0,\"exposure\":1,\"tunnel\":{\"vertices\":126,\"onScreen\":0,\"clearanceViolations\":0,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}}]",
+      "evidence": "真实按键连续驾驶"
+    },
+    {
+      "item": "竖屏402x776-login-雨-跟车-减少动态 洞口亮度平顺、无黑屏/闪白，雨粒与音频遮蔽按通道过渡",
+      "ok": true,
+      "detail": "{\"lumSeq\":[116.25,113.16,127.27,110.83,121.61],\"maxStep\":16.44,\"frames\":[{\"frac\":0.52,\"meanLum\":116.25,\"dark\":0,\"bright\":118,\"rainAmount\":0.48,\"lensRain\":false,\"echo\":0,\"outside\":1,\"exposure\":1},{\"frac\":0.565,\"meanLum\":113.16,\"dark\":0,\"bright\":1976,\"rainAmount\":0.1473,\"lensRain\":false,\"echo\":0.1733,\"outside\":0.3831,\"exposure\":1.1085},{\"frac\":0.6,\"meanLum\":127.27,\"dark\":0,\"bright\":2870,\"rainAmount\":0,\"lensRain\":false,\"echo\":0.25,\"outside\":0.11,\"exposure\":1.14},{\"frac\":0.635,\"meanLum\":110.83,\"dark\":0,\"bright\":1435,\"rainAmount\":0.2228,\"lensRain\":false,\"echo\":0.134,\"outside\":0.5231,\"exposure\":1.0775},{\"frac\":0.68,\"meanLum\":121.61,\"dark\":340,\"bright\":1089,\"rainAmount\":0.48,\"lensRain\":false,\"echo\":0,\"outside\":1,\"exposure\":1}]}",
+      "evidence": "真实驾驶+帧缓冲/遮蔽曲线"
+    },
+    {
+      "item": "竖屏402x776-login-雨-跟车-减少动态 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[\"resolve_session\"],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK"
+    },
+    {
+      "item": "横屏776x402-guest-晴-跟车 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":false,\"profile\":null,\"course\":\"bay\",\"L\":1998,\"weather\":\"clear\",\"view\":0,\"reduced\":false}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402-guest-晴-跟车 入口前/入口/内部/出口/出口后五点真实驾驶采样齐全且通道几何无穿模",
+      "ok": true,
+      "detail": "[{\"frac\":0.52,\"d\":1040.6,\"shelter\":0,\"exposure\":1,\"tunnel\":{\"vertices\":126,\"onScreen\":1638,\"clearanceViolations\":0,\"minX\":159,\"maxX\":350,\"minY\":76,\"maxY\":144,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.565,\"d\":1129.6,\"shelter\":0.633,\"exposure\":1.0973,\"tunnel\":{\"vertices\":126,\"onScreen\":1272,\"clearanceViolations\":0,\"minX\":10,\"maxX\":663,\"minY\":10,\"maxY\":289,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.6,\"d\":1200,\"shelter\":1,\"exposure\":1.14,\"tunnel\":{\"vertices\":126,\"onScreen\":750,\"clearanceViolations\":0,\"minX\":29,\"maxX\":698,\"minY\":25,\"maxY\":296,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.635,\"d\":1270.2,\"shelter\":0.503,\"exposure\":1.0706,\"tunnel\":{\"vertices\":126,\"onScreen\":190,\"clearanceViolations\":0,\"minX\":47,\"maxX\":698,\"minY\":0,\"maxY\":290,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.68,\"d\":1359.4,\"shelter\":0,\"exposure\":1,\"tunnel\":{\"vertices\":126,\"onScreen\":0,\"clearanceViolations\":0,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}}]",
+      "evidence": "真实按键连续驾驶"
+    },
+    {
+      "item": "横屏776x402-guest-晴-跟车 洞口亮度平顺、无黑屏/闪白，雨粒与音频遮蔽按通道过渡",
+      "ok": true,
+      "detail": "{\"lumSeq\":[113.08,112.94,125.69,126.71,120.2],\"maxStep\":12.75,\"frames\":[{\"frac\":0.52,\"meanLum\":113.08,\"dark\":0,\"bright\":203,\"rainAmount\":0,\"lensRain\":false,\"echo\":0,\"outside\":1,\"exposure\":1},{\"frac\":0.565,\"meanLum\":112.94,\"dark\":0,\"bright\":728,\"rainAmount\":0,\"lensRain\":false,\"echo\":0.1582,\"outside\":0.4366,\"exposure\":1.0973},{\"frac\":0.6,\"meanLum\":125.69,\"dark\":0,\"bright\":1609,\"rainAmount\":0,\"lensRain\":false,\"echo\":0.25,\"outside\":0.11,\"exposure\":1.14},{\"frac\":0.635,\"meanLum\":126.71,\"dark\":0,\"bright\":886,\"rainAmount\":0,\"lensRain\":false,\"echo\":0.1257,\"outside\":0.5524,\"exposure\":1.0706},{\"frac\":0.68,\"meanLum\":120.2,\"dark\":34,\"bright\":401,\"rainAmount\":0,\"lensRain\":false,\"echo\":0,\"outside\":1,\"exposure\":1}]}",
+      "evidence": "真实驾驶+帧缓冲/遮蔽曲线"
+    },
+    {
+      "item": "横屏776x402-guest-晴-跟车 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK"
+    },
+    {
+      "item": "横屏776x402-guest-雨-车头 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":false,\"profile\":null,\"course\":\"bay\",\"L\":1998,\"weather\":\"rain\",\"view\":1,\"reduced\":false}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402-guest-雨-车头 入口前/入口/内部/出口/出口后五点真实驾驶采样齐全且通道几何无穿模",
+      "ok": true,
+      "detail": "[{\"frac\":0.52,\"d\":1039.4,\"shelter\":0,\"exposure\":1,\"tunnel\":{\"vertices\":126,\"onScreen\":1638,\"clearanceViolations\":0,\"minX\":90,\"maxX\":308,\"minY\":107,\"maxY\":178,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.565,\"d\":1130.7,\"shelter\":0.6931,\"exposure\":1.1085,\"tunnel\":{\"vertices\":126,\"onScreen\":1179,\"clearanceViolations\":0,\"minX\":107,\"maxX\":668,\"minY\":5,\"maxY\":239,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.6,\"d\":1200.6,\"shelter\":1,\"exposure\":1.14,\"tunnel\":{\"vertices\":126,\"onScreen\":690,\"clearanceViolations\":0,\"minX\":116,\"maxX\":765,\"minY\":1,\"maxY\":280,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.635,\"d\":1269.6,\"shelter\":0.5358,\"exposure\":1.0775,\"tunnel\":{\"vertices\":126,\"onScreen\":0,\"clearanceViolations\":0,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.68,\"d\":1360.6,\"shelter\":0,\"exposure\":1,\"tunnel\":{\"vertices\":126,\"onScreen\":0,\"clearanceViolations\":0,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}}]",
+      "evidence": "真实按键连续驾驶"
+    },
+    {
+      "item": "横屏776x402-guest-雨-车头 洞口亮度平顺、无黑屏/闪白，雨粒与音频遮蔽按通道过渡",
+      "ok": true,
+      "detail": "{\"lumSeq\":[119.77,111.99,125.98,119.5,127.04],\"maxStep\":13.99,\"frames\":[{\"frac\":0.52,\"meanLum\":119.77,\"dark\":0,\"bright\":120,\"rainAmount\":0.48,\"lensRain\":true,\"echo\":0,\"outside\":1,\"exposure\":1},{\"frac\":0.565,\"meanLum\":111.99,\"dark\":0,\"bright\":442,\"rainAmount\":0.1473,\"lensRain\":false,\"echo\":0.1733,\"outside\":0.3831,\"exposure\":1.1085},{\"frac\":0.6,\"meanLum\":125.98,\"dark\":0,\"bright\":271,\"rainAmount\":0,\"lensRain\":false,\"echo\":0.25,\"outside\":0.11,\"exposure\":1.14},{\"frac\":0.635,\"meanLum\":119.5,\"dark\":0,\"bright\":257,\"rainAmount\":0.2228,\"lensRain\":true,\"echo\":0.134,\"outside\":0.5231,\"exposure\":1.0775},{\"frac\":0.68,\"meanLum\":127.04,\"dark\":0,\"bright\":194,\"rainAmount\":0.48,\"lensRain\":true,\"echo\":0,\"outside\":1,\"exposure\":1}]}",
+      "evidence": "真实驾驶+帧缓冲/遮蔽曲线"
+    },
+    {
+      "item": "横屏776x402-guest-雨-车头 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK"
+    },
+    {
+      "item": "横屏776x402-guest-雨-跟车-减少动态 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":false,\"profile\":null,\"course\":\"bay\",\"L\":1998,\"weather\":\"rain\",\"view\":0,\"reduced\":true}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402-guest-雨-跟车-减少动态 入口前/入口/内部/出口/出口后五点真实驾驶采样齐全且通道几何无穿模",
+      "ok": true,
+      "detail": "[{\"frac\":0.52,\"d\":1039.4,\"shelter\":0,\"exposure\":1,\"tunnel\":{\"vertices\":126,\"onScreen\":1638,\"clearanceViolations\":0,\"minX\":75,\"maxX\":306,\"minY\":65,\"maxY\":137,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.565,\"d\":1130.7,\"shelter\":0.6931,\"exposure\":1.1085,\"tunnel\":{\"vertices\":126,\"onScreen\":1245,\"clearanceViolations\":0,\"minX\":56,\"maxX\":724,\"minY\":13,\"maxY\":253,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.6,\"d\":1200.6,\"shelter\":1,\"exposure\":1.14,\"tunnel\":{\"vertices\":126,\"onScreen\":741,\"clearanceViolations\":0,\"minX\":51,\"maxX\":669,\"minY\":14,\"maxY\":253,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.635,\"d\":1269.6,\"shelter\":0.5358,\"exposure\":1.0775,\"tunnel\":{\"vertices\":126,\"onScreen\":174,\"clearanceViolations\":0,\"minX\":88,\"maxX\":766,\"minY\":1,\"maxY\":288,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.68,\"d\":1360.6,\"shelter\":0,\"exposure\":1,\"tunnel\":{\"vertices\":126,\"onScreen\":0,\"clearanceViolations\":0,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}}]",
+      "evidence": "真实按键连续驾驶"
+    },
+    {
+      "item": "横屏776x402-guest-雨-跟车-减少动态 洞口亮度平顺、无黑屏/闪白，雨粒与音频遮蔽按通道过渡",
+      "ok": true,
+      "detail": "{\"lumSeq\":[112.18,115.22,129.65,111.17,119.01],\"maxStep\":18.48,\"frames\":[{\"frac\":0.52,\"meanLum\":112.18,\"dark\":0,\"bright\":330,\"rainAmount\":0.48,\"lensRain\":false,\"echo\":0,\"outside\":1,\"exposure\":1},{\"frac\":0.565,\"meanLum\":115.22,\"dark\":0,\"bright\":1501,\"rainAmount\":0.1473,\"lensRain\":false,\"echo\":0.1733,\"outside\":0.3831,\"exposure\":1.1085},{\"frac\":0.6,\"meanLum\":129.65,\"dark\":0,\"bright\":2119,\"rainAmount\":0,\"lensRain\":false,\"echo\":0.25,\"outside\":0.11,\"exposure\":1.14},{\"frac\":0.635,\"meanLum\":111.17,\"dark\":0,\"bright\":1048,\"rainAmount\":0.2228,\"lensRain\":false,\"echo\":0.134,\"outside\":0.5231,\"exposure\":1.0775},{\"frac\":0.68,\"meanLum\":119.01,\"dark\":163,\"bright\":713,\"rainAmount\":0.48,\"lensRain\":false,\"echo\":0,\"outside\":1,\"exposure\":1}]}",
+      "evidence": "真实驾驶+帧缓冲/遮蔽曲线"
+    },
+    {
+      "item": "横屏776x402-guest-雨-跟车-减少动态 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK"
+    },
+    {
+      "item": "横屏776x402-login-晴-跟车 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":true,\"profile\":{\"account_no\":10007,\"username\":\"d2_e1_recap\"},\"course\":\"bay\",\"L\":1998,\"weather\":\"clear\",\"view\":0,\"reduced\":false}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402-login-晴-跟车 入口前/入口/内部/出口/出口后五点真实驾驶采样齐全且通道几何无穿模",
+      "ok": true,
+      "detail": "[{\"frac\":0.52,\"d\":1040.6,\"shelter\":0,\"exposure\":1,\"tunnel\":{\"vertices\":126,\"onScreen\":1638,\"clearanceViolations\":0,\"minX\":159,\"maxX\":350,\"minY\":76,\"maxY\":144,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.565,\"d\":1129.6,\"shelter\":0.633,\"exposure\":1.0973,\"tunnel\":{\"vertices\":126,\"onScreen\":1272,\"clearanceViolations\":0,\"minX\":10,\"maxX\":663,\"minY\":10,\"maxY\":289,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.6,\"d\":1200,\"shelter\":1,\"exposure\":1.14,\"tunnel\":{\"vertices\":126,\"onScreen\":750,\"clearanceViolations\":0,\"minX\":29,\"maxX\":698,\"minY\":25,\"maxY\":296,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.635,\"d\":1270.2,\"shelter\":0.503,\"exposure\":1.0706,\"tunnel\":{\"vertices\":126,\"onScreen\":190,\"clearanceViolations\":0,\"minX\":47,\"maxX\":698,\"minY\":0,\"maxY\":290,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.68,\"d\":1359.4,\"shelter\":0,\"exposure\":1,\"tunnel\":{\"vertices\":126,\"onScreen\":0,\"clearanceViolations\":0,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}}]",
+      "evidence": "真实按键连续驾驶"
+    },
+    {
+      "item": "横屏776x402-login-晴-跟车 洞口亮度平顺、无黑屏/闪白，雨粒与音频遮蔽按通道过渡",
+      "ok": true,
+      "detail": "{\"lumSeq\":[113.08,112.94,125.69,126.71,120.2],\"maxStep\":12.75,\"frames\":[{\"frac\":0.52,\"meanLum\":113.08,\"dark\":0,\"bright\":203,\"rainAmount\":0,\"lensRain\":false,\"echo\":0,\"outside\":1,\"exposure\":1},{\"frac\":0.565,\"meanLum\":112.94,\"dark\":0,\"bright\":728,\"rainAmount\":0,\"lensRain\":false,\"echo\":0.1582,\"outside\":0.4366,\"exposure\":1.0973},{\"frac\":0.6,\"meanLum\":125.69,\"dark\":0,\"bright\":1609,\"rainAmount\":0,\"lensRain\":false,\"echo\":0.25,\"outside\":0.11,\"exposure\":1.14},{\"frac\":0.635,\"meanLum\":126.71,\"dark\":0,\"bright\":886,\"rainAmount\":0,\"lensRain\":false,\"echo\":0.1257,\"outside\":0.5524,\"exposure\":1.0706},{\"frac\":0.68,\"meanLum\":120.2,\"dark\":34,\"bright\":401,\"rainAmount\":0,\"lensRain\":false,\"echo\":0,\"outside\":1,\"exposure\":1}]}",
+      "evidence": "真实驾驶+帧缓冲/遮蔽曲线"
+    },
+    {
+      "item": "横屏776x402-login-晴-跟车 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[\"resolve_session\"],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK"
+    },
+    {
+      "item": "横屏776x402-login-雨-车头 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":true,\"profile\":{\"account_no\":10007,\"username\":\"d2_e1_recap\"},\"course\":\"bay\",\"L\":1998,\"weather\":\"rain\",\"view\":1,\"reduced\":false}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402-login-雨-车头 入口前/入口/内部/出口/出口后五点真实驾驶采样齐全且通道几何无穿模",
+      "ok": true,
+      "detail": "[{\"frac\":0.52,\"d\":1039.4,\"shelter\":0,\"exposure\":1,\"tunnel\":{\"vertices\":126,\"onScreen\":1638,\"clearanceViolations\":0,\"minX\":90,\"maxX\":308,\"minY\":107,\"maxY\":178,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.565,\"d\":1130.7,\"shelter\":0.6931,\"exposure\":1.1085,\"tunnel\":{\"vertices\":126,\"onScreen\":1179,\"clearanceViolations\":0,\"minX\":107,\"maxX\":668,\"minY\":5,\"maxY\":239,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.6,\"d\":1200.6,\"shelter\":1,\"exposure\":1.14,\"tunnel\":{\"vertices\":126,\"onScreen\":690,\"clearanceViolations\":0,\"minX\":116,\"maxX\":765,\"minY\":1,\"maxY\":280,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.635,\"d\":1269.6,\"shelter\":0.5358,\"exposure\":1.0775,\"tunnel\":{\"vertices\":126,\"onScreen\":0,\"clearanceViolations\":0,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.68,\"d\":1360.6,\"shelter\":0,\"exposure\":1,\"tunnel\":{\"vertices\":126,\"onScreen\":0,\"clearanceViolations\":0,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}}]",
+      "evidence": "真实按键连续驾驶"
+    },
+    {
+      "item": "横屏776x402-login-雨-车头 洞口亮度平顺、无黑屏/闪白，雨粒与音频遮蔽按通道过渡",
+      "ok": true,
+      "detail": "{\"lumSeq\":[119.77,111.99,125.98,119.5,127.04],\"maxStep\":13.99,\"frames\":[{\"frac\":0.52,\"meanLum\":119.77,\"dark\":0,\"bright\":120,\"rainAmount\":0.48,\"lensRain\":true,\"echo\":0,\"outside\":1,\"exposure\":1},{\"frac\":0.565,\"meanLum\":111.99,\"dark\":0,\"bright\":442,\"rainAmount\":0.1473,\"lensRain\":false,\"echo\":0.1733,\"outside\":0.3831,\"exposure\":1.1085},{\"frac\":0.6,\"meanLum\":125.98,\"dark\":0,\"bright\":271,\"rainAmount\":0,\"lensRain\":false,\"echo\":0.25,\"outside\":0.11,\"exposure\":1.14},{\"frac\":0.635,\"meanLum\":119.5,\"dark\":0,\"bright\":257,\"rainAmount\":0.2228,\"lensRain\":true,\"echo\":0.134,\"outside\":0.5231,\"exposure\":1.0775},{\"frac\":0.68,\"meanLum\":127.04,\"dark\":0,\"bright\":194,\"rainAmount\":0.48,\"lensRain\":true,\"echo\":0,\"outside\":1,\"exposure\":1}]}",
+      "evidence": "真实驾驶+帧缓冲/遮蔽曲线"
+    },
+    {
+      "item": "横屏776x402-login-雨-车头 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[\"resolve_session\"],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK"
+    },
+    {
+      "item": "横屏776x402-login-雨-跟车-减少动态 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":true,\"profile\":{\"account_no\":10007,\"username\":\"d2_e1_recap\"},\"course\":\"bay\",\"L\":1998,\"weather\":\"rain\",\"view\":0,\"reduced\":true}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402-login-雨-跟车-减少动态 入口前/入口/内部/出口/出口后五点真实驾驶采样齐全且通道几何无穿模",
+      "ok": true,
+      "detail": "[{\"frac\":0.52,\"d\":1039.4,\"shelter\":0,\"exposure\":1,\"tunnel\":{\"vertices\":126,\"onScreen\":1638,\"clearanceViolations\":0,\"minX\":75,\"maxX\":306,\"minY\":65,\"maxY\":137,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.565,\"d\":1130.7,\"shelter\":0.6931,\"exposure\":1.1085,\"tunnel\":{\"vertices\":126,\"onScreen\":1245,\"clearanceViolations\":0,\"minX\":56,\"maxX\":724,\"minY\":13,\"maxY\":253,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.6,\"d\":1200.6,\"shelter\":1,\"exposure\":1.14,\"tunnel\":{\"vertices\":126,\"onScreen\":741,\"clearanceViolations\":0,\"minX\":51,\"maxX\":669,\"minY\":14,\"maxY\":253,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.635,\"d\":1269.6,\"shelter\":0.5358,\"exposure\":1.0775,\"tunnel\":{\"vertices\":126,\"onScreen\":174,\"clearanceViolations\":0,\"minX\":88,\"maxX\":766,\"minY\":1,\"maxY\":288,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.68,\"d\":1360.6,\"shelter\":0,\"exposure\":1,\"tunnel\":{\"vertices\":126,\"onScreen\":0,\"clearanceViolations\":0,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}}]",
+      "evidence": "真实按键连续驾驶"
+    },
+    {
+      "item": "横屏776x402-login-雨-跟车-减少动态 洞口亮度平顺、无黑屏/闪白，雨粒与音频遮蔽按通道过渡",
+      "ok": true,
+      "detail": "{\"lumSeq\":[112.18,115.22,129.65,111.17,119.01],\"maxStep\":18.48,\"frames\":[{\"frac\":0.52,\"meanLum\":112.18,\"dark\":0,\"bright\":330,\"rainAmount\":0.48,\"lensRain\":false,\"echo\":0,\"outside\":1,\"exposure\":1},{\"frac\":0.565,\"meanLum\":115.22,\"dark\":0,\"bright\":1501,\"rainAmount\":0.1473,\"lensRain\":false,\"echo\":0.1733,\"outside\":0.3831,\"exposure\":1.1085},{\"frac\":0.6,\"meanLum\":129.65,\"dark\":0,\"bright\":2119,\"rainAmount\":0,\"lensRain\":false,\"echo\":0.25,\"outside\":0.11,\"exposure\":1.14},{\"frac\":0.635,\"meanLum\":111.17,\"dark\":0,\"bright\":1048,\"rainAmount\":0.2228,\"lensRain\":false,\"echo\":0.134,\"outside\":0.5231,\"exposure\":1.0775},{\"frac\":0.68,\"meanLum\":119.01,\"dark\":163,\"bright\":713,\"rainAmount\":0.48,\"lensRain\":false,\"echo\":0,\"outside\":1,\"exposure\":1}]}",
+      "evidence": "真实驾驶+帧缓冲/遮蔽曲线"
+    },
+    {
+      "item": "横屏776x402-login-雨-跟车-减少动态 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[\"resolve_session\"],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK"
+    },
+    {
+      "item": "PC1280x800-guest-晴-跟车 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":false,\"profile\":null,\"course\":\"bay\",\"L\":1998,\"weather\":\"clear\",\"view\":0,\"reduced\":false}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800-guest-晴-跟车 入口前/入口/内部/出口/出口后五点真实驾驶采样齐全且通道几何无穿模",
+      "ok": true,
+      "detail": "[{\"frac\":0.52,\"d\":1040.6,\"shelter\":0,\"exposure\":1,\"tunnel\":{\"vertices\":126,\"onScreen\":1638,\"clearanceViolations\":0,\"minX\":191,\"maxX\":566,\"minY\":186,\"maxY\":318,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.565,\"d\":1129.6,\"shelter\":0.633,\"exposure\":1.0973,\"tunnel\":{\"vertices\":126,\"onScreen\":1269,\"clearanceViolations\":0,\"minX\":124,\"maxX\":1180,\"minY\":58,\"maxY\":503,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.6,\"d\":1200,\"shelter\":1,\"exposure\":1.14,\"tunnel\":{\"vertices\":126,\"onScreen\":765,\"clearanceViolations\":0,\"minX\":50,\"maxX\":1246,\"minY\":23,\"maxY\":623,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.635,\"d\":1270.2,\"shelter\":0.503,\"exposure\":1.0706,\"tunnel\":{\"vertices\":126,\"onScreen\":168,\"clearanceViolations\":0,\"minX\":0,\"maxX\":1247,\"minY\":31,\"maxY\":611,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.68,\"d\":1359.4,\"shelter\":0,\"exposure\":1,\"tunnel\":{\"vertices\":126,\"onScreen\":0,\"clearanceViolations\":0,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}}]",
+      "evidence": "真实按键连续驾驶"
+    },
+    {
+      "item": "PC1280x800-guest-晴-跟车 洞口亮度平顺、无黑屏/闪白，雨粒与音频遮蔽按通道过渡",
+      "ok": true,
+      "detail": "{\"lumSeq\":[118,111.87,126.92,124.66,118.08],\"maxStep\":15.05,\"frames\":[{\"frac\":0.52,\"meanLum\":118,\"dark\":2,\"bright\":1159,\"rainAmount\":0,\"lensRain\":false,\"echo\":0,\"outside\":1,\"exposure\":1},{\"frac\":0.565,\"meanLum\":111.87,\"dark\":0,\"bright\":3315,\"rainAmount\":0,\"lensRain\":false,\"echo\":0.1582,\"outside\":0.4366,\"exposure\":1.0973},{\"frac\":0.6,\"meanLum\":126.92,\"dark\":0,\"bright\":6791,\"rainAmount\":0,\"lensRain\":false,\"echo\":0.25,\"outside\":0.11,\"exposure\":1.14},{\"frac\":0.635,\"meanLum\":124.66,\"dark\":10,\"bright\":3690,\"rainAmount\":0,\"lensRain\":false,\"echo\":0.1257,\"outside\":0.5524,\"exposure\":1.0706},{\"frac\":0.68,\"meanLum\":118.08,\"dark\":153,\"bright\":1533,\"rainAmount\":0,\"lensRain\":false,\"echo\":0,\"outside\":1,\"exposure\":1}]}",
+      "evidence": "真实驾驶+帧缓冲/遮蔽曲线"
+    },
+    {
+      "item": "PC1280x800-guest-晴-跟车 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK"
+    },
+    {
+      "item": "PC1280x800-guest-雨-车头 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":false,\"profile\":null,\"course\":\"bay\",\"L\":1998,\"weather\":\"rain\",\"view\":1,\"reduced\":false}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800-guest-雨-车头 入口前/入口/内部/出口/出口后五点真实驾驶采样齐全且通道几何无穿模",
+      "ok": true,
+      "detail": "[{\"frac\":0.52,\"d\":1039.4,\"shelter\":0,\"exposure\":1,\"tunnel\":{\"vertices\":126,\"onScreen\":1638,\"clearanceViolations\":0,\"minX\":47,\"maxX\":480,\"minY\":212,\"maxY\":354,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.565,\"d\":1130.7,\"shelter\":0.6931,\"exposure\":1.1085,\"tunnel\":{\"vertices\":126,\"onScreen\":1179,\"clearanceViolations\":0,\"minX\":80,\"maxX\":1197,\"minY\":10,\"maxY\":476,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.6,\"d\":1200.6,\"shelter\":1,\"exposure\":1.14,\"tunnel\":{\"vertices\":126,\"onScreen\":681,\"clearanceViolations\":0,\"minX\":99,\"maxX\":1151,\"minY\":3,\"maxY\":500,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.635,\"d\":1269.6,\"shelter\":0.5358,\"exposure\":1.0775,\"tunnel\":{\"vertices\":126,\"onScreen\":0,\"clearanceViolations\":0,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.68,\"d\":1360.6,\"shelter\":0,\"exposure\":1,\"tunnel\":{\"vertices\":126,\"onScreen\":0,\"clearanceViolations\":0,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}}]",
+      "evidence": "真实按键连续驾驶"
+    },
+    {
+      "item": "PC1280x800-guest-雨-车头 洞口亮度平顺、无黑屏/闪白，雨粒与音频遮蔽按通道过渡",
+      "ok": true,
+      "detail": "{\"lumSeq\":[124.1,114.49,130.47,122.87,129.16],\"maxStep\":15.98,\"frames\":[{\"frac\":0.52,\"meanLum\":124.1,\"dark\":0,\"bright\":477,\"rainAmount\":0.48,\"lensRain\":true,\"echo\":0,\"outside\":1,\"exposure\":1},{\"frac\":0.565,\"meanLum\":114.49,\"dark\":0,\"bright\":1389,\"rainAmount\":0.1473,\"lensRain\":false,\"echo\":0.1733,\"outside\":0.3831,\"exposure\":1.1085},{\"frac\":0.6,\"meanLum\":130.47,\"dark\":0,\"bright\":1277,\"rainAmount\":0,\"lensRain\":false,\"echo\":0.25,\"outside\":0.11,\"exposure\":1.14},{\"frac\":0.635,\"meanLum\":122.87,\"dark\":18,\"bright\":1223,\"rainAmount\":0.2228,\"lensRain\":true,\"echo\":0.134,\"outside\":0.5231,\"exposure\":1.0775},{\"frac\":0.68,\"meanLum\":129.16,\"dark\":0,\"bright\":651,\"rainAmount\":0.48,\"lensRain\":true,\"echo\":0,\"outside\":1,\"exposure\":1}]}",
+      "evidence": "真实驾驶+帧缓冲/遮蔽曲线"
+    },
+    {
+      "item": "PC1280x800-guest-雨-车头 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK"
+    },
+    {
+      "item": "PC1280x800-guest-雨-跟车-减少动态 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":false,\"profile\":null,\"course\":\"bay\",\"L\":1998,\"weather\":\"rain\",\"view\":0,\"reduced\":true}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800-guest-雨-跟车-减少动态 入口前/入口/内部/出口/出口后五点真实驾驶采样齐全且通道几何无穿模",
+      "ok": true,
+      "detail": "[{\"frac\":0.52,\"d\":1039.4,\"shelter\":0,\"exposure\":1,\"tunnel\":{\"vertices\":126,\"onScreen\":1638,\"clearanceViolations\":0,\"minX\":29,\"maxX\":482,\"minY\":169,\"maxY\":309,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.565,\"d\":1130.7,\"shelter\":0.6931,\"exposure\":1.1085,\"tunnel\":{\"vertices\":126,\"onScreen\":1233,\"clearanceViolations\":0,\"minX\":20,\"maxX\":1270,\"minY\":68,\"maxY\":539,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.6,\"d\":1200.6,\"shelter\":1,\"exposure\":1.14,\"tunnel\":{\"vertices\":126,\"onScreen\":750,\"clearanceViolations\":0,\"minX\":173,\"maxX\":1190,\"minY\":7,\"maxY\":539,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.635,\"d\":1269.6,\"shelter\":0.5358,\"exposure\":1.0775,\"tunnel\":{\"vertices\":126,\"onScreen\":195,\"clearanceViolations\":0,\"minX\":47,\"maxX\":1154,\"minY\":26,\"maxY\":517,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.68,\"d\":1360.6,\"shelter\":0,\"exposure\":1,\"tunnel\":{\"vertices\":126,\"onScreen\":0,\"clearanceViolations\":0,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}}]",
+      "evidence": "真实按键连续驾驶"
+    },
+    {
+      "item": "PC1280x800-guest-雨-跟车-减少动态 洞口亮度平顺、无黑屏/闪白，雨粒与音频遮蔽按通道过渡",
+      "ok": true,
+      "detail": "{\"lumSeq\":[119.27,113.05,129.04,110.33,122.12],\"maxStep\":18.71,\"frames\":[{\"frac\":0.52,\"meanLum\":119.27,\"dark\":0,\"bright\":1259,\"rainAmount\":0.48,\"lensRain\":false,\"echo\":0,\"outside\":1,\"exposure\":1},{\"frac\":0.565,\"meanLum\":113.05,\"dark\":0,\"bright\":4669,\"rainAmount\":0.1473,\"lensRain\":false,\"echo\":0.1733,\"outside\":0.3831,\"exposure\":1.1085},{\"frac\":0.6,\"meanLum\":129.04,\"dark\":0,\"bright\":6903,\"rainAmount\":0,\"lensRain\":false,\"echo\":0.25,\"outside\":0.11,\"exposure\":1.14},{\"frac\":0.635,\"meanLum\":110.33,\"dark\":4,\"bright\":3299,\"rainAmount\":0.2228,\"lensRain\":false,\"echo\":0.134,\"outside\":0.5231,\"exposure\":1.0775},{\"frac\":0.68,\"meanLum\":122.12,\"dark\":405,\"bright\":2043,\"rainAmount\":0.48,\"lensRain\":false,\"echo\":0,\"outside\":1,\"exposure\":1}]}",
+      "evidence": "真实驾驶+帧缓冲/遮蔽曲线"
+    },
+    {
+      "item": "PC1280x800-guest-雨-跟车-减少动态 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK"
+    },
+    {
+      "item": "PC1280x800-login-晴-跟车 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":true,\"profile\":{\"account_no\":10007,\"username\":\"d2_e1_recap\"},\"course\":\"bay\",\"L\":1998,\"weather\":\"clear\",\"view\":0,\"reduced\":false}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800-login-晴-跟车 入口前/入口/内部/出口/出口后五点真实驾驶采样齐全且通道几何无穿模",
+      "ok": true,
+      "detail": "[{\"frac\":0.52,\"d\":1040.6,\"shelter\":0,\"exposure\":1,\"tunnel\":{\"vertices\":126,\"onScreen\":1638,\"clearanceViolations\":0,\"minX\":191,\"maxX\":566,\"minY\":186,\"maxY\":318,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.565,\"d\":1129.6,\"shelter\":0.633,\"exposure\":1.0973,\"tunnel\":{\"vertices\":126,\"onScreen\":1269,\"clearanceViolations\":0,\"minX\":124,\"maxX\":1180,\"minY\":58,\"maxY\":503,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.6,\"d\":1200,\"shelter\":1,\"exposure\":1.14,\"tunnel\":{\"vertices\":126,\"onScreen\":765,\"clearanceViolations\":0,\"minX\":50,\"maxX\":1246,\"minY\":23,\"maxY\":623,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.635,\"d\":1270.2,\"shelter\":0.503,\"exposure\":1.0706,\"tunnel\":{\"vertices\":126,\"onScreen\":168,\"clearanceViolations\":0,\"minX\":0,\"maxX\":1247,\"minY\":31,\"maxY\":611,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.68,\"d\":1359.4,\"shelter\":0,\"exposure\":1,\"tunnel\":{\"vertices\":126,\"onScreen\":0,\"clearanceViolations\":0,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}}]",
+      "evidence": "真实按键连续驾驶"
+    },
+    {
+      "item": "PC1280x800-login-晴-跟车 洞口亮度平顺、无黑屏/闪白，雨粒与音频遮蔽按通道过渡",
+      "ok": true,
+      "detail": "{\"lumSeq\":[118,111.87,126.92,124.66,118.08],\"maxStep\":15.05,\"frames\":[{\"frac\":0.52,\"meanLum\":118,\"dark\":2,\"bright\":1159,\"rainAmount\":0,\"lensRain\":false,\"echo\":0,\"outside\":1,\"exposure\":1},{\"frac\":0.565,\"meanLum\":111.87,\"dark\":0,\"bright\":3315,\"rainAmount\":0,\"lensRain\":false,\"echo\":0.1582,\"outside\":0.4366,\"exposure\":1.0973},{\"frac\":0.6,\"meanLum\":126.92,\"dark\":0,\"bright\":6791,\"rainAmount\":0,\"lensRain\":false,\"echo\":0.25,\"outside\":0.11,\"exposure\":1.14},{\"frac\":0.635,\"meanLum\":124.66,\"dark\":10,\"bright\":3690,\"rainAmount\":0,\"lensRain\":false,\"echo\":0.1257,\"outside\":0.5524,\"exposure\":1.0706},{\"frac\":0.68,\"meanLum\":118.08,\"dark\":153,\"bright\":1533,\"rainAmount\":0,\"lensRain\":false,\"echo\":0,\"outside\":1,\"exposure\":1}]}",
+      "evidence": "真实驾驶+帧缓冲/遮蔽曲线"
+    },
+    {
+      "item": "PC1280x800-login-晴-跟车 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[\"resolve_session\"],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK"
+    },
+    {
+      "item": "PC1280x800-login-雨-车头 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":true,\"profile\":{\"account_no\":10007,\"username\":\"d2_e1_recap\"},\"course\":\"bay\",\"L\":1998,\"weather\":\"rain\",\"view\":1,\"reduced\":false}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800-login-雨-车头 入口前/入口/内部/出口/出口后五点真实驾驶采样齐全且通道几何无穿模",
+      "ok": true,
+      "detail": "[{\"frac\":0.52,\"d\":1039.4,\"shelter\":0,\"exposure\":1,\"tunnel\":{\"vertices\":126,\"onScreen\":1638,\"clearanceViolations\":0,\"minX\":47,\"maxX\":480,\"minY\":212,\"maxY\":354,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.565,\"d\":1130.7,\"shelter\":0.6931,\"exposure\":1.1085,\"tunnel\":{\"vertices\":126,\"onScreen\":1179,\"clearanceViolations\":0,\"minX\":80,\"maxX\":1197,\"minY\":10,\"maxY\":476,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.6,\"d\":1200.6,\"shelter\":1,\"exposure\":1.14,\"tunnel\":{\"vertices\":126,\"onScreen\":681,\"clearanceViolations\":0,\"minX\":99,\"maxX\":1151,\"minY\":3,\"maxY\":500,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.635,\"d\":1269.6,\"shelter\":0.5358,\"exposure\":1.0775,\"tunnel\":{\"vertices\":126,\"onScreen\":0,\"clearanceViolations\":0,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.68,\"d\":1360.6,\"shelter\":0,\"exposure\":1,\"tunnel\":{\"vertices\":126,\"onScreen\":0,\"clearanceViolations\":0,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}}]",
+      "evidence": "真实按键连续驾驶"
+    },
+    {
+      "item": "PC1280x800-login-雨-车头 洞口亮度平顺、无黑屏/闪白，雨粒与音频遮蔽按通道过渡",
+      "ok": true,
+      "detail": "{\"lumSeq\":[124.1,114.49,130.47,122.87,129.16],\"maxStep\":15.98,\"frames\":[{\"frac\":0.52,\"meanLum\":124.1,\"dark\":0,\"bright\":477,\"rainAmount\":0.48,\"lensRain\":true,\"echo\":0,\"outside\":1,\"exposure\":1},{\"frac\":0.565,\"meanLum\":114.49,\"dark\":0,\"bright\":1389,\"rainAmount\":0.1473,\"lensRain\":false,\"echo\":0.1733,\"outside\":0.3831,\"exposure\":1.1085},{\"frac\":0.6,\"meanLum\":130.47,\"dark\":0,\"bright\":1277,\"rainAmount\":0,\"lensRain\":false,\"echo\":0.25,\"outside\":0.11,\"exposure\":1.14},{\"frac\":0.635,\"meanLum\":122.87,\"dark\":18,\"bright\":1223,\"rainAmount\":0.2228,\"lensRain\":true,\"echo\":0.134,\"outside\":0.5231,\"exposure\":1.0775},{\"frac\":0.68,\"meanLum\":129.16,\"dark\":0,\"bright\":651,\"rainAmount\":0.48,\"lensRain\":true,\"echo\":0,\"outside\":1,\"exposure\":1}]}",
+      "evidence": "真实驾驶+帧缓冲/遮蔽曲线"
+    },
+    {
+      "item": "PC1280x800-login-雨-车头 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[\"resolve_session\"],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK"
+    },
+    {
+      "item": "PC1280x800-login-雨-跟车-减少动态 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":true,\"profile\":{\"account_no\":10007,\"username\":\"d2_e1_recap\"},\"course\":\"bay\",\"L\":1998,\"weather\":\"rain\",\"view\":0,\"reduced\":true}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800-login-雨-跟车-减少动态 入口前/入口/内部/出口/出口后五点真实驾驶采样齐全且通道几何无穿模",
+      "ok": true,
+      "detail": "[{\"frac\":0.52,\"d\":1039.4,\"shelter\":0,\"exposure\":1,\"tunnel\":{\"vertices\":126,\"onScreen\":1638,\"clearanceViolations\":0,\"minX\":29,\"maxX\":482,\"minY\":169,\"maxY\":309,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.565,\"d\":1130.7,\"shelter\":0.6931,\"exposure\":1.1085,\"tunnel\":{\"vertices\":126,\"onScreen\":1233,\"clearanceViolations\":0,\"minX\":20,\"maxX\":1270,\"minY\":68,\"maxY\":539,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.6,\"d\":1200.6,\"shelter\":1,\"exposure\":1.14,\"tunnel\":{\"vertices\":126,\"onScreen\":750,\"clearanceViolations\":0,\"minX\":173,\"maxX\":1190,\"minY\":7,\"maxY\":539,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.635,\"d\":1269.6,\"shelter\":0.5358,\"exposure\":1.0775,\"tunnel\":{\"vertices\":126,\"onScreen\":195,\"clearanceViolations\":0,\"minX\":47,\"maxX\":1154,\"minY\":26,\"maxY\":517,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}},{\"frac\":0.68,\"d\":1360.6,\"shelter\":0,\"exposure\":1,\"tunnel\":{\"vertices\":126,\"onScreen\":0,\"clearanceViolations\":0,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null,\"kind13\":1134},\"glError\":0,\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}}]",
+      "evidence": "真实按键连续驾驶"
+    },
+    {
+      "item": "PC1280x800-login-雨-跟车-减少动态 洞口亮度平顺、无黑屏/闪白，雨粒与音频遮蔽按通道过渡",
+      "ok": true,
+      "detail": "{\"lumSeq\":[119.27,113.05,129.04,110.33,122.12],\"maxStep\":18.71,\"frames\":[{\"frac\":0.52,\"meanLum\":119.27,\"dark\":0,\"bright\":1259,\"rainAmount\":0.48,\"lensRain\":false,\"echo\":0,\"outside\":1,\"exposure\":1},{\"frac\":0.565,\"meanLum\":113.05,\"dark\":0,\"bright\":4669,\"rainAmount\":0.1473,\"lensRain\":false,\"echo\":0.1733,\"outside\":0.3831,\"exposure\":1.1085},{\"frac\":0.6,\"meanLum\":129.04,\"dark\":0,\"bright\":6903,\"rainAmount\":0,\"lensRain\":false,\"echo\":0.25,\"outside\":0.11,\"exposure\":1.14},{\"frac\":0.635,\"meanLum\":110.33,\"dark\":4,\"bright\":3299,\"rainAmount\":0.2228,\"lensRain\":false,\"echo\":0.134,\"outside\":0.5231,\"exposure\":1.0775},{\"frac\":0.68,\"meanLum\":122.12,\"dark\":405,\"bright\":2043,\"rainAmount\":0.48,\"lensRain\":false,\"echo\":0,\"outside\":1,\"exposure\":1}]}",
+      "evidence": "真实驾驶+帧缓冲/遮蔽曲线"
+    },
+    {
+      "item": "PC1280x800-login-雨-跟车-减少动态 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[\"resolve_session\"],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK"
+    }
+  ],
+  "d2DriveLog": [
+    {
+      "tag": "竖屏402x776-guest-晴-跟车",
+      "climate": "clear",
+      "view": 0,
+      "reduced": false,
+      "samples": [
+        {
+          "frac": 0.52,
+          "d": 1040.6,
+          "shelter": 0,
+          "exposure": 1,
+          "meanLum": 124.62,
+          "rain": 0,
+          "onScreen": 403,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-guest-晴-跟车-chase-520.png"
+        },
+        {
+          "frac": 0.565,
+          "d": 1129.6,
+          "shelter": 0.633,
+          "exposure": 1.0973,
+          "meanLum": 117.24,
+          "rain": 0,
+          "onScreen": 1221,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-guest-晴-跟车-chase-565.png"
+        },
+        {
+          "frac": 0.6,
+          "d": 1200,
+          "shelter": 1,
+          "exposure": 1.14,
+          "meanLum": 129.15,
+          "rain": 0,
+          "onScreen": 708,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-guest-晴-跟车-chase-600.png"
+        },
+        {
+          "frac": 0.635,
+          "d": 1270.2,
+          "shelter": 0.503,
+          "exposure": 1.0706,
+          "meanLum": 113.99,
+          "rain": 0,
+          "onScreen": 78,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-guest-晴-跟车-chase-635.png"
+        },
+        {
+          "frac": 0.68,
+          "d": 1359.4,
+          "shelter": 0,
+          "exposure": 1,
+          "meanLum": 120.6,
+          "rain": 0,
+          "onScreen": 0,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-guest-晴-跟车-chase-680.png"
+        }
+      ]
+    },
+    {
+      "tag": "竖屏402x776-guest-雨-车头",
+      "climate": "rain",
+      "view": 1,
+      "reduced": false,
+      "samples": [
+        {
+          "frac": 0.52,
+          "d": 1039.4,
+          "shelter": 0,
+          "exposure": 1,
+          "meanLum": 126.97,
+          "rain": 0.48,
+          "onScreen": 202,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-guest-雨-车头-hood-520.png"
+        },
+        {
+          "frac": 0.565,
+          "d": 1130.7,
+          "shelter": 0.6931,
+          "exposure": 1.1085,
+          "meanLum": 115.25,
+          "rain": 0.1473,
+          "onScreen": 1119,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-guest-雨-车头-hood-565.png"
+        },
+        {
+          "frac": 0.6,
+          "d": 1200.6,
+          "shelter": 1,
+          "exposure": 1.14,
+          "meanLum": 141.72,
+          "rain": 0,
+          "onScreen": 600,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-guest-雨-车头-hood-600.png"
+        },
+        {
+          "frac": 0.635,
+          "d": 1269.6,
+          "shelter": 0.5358,
+          "exposure": 1.0775,
+          "meanLum": 124.41,
+          "rain": 0.2228,
+          "onScreen": 0,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-guest-雨-车头-hood-635.png"
+        },
+        {
+          "frac": 0.68,
+          "d": 1360.6,
+          "shelter": 0,
+          "exposure": 1,
+          "meanLum": 129.07,
+          "rain": 0.48,
+          "onScreen": 0,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-guest-雨-车头-hood-680.png"
+        }
+      ]
+    },
+    {
+      "tag": "竖屏402x776-guest-雨-跟车-减少动态",
+      "climate": "rain",
+      "view": 0,
+      "reduced": true,
+      "samples": [
+        {
+          "frac": 0.52,
+          "d": 1039.4,
+          "shelter": 0,
+          "exposure": 1,
+          "meanLum": 116.25,
+          "rain": 0.48,
+          "onScreen": 181,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-guest-雨-跟车-减少动态-chase-520.png"
+        },
+        {
+          "frac": 0.565,
+          "d": 1130.7,
+          "shelter": 0.6931,
+          "exposure": 1.1085,
+          "meanLum": 113.16,
+          "rain": 0.1473,
+          "onScreen": 1194,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-guest-雨-跟车-减少动态-chase-565.png"
+        },
+        {
+          "frac": 0.6,
+          "d": 1200.6,
+          "shelter": 1,
+          "exposure": 1.14,
+          "meanLum": 127.27,
+          "rain": 0,
+          "onScreen": 693,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-guest-雨-跟车-减少动态-chase-600.png"
+        },
+        {
+          "frac": 0.635,
+          "d": 1269.6,
+          "shelter": 0.5358,
+          "exposure": 1.0775,
+          "meanLum": 110.83,
+          "rain": 0.2228,
+          "onScreen": 78,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-guest-雨-跟车-减少动态-chase-635.png"
+        },
+        {
+          "frac": 0.68,
+          "d": 1360.6,
+          "shelter": 0,
+          "exposure": 1,
+          "meanLum": 121.61,
+          "rain": 0.48,
+          "onScreen": 0,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-guest-雨-跟车-减少动态-chase-680.png"
+        }
+      ]
+    },
+    {
+      "tag": "竖屏402x776-login-晴-跟车",
+      "climate": "clear",
+      "view": 0,
+      "reduced": false,
+      "samples": [
+        {
+          "frac": 0.52,
+          "d": 1040.6,
+          "shelter": 0,
+          "exposure": 1,
+          "meanLum": 124.62,
+          "rain": 0,
+          "onScreen": 403,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-login-晴-跟车-chase-520.png"
+        },
+        {
+          "frac": 0.565,
+          "d": 1129.6,
+          "shelter": 0.633,
+          "exposure": 1.0973,
+          "meanLum": 117.24,
+          "rain": 0,
+          "onScreen": 1221,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-login-晴-跟车-chase-565.png"
+        },
+        {
+          "frac": 0.6,
+          "d": 1200,
+          "shelter": 1,
+          "exposure": 1.14,
+          "meanLum": 129.15,
+          "rain": 0,
+          "onScreen": 708,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-login-晴-跟车-chase-600.png"
+        },
+        {
+          "frac": 0.635,
+          "d": 1270.2,
+          "shelter": 0.503,
+          "exposure": 1.0706,
+          "meanLum": 113.99,
+          "rain": 0,
+          "onScreen": 78,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-login-晴-跟车-chase-635.png"
+        },
+        {
+          "frac": 0.68,
+          "d": 1359.4,
+          "shelter": 0,
+          "exposure": 1,
+          "meanLum": 120.6,
+          "rain": 0,
+          "onScreen": 0,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-login-晴-跟车-chase-680.png"
+        }
+      ]
+    },
+    {
+      "tag": "竖屏402x776-login-雨-车头",
+      "climate": "rain",
+      "view": 1,
+      "reduced": false,
+      "samples": [
+        {
+          "frac": 0.52,
+          "d": 1039.4,
+          "shelter": 0,
+          "exposure": 1,
+          "meanLum": 126.97,
+          "rain": 0.48,
+          "onScreen": 202,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-login-雨-车头-hood-520.png"
+        },
+        {
+          "frac": 0.565,
+          "d": 1130.7,
+          "shelter": 0.6931,
+          "exposure": 1.1085,
+          "meanLum": 115.25,
+          "rain": 0.1473,
+          "onScreen": 1119,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-login-雨-车头-hood-565.png"
+        },
+        {
+          "frac": 0.6,
+          "d": 1200.6,
+          "shelter": 1,
+          "exposure": 1.14,
+          "meanLum": 141.72,
+          "rain": 0,
+          "onScreen": 600,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-login-雨-车头-hood-600.png"
+        },
+        {
+          "frac": 0.635,
+          "d": 1269.6,
+          "shelter": 0.5358,
+          "exposure": 1.0775,
+          "meanLum": 124.41,
+          "rain": 0.2228,
+          "onScreen": 0,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-login-雨-车头-hood-635.png"
+        },
+        {
+          "frac": 0.68,
+          "d": 1360.6,
+          "shelter": 0,
+          "exposure": 1,
+          "meanLum": 129.07,
+          "rain": 0.48,
+          "onScreen": 0,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-login-雨-车头-hood-680.png"
+        }
+      ]
+    },
+    {
+      "tag": "竖屏402x776-login-雨-跟车-减少动态",
+      "climate": "rain",
+      "view": 0,
+      "reduced": true,
+      "samples": [
+        {
+          "frac": 0.52,
+          "d": 1039.4,
+          "shelter": 0,
+          "exposure": 1,
+          "meanLum": 116.25,
+          "rain": 0.48,
+          "onScreen": 181,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-login-雨-跟车-减少动态-chase-520.png"
+        },
+        {
+          "frac": 0.565,
+          "d": 1130.7,
+          "shelter": 0.6931,
+          "exposure": 1.1085,
+          "meanLum": 113.16,
+          "rain": 0.1473,
+          "onScreen": 1194,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-login-雨-跟车-减少动态-chase-565.png"
+        },
+        {
+          "frac": 0.6,
+          "d": 1200.6,
+          "shelter": 1,
+          "exposure": 1.14,
+          "meanLum": 127.27,
+          "rain": 0,
+          "onScreen": 693,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-login-雨-跟车-减少动态-chase-600.png"
+        },
+        {
+          "frac": 0.635,
+          "d": 1269.6,
+          "shelter": 0.5358,
+          "exposure": 1.0775,
+          "meanLum": 110.83,
+          "rain": 0.2228,
+          "onScreen": 78,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-login-雨-跟车-减少动态-chase-635.png"
+        },
+        {
+          "frac": 0.68,
+          "d": 1360.6,
+          "shelter": 0,
+          "exposure": 1,
+          "meanLum": 121.61,
+          "rain": 0.48,
+          "onScreen": 0,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-login-雨-跟车-减少动态-chase-680.png"
+        }
+      ]
+    },
+    {
+      "tag": "横屏776x402-guest-晴-跟车",
+      "climate": "clear",
+      "view": 0,
+      "reduced": false,
+      "samples": [
+        {
+          "frac": 0.52,
+          "d": 1040.6,
+          "shelter": 0,
+          "exposure": 1,
+          "meanLum": 113.08,
+          "rain": 0,
+          "onScreen": 1638,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-guest-晴-跟车-chase-520.png"
+        },
+        {
+          "frac": 0.565,
+          "d": 1129.6,
+          "shelter": 0.633,
+          "exposure": 1.0973,
+          "meanLum": 112.94,
+          "rain": 0,
+          "onScreen": 1272,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-guest-晴-跟车-chase-565.png"
+        },
+        {
+          "frac": 0.6,
+          "d": 1200,
+          "shelter": 1,
+          "exposure": 1.14,
+          "meanLum": 125.69,
+          "rain": 0,
+          "onScreen": 750,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-guest-晴-跟车-chase-600.png"
+        },
+        {
+          "frac": 0.635,
+          "d": 1270.2,
+          "shelter": 0.503,
+          "exposure": 1.0706,
+          "meanLum": 126.71,
+          "rain": 0,
+          "onScreen": 190,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-guest-晴-跟车-chase-635.png"
+        },
+        {
+          "frac": 0.68,
+          "d": 1359.4,
+          "shelter": 0,
+          "exposure": 1,
+          "meanLum": 120.2,
+          "rain": 0,
+          "onScreen": 0,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-guest-晴-跟车-chase-680.png"
+        }
+      ]
+    },
+    {
+      "tag": "横屏776x402-guest-雨-车头",
+      "climate": "rain",
+      "view": 1,
+      "reduced": false,
+      "samples": [
+        {
+          "frac": 0.52,
+          "d": 1039.4,
+          "shelter": 0,
+          "exposure": 1,
+          "meanLum": 119.77,
+          "rain": 0.48,
+          "onScreen": 1638,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-guest-雨-车头-hood-520.png"
+        },
+        {
+          "frac": 0.565,
+          "d": 1130.7,
+          "shelter": 0.6931,
+          "exposure": 1.1085,
+          "meanLum": 111.99,
+          "rain": 0.1473,
+          "onScreen": 1179,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-guest-雨-车头-hood-565.png"
+        },
+        {
+          "frac": 0.6,
+          "d": 1200.6,
+          "shelter": 1,
+          "exposure": 1.14,
+          "meanLum": 125.98,
+          "rain": 0,
+          "onScreen": 690,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-guest-雨-车头-hood-600.png"
+        },
+        {
+          "frac": 0.635,
+          "d": 1269.6,
+          "shelter": 0.5358,
+          "exposure": 1.0775,
+          "meanLum": 119.5,
+          "rain": 0.2228,
+          "onScreen": 0,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-guest-雨-车头-hood-635.png"
+        },
+        {
+          "frac": 0.68,
+          "d": 1360.6,
+          "shelter": 0,
+          "exposure": 1,
+          "meanLum": 127.04,
+          "rain": 0.48,
+          "onScreen": 0,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-guest-雨-车头-hood-680.png"
+        }
+      ]
+    },
+    {
+      "tag": "横屏776x402-guest-雨-跟车-减少动态",
+      "climate": "rain",
+      "view": 0,
+      "reduced": true,
+      "samples": [
+        {
+          "frac": 0.52,
+          "d": 1039.4,
+          "shelter": 0,
+          "exposure": 1,
+          "meanLum": 112.18,
+          "rain": 0.48,
+          "onScreen": 1638,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-guest-雨-跟车-减少动态-chase-520.png"
+        },
+        {
+          "frac": 0.565,
+          "d": 1130.7,
+          "shelter": 0.6931,
+          "exposure": 1.1085,
+          "meanLum": 115.22,
+          "rain": 0.1473,
+          "onScreen": 1245,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-guest-雨-跟车-减少动态-chase-565.png"
+        },
+        {
+          "frac": 0.6,
+          "d": 1200.6,
+          "shelter": 1,
+          "exposure": 1.14,
+          "meanLum": 129.65,
+          "rain": 0,
+          "onScreen": 741,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-guest-雨-跟车-减少动态-chase-600.png"
+        },
+        {
+          "frac": 0.635,
+          "d": 1269.6,
+          "shelter": 0.5358,
+          "exposure": 1.0775,
+          "meanLum": 111.17,
+          "rain": 0.2228,
+          "onScreen": 174,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-guest-雨-跟车-减少动态-chase-635.png"
+        },
+        {
+          "frac": 0.68,
+          "d": 1360.6,
+          "shelter": 0,
+          "exposure": 1,
+          "meanLum": 119.01,
+          "rain": 0.48,
+          "onScreen": 0,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-guest-雨-跟车-减少动态-chase-680.png"
+        }
+      ]
+    },
+    {
+      "tag": "横屏776x402-login-晴-跟车",
+      "climate": "clear",
+      "view": 0,
+      "reduced": false,
+      "samples": [
+        {
+          "frac": 0.52,
+          "d": 1040.6,
+          "shelter": 0,
+          "exposure": 1,
+          "meanLum": 113.08,
+          "rain": 0,
+          "onScreen": 1638,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-login-晴-跟车-chase-520.png"
+        },
+        {
+          "frac": 0.565,
+          "d": 1129.6,
+          "shelter": 0.633,
+          "exposure": 1.0973,
+          "meanLum": 112.94,
+          "rain": 0,
+          "onScreen": 1272,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-login-晴-跟车-chase-565.png"
+        },
+        {
+          "frac": 0.6,
+          "d": 1200,
+          "shelter": 1,
+          "exposure": 1.14,
+          "meanLum": 125.69,
+          "rain": 0,
+          "onScreen": 750,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-login-晴-跟车-chase-600.png"
+        },
+        {
+          "frac": 0.635,
+          "d": 1270.2,
+          "shelter": 0.503,
+          "exposure": 1.0706,
+          "meanLum": 126.71,
+          "rain": 0,
+          "onScreen": 190,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-login-晴-跟车-chase-635.png"
+        },
+        {
+          "frac": 0.68,
+          "d": 1359.4,
+          "shelter": 0,
+          "exposure": 1,
+          "meanLum": 120.2,
+          "rain": 0,
+          "onScreen": 0,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-login-晴-跟车-chase-680.png"
+        }
+      ]
+    },
+    {
+      "tag": "横屏776x402-login-雨-车头",
+      "climate": "rain",
+      "view": 1,
+      "reduced": false,
+      "samples": [
+        {
+          "frac": 0.52,
+          "d": 1039.4,
+          "shelter": 0,
+          "exposure": 1,
+          "meanLum": 119.77,
+          "rain": 0.48,
+          "onScreen": 1638,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-login-雨-车头-hood-520.png"
+        },
+        {
+          "frac": 0.565,
+          "d": 1130.7,
+          "shelter": 0.6931,
+          "exposure": 1.1085,
+          "meanLum": 111.99,
+          "rain": 0.1473,
+          "onScreen": 1179,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-login-雨-车头-hood-565.png"
+        },
+        {
+          "frac": 0.6,
+          "d": 1200.6,
+          "shelter": 1,
+          "exposure": 1.14,
+          "meanLum": 125.98,
+          "rain": 0,
+          "onScreen": 690,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-login-雨-车头-hood-600.png"
+        },
+        {
+          "frac": 0.635,
+          "d": 1269.6,
+          "shelter": 0.5358,
+          "exposure": 1.0775,
+          "meanLum": 119.5,
+          "rain": 0.2228,
+          "onScreen": 0,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-login-雨-车头-hood-635.png"
+        },
+        {
+          "frac": 0.68,
+          "d": 1360.6,
+          "shelter": 0,
+          "exposure": 1,
+          "meanLum": 127.04,
+          "rain": 0.48,
+          "onScreen": 0,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-login-雨-车头-hood-680.png"
+        }
+      ]
+    },
+    {
+      "tag": "横屏776x402-login-雨-跟车-减少动态",
+      "climate": "rain",
+      "view": 0,
+      "reduced": true,
+      "samples": [
+        {
+          "frac": 0.52,
+          "d": 1039.4,
+          "shelter": 0,
+          "exposure": 1,
+          "meanLum": 112.18,
+          "rain": 0.48,
+          "onScreen": 1638,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-login-雨-跟车-减少动态-chase-520.png"
+        },
+        {
+          "frac": 0.565,
+          "d": 1130.7,
+          "shelter": 0.6931,
+          "exposure": 1.1085,
+          "meanLum": 115.22,
+          "rain": 0.1473,
+          "onScreen": 1245,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-login-雨-跟车-减少动态-chase-565.png"
+        },
+        {
+          "frac": 0.6,
+          "d": 1200.6,
+          "shelter": 1,
+          "exposure": 1.14,
+          "meanLum": 129.65,
+          "rain": 0,
+          "onScreen": 741,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-login-雨-跟车-减少动态-chase-600.png"
+        },
+        {
+          "frac": 0.635,
+          "d": 1269.6,
+          "shelter": 0.5358,
+          "exposure": 1.0775,
+          "meanLum": 111.17,
+          "rain": 0.2228,
+          "onScreen": 174,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-login-雨-跟车-减少动态-chase-635.png"
+        },
+        {
+          "frac": 0.68,
+          "d": 1360.6,
+          "shelter": 0,
+          "exposure": 1,
+          "meanLum": 119.01,
+          "rain": 0.48,
+          "onScreen": 0,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-login-雨-跟车-减少动态-chase-680.png"
+        }
+      ]
+    },
+    {
+      "tag": "PC1280x800-guest-晴-跟车",
+      "climate": "clear",
+      "view": 0,
+      "reduced": false,
+      "samples": [
+        {
+          "frac": 0.52,
+          "d": 1040.6,
+          "shelter": 0,
+          "exposure": 1,
+          "meanLum": 118,
+          "rain": 0,
+          "onScreen": 1638,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-guest-晴-跟车-chase-520.png"
+        },
+        {
+          "frac": 0.565,
+          "d": 1129.6,
+          "shelter": 0.633,
+          "exposure": 1.0973,
+          "meanLum": 111.87,
+          "rain": 0,
+          "onScreen": 1269,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-guest-晴-跟车-chase-565.png"
+        },
+        {
+          "frac": 0.6,
+          "d": 1200,
+          "shelter": 1,
+          "exposure": 1.14,
+          "meanLum": 126.92,
+          "rain": 0,
+          "onScreen": 765,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-guest-晴-跟车-chase-600.png"
+        },
+        {
+          "frac": 0.635,
+          "d": 1270.2,
+          "shelter": 0.503,
+          "exposure": 1.0706,
+          "meanLum": 124.66,
+          "rain": 0,
+          "onScreen": 168,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-guest-晴-跟车-chase-635.png"
+        },
+        {
+          "frac": 0.68,
+          "d": 1359.4,
+          "shelter": 0,
+          "exposure": 1,
+          "meanLum": 118.08,
+          "rain": 0,
+          "onScreen": 0,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-guest-晴-跟车-chase-680.png"
+        }
+      ]
+    },
+    {
+      "tag": "PC1280x800-guest-雨-车头",
+      "climate": "rain",
+      "view": 1,
+      "reduced": false,
+      "samples": [
+        {
+          "frac": 0.52,
+          "d": 1039.4,
+          "shelter": 0,
+          "exposure": 1,
+          "meanLum": 124.1,
+          "rain": 0.48,
+          "onScreen": 1638,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-guest-雨-车头-hood-520.png"
+        },
+        {
+          "frac": 0.565,
+          "d": 1130.7,
+          "shelter": 0.6931,
+          "exposure": 1.1085,
+          "meanLum": 114.49,
+          "rain": 0.1473,
+          "onScreen": 1179,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-guest-雨-车头-hood-565.png"
+        },
+        {
+          "frac": 0.6,
+          "d": 1200.6,
+          "shelter": 1,
+          "exposure": 1.14,
+          "meanLum": 130.47,
+          "rain": 0,
+          "onScreen": 681,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-guest-雨-车头-hood-600.png"
+        },
+        {
+          "frac": 0.635,
+          "d": 1269.6,
+          "shelter": 0.5358,
+          "exposure": 1.0775,
+          "meanLum": 122.87,
+          "rain": 0.2228,
+          "onScreen": 0,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-guest-雨-车头-hood-635.png"
+        },
+        {
+          "frac": 0.68,
+          "d": 1360.6,
+          "shelter": 0,
+          "exposure": 1,
+          "meanLum": 129.16,
+          "rain": 0.48,
+          "onScreen": 0,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-guest-雨-车头-hood-680.png"
+        }
+      ]
+    },
+    {
+      "tag": "PC1280x800-guest-雨-跟车-减少动态",
+      "climate": "rain",
+      "view": 0,
+      "reduced": true,
+      "samples": [
+        {
+          "frac": 0.52,
+          "d": 1039.4,
+          "shelter": 0,
+          "exposure": 1,
+          "meanLum": 119.27,
+          "rain": 0.48,
+          "onScreen": 1638,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-guest-雨-跟车-减少动态-chase-520.png"
+        },
+        {
+          "frac": 0.565,
+          "d": 1130.7,
+          "shelter": 0.6931,
+          "exposure": 1.1085,
+          "meanLum": 113.05,
+          "rain": 0.1473,
+          "onScreen": 1233,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-guest-雨-跟车-减少动态-chase-565.png"
+        },
+        {
+          "frac": 0.6,
+          "d": 1200.6,
+          "shelter": 1,
+          "exposure": 1.14,
+          "meanLum": 129.04,
+          "rain": 0,
+          "onScreen": 750,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-guest-雨-跟车-减少动态-chase-600.png"
+        },
+        {
+          "frac": 0.635,
+          "d": 1269.6,
+          "shelter": 0.5358,
+          "exposure": 1.0775,
+          "meanLum": 110.33,
+          "rain": 0.2228,
+          "onScreen": 195,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-guest-雨-跟车-减少动态-chase-635.png"
+        },
+        {
+          "frac": 0.68,
+          "d": 1360.6,
+          "shelter": 0,
+          "exposure": 1,
+          "meanLum": 122.12,
+          "rain": 0.48,
+          "onScreen": 0,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-guest-雨-跟车-减少动态-chase-680.png"
+        }
+      ]
+    },
+    {
+      "tag": "PC1280x800-login-晴-跟车",
+      "climate": "clear",
+      "view": 0,
+      "reduced": false,
+      "samples": [
+        {
+          "frac": 0.52,
+          "d": 1040.6,
+          "shelter": 0,
+          "exposure": 1,
+          "meanLum": 118,
+          "rain": 0,
+          "onScreen": 1638,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-login-晴-跟车-chase-520.png"
+        },
+        {
+          "frac": 0.565,
+          "d": 1129.6,
+          "shelter": 0.633,
+          "exposure": 1.0973,
+          "meanLum": 111.87,
+          "rain": 0,
+          "onScreen": 1269,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-login-晴-跟车-chase-565.png"
+        },
+        {
+          "frac": 0.6,
+          "d": 1200,
+          "shelter": 1,
+          "exposure": 1.14,
+          "meanLum": 126.92,
+          "rain": 0,
+          "onScreen": 765,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-login-晴-跟车-chase-600.png"
+        },
+        {
+          "frac": 0.635,
+          "d": 1270.2,
+          "shelter": 0.503,
+          "exposure": 1.0706,
+          "meanLum": 124.66,
+          "rain": 0,
+          "onScreen": 168,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-login-晴-跟车-chase-635.png"
+        },
+        {
+          "frac": 0.68,
+          "d": 1359.4,
+          "shelter": 0,
+          "exposure": 1,
+          "meanLum": 118.08,
+          "rain": 0,
+          "onScreen": 0,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-login-晴-跟车-chase-680.png"
+        }
+      ]
+    },
+    {
+      "tag": "PC1280x800-login-雨-车头",
+      "climate": "rain",
+      "view": 1,
+      "reduced": false,
+      "samples": [
+        {
+          "frac": 0.52,
+          "d": 1039.4,
+          "shelter": 0,
+          "exposure": 1,
+          "meanLum": 124.1,
+          "rain": 0.48,
+          "onScreen": 1638,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-login-雨-车头-hood-520.png"
+        },
+        {
+          "frac": 0.565,
+          "d": 1130.7,
+          "shelter": 0.6931,
+          "exposure": 1.1085,
+          "meanLum": 114.49,
+          "rain": 0.1473,
+          "onScreen": 1179,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-login-雨-车头-hood-565.png"
+        },
+        {
+          "frac": 0.6,
+          "d": 1200.6,
+          "shelter": 1,
+          "exposure": 1.14,
+          "meanLum": 130.47,
+          "rain": 0,
+          "onScreen": 681,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-login-雨-车头-hood-600.png"
+        },
+        {
+          "frac": 0.635,
+          "d": 1269.6,
+          "shelter": 0.5358,
+          "exposure": 1.0775,
+          "meanLum": 122.87,
+          "rain": 0.2228,
+          "onScreen": 0,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-login-雨-车头-hood-635.png"
+        },
+        {
+          "frac": 0.68,
+          "d": 1360.6,
+          "shelter": 0,
+          "exposure": 1,
+          "meanLum": 129.16,
+          "rain": 0.48,
+          "onScreen": 0,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-login-雨-车头-hood-680.png"
+        }
+      ]
+    },
+    {
+      "tag": "PC1280x800-login-雨-跟车-减少动态",
+      "climate": "rain",
+      "view": 0,
+      "reduced": true,
+      "samples": [
+        {
+          "frac": 0.52,
+          "d": 1039.4,
+          "shelter": 0,
+          "exposure": 1,
+          "meanLum": 119.27,
+          "rain": 0.48,
+          "onScreen": 1638,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-login-雨-跟车-减少动态-chase-520.png"
+        },
+        {
+          "frac": 0.565,
+          "d": 1130.7,
+          "shelter": 0.6931,
+          "exposure": 1.1085,
+          "meanLum": 113.05,
+          "rain": 0.1473,
+          "onScreen": 1233,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-login-雨-跟车-减少动态-chase-565.png"
+        },
+        {
+          "frac": 0.6,
+          "d": 1200.6,
+          "shelter": 1,
+          "exposure": 1.14,
+          "meanLum": 129.04,
+          "rain": 0,
+          "onScreen": 750,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-login-雨-跟车-减少动态-chase-600.png"
+        },
+        {
+          "frac": 0.635,
+          "d": 1269.6,
+          "shelter": 0.5358,
+          "exposure": 1.0775,
+          "meanLum": 110.33,
+          "rain": 0.2228,
+          "onScreen": 195,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-login-雨-跟车-减少动态-chase-635.png"
+        },
+        {
+          "frac": 0.68,
+          "d": 1360.6,
+          "shelter": 0,
+          "exposure": 1,
+          "meanLum": 122.12,
+          "rain": 0.48,
+          "onScreen": 0,
+          "clearance": 0,
+          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-login-雨-跟车-减少动态-chase-680.png"
+        }
+      ]
+    }
+  ],
+  "d2Perf": null,
+  "e1DriveLog": null,
+  "local": null
+}
