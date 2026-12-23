@@ -1,0 +1,86 @@
+{
+  "meta": {
+    "at": "2026-12-23T01:57:31.552Z",
+    "node": "v22.23.4",
+    "chrome": "Google Chrome 159.0.8154.113",
+    "htmlSha256": "4e13c2f3806891c2deb860362d7988f88d099bcd5e6f282de3ebb396b3f1f31e",
+    "mode": "离线 game.invalid + 内存桩模拟 SDK + 合成存档；桌面 Chrome 模拟视口，非实体手机；未验证微信内置浏览器",
+    "environment": "竖屏402x776触控 / 横屏776x402触控 / PC1280x800PC × 登录/未登录；账号 10007 为合成账号",
+    "evidencePolicy": "真实入口/按钮/键盘=Playwright；触点=CDP Input.dispatchTouchEvent；注入探针=读取真实内部函数状态或布置边界/视觉采样；截图=真实 WebGL 渲染；非实体手机实测；玩家主观体验未执行",
+    "noRealCloud": true,
+    "part": "entry"
+  },
+  "summary": {
+    "total": 11,
+    "pass": 11,
+    "fail": 0
+  },
+  "results": [
+    {
+      "item": "竖屏402x776/未登录 合成账号与旧档就绪",
+      "ok": true,
+      "detail": "{\"loggedIn\":false,\"course\":\"port\",\"phase\":\"home\"}",
+      "evidence": "合成上下文"
+    },
+    {
+      "item": "竖屏402x776/未登录 首页更多赛制入口可达",
+      "ok": true,
+      "detail": "{\"x\":290.1875,\"y\":628.203125,\"w\":88.6875,\"h\":44}",
+      "evidence": "DOM 几何"
+    },
+    {
+      "item": "竖屏402x776/未登录 赛制面板标题单行、关闭按钮 44×44 不重叠",
+      "ok": true,
+      "detail": "{\"title\":{\"x\":43.0625,\"y\":133.5,\"w\":92,\"h\":34.5},\"close\":{\"x\":314.921875,\"y\":128.75,\"w\":44,\"h\":44},\"overlap\":false}",
+      "evidence": "DOM 几何"
+    },
+    {
+      "item": "竖屏402x776/未登录 雾岭下行预览含地图/距离/预计时间/胜利条件/重试",
+      "ok": true,
+      "detail": "雾岭森林 · 4.63 km · 约 1 分钟 | 更多赛制× 末位淘汰赛 夜港高架 · 约 2–3 分钟每圈淘汰最后一位车手，坚持到最后获胜。出局后可以重试。 开始淘汰赛 雾岭下行 雾岭森林 · 4.63 km · 约 1 分钟从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。 开始雾岭下行",
+      "evidence": "真实页面文本"
+    },
+    {
+      "item": "竖屏402x776/未登录 路线预览开放不闭合、起终点标记分开",
+      "ok": true,
+      "detail": "{\"pathEnd\":\".2L49.6,6.1L49.6,6.0\",\"origin\":[\"49.27267812289409\",\"94\"],\"finish\":[\"49.58399887761107\",\"6\"]}",
+      "evidence": "SVG 属性"
+    },
+    {
+      "item": "竖屏402x776/未登录 面板可滚动且开始/关闭按钮可见可达",
+      "ok": true,
+      "detail": "{\"overflow\":\"auto\",\"scroll\":[575,575],\"start\":true,\"close\":true}",
+      "evidence": "DOM 几何+命中测试"
+    },
+    {
+      "item": "竖屏402x776/未登录 滚动到底部后开始按钮仍可点击",
+      "ok": true,
+      "detail": "{\"x\":43.0625,\"y\":591.25,\"w\":315.859375,\"h\":56}",
+      "evidence": "滚动+命中测试"
+    },
+    {
+      "item": "竖屏402x776/未登录 CDP 真实触点命中雾岭下行开始按钮",
+      "ok": true,
+      "detail": "{\"course\":\"mist-descent\",\"phase\":\"count\"}",
+      "evidence": "CDP 真实触点"
+    },
+    {
+      "item": "竖屏402x776/未登录 CDP 真实触点命中关闭按钮",
+      "ok": true,
+      "detail": "已关闭",
+      "evidence": "CDP 真实触点"
+    },
+    {
+      "item": "竖屏402x776/未登录 Escape 关闭二级面板",
+      "ok": true,
+      "detail": "已关闭",
+      "evidence": "真实键盘"
+    },
+    {
+      "item": "竖屏402x776/未登录 入口验证无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    }
+  ]
+}

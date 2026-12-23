@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "at": "2026-12-23T02:15:13.903Z",
+    "node": "v22.23.4",
+    "chrome": "Google Chrome 159.0.8154.113",
+    "htmlSha256": "0d632dda120d8cb0ae1f39aa4afd4528ffc2a357dd50f8eaa296a284a47afe63",
+    "mode": "离线 game.invalid + 内存桩模拟 SDK + 合成存档；桌面 Chrome 模拟视口，非实体手机；未验证微信内置浏览器",
+    "environment": "竖屏402x776触控 / 横屏776x402触控 / PC1280x800PC × 登录/未登录；账号 10007 为合成账号",
+    "evidencePolicy": "真实入口/按钮/键盘=Playwright；触点=CDP Input.dispatchTouchEvent；注入探针=读取真实内部函数状态或布置边界/视觉采样；截图=真实 WebGL 渲染；非实体手机实测；玩家主观体验未执行",
+    "noRealCloud": true,
+    "part": "visuals"
+  },
+  "summary": {
+    "total": 6,
+    "pass": 6,
+    "fail": 0
+  },
+  "results": [
+    {
+      "item": "竖屏402x776/未登录 开放路线弯道预告不回绕起点",
+      "ok": true,
+      "detail": "[{\"frac\":0,\"bend\":null},{\"frac\":0.14,\"bend\":{\"dir\":1,\"sharp\":true,\"metres\":50}},{\"frac\":0.2,\"bend\":{\"dir\":1,\"sharp\":true,\"metres\":0}},{\"frac\":0.28,\"bend\":{\"dir\":1,\"sharp\":true,\"metres\":0}},{\"frac\":0.4,\"bend\":{\"dir\":-1,\"sharp\":true,\"metres\":0}},{\"frac\":0.5,\"bend\":null},{\"frac\":0.6,\"bend\":null},{\"frac\":0.65,\"bend\":null},{\"frac\":0.72,\"bend\":null},{\"frac\":0.8,\"bend\":null},{\"frac\":0.9,\"bend\":null},{\"frac\":0.99,\"bend\":null},{\"frac\":1,\"bend\":null}]",
+      "evidence": "探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 两视角×两负载×八地标共 32 组真实 WebGL 渲染完成且亮度有限",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "真实 WebGL 截图+像素统计"
+    },
+    {
+      "item": "竖屏402x776/未登录 隧道入口/内部/出口亮度可测且出口无突发刺眼",
+      "ok": true,
+      "detail": "[{\"f\":0.61,\"mean\":103.74,\"peak\":255,\"shelter\":0},{\"f\":0.64,\"mean\":96.3,\"peak\":255,\"shelter\":1},{\"f\":0.67,\"mean\":95.79,\"peak\":255,\"shelter\":1},{\"f\":0.7,\"mean\":106.42,\"peak\":255,\"shelter\":1},{\"f\":0.719,\"mean\":141.62,\"peak\":255,\"shelter\":0.27},{\"f\":0.73,\"mean\":148.64,\"peak\":255,\"shelter\":0},{\"f\":0.76,\"mean\":142.06,\"peak\":255,\"shelter\":0}]",
+      "evidence": "WebGL 像素亮度"
+    },
+    {
+      "item": "竖屏402x776/未登录 终点视野与 120m 缓冲段连续、不回跳至起点",
+      "ok": true,
+      "detail": "[{\"d\":4599,\"camEye\":[15,23.12,4200.16],\"frame\":[15,19.14,4210.02],\"distToStart\":4210.05,\"distToFinish\":29.98},{\"d\":4624,\"camEye\":[15,22.18,4225.15],\"frame\":[15,18.2,4235],\"distToStart\":4235.03,\"distToFinish\":5},{\"d\":4629,\"camEye\":[15,21.99,4230.15],\"frame\":[15,18,4240],\"distToStart\":4240.03,\"distToFinish\":0},{\"d\":4669,\"camEye\":[15,20.41,4270.12],\"frame\":[15,16.41,4279.97],\"distToStart\":4279.99,\"distToFinish\":39.97},{\"d\":4709,\"camEye\":[15,18.82,4310.09],\"frame\":[15,14.82,4319.94],\"distToStart\":4319.96,\"distToFinish\":79.94},{\"d\":4739,\"camEye\":[15,17.63,4340.06],\"frame\":[15,13.63,4349.91],\"distToStart\":4349.94,\"distToFinish\":109.91}]",
+      "evidence": "视觉探针+截图"
+    },
+    {
+      "item": "竖屏402x776/未登录 地标与松林网格不侵入道路净空（护栏外或桥隧高架）",
+      "ok": true,
+      "detail": "{\"landmarkVertices\":23154,\"landscapeVertices\":3462,\"intrusions\":0,\"minClear\":8.43}",
+      "evidence": "网格顶点几何探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 视觉验证无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    }
+  ]
+}

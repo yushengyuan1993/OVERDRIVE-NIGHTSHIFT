@@ -1,0 +1,24 @@
+{
+  "note": "新增地标复验矩阵脚本首轮失败摘录；均为测试脚本/探针缺陷，非产品问题；原失败了轮输出已保留于此，随后修正探针重跑 9/9 通过，未放宽产品断言。",
+  "command": "NODE_PATH=$(npm root -g) node tests/b2-mist-descent-browser.cjs --part=landmark-matrix --out=b2-landmark-rerun",
+  "round1": { "total": 9, "pass": 6, "fail": 3 },
+  "failures": [
+    {
+      "item": "竖屏402x776/地标复验 瀑布与坝湖小镇在视野内且不与太阳光晕同色",
+      "cause": "regionColor 在未重新 render 的帧缓冲上读像素返回全 0；大坝采样点 .83 已越过 L*.83 锚点导致 dam 投影 0 顶点；低负载 .55 下 drawingBuffer 尺寸按 scale3D 缩小而区域坐标未同比缩放导致 color=null",
+      "raw": "瀑布 on=15 color={r:0,g:0,b:0}；大坝 on=0；v0-l0.55 瀑布 color=null"
+    },
+    {
+      "item": "横屏776x402/地标复验 瀑布与坝湖小镇在视野内且不与太阳光晕同色",
+      "cause": "同上",
+      "raw": "瀑布 on=41 color={r:0,g:0,b:0}；大坝 on=0；v0-l0.55 瀑布 color=null"
+    },
+    {
+      "item": "PC1280x800/地标复验 瀑布与坝湖小镇在视野内且不与太阳光晕同色",
+      "cause": "同上",
+      "raw": "瀑布 on=54 color={r:0,g:0,b:0}；大坝 on=0；v0-l0.55 瀑布 color=null"
+    }
+  ],
+  "fix": "regionColor 先调用 camera();render();telemetry() 再 readPixels，按 gl.drawingBufferWidth/W 与 drawingBufferHeight/H 缩放采样坐标；大坝采样点取 .81（锚点前方）；保留 b > r * 1.1 的冷色判定与全部可见性断言。",
+  "rerun": { "total": 9, "pass": 9, "fail": 0 }
+}

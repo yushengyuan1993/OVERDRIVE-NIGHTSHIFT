@@ -886,6 +886,10 @@ dialog:not(.award){max-width:calc(100cqw - 2 * max(6px,var(--left),var(--right))
     <h3>末位淘汰赛</h3>
     <p>夜港高架 · 约 2–3 分钟<br>每圈淘汰最后一位车手，坚持到最后获胜。出局后可以重试。</p>
     <button id="eliminationStart" class="primary">开始淘汰赛</button>
+    <h3>雾岭下行</h3>
+    <p><span id="descentDetails">雾岭森林 · 约 1 分钟</span><br>从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。</p>
+    <svg viewBox="0 0 100 100" role="img" aria-label="雾岭下行单程路线预览，青色为起点，橙色为终点" style="display:block;width:100%;height:100px"><path id="forestPreview" fill="none" stroke="#66faff" stroke-width="2"/><circle id="forestOrigin" r="2.5" fill="#66faff"/><circle id="forestFinish" r="2.5" fill="#ffb95a"/></svg>
+    <button id="descentStart" class="secondary">开始雾岭下行</button>
   </dialog>
   <dialog id="career" aria-labelledby="careerTitle">
     <div class="careerHead"><h2 id="careerTitle">车手生涯</h2><button id="careerClose" class="icon" aria-label="关闭生涯">×</button></div>
@@ -1687,6 +1691,14 @@ const courses=[
    [339,22,-174],[246,15,-295],[132,26,-349],[33,33,-269],[0,27,-130]
   ],lanes:[-4,4,0,-4,4,-3,0,4,-4,4,0,-3,4]}
 ];
+// 独立身份，不追加旧六图数组，避免改变已有锦标赛站次。
+const forestCourse={id:'mist-descent',name:'雾岭下行',open:true,theme:1,deck:1,laps:1,short:1,level:'试点',pace:0,
+ forecast:['clear','fog','clear'],tunnels:[[.62,.72]],horizon:[.45,.63,.64],zenith:[.07,.18,.24],lights:['#8df2d2','#bdd9ed'],
+ knots:[[0,260,0],[0,258,150],[75,249,340],[200,238,500],
+ ...Array.from({length:21},(_,i)=>{const z=600+i*60;return [80+35*sin((z-600)*TAU/300),230-(z-600)*.062,z]}),
+ [0,146,1840],[0,136,2040],[20,125,2240],[45,115,2440],[15,104,2640],[-45,92,2840],[-125,81,3040],
+ [-110,70,3240],[-20,59,3440],[15,48,3640],[15,37,3840],[15,26,4040],[15,18,4240]],
+ lanes:[-4,4,0,-4,4,0,-4,4,0,-4,4,0]};
 const WIDTH=10;
 // 顺序与六种景观一致。每段用米标记，头尾各留 48 米渐变，避免弯心突然换抓地力。
 const pavements=[
@@ -1718,7 +1730,7 @@ function handlingAt(d){
  return clamp(weather.grip*mix(1,grip,clamp((weather.grip-.76)/.24)),.76,1.02);
 }
 let course,courseIndex,theme,track,L,LAPS,pads,path2D,road,rails,buildings,bends;
-let sprint=false,cup=null,difficulty=1,elimination=null;
+let sprint=false,cup=null,difficulty=1,elimination=null,descentSession=null;
 const levels=['休闲','专业','极限'];
 // 计时赛始终沿用原规则。锦标赛报名时固定难度，旧赛季按专业级继续。
 const raceLevel=()=>trial?1:cup?cup.level??1:difficulty;
@@ -1817,9 +1829,39 @@ function makeTrack(knots){
    return {p,f,r,u:cross(f,r),k};
  });
 }
+// B2 开放路线单独采样，起终点不参与闭环插值；每米保留一个采样点。
+function makeOpenTrack(knots){
+ if(!Array.isArray(knots)||knots.length<2)throw new Error('Invalid open track');
+ const n=knots.length,raw=[{d:0,p:knots[0].slice()}];
+ const sample=t=>{
+   const i=min(floor(t),n-2),u=t-i,p=j=>knots[clamp(i+j,0,n-1)];
+   return [0,1,2].map(k=>{
+     const a=p(-1)[k],b=p(0)[k],c=p(1)[k],d=p(2)[k];
+     return b+.5*u*((c-a)+u*((2*a-5*b+4*c-d)+u*(3*(b-c)+d-a)));
+   });
+ };
+ for(let i=1;i<=(n-1)*100;i++){
+   const prev=raw[raw.length-1],p=sample(i/100);
+   raw.push({p,d:prev.d+Math.hypot(...sub(p,prev.p))});
+ }
+ const length=raw[raw.length-1].d,count=Math.max(1,Math.ceil(length)),pts=[];
+ let j=1;
+ for(let i=0;i<=count;i++){
+   const d=length*i/count;
+   while(j<raw.length-1&&raw[j].d<d)j++;
+   const a=raw[j-1],b=raw[j],span=b.d-a.d;
+   pts.push(lerp(a.p,b.p,span?(d-a.d)/span:0));
+ }
+ const dir=i=>unit(sub(pts[clamp(i+2,0,count)],pts[clamp(i-2,0,count)]));
+ return pts.map((p,i)=>{
+   const f=dir(i),k=cross(dir(i-14),dir(i+14))[1]/28;
+   const r=unit(mv(unit(cross(UP,f)),UP,-clamp(k*20,-.31,.31)));
+   return {p,f,r,u:cross(f,r),k};
+ });
+}
 // 预览和小地图采用同一投影，按最长边等比缩放，给车标和轮廓留边。
-function mapRoute(line=track){
- const points=line.filter((_,i)=>i%6===0).map(({p})=>[p[0],-p[2]]);
+function mapRoute(line=track,open=!!(course?.open&&line===track)){
+ const points=line.filter((_,i)=>i%6===0||(open&&i===line.length-1)).map(({p})=>[p[0],-p[2]]);
  const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
  const cx=(min(...xs)+max(...xs))/2,cy=(min(...ys)+max(...ys))/2;
  const span=max(max(...xs)-min(...xs),max(...ys)-min(...ys))/.88;
@@ -1830,7 +1872,7 @@ function setTrack(index,generated){
  courseIndex=mod(index,courses.length);course=generated||courses[courseIndex];
  theme=course.theme??courseIndex;
  pavement=pavements[course.deck??theme];sections=course.ranges||pavement.ranges;
- track=course.points||makeTrack(course.knots);L=track.length;LAPS=raceLaps();
+ track=course.points||(course.open?makeOpenTrack(course.knots):makeTrack(course.knots));L=track.length-(course.open?1:0);LAPS=raceLaps();
  pads=course.pads||course.lanes.map((x,i)=>[72+Math.round(i*L/course.lanes.length),x]);
  [blue,pink]=course.lights;
  path2D=course.outline||mapRoute();bends=course.turns||findBends();
@@ -1976,10 +2018,16 @@ function turnAhead(){
 }
 // TRACK SAMPLE
 function at(d){
- d=mod(d,L);const i=floor(d),t=d-i,a=track[i],b=track[(i+1)%L];
+ d=course.open?clamp(d,0,L):mod(d,L);const i=floor(d),t=d-i,a=track[i],b=track[course.open?min(i+1,L):(i+1)%L];
  return {p:lerp(a.p,b.p,t),r:lerp(a.r,b.r,t),f:lerp(a.f,b.f,t),u:lerp(a.u,b.u,t),k:mix(a.k,b.k,t)};
 }
-const ahead=d=>track[mod(Math.round(d),L)];
+// 单程的可视缓冲只用于道路与镜头，不改变比赛里程或 AI 的终点。
+function visualTrackAt(d){
+ const a=at(d);
+ if(!course.open||d>=0&&d<=L)return a;
+ return {...a,p:mv(a.p,a.f,clamp(d<0?d:d-L,-120,120))};
+}
+const ahead=d=>track[course.open?clamp(Math.round(d),0,L):mod(Math.round(d),L)];
 const point=(a,x=0,y=0,z=0)=>mv(mv(mv(a.p,a.r,x),a.u,y),a.f,z);
 // SIMULATION
 const colors=[
@@ -2144,13 +2192,15 @@ function resetRace(timed=false,rule=TRIAL_RULE_V1,mode='race'){
  if(timed&&rule!==TRIAL_RULE_V1&&rule!==TRIAL_RULE_V2)throw new Error('Unsupported trial rule');
  // 日赛版本由服务端限定，任何调用均不能将其切换到 v2。
  activeTrialRule=timed&&!dailyRun?rule:TRIAL_RULE_V1;
- if(mode!=='race'&&mode!=='elimination')throw new Error('Unsupported race mode');
+ if(mode!=='race'&&mode!=='elimination'&&mode!=='descent')throw new Error('Unsupported race mode');
+ if((mode==='descent')!==!!course.open||(course.open&&(timed||dailyRun||cup)))throw new Error('Invalid open course mode');
  if(mode==='elimination'&&(timed||dailyRun||cup||course.id!=='port'))throw new Error('Invalid elimination mode');
  elimination=mode==='elimination'?createElimination([0,1,2,3,4,5],L):null;
+ descentSession=mode==='descent'?{mode,course:course.id,rule:'ordinary-current',participants:[0,1,2,3,4,5],distance:L,result:null}:null;
  if(elimination)elimination.config={mode:'elimination',course:course.id,rule:'ordinary-current',participants:[0,1,2,3,4,5],distance:L*5};
  steeringPointers.clear();steeringLightsDirty=false;
  finishProgress=-1;
- trial=timed;LAPS=trial?1:elimination?5:raceLaps();
+ trial=timed;LAPS=trial||course.open?1:elimination?5:raceLaps();
  trace=trial?[[0,0,0,0]]:[];ghost=null;tapDir=tapLeft=0;
  cars=(trial?colors.slice(0,1):colors).map((_,i)=>({id:i,d:[0,8,13,19,26,31][i],x:[0,-4.5,4,0,-4,4][i],
    v:0,dx:0,steer:0,power:0,cool:0,push:0,pad:-999,finish:0,boost:false,aim:0,slide:0,exitBoost:0}));
@@ -2660,7 +2710,7 @@ void main(){
 }`,`
 in vec3 N,P;in vec4 C;in vec2 uv;flat in int kind;
 uniform vec3 eye;uniform vec2 size;uniform sampler2D mirror,atlas;
-uniform float t,trackLen;uniform vec3 spots[6];uniform int carCount;
+uniform float t,trackLen;uniform vec3 spots[6];uniform int carCount,openRoute;
 uniform vec3 surface; // 路面水量、降雨强度、积雪
 uniform int deck;
 uniform float roadDetail;
@@ -2773,7 +2823,7 @@ void main(){
    c+=paint*(markings+white);
    c+=vec3(.08,.57,.88)*(edge+.17*exp(-abs(9.45-ax)));
    // 棋盘线横跨首尾两段，覆盖非周期纹理的接缝，浅色雪地也能看清终点。
-   float finish=z>trackLen*.5?z-trackLen:z;
+   float finish=openRoute==1?z-trackLen:(z>trackLen*.5?z-trackLen:z);
    if(abs(finish)<2.){
      float tile=mod(floor(finish/.75)+floor(x/.75),2.);
      vec3 flag=mix(vec3(.033,.056,.10),vec3(.84,.9,.98),tile);
@@ -2783,7 +2833,7 @@ void main(){
    }
    for(int i=0;i<6;i++){
      if(i>=carCount)break;
-     vec3 s=spots[i];vec2 q=vec2(x-s.x,mod(z-s.y+trackLen*.5,trackLen)-trackLen*.5);
+     vec3 s=spots[i];vec2 q=vec2(x-s.x,openRoute==1?z-s.y:mod(z-s.y+trackLen*.5,trackLen)-trackLen*.5);
      if(abs(q.x)<5.5&&abs(q.y)<14.){
        float occlusion=1.-smoothstep(.44,1.5,length(q*vec2(.57,.4)));
        c*=1.-.86*occlusion;
@@ -2799,7 +2849,9 @@ void main(){
    // 海面和熔岩沿世界坐标采样，不随摄像机移动。
    vec2 p=P.xz;
    float wave=sin(p.x*.56+sin(p.y*.32)+t)*sin(p.y*.81-t*.76);
-   if(zone==5){
+   if(openRoute==1){
+     c=mix(vec3(.035,.22,.30),vec3(.12,.58,.64),.45+.3*wave);
+   }else if(zone==5){
      float crack=abs(sin(p.x*.31+wave*.4)+cos(p.y*.41)+wave*.5);
      c=mix(vec3(.36,.032,.01),vec3(1.,.48,.04),exp(-crack*3.2));
    }else if(zone==0){
@@ -2837,7 +2889,7 @@ void main(){
  }else if(kind==8){
    float streams=field(vec2(uv.x*.19,(uv.y-t*.64)*.085))*.65+.35*field(vec2(uv.x*.52,uv.y*.22-t*.35));
    c*=.52+streams*.86;
-   c+=smoothstep(.45,.9,streams)*(zone==5?vec3(.64,.58,.06):zone==2?vec3(.34,.7,1.):vec3(.64,.37,.14));
+   c+=smoothstep(.45,.9,streams)*(openRoute==1?vec3(.24,.7,1.):zone==5?vec3(.64,.58,.06):zone==2?vec3(.34,.7,1.):vec3(.64,.37,.14));
  }else if(kind==12){
    vec2 p=P.xz;
    float fault=abs(sin(p.x*.077+sin(p.y*.13)*.31)+cos(p.y*.052)+.13*field(p*.025));
@@ -3321,8 +3373,8 @@ function strip(a,b,x,y,X,Y,color,e=0,kind=0,uv){
  quad(point(a,x,y),point(a,X,Y),point(b,X,Y),point(b,x,y),color,e,kind,uv);
 }
 function makeRoad(){
- for(let d=0;d<L;d+=6){
-   const a=track[d],b=ahead(d+6),start=cursor;
+ for(let d=0;d<L+(course.open?120:0);d+=6){
+   const a=course.open?visualTrackAt(d):track[d],b=course.open?visualTrackAt(d+6):ahead(d+6),start=cursor;
    strip(a,b,-WIDTH,0,WIDTH,0,black,0,1,[-WIDTH,d,WIDTH,d+6]);
    // 路面不使用顶点颜色。复用前两个通道存放里程权重，让路肩提前 24 米提示变化。
    for(let i=start;i<cursor;i+=13){
@@ -3351,8 +3403,8 @@ function gantry(a,start,n){
  ad(a,0,h+.12,-.85,13.1,3.12,start?0:n%2?7:1);
 }
 function barriers(){
- for(let d=0;d<L;d+=6){
-   const a=track[d],b=ahead(d+6),k=ahead(d+10).k;
+ for(let d=0;d<L+(course.open?120:0);d+=6){
+   const a=course.open?visualTrackAt(d):track[d],b=course.open?visualTrackAt(d+6):ahead(d+6),k=ahead(d+10).k;
    for(const sign of [-1,1]){
      const h=10*sign,outer=k*sign<-.006;
      const ne=outer?gold:floor(d/162)%2?pink:blue;
@@ -3386,17 +3438,18 @@ function barriers(){
    }
    if(d%42===0)block(a,0,-22,0,5,41,4,steel);
  }
- gantry(at(46),true,0);
- for(let n=1;n<8;n++){
+ gantry(at(course.open?0:46),true,0);
+ if(course.open)gantry(at(L),false,1);
+ for(let n=1;n<8&&!course.open;n++){
    const d=46+L*n/8;
    if(!shelterAt(d)&&theme!==1&&theme!==3)gantry(at(d),false,n);
  }
- landmarks();scenicDetails();
+ if(course.open)forestLandmarks();else{landmarks();scenicDetails()}
  return upload(true);
 }
 // 里程和曲率沿用原采样。只抬高展示网格的坡顶，再从新切线重算道路局部坐标系。
 function relief(){
- if(course.code)return; // 随机赛道的高度已在生成时参与坡度检查。
+ if(course.code||course.open)return; // 随机及开放赛道的高度已体现在几何中。
  const peaks=[[.455,.797],[.238,.718],[.20,.572],[.24,.85],[.158,.54],[.118,.367]];
  for(let i=0;i<L;i++){
    for(const crest of peaks[courseIndex]){
@@ -3505,7 +3558,7 @@ function falls(p,side,height,width){
  for(let i=0;i<9;i++){
    const a=mv(p,side,width*(i/9-.5)),b=mv(a,side,width/9);
    const low=-height*(1+.16*sin(i*4));
-   quad(a,b,mv(b,UP,low),mv(a,UP,low),theme===5?'#ff500a':theme===2?'#5abdeb':'#d88248',0,8,[i/9,0,(i+1)/9,height/36]);
+   quad(a,b,mv(b,UP,low),mv(a,UP,low),theme===5?'#ff500a':theme===2||course.open?'#5abdeb':'#d88248',0,8,[i/9,0,(i+1)/9,height/36]);
  }
 }
 function escarpment(d,sign,ice){
@@ -3595,6 +3648,54 @@ function routeLandmarks(){
    }else if(theme===3&&i%2)arch(d);
    else escarpment(d,side,theme===2);
  }
+}
+// 山路地标都布置在护栏之外；隧道内维持原始道路净空。
+function forestLandmarks(){
+ const station=at(L*.045);
+ block(station,-44,6,0,18,12,17,'#405e6b');
+ block(station,-44,13,0,20,2,19,'#789ca3');
+ block(station,-44,21,0,2,16,2,'#c6edf0',.3);
+ block(station,-44,29,0,9,1,9,'#a7d7d8',.4);
+ viaduct(.455,.525);
+ const fall=at(L*.49);
+ // 面向来车的瀑布和深色崖壁分层，留在护栏之外。
+ block(fall,25,6,4,18,52,4,'#244651');
+ falls(point(fall,25,26,0),fall.r,46,14);
+ passage(.62,.72);
+ // 大坝与湖岸建筑位于道路两侧，不横切比赛路线。
+ const dam=at(L*.83);
+ for(const side of [-1,1]){
+   block(dam,side*44,-9,0,62,22,12,'#718994');
+   block(dam,side*44,3,0,62,2,12,'#b7c9ca');
+   // 塔柱与横梁轮廓标记大坝，横梁在行车净空上方。
+   block(dam,side*15.5,8.5,0,6,16,5,'#d8c395');
+   block(dam,side*15.5,15, -2.6,4,.8,.2,'#67dfe4',.8);
+ }
+ block(dam,0,17,0,37,1.5,4,'#d8c395');
+ for(let i=0;i<5;i++){
+   const a=at(L*(.89+i*.018)),side=i%2?1:-1,x=side*(27+i*2);
+   block(a,x,4,0,12,8,12,i%2?'#d8c5a7':'#a9c8bd');
+   const base=[point(a,x-6.6,8,-6.6),point(a,x+6.6,8,-6.6),point(a,x+6.6,8,6.6),point(a,x-6.6,8,6.6)],peak=point(a,x,14,0);
+   for(let j=0;j<4;j++)tri(base[j],base[(j+1)%4],peak,'#c46642');
+   for(const offset of [-3,3])block(a,x+offset,4.5,-6.1,2,2,.2,'#ffe5a1',.55);
+ }
+}
+function forestLandscape(){
+ const rand=random(42681);
+ // 松林近景沿 15%–42% 布置，固定种子使切图重建一致。
+ for(let d=L*.15;d<L*.42;d+=35){
+   const a=at(d);
+   for(const side of [-1,1]){
+     const x=side*(22+rand()*22),h=12+rand()*12;
+     block(a,x,h*.25,0,.8,h*.5,.8,'#3c5143');
+     const base=[point(a,x-4,h*.4,-3),point(a,x+4,h*.4,-3),point(a,x+4,h*.4,3),point(a,x-4,h*.4,3)];
+     const top=point(a,x,h,0);
+     for(let i=0;i<4;i++)tri(base[i],base[(i+1)%4],top,i%2?'#245a4c':'#34765e');
+   }
+ }
+ const a=at(L*.91);
+ quad(point(a,13,-2,-210),point(a,200,-2,-210),point(a,200,-2,210),point(a,13,-2,210),'#38758b',.1,6);
+ return upload(true);
 }
 function landmarks(){
  if(course.code)return routeLandmarks();
@@ -3773,6 +3874,7 @@ function blocks(){
 }
 // 不同赛道使用各自的地貌。沿赛道抽样检查净空，避免把山体和塔架放进弯道。
 function landscape(){
+ if(course.open)return forestLandscape();
  if(theme===0)return blocks();
  const rand=random(course.seed??(7081+theme)),lines=track.filter((_,i)=>i%10===0);
  const xs=lines.map(a=>a.p[0]),zs=lines.map(a=>a.p[2]);
@@ -3827,13 +3929,13 @@ function landscape(){
  }
  return upload(true);
 }
-function drawRoute(path,origin,points){
- path.setAttribute('d','M'+points.map(([x,y])=>(x*100).toFixed(1)+','+(y*100).toFixed(1)).join('L')+'Z');
+function drawRoute(path,origin,points,open=!!course.open){
+ path.setAttribute('d','M'+points.map(([x,y])=>(x*100).toFixed(1)+','+(y*100).toFixed(1)).join('L')+(open?'':'Z'));
  origin.setAttribute('cx',points[0][0]*100);origin.setAttribute('cy',points[0][1]*100);
 }
 // 切关时只重建当前地图，车辆、着色器及帧缓冲复用。
 function loadCourse(index,generated){
- if(course?.code&&!cup&&!stars.includes(course.code)&&!recent.includes(course.code)&&course.id!==generated?.id){
+ if(course?.code&&!cup&&!generated?.open&&!stars.includes(course.code)&&!recent.includes(course.code)&&course.id!==generated?.id){
    selections.delete(course.id);
  }
  for(const mesh of [road,rails,buildings]){
@@ -3921,7 +4023,7 @@ const cols=(a,b,c)=>[...a,...b,...c];
 const visualDistance=c=>finishProgress<0?c.d:c.d+c.v*.135*(1-(1-finishProgress)**2);
 const noseView=()=>view===1&&phase!=='home'&&finishProgress<0;
 function carMatrix(c){
- const a=at(visualDistance(c));
+ const a=visualTrackAt(visualDistance(c));
  const sway=c.steer;
  const yaw=c.yaw??yawOf(c);
  const f=unit(mv(a.f,a.r,yaw));
@@ -3932,7 +4034,7 @@ function carMatrix(c){
  return {p,r,u,f};
 }
 function camera(){
- const d=visualDistance(hero),t=at(d),angle=clamp((H/W-.8)*2.4);
+ const d=visualDistance(hero),t=visualTrackAt(d),angle=clamp((H/W-.8)*2.4);
  let forward,right,skyUp=t.u,focal;
  if(phase==='home'){
    const sway=reduced.matches?0:sin(seconds*.28);
@@ -3973,7 +4075,7 @@ function camera(){
    const side=hero.x*(nose?1:.9)-slide*mix(1.33,.79,angle)-drive.flyby*.16*motion;
    const height=(nose?1.37:3.36+wide*.36)+.24*angle-speed*(nose?.1:.35);
    eye=point(t,side+shake*sin(elapsed*104),height+shake*sin(elapsed*78),z);
-   const look=at(d+(nose?18:15-angle*3));
+   const look=visualTrackAt(d+(nose?18:15-angle*3));
    const target=point(look,hero.x*.73+slide*.84,nose?.53-wide*.18:touch&&H<535?-.55-wide*.78:.52,0);
    forward=unit(sub(target,eye));skyUp=unit(mv(lerp(UP,t.u,.7),t.r,slide*.043));
    focal=mix(.96,.73,angle)-(speed*.077+motion*(.067*burst+.046*drive.fx+.028*drive.kick))*(1-wide*.38);
@@ -4046,7 +4148,7 @@ function scenePass(reflect){
  gl.uniform1i(u.deck,course.deck??theme);gl.uniform1f(u.roadDetail,scale3D);
  gl.enable(gl.DEPTH_TEST);gl.uniformMatrix3fv(u.cam,false,basis);
  gl.uniform3fv(u.eye,pos);gl.uniform2f(u.extent,cam.ex,cam.ey);
- gl.uniform1f(u.t,reduced.matches?0:seconds);gl.uniform1f(u.worldTime,reduced.matches?0:seconds);gl.uniform1f(u.trackLen,L);
+ gl.uniform1f(u.t,reduced.matches?0:seconds);gl.uniform1f(u.worldTime,reduced.matches?0:seconds);gl.uniform1f(u.trackLen,L);gl.uniform1i(u.openRoute,Number(!!course.open));
  gl.uniform2f(u.size,scene.width,scene.height);
  gl.uniform3fv(u.spots,spots);gl.uniform1i(u.carCount,cars.length);
  sampler(u.mirror,reflect?atlas:mirror.tex);sampler(u.atlas,atlas,1);
@@ -4396,16 +4498,18 @@ function exhaust(){
 function minimap(x,y,size){
  ctx.save();ctx.translate(x,y);ctx.scale(size,size);
  ctx.lineJoin='round';ctx.lineCap='round';
- const course=[...path2D,path2D[0]];
- poly(course,'#030818cc',8/size);poly(course,'#d2e3ffce',3.5/size);
- poly(course.slice(0,1+floor(mod(hero.d,L)/6)),acid,3.5/size);
+ const line=course.open?path2D:[...path2D,path2D[0]];
+ const position=d=>course.open?clamp(d,0,L):mod(d,L);
+ poly(line,'#030818cc',8/size);poly(line,'#d2e3ffce',3.5/size);
+ poly(line.slice(0,1+floor(position(hero.d)/6)),acid,3.5/size);
+ if(course.open){const [sx,sy]=line[0],[ex,ey]=line[line.length-1];dot2(sx,sy,3.5/size,cyan);dot2(ex,ey,3.5/size,'#ffb95a')}
  if(ghost){
-   const [px,py]=path2D[floor(mod(ghost.d,L)/6)];
+   const [px,py]=path2D[floor(position(ghost.d)/6)];
    dot2(px,py,5/size,'#061225');dot2(px,py,3.5/size,cyan);
  }
  for(const c of [...cars].reverse()){
    if(c.eliminated)continue;
-   const [px,py]=path2D[floor(mod(c.d,L)/6)];
+   const [px,py]=path2D[floor(position(c.d)/6)];
    dot2(px,py,(c.id?4:6)/size,'#0a1021');
    dot2(px,py,(c.id?2.9:4.5)/size,c.id?colors[modelOf(c)][2]:acid);
  }
@@ -4524,7 +4628,7 @@ function telemetry(){
    text(rank,m,top,mini?43:68,acid,'left',950,true);
    text('/ '+(elimination?elimination.active.size:6),m+(mini?32:48),top+5,mini?16:24,white,'left',800,true);
    const lx=m+(mini?76:120),lap=min(LAPS,1+floor(hero.d/L));
-   text(elimination?'存活 '+elimination.active.size+' · 淘汰轮':cup?'第 '+(cup.rounds.length+1)+'/'+cup.size+' 站':'LAP',lx,top-9,12,dim,'left',800,true);
+   text(course.open?'单程 · 剩余 '+(max(0,L-hero.d)/1000).toFixed(1)+' km':elimination?'存活 '+elimination.active.size+' · 淘汰轮':cup?'第 '+(cup.rounds.length+1)+'/'+cup.size+' 站':'LAP',lx,top-9,12,dim,'left',800,true);
    text((elimination?min(5,elimination.round):lap)+' / '+LAPS+(cup?' 圈':''),lx,top+11,mini?19:25,white,'left',900,true);
  }
  const leftTime=narrow||sideHud,tx=leftTime?m:W*.5,ty=leftTime?72+offset:top-6;
@@ -5145,7 +5249,9 @@ function home(){
  $('panel').close();release();
  dailyRun=null;
  $('dailyStatus').hidden=true;
- if(cup){
+ if(descentReturn){
+   const saved=descentReturn;descentReturn=null;loadCourse(saved.index,saved.generated);
+ }else if(cup){
    cup=null;
    if(returnGenerated||courseIndex!==returnCourse)loadCourse(returnCourse,returnGenerated);else readRecord(trialRuleFor(dailyRun));
    returnGenerated=null;
@@ -5155,7 +5261,7 @@ function home(){
 }
 // 锦标赛只保存各站的最终顺序，积分和同分顺序每次重算。两种赛制独立续赛。
 const cupPoints=[10,7,5,3,2,1],seasons=new Map(),temporary=new Set();
-let boardSize=3,returnCourse=0,returnGenerated=null,prizeView=null;
+let boardSize=3,returnCourse=0,returnGenerated=null,descentReturn=null,prizeView=null;
 const cupKey=size=>'nightshift-cup-v1-'+size;
 const stageIndex=(series,n)=>mod(series.start+n*(series.size===3?2:1),courses.length);
 const completeCup=series=>series.rounds.length===series.size;
@@ -5297,7 +5403,7 @@ function pause(){
  if(phase!=='race'&&phase!=='count')return;
  previous=phase;phase='paused';release();synth.update(0,false,0,false);
  $('advance').hidden=true;
- $('caption').textContent=course.name+' · '+weatherName(weather.id)+' · '+(elimination?'末位淘汰赛':dailyRun?'每日挑战':trial?'单圈计时 · '+(activeTrialRule===TRIAL_RULE_V1?'经典规则':'新规则'):levels[raceLevel()]+' · '+raceLabel());$('result').textContent='比赛已暂停';
+ $('caption').textContent=course.name+' · '+weatherName(weather.id)+' · '+(course.open?'单程穿越':elimination?'末位淘汰赛':dailyRun?'每日挑战':trial?'单圈计时 · '+(activeTrialRule===TRIAL_RULE_V1?'经典规则':'新规则'):levels[raceLevel()]+' · '+raceLabel());$('result').textContent='比赛已暂停';
  $('resume').hidden=false;$('again').className='secondary';$('again').textContent=trial?'重新计时':'重新比赛';
  showStats([trial?['计时最佳',trialBest?fmt(trialBest.time):'首次计时']:['当前排名',rank+' / '+(elimination?elimination.active.size:6)],['已行驶',(hero.d/1000).toFixed(2)+' km'],['比赛用时',fmt(elapsed)]]);
  controls();$('panel').showModal();
@@ -5361,6 +5467,13 @@ function eliminationResult(){
  $('again').textContent='再试一次';$('again').className='primary';$('advance').hidden=true;
  showStats([['本局用时',fmt(result.time)],['已行驶',(result.distance/1000).toFixed(2)+' km'],['说明','本局不计生涯奖励']]);
 }
+function descentResult(){
+ descentSession.result={won:rank===1,position:rank,time:hero.finish,distance:L};
+ $('caption').textContent=course.name+' · 单程穿越';
+ $('result').textContent='完成 · 第 '+rank+' 名';
+ $('again').textContent='再试一次';$('again').className='primary';$('advance').hidden=true;
+ showStats([['本局用时',fmt(hero.finish)],['行驶距离',(L/1000).toFixed(2)+' km'],['说明','本局不计生涯奖励']]);
+}
 function rewardLine(){
  const line=document.createElement('span');
  line.className='prizeLine';line.textContent=drive.payout;
@@ -5371,6 +5484,7 @@ function finish(){
  phase='finish';release();synth.update(0,false,0,false);
  $('resume').hidden=true;
  if(elimination){eliminationResult();announce($('result').textContent);controls();$('panel').showModal();return}
+ if(course.open){descentResult();announce($('result').textContent);controls();if(reduced.matches)$('panel').showModal();else{finishProgress=0;$('skipFinish').hidden=false}return}
  if(course.code)rememberRoute(course.code);
  const newRecord=!cup&&(trial?trialBest&&hero.finish<trialBest.time:pb&&hero.finish<pb);
  if(cup)scoreRound();else if(trial)timeTrialResult();else raceResult();
@@ -5411,14 +5525,25 @@ $('advance').onclick=()=>{
  loadCourse(courseIndex+1);start();
 };
 $('start').onclick=()=>start();$('trial').onclick=()=>start(true);
-$('moreModes').onclick=()=>{if(phase==='home')$('modes').showModal()};
+let forestPreviewReady=false;
+$('moreModes').onclick=()=>{
+ if(phase!=='home')return;
+ if(!forestPreviewReady){
+   const points=makeOpenTrack(forestCourse.knots),outline=mapRoute(points,true),end=outline[outline.length-1];
+   drawRoute($('forestPreview'),$('forestOrigin'),outline,true);
+   $('forestFinish').setAttribute('cx',end[0]*100);$('forestFinish').setAttribute('cy',end[1]*100);
+   $('descentDetails').textContent='雾岭森林 · '+((points.length-1)/1000).toFixed(2)+' km · 约 1 分钟';forestPreviewReady=true;
+ }
+ $('modes').showModal();
+};
 $('modesClose').onclick=()=>$('modes').close();
 $('eliminationStart').onclick=()=>{if(phase!=='home')return;$('modes').close();loadCourse(0);start(false,null,TRIAL_RULE_V1,'elimination')};
+$('descentStart').onclick=()=>{if(phase!=='home')return;descentReturn={index:courseIndex,generated:course.code?course:null};$('modes').close();loadCourse(0,forestCourse);start(false,null,TRIAL_RULE_V1,'descent')};
 $('legacyTrial').onclick=()=>{if(phase==='home')start(true,null,TRIAL_RULE_V1)};
 $('again').onclick=()=>{
  // 暂停重开仍是同一次未提交的挑战。完成后回榜，下一次开赛需重新领取凭证。
  if(phase==='finish'&&dailyRun){home();$('dailyButton').click();return}
- start(trial,dailyRun,activeTrialRule,elimination?'elimination':'race');
+ start(trial,dailyRun,activeTrialRule,course.open?'descent':elimination?'elimination':'race');
 };
 $('resume').onclick=resume;
 $('exit').onclick=home;$('view').onclick=changeView;
