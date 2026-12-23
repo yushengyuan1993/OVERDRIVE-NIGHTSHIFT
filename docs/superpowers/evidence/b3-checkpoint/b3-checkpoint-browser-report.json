@@ -1,0 +1,1610 @@
+{
+  "meta": {
+    "at": "2026-12-23T03:29:31.334Z",
+    "node": "v22.23.4",
+    "chrome": "Google Chrome 159.0.8154.113",
+    "htmlSha256": "afa3f25c248dfc17fe9edf6ac9441640720b3baf0174dac9a5abe0f1cd609c54",
+    "mode": "离线 game.invalid + 内存桩模拟 SDK + 合成存档；桌面 Chrome 模拟视口，非实体手机；未验证微信内置浏览器",
+    "environment": "竖屏402x776触控 / 横屏776x402触控 / PC1280x800PC × 登录/未登录；账号 10007 为合成账号",
+    "evidencePolicy": "真实入口/按钮/键盘=Playwright；触点=CDP Input.dispatchTouchEvent；注入探针=读取真实内部状态或布置插值边界；不布置连续驾驶位置；非实体手机实测；玩家主观体验未执行",
+    "noRealCloud": true,
+    "part": "all"
+  },
+  "summary": {
+    "total": 265,
+    "pass": 265,
+    "fail": 0
+  },
+  "results": [
+    {
+      "item": "竖屏402x776/未登录 合成账号与旧档就绪",
+      "ok": true,
+      "detail": "{\"loggedIn\":false,\"course\":\"port\",\"phase\":\"home\"}",
+      "evidence": "合成上下文"
+    },
+    {
+      "item": "竖屏402x776/未登录 首页更多赛制入口可达",
+      "ok": true,
+      "detail": "{\"x\":290.1875,\"y\":628.203125,\"w\":88.6875,\"h\":44}",
+      "evidence": "DOM 几何"
+    },
+    {
+      "item": "竖屏402x776/未登录 赛制面板标题单行、关闭按钮 44×44 不重叠",
+      "ok": true,
+      "detail": "{\"title\":{\"x\":43.0625,\"y\":60.90625,\"w\":92,\"h\":34.5},\"close\":{\"x\":314.921875,\"y\":56.15625,\"w\":44,\"h\":44},\"overlap\":false}",
+      "evidence": "DOM 几何"
+    },
+    {
+      "item": "竖屏402x776/未登录 续时入口含地图/预计时长/胜利条件/重试说明",
+      "ok": true,
+      "detail": "{\"start\":{\"found\":true,\"text\":\"开始续时挑战\",\"visible\":true,\"rect\":{\"x\":43.0625,\"y\":893.15625,\"w\":315.859375,\"h\":56},\"inViewport\":false,\"reachable\":true,\"hit\":false,\"font\":\"18px\",\"color\":\"rgb(255, 255, 255)\",\"scrollHeight\":54,\"clientHeight\":54,\"overflowY\":\"visible\",\"open\":false,\"hidden\":false,\"attrs\":{\"id\":\"checkpointStart\",\"class\":\"secondary\"}},\"modesText\":\"更多赛制× 末位淘汰赛 夜港高架 · 约 2–3 分钟每圈淘汰最后一位车手，坚持到最后获胜。出局后可以重试。 开始淘汰赛 雾岭下行 雾岭森林 · 4.63 km · 约 1 分钟从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。 开始雾岭下行 追击赛 夜港高架 · 约 20–35 秒对手领先 80 米出发，先到终点获胜；失败或平局后可以重试。 开始追击赛 检查点续时 夜港高架 · 约 25–35 秒初始 9 秒，每过一个检查点增加 7 秒，在时间耗尽前到达终点；失败后可以重试。 开始续时挑战\"}",
+      "evidence": "真实文本+DOM 几何"
+    },
+    {
+      "item": "竖屏402x776/未登录 面板可滚动且按钮可达、关闭按钮触控可点",
+      "ok": true,
+      "detail": "{\"dialog\":{\"scrollHeight\":949,\"clientHeight\":720,\"overflowY\":\"auto\"},\"start\":{\"x\":43.0625,\"y\":893.15625,\"w\":315.859375,\"h\":56},\"close\":{\"x\":314.921875,\"y\":56.15625,\"w\":44,\"h\":44}}",
+      "evidence": "DOM 几何"
+    },
+    {
+      "item": "竖屏402x776/未登录 真实入口开赛、单车 9 秒起步与三点各续 7 秒",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"mode\":\"checkpoint\",\"L\":2028,\"LAPS\":1,\"cars\":1,\"checkpoint\":{\"config\":{\"mode\":\"checkpoint\",\"course\":\"port\",\"rule\":\"ordinary-current\",\"participants\":[0],\"distance\":2028},\"points\":[507,1014,1521],\"remaining\":9,\"bonus\":7,\"next\":0,\"result\":null}}",
+      "evidence": "真实按钮/CDP触点+探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 倒计时结束后开跑、HUD 显示剩余时间与下一目标",
+      "ok": true,
+      "detail": "{\"phase\":\"race\",\"v\":12.425000000000013,\"remaining\":8.408333333333367,\"hud\":\"剩余 8.4 秒 | 检查点 1/3 · 504 m | 00:00.592 | 晴朗 | 超频  0% | 45 | KM/H | N₂O    65% | GO!\"}",
+      "evidence": "真实主循环+HUD文本"
+    },
+    {
+      "item": "竖屏402x776/未登录 入口验证不写本地存档且无云覆盖写入",
+      "ok": true,
+      "detail": "{\"rpc\":[]}",
+      "evidence": "存储快照+模拟SDK"
+    },
+    {
+      "item": "竖屏402x776/未登录 入口验证无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "竖屏402x776/未登录 连续真实按键驾驶到终点、实际用时有效且结算一次",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"elapsed\":25.5,\"result\":{\"reason\":\"finished\",\"won\":true,\"time\":25.492120515877527,\"distance\":2028},\"next\":3,\"remaining\":4.51,\"L\":2028,\"finishCalls\":1,\"monotonic\":true,\"noOffRoad\":true,\"badX\":[],\"hudOk\":true,\"badHud\":[],\"jumps\":[6.467,6.466,6.467],\"impacts\":0,\"samples\":48}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "竖屏402x776/未登录 三个检查点各续 7 秒且赛道标记可见不遮挡 HUD",
+      "ok": true,
+      "detail": "{\"jumps\":[6.467,6.466,6.467],\"gateHits\":11,\"gateSamples\":[{\"next\":0,\"d\":443.3,\"center\":[277.4,312.8],\"overlapsHud\":false},{\"next\":0,\"d\":454.1,\"center\":[217.3,321.4],\"overlapsHud\":false},{\"next\":0,\"d\":464.6,\"center\":[179.4,320.1],\"overlapsHud\":false}]}",
+      "evidence": "真实主循环+HUD文本+投影探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 结算独立、不写普通纪录/生涯/杯赛/每日且结算只执行一次",
+      "ok": true,
+      "detail": "{\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"stats\":[\"本局用时00:25.492\",\"已行驶2.03 km\",\"说明本局不计生涯奖励\"],\"result\":{\"reason\":\"finished\",\"won\":true,\"time\":25.492120515877527,\"distance\":2028}}",
+      "evidence": "奖励探针+存储快照+模拟SDK"
+    },
+    {
+      "item": "竖屏402x776/未登录 不操作连续驾驶自然超时、显示实际距离与下一目标且未伪装冲线",
+      "ok": true,
+      "detail": "{\"result\":{\"reason\":\"timeout\",\"won\":false,\"time\":9,\"distance\":492.7520161263676,\"nextTarget\":507},\"heroFinish\":0,\"heroD\":492.8,\"next\":0,\"L\":2028,\"stats\":[\"本局用时00:09.000\",\"已行驶0.49 km\",\"下一目标检查点 · 15 m\",\"说明本局不计生涯奖励\"],\"finishCalls\":2}",
+      "evidence": "真实键盘(无输入)+产品主循环"
+    },
+    {
+      "item": "竖屏402x776/未登录 连续驾驶无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "竖屏402x776/未登录 [探针] 过点恰好超时优先过点并续时",
+      "ok": true,
+      "detail": "{\"kind\":\"exactCheckpoint\",\"pure\":{\"next\":1,\"remaining\":6.5,\"result\":null},\"repeatNext\":1,\"repeatRemaining\":6.5}",
+      "evidence": "插值核心"
+    },
+    {
+      "item": "竖屏402x776/未登录 [探针] 稍早超时按插值距离与下一目标结算、不领取检查点",
+      "ok": true,
+      "detail": "{\"kind\":\"timeoutBeforeCheckpoint\",\"pure\":{\"next\":0,\"remaining\":0,\"result\":{\"reason\":\"timeout\",\"won\":false,\"time\":0.49,\"distance\":24.9,\"nextTarget\":25}},\"repeatNext\":0,\"repeatRemaining\":0}",
+      "evidence": "插值核心"
+    },
+    {
+      "item": "竖屏402x776/未登录 [探针] 同一步跨多个检查点按顺序领取且重复推进不重复加时",
+      "ok": true,
+      "detail": "{\"kind\":\"multiSameStep\",\"pure\":{\"next\":2,\"remaining\":15.000000000000002,\"result\":null},\"repeatNext\":2,\"repeatRemaining\":14.000000000000002}",
+      "evidence": "插值核心"
+    },
+    {
+      "item": "竖屏402x776/未登录 [探针] 到终点恰好超时优先完赛",
+      "ok": true,
+      "detail": "{\"kind\":\"exactFinish\",\"pure\":{\"next\":3,\"remaining\":0,\"result\":{\"reason\":\"finished\",\"won\":true,\"time\":10.5,\"distance\":100}}}",
+      "evidence": "插值核心"
+    },
+    {
+      "item": "竖屏402x776/未登录 [探针] 终点前稍早超时不冲线且下一目标为终点",
+      "ok": true,
+      "detail": "{\"kind\":\"timeoutBeforeFinish\",\"pure\":{\"next\":3,\"remaining\":0,\"result\":{\"reason\":\"timeout\",\"won\":false,\"time\":10.49,\"distance\":99.8,\"nextTarget\":100}}}",
+      "evidence": "插值核心"
+    },
+    {
+      "item": "竖屏402x776/未登录 [探针] 真实物理同刻过点优先续时并弹出检查点提示",
+      "ok": true,
+      "detail": "{\"event\":0.0025008431970450686,\"result\":null,\"next\":1,\"remaining\":6.9858341775303785,\"msg\":\"检查点  +7 秒\"}",
+      "evidence": "真实 simulate()+update()"
+    },
+    {
+      "item": "竖屏402x776/未登录 [探针] 真实物理稍早超时按实际距离结算且不伪装冲线",
+      "ok": true,
+      "detail": "{\"event\":0.0025008431970450686,\"result\":{\"reason\":\"timeout\",\"won\":false,\"time\":0.0024908431970450686,\"distance\":506.99920026973206,\"nextTarget\":507},\"next\":0,\"resultText\":\"时间耗尽\",\"stats\":[\"本局用时00:00.002\",\"已行驶0.51 km\",\"下一目标检查点 · 1 m\",\"说明本局不计生涯奖励\"],\"finishCalls\":1}",
+      "evidence": "真实 simulate()+update()"
+    },
+    {
+      "item": "竖屏402x776/未登录 [探针] 先超时、同一步稍后跨终点不记录圈数或播放过线音效",
+      "ok": true,
+      "detail": "{\"result\":{\"reason\":\"timeout\",\"won\":false,\"time\":0.0001,\"distance\":2027.9079974662516,\"nextTarget\":2028},\"snap\":{\"lapTimes\":[],\"events\":[],\"heroFinish\":0,\"heroD\":2028.5664555209516,\"heroV\":79.97466666666666},\"finishCalls\":1,\"stats\":[\"本局用时00:00.000\",\"已行驶2.03 km\",\"下一目标终点 · 1 m\",\"说明本局不计生涯奖励\"]}",
+      "evidence": "真实 simulate()+update()"
+    },
+    {
+      "item": "竖屏402x776/未登录 [探针补测] 追击赛对手先到、玩家同一步稍后跨线不伪造玩家过线",
+      "ok": true,
+      "detail": "{\"snap\":{\"heroD\":2028.3677277952665,\"heroFinish\":0,\"lapTimes\":[],\"events\":[],\"result\":{\"reason\":\"lost\",\"won\":false,\"time\":0.0012495235725794472,\"distance\":2027.8001209944302}},\"L\":2028,\"finishCalls\":1,\"resultText\":\"未追上对手\"}",
+      "evidence": "真实 simulate()+update()"
+    },
+    {
+      "item": "竖屏402x776/未登录 结算只执行一次且边界验证不写存档/无奖励调用",
+      "ok": true,
+      "detail": "{\"once\":{\"before\":1,\"after\":1,\"phase\":\"finish\"},\"phase\":\"finish\",\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0}}",
+      "evidence": "探针计数+存储快照"
+    },
+    {
+      "item": "竖屏402x776/未登录 边界验证无云覆盖写入且无页面脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[],\"errs\":[]}",
+      "evidence": "模拟SDK+控制台"
+    },
+    {
+      "item": "竖屏402x776/未登录 返回赛前地图可恢复原地图与天气",
+      "ok": true,
+      "detail": "{\"before\":\"bay\",\"climate\":\"clear\",\"checkpointCourse\":\"port\"}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 暂停不扣赛时且面板显示检查点续时与剩余时间",
+      "ok": true,
+      "detail": "{\"phase\":\"paused\",\"elapsed\":0.591666666666667,\"remaining\":8.408333333333367,\"later\":{\"elapsed\":0.591666666666667,\"remaining\":8.408333333333367},\"caption\":\"夜港高架 · 晴朗 · 检查点续时\",\"stats\":[\"剩余时间8.4 秒\",\"已行驶0.00 km\",\"比赛用时00:00.592\"]}",
+      "evidence": "真实按钮+主循环"
+    },
+    {
+      "item": "竖屏402x776/未登录 继续后赛时恢复消耗",
+      "ok": true,
+      "detail": "{\"from\":8.408333333333367,\"to\":7.908333333333386}",
+      "evidence": "真实按钮+主循环"
+    },
+    {
+      "item": "竖屏402x776/未登录 切后台释放输入并冻结赛时",
+      "ok": true,
+      "detail": "{\"heldBefore\":[\"right\"],\"background\":{\"keys\":[],\"held\":[],\"down\":[],\"steering\":[],\"remaining\":7.908333333333386},\"later\":7.908333333333386}",
+      "evidence": "真实按键+可见性事件+探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 重开保留续时模式、9 秒与检查点复位、结果清空",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"mode\":\"checkpoint\",\"checkpoint\":{\"config\":{\"mode\":\"checkpoint\",\"course\":\"port\",\"rule\":\"ordinary-current\",\"participants\":[0],\"distance\":2028},\"points\":[507,1014,1521],\"remaining\":9,\"bonus\":7,\"next\":0,\"result\":null},\"finishCalls\":0}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 返回恢复赛前地图、天气与模式",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"bay\",\"climate\":\"clear\"},\"returned\":{\"phase\":\"home\",\"course\":\"bay\",\"climate\":\"clear\",\"mode\":\"race\"}}",
+      "evidence": "真实按钮+存储快照"
+    },
+    {
+      "item": "竖屏402x776/未登录 减少动态效果时跳过动画直接弹结算面板",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"skipHidden\":true,\"panelOpen\":true,\"finishCalls\":1,\"result\":{\"reason\":\"finished\",\"won\":true,\"time\":0.001250396023642734,\"distance\":2028}}",
+      "evidence": "真实主循环+探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 流程与结算无云覆盖写入、无奖励调用、无页面脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[],\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"errs\":[]}",
+      "evidence": "模拟SDK+探针+控制台"
+    },
+    {
+      "item": "竖屏402x776/未登录 旧三站/六站顺序与 R1 长度上限不变",
+      "ok": true,
+      "detail": "{\"three\":[5,1,3],\"six\":[5,0,1,2,3,4],\"r1\":false}",
+      "evidence": "探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 B1 末位淘汰赛入口与六车发车",
+      "ok": true,
+      "detail": "{\"mode\":\"elimination\",\"cars\":6}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 B1 五轮淘汰计数 6→5→4→3→2→1",
+      "ok": true,
+      "detail": "{\"counts\":[6,5,4,3,2,1],\"result\":{\"position\":1,\"reason\":\"win\",\"won\":true,\"time\":0.035202226936094434,\"distance\":10140},\"phase\":\"finish\"}",
+      "evidence": "探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 B2 雾岭下行入口与开放路线仍有效",
+      "ok": true,
+      "detail": "{\"mode\":\"descent\",\"cars\":6,\"L\":4629,\"LAPS\":1,\"session\":{\"mode\":\"descent\",\"course\":\"mist-descent\",\"rule\":\"ordinary-current\",\"participants\":[0,1,2,3,4,5],\"distance\":4629,\"result\":null}}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 B3 追击赛入口与双车 80 m 发车仍有效",
+      "ok": true,
+      "detail": "{\"mode\":\"pursuit\",\"cars\":2,\"carD\":[0,80],\"L\":2028,\"LAPS\":1,\"config\":{\"mode\":\"pursuit\",\"course\":\"port\",\"rule\":\"ordinary-current\",\"participants\":[0,1],\"distance\":2028}}",
+      "evidence": "真实触点/按钮+探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 普通竞速仍为旧六图多圈",
+      "ok": true,
+      "detail": "{\"mode\":\"race\",\"laps\":6,\"course\":\"port\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 首页单圈计时仍为 v2",
+      "ok": true,
+      "detail": "{\"trial\":true,\"preferred\":2}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 更多工具经典计时仍为 v1",
+      "ok": true,
+      "detail": "{\"trial\":true,\"preferred\":1}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 每日挑战仍固定 v1 且回调完整",
+      "ok": true,
+      "detail": "{\"daily\":{\"rule\":1,\"key\":\"nightshift-trial-v1-random-R1-0000001\",\"daily\":true},\"timeMs\":31485,\"samples\":755}",
+      "evidence": "真实按钮+回调探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 未完成锦标赛与旧档读取正常",
+      "ok": true,
+      "detail": "{\"series\":{\"open\":true,\"title\":\"第 1 站完成 · 总排名第 1 名\",\"info\":\"专业 · 夜港高架 · 第 1 名 · 2100:00.000\",\"race\":\"下一站 · 极光冰原\",\"boardSize\":3,\"savedRounds\":1,\"nextIndex\":2},\"cupBefore\":true}",
+      "evidence": "真实按钮+本地存储"
+    },
+    {
+      "item": "竖屏402x776/未登录 收藏与旧成就/生涯数据保留",
+      "ok": true,
+      "detail": "{\"favorites\":\"[\\\"port\\\",\\\"ice\\\"]\",\"careerRaces\":40}",
+      "evidence": "真实按钮+本地存储"
+    },
+    {
+      "item": "竖屏402x776/未登录 回归无云覆盖写入且无脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[\"current_challenge\",\"my_rank\",\"claim_entry\",\"submit_result\"],\"errs\":[]}",
+      "evidence": "模拟SDK+控制台"
+    },
+    {
+      "item": "竖屏402x776/登录 合成账号与旧档就绪",
+      "ok": true,
+      "detail": "{\"loggedIn\":true,\"no\":10007,\"course\":\"port\",\"phase\":\"home\"}",
+      "evidence": "合成上下文"
+    },
+    {
+      "item": "竖屏402x776/登录 首页更多赛制入口可达",
+      "ok": true,
+      "detail": "{\"x\":290.1875,\"y\":628.203125,\"w\":88.6875,\"h\":44}",
+      "evidence": "DOM 几何"
+    },
+    {
+      "item": "竖屏402x776/登录 赛制面板标题单行、关闭按钮 44×44 不重叠",
+      "ok": true,
+      "detail": "{\"title\":{\"x\":43.0625,\"y\":60.90625,\"w\":92,\"h\":34.5},\"close\":{\"x\":314.921875,\"y\":56.15625,\"w\":44,\"h\":44},\"overlap\":false}",
+      "evidence": "DOM 几何"
+    },
+    {
+      "item": "竖屏402x776/登录 续时入口含地图/预计时长/胜利条件/重试说明",
+      "ok": true,
+      "detail": "{\"start\":{\"found\":true,\"text\":\"开始续时挑战\",\"visible\":true,\"rect\":{\"x\":43.0625,\"y\":893.15625,\"w\":315.859375,\"h\":56},\"inViewport\":false,\"reachable\":true,\"hit\":false,\"font\":\"18px\",\"color\":\"rgb(255, 255, 255)\",\"scrollHeight\":54,\"clientHeight\":54,\"overflowY\":\"visible\",\"open\":false,\"hidden\":false,\"attrs\":{\"id\":\"checkpointStart\",\"class\":\"secondary\"}},\"modesText\":\"更多赛制× 末位淘汰赛 夜港高架 · 约 2–3 分钟每圈淘汰最后一位车手，坚持到最后获胜。出局后可以重试。 开始淘汰赛 雾岭下行 雾岭森林 · 4.63 km · 约 1 分钟从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。 开始雾岭下行 追击赛 夜港高架 · 约 20–35 秒对手领先 80 米出发，先到终点获胜；失败或平局后可以重试。 开始追击赛 检查点续时 夜港高架 · 约 25–35 秒初始 9 秒，每过一个检查点增加 7 秒，在时间耗尽前到达终点；失败后可以重试。 开始续时挑战\"}",
+      "evidence": "真实文本+DOM 几何"
+    },
+    {
+      "item": "竖屏402x776/登录 面板可滚动且按钮可达、关闭按钮触控可点",
+      "ok": true,
+      "detail": "{\"dialog\":{\"scrollHeight\":949,\"clientHeight\":720,\"overflowY\":\"auto\"},\"start\":{\"x\":43.0625,\"y\":893.15625,\"w\":315.859375,\"h\":56},\"close\":{\"x\":314.921875,\"y\":56.15625,\"w\":44,\"h\":44}}",
+      "evidence": "DOM 几何"
+    },
+    {
+      "item": "竖屏402x776/登录 真实入口开赛、单车 9 秒起步与三点各续 7 秒",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"mode\":\"checkpoint\",\"L\":2028,\"LAPS\":1,\"cars\":1,\"checkpoint\":{\"config\":{\"mode\":\"checkpoint\",\"course\":\"port\",\"rule\":\"ordinary-current\",\"participants\":[0],\"distance\":2028},\"points\":[507,1014,1521],\"remaining\":9,\"bonus\":7,\"next\":0,\"result\":null}}",
+      "evidence": "真实按钮/CDP触点+探针"
+    },
+    {
+      "item": "竖屏402x776/登录 倒计时结束后开跑、HUD 显示剩余时间与下一目标",
+      "ok": true,
+      "detail": "{\"phase\":\"race\",\"v\":12.425000000000013,\"remaining\":8.408333333333367,\"hud\":\"剩余 8.4 秒 | 检查点 1/3 · 504 m | 00:00.592 | 晴朗 | 超频  0% | 45 | KM/H | N₂O    65% | GO!\"}",
+      "evidence": "真实主循环+HUD文本"
+    },
+    {
+      "item": "竖屏402x776/登录 入口验证不写本地存档且无云覆盖写入",
+      "ok": true,
+      "detail": "{\"rpc\":[\"resolve_session\"]}",
+      "evidence": "存储快照+模拟SDK"
+    },
+    {
+      "item": "竖屏402x776/登录 入口验证无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "竖屏402x776/登录 连续真实按键驾驶到终点、实际用时有效且结算一次",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"elapsed\":25.5,\"result\":{\"reason\":\"finished\",\"won\":true,\"time\":25.492120515877527,\"distance\":2028},\"next\":3,\"remaining\":4.51,\"L\":2028,\"finishCalls\":1,\"monotonic\":true,\"noOffRoad\":true,\"badX\":[],\"hudOk\":true,\"badHud\":[],\"jumps\":[6.467,6.466,6.467],\"impacts\":0,\"samples\":48}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "竖屏402x776/登录 三个检查点各续 7 秒且赛道标记可见不遮挡 HUD",
+      "ok": true,
+      "detail": "{\"jumps\":[6.467,6.466,6.467],\"gateHits\":11,\"gateSamples\":[{\"next\":0,\"d\":443.3,\"center\":[277.4,312.8],\"overlapsHud\":false},{\"next\":0,\"d\":454.1,\"center\":[217.3,321.4],\"overlapsHud\":false},{\"next\":0,\"d\":464.6,\"center\":[179.4,320.1],\"overlapsHud\":false}]}",
+      "evidence": "真实主循环+HUD文本+投影探针"
+    },
+    {
+      "item": "竖屏402x776/登录 结算独立、不写普通纪录/生涯/杯赛/每日且结算只执行一次",
+      "ok": true,
+      "detail": "{\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"stats\":[\"本局用时00:25.492\",\"已行驶2.03 km\",\"说明本局不计生涯奖励\"],\"result\":{\"reason\":\"finished\",\"won\":true,\"time\":25.492120515877527,\"distance\":2028}}",
+      "evidence": "奖励探针+存储快照+模拟SDK"
+    },
+    {
+      "item": "竖屏402x776/登录 连续驾驶无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "竖屏402x776/登录 [探针] 过点恰好超时优先过点并续时",
+      "ok": true,
+      "detail": "{\"kind\":\"exactCheckpoint\",\"pure\":{\"next\":1,\"remaining\":6.5,\"result\":null},\"repeatNext\":1,\"repeatRemaining\":6.5}",
+      "evidence": "插值核心"
+    },
+    {
+      "item": "竖屏402x776/登录 [探针] 稍早超时按插值距离与下一目标结算、不领取检查点",
+      "ok": true,
+      "detail": "{\"kind\":\"timeoutBeforeCheckpoint\",\"pure\":{\"next\":0,\"remaining\":0,\"result\":{\"reason\":\"timeout\",\"won\":false,\"time\":0.49,\"distance\":24.9,\"nextTarget\":25}},\"repeatNext\":0,\"repeatRemaining\":0}",
+      "evidence": "插值核心"
+    },
+    {
+      "item": "竖屏402x776/登录 [探针] 同一步跨多个检查点按顺序领取且重复推进不重复加时",
+      "ok": true,
+      "detail": "{\"kind\":\"multiSameStep\",\"pure\":{\"next\":2,\"remaining\":15.000000000000002,\"result\":null},\"repeatNext\":2,\"repeatRemaining\":14.000000000000002}",
+      "evidence": "插值核心"
+    },
+    {
+      "item": "竖屏402x776/登录 [探针] 到终点恰好超时优先完赛",
+      "ok": true,
+      "detail": "{\"kind\":\"exactFinish\",\"pure\":{\"next\":3,\"remaining\":0,\"result\":{\"reason\":\"finished\",\"won\":true,\"time\":10.5,\"distance\":100}}}",
+      "evidence": "插值核心"
+    },
+    {
+      "item": "竖屏402x776/登录 [探针] 终点前稍早超时不冲线且下一目标为终点",
+      "ok": true,
+      "detail": "{\"kind\":\"timeoutBeforeFinish\",\"pure\":{\"next\":3,\"remaining\":0,\"result\":{\"reason\":\"timeout\",\"won\":false,\"time\":10.49,\"distance\":99.8,\"nextTarget\":100}}}",
+      "evidence": "插值核心"
+    },
+    {
+      "item": "竖屏402x776/登录 [探针] 真实物理同刻过点优先续时并弹出检查点提示",
+      "ok": true,
+      "detail": "{\"event\":0.0025008431970450686,\"result\":null,\"next\":1,\"remaining\":6.9858341775303785,\"msg\":\"检查点  +7 秒\"}",
+      "evidence": "真实 simulate()+update()"
+    },
+    {
+      "item": "竖屏402x776/登录 [探针] 真实物理稍早超时按实际距离结算且不伪装冲线",
+      "ok": true,
+      "detail": "{\"event\":0.0025008431970450686,\"result\":{\"reason\":\"timeout\",\"won\":false,\"time\":0.0024908431970450686,\"distance\":506.99920026973206,\"nextTarget\":507},\"next\":0,\"resultText\":\"时间耗尽\",\"stats\":[\"本局用时00:00.002\",\"已行驶0.51 km\",\"下一目标检查点 · 1 m\",\"说明本局不计生涯奖励\"],\"finishCalls\":1}",
+      "evidence": "真实 simulate()+update()"
+    },
+    {
+      "item": "竖屏402x776/登录 [探针] 先超时、同一步稍后跨终点不记录圈数或播放过线音效",
+      "ok": true,
+      "detail": "{\"result\":{\"reason\":\"timeout\",\"won\":false,\"time\":0.0001,\"distance\":2027.9079974662516,\"nextTarget\":2028},\"snap\":{\"lapTimes\":[],\"events\":[],\"heroFinish\":0,\"heroD\":2028.5664555209516,\"heroV\":79.97466666666666},\"finishCalls\":1,\"stats\":[\"本局用时00:00.000\",\"已行驶2.03 km\",\"下一目标终点 · 1 m\",\"说明本局不计生涯奖励\"]}",
+      "evidence": "真实 simulate()+update()"
+    },
+    {
+      "item": "竖屏402x776/登录 [探针补测] 追击赛对手先到、玩家同一步稍后跨线不伪造玩家过线",
+      "ok": true,
+      "detail": "{\"snap\":{\"heroD\":2028.3677277952665,\"heroFinish\":0,\"lapTimes\":[],\"events\":[],\"result\":{\"reason\":\"lost\",\"won\":false,\"time\":0.0012495235725794472,\"distance\":2027.8001209944302}},\"L\":2028,\"finishCalls\":1,\"resultText\":\"未追上对手\"}",
+      "evidence": "真实 simulate()+update()"
+    },
+    {
+      "item": "竖屏402x776/登录 结算只执行一次且边界验证不写存档/无奖励调用",
+      "ok": true,
+      "detail": "{\"once\":{\"before\":1,\"after\":1,\"phase\":\"finish\"},\"phase\":\"finish\",\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0}}",
+      "evidence": "探针计数+存储快照"
+    },
+    {
+      "item": "竖屏402x776/登录 边界验证无云覆盖写入且无页面脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[\"resolve_session\"],\"errs\":[]}",
+      "evidence": "模拟SDK+控制台"
+    },
+    {
+      "item": "竖屏402x776/登录 返回赛前地图可恢复原地图与天气",
+      "ok": true,
+      "detail": "{\"before\":\"bay\",\"climate\":\"clear\",\"checkpointCourse\":\"port\"}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "竖屏402x776/登录 暂停不扣赛时且面板显示检查点续时与剩余时间",
+      "ok": true,
+      "detail": "{\"phase\":\"paused\",\"elapsed\":0.591666666666667,\"remaining\":8.408333333333367,\"later\":{\"elapsed\":0.591666666666667,\"remaining\":8.408333333333367},\"caption\":\"夜港高架 · 晴朗 · 检查点续时\",\"stats\":[\"剩余时间8.4 秒\",\"已行驶0.00 km\",\"比赛用时00:00.592\"]}",
+      "evidence": "真实按钮+主循环"
+    },
+    {
+      "item": "竖屏402x776/登录 继续后赛时恢复消耗",
+      "ok": true,
+      "detail": "{\"from\":8.408333333333367,\"to\":7.908333333333386}",
+      "evidence": "真实按钮+主循环"
+    },
+    {
+      "item": "竖屏402x776/登录 切后台释放输入并冻结赛时",
+      "ok": true,
+      "detail": "{\"heldBefore\":[\"right\"],\"background\":{\"keys\":[],\"held\":[],\"down\":[],\"steering\":[],\"remaining\":7.908333333333386},\"later\":7.908333333333386}",
+      "evidence": "真实按键+可见性事件+探针"
+    },
+    {
+      "item": "竖屏402x776/登录 重开保留续时模式、9 秒与检查点复位、结果清空",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"mode\":\"checkpoint\",\"checkpoint\":{\"config\":{\"mode\":\"checkpoint\",\"course\":\"port\",\"rule\":\"ordinary-current\",\"participants\":[0],\"distance\":2028},\"points\":[507,1014,1521],\"remaining\":9,\"bonus\":7,\"next\":0,\"result\":null},\"finishCalls\":0}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "竖屏402x776/登录 返回恢复赛前地图、天气与模式",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"bay\",\"climate\":\"clear\"},\"returned\":{\"phase\":\"home\",\"course\":\"bay\",\"climate\":\"clear\",\"mode\":\"race\"}}",
+      "evidence": "真实按钮+存储快照"
+    },
+    {
+      "item": "竖屏402x776/登录 减少动态效果时跳过动画直接弹结算面板",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"skipHidden\":true,\"panelOpen\":true,\"finishCalls\":1,\"result\":{\"reason\":\"finished\",\"won\":true,\"time\":0.001250396023642734,\"distance\":2028}}",
+      "evidence": "真实主循环+探针"
+    },
+    {
+      "item": "竖屏402x776/登录 流程与结算无云覆盖写入、无奖励调用、无页面脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[\"resolve_session\"],\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"errs\":[]}",
+      "evidence": "模拟SDK+探针+控制台"
+    },
+    {
+      "item": "竖屏402x776/登录 旧三站/六站顺序与 R1 长度上限不变",
+      "ok": true,
+      "detail": "{\"three\":[5,1,3],\"six\":[5,0,1,2,3,4],\"r1\":false}",
+      "evidence": "探针"
+    },
+    {
+      "item": "竖屏402x776/登录 B1 末位淘汰赛入口与六车发车",
+      "ok": true,
+      "detail": "{\"mode\":\"elimination\",\"cars\":6}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 B1 五轮淘汰计数 6→5→4→3→2→1",
+      "ok": true,
+      "detail": "{\"counts\":[6,5,4,3,2,1],\"result\":{\"position\":1,\"reason\":\"win\",\"won\":true,\"time\":0.035202226936094434,\"distance\":10140},\"phase\":\"finish\"}",
+      "evidence": "探针"
+    },
+    {
+      "item": "竖屏402x776/登录 B2 雾岭下行入口与开放路线仍有效",
+      "ok": true,
+      "detail": "{\"mode\":\"descent\",\"cars\":6,\"L\":4629,\"LAPS\":1,\"session\":{\"mode\":\"descent\",\"course\":\"mist-descent\",\"rule\":\"ordinary-current\",\"participants\":[0,1,2,3,4,5],\"distance\":4629,\"result\":null}}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "竖屏402x776/登录 B3 追击赛入口与双车 80 m 发车仍有效",
+      "ok": true,
+      "detail": "{\"mode\":\"pursuit\",\"cars\":2,\"carD\":[0,80],\"L\":2028,\"LAPS\":1,\"config\":{\"mode\":\"pursuit\",\"course\":\"port\",\"rule\":\"ordinary-current\",\"participants\":[0,1],\"distance\":2028}}",
+      "evidence": "真实触点/按钮+探针"
+    },
+    {
+      "item": "竖屏402x776/登录 普通竞速仍为旧六图多圈",
+      "ok": true,
+      "detail": "{\"mode\":\"race\",\"laps\":6,\"course\":\"port\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 首页单圈计时仍为 v2",
+      "ok": true,
+      "detail": "{\"trial\":true,\"preferred\":2}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 更多工具经典计时仍为 v1",
+      "ok": true,
+      "detail": "{\"trial\":true,\"preferred\":1}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 每日挑战仍固定 v1 且回调完整",
+      "ok": true,
+      "detail": "{\"daily\":{\"rule\":1,\"key\":\"nightshift-trial-v1-random-R1-0000001\",\"daily\":true},\"timeMs\":31485,\"samples\":755}",
+      "evidence": "真实按钮+回调探针"
+    },
+    {
+      "item": "竖屏402x776/登录 未完成锦标赛与旧档读取正常",
+      "ok": true,
+      "detail": "{\"series\":{\"open\":true,\"title\":\"第 1 站完成 · 总排名第 1 名\",\"info\":\"专业 · 夜港高架 · 第 1 名 · 2100:00.000\",\"race\":\"下一站 · 极光冰原\",\"boardSize\":3,\"savedRounds\":1,\"nextIndex\":2},\"cupBefore\":true}",
+      "evidence": "真实按钮+本地存储"
+    },
+    {
+      "item": "竖屏402x776/登录 收藏与旧成就/生涯数据保留",
+      "ok": true,
+      "detail": "{\"favorites\":\"[\\\"port\\\",\\\"ice\\\"]\",\"careerRaces\":40}",
+      "evidence": "真实按钮+本地存储"
+    },
+    {
+      "item": "竖屏402x776/登录 回归无云覆盖写入且无脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[\"resolve_session\",\"current_challenge\",\"my_rank\",\"claim_entry\",\"submit_result\"],\"errs\":[]}",
+      "evidence": "模拟SDK+控制台"
+    },
+    {
+      "item": "横屏776x402/未登录 合成账号与旧档就绪",
+      "ok": true,
+      "detail": "{\"loggedIn\":false,\"course\":\"port\",\"phase\":\"home\"}",
+      "evidence": "合成上下文"
+    },
+    {
+      "item": "横屏776x402/未登录 首页更多赛制入口可达",
+      "ok": true,
+      "detail": "{\"x\":278.546875,\"y\":279.7109375,\"w\":79.25,\"h\":44}",
+      "evidence": "DOM 几何"
+    },
+    {
+      "item": "横屏776x402/未登录 赛制面板标题单行、关闭按钮 44×44 不重叠",
+      "ok": true,
+      "detail": "{\"title\":{\"x\":209.5,\"y\":52.3125,\"w\":68,\"h\":25.5},\"close\":{\"x\":522.5,\"y\":43.0625,\"w\":44,\"h\":44},\"overlap\":false}",
+      "evidence": "DOM 几何"
+    },
+    {
+      "item": "横屏776x402/未登录 续时入口含地图/预计时长/胜利条件/重试说明",
+      "ok": true,
+      "detail": "{\"start\":{\"found\":true,\"text\":\"开始续时挑战\",\"visible\":true,\"rect\":{\"x\":209.5,\"y\":880.0625,\"w\":357,\"h\":56},\"inViewport\":false,\"reachable\":true,\"hit\":false,\"font\":\"18px\",\"color\":\"rgb(255, 255, 255)\",\"scrollHeight\":54,\"clientHeight\":54,\"overflowY\":\"visible\",\"open\":false,\"hidden\":false,\"attrs\":{\"id\":\"checkpointStart\",\"class\":\"secondary\"}},\"modesText\":\"更多赛制× 末位淘汰赛 夜港高架 · 约 2–3 分钟每圈淘汰最后一位车手，坚持到最后获胜。出局后可以重试。 开始淘汰赛 雾岭下行 雾岭森林 · 4.63 km · 约 1 分钟从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。 开始雾岭下行 追击赛 夜港高架 · 约 20–35 秒对手领先 80 米出发，先到终点获胜；失败或平局后可以重试。 开始追击赛 检查点续时 夜港高架 · 约 25–35 秒初始 9 秒，每过一个检查点增加 7 秒，在时间耗尽前到达终点；失败后可以重试。 开始续时挑战\"}",
+      "evidence": "真实文本+DOM 几何"
+    },
+    {
+      "item": "横屏776x402/未登录 面板可滚动且按钮可达、关闭按钮触控可点",
+      "ok": true,
+      "detail": "{\"dialog\":{\"scrollHeight\":949,\"clientHeight\":372,\"overflowY\":\"auto\"},\"start\":{\"x\":209.5,\"y\":880.0625,\"w\":357,\"h\":56},\"close\":{\"x\":522.5,\"y\":43.0625,\"w\":44,\"h\":44}}",
+      "evidence": "DOM 几何"
+    },
+    {
+      "item": "横屏776x402/未登录 真实入口开赛、单车 9 秒起步与三点各续 7 秒",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"mode\":\"checkpoint\",\"L\":2028,\"LAPS\":1,\"cars\":1,\"checkpoint\":{\"config\":{\"mode\":\"checkpoint\",\"course\":\"port\",\"rule\":\"ordinary-current\",\"participants\":[0],\"distance\":2028},\"points\":[507,1014,1521],\"remaining\":9,\"bonus\":7,\"next\":0,\"result\":null}}",
+      "evidence": "真实按钮/CDP触点+探针"
+    },
+    {
+      "item": "横屏776x402/未登录 倒计时结束后开跑、HUD 显示剩余时间与下一目标",
+      "ok": true,
+      "detail": "{\"phase\":\"race\",\"v\":12.425000000000013,\"remaining\":8.408333333333367,\"hud\":\"剩余 8.4 秒 | 检查点 1/3 · 504 m | 00:00.592 | 晴朗 | 超频  0% | 45 | KM/H | GO!\"}",
+      "evidence": "真实主循环+HUD文本"
+    },
+    {
+      "item": "横屏776x402/未登录 入口验证不写本地存档且无云覆盖写入",
+      "ok": true,
+      "detail": "{\"rpc\":[]}",
+      "evidence": "存储快照+模拟SDK"
+    },
+    {
+      "item": "横屏776x402/未登录 入口验证无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "横屏776x402/未登录 连续真实按键驾驶到终点、实际用时有效且结算一次",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"elapsed\":25.5,\"result\":{\"reason\":\"finished\",\"won\":true,\"time\":25.492120515877527,\"distance\":2028},\"next\":3,\"remaining\":4.51,\"L\":2028,\"finishCalls\":1,\"monotonic\":true,\"noOffRoad\":true,\"badX\":[],\"hudOk\":true,\"badHud\":[],\"jumps\":[6.467,6.466,6.467],\"impacts\":0,\"samples\":48}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "横屏776x402/未登录 三个检查点各续 7 秒且赛道标记可见不遮挡 HUD",
+      "ok": true,
+      "detail": "{\"jumps\":[6.467,6.466,6.467],\"gateHits\":38,\"gateSamples\":[{\"next\":0,\"d\":348.6,\"center\":[695,138.5],\"overlapsHud\":false},{\"next\":0,\"d\":359.2,\"center\":[655.6,149.9],\"overlapsHud\":false},{\"next\":0,\"d\":369.8,\"center\":[626.9,156.1],\"overlapsHud\":false}]}",
+      "evidence": "真实主循环+HUD文本+投影探针"
+    },
+    {
+      "item": "横屏776x402/未登录 结算独立、不写普通纪录/生涯/杯赛/每日且结算只执行一次",
+      "ok": true,
+      "detail": "{\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"stats\":[\"本局用时00:25.492\",\"已行驶2.03 km\",\"说明本局不计生涯奖励\"],\"result\":{\"reason\":\"finished\",\"won\":true,\"time\":25.492120515877527,\"distance\":2028}}",
+      "evidence": "奖励探针+存储快照+模拟SDK"
+    },
+    {
+      "item": "横屏776x402/未登录 连续驾驶无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "横屏776x402/未登录 [探针] 过点恰好超时优先过点并续时",
+      "ok": true,
+      "detail": "{\"kind\":\"exactCheckpoint\",\"pure\":{\"next\":1,\"remaining\":6.5,\"result\":null},\"repeatNext\":1,\"repeatRemaining\":6.5}",
+      "evidence": "插值核心"
+    },
+    {
+      "item": "横屏776x402/未登录 [探针] 稍早超时按插值距离与下一目标结算、不领取检查点",
+      "ok": true,
+      "detail": "{\"kind\":\"timeoutBeforeCheckpoint\",\"pure\":{\"next\":0,\"remaining\":0,\"result\":{\"reason\":\"timeout\",\"won\":false,\"time\":0.49,\"distance\":24.9,\"nextTarget\":25}},\"repeatNext\":0,\"repeatRemaining\":0}",
+      "evidence": "插值核心"
+    },
+    {
+      "item": "横屏776x402/未登录 [探针] 同一步跨多个检查点按顺序领取且重复推进不重复加时",
+      "ok": true,
+      "detail": "{\"kind\":\"multiSameStep\",\"pure\":{\"next\":2,\"remaining\":15.000000000000002,\"result\":null},\"repeatNext\":2,\"repeatRemaining\":14.000000000000002}",
+      "evidence": "插值核心"
+    },
+    {
+      "item": "横屏776x402/未登录 [探针] 到终点恰好超时优先完赛",
+      "ok": true,
+      "detail": "{\"kind\":\"exactFinish\",\"pure\":{\"next\":3,\"remaining\":0,\"result\":{\"reason\":\"finished\",\"won\":true,\"time\":10.5,\"distance\":100}}}",
+      "evidence": "插值核心"
+    },
+    {
+      "item": "横屏776x402/未登录 [探针] 终点前稍早超时不冲线且下一目标为终点",
+      "ok": true,
+      "detail": "{\"kind\":\"timeoutBeforeFinish\",\"pure\":{\"next\":3,\"remaining\":0,\"result\":{\"reason\":\"timeout\",\"won\":false,\"time\":10.49,\"distance\":99.8,\"nextTarget\":100}}}",
+      "evidence": "插值核心"
+    },
+    {
+      "item": "横屏776x402/未登录 [探针] 真实物理同刻过点优先续时并弹出检查点提示",
+      "ok": true,
+      "detail": "{\"event\":0.0025008431970450686,\"result\":null,\"next\":1,\"remaining\":6.9858341775303785,\"msg\":\"检查点  +7 秒\"}",
+      "evidence": "真实 simulate()+update()"
+    },
+    {
+      "item": "横屏776x402/未登录 [探针] 真实物理稍早超时按实际距离结算且不伪装冲线",
+      "ok": true,
+      "detail": "{\"event\":0.0025008431970450686,\"result\":{\"reason\":\"timeout\",\"won\":false,\"time\":0.0024908431970450686,\"distance\":506.99920026973206,\"nextTarget\":507},\"next\":0,\"resultText\":\"时间耗尽\",\"stats\":[\"本局用时00:00.002\",\"已行驶0.51 km\",\"下一目标检查点 · 1 m\",\"说明本局不计生涯奖励\"],\"finishCalls\":1}",
+      "evidence": "真实 simulate()+update()"
+    },
+    {
+      "item": "横屏776x402/未登录 [探针] 先超时、同一步稍后跨终点不记录圈数或播放过线音效",
+      "ok": true,
+      "detail": "{\"result\":{\"reason\":\"timeout\",\"won\":false,\"time\":0.0001,\"distance\":2027.9079974662516,\"nextTarget\":2028},\"snap\":{\"lapTimes\":[],\"events\":[],\"heroFinish\":0,\"heroD\":2028.5664555209516,\"heroV\":79.97466666666666},\"finishCalls\":1,\"stats\":[\"本局用时00:00.000\",\"已行驶2.03 km\",\"下一目标终点 · 1 m\",\"说明本局不计生涯奖励\"]}",
+      "evidence": "真实 simulate()+update()"
+    },
+    {
+      "item": "横屏776x402/未登录 [探针补测] 追击赛对手先到、玩家同一步稍后跨线不伪造玩家过线",
+      "ok": true,
+      "detail": "{\"snap\":{\"heroD\":2028.3677277952665,\"heroFinish\":0,\"lapTimes\":[],\"events\":[],\"result\":{\"reason\":\"lost\",\"won\":false,\"time\":0.0012495235725794472,\"distance\":2027.8001209944302}},\"L\":2028,\"finishCalls\":1,\"resultText\":\"未追上对手\"}",
+      "evidence": "真实 simulate()+update()"
+    },
+    {
+      "item": "横屏776x402/未登录 结算只执行一次且边界验证不写存档/无奖励调用",
+      "ok": true,
+      "detail": "{\"once\":{\"before\":1,\"after\":1,\"phase\":\"finish\"},\"phase\":\"finish\",\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0}}",
+      "evidence": "探针计数+存储快照"
+    },
+    {
+      "item": "横屏776x402/未登录 边界验证无云覆盖写入且无页面脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[],\"errs\":[]}",
+      "evidence": "模拟SDK+控制台"
+    },
+    {
+      "item": "横屏776x402/未登录 返回赛前地图可恢复原地图与天气",
+      "ok": true,
+      "detail": "{\"before\":\"bay\",\"climate\":\"clear\",\"checkpointCourse\":\"port\"}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "横屏776x402/未登录 暂停不扣赛时且面板显示检查点续时与剩余时间",
+      "ok": true,
+      "detail": "{\"phase\":\"paused\",\"elapsed\":0.591666666666667,\"remaining\":8.408333333333367,\"later\":{\"elapsed\":0.591666666666667,\"remaining\":8.408333333333367},\"caption\":\"夜港高架 · 晴朗 · 检查点续时\",\"stats\":[\"剩余时间8.4 秒\",\"已行驶0.00 km\",\"比赛用时00:00.592\"]}",
+      "evidence": "真实按钮+主循环"
+    },
+    {
+      "item": "横屏776x402/未登录 继续后赛时恢复消耗",
+      "ok": true,
+      "detail": "{\"from\":8.408333333333367,\"to\":7.908333333333386}",
+      "evidence": "真实按钮+主循环"
+    },
+    {
+      "item": "横屏776x402/未登录 切后台释放输入并冻结赛时",
+      "ok": true,
+      "detail": "{\"heldBefore\":[\"right\"],\"background\":{\"keys\":[],\"held\":[],\"down\":[],\"steering\":[],\"remaining\":7.908333333333386},\"later\":7.908333333333386}",
+      "evidence": "真实按键+可见性事件+探针"
+    },
+    {
+      "item": "横屏776x402/未登录 重开保留续时模式、9 秒与检查点复位、结果清空",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"mode\":\"checkpoint\",\"checkpoint\":{\"config\":{\"mode\":\"checkpoint\",\"course\":\"port\",\"rule\":\"ordinary-current\",\"participants\":[0],\"distance\":2028},\"points\":[507,1014,1521],\"remaining\":9,\"bonus\":7,\"next\":0,\"result\":null},\"finishCalls\":0}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "横屏776x402/未登录 返回恢复赛前地图、天气与模式",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"bay\",\"climate\":\"clear\"},\"returned\":{\"phase\":\"home\",\"course\":\"bay\",\"climate\":\"clear\",\"mode\":\"race\"}}",
+      "evidence": "真实按钮+存储快照"
+    },
+    {
+      "item": "横屏776x402/未登录 减少动态效果时跳过动画直接弹结算面板",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"skipHidden\":true,\"panelOpen\":true,\"finishCalls\":1,\"result\":{\"reason\":\"finished\",\"won\":true,\"time\":0.001250396023642734,\"distance\":2028}}",
+      "evidence": "真实主循环+探针"
+    },
+    {
+      "item": "横屏776x402/未登录 流程与结算无云覆盖写入、无奖励调用、无页面脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[],\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"errs\":[]}",
+      "evidence": "模拟SDK+探针+控制台"
+    },
+    {
+      "item": "横屏776x402/未登录 旧三站/六站顺序与 R1 长度上限不变",
+      "ok": true,
+      "detail": "{\"three\":[5,1,3],\"six\":[5,0,1,2,3,4],\"r1\":false}",
+      "evidence": "探针"
+    },
+    {
+      "item": "横屏776x402/未登录 B1 末位淘汰赛入口与六车发车",
+      "ok": true,
+      "detail": "{\"mode\":\"elimination\",\"cars\":6}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 B1 五轮淘汰计数 6→5→4→3→2→1",
+      "ok": true,
+      "detail": "{\"counts\":[6,5,4,3,2,1],\"result\":{\"position\":1,\"reason\":\"win\",\"won\":true,\"time\":0.035202226936094434,\"distance\":10140},\"phase\":\"finish\"}",
+      "evidence": "探针"
+    },
+    {
+      "item": "横屏776x402/未登录 B2 雾岭下行入口与开放路线仍有效",
+      "ok": true,
+      "detail": "{\"mode\":\"descent\",\"cars\":6,\"L\":4629,\"LAPS\":1,\"session\":{\"mode\":\"descent\",\"course\":\"mist-descent\",\"rule\":\"ordinary-current\",\"participants\":[0,1,2,3,4,5],\"distance\":4629,\"result\":null}}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "横屏776x402/未登录 B3 追击赛入口与双车 80 m 发车仍有效",
+      "ok": true,
+      "detail": "{\"mode\":\"pursuit\",\"cars\":2,\"carD\":[0,80],\"L\":2028,\"LAPS\":1,\"config\":{\"mode\":\"pursuit\",\"course\":\"port\",\"rule\":\"ordinary-current\",\"participants\":[0,1],\"distance\":2028}}",
+      "evidence": "真实触点/按钮+探针"
+    },
+    {
+      "item": "横屏776x402/未登录 普通竞速仍为旧六图多圈",
+      "ok": true,
+      "detail": "{\"mode\":\"race\",\"laps\":6,\"course\":\"port\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 首页单圈计时仍为 v2",
+      "ok": true,
+      "detail": "{\"trial\":true,\"preferred\":2}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 更多工具经典计时仍为 v1",
+      "ok": true,
+      "detail": "{\"trial\":true,\"preferred\":1}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 每日挑战仍固定 v1 且回调完整",
+      "ok": true,
+      "detail": "{\"daily\":{\"rule\":1,\"key\":\"nightshift-trial-v1-random-R1-0000001\",\"daily\":true},\"timeMs\":31485,\"samples\":755}",
+      "evidence": "真实按钮+回调探针"
+    },
+    {
+      "item": "横屏776x402/未登录 未完成锦标赛与旧档读取正常",
+      "ok": true,
+      "detail": "{\"series\":{\"open\":true,\"title\":\"第 1 站完成 · 总排名第 1 名\",\"info\":\"专业 · 夜港高架 · 第 1 名 · 2100:00.000\",\"race\":\"下一站 · 极光冰原\",\"boardSize\":3,\"savedRounds\":1,\"nextIndex\":2},\"cupBefore\":true}",
+      "evidence": "真实按钮+本地存储"
+    },
+    {
+      "item": "横屏776x402/未登录 收藏与旧成就/生涯数据保留",
+      "ok": true,
+      "detail": "{\"favorites\":\"[\\\"port\\\",\\\"ice\\\"]\",\"careerRaces\":40}",
+      "evidence": "真实按钮+本地存储"
+    },
+    {
+      "item": "横屏776x402/未登录 回归无云覆盖写入且无脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[\"current_challenge\",\"my_rank\",\"claim_entry\",\"submit_result\"],\"errs\":[]}",
+      "evidence": "模拟SDK+控制台"
+    },
+    {
+      "item": "横屏776x402/登录 合成账号与旧档就绪",
+      "ok": true,
+      "detail": "{\"loggedIn\":true,\"no\":10007,\"course\":\"port\",\"phase\":\"home\"}",
+      "evidence": "合成上下文"
+    },
+    {
+      "item": "横屏776x402/登录 首页更多赛制入口可达",
+      "ok": true,
+      "detail": "{\"x\":278.546875,\"y\":279.7109375,\"w\":79.25,\"h\":44}",
+      "evidence": "DOM 几何"
+    },
+    {
+      "item": "横屏776x402/登录 赛制面板标题单行、关闭按钮 44×44 不重叠",
+      "ok": true,
+      "detail": "{\"title\":{\"x\":209.5,\"y\":52.3125,\"w\":68,\"h\":25.5},\"close\":{\"x\":522.5,\"y\":43.0625,\"w\":44,\"h\":44},\"overlap\":false}",
+      "evidence": "DOM 几何"
+    },
+    {
+      "item": "横屏776x402/登录 续时入口含地图/预计时长/胜利条件/重试说明",
+      "ok": true,
+      "detail": "{\"start\":{\"found\":true,\"text\":\"开始续时挑战\",\"visible\":true,\"rect\":{\"x\":209.5,\"y\":880.0625,\"w\":357,\"h\":56},\"inViewport\":false,\"reachable\":true,\"hit\":false,\"font\":\"18px\",\"color\":\"rgb(255, 255, 255)\",\"scrollHeight\":54,\"clientHeight\":54,\"overflowY\":\"visible\",\"open\":false,\"hidden\":false,\"attrs\":{\"id\":\"checkpointStart\",\"class\":\"secondary\"}},\"modesText\":\"更多赛制× 末位淘汰赛 夜港高架 · 约 2–3 分钟每圈淘汰最后一位车手，坚持到最后获胜。出局后可以重试。 开始淘汰赛 雾岭下行 雾岭森林 · 4.63 km · 约 1 分钟从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。 开始雾岭下行 追击赛 夜港高架 · 约 20–35 秒对手领先 80 米出发，先到终点获胜；失败或平局后可以重试。 开始追击赛 检查点续时 夜港高架 · 约 25–35 秒初始 9 秒，每过一个检查点增加 7 秒，在时间耗尽前到达终点；失败后可以重试。 开始续时挑战\"}",
+      "evidence": "真实文本+DOM 几何"
+    },
+    {
+      "item": "横屏776x402/登录 面板可滚动且按钮可达、关闭按钮触控可点",
+      "ok": true,
+      "detail": "{\"dialog\":{\"scrollHeight\":949,\"clientHeight\":372,\"overflowY\":\"auto\"},\"start\":{\"x\":209.5,\"y\":880.0625,\"w\":357,\"h\":56},\"close\":{\"x\":522.5,\"y\":43.0625,\"w\":44,\"h\":44}}",
+      "evidence": "DOM 几何"
+    },
+    {
+      "item": "横屏776x402/登录 真实入口开赛、单车 9 秒起步与三点各续 7 秒",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"mode\":\"checkpoint\",\"L\":2028,\"LAPS\":1,\"cars\":1,\"checkpoint\":{\"config\":{\"mode\":\"checkpoint\",\"course\":\"port\",\"rule\":\"ordinary-current\",\"participants\":[0],\"distance\":2028},\"points\":[507,1014,1521],\"remaining\":9,\"bonus\":7,\"next\":0,\"result\":null}}",
+      "evidence": "真实按钮/CDP触点+探针"
+    },
+    {
+      "item": "横屏776x402/登录 倒计时结束后开跑、HUD 显示剩余时间与下一目标",
+      "ok": true,
+      "detail": "{\"phase\":\"race\",\"v\":12.425000000000013,\"remaining\":8.408333333333367,\"hud\":\"剩余 8.4 秒 | 检查点 1/3 · 504 m | 00:00.592 | 晴朗 | 超频  0% | 45 | KM/H | GO!\"}",
+      "evidence": "真实主循环+HUD文本"
+    },
+    {
+      "item": "横屏776x402/登录 入口验证不写本地存档且无云覆盖写入",
+      "ok": true,
+      "detail": "{\"rpc\":[\"resolve_session\"]}",
+      "evidence": "存储快照+模拟SDK"
+    },
+    {
+      "item": "横屏776x402/登录 入口验证无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "横屏776x402/登录 连续真实按键驾驶到终点、实际用时有效且结算一次",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"elapsed\":25.5,\"result\":{\"reason\":\"finished\",\"won\":true,\"time\":25.492120515877527,\"distance\":2028},\"next\":3,\"remaining\":4.51,\"L\":2028,\"finishCalls\":1,\"monotonic\":true,\"noOffRoad\":true,\"badX\":[],\"hudOk\":true,\"badHud\":[],\"jumps\":[6.467,6.466,6.467],\"impacts\":0,\"samples\":48}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "横屏776x402/登录 三个检查点各续 7 秒且赛道标记可见不遮挡 HUD",
+      "ok": true,
+      "detail": "{\"jumps\":[6.467,6.466,6.467],\"gateHits\":38,\"gateSamples\":[{\"next\":0,\"d\":348.6,\"center\":[695,138.5],\"overlapsHud\":false},{\"next\":0,\"d\":359.2,\"center\":[655.6,149.9],\"overlapsHud\":false},{\"next\":0,\"d\":369.8,\"center\":[626.9,156.1],\"overlapsHud\":false}]}",
+      "evidence": "真实主循环+HUD文本+投影探针"
+    },
+    {
+      "item": "横屏776x402/登录 结算独立、不写普通纪录/生涯/杯赛/每日且结算只执行一次",
+      "ok": true,
+      "detail": "{\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"stats\":[\"本局用时00:25.492\",\"已行驶2.03 km\",\"说明本局不计生涯奖励\"],\"result\":{\"reason\":\"finished\",\"won\":true,\"time\":25.492120515877527,\"distance\":2028}}",
+      "evidence": "奖励探针+存储快照+模拟SDK"
+    },
+    {
+      "item": "横屏776x402/登录 连续驾驶无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "横屏776x402/登录 [探针] 过点恰好超时优先过点并续时",
+      "ok": true,
+      "detail": "{\"kind\":\"exactCheckpoint\",\"pure\":{\"next\":1,\"remaining\":6.5,\"result\":null},\"repeatNext\":1,\"repeatRemaining\":6.5}",
+      "evidence": "插值核心"
+    },
+    {
+      "item": "横屏776x402/登录 [探针] 稍早超时按插值距离与下一目标结算、不领取检查点",
+      "ok": true,
+      "detail": "{\"kind\":\"timeoutBeforeCheckpoint\",\"pure\":{\"next\":0,\"remaining\":0,\"result\":{\"reason\":\"timeout\",\"won\":false,\"time\":0.49,\"distance\":24.9,\"nextTarget\":25}},\"repeatNext\":0,\"repeatRemaining\":0}",
+      "evidence": "插值核心"
+    },
+    {
+      "item": "横屏776x402/登录 [探针] 同一步跨多个检查点按顺序领取且重复推进不重复加时",
+      "ok": true,
+      "detail": "{\"kind\":\"multiSameStep\",\"pure\":{\"next\":2,\"remaining\":15.000000000000002,\"result\":null},\"repeatNext\":2,\"repeatRemaining\":14.000000000000002}",
+      "evidence": "插值核心"
+    },
+    {
+      "item": "横屏776x402/登录 [探针] 到终点恰好超时优先完赛",
+      "ok": true,
+      "detail": "{\"kind\":\"exactFinish\",\"pure\":{\"next\":3,\"remaining\":0,\"result\":{\"reason\":\"finished\",\"won\":true,\"time\":10.5,\"distance\":100}}}",
+      "evidence": "插值核心"
+    },
+    {
+      "item": "横屏776x402/登录 [探针] 终点前稍早超时不冲线且下一目标为终点",
+      "ok": true,
+      "detail": "{\"kind\":\"timeoutBeforeFinish\",\"pure\":{\"next\":3,\"remaining\":0,\"result\":{\"reason\":\"timeout\",\"won\":false,\"time\":10.49,\"distance\":99.8,\"nextTarget\":100}}}",
+      "evidence": "插值核心"
+    },
+    {
+      "item": "横屏776x402/登录 [探针] 真实物理同刻过点优先续时并弹出检查点提示",
+      "ok": true,
+      "detail": "{\"event\":0.0025008431970450686,\"result\":null,\"next\":1,\"remaining\":6.9858341775303785,\"msg\":\"检查点  +7 秒\"}",
+      "evidence": "真实 simulate()+update()"
+    },
+    {
+      "item": "横屏776x402/登录 [探针] 真实物理稍早超时按实际距离结算且不伪装冲线",
+      "ok": true,
+      "detail": "{\"event\":0.0025008431970450686,\"result\":{\"reason\":\"timeout\",\"won\":false,\"time\":0.0024908431970450686,\"distance\":506.99920026973206,\"nextTarget\":507},\"next\":0,\"resultText\":\"时间耗尽\",\"stats\":[\"本局用时00:00.002\",\"已行驶0.51 km\",\"下一目标检查点 · 1 m\",\"说明本局不计生涯奖励\"],\"finishCalls\":1}",
+      "evidence": "真实 simulate()+update()"
+    },
+    {
+      "item": "横屏776x402/登录 [探针] 先超时、同一步稍后跨终点不记录圈数或播放过线音效",
+      "ok": true,
+      "detail": "{\"result\":{\"reason\":\"timeout\",\"won\":false,\"time\":0.0001,\"distance\":2027.9079974662516,\"nextTarget\":2028},\"snap\":{\"lapTimes\":[],\"events\":[],\"heroFinish\":0,\"heroD\":2028.5664555209516,\"heroV\":79.97466666666666},\"finishCalls\":1,\"stats\":[\"本局用时00:00.000\",\"已行驶2.03 km\",\"下一目标终点 · 1 m\",\"说明本局不计生涯奖励\"]}",
+      "evidence": "真实 simulate()+update()"
+    },
+    {
+      "item": "横屏776x402/登录 [探针补测] 追击赛对手先到、玩家同一步稍后跨线不伪造玩家过线",
+      "ok": true,
+      "detail": "{\"snap\":{\"heroD\":2028.3677277952665,\"heroFinish\":0,\"lapTimes\":[],\"events\":[],\"result\":{\"reason\":\"lost\",\"won\":false,\"time\":0.0012495235725794472,\"distance\":2027.8001209944302}},\"L\":2028,\"finishCalls\":1,\"resultText\":\"未追上对手\"}",
+      "evidence": "真实 simulate()+update()"
+    },
+    {
+      "item": "横屏776x402/登录 结算只执行一次且边界验证不写存档/无奖励调用",
+      "ok": true,
+      "detail": "{\"once\":{\"before\":1,\"after\":1,\"phase\":\"finish\"},\"phase\":\"finish\",\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0}}",
+      "evidence": "探针计数+存储快照"
+    },
+    {
+      "item": "横屏776x402/登录 边界验证无云覆盖写入且无页面脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[\"resolve_session\"],\"errs\":[]}",
+      "evidence": "模拟SDK+控制台"
+    },
+    {
+      "item": "横屏776x402/登录 返回赛前地图可恢复原地图与天气",
+      "ok": true,
+      "detail": "{\"before\":\"bay\",\"climate\":\"clear\",\"checkpointCourse\":\"port\"}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "横屏776x402/登录 暂停不扣赛时且面板显示检查点续时与剩余时间",
+      "ok": true,
+      "detail": "{\"phase\":\"paused\",\"elapsed\":0.591666666666667,\"remaining\":8.408333333333367,\"later\":{\"elapsed\":0.591666666666667,\"remaining\":8.408333333333367},\"caption\":\"夜港高架 · 晴朗 · 检查点续时\",\"stats\":[\"剩余时间8.4 秒\",\"已行驶0.00 km\",\"比赛用时00:00.592\"]}",
+      "evidence": "真实按钮+主循环"
+    },
+    {
+      "item": "横屏776x402/登录 继续后赛时恢复消耗",
+      "ok": true,
+      "detail": "{\"from\":8.408333333333367,\"to\":7.908333333333386}",
+      "evidence": "真实按钮+主循环"
+    },
+    {
+      "item": "横屏776x402/登录 切后台释放输入并冻结赛时",
+      "ok": true,
+      "detail": "{\"heldBefore\":[\"right\"],\"background\":{\"keys\":[],\"held\":[],\"down\":[],\"steering\":[],\"remaining\":7.908333333333386},\"later\":7.908333333333386}",
+      "evidence": "真实按键+可见性事件+探针"
+    },
+    {
+      "item": "横屏776x402/登录 重开保留续时模式、9 秒与检查点复位、结果清空",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"mode\":\"checkpoint\",\"checkpoint\":{\"config\":{\"mode\":\"checkpoint\",\"course\":\"port\",\"rule\":\"ordinary-current\",\"participants\":[0],\"distance\":2028},\"points\":[507,1014,1521],\"remaining\":9,\"bonus\":7,\"next\":0,\"result\":null},\"finishCalls\":0}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "横屏776x402/登录 返回恢复赛前地图、天气与模式",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"bay\",\"climate\":\"clear\"},\"returned\":{\"phase\":\"home\",\"course\":\"bay\",\"climate\":\"clear\",\"mode\":\"race\"}}",
+      "evidence": "真实按钮+存储快照"
+    },
+    {
+      "item": "横屏776x402/登录 减少动态效果时跳过动画直接弹结算面板",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"skipHidden\":true,\"panelOpen\":true,\"finishCalls\":1,\"result\":{\"reason\":\"finished\",\"won\":true,\"time\":0.001250396023642734,\"distance\":2028}}",
+      "evidence": "真实主循环+探针"
+    },
+    {
+      "item": "横屏776x402/登录 流程与结算无云覆盖写入、无奖励调用、无页面脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[\"resolve_session\"],\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"errs\":[]}",
+      "evidence": "模拟SDK+探针+控制台"
+    },
+    {
+      "item": "横屏776x402/登录 旧三站/六站顺序与 R1 长度上限不变",
+      "ok": true,
+      "detail": "{\"three\":[5,1,3],\"six\":[5,0,1,2,3,4],\"r1\":false}",
+      "evidence": "探针"
+    },
+    {
+      "item": "横屏776x402/登录 B1 末位淘汰赛入口与六车发车",
+      "ok": true,
+      "detail": "{\"mode\":\"elimination\",\"cars\":6}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/登录 B1 五轮淘汰计数 6→5→4→3→2→1",
+      "ok": true,
+      "detail": "{\"counts\":[6,5,4,3,2,1],\"result\":{\"position\":1,\"reason\":\"win\",\"won\":true,\"time\":0.035202226936094434,\"distance\":10140},\"phase\":\"finish\"}",
+      "evidence": "探针"
+    },
+    {
+      "item": "横屏776x402/登录 B2 雾岭下行入口与开放路线仍有效",
+      "ok": true,
+      "detail": "{\"mode\":\"descent\",\"cars\":6,\"L\":4629,\"LAPS\":1,\"session\":{\"mode\":\"descent\",\"course\":\"mist-descent\",\"rule\":\"ordinary-current\",\"participants\":[0,1,2,3,4,5],\"distance\":4629,\"result\":null}}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "横屏776x402/登录 B3 追击赛入口与双车 80 m 发车仍有效",
+      "ok": true,
+      "detail": "{\"mode\":\"pursuit\",\"cars\":2,\"carD\":[0,80],\"L\":2028,\"LAPS\":1,\"config\":{\"mode\":\"pursuit\",\"course\":\"port\",\"rule\":\"ordinary-current\",\"participants\":[0,1],\"distance\":2028}}",
+      "evidence": "真实触点/按钮+探针"
+    },
+    {
+      "item": "横屏776x402/登录 普通竞速仍为旧六图多圈",
+      "ok": true,
+      "detail": "{\"mode\":\"race\",\"laps\":6,\"course\":\"port\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/登录 首页单圈计时仍为 v2",
+      "ok": true,
+      "detail": "{\"trial\":true,\"preferred\":2}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/登录 更多工具经典计时仍为 v1",
+      "ok": true,
+      "detail": "{\"trial\":true,\"preferred\":1}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/登录 每日挑战仍固定 v1 且回调完整",
+      "ok": true,
+      "detail": "{\"daily\":{\"rule\":1,\"key\":\"nightshift-trial-v1-random-R1-0000001\",\"daily\":true},\"timeMs\":31485,\"samples\":755}",
+      "evidence": "真实按钮+回调探针"
+    },
+    {
+      "item": "横屏776x402/登录 未完成锦标赛与旧档读取正常",
+      "ok": true,
+      "detail": "{\"series\":{\"open\":true,\"title\":\"第 1 站完成 · 总排名第 1 名\",\"info\":\"专业 · 夜港高架 · 第 1 名 · 2100:00.000\",\"race\":\"下一站 · 极光冰原\",\"boardSize\":3,\"savedRounds\":1,\"nextIndex\":2},\"cupBefore\":true}",
+      "evidence": "真实按钮+本地存储"
+    },
+    {
+      "item": "横屏776x402/登录 收藏与旧成就/生涯数据保留",
+      "ok": true,
+      "detail": "{\"favorites\":\"[\\\"port\\\",\\\"ice\\\"]\",\"careerRaces\":40}",
+      "evidence": "真实按钮+本地存储"
+    },
+    {
+      "item": "横屏776x402/登录 回归无云覆盖写入且无脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[\"resolve_session\",\"current_challenge\",\"my_rank\",\"claim_entry\",\"submit_result\"],\"errs\":[]}",
+      "evidence": "模拟SDK+控制台"
+    },
+    {
+      "item": "PC1280x800/未登录 合成账号与旧档就绪",
+      "ok": true,
+      "detail": "{\"loggedIn\":false,\"course\":\"port\",\"phase\":\"home\"}",
+      "evidence": "合成上下文"
+    },
+    {
+      "item": "PC1280x800/未登录 首页更多赛制入口可达",
+      "ok": true,
+      "detail": "{\"x\":342.140625,\"y\":516.1328125,\"w\":92.046875,\"h\":44}",
+      "evidence": "DOM 几何"
+    },
+    {
+      "item": "PC1280x800/未登录 赛制面板标题单行、关闭按钮 44×44 不重叠",
+      "ok": true,
+      "detail": "{\"title\":{\"x\":461.5,\"y\":61.75,\"w\":92,\"h\":34.5},\"close\":{\"x\":774.5,\"y\":57,\"w\":44,\"h\":44},\"overlap\":false}",
+      "evidence": "DOM 几何"
+    },
+    {
+      "item": "PC1280x800/未登录 续时入口含地图/预计时长/胜利条件/重试说明",
+      "ok": true,
+      "detail": "{\"start\":{\"found\":true,\"text\":\"开始续时挑战\",\"visible\":true,\"rect\":{\"x\":461.5,\"y\":894,\"w\":357,\"h\":56},\"inViewport\":false,\"reachable\":true,\"hit\":false,\"font\":\"18px\",\"color\":\"rgb(255, 255, 255)\",\"scrollHeight\":54,\"clientHeight\":54,\"overflowY\":\"visible\",\"open\":false,\"hidden\":false,\"attrs\":{\"id\":\"checkpointStart\",\"class\":\"secondary\"}},\"modesText\":\"更多赛制× 末位淘汰赛 夜港高架 · 约 2–3 分钟每圈淘汰最后一位车手，坚持到最后获胜。出局后可以重试。 开始淘汰赛 雾岭下行 雾岭森林 · 4.63 km · 约 1 分钟从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。 开始雾岭下行 追击赛 夜港高架 · 约 20–35 秒对手领先 80 米出发，先到终点获胜；失败或平局后可以重试。 开始追击赛 检查点续时 夜港高架 · 约 25–35 秒初始 9 秒，每过一个检查点增加 7 秒，在时间耗尽前到达终点；失败后可以重试。 开始续时挑战\"}",
+      "evidence": "真实文本+DOM 几何"
+    },
+    {
+      "item": "PC1280x800/未登录 面板可滚动且按钮可达、关闭按钮触控可点",
+      "ok": true,
+      "detail": "{\"dialog\":{\"scrollHeight\":949,\"clientHeight\":742,\"overflowY\":\"auto\"},\"start\":{\"x\":461.5,\"y\":894,\"w\":357,\"h\":56},\"close\":{\"x\":774.5,\"y\":57,\"w\":44,\"h\":44}}",
+      "evidence": "DOM 几何"
+    },
+    {
+      "item": "PC1280x800/未登录 真实入口开赛、单车 9 秒起步与三点各续 7 秒",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"mode\":\"checkpoint\",\"L\":2028,\"LAPS\":1,\"cars\":1,\"checkpoint\":{\"config\":{\"mode\":\"checkpoint\",\"course\":\"port\",\"rule\":\"ordinary-current\",\"participants\":[0],\"distance\":2028},\"points\":[507,1014,1521],\"remaining\":9,\"bonus\":7,\"next\":0,\"result\":null}}",
+      "evidence": "真实按钮/CDP触点+探针"
+    },
+    {
+      "item": "PC1280x800/未登录 倒计时结束后开跑、HUD 显示剩余时间与下一目标",
+      "ok": true,
+      "detail": "{\"phase\":\"race\",\"v\":12.425000000000013,\"remaining\":8.408333333333367,\"hud\":\"剩余 8.4 秒 | 检查点 1/3 · 504 m | 00:00.592 | 晴朗 | 超频  0% | 45 | KM/H | N₂O    65% | GO!\"}",
+      "evidence": "真实主循环+HUD文本"
+    },
+    {
+      "item": "PC1280x800/未登录 入口验证不写本地存档且无云覆盖写入",
+      "ok": true,
+      "detail": "{\"rpc\":[]}",
+      "evidence": "存储快照+模拟SDK"
+    },
+    {
+      "item": "PC1280x800/未登录 入口验证无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "PC1280x800/未登录 连续真实按键驾驶到终点、实际用时有效且结算一次",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"elapsed\":25.5,\"result\":{\"reason\":\"finished\",\"won\":true,\"time\":25.492120515877527,\"distance\":2028},\"next\":3,\"remaining\":4.51,\"L\":2028,\"finishCalls\":1,\"monotonic\":true,\"noOffRoad\":true,\"badX\":[],\"hudOk\":true,\"badHud\":[],\"jumps\":[6.467,6.466,6.467],\"impacts\":0,\"samples\":48}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "PC1280x800/未登录 三个检查点各续 7 秒且赛道标记可见不遮挡 HUD",
+      "ok": true,
+      "detail": "{\"jumps\":[6.467,6.466,6.467],\"gateHits\":36,\"gateSamples\":[{\"next\":0,\"d\":359.2,\"center\":[1168.8,334.3],\"overlapsHud\":false},{\"next\":0,\"d\":369.8,\"center\":[1112.1,346.5],\"overlapsHud\":false},{\"next\":0,\"d\":380.2,\"center\":[1068,352],\"overlapsHud\":false}]}",
+      "evidence": "真实主循环+HUD文本+投影探针"
+    },
+    {
+      "item": "PC1280x800/未登录 结算独立、不写普通纪录/生涯/杯赛/每日且结算只执行一次",
+      "ok": true,
+      "detail": "{\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"stats\":[\"本局用时00:25.492\",\"已行驶2.03 km\",\"说明本局不计生涯奖励\"],\"result\":{\"reason\":\"finished\",\"won\":true,\"time\":25.492120515877527,\"distance\":2028}}",
+      "evidence": "奖励探针+存储快照+模拟SDK"
+    },
+    {
+      "item": "PC1280x800/未登录 连续驾驶无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "PC1280x800/未登录 [探针] 过点恰好超时优先过点并续时",
+      "ok": true,
+      "detail": "{\"kind\":\"exactCheckpoint\",\"pure\":{\"next\":1,\"remaining\":6.5,\"result\":null},\"repeatNext\":1,\"repeatRemaining\":6.5}",
+      "evidence": "插值核心"
+    },
+    {
+      "item": "PC1280x800/未登录 [探针] 稍早超时按插值距离与下一目标结算、不领取检查点",
+      "ok": true,
+      "detail": "{\"kind\":\"timeoutBeforeCheckpoint\",\"pure\":{\"next\":0,\"remaining\":0,\"result\":{\"reason\":\"timeout\",\"won\":false,\"time\":0.49,\"distance\":24.9,\"nextTarget\":25}},\"repeatNext\":0,\"repeatRemaining\":0}",
+      "evidence": "插值核心"
+    },
+    {
+      "item": "PC1280x800/未登录 [探针] 同一步跨多个检查点按顺序领取且重复推进不重复加时",
+      "ok": true,
+      "detail": "{\"kind\":\"multiSameStep\",\"pure\":{\"next\":2,\"remaining\":15.000000000000002,\"result\":null},\"repeatNext\":2,\"repeatRemaining\":14.000000000000002}",
+      "evidence": "插值核心"
+    },
+    {
+      "item": "PC1280x800/未登录 [探针] 到终点恰好超时优先完赛",
+      "ok": true,
+      "detail": "{\"kind\":\"exactFinish\",\"pure\":{\"next\":3,\"remaining\":0,\"result\":{\"reason\":\"finished\",\"won\":true,\"time\":10.5,\"distance\":100}}}",
+      "evidence": "插值核心"
+    },
+    {
+      "item": "PC1280x800/未登录 [探针] 终点前稍早超时不冲线且下一目标为终点",
+      "ok": true,
+      "detail": "{\"kind\":\"timeoutBeforeFinish\",\"pure\":{\"next\":3,\"remaining\":0,\"result\":{\"reason\":\"timeout\",\"won\":false,\"time\":10.49,\"distance\":99.8,\"nextTarget\":100}}}",
+      "evidence": "插值核心"
+    },
+    {
+      "item": "PC1280x800/未登录 [探针] 真实物理同刻过点优先续时并弹出检查点提示",
+      "ok": true,
+      "detail": "{\"event\":0.0025008431970450686,\"result\":null,\"next\":1,\"remaining\":6.9858341775303785,\"msg\":\"检查点  +7 秒\"}",
+      "evidence": "真实 simulate()+update()"
+    },
+    {
+      "item": "PC1280x800/未登录 [探针] 真实物理稍早超时按实际距离结算且不伪装冲线",
+      "ok": true,
+      "detail": "{\"event\":0.0025008431970450686,\"result\":{\"reason\":\"timeout\",\"won\":false,\"time\":0.0024908431970450686,\"distance\":506.99920026973206,\"nextTarget\":507},\"next\":0,\"resultText\":\"时间耗尽\",\"stats\":[\"本局用时00:00.002\",\"已行驶0.51 km\",\"下一目标检查点 · 1 m\",\"说明本局不计生涯奖励\"],\"finishCalls\":1}",
+      "evidence": "真实 simulate()+update()"
+    },
+    {
+      "item": "PC1280x800/未登录 [探针] 先超时、同一步稍后跨终点不记录圈数或播放过线音效",
+      "ok": true,
+      "detail": "{\"result\":{\"reason\":\"timeout\",\"won\":false,\"time\":0.0001,\"distance\":2027.9079974662516,\"nextTarget\":2028},\"snap\":{\"lapTimes\":[],\"events\":[],\"heroFinish\":0,\"heroD\":2028.5664555209516,\"heroV\":79.97466666666666},\"finishCalls\":1,\"stats\":[\"本局用时00:00.000\",\"已行驶2.03 km\",\"下一目标终点 · 1 m\",\"说明本局不计生涯奖励\"]}",
+      "evidence": "真实 simulate()+update()"
+    },
+    {
+      "item": "PC1280x800/未登录 [探针补测] 追击赛对手先到、玩家同一步稍后跨线不伪造玩家过线",
+      "ok": true,
+      "detail": "{\"snap\":{\"heroD\":2028.3677277952665,\"heroFinish\":0,\"lapTimes\":[],\"events\":[],\"result\":{\"reason\":\"lost\",\"won\":false,\"time\":0.0012495235725794472,\"distance\":2027.8001209944302}},\"L\":2028,\"finishCalls\":1,\"resultText\":\"未追上对手\"}",
+      "evidence": "真实 simulate()+update()"
+    },
+    {
+      "item": "PC1280x800/未登录 结算只执行一次且边界验证不写存档/无奖励调用",
+      "ok": true,
+      "detail": "{\"once\":{\"before\":1,\"after\":1,\"phase\":\"finish\"},\"phase\":\"finish\",\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0}}",
+      "evidence": "探针计数+存储快照"
+    },
+    {
+      "item": "PC1280x800/未登录 边界验证无云覆盖写入且无页面脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[],\"errs\":[]}",
+      "evidence": "模拟SDK+控制台"
+    },
+    {
+      "item": "PC1280x800/未登录 返回赛前地图可恢复原地图与天气",
+      "ok": true,
+      "detail": "{\"before\":\"bay\",\"climate\":\"clear\",\"checkpointCourse\":\"port\"}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "PC1280x800/未登录 暂停不扣赛时且面板显示检查点续时与剩余时间",
+      "ok": true,
+      "detail": "{\"phase\":\"paused\",\"elapsed\":0.591666666666667,\"remaining\":8.408333333333367,\"later\":{\"elapsed\":0.591666666666667,\"remaining\":8.408333333333367},\"caption\":\"夜港高架 · 晴朗 · 检查点续时\",\"stats\":[\"剩余时间8.4 秒\",\"已行驶0.00 km\",\"比赛用时00:00.592\"]}",
+      "evidence": "真实按钮+主循环"
+    },
+    {
+      "item": "PC1280x800/未登录 继续后赛时恢复消耗",
+      "ok": true,
+      "detail": "{\"from\":8.408333333333367,\"to\":7.908333333333386}",
+      "evidence": "真实按钮+主循环"
+    },
+    {
+      "item": "PC1280x800/未登录 切后台释放输入并冻结赛时",
+      "ok": true,
+      "detail": "{\"heldBefore\":[\"right\"],\"background\":{\"keys\":[],\"held\":[],\"down\":[],\"steering\":[],\"remaining\":7.908333333333386},\"later\":7.908333333333386}",
+      "evidence": "真实按键+可见性事件+探针"
+    },
+    {
+      "item": "PC1280x800/未登录 重开保留续时模式、9 秒与检查点复位、结果清空",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"mode\":\"checkpoint\",\"checkpoint\":{\"config\":{\"mode\":\"checkpoint\",\"course\":\"port\",\"rule\":\"ordinary-current\",\"participants\":[0],\"distance\":2028},\"points\":[507,1014,1521],\"remaining\":9,\"bonus\":7,\"next\":0,\"result\":null},\"finishCalls\":0}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "PC1280x800/未登录 返回恢复赛前地图、天气与模式",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"bay\",\"climate\":\"clear\"},\"returned\":{\"phase\":\"home\",\"course\":\"bay\",\"climate\":\"clear\",\"mode\":\"race\"}}",
+      "evidence": "真实按钮+存储快照"
+    },
+    {
+      "item": "PC1280x800/未登录 减少动态效果时跳过动画直接弹结算面板",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"skipHidden\":true,\"panelOpen\":true,\"finishCalls\":1,\"result\":{\"reason\":\"finished\",\"won\":true,\"time\":0.001250396023642734,\"distance\":2028}}",
+      "evidence": "真实主循环+探针"
+    },
+    {
+      "item": "PC1280x800/未登录 流程与结算无云覆盖写入、无奖励调用、无页面脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[],\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"errs\":[]}",
+      "evidence": "模拟SDK+探针+控制台"
+    },
+    {
+      "item": "PC1280x800/未登录 旧三站/六站顺序与 R1 长度上限不变",
+      "ok": true,
+      "detail": "{\"three\":[5,1,3],\"six\":[5,0,1,2,3,4],\"r1\":false}",
+      "evidence": "探针"
+    },
+    {
+      "item": "PC1280x800/未登录 B1 末位淘汰赛入口与六车发车",
+      "ok": true,
+      "detail": "{\"mode\":\"elimination\",\"cars\":6}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 B1 五轮淘汰计数 6→5→4→3→2→1",
+      "ok": true,
+      "detail": "{\"counts\":[6,5,4,3,2,1],\"result\":{\"position\":1,\"reason\":\"win\",\"won\":true,\"time\":0.035202226936094434,\"distance\":10140},\"phase\":\"finish\"}",
+      "evidence": "探针"
+    },
+    {
+      "item": "PC1280x800/未登录 B2 雾岭下行入口与开放路线仍有效",
+      "ok": true,
+      "detail": "{\"mode\":\"descent\",\"cars\":6,\"L\":4629,\"LAPS\":1,\"session\":{\"mode\":\"descent\",\"course\":\"mist-descent\",\"rule\":\"ordinary-current\",\"participants\":[0,1,2,3,4,5],\"distance\":4629,\"result\":null}}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "PC1280x800/未登录 B3 追击赛入口与双车 80 m 发车仍有效",
+      "ok": true,
+      "detail": "{\"mode\":\"pursuit\",\"cars\":2,\"carD\":[0,80],\"L\":2028,\"LAPS\":1,\"config\":{\"mode\":\"pursuit\",\"course\":\"port\",\"rule\":\"ordinary-current\",\"participants\":[0,1],\"distance\":2028}}",
+      "evidence": "真实触点/按钮+探针"
+    },
+    {
+      "item": "PC1280x800/未登录 普通竞速仍为旧六图多圈",
+      "ok": true,
+      "detail": "{\"mode\":\"race\",\"laps\":6,\"course\":\"port\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 首页单圈计时仍为 v2",
+      "ok": true,
+      "detail": "{\"trial\":true,\"preferred\":2}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 更多工具经典计时仍为 v1",
+      "ok": true,
+      "detail": "{\"trial\":true,\"preferred\":1}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 每日挑战仍固定 v1 且回调完整",
+      "ok": true,
+      "detail": "{\"daily\":{\"rule\":1,\"key\":\"nightshift-trial-v1-random-R1-0000001\",\"daily\":true},\"timeMs\":31485,\"samples\":755}",
+      "evidence": "真实按钮+回调探针"
+    },
+    {
+      "item": "PC1280x800/未登录 未完成锦标赛与旧档读取正常",
+      "ok": true,
+      "detail": "{\"series\":{\"open\":true,\"title\":\"第 1 站完成 · 总排名第 1 名\",\"info\":\"专业 · 夜港高架 · 第 1 名 · 2100:00.000\",\"race\":\"下一站 · 极光冰原\",\"boardSize\":3,\"savedRounds\":1,\"nextIndex\":2},\"cupBefore\":true}",
+      "evidence": "真实按钮+本地存储"
+    },
+    {
+      "item": "PC1280x800/未登录 收藏与旧成就/生涯数据保留",
+      "ok": true,
+      "detail": "{\"favorites\":\"[\\\"port\\\",\\\"ice\\\"]\",\"careerRaces\":40}",
+      "evidence": "真实按钮+本地存储"
+    },
+    {
+      "item": "PC1280x800/未登录 回归无云覆盖写入且无脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[\"current_challenge\",\"my_rank\",\"claim_entry\",\"submit_result\"],\"errs\":[]}",
+      "evidence": "模拟SDK+控制台"
+    },
+    {
+      "item": "PC1280x800/登录 合成账号与旧档就绪",
+      "ok": true,
+      "detail": "{\"loggedIn\":true,\"no\":10007,\"course\":\"port\",\"phase\":\"home\"}",
+      "evidence": "合成上下文"
+    },
+    {
+      "item": "PC1280x800/登录 首页更多赛制入口可达",
+      "ok": true,
+      "detail": "{\"x\":342.140625,\"y\":516.1328125,\"w\":92.046875,\"h\":44}",
+      "evidence": "DOM 几何"
+    },
+    {
+      "item": "PC1280x800/登录 赛制面板标题单行、关闭按钮 44×44 不重叠",
+      "ok": true,
+      "detail": "{\"title\":{\"x\":461.5,\"y\":61.75,\"w\":92,\"h\":34.5},\"close\":{\"x\":774.5,\"y\":57,\"w\":44,\"h\":44},\"overlap\":false}",
+      "evidence": "DOM 几何"
+    },
+    {
+      "item": "PC1280x800/登录 续时入口含地图/预计时长/胜利条件/重试说明",
+      "ok": true,
+      "detail": "{\"start\":{\"found\":true,\"text\":\"开始续时挑战\",\"visible\":true,\"rect\":{\"x\":461.5,\"y\":894,\"w\":357,\"h\":56},\"inViewport\":false,\"reachable\":true,\"hit\":false,\"font\":\"18px\",\"color\":\"rgb(255, 255, 255)\",\"scrollHeight\":54,\"clientHeight\":54,\"overflowY\":\"visible\",\"open\":false,\"hidden\":false,\"attrs\":{\"id\":\"checkpointStart\",\"class\":\"secondary\"}},\"modesText\":\"更多赛制× 末位淘汰赛 夜港高架 · 约 2–3 分钟每圈淘汰最后一位车手，坚持到最后获胜。出局后可以重试。 开始淘汰赛 雾岭下行 雾岭森林 · 4.63 km · 约 1 分钟从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。 开始雾岭下行 追击赛 夜港高架 · 约 20–35 秒对手领先 80 米出发，先到终点获胜；失败或平局后可以重试。 开始追击赛 检查点续时 夜港高架 · 约 25–35 秒初始 9 秒，每过一个检查点增加 7 秒，在时间耗尽前到达终点；失败后可以重试。 开始续时挑战\"}",
+      "evidence": "真实文本+DOM 几何"
+    },
+    {
+      "item": "PC1280x800/登录 面板可滚动且按钮可达、关闭按钮触控可点",
+      "ok": true,
+      "detail": "{\"dialog\":{\"scrollHeight\":949,\"clientHeight\":742,\"overflowY\":\"auto\"},\"start\":{\"x\":461.5,\"y\":894,\"w\":357,\"h\":56},\"close\":{\"x\":774.5,\"y\":57,\"w\":44,\"h\":44}}",
+      "evidence": "DOM 几何"
+    },
+    {
+      "item": "PC1280x800/登录 真实入口开赛、单车 9 秒起步与三点各续 7 秒",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"mode\":\"checkpoint\",\"L\":2028,\"LAPS\":1,\"cars\":1,\"checkpoint\":{\"config\":{\"mode\":\"checkpoint\",\"course\":\"port\",\"rule\":\"ordinary-current\",\"participants\":[0],\"distance\":2028},\"points\":[507,1014,1521],\"remaining\":9,\"bonus\":7,\"next\":0,\"result\":null}}",
+      "evidence": "真实按钮/CDP触点+探针"
+    },
+    {
+      "item": "PC1280x800/登录 倒计时结束后开跑、HUD 显示剩余时间与下一目标",
+      "ok": true,
+      "detail": "{\"phase\":\"race\",\"v\":12.425000000000013,\"remaining\":8.408333333333367,\"hud\":\"剩余 8.4 秒 | 检查点 1/3 · 504 m | 00:00.592 | 晴朗 | 超频  0% | 45 | KM/H | N₂O    65% | GO!\"}",
+      "evidence": "真实主循环+HUD文本"
+    },
+    {
+      "item": "PC1280x800/登录 入口验证不写本地存档且无云覆盖写入",
+      "ok": true,
+      "detail": "{\"rpc\":[\"resolve_session\"]}",
+      "evidence": "存储快照+模拟SDK"
+    },
+    {
+      "item": "PC1280x800/登录 入口验证无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "PC1280x800/登录 连续真实按键驾驶到终点、实际用时有效且结算一次",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"elapsed\":25.5,\"result\":{\"reason\":\"finished\",\"won\":true,\"time\":25.492120515877527,\"distance\":2028},\"next\":3,\"remaining\":4.51,\"L\":2028,\"finishCalls\":1,\"monotonic\":true,\"noOffRoad\":true,\"badX\":[],\"hudOk\":true,\"badHud\":[],\"jumps\":[6.467,6.466,6.467],\"impacts\":0,\"samples\":48}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "PC1280x800/登录 三个检查点各续 7 秒且赛道标记可见不遮挡 HUD",
+      "ok": true,
+      "detail": "{\"jumps\":[6.467,6.466,6.467],\"gateHits\":36,\"gateSamples\":[{\"next\":0,\"d\":359.2,\"center\":[1168.8,334.3],\"overlapsHud\":false},{\"next\":0,\"d\":369.8,\"center\":[1112.1,346.5],\"overlapsHud\":false},{\"next\":0,\"d\":380.2,\"center\":[1068,352],\"overlapsHud\":false}]}",
+      "evidence": "真实主循环+HUD文本+投影探针"
+    },
+    {
+      "item": "PC1280x800/登录 结算独立、不写普通纪录/生涯/杯赛/每日且结算只执行一次",
+      "ok": true,
+      "detail": "{\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"stats\":[\"本局用时00:25.492\",\"已行驶2.03 km\",\"说明本局不计生涯奖励\"],\"result\":{\"reason\":\"finished\",\"won\":true,\"time\":25.492120515877527,\"distance\":2028}}",
+      "evidence": "奖励探针+存储快照+模拟SDK"
+    },
+    {
+      "item": "PC1280x800/登录 连续驾驶无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "PC1280x800/登录 [探针] 过点恰好超时优先过点并续时",
+      "ok": true,
+      "detail": "{\"kind\":\"exactCheckpoint\",\"pure\":{\"next\":1,\"remaining\":6.5,\"result\":null},\"repeatNext\":1,\"repeatRemaining\":6.5}",
+      "evidence": "插值核心"
+    },
+    {
+      "item": "PC1280x800/登录 [探针] 稍早超时按插值距离与下一目标结算、不领取检查点",
+      "ok": true,
+      "detail": "{\"kind\":\"timeoutBeforeCheckpoint\",\"pure\":{\"next\":0,\"remaining\":0,\"result\":{\"reason\":\"timeout\",\"won\":false,\"time\":0.49,\"distance\":24.9,\"nextTarget\":25}},\"repeatNext\":0,\"repeatRemaining\":0}",
+      "evidence": "插值核心"
+    },
+    {
+      "item": "PC1280x800/登录 [探针] 同一步跨多个检查点按顺序领取且重复推进不重复加时",
+      "ok": true,
+      "detail": "{\"kind\":\"multiSameStep\",\"pure\":{\"next\":2,\"remaining\":15.000000000000002,\"result\":null},\"repeatNext\":2,\"repeatRemaining\":14.000000000000002}",
+      "evidence": "插值核心"
+    },
+    {
+      "item": "PC1280x800/登录 [探针] 到终点恰好超时优先完赛",
+      "ok": true,
+      "detail": "{\"kind\":\"exactFinish\",\"pure\":{\"next\":3,\"remaining\":0,\"result\":{\"reason\":\"finished\",\"won\":true,\"time\":10.5,\"distance\":100}}}",
+      "evidence": "插值核心"
+    },
+    {
+      "item": "PC1280x800/登录 [探针] 终点前稍早超时不冲线且下一目标为终点",
+      "ok": true,
+      "detail": "{\"kind\":\"timeoutBeforeFinish\",\"pure\":{\"next\":3,\"remaining\":0,\"result\":{\"reason\":\"timeout\",\"won\":false,\"time\":10.49,\"distance\":99.8,\"nextTarget\":100}}}",
+      "evidence": "插值核心"
+    },
+    {
+      "item": "PC1280x800/登录 [探针] 真实物理同刻过点优先续时并弹出检查点提示",
+      "ok": true,
+      "detail": "{\"event\":0.0025008431970450686,\"result\":null,\"next\":1,\"remaining\":6.9858341775303785,\"msg\":\"检查点  +7 秒\"}",
+      "evidence": "真实 simulate()+update()"
+    },
+    {
+      "item": "PC1280x800/登录 [探针] 真实物理稍早超时按实际距离结算且不伪装冲线",
+      "ok": true,
+      "detail": "{\"event\":0.0025008431970450686,\"result\":{\"reason\":\"timeout\",\"won\":false,\"time\":0.0024908431970450686,\"distance\":506.99920026973206,\"nextTarget\":507},\"next\":0,\"resultText\":\"时间耗尽\",\"stats\":[\"本局用时00:00.002\",\"已行驶0.51 km\",\"下一目标检查点 · 1 m\",\"说明本局不计生涯奖励\"],\"finishCalls\":1}",
+      "evidence": "真实 simulate()+update()"
+    },
+    {
+      "item": "PC1280x800/登录 [探针] 先超时、同一步稍后跨终点不记录圈数或播放过线音效",
+      "ok": true,
+      "detail": "{\"result\":{\"reason\":\"timeout\",\"won\":false,\"time\":0.0001,\"distance\":2027.9079974662516,\"nextTarget\":2028},\"snap\":{\"lapTimes\":[],\"events\":[],\"heroFinish\":0,\"heroD\":2028.5664555209516,\"heroV\":79.97466666666666},\"finishCalls\":1,\"stats\":[\"本局用时00:00.000\",\"已行驶2.03 km\",\"下一目标终点 · 1 m\",\"说明本局不计生涯奖励\"]}",
+      "evidence": "真实 simulate()+update()"
+    },
+    {
+      "item": "PC1280x800/登录 [探针补测] 追击赛对手先到、玩家同一步稍后跨线不伪造玩家过线",
+      "ok": true,
+      "detail": "{\"snap\":{\"heroD\":2028.3677277952665,\"heroFinish\":0,\"lapTimes\":[],\"events\":[],\"result\":{\"reason\":\"lost\",\"won\":false,\"time\":0.0012495235725794472,\"distance\":2027.8001209944302}},\"L\":2028,\"finishCalls\":1,\"resultText\":\"未追上对手\"}",
+      "evidence": "真实 simulate()+update()"
+    },
+    {
+      "item": "PC1280x800/登录 结算只执行一次且边界验证不写存档/无奖励调用",
+      "ok": true,
+      "detail": "{\"once\":{\"before\":1,\"after\":1,\"phase\":\"finish\"},\"phase\":\"finish\",\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0}}",
+      "evidence": "探针计数+存储快照"
+    },
+    {
+      "item": "PC1280x800/登录 边界验证无云覆盖写入且无页面脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[\"resolve_session\"],\"errs\":[]}",
+      "evidence": "模拟SDK+控制台"
+    },
+    {
+      "item": "PC1280x800/登录 返回赛前地图可恢复原地图与天气",
+      "ok": true,
+      "detail": "{\"before\":\"bay\",\"climate\":\"clear\",\"checkpointCourse\":\"port\"}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "PC1280x800/登录 暂停不扣赛时且面板显示检查点续时与剩余时间",
+      "ok": true,
+      "detail": "{\"phase\":\"paused\",\"elapsed\":0.591666666666667,\"remaining\":8.408333333333367,\"later\":{\"elapsed\":0.591666666666667,\"remaining\":8.408333333333367},\"caption\":\"夜港高架 · 晴朗 · 检查点续时\",\"stats\":[\"剩余时间8.4 秒\",\"已行驶0.00 km\",\"比赛用时00:00.592\"]}",
+      "evidence": "真实按钮+主循环"
+    },
+    {
+      "item": "PC1280x800/登录 继续后赛时恢复消耗",
+      "ok": true,
+      "detail": "{\"from\":8.408333333333367,\"to\":7.908333333333386}",
+      "evidence": "真实按钮+主循环"
+    },
+    {
+      "item": "PC1280x800/登录 切后台释放输入并冻结赛时",
+      "ok": true,
+      "detail": "{\"heldBefore\":[\"right\"],\"background\":{\"keys\":[],\"held\":[],\"down\":[],\"steering\":[],\"remaining\":7.908333333333386},\"later\":7.908333333333386}",
+      "evidence": "真实按键+可见性事件+探针"
+    },
+    {
+      "item": "PC1280x800/登录 重开保留续时模式、9 秒与检查点复位、结果清空",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"mode\":\"checkpoint\",\"checkpoint\":{\"config\":{\"mode\":\"checkpoint\",\"course\":\"port\",\"rule\":\"ordinary-current\",\"participants\":[0],\"distance\":2028},\"points\":[507,1014,1521],\"remaining\":9,\"bonus\":7,\"next\":0,\"result\":null},\"finishCalls\":0}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "PC1280x800/登录 返回恢复赛前地图、天气与模式",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"bay\",\"climate\":\"clear\"},\"returned\":{\"phase\":\"home\",\"course\":\"bay\",\"climate\":\"clear\",\"mode\":\"race\"}}",
+      "evidence": "真实按钮+存储快照"
+    },
+    {
+      "item": "PC1280x800/登录 减少动态效果时跳过动画直接弹结算面板",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"skipHidden\":true,\"panelOpen\":true,\"finishCalls\":1,\"result\":{\"reason\":\"finished\",\"won\":true,\"time\":0.001250396023642734,\"distance\":2028}}",
+      "evidence": "真实主循环+探针"
+    },
+    {
+      "item": "PC1280x800/登录 流程与结算无云覆盖写入、无奖励调用、无页面脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[\"resolve_session\"],\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"errs\":[]}",
+      "evidence": "模拟SDK+探针+控制台"
+    },
+    {
+      "item": "PC1280x800/登录 旧三站/六站顺序与 R1 长度上限不变",
+      "ok": true,
+      "detail": "{\"three\":[5,1,3],\"six\":[5,0,1,2,3,4],\"r1\":false}",
+      "evidence": "探针"
+    },
+    {
+      "item": "PC1280x800/登录 B1 末位淘汰赛入口与六车发车",
+      "ok": true,
+      "detail": "{\"mode\":\"elimination\",\"cars\":6}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/登录 B1 五轮淘汰计数 6→5→4→3→2→1",
+      "ok": true,
+      "detail": "{\"counts\":[6,5,4,3,2,1],\"result\":{\"position\":1,\"reason\":\"win\",\"won\":true,\"time\":0.035202226936094434,\"distance\":10140},\"phase\":\"finish\"}",
+      "evidence": "探针"
+    },
+    {
+      "item": "PC1280x800/登录 B2 雾岭下行入口与开放路线仍有效",
+      "ok": true,
+      "detail": "{\"mode\":\"descent\",\"cars\":6,\"L\":4629,\"LAPS\":1,\"session\":{\"mode\":\"descent\",\"course\":\"mist-descent\",\"rule\":\"ordinary-current\",\"participants\":[0,1,2,3,4,5],\"distance\":4629,\"result\":null}}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "PC1280x800/登录 B3 追击赛入口与双车 80 m 发车仍有效",
+      "ok": true,
+      "detail": "{\"mode\":\"pursuit\",\"cars\":2,\"carD\":[0,80],\"L\":2028,\"LAPS\":1,\"config\":{\"mode\":\"pursuit\",\"course\":\"port\",\"rule\":\"ordinary-current\",\"participants\":[0,1],\"distance\":2028}}",
+      "evidence": "真实触点/按钮+探针"
+    },
+    {
+      "item": "PC1280x800/登录 普通竞速仍为旧六图多圈",
+      "ok": true,
+      "detail": "{\"mode\":\"race\",\"laps\":6,\"course\":\"port\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/登录 首页单圈计时仍为 v2",
+      "ok": true,
+      "detail": "{\"trial\":true,\"preferred\":2}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/登录 更多工具经典计时仍为 v1",
+      "ok": true,
+      "detail": "{\"trial\":true,\"preferred\":1}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/登录 每日挑战仍固定 v1 且回调完整",
+      "ok": true,
+      "detail": "{\"daily\":{\"rule\":1,\"key\":\"nightshift-trial-v1-random-R1-0000001\",\"daily\":true},\"timeMs\":31485,\"samples\":755}",
+      "evidence": "真实按钮+回调探针"
+    },
+    {
+      "item": "PC1280x800/登录 未完成锦标赛与旧档读取正常",
+      "ok": true,
+      "detail": "{\"series\":{\"open\":true,\"title\":\"第 1 站完成 · 总排名第 1 名\",\"info\":\"专业 · 夜港高架 · 第 1 名 · 2100:00.000\",\"race\":\"下一站 · 极光冰原\",\"boardSize\":3,\"savedRounds\":1,\"nextIndex\":2},\"cupBefore\":true}",
+      "evidence": "真实按钮+本地存储"
+    },
+    {
+      "item": "PC1280x800/登录 收藏与旧成就/生涯数据保留",
+      "ok": true,
+      "detail": "{\"favorites\":\"[\\\"port\\\",\\\"ice\\\"]\",\"careerRaces\":40}",
+      "evidence": "真实按钮+本地存储"
+    },
+    {
+      "item": "PC1280x800/登录 回归无云覆盖写入且无脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[\"resolve_session\",\"current_challenge\",\"my_rank\",\"claim_entry\",\"submit_result\"],\"errs\":[]}",
+      "evidence": "模拟SDK+控制台"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "at": "2026-12-23T11:27:00+08:00",
+  "scope": "B3 检查点续时浏览器验证脚本首轮问题（测试环境/探针，非产品代码缺陷）",
+  "productHtmlSha256": "afa3f25c248dfc17fe9edf6ac9441640720b3baf0174dac9a5abe0f1cd609c54",
+  "assertionPolicy": "未删除、放宽或绕过任何产品断言；仅修正探针与测试夹具后重跑",
+  "failures": [
+    {
+      "id": "SCRIPT-01",
+      "error": "ReferenceError: mini is not defined at Object.gateInfo",
+      "cause": "gateInfo 探针直接引用了 telemetry() 局部变量 mini/offset/m，未从 W/H/sideHud/touch/safeLeft/safeTop 重算",
+      "fix": "在 gateInfo 内按 telemetry() 相同公式重算 mini/m/offset/hudTop"
+    },
+    {
+      "id": "SCRIPT-02",
+      "error": "TypeError: Cannot read properties of undefined (reading 'next') / reading '0' at hudMatches",
+      "cause": "hudSamples 记录为扁平对象但 hudMatches 读取 s.checkpoint.points；且未保存 points",
+      "fix": "hudSamples 保存 points，hudMatches 兼容 s.checkpoint||s 并使用 s.points"
+    },
+    {
+      "id": "SCRIPT-03",
+      "error": "TypeError: Cannot read properties of undefined (reading 'includes') at verifyBoundary",
+      "cause": "boundary engineCheckpointExact 未返回产品 msg 字符串",
+      "fix": "在探针 boundary 返回 msg，供检查点提示文案断言"
+    },
+    {
+      "id": "SCRIPT-04",
+      "error": "ReferenceError: L is not defined at verifyBoundary",
+      "cause": "verifyBoundary 在 Node 侧引用了页面变量 L",
+      "fix": "通过 state().L 获取赛道长度"
+    },
+    {
+      "id": "SCRIPT-05",
+      "error": "1 项断言失败：multiSameStep expected remaining 15/14, actual 5/4",
+      "cause": "纯核心夹具 bonus 传 2 而断言按产品 bonus=7 计算",
+      "fix": "夹具 bonus 改为与产品一致的 7，exactCheckpoint 期望相应修正为 6.5（含步末时间消耗）"
+    }
+  ],
+  "afterFix": "quick single-combo 45/45 pass；随后执行完整 3 视口 × 登录/未登录矩阵"
+}

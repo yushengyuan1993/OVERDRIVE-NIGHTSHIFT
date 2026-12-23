@@ -5,7 +5,7 @@ function part(a,b){const i=html.indexOf(a),j=html.indexOf(b,i+1);assert(i>=0&&j>
 const api=vm.runInNewContext([
  `const TRIAL_RULE_V1=1,TRIAL_RULE_V2=2,nodes=new Map();
  const $=id=>{if(!nodes.has(id))nodes.set(id,{open:false,hidden:false,onclick:null,close(){this.open=false},click(){this.onclick?.()}});return nodes.get(id)};
- let dailyRun=null,activeTrialRule=1,phase='home',trial=false,cup=null,elimination=null,pursuit=null,descentReturn=null,course={},returnGenerated=null,courseIndex=0,returnCourse=0,lastTime=0,acc=0,lastRead=null;
+ let dailyRun=null,activeTrialRule=1,phase='home',trial=false,cup=null,elimination=null,pursuit=null,checkpointRun=null,descentReturn=null,course={},returnGenerated=null,courseIndex=0,returnCourse=0,lastTime=0,acc=0,lastRead=null;
  const readRecord=v=>{lastRead=v},release=()=>{},resetRace=(timed,rule)=>{trial=timed;activeTrialRule=timed?(dailyRun?1:rule):1},controls=()=>{},announce=()=>{},loadCourse=()=>{},performance={now:()=>0},synth={cue(){},update(){}};`,
  part('function trialRuleFor(', 'function trialKey('),part('function start(timed=', '// 锦标赛只保存'),part("$('start').onclick=", "$('resume').onclick="),
  `({nodes,start,home,click:id=>$(id).click(),setPhase:v=>{phase=v},state:()=>({daily:dailyRun,rule:activeTrialRule,phase,trial,lastRead})})`

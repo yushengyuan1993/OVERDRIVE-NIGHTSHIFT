@@ -1,0 +1,344 @@
+{
+  "meta": {
+    "at": "2026-12-23T03:29:51.693Z",
+    "node": "v22.23.4",
+    "chrome": "Google Chrome 159.0.8154.113",
+    "htmlSha256": "afa3f25c248dfc17fe9edf6ac9441640720b3baf0174dac9a5abe0f1cd609c54",
+    "mode": "离线 game.invalid + 内存桩模拟 SDK + 合成存档；桌面 Chrome 模拟视口，非实体手机；未验证微信内置浏览器",
+    "environment": "竖屏402x776触控 / 横屏776x402触控 / PC1280x800PC × 登录/未登录；账号 10007 为合成账号",
+    "evidencePolicy": "真实入口/按钮/键盘=Playwright；触点=CDP Input.dispatchTouchEvent；注入探针=读取真实内部状态或布置插值边界；不布置连续驾驶位置；非实体手机实测；玩家主观体验未执行",
+    "noRealCloud": true,
+    "part": "skip"
+  },
+  "summary": {
+    "total": 54,
+    "pass": 54,
+    "fail": 0
+  },
+  "results": [
+    {
+      "item": "竖屏402x776/未登录 返回赛前地图可恢复原地图与天气",
+      "ok": true,
+      "detail": "{\"before\":\"bay\",\"climate\":\"clear\",\"checkpointCourse\":\"port\"}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 暂停不扣赛时且面板显示检查点续时与剩余时间",
+      "ok": true,
+      "detail": "{\"phase\":\"paused\",\"elapsed\":0.591666666666667,\"remaining\":8.408333333333367,\"later\":{\"elapsed\":0.591666666666667,\"remaining\":8.408333333333367},\"caption\":\"夜港高架 · 晴朗 · 检查点续时\",\"stats\":[\"剩余时间8.4 秒\",\"已行驶0.00 km\",\"比赛用时00:00.592\"]}",
+      "evidence": "真实按钮+主循环"
+    },
+    {
+      "item": "竖屏402x776/未登录 继续后赛时恢复消耗",
+      "ok": true,
+      "detail": "{\"from\":8.408333333333367,\"to\":7.908333333333386}",
+      "evidence": "真实按钮+主循环"
+    },
+    {
+      "item": "竖屏402x776/未登录 切后台释放输入并冻结赛时",
+      "ok": true,
+      "detail": "{\"heldBefore\":[\"right\"],\"background\":{\"keys\":[],\"held\":[],\"down\":[],\"steering\":[],\"remaining\":7.908333333333386},\"later\":7.908333333333386}",
+      "evidence": "真实按键+可见性事件+探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 重开保留续时模式、9 秒与检查点复位、结果清空",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"mode\":\"checkpoint\",\"checkpoint\":{\"config\":{\"mode\":\"checkpoint\",\"course\":\"port\",\"rule\":\"ordinary-current\",\"participants\":[0],\"distance\":2028},\"points\":[507,1014,1521],\"remaining\":9,\"bonus\":7,\"next\":0,\"result\":null},\"finishCalls\":0}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 返回恢复赛前地图、天气与模式",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"bay\",\"climate\":\"clear\"},\"returned\":{\"phase\":\"home\",\"course\":\"bay\",\"climate\":\"clear\",\"mode\":\"race\"}}",
+      "evidence": "真实按钮+存储快照"
+    },
+    {
+      "item": "竖屏402x776/未登录 非减少动态效果时跳过结算动画按钮可见且点击后弹面板",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"skipHidden\":false,\"panelOpen\":false,\"finishCalls\":1,\"result\":{\"reason\":\"finished\",\"won\":true,\"time\":0.001250396023642734,\"distance\":2028}}",
+      "evidence": "真实主循环+探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 点击「点按跳过」后弹出独立结算面板且只结算一次",
+      "ok": true,
+      "detail": "{\"panelOpen\":true,\"finishCalls\":1,\"result\":\"挑战完成\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 流程与结算无云覆盖写入、无奖励调用、无页面脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[],\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"errs\":[]}",
+      "evidence": "模拟SDK+探针+控制台"
+    },
+    {
+      "item": "竖屏402x776/登录 返回赛前地图可恢复原地图与天气",
+      "ok": true,
+      "detail": "{\"before\":\"bay\",\"climate\":\"clear\",\"checkpointCourse\":\"port\"}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "竖屏402x776/登录 暂停不扣赛时且面板显示检查点续时与剩余时间",
+      "ok": true,
+      "detail": "{\"phase\":\"paused\",\"elapsed\":0.591666666666667,\"remaining\":8.408333333333367,\"later\":{\"elapsed\":0.591666666666667,\"remaining\":8.408333333333367},\"caption\":\"夜港高架 · 晴朗 · 检查点续时\",\"stats\":[\"剩余时间8.4 秒\",\"已行驶0.00 km\",\"比赛用时00:00.592\"]}",
+      "evidence": "真实按钮+主循环"
+    },
+    {
+      "item": "竖屏402x776/登录 继续后赛时恢复消耗",
+      "ok": true,
+      "detail": "{\"from\":8.408333333333367,\"to\":7.908333333333386}",
+      "evidence": "真实按钮+主循环"
+    },
+    {
+      "item": "竖屏402x776/登录 切后台释放输入并冻结赛时",
+      "ok": true,
+      "detail": "{\"heldBefore\":[\"right\"],\"background\":{\"keys\":[],\"held\":[],\"down\":[],\"steering\":[],\"remaining\":7.908333333333386},\"later\":7.908333333333386}",
+      "evidence": "真实按键+可见性事件+探针"
+    },
+    {
+      "item": "竖屏402x776/登录 重开保留续时模式、9 秒与检查点复位、结果清空",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"mode\":\"checkpoint\",\"checkpoint\":{\"config\":{\"mode\":\"checkpoint\",\"course\":\"port\",\"rule\":\"ordinary-current\",\"participants\":[0],\"distance\":2028},\"points\":[507,1014,1521],\"remaining\":9,\"bonus\":7,\"next\":0,\"result\":null},\"finishCalls\":0}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "竖屏402x776/登录 返回恢复赛前地图、天气与模式",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"bay\",\"climate\":\"clear\"},\"returned\":{\"phase\":\"home\",\"course\":\"bay\",\"climate\":\"clear\",\"mode\":\"race\"}}",
+      "evidence": "真实按钮+存储快照"
+    },
+    {
+      "item": "竖屏402x776/登录 非减少动态效果时跳过结算动画按钮可见且点击后弹面板",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"skipHidden\":false,\"panelOpen\":false,\"finishCalls\":1,\"result\":{\"reason\":\"finished\",\"won\":true,\"time\":0.001250396023642734,\"distance\":2028}}",
+      "evidence": "真实主循环+探针"
+    },
+    {
+      "item": "竖屏402x776/登录 点击「点按跳过」后弹出独立结算面板且只结算一次",
+      "ok": true,
+      "detail": "{\"panelOpen\":true,\"finishCalls\":1,\"result\":\"挑战完成\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 流程与结算无云覆盖写入、无奖励调用、无页面脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[\"resolve_session\"],\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"errs\":[]}",
+      "evidence": "模拟SDK+探针+控制台"
+    },
+    {
+      "item": "横屏776x402/未登录 返回赛前地图可恢复原地图与天气",
+      "ok": true,
+      "detail": "{\"before\":\"bay\",\"climate\":\"clear\",\"checkpointCourse\":\"port\"}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "横屏776x402/未登录 暂停不扣赛时且面板显示检查点续时与剩余时间",
+      "ok": true,
+      "detail": "{\"phase\":\"paused\",\"elapsed\":0.591666666666667,\"remaining\":8.408333333333367,\"later\":{\"elapsed\":0.591666666666667,\"remaining\":8.408333333333367},\"caption\":\"夜港高架 · 晴朗 · 检查点续时\",\"stats\":[\"剩余时间8.4 秒\",\"已行驶0.00 km\",\"比赛用时00:00.592\"]}",
+      "evidence": "真实按钮+主循环"
+    },
+    {
+      "item": "横屏776x402/未登录 继续后赛时恢复消耗",
+      "ok": true,
+      "detail": "{\"from\":8.408333333333367,\"to\":7.908333333333386}",
+      "evidence": "真实按钮+主循环"
+    },
+    {
+      "item": "横屏776x402/未登录 切后台释放输入并冻结赛时",
+      "ok": true,
+      "detail": "{\"heldBefore\":[\"right\"],\"background\":{\"keys\":[],\"held\":[],\"down\":[],\"steering\":[],\"remaining\":7.908333333333386},\"later\":7.908333333333386}",
+      "evidence": "真实按键+可见性事件+探针"
+    },
+    {
+      "item": "横屏776x402/未登录 重开保留续时模式、9 秒与检查点复位、结果清空",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"mode\":\"checkpoint\",\"checkpoint\":{\"config\":{\"mode\":\"checkpoint\",\"course\":\"port\",\"rule\":\"ordinary-current\",\"participants\":[0],\"distance\":2028},\"points\":[507,1014,1521],\"remaining\":9,\"bonus\":7,\"next\":0,\"result\":null},\"finishCalls\":0}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "横屏776x402/未登录 返回恢复赛前地图、天气与模式",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"bay\",\"climate\":\"clear\"},\"returned\":{\"phase\":\"home\",\"course\":\"bay\",\"climate\":\"clear\",\"mode\":\"race\"}}",
+      "evidence": "真实按钮+存储快照"
+    },
+    {
+      "item": "横屏776x402/未登录 非减少动态效果时跳过结算动画按钮可见且点击后弹面板",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"skipHidden\":false,\"panelOpen\":false,\"finishCalls\":1,\"result\":{\"reason\":\"finished\",\"won\":true,\"time\":0.001250396023642734,\"distance\":2028}}",
+      "evidence": "真实主循环+探针"
+    },
+    {
+      "item": "横屏776x402/未登录 点击「点按跳过」后弹出独立结算面板且只结算一次",
+      "ok": true,
+      "detail": "{\"panelOpen\":true,\"finishCalls\":1,\"result\":\"挑战完成\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 流程与结算无云覆盖写入、无奖励调用、无页面脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[],\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"errs\":[]}",
+      "evidence": "模拟SDK+探针+控制台"
+    },
+    {
+      "item": "横屏776x402/登录 返回赛前地图可恢复原地图与天气",
+      "ok": true,
+      "detail": "{\"before\":\"bay\",\"climate\":\"clear\",\"checkpointCourse\":\"port\"}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "横屏776x402/登录 暂停不扣赛时且面板显示检查点续时与剩余时间",
+      "ok": true,
+      "detail": "{\"phase\":\"paused\",\"elapsed\":0.591666666666667,\"remaining\":8.408333333333367,\"later\":{\"elapsed\":0.591666666666667,\"remaining\":8.408333333333367},\"caption\":\"夜港高架 · 晴朗 · 检查点续时\",\"stats\":[\"剩余时间8.4 秒\",\"已行驶0.00 km\",\"比赛用时00:00.592\"]}",
+      "evidence": "真实按钮+主循环"
+    },
+    {
+      "item": "横屏776x402/登录 继续后赛时恢复消耗",
+      "ok": true,
+      "detail": "{\"from\":8.408333333333367,\"to\":7.908333333333386}",
+      "evidence": "真实按钮+主循环"
+    },
+    {
+      "item": "横屏776x402/登录 切后台释放输入并冻结赛时",
+      "ok": true,
+      "detail": "{\"heldBefore\":[\"right\"],\"background\":{\"keys\":[],\"held\":[],\"down\":[],\"steering\":[],\"remaining\":7.908333333333386},\"later\":7.908333333333386}",
+      "evidence": "真实按键+可见性事件+探针"
+    },
+    {
+      "item": "横屏776x402/登录 重开保留续时模式、9 秒与检查点复位、结果清空",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"mode\":\"checkpoint\",\"checkpoint\":{\"config\":{\"mode\":\"checkpoint\",\"course\":\"port\",\"rule\":\"ordinary-current\",\"participants\":[0],\"distance\":2028},\"points\":[507,1014,1521],\"remaining\":9,\"bonus\":7,\"next\":0,\"result\":null},\"finishCalls\":0}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "横屏776x402/登录 返回恢复赛前地图、天气与模式",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"bay\",\"climate\":\"clear\"},\"returned\":{\"phase\":\"home\",\"course\":\"bay\",\"climate\":\"clear\",\"mode\":\"race\"}}",
+      "evidence": "真实按钮+存储快照"
+    },
+    {
+      "item": "横屏776x402/登录 非减少动态效果时跳过结算动画按钮可见且点击后弹面板",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"skipHidden\":false,\"panelOpen\":false,\"finishCalls\":1,\"result\":{\"reason\":\"finished\",\"won\":true,\"time\":0.001250396023642734,\"distance\":2028}}",
+      "evidence": "真实主循环+探针"
+    },
+    {
+      "item": "横屏776x402/登录 点击「点按跳过」后弹出独立结算面板且只结算一次",
+      "ok": true,
+      "detail": "{\"panelOpen\":true,\"finishCalls\":1,\"result\":\"挑战完成\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/登录 流程与结算无云覆盖写入、无奖励调用、无页面脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[\"resolve_session\"],\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"errs\":[]}",
+      "evidence": "模拟SDK+探针+控制台"
+    },
+    {
+      "item": "PC1280x800/未登录 返回赛前地图可恢复原地图与天气",
+      "ok": true,
+      "detail": "{\"before\":\"bay\",\"climate\":\"clear\",\"checkpointCourse\":\"port\"}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "PC1280x800/未登录 暂停不扣赛时且面板显示检查点续时与剩余时间",
+      "ok": true,
+      "detail": "{\"phase\":\"paused\",\"elapsed\":0.591666666666667,\"remaining\":8.408333333333367,\"later\":{\"elapsed\":0.591666666666667,\"remaining\":8.408333333333367},\"caption\":\"夜港高架 · 晴朗 · 检查点续时\",\"stats\":[\"剩余时间8.4 秒\",\"已行驶0.00 km\",\"比赛用时00:00.592\"]}",
+      "evidence": "真实按钮+主循环"
+    },
+    {
+      "item": "PC1280x800/未登录 继续后赛时恢复消耗",
+      "ok": true,
+      "detail": "{\"from\":8.408333333333367,\"to\":7.908333333333386}",
+      "evidence": "真实按钮+主循环"
+    },
+    {
+      "item": "PC1280x800/未登录 切后台释放输入并冻结赛时",
+      "ok": true,
+      "detail": "{\"heldBefore\":[\"right\"],\"background\":{\"keys\":[],\"held\":[],\"down\":[],\"steering\":[],\"remaining\":7.908333333333386},\"later\":7.908333333333386}",
+      "evidence": "真实按键+可见性事件+探针"
+    },
+    {
+      "item": "PC1280x800/未登录 重开保留续时模式、9 秒与检查点复位、结果清空",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"mode\":\"checkpoint\",\"checkpoint\":{\"config\":{\"mode\":\"checkpoint\",\"course\":\"port\",\"rule\":\"ordinary-current\",\"participants\":[0],\"distance\":2028},\"points\":[507,1014,1521],\"remaining\":9,\"bonus\":7,\"next\":0,\"result\":null},\"finishCalls\":0}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "PC1280x800/未登录 返回恢复赛前地图、天气与模式",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"bay\",\"climate\":\"clear\"},\"returned\":{\"phase\":\"home\",\"course\":\"bay\",\"climate\":\"clear\",\"mode\":\"race\"}}",
+      "evidence": "真实按钮+存储快照"
+    },
+    {
+      "item": "PC1280x800/未登录 非减少动态效果时跳过结算动画按钮可见且点击后弹面板",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"skipHidden\":false,\"panelOpen\":false,\"finishCalls\":1,\"result\":{\"reason\":\"finished\",\"won\":true,\"time\":0.001250396023642734,\"distance\":2028}}",
+      "evidence": "真实主循环+探针"
+    },
+    {
+      "item": "PC1280x800/未登录 点击「点按跳过」后弹出独立结算面板且只结算一次",
+      "ok": true,
+      "detail": "{\"panelOpen\":true,\"finishCalls\":1,\"result\":\"挑战完成\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 流程与结算无云覆盖写入、无奖励调用、无页面脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[],\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"errs\":[]}",
+      "evidence": "模拟SDK+探针+控制台"
+    },
+    {
+      "item": "PC1280x800/登录 返回赛前地图可恢复原地图与天气",
+      "ok": true,
+      "detail": "{\"before\":\"bay\",\"climate\":\"clear\",\"checkpointCourse\":\"port\"}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "PC1280x800/登录 暂停不扣赛时且面板显示检查点续时与剩余时间",
+      "ok": true,
+      "detail": "{\"phase\":\"paused\",\"elapsed\":0.591666666666667,\"remaining\":8.408333333333367,\"later\":{\"elapsed\":0.591666666666667,\"remaining\":8.408333333333367},\"caption\":\"夜港高架 · 晴朗 · 检查点续时\",\"stats\":[\"剩余时间8.4 秒\",\"已行驶0.00 km\",\"比赛用时00:00.592\"]}",
+      "evidence": "真实按钮+主循环"
+    },
+    {
+      "item": "PC1280x800/登录 继续后赛时恢复消耗",
+      "ok": true,
+      "detail": "{\"from\":8.408333333333367,\"to\":7.908333333333386}",
+      "evidence": "真实按钮+主循环"
+    },
+    {
+      "item": "PC1280x800/登录 切后台释放输入并冻结赛时",
+      "ok": true,
+      "detail": "{\"heldBefore\":[\"right\"],\"background\":{\"keys\":[],\"held\":[],\"down\":[],\"steering\":[],\"remaining\":7.908333333333386},\"later\":7.908333333333386}",
+      "evidence": "真实按键+可见性事件+探针"
+    },
+    {
+      "item": "PC1280x800/登录 重开保留续时模式、9 秒与检查点复位、结果清空",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"mode\":\"checkpoint\",\"checkpoint\":{\"config\":{\"mode\":\"checkpoint\",\"course\":\"port\",\"rule\":\"ordinary-current\",\"participants\":[0],\"distance\":2028},\"points\":[507,1014,1521],\"remaining\":9,\"bonus\":7,\"next\":0,\"result\":null},\"finishCalls\":0}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "PC1280x800/登录 返回恢复赛前地图、天气与模式",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"bay\",\"climate\":\"clear\"},\"returned\":{\"phase\":\"home\",\"course\":\"bay\",\"climate\":\"clear\",\"mode\":\"race\"}}",
+      "evidence": "真实按钮+存储快照"
+    },
+    {
+      "item": "PC1280x800/登录 非减少动态效果时跳过结算动画按钮可见且点击后弹面板",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"skipHidden\":false,\"panelOpen\":false,\"finishCalls\":1,\"result\":{\"reason\":\"finished\",\"won\":true,\"time\":0.001250396023642734,\"distance\":2028}}",
+      "evidence": "真实主循环+探针"
+    },
+    {
+      "item": "PC1280x800/登录 点击「点按跳过」后弹出独立结算面板且只结算一次",
+      "ok": true,
+      "detail": "{\"panelOpen\":true,\"finishCalls\":1,\"result\":\"挑战完成\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/登录 流程与结算无云覆盖写入、无奖励调用、无页面脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[\"resolve_session\"],\"rewardCalls\":{\"rewardRace\":0,\"raceResult\":0,\"timeTrialResult\":0,\"scoreRound\":0},\"errs\":[]}",
+      "evidence": "模拟SDK+探针+控制台"
+    }
+  ]
+}
