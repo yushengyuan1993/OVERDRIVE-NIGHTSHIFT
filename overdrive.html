@@ -3803,6 +3803,34 @@ function bayPassage(first,last){
    previous=edge;
  }
 }
+// 冰湖实际路段前设置低亮度雪花标记，位置随路面分段定义，不改变抓地。
+function iceWarning(){
+ const start=pavements[2].ranges[0][0];
+ for(const d of [start-72,start-36]){
+   const a=at(d);
+   for(const side of [-1,1]){
+     const x=side*11.45,z=-.15;
+     block(a,x,3,0,1.3,2,.16,'#163b53');
+     for(const angle of [0,PI/3,2*PI/3]){
+       const dx=.42*cos(angle),dy=.42*sin(angle);
+       beam(point(a,x-dx,3-dy,z),point(a,x+dx,3+dy,z),.12,'#50bed2',.55);
+     }
+   }
+ }
+}
+// 固定峡谷路肩外的静态岩壁由远及近再展开，留出原有完整车道。
+function mesaContours(){
+ const first=570,last=810,steps=12;
+ for(const side of [-1,1]){
+   let prev;
+   for(let i=0;i<=steps;i++){
+     const d=mix(first,last,i/steps),a=at(d),width=35-12*sin(PI*i/steps),height=12+9*sin(PI*i/steps);
+     const p=point(a,side*width,-6),q=point(a,side*width,height);
+     if(prev)quad(prev[0],p,q,prev[1],'#a5573d',.12);
+     prev=[p,q];
+   }
+ }
+}
 function landmarks(){
  if(course.code)return routeLandmarks();
  for(const section of shelters[course.id]||[]){if(course.id==='bay')bayPassage(...section);else passage(...section)}
@@ -3823,9 +3851,11 @@ function landmarks(){
      break;
    case 'ice':
      for(const s of [.052,.18,.462,.637,.867])escarpment(s*L,s<.4?1:-1,true);
+     iceWarning();
      break;
    case 'mesa':
      for(const s of [.047,.20,.22,.43,.676,.81,.93])arch(s*L);
+     mesaContours();
      for(const s of [.104,.345,.5,.76])escarpment(s*L,s<.42?-1:1,false);
      break;
    case 'orbit':

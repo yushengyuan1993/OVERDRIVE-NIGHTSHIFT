@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "at": "2026-12-23T08:52:54.824Z",
+    "elapsedMs": 16110,
+    "node": "v22.23.4",
+    "browser": "桌面 Chrome 159 via Playwright channel=chrome（WebGL2/SwiftShader）",
+    "env": "离线 game.invalid + 模拟 SDK + 合成存档；合成测试账号 10007；桌面模拟不描述为实体手机实测",
+    "part": "d4-probe",
+    "shots": false,
+    "productSha256": "7980504ca031a89e4faa08a795ff601cbcde1f58c32bbd3d132f3df058c6b1a6",
+    "baselineSha256": "c00fe99440cfc578ce0bd586720a174211d44b72702282cdf266d8b38c10e0b8"
+  },
+  "summary": {
+    "total": 3,
+    "pass": 3,
+    "fail": 0
+  },
+  "results": [
+    {
+      "item": "竖屏402x776 [探针] 峡谷轮廓 条件矩阵与距离扫掠全部通过",
+      "ok": true,
+      "detail": "{\"okCount\":13,\"count\":13,\"obsDs\":[480],\"climates\":[\"clear\"],\"views\":[0,1],\"reduced\":[false,true],\"sweep\":[480,540,630,690,750],\"geometryOk\":true,\"groups\":{\"b570\":{\"onScreen\":27,\"featureColor\":27,\"minAbsX\":28.77691510970402,\"maxAbsX\":34.999987828812465,\"minX\":50.99739816315632,\"maxX\":394.69417563999053,\"minY\":299.21692906371675,\"maxY\":444.59629925067213},\"b690\":{\"onScreen\":51,\"featureColor\":51,\"minAbsX\":22.941354917193728,\"maxAbsX\":24.82235223640972,\"minX\":6.885926164153739,\"maxX\":226.61954764765724,\"minY\":330.8360893314423,\"maxY\":460.1155382503295},\"b810\":{\"onScreen\":0,\"featureColor\":0,\"minAbsX\":null,\"maxAbsX\":null,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}},\"narrow\":{\"b570\":{\"onScreen\":30,\"featureColor\":30,\"minAbsX\":28.77691510970402,\"maxAbsX\":35.087457530604176,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"b690\":{\"onScreen\":60,\"featureColor\":60,\"minAbsX\":22.941354917193728,\"maxAbsX\":24.82235223640972,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"b810\":{\"onScreen\":30,\"featureColor\":30,\"minAbsX\":28.97342045640238,\"maxAbsX\":35.000022176743975,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}}",
+      "evidence": "[探针] 注入位置"
+    },
+    {
+      "item": "横屏776x402 [探针] 峡谷轮廓 条件矩阵与距离扫掠全部通过",
+      "ok": true,
+      "detail": "{\"okCount\":13,\"count\":13,\"obsDs\":[480],\"climates\":[\"clear\"],\"views\":[0,1],\"reduced\":[false,true],\"sweep\":[480,540,630,690,750],\"geometryOk\":true,\"groups\":{\"b570\":{\"onScreen\":30,\"featureColor\":30,\"minAbsX\":28.77691510970402,\"maxAbsX\":35.087457530604176,\"minX\":283.31202132383584,\"maxX\":561.9484125526789,\"minY\":125.95890259726575,\"maxY\":228.1396168080166},\"b690\":{\"onScreen\":60,\"featureColor\":60,\"minAbsX\":22.941354917193728,\"maxAbsX\":24.82235223640972,\"minX\":214.13197666512824,\"maxX\":405.2574709173686,\"minY\":149.7203032926475,\"maxY\":244.6455090102843},\"b810\":{\"onScreen\":30,\"featureColor\":30,\"minAbsX\":28.97342045640238,\"maxAbsX\":35.000022176743975,\"minX\":90.4533279073591,\"maxX\":204.79769467083455,\"minY\":183.5896988475285,\"maxY\":269.87826049756467}},\"narrow\":{\"b570\":{\"onScreen\":30,\"featureColor\":30,\"minAbsX\":28.77691510970402,\"maxAbsX\":35.087457530604176,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"b690\":{\"onScreen\":60,\"featureColor\":60,\"minAbsX\":22.941354917193728,\"maxAbsX\":24.82235223640972,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"b810\":{\"onScreen\":30,\"featureColor\":30,\"minAbsX\":28.97342045640238,\"maxAbsX\":35.000022176743975,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}}",
+      "evidence": "[探针] 注入位置"
+    },
+    {
+      "item": "PC1280x800 [探针] 峡谷轮廓 条件矩阵与距离扫掠全部通过",
+      "ok": true,
+      "detail": "{\"okCount\":13,\"count\":13,\"obsDs\":[480],\"climates\":[\"clear\"],\"views\":[0,1],\"reduced\":[false,true],\"sweep\":[480,540,630,690,750],\"geometryOk\":true,\"groups\":{\"b570\":{\"onScreen\":30,\"featureColor\":30,\"minAbsX\":28.77691510970402,\"maxAbsX\":35.087457530604176,\"minX\":429.7999148817918,\"maxX\":983.0097449376674,\"minY\":286.0904621123402,\"maxY\":488.78561955190787},\"b690\":{\"onScreen\":60,\"featureColor\":60,\"minAbsX\":22.941354917193728,\"maxAbsX\":24.82235223640972,\"minX\":290.3925031058628,\"maxX\":671.5433572960121,\"minY\":332.7498877672682,\"maxY\":522.2035332919612},\"b810\":{\"onScreen\":30,\"featureColor\":30,\"minAbsX\":28.97342045640238,\"maxAbsX\":35.000022176743975,\"minX\":40.43944638563012,\"maxX\":270.9232052756781,\"minY\":399.9221978398226,\"maxY\":573.6025368902435}},\"narrow\":{\"b570\":{\"onScreen\":30,\"featureColor\":30,\"minAbsX\":28.77691510970402,\"maxAbsX\":35.087457530604176,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"b690\":{\"onScreen\":60,\"featureColor\":60,\"minAbsX\":22.941354917193728,\"maxAbsX\":24.82235223640972,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"b810\":{\"onScreen\":30,\"featureColor\":30,\"minAbsX\":28.97342045640238,\"maxAbsX\":35.000022176743975,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}}",
+      "evidence": "[探针] 注入位置"
+    }
+  ],
+  "d3Log": null,
+  "d4Log": null,
+  "perf": null,
+  "local": null
+}

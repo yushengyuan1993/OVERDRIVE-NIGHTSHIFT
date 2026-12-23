@@ -1,0 +1,2081 @@
+{
+  "meta": {
+    "at": "2026-12-23T09:00:48.060Z",
+    "elapsedMs": 10876,
+    "node": "v22.23.4",
+    "browser": "桌面 Chrome 159 via Playwright channel=chrome（WebGL2/SwiftShader）",
+    "env": "离线 game.invalid + 模拟 SDK + 合成存档；合成测试账号 10007；桌面模拟不描述为实体手机实测",
+    "part": "local",
+    "shots": false,
+    "productSha256": "7980504ca031a89e4faa08a795ff601cbcde1f58c32bbd3d132f3df058c6b1a6",
+    "baselineSha256": "c00fe99440cfc578ce0bd586720a174211d44b72702282cdf266d8b38c10e0b8",
+    "parts": [
+      "d3-drive",
+      "d4-drive",
+      "d3-probe",
+      "d4-probe",
+      "perf",
+      "regression",
+      "local"
+    ],
+    "aggregated": true
+  },
+  "summary": {
+    "total": 293,
+    "pass": 293,
+    "fail": 0
+  },
+  "results": [
+    {
+      "item": "竖屏402x776-guest-晴-跟车 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":false,\"course\":\"ice\",\"L\":2280,\"weather\":\"clear\",\"view\":0,\"reduced\":false}",
+      "evidence": "真实按钮+CDP媒体仿真",
+      "part": "d3-drive"
+    },
+    {
+      "item": "竖屏402x776-guest-晴-跟车 7 个关键位置真实驾驶采样齐全",
+      "ok": true,
+      "detail": "{\"got\":[760,800,840,870,906,942,980],\"heroD\":1005.57,\"phase\":\"race\"}",
+      "evidence": "真实键盘连续驾驶",
+      "part": "d3-drive"
+    },
+    {
+      "item": "竖屏402x776-guest-晴-跟车 870/906 m 雪花标记提前可辨、亮度不刺眼且无遮挡",
+      "ok": true,
+      "detail": "{\"at800\":{\"vertices\":576,\"onScreen\":576,\"featureColor\":432,\"sceneFeatureColor\":432,\"clearanceViolations\":0,\"roadOverlap\":0,\"roadOcclusion\":0,\"hudOverlap\":0,\"minX\":188,\"maxX\":396,\"minY\":288,\"maxY\":329,\"groups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":188.0237617519206,\"maxX\":328.7657166148645,\"minY\":301.5777378364865,\"maxY\":328.9937263829588},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":305.51133968660906,\"maxX\":396.4040152695922,\"minY\":288.1403005822914,\"maxY\":312.21983927925373}},\"worldGroups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}},\"cyan800\":46322,\"at840\":{\"vertices\":576,\"onScreen\":576,\"featureColor\":432,\"sceneFeatureColor\":432,\"clearanceViolations\":0,\"roadOverlap\":0,\"roadOcclusion\":0,\"hudOverlap\":0,\"minX\":41,\"maxX\":366,\"minY\":296,\"maxY\":352,\"groups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":41.45914483738829,\"maxX\":323.80183487992844,\"minY\":306.046426661687,\"maxY\":351.7906603433093},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":222.2669471957256,\"maxX\":366.31285858290056,\"minY\":295.93226255573705,\"maxY\":325.6020188929459}},\"worldGroups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}},\"m870Max\":[288,216],\"m906Max\":[288,216],\"bright\":[362,313,142,90,53,66,80],\"hudOverlap\":[0,0,0,0,0,0,0],\"roadOverlap\":[0,0,0,0,0,0,0]}",
+      "evidence": "真实驾驶+只读网格/像素测量",
+      "part": "d3-drive"
+    },
+    {
+      "item": "竖屏402x776-guest-晴-跟车 942 m 冰湖起点与标记位置和赛道抓地数据保持兼容",
+      "ok": true,
+      "detail": "{\"iceStart\":942,\"surface\":[[942,1248]]}",
+      "evidence": "真实驾驶+只读函数",
+      "part": "d3-drive"
+    },
+    {
+      "item": "竖屏402x776-guest-晴-跟车 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"legacyOk\":{\"career\":true,\"cup\":true,\"daily\":true,\"chapter\":true,\"snapshotUnchanged\":true},\"diff\":[],\"rpc\":[],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK",
+      "part": "d3-drive"
+    },
+    {
+      "item": "竖屏402x776-guest-雪-车头 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":false,\"course\":\"ice\",\"L\":2280,\"weather\":\"snow\",\"view\":1,\"reduced\":false}",
+      "evidence": "真实按钮+CDP媒体仿真",
+      "part": "d3-drive"
+    },
+    {
+      "item": "竖屏402x776-guest-雪-车头 7 个关键位置真实驾驶采样齐全",
+      "ok": true,
+      "detail": "{\"got\":[760,800,840,870,906,942,980],\"heroD\":1005.39,\"phase\":\"race\"}",
+      "evidence": "真实键盘连续驾驶",
+      "part": "d3-drive"
+    },
+    {
+      "item": "竖屏402x776-guest-雪-车头 870/906 m 雪花标记提前可辨、亮度不刺眼且无遮挡",
+      "ok": true,
+      "detail": "{\"at800\":{\"vertices\":576,\"onScreen\":432,\"featureColor\":324,\"sceneFeatureColor\":432,\"clearanceViolations\":0,\"roadOverlap\":0,\"roadOcclusion\":0,\"hudOverlap\":0,\"minX\":219,\"maxX\":393,\"minY\":312,\"maxY\":353,\"groups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":219.03852945988174,\"maxX\":392.5715212121727,\"minY\":316.40301204959553,\"maxY\":353.22689279228325},\"m906\":{\"onScreen\":144,\"featureColor\":108,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.100022108053878,\"minX\":356.53725520903896,\"maxX\":362.913743571299,\"minY\":311.7836232500005,\"maxY\":322.2747868934486}},\"worldGroups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}},\"cyan800\":40695,\"at840\":{\"vertices\":576,\"onScreen\":365,\"featureColor\":279,\"sceneFeatureColor\":432,\"clearanceViolations\":0,\"roadOverlap\":0,\"roadOcclusion\":0,\"hudOverlap\":0,\"minX\":1,\"maxX\":402,\"minY\":288,\"maxY\":364,\"groups\":{\"m870\":{\"onScreen\":221,\"featureColor\":171,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":1.1735057166664498,\"maxX\":401.65729397046,\"minY\":288.2934038979884,\"maxY\":363.98185695734486},\"m906\":{\"onScreen\":144,\"featureColor\":108,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.100022108053878,\"minX\":255.5467932709005,\"maxX\":264.9235903334957,\"minY\":308.7903185435301,\"maxY\":324.3037575838784}},\"worldGroups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}},\"m870Max\":[288,216],\"m906Max\":[144,108],\"bright\":[145,318,920,468,28,21,24],\"hudOverlap\":[0,0,0,0,0,0,0],\"roadOverlap\":[0,0,0,0,0,0,0]}",
+      "evidence": "真实驾驶+只读网格/像素测量",
+      "part": "d3-drive"
+    },
+    {
+      "item": "竖屏402x776-guest-雪-车头 942 m 冰湖起点与标记位置和赛道抓地数据保持兼容",
+      "ok": true,
+      "detail": "{\"iceStart\":942,\"surface\":[[942,1248]]}",
+      "evidence": "真实驾驶+只读函数",
+      "part": "d3-drive"
+    },
+    {
+      "item": "竖屏402x776-guest-雪-车头 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"legacyOk\":{\"career\":true,\"cup\":true,\"daily\":true,\"chapter\":true,\"snapshotUnchanged\":true},\"diff\":[],\"rpc\":[],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK",
+      "part": "d3-drive"
+    },
+    {
+      "item": "竖屏402x776-guest-雪-跟车-减少动态效果 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":false,\"course\":\"ice\",\"L\":2280,\"weather\":\"snow\",\"view\":0,\"reduced\":true}",
+      "evidence": "真实按钮+CDP媒体仿真",
+      "part": "d3-drive"
+    },
+    {
+      "item": "竖屏402x776-guest-雪-跟车-减少动态效果 7 个关键位置真实驾驶采样齐全",
+      "ok": true,
+      "detail": "{\"got\":[760,800,840,870,906,942,980],\"heroD\":1005.39,\"phase\":\"race\"}",
+      "evidence": "真实键盘连续驾驶",
+      "part": "d3-drive"
+    },
+    {
+      "item": "竖屏402x776-guest-雪-跟车-减少动态效果 870/906 m 雪花标记提前可辨、亮度不刺眼且无遮挡",
+      "ok": true,
+      "detail": "{\"at800\":{\"vertices\":576,\"onScreen\":427,\"featureColor\":324,\"sceneFeatureColor\":432,\"clearanceViolations\":0,\"roadOverlap\":0,\"roadOcclusion\":0,\"hudOverlap\":0,\"minX\":226,\"maxX\":402,\"minY\":262,\"maxY\":315,\"groups\":{\"m870\":{\"onScreen\":283,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":225.88970108749842,\"maxX\":401.76605218769026,\"minY\":273.56546732564897,\"maxY\":315.34392202735853},\"m906\":{\"onScreen\":144,\"featureColor\":108,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.100022108053878,\"minX\":376.0773815321187,\"maxX\":383.0730172675655,\"minY\":262.2881513969053,\"maxY\":274.0374570607354}},\"worldGroups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}},\"cyan800\":34425,\"at840\":{\"vertices\":576,\"onScreen\":432,\"featureColor\":324,\"sceneFeatureColor\":432,\"clearanceViolations\":0,\"roadOverlap\":0,\"roadOcclusion\":0,\"hudOverlap\":0,\"minX\":40,\"maxX\":391,\"minY\":269,\"maxY\":347,\"groups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":39.50099203141256,\"maxX\":390.7938215564553,\"minY\":273.36581014590485,\"maxY\":346.72566390716554},\"m906\":{\"onScreen\":144,\"featureColor\":108,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.100022108053878,\"minX\":268.31988761525486,\"maxX\":278.08868404584473,\"minY\":268.8263117374384,\"maxY\":285.2825674245455}},\"worldGroups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}},\"m870Max\":[288,216],\"m906Max\":[144,108],\"bright\":[1145,891,498,358,161,150,171],\"hudOverlap\":[0,0,0,0,0,0,0],\"roadOverlap\":[0,0,0,0,0,0,0]}",
+      "evidence": "真实驾驶+只读网格/像素测量",
+      "part": "d3-drive"
+    },
+    {
+      "item": "竖屏402x776-guest-雪-跟车-减少动态效果 942 m 冰湖起点与标记位置和赛道抓地数据保持兼容",
+      "ok": true,
+      "detail": "{\"iceStart\":942,\"surface\":[[942,1248]]}",
+      "evidence": "真实驾驶+只读函数",
+      "part": "d3-drive"
+    },
+    {
+      "item": "竖屏402x776-guest-雪-跟车-减少动态效果 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"legacyOk\":{\"career\":true,\"cup\":true,\"daily\":true,\"chapter\":true,\"snapshotUnchanged\":true},\"diff\":[],\"rpc\":[],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK",
+      "part": "d3-drive"
+    },
+    {
+      "item": "竖屏402x776-login-晴-跟车 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":true,\"course\":\"ice\",\"L\":2280,\"weather\":\"clear\",\"view\":0,\"reduced\":false}",
+      "evidence": "真实按钮+CDP媒体仿真",
+      "part": "d3-drive"
+    },
+    {
+      "item": "竖屏402x776-login-晴-跟车 7 个关键位置真实驾驶采样齐全",
+      "ok": true,
+      "detail": "{\"got\":[760,800,840,870,906,942,980],\"heroD\":1005.57,\"phase\":\"race\"}",
+      "evidence": "真实键盘连续驾驶",
+      "part": "d3-drive"
+    },
+    {
+      "item": "竖屏402x776-login-晴-跟车 870/906 m 雪花标记提前可辨、亮度不刺眼且无遮挡",
+      "ok": true,
+      "detail": "{\"at800\":{\"vertices\":576,\"onScreen\":576,\"featureColor\":432,\"sceneFeatureColor\":432,\"clearanceViolations\":0,\"roadOverlap\":0,\"roadOcclusion\":0,\"hudOverlap\":0,\"minX\":188,\"maxX\":396,\"minY\":288,\"maxY\":329,\"groups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":188.0237617519206,\"maxX\":328.7657166148645,\"minY\":301.5777378364865,\"maxY\":328.9937263829588},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":305.51133968660906,\"maxX\":396.4040152695922,\"minY\":288.1403005822914,\"maxY\":312.21983927925373}},\"worldGroups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}},\"cyan800\":46322,\"at840\":{\"vertices\":576,\"onScreen\":576,\"featureColor\":432,\"sceneFeatureColor\":432,\"clearanceViolations\":0,\"roadOverlap\":0,\"roadOcclusion\":0,\"hudOverlap\":0,\"minX\":41,\"maxX\":366,\"minY\":296,\"maxY\":352,\"groups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":41.45914483738829,\"maxX\":323.80183487992844,\"minY\":306.046426661687,\"maxY\":351.7906603433093},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":222.2669471957256,\"maxX\":366.31285858290056,\"minY\":295.93226255573705,\"maxY\":325.6020188929459}},\"worldGroups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}},\"m870Max\":[288,216],\"m906Max\":[288,216],\"bright\":[362,313,142,90,53,66,80],\"hudOverlap\":[0,0,0,0,0,0,0],\"roadOverlap\":[0,0,0,0,0,0,0]}",
+      "evidence": "真实驾驶+只读网格/像素测量",
+      "part": "d3-drive"
+    },
+    {
+      "item": "竖屏402x776-login-晴-跟车 942 m 冰湖起点与标记位置和赛道抓地数据保持兼容",
+      "ok": true,
+      "detail": "{\"iceStart\":942,\"surface\":[[942,1248]]}",
+      "evidence": "真实驾驶+只读函数",
+      "part": "d3-drive"
+    },
+    {
+      "item": "竖屏402x776-login-晴-跟车 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"legacyOk\":{\"career\":true,\"cup\":true,\"daily\":true,\"chapter\":true,\"snapshotUnchanged\":true},\"diff\":[],\"rpc\":[\"resolve_session\"],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK",
+      "part": "d3-drive"
+    },
+    {
+      "item": "竖屏402x776-login-雪-车头 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":true,\"course\":\"ice\",\"L\":2280,\"weather\":\"snow\",\"view\":1,\"reduced\":false}",
+      "evidence": "真实按钮+CDP媒体仿真",
+      "part": "d3-drive"
+    },
+    {
+      "item": "竖屏402x776-login-雪-车头 7 个关键位置真实驾驶采样齐全",
+      "ok": true,
+      "detail": "{\"got\":[760,800,840,870,906,942,980],\"heroD\":1005.39,\"phase\":\"race\"}",
+      "evidence": "真实键盘连续驾驶",
+      "part": "d3-drive"
+    },
+    {
+      "item": "竖屏402x776-login-雪-车头 870/906 m 雪花标记提前可辨、亮度不刺眼且无遮挡",
+      "ok": true,
+      "detail": "{\"at800\":{\"vertices\":576,\"onScreen\":432,\"featureColor\":324,\"sceneFeatureColor\":432,\"clearanceViolations\":0,\"roadOverlap\":0,\"roadOcclusion\":0,\"hudOverlap\":0,\"minX\":219,\"maxX\":393,\"minY\":312,\"maxY\":353,\"groups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":219.03852945988174,\"maxX\":392.5715212121727,\"minY\":316.40301204959553,\"maxY\":353.22689279228325},\"m906\":{\"onScreen\":144,\"featureColor\":108,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.100022108053878,\"minX\":356.53725520903896,\"maxX\":362.913743571299,\"minY\":311.7836232500005,\"maxY\":322.2747868934486}},\"worldGroups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}},\"cyan800\":40695,\"at840\":{\"vertices\":576,\"onScreen\":365,\"featureColor\":279,\"sceneFeatureColor\":432,\"clearanceViolations\":0,\"roadOverlap\":0,\"roadOcclusion\":0,\"hudOverlap\":0,\"minX\":1,\"maxX\":402,\"minY\":288,\"maxY\":364,\"groups\":{\"m870\":{\"onScreen\":221,\"featureColor\":171,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":1.1735057166664498,\"maxX\":401.65729397046,\"minY\":288.2934038979884,\"maxY\":363.98185695734486},\"m906\":{\"onScreen\":144,\"featureColor\":108,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.100022108053878,\"minX\":255.5467932709005,\"maxX\":264.9235903334957,\"minY\":308.7903185435301,\"maxY\":324.3037575838784}},\"worldGroups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}},\"m870Max\":[288,216],\"m906Max\":[144,108],\"bright\":[145,318,920,468,28,21,24],\"hudOverlap\":[0,0,0,0,0,0,0],\"roadOverlap\":[0,0,0,0,0,0,0]}",
+      "evidence": "真实驾驶+只读网格/像素测量",
+      "part": "d3-drive"
+    },
+    {
+      "item": "竖屏402x776-login-雪-车头 942 m 冰湖起点与标记位置和赛道抓地数据保持兼容",
+      "ok": true,
+      "detail": "{\"iceStart\":942,\"surface\":[[942,1248]]}",
+      "evidence": "真实驾驶+只读函数",
+      "part": "d3-drive"
+    },
+    {
+      "item": "竖屏402x776-login-雪-车头 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"legacyOk\":{\"career\":true,\"cup\":true,\"daily\":true,\"chapter\":true,\"snapshotUnchanged\":true},\"diff\":[],\"rpc\":[\"resolve_session\"],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK",
+      "part": "d3-drive"
+    },
+    {
+      "item": "竖屏402x776-login-雪-跟车-减少动态效果 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":true,\"course\":\"ice\",\"L\":2280,\"weather\":\"snow\",\"view\":0,\"reduced\":true}",
+      "evidence": "真实按钮+CDP媒体仿真",
+      "part": "d3-drive"
+    },
+    {
+      "item": "竖屏402x776-login-雪-跟车-减少动态效果 7 个关键位置真实驾驶采样齐全",
+      "ok": true,
+      "detail": "{\"got\":[760,800,840,870,906,942,980],\"heroD\":1005.39,\"phase\":\"race\"}",
+      "evidence": "真实键盘连续驾驶",
+      "part": "d3-drive"
+    },
+    {
+      "item": "竖屏402x776-login-雪-跟车-减少动态效果 870/906 m 雪花标记提前可辨、亮度不刺眼且无遮挡",
+      "ok": true,
+      "detail": "{\"at800\":{\"vertices\":576,\"onScreen\":427,\"featureColor\":324,\"sceneFeatureColor\":432,\"clearanceViolations\":0,\"roadOverlap\":0,\"roadOcclusion\":0,\"hudOverlap\":0,\"minX\":226,\"maxX\":402,\"minY\":262,\"maxY\":315,\"groups\":{\"m870\":{\"onScreen\":283,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":225.88970108749842,\"maxX\":401.76605218769026,\"minY\":273.56546732564897,\"maxY\":315.34392202735853},\"m906\":{\"onScreen\":144,\"featureColor\":108,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.100022108053878,\"minX\":376.0773815321187,\"maxX\":383.0730172675655,\"minY\":262.2881513969053,\"maxY\":274.0374570607354}},\"worldGroups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}},\"cyan800\":34425,\"at840\":{\"vertices\":576,\"onScreen\":432,\"featureColor\":324,\"sceneFeatureColor\":432,\"clearanceViolations\":0,\"roadOverlap\":0,\"roadOcclusion\":0,\"hudOverlap\":0,\"minX\":40,\"maxX\":391,\"minY\":269,\"maxY\":347,\"groups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":39.50099203141256,\"maxX\":390.7938215564553,\"minY\":273.36581014590485,\"maxY\":346.72566390716554},\"m906\":{\"onScreen\":144,\"featureColor\":108,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.100022108053878,\"minX\":268.31988761525486,\"maxX\":278.08868404584473,\"minY\":268.8263117374384,\"maxY\":285.2825674245455}},\"worldGroups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}},\"m870Max\":[288,216],\"m906Max\":[144,108],\"bright\":[1145,891,498,358,161,150,171],\"hudOverlap\":[0,0,0,0,0,0,0],\"roadOverlap\":[0,0,0,0,0,0,0]}",
+      "evidence": "真实驾驶+只读网格/像素测量",
+      "part": "d3-drive"
+    },
+    {
+      "item": "竖屏402x776-login-雪-跟车-减少动态效果 942 m 冰湖起点与标记位置和赛道抓地数据保持兼容",
+      "ok": true,
+      "detail": "{\"iceStart\":942,\"surface\":[[942,1248]]}",
+      "evidence": "真实驾驶+只读函数",
+      "part": "d3-drive"
+    },
+    {
+      "item": "竖屏402x776-login-雪-跟车-减少动态效果 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"legacyOk\":{\"career\":true,\"cup\":true,\"daily\":true,\"chapter\":true,\"snapshotUnchanged\":true},\"diff\":[],\"rpc\":[\"resolve_session\"],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK",
+      "part": "d3-drive"
+    },
+    {
+      "item": "横屏776x402-guest-晴-跟车 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":false,\"course\":\"ice\",\"L\":2280,\"weather\":\"clear\",\"view\":0,\"reduced\":false}",
+      "evidence": "真实按钮+CDP媒体仿真",
+      "part": "d3-drive"
+    },
+    {
+      "item": "横屏776x402-guest-晴-跟车 7 个关键位置真实驾驶采样齐全",
+      "ok": true,
+      "detail": "{\"got\":[760,800,840,870,906,942,980],\"heroD\":1005.57,\"phase\":\"race\"}",
+      "evidence": "真实键盘连续驾驶",
+      "part": "d3-drive"
+    },
+    {
+      "item": "横屏776x402-guest-晴-跟车 870/906 m 雪花标记提前可辨、亮度不刺眼且无遮挡",
+      "ok": true,
+      "detail": "{\"at800\":{\"vertices\":576,\"onScreen\":576,\"featureColor\":432,\"sceneFeatureColor\":432,\"clearanceViolations\":0,\"roadOverlap\":0,\"roadOcclusion\":0,\"hudOverlap\":0,\"minX\":371,\"maxX\":521,\"minY\":120,\"maxY\":149,\"groups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":370.92528656739944,\"maxX\":474.02499964707556,\"minY\":129.10192061013163,\"maxY\":149.13171048476886},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":455.4626287821744,\"maxX\":521.3758348142819,\"minY\":119.8457727453859,\"maxY\":137.24854212594605}},\"worldGroups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}},\"cyan800\":43509,\"at840\":{\"vertices\":576,\"onScreen\":576,\"featureColor\":432,\"sceneFeatureColor\":432,\"clearanceViolations\":0,\"roadOverlap\":0,\"roadOcclusion\":0,\"hudOverlap\":0,\"minX\":262,\"maxX\":502,\"minY\":125,\"maxY\":165,\"groups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":262.45558217622613,\"maxX\":475.1991717315275,\"minY\":130.49803753095856,\"maxY\":164.71144326354815},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":396.03461426809787,\"maxX\":501.8332888611395,\"minY\":124.60006510992119,\"maxY\":146.1931188637522}},\"worldGroups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}},\"m870Max\":[288,216],\"m906Max\":[288,216],\"bright\":[378,271,263,140,138,147,207],\"hudOverlap\":[36,0,0,0,8,0,0],\"roadOverlap\":[0,0,0,0,0,0,0]}",
+      "evidence": "真实驾驶+只读网格/像素测量",
+      "part": "d3-drive"
+    },
+    {
+      "item": "横屏776x402-guest-晴-跟车 942 m 冰湖起点与标记位置和赛道抓地数据保持兼容",
+      "ok": true,
+      "detail": "{\"iceStart\":942,\"surface\":[[942,1248]]}",
+      "evidence": "真实驾驶+只读函数",
+      "part": "d3-drive"
+    },
+    {
+      "item": "横屏776x402-guest-晴-跟车 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"legacyOk\":{\"career\":true,\"cup\":true,\"daily\":true,\"chapter\":true,\"snapshotUnchanged\":true},\"diff\":[],\"rpc\":[],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK",
+      "part": "d3-drive"
+    },
+    {
+      "item": "横屏776x402-guest-雪-车头 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":false,\"course\":\"ice\",\"L\":2280,\"weather\":\"snow\",\"view\":1,\"reduced\":false}",
+      "evidence": "真实按钮+CDP媒体仿真",
+      "part": "d3-drive"
+    },
+    {
+      "item": "横屏776x402-guest-雪-车头 7 个关键位置真实驾驶采样齐全",
+      "ok": true,
+      "detail": "{\"got\":[760,800,840,870,906,942,980],\"heroD\":1005.39,\"phase\":\"race\"}",
+      "evidence": "真实键盘连续驾驶",
+      "part": "d3-drive"
+    },
+    {
+      "item": "横屏776x402-guest-雪-车头 870/906 m 雪花标记提前可辨、亮度不刺眼且无遮挡",
+      "ok": true,
+      "detail": "{\"at800\":{\"vertices\":576,\"onScreen\":576,\"featureColor\":432,\"sceneFeatureColor\":432,\"clearanceViolations\":0,\"roadOverlap\":0,\"roadOcclusion\":0,\"hudOverlap\":0,\"minX\":401,\"maxX\":580,\"minY\":151,\"maxY\":180,\"groups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":400.71311601747135,\"maxX\":524.6347309443246,\"minY\":153.81978516894122,\"maxY\":179.8406949642412},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":498.82339423325544,\"maxX\":579.9938194713226,\"minY\":150.8713197316575,\"maxY\":171.23009087926567}},\"worldGroups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}},\"cyan800\":38670,\"at840\":{\"vertices\":576,\"onScreen\":576,\"featureColor\":432,\"sceneFeatureColor\":432,\"clearanceViolations\":0,\"roadOverlap\":0,\"roadOcclusion\":0,\"hudOverlap\":0,\"minX\":244,\"maxX\":560,\"minY\":132,\"maxY\":188,\"groups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":243.9815334480174,\"maxX\":541.5467090513736,\"minY\":132.2347460528415,\"maxY\":187.74231623525438},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":426.76264927084185,\"maxX\":560.1274516707803,\"minY\":148.3429777832935,\"maxY\":175.362028001515}},\"worldGroups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}},\"m870Max\":[288,216],\"m906Max\":[288,216],\"bright\":[270,320,488,430,236,154,165],\"hudOverlap\":[0,0,0,0,0,0,0],\"roadOverlap\":[0,0,0,0,0,0,0]}",
+      "evidence": "真实驾驶+只读网格/像素测量",
+      "part": "d3-drive"
+    },
+    {
+      "item": "横屏776x402-guest-雪-车头 942 m 冰湖起点与标记位置和赛道抓地数据保持兼容",
+      "ok": true,
+      "detail": "{\"iceStart\":942,\"surface\":[[942,1248]]}",
+      "evidence": "真实驾驶+只读函数",
+      "part": "d3-drive"
+    },
+    {
+      "item": "横屏776x402-guest-雪-车头 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"legacyOk\":{\"career\":true,\"cup\":true,\"daily\":true,\"chapter\":true,\"snapshotUnchanged\":true},\"diff\":[],\"rpc\":[],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK",
+      "part": "d3-drive"
+    },
+    {
+      "item": "横屏776x402-guest-雪-跟车-减少动态效果 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":false,\"course\":\"ice\",\"L\":2280,\"weather\":\"snow\",\"view\":0,\"reduced\":true}",
+      "evidence": "真实按钮+CDP媒体仿真",
+      "part": "d3-drive"
+    },
+    {
+      "item": "横屏776x402-guest-雪-跟车-减少动态效果 7 个关键位置真实驾驶采样齐全",
+      "ok": true,
+      "detail": "{\"got\":[760,800,840,870,906,942,980],\"heroD\":1005.39,\"phase\":\"race\"}",
+      "evidence": "真实键盘连续驾驶",
+      "part": "d3-drive"
+    },
+    {
+      "item": "横屏776x402-guest-雪-跟车-减少动态效果 870/906 m 雪花标记提前可辨、亮度不刺眼且无遮挡",
+      "ok": true,
+      "detail": "{\"at800\":{\"vertices\":576,\"onScreen\":576,\"featureColor\":432,\"sceneFeatureColor\":432,\"clearanceViolations\":0,\"roadOverlap\":0,\"roadOcclusion\":0,\"hudOverlap\":26,\"minX\":401,\"maxX\":586,\"minY\":104,\"maxY\":140,\"groups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":400.7339293191549,\"maxX\":523.8015418476941,\"minY\":110.86472182778517,\"maxY\":139.97079134876722},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":504.77052160680216,\"maxX\":585.771360898972,\"minY\":103.50701098911564,\"maxY\":127.80278244348617}},\"worldGroups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}},\"cyan800\":38076,\"at840\":{\"vertices\":576,\"onScreen\":576,\"featureColor\":432,\"sceneFeatureColor\":432,\"clearanceViolations\":0,\"roadOverlap\":0,\"roadOcclusion\":0,\"hudOverlap\":90,\"minX\":268,\"maxX\":558,\"minY\":107,\"maxY\":161,\"groups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":267.5711412804864,\"maxX\":518.9752200169961,\"minY\":108.5878522108673,\"maxY\":160.8996521023499},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":430.34509982382247,\"maxX\":558.4750729175316,\"minY\":107.13801134597006,\"maxY\":138.56271083059877}},\"worldGroups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}},\"m870Max\":[288,216],\"m906Max\":[288,216],\"bright\":[897,847,589,570,393,128,261],\"hudOverlap\":[90,26,90,54,0,0,0],\"roadOverlap\":[0,0,0,0,0,0,0]}",
+      "evidence": "真实驾驶+只读网格/像素测量",
+      "part": "d3-drive"
+    },
+    {
+      "item": "横屏776x402-guest-雪-跟车-减少动态效果 942 m 冰湖起点与标记位置和赛道抓地数据保持兼容",
+      "ok": true,
+      "detail": "{\"iceStart\":942,\"surface\":[[942,1248]]}",
+      "evidence": "真实驾驶+只读函数",
+      "part": "d3-drive"
+    },
+    {
+      "item": "横屏776x402-guest-雪-跟车-减少动态效果 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"legacyOk\":{\"career\":true,\"cup\":true,\"daily\":true,\"chapter\":true,\"snapshotUnchanged\":true},\"diff\":[],\"rpc\":[],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK",
+      "part": "d3-drive"
+    },
+    {
+      "item": "横屏776x402-login-晴-跟车 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":true,\"course\":\"ice\",\"L\":2280,\"weather\":\"clear\",\"view\":0,\"reduced\":false}",
+      "evidence": "真实按钮+CDP媒体仿真",
+      "part": "d3-drive"
+    },
+    {
+      "item": "横屏776x402-login-晴-跟车 7 个关键位置真实驾驶采样齐全",
+      "ok": true,
+      "detail": "{\"got\":[760,800,840,870,906,942,980],\"heroD\":1005.57,\"phase\":\"race\"}",
+      "evidence": "真实键盘连续驾驶",
+      "part": "d3-drive"
+    },
+    {
+      "item": "横屏776x402-login-晴-跟车 870/906 m 雪花标记提前可辨、亮度不刺眼且无遮挡",
+      "ok": true,
+      "detail": "{\"at800\":{\"vertices\":576,\"onScreen\":576,\"featureColor\":432,\"sceneFeatureColor\":432,\"clearanceViolations\":0,\"roadOverlap\":0,\"roadOcclusion\":0,\"hudOverlap\":0,\"minX\":371,\"maxX\":521,\"minY\":120,\"maxY\":149,\"groups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":370.92528656739944,\"maxX\":474.02499964707556,\"minY\":129.10192061013163,\"maxY\":149.13171048476886},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":455.4626287821744,\"maxX\":521.3758348142819,\"minY\":119.8457727453859,\"maxY\":137.24854212594605}},\"worldGroups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}},\"cyan800\":43509,\"at840\":{\"vertices\":576,\"onScreen\":576,\"featureColor\":432,\"sceneFeatureColor\":432,\"clearanceViolations\":0,\"roadOverlap\":0,\"roadOcclusion\":0,\"hudOverlap\":0,\"minX\":262,\"maxX\":502,\"minY\":125,\"maxY\":165,\"groups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":262.45558217622613,\"maxX\":475.1991717315275,\"minY\":130.49803753095856,\"maxY\":164.71144326354815},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":396.03461426809787,\"maxX\":501.8332888611395,\"minY\":124.60006510992119,\"maxY\":146.1931188637522}},\"worldGroups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}},\"m870Max\":[288,216],\"m906Max\":[288,216],\"bright\":[378,271,263,140,138,147,207],\"hudOverlap\":[36,0,0,0,8,0,0],\"roadOverlap\":[0,0,0,0,0,0,0]}",
+      "evidence": "真实驾驶+只读网格/像素测量",
+      "part": "d3-drive"
+    },
+    {
+      "item": "横屏776x402-login-晴-跟车 942 m 冰湖起点与标记位置和赛道抓地数据保持兼容",
+      "ok": true,
+      "detail": "{\"iceStart\":942,\"surface\":[[942,1248]]}",
+      "evidence": "真实驾驶+只读函数",
+      "part": "d3-drive"
+    },
+    {
+      "item": "横屏776x402-login-晴-跟车 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"legacyOk\":{\"career\":true,\"cup\":true,\"daily\":true,\"chapter\":true,\"snapshotUnchanged\":true},\"diff\":[],\"rpc\":[\"resolve_session\"],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK",
+      "part": "d3-drive"
+    },
+    {
+      "item": "横屏776x402-login-雪-车头 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":true,\"course\":\"ice\",\"L\":2280,\"weather\":\"snow\",\"view\":1,\"reduced\":false}",
+      "evidence": "真实按钮+CDP媒体仿真",
+      "part": "d3-drive"
+    },
+    {
+      "item": "横屏776x402-login-雪-车头 7 个关键位置真实驾驶采样齐全",
+      "ok": true,
+      "detail": "{\"got\":[760,800,840,870,906,942,980],\"heroD\":1005.39,\"phase\":\"race\"}",
+      "evidence": "真实键盘连续驾驶",
+      "part": "d3-drive"
+    },
+    {
+      "item": "横屏776x402-login-雪-车头 870/906 m 雪花标记提前可辨、亮度不刺眼且无遮挡",
+      "ok": true,
+      "detail": "{\"at800\":{\"vertices\":576,\"onScreen\":576,\"featureColor\":432,\"sceneFeatureColor\":432,\"clearanceViolations\":0,\"roadOverlap\":0,\"roadOcclusion\":0,\"hudOverlap\":0,\"minX\":401,\"maxX\":580,\"minY\":151,\"maxY\":180,\"groups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":400.71311601747135,\"maxX\":524.6347309443246,\"minY\":153.81978516894122,\"maxY\":179.8406949642412},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":498.82339423325544,\"maxX\":579.9938194713226,\"minY\":150.8713197316575,\"maxY\":171.23009087926567}},\"worldGroups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}},\"cyan800\":38670,\"at840\":{\"vertices\":576,\"onScreen\":576,\"featureColor\":432,\"sceneFeatureColor\":432,\"clearanceViolations\":0,\"roadOverlap\":0,\"roadOcclusion\":0,\"hudOverlap\":0,\"minX\":244,\"maxX\":560,\"minY\":132,\"maxY\":188,\"groups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":243.9815334480174,\"maxX\":541.5467090513736,\"minY\":132.2347460528415,\"maxY\":187.74231623525438},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":426.76264927084185,\"maxX\":560.1274516707803,\"minY\":148.3429777832935,\"maxY\":175.362028001515}},\"worldGroups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}},\"m870Max\":[288,216],\"m906Max\":[288,216],\"bright\":[270,320,488,430,236,154,165],\"hudOverlap\":[0,0,0,0,0,0,0],\"roadOverlap\":[0,0,0,0,0,0,0]}",
+      "evidence": "真实驾驶+只读网格/像素测量",
+      "part": "d3-drive"
+    },
+    {
+      "item": "横屏776x402-login-雪-车头 942 m 冰湖起点与标记位置和赛道抓地数据保持兼容",
+      "ok": true,
+      "detail": "{\"iceStart\":942,\"surface\":[[942,1248]]}",
+      "evidence": "真实驾驶+只读函数",
+      "part": "d3-drive"
+    },
+    {
+      "item": "横屏776x402-login-雪-车头 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"legacyOk\":{\"career\":true,\"cup\":true,\"daily\":true,\"chapter\":true,\"snapshotUnchanged\":true},\"diff\":[],\"rpc\":[\"resolve_session\"],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK",
+      "part": "d3-drive"
+    },
+    {
+      "item": "横屏776x402-login-雪-跟车-减少动态效果 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":true,\"course\":\"ice\",\"L\":2280,\"weather\":\"snow\",\"view\":0,\"reduced\":true}",
+      "evidence": "真实按钮+CDP媒体仿真",
+      "part": "d3-drive"
+    },
+    {
+      "item": "横屏776x402-login-雪-跟车-减少动态效果 7 个关键位置真实驾驶采样齐全",
+      "ok": true,
+      "detail": "{\"got\":[760,800,840,870,906,942,980],\"heroD\":1005.39,\"phase\":\"race\"}",
+      "evidence": "真实键盘连续驾驶",
+      "part": "d3-drive"
+    },
+    {
+      "item": "横屏776x402-login-雪-跟车-减少动态效果 870/906 m 雪花标记提前可辨、亮度不刺眼且无遮挡",
+      "ok": true,
+      "detail": "{\"at800\":{\"vertices\":576,\"onScreen\":576,\"featureColor\":432,\"sceneFeatureColor\":432,\"clearanceViolations\":0,\"roadOverlap\":0,\"roadOcclusion\":0,\"hudOverlap\":26,\"minX\":401,\"maxX\":586,\"minY\":104,\"maxY\":140,\"groups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":400.7339293191549,\"maxX\":523.8015418476941,\"minY\":110.86472182778517,\"maxY\":139.97079134876722},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":504.77052160680216,\"maxX\":585.771360898972,\"minY\":103.50701098911564,\"maxY\":127.80278244348617}},\"worldGroups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}},\"cyan800\":38076,\"at840\":{\"vertices\":576,\"onScreen\":576,\"featureColor\":432,\"sceneFeatureColor\":432,\"clearanceViolations\":0,\"roadOverlap\":0,\"roadOcclusion\":0,\"hudOverlap\":90,\"minX\":268,\"maxX\":558,\"minY\":107,\"maxY\":161,\"groups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":267.5711412804864,\"maxX\":518.9752200169961,\"minY\":108.5878522108673,\"maxY\":160.8996521023499},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":430.34509982382247,\"maxX\":558.4750729175316,\"minY\":107.13801134597006,\"maxY\":138.56271083059877}},\"worldGroups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}},\"m870Max\":[288,216],\"m906Max\":[288,216],\"bright\":[897,847,589,570,393,128,261],\"hudOverlap\":[90,26,90,54,0,0,0],\"roadOverlap\":[0,0,0,0,0,0,0]}",
+      "evidence": "真实驾驶+只读网格/像素测量",
+      "part": "d3-drive"
+    },
+    {
+      "item": "横屏776x402-login-雪-跟车-减少动态效果 942 m 冰湖起点与标记位置和赛道抓地数据保持兼容",
+      "ok": true,
+      "detail": "{\"iceStart\":942,\"surface\":[[942,1248]]}",
+      "evidence": "真实驾驶+只读函数",
+      "part": "d3-drive"
+    },
+    {
+      "item": "横屏776x402-login-雪-跟车-减少动态效果 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"legacyOk\":{\"career\":true,\"cup\":true,\"daily\":true,\"chapter\":true,\"snapshotUnchanged\":true},\"diff\":[],\"rpc\":[\"resolve_session\"],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK",
+      "part": "d3-drive"
+    },
+    {
+      "item": "PC1280x800-guest-晴-跟车 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":false,\"course\":\"ice\",\"L\":2280,\"weather\":\"clear\",\"view\":0,\"reduced\":false}",
+      "evidence": "真实按钮+CDP媒体仿真",
+      "part": "d3-drive"
+    },
+    {
+      "item": "PC1280x800-guest-晴-跟车 7 个关键位置真实驾驶采样齐全",
+      "ok": true,
+      "detail": "{\"got\":[760,800,840,870,906,942,980],\"heroD\":1005.57,\"phase\":\"race\"}",
+      "evidence": "真实键盘连续驾驶",
+      "part": "d3-drive"
+    },
+    {
+      "item": "PC1280x800-guest-晴-跟车 870/906 m 雪花标记提前可辨、亮度不刺眼且无遮挡",
+      "ok": true,
+      "detail": "{\"at800\":{\"vertices\":576,\"onScreen\":576,\"featureColor\":432,\"sceneFeatureColor\":432,\"clearanceViolations\":0,\"roadOverlap\":0,\"roadOcclusion\":0,\"hudOverlap\":0,\"minX\":606,\"maxX\":903,\"minY\":268,\"maxY\":326,\"groups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":606.2842448715149,\"maxX\":810.0393754661823,\"minY\":286.53903437597694,\"maxY\":325.8488287169508},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":773.1266871212506,\"maxX\":903.3016876457327,\"minY\":268.4400320574737,\"maxY\":302.5029636404332}},\"worldGroups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}},\"cyan800\":140229,\"at840\":{\"vertices\":576,\"onScreen\":576,\"featureColor\":432,\"sceneFeatureColor\":432,\"clearanceViolations\":0,\"roadOverlap\":0,\"roadOcclusion\":0,\"hudOverlap\":0,\"minX\":391,\"maxX\":864,\"minY\":278,\"maxY\":357,\"groups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":390.93246975506645,\"maxX\":811.5769850437965,\"minY\":289.27820180411663,\"maxY\":356.5745202407822},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":655.0198212213143,\"maxX\":863.9105555209584,\"minY\":277.75432317023973,\"maxY\":320.0920804282452}},\"worldGroups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}},\"m870Max\":[288,216],\"m906Max\":[288,216],\"bright\":[1936,1739,917,777,688,614,604],\"hudOverlap\":[0,0,0,0,0,0,0],\"roadOverlap\":[0,0,0,0,0,0,0]}",
+      "evidence": "真实驾驶+只读网格/像素测量",
+      "part": "d3-drive"
+    },
+    {
+      "item": "PC1280x800-guest-晴-跟车 942 m 冰湖起点与标记位置和赛道抓地数据保持兼容",
+      "ok": true,
+      "detail": "{\"iceStart\":942,\"surface\":[[942,1248]]}",
+      "evidence": "真实驾驶+只读函数",
+      "part": "d3-drive"
+    },
+    {
+      "item": "PC1280x800-guest-晴-跟车 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"legacyOk\":{\"career\":true,\"cup\":true,\"daily\":true,\"chapter\":true,\"snapshotUnchanged\":true},\"diff\":[],\"rpc\":[],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK",
+      "part": "d3-drive"
+    },
+    {
+      "item": "PC1280x800-guest-雪-车头 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":false,\"course\":\"ice\",\"L\":2280,\"weather\":\"snow\",\"view\":1,\"reduced\":false}",
+      "evidence": "真实按钮+CDP媒体仿真",
+      "part": "d3-drive"
+    },
+    {
+      "item": "PC1280x800-guest-雪-车头 7 个关键位置真实驾驶采样齐全",
+      "ok": true,
+      "detail": "{\"got\":[760,800,840,870,906,942,980],\"heroD\":1005.39,\"phase\":\"race\"}",
+      "evidence": "真实键盘连续驾驶",
+      "part": "d3-drive"
+    },
+    {
+      "item": "PC1280x800-guest-雪-车头 870/906 m 雪花标记提前可辨、亮度不刺眼且无遮挡",
+      "ok": true,
+      "detail": "{\"at800\":{\"vertices\":576,\"onScreen\":576,\"featureColor\":432,\"sceneFeatureColor\":432,\"clearanceViolations\":0,\"roadOverlap\":0,\"roadOcclusion\":0,\"hudOverlap\":0,\"minX\":665,\"maxX\":1022,\"minY\":300,\"maxY\":358,\"groups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":665.2997333681024,\"maxX\":911.9099123270141,\"minY\":306.10902521182334,\"maxY\":357.8919302770969},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":860.5440681258815,\"maxX\":1022.0772526792489,\"minY\":300.24143230180596,\"maxY\":340.7563997597327}},\"worldGroups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}},\"cyan800\":128089,\"at840\":{\"vertices\":576,\"onScreen\":576,\"featureColor\":432,\"sceneFeatureColor\":432,\"clearanceViolations\":0,\"roadOverlap\":0,\"roadOcclusion\":0,\"hudOverlap\":0,\"minX\":353,\"maxX\":983,\"minY\":263,\"maxY\":374,\"groups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":353.3960864637162,\"maxX\":945.565590151987,\"minY\":263.1537234882418,\"maxY\":373.6165497218992},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":717.1396005389887,\"maxX\":982.5421923796623,\"minY\":295.20990603640496,\"maxY\":348.9791602020199}},\"worldGroups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}},\"m870Max\":[288,216],\"m906Max\":[288,216],\"bright\":[1208,1427,1643,1793,974,326,418],\"hudOverlap\":[0,0,0,0,0,0,0],\"roadOverlap\":[0,0,0,0,0,0,0]}",
+      "evidence": "真实驾驶+只读网格/像素测量",
+      "part": "d3-drive"
+    },
+    {
+      "item": "PC1280x800-guest-雪-车头 942 m 冰湖起点与标记位置和赛道抓地数据保持兼容",
+      "ok": true,
+      "detail": "{\"iceStart\":942,\"surface\":[[942,1248]]}",
+      "evidence": "真实驾驶+只读函数",
+      "part": "d3-drive"
+    },
+    {
+      "item": "PC1280x800-guest-雪-车头 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"legacyOk\":{\"career\":true,\"cup\":true,\"daily\":true,\"chapter\":true,\"snapshotUnchanged\":true},\"diff\":[],\"rpc\":[],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK",
+      "part": "d3-drive"
+    },
+    {
+      "item": "PC1280x800-guest-雪-跟车-减少动态效果 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":false,\"course\":\"ice\",\"L\":2280,\"weather\":\"snow\",\"view\":0,\"reduced\":true}",
+      "evidence": "真实按钮+CDP媒体仿真",
+      "part": "d3-drive"
+    },
+    {
+      "item": "PC1280x800-guest-雪-跟车-减少动态效果 7 个关键位置真实驾驶采样齐全",
+      "ok": true,
+      "detail": "{\"got\":[760,800,840,870,906,942,980],\"heroD\":1005.39,\"phase\":\"race\"}",
+      "evidence": "真实键盘连续驾驶",
+      "part": "d3-drive"
+    },
+    {
+      "item": "PC1280x800-guest-雪-跟车-减少动态效果 870/906 m 雪花标记提前可辨、亮度不刺眼且无遮挡",
+      "ok": true,
+      "detail": "{\"at800\":{\"vertices\":576,\"onScreen\":576,\"featureColor\":432,\"sceneFeatureColor\":432,\"clearanceViolations\":0,\"roadOverlap\":0,\"roadOcclusion\":0,\"hudOverlap\":0,\"minX\":664,\"maxX\":1028,\"minY\":243,\"maxY\":314,\"groups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":663.6120567654737,\"maxX\":906.5398678715551,\"minY\":257.15087301607423,\"maxY\":314.1570432190406},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":868.5191674952091,\"maxX\":1028.2978297651734,\"minY\":242.8266514346878,\"maxY\":290.2895906898512}},\"worldGroups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}},\"cyan800\":123204,\"at840\":{\"vertices\":576,\"onScreen\":576,\"featureColor\":432,\"sceneFeatureColor\":432,\"clearanceViolations\":0,\"roadOverlap\":0,\"roadOcclusion\":0,\"hudOverlap\":0,\"minX\":399,\"maxX\":974,\"minY\":250,\"maxY\":355,\"groups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":399.3300556974226,\"maxX\":896.1693904265248,\"minY\":252.59766927231962,\"maxY\":355.29203919541436},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":720.9531013142387,\"maxX\":973.5706411769872,\"minY\":249.83238993291863,\"maxY\":311.3241768319928}},\"worldGroups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}},\"m870Max\":[288,216],\"m906Max\":[288,216],\"bright\":[2953,2837,2125,1989,1446,1175,881],\"hudOverlap\":[0,0,0,0,0,0,0],\"roadOverlap\":[0,0,0,0,0,0,0]}",
+      "evidence": "真实驾驶+只读网格/像素测量",
+      "part": "d3-drive"
+    },
+    {
+      "item": "PC1280x800-guest-雪-跟车-减少动态效果 942 m 冰湖起点与标记位置和赛道抓地数据保持兼容",
+      "ok": true,
+      "detail": "{\"iceStart\":942,\"surface\":[[942,1248]]}",
+      "evidence": "真实驾驶+只读函数",
+      "part": "d3-drive"
+    },
+    {
+      "item": "PC1280x800-guest-雪-跟车-减少动态效果 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"legacyOk\":{\"career\":true,\"cup\":true,\"daily\":true,\"chapter\":true,\"snapshotUnchanged\":true},\"diff\":[],\"rpc\":[],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK",
+      "part": "d3-drive"
+    },
+    {
+      "item": "PC1280x800-login-晴-跟车 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":true,\"course\":\"ice\",\"L\":2280,\"weather\":\"clear\",\"view\":0,\"reduced\":false}",
+      "evidence": "真实按钮+CDP媒体仿真",
+      "part": "d3-drive"
+    },
+    {
+      "item": "PC1280x800-login-晴-跟车 7 个关键位置真实驾驶采样齐全",
+      "ok": true,
+      "detail": "{\"got\":[760,800,840,870,906,942,980],\"heroD\":1005.57,\"phase\":\"race\"}",
+      "evidence": "真实键盘连续驾驶",
+      "part": "d3-drive"
+    },
+    {
+      "item": "PC1280x800-login-晴-跟车 870/906 m 雪花标记提前可辨、亮度不刺眼且无遮挡",
+      "ok": true,
+      "detail": "{\"at800\":{\"vertices\":576,\"onScreen\":576,\"featureColor\":432,\"sceneFeatureColor\":432,\"clearanceViolations\":0,\"roadOverlap\":0,\"roadOcclusion\":0,\"hudOverlap\":0,\"minX\":606,\"maxX\":903,\"minY\":268,\"maxY\":326,\"groups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":606.2842448715149,\"maxX\":810.0393754661823,\"minY\":286.53903437597694,\"maxY\":325.8488287169508},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":773.1266871212506,\"maxX\":903.3016876457327,\"minY\":268.4400320574737,\"maxY\":302.5029636404332}},\"worldGroups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}},\"cyan800\":140229,\"at840\":{\"vertices\":576,\"onScreen\":576,\"featureColor\":432,\"sceneFeatureColor\":432,\"clearanceViolations\":0,\"roadOverlap\":0,\"roadOcclusion\":0,\"hudOverlap\":0,\"minX\":391,\"maxX\":864,\"minY\":278,\"maxY\":357,\"groups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":390.93246975506645,\"maxX\":811.5769850437965,\"minY\":289.27820180411663,\"maxY\":356.5745202407822},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":655.0198212213143,\"maxX\":863.9105555209584,\"minY\":277.75432317023973,\"maxY\":320.0920804282452}},\"worldGroups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}},\"m870Max\":[288,216],\"m906Max\":[288,216],\"bright\":[1936,1739,917,777,688,614,604],\"hudOverlap\":[0,0,0,0,0,0,0],\"roadOverlap\":[0,0,0,0,0,0,0]}",
+      "evidence": "真实驾驶+只读网格/像素测量",
+      "part": "d3-drive"
+    },
+    {
+      "item": "PC1280x800-login-晴-跟车 942 m 冰湖起点与标记位置和赛道抓地数据保持兼容",
+      "ok": true,
+      "detail": "{\"iceStart\":942,\"surface\":[[942,1248]]}",
+      "evidence": "真实驾驶+只读函数",
+      "part": "d3-drive"
+    },
+    {
+      "item": "PC1280x800-login-晴-跟车 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"legacyOk\":{\"career\":true,\"cup\":true,\"daily\":true,\"chapter\":true,\"snapshotUnchanged\":true},\"diff\":[],\"rpc\":[\"resolve_session\"],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK",
+      "part": "d3-drive"
+    },
+    {
+      "item": "PC1280x800-login-雪-车头 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":true,\"course\":\"ice\",\"L\":2280,\"weather\":\"snow\",\"view\":1,\"reduced\":false}",
+      "evidence": "真实按钮+CDP媒体仿真",
+      "part": "d3-drive"
+    },
+    {
+      "item": "PC1280x800-login-雪-车头 7 个关键位置真实驾驶采样齐全",
+      "ok": true,
+      "detail": "{\"got\":[760,800,840,870,906,942,980],\"heroD\":1005.39,\"phase\":\"race\"}",
+      "evidence": "真实键盘连续驾驶",
+      "part": "d3-drive"
+    },
+    {
+      "item": "PC1280x800-login-雪-车头 870/906 m 雪花标记提前可辨、亮度不刺眼且无遮挡",
+      "ok": true,
+      "detail": "{\"at800\":{\"vertices\":576,\"onScreen\":576,\"featureColor\":432,\"sceneFeatureColor\":432,\"clearanceViolations\":0,\"roadOverlap\":0,\"roadOcclusion\":0,\"hudOverlap\":0,\"minX\":665,\"maxX\":1022,\"minY\":300,\"maxY\":358,\"groups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":665.2997333681024,\"maxX\":911.9099123270141,\"minY\":306.10902521182334,\"maxY\":357.8919302770969},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":860.5440681258815,\"maxX\":1022.0772526792489,\"minY\":300.24143230180596,\"maxY\":340.7563997597327}},\"worldGroups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}},\"cyan800\":128089,\"at840\":{\"vertices\":576,\"onScreen\":576,\"featureColor\":432,\"sceneFeatureColor\":432,\"clearanceViolations\":0,\"roadOverlap\":0,\"roadOcclusion\":0,\"hudOverlap\":0,\"minX\":353,\"maxX\":983,\"minY\":263,\"maxY\":374,\"groups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":353.3960864637162,\"maxX\":945.565590151987,\"minY\":263.1537234882418,\"maxY\":373.6165497218992},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":717.1396005389887,\"maxX\":982.5421923796623,\"minY\":295.20990603640496,\"maxY\":348.9791602020199}},\"worldGroups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}},\"m870Max\":[288,216],\"m906Max\":[288,216],\"bright\":[1208,1427,1643,1793,974,326,418],\"hudOverlap\":[0,0,0,0,0,0,0],\"roadOverlap\":[0,0,0,0,0,0,0]}",
+      "evidence": "真实驾驶+只读网格/像素测量",
+      "part": "d3-drive"
+    },
+    {
+      "item": "PC1280x800-login-雪-车头 942 m 冰湖起点与标记位置和赛道抓地数据保持兼容",
+      "ok": true,
+      "detail": "{\"iceStart\":942,\"surface\":[[942,1248]]}",
+      "evidence": "真实驾驶+只读函数",
+      "part": "d3-drive"
+    },
+    {
+      "item": "PC1280x800-login-雪-车头 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"legacyOk\":{\"career\":true,\"cup\":true,\"daily\":true,\"chapter\":true,\"snapshotUnchanged\":true},\"diff\":[],\"rpc\":[\"resolve_session\"],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK",
+      "part": "d3-drive"
+    },
+    {
+      "item": "PC1280x800-login-雪-跟车-减少动态效果 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":true,\"course\":\"ice\",\"L\":2280,\"weather\":\"snow\",\"view\":0,\"reduced\":true}",
+      "evidence": "真实按钮+CDP媒体仿真",
+      "part": "d3-drive"
+    },
+    {
+      "item": "PC1280x800-login-雪-跟车-减少动态效果 7 个关键位置真实驾驶采样齐全",
+      "ok": true,
+      "detail": "{\"got\":[760,800,840,870,906,942,980],\"heroD\":1005.39,\"phase\":\"race\"}",
+      "evidence": "真实键盘连续驾驶",
+      "part": "d3-drive"
+    },
+    {
+      "item": "PC1280x800-login-雪-跟车-减少动态效果 870/906 m 雪花标记提前可辨、亮度不刺眼且无遮挡",
+      "ok": true,
+      "detail": "{\"at800\":{\"vertices\":576,\"onScreen\":576,\"featureColor\":432,\"sceneFeatureColor\":432,\"clearanceViolations\":0,\"roadOverlap\":0,\"roadOcclusion\":0,\"hudOverlap\":0,\"minX\":664,\"maxX\":1028,\"minY\":243,\"maxY\":314,\"groups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":663.6120567654737,\"maxX\":906.5398678715551,\"minY\":257.15087301607423,\"maxY\":314.1570432190406},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":868.5191674952091,\"maxX\":1028.2978297651734,\"minY\":242.8266514346878,\"maxY\":290.2895906898512}},\"worldGroups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}},\"cyan800\":123204,\"at840\":{\"vertices\":576,\"onScreen\":576,\"featureColor\":432,\"sceneFeatureColor\":432,\"clearanceViolations\":0,\"roadOverlap\":0,\"roadOcclusion\":0,\"hudOverlap\":0,\"minX\":399,\"maxX\":974,\"minY\":250,\"maxY\":355,\"groups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":399.3300556974226,\"maxX\":896.1693904265248,\"minY\":252.59766927231962,\"maxY\":355.29203919541436},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":720.9531013142387,\"maxX\":973.5706411769872,\"minY\":249.83238993291863,\"maxY\":311.3241768319928}},\"worldGroups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}},\"m870Max\":[288,216],\"m906Max\":[288,216],\"bright\":[2953,2837,2125,1989,1446,1175,881],\"hudOverlap\":[0,0,0,0,0,0,0],\"roadOverlap\":[0,0,0,0,0,0,0]}",
+      "evidence": "真实驾驶+只读网格/像素测量",
+      "part": "d3-drive"
+    },
+    {
+      "item": "PC1280x800-login-雪-跟车-减少动态效果 942 m 冰湖起点与标记位置和赛道抓地数据保持兼容",
+      "ok": true,
+      "detail": "{\"iceStart\":942,\"surface\":[[942,1248]]}",
+      "evidence": "真实驾驶+只读函数",
+      "part": "d3-drive"
+    },
+    {
+      "item": "PC1280x800-login-雪-跟车-减少动态效果 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"legacyOk\":{\"career\":true,\"cup\":true,\"daily\":true,\"chapter\":true,\"snapshotUnchanged\":true},\"diff\":[],\"rpc\":[\"resolve_session\"],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK",
+      "part": "d3-drive"
+    },
+    {
+      "item": "竖屏402x776-guest-晴-跟车 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":false,\"course\":\"mesa\",\"L\":2082,\"weather\":\"clear\",\"view\":0,\"reduced\":false}",
+      "evidence": "真实按钮+CDP媒体仿真",
+      "part": "d4-drive"
+    },
+    {
+      "item": "竖屏402x776-guest-晴-跟车 7 个关键位置真实驾驶采样齐全",
+      "ok": true,
+      "detail": "{\"got\":[540,570,630,690,750,810,850],\"heroD\":875.52,\"phase\":\"race\"}",
+      "evidence": "真实键盘连续驾驶",
+      "part": "d4-drive"
+    },
+    {
+      "item": "竖屏402x776-guest-晴-跟车 570–810 m 峡谷进入/收束/展开可辨且岩壁不侵入车道、不穿模、不遮挡",
+      "ok": true,
+      "detail": "{\"spread\":[{\"d\":540,\"onScreen\":33,\"w\":309},{\"d\":570,\"onScreen\":27,\"w\":377},{\"d\":630,\"onScreen\":39,\"w\":394},{\"d\":690,\"onScreen\":21,\"w\":207},{\"d\":750,\"onScreen\":3,\"w\":12},{\"d\":810,\"onScreen\":0,\"w\":null},{\"d\":850,\"onScreen\":0,\"w\":null}],\"hudOverlap\":[0,0,0,0,0,0,0],\"roadOverlap\":[0,0,0,0,0,0,0],\"clearance\":[0,0,0,0,0,0,0]}",
+      "evidence": "真实驾驶+只读网格/像素测量",
+      "part": "d4-drive"
+    },
+    {
+      "item": "竖屏402x776-guest-晴-跟车 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"legacyOk\":{\"career\":true,\"cup\":true,\"daily\":true,\"chapter\":true,\"snapshotUnchanged\":true},\"diff\":[],\"rpc\":[],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK",
+      "part": "d4-drive"
+    },
+    {
+      "item": "竖屏402x776-guest-晴-车头 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":false,\"course\":\"mesa\",\"L\":2082,\"weather\":\"clear\",\"view\":1,\"reduced\":false}",
+      "evidence": "真实按钮+CDP媒体仿真",
+      "part": "d4-drive"
+    },
+    {
+      "item": "竖屏402x776-guest-晴-车头 7 个关键位置真实驾驶采样齐全",
+      "ok": true,
+      "detail": "{\"got\":[540,570,630,690,750,810,850],\"heroD\":875.52,\"phase\":\"race\"}",
+      "evidence": "真实键盘连续驾驶",
+      "part": "d4-drive"
+    },
+    {
+      "item": "竖屏402x776-guest-晴-车头 570–810 m 峡谷进入/收束/展开可辨且岩壁不侵入车道、不穿模、不遮挡",
+      "ok": true,
+      "detail": "{\"spread\":[{\"d\":540,\"onScreen\":30,\"w\":336},{\"d\":570,\"onScreen\":21,\"w\":265},{\"d\":630,\"onScreen\":30,\"w\":281},{\"d\":690,\"onScreen\":21,\"w\":247},{\"d\":750,\"onScreen\":3,\"w\":6},{\"d\":810,\"onScreen\":0,\"w\":null},{\"d\":850,\"onScreen\":0,\"w\":null}],\"hudOverlap\":[0,3,0,0,0,0,0],\"roadOverlap\":[0,0,0,0,0,0,0],\"clearance\":[0,0,0,0,0,0,0]}",
+      "evidence": "真实驾驶+只读网格/像素测量",
+      "part": "d4-drive"
+    },
+    {
+      "item": "竖屏402x776-guest-晴-车头 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"legacyOk\":{\"career\":true,\"cup\":true,\"daily\":true,\"chapter\":true,\"snapshotUnchanged\":true},\"diff\":[],\"rpc\":[],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK",
+      "part": "d4-drive"
+    },
+    {
+      "item": "竖屏402x776-guest-晴-跟车-减少动态效果 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":false,\"course\":\"mesa\",\"L\":2082,\"weather\":\"clear\",\"view\":0,\"reduced\":true}",
+      "evidence": "真实按钮+CDP媒体仿真",
+      "part": "d4-drive"
+    },
+    {
+      "item": "竖屏402x776-guest-晴-跟车-减少动态效果 7 个关键位置真实驾驶采样齐全",
+      "ok": true,
+      "detail": "{\"got\":[540,570,630,690,750,810,850],\"heroD\":875.52,\"phase\":\"race\"}",
+      "evidence": "真实键盘连续驾驶",
+      "part": "d4-drive"
+    },
+    {
+      "item": "竖屏402x776-guest-晴-跟车-减少动态效果 570–810 m 峡谷进入/收束/展开可辨且岩壁不侵入车道、不穿模、不遮挡",
+      "ok": true,
+      "detail": "{\"spread\":[{\"d\":540,\"onScreen\":27,\"w\":332},{\"d\":570,\"onScreen\":21,\"w\":281},{\"d\":630,\"onScreen\":24,\"w\":238},{\"d\":690,\"onScreen\":21,\"w\":264},{\"d\":750,\"onScreen\":3,\"w\":8},{\"d\":810,\"onScreen\":0,\"w\":null},{\"d\":850,\"onScreen\":0,\"w\":null}],\"hudOverlap\":[0,3,6,6,0,0,0],\"roadOverlap\":[0,0,0,0,0,0,0],\"clearance\":[0,0,0,0,0,0,0]}",
+      "evidence": "真实驾驶+只读网格/像素测量",
+      "part": "d4-drive"
+    },
+    {
+      "item": "竖屏402x776-guest-晴-跟车-减少动态效果 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"legacyOk\":{\"career\":true,\"cup\":true,\"daily\":true,\"chapter\":true,\"snapshotUnchanged\":true},\"diff\":[],\"rpc\":[],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK",
+      "part": "d4-drive"
+    },
+    {
+      "item": "竖屏402x776-login-晴-跟车 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":true,\"course\":\"mesa\",\"L\":2082,\"weather\":\"clear\",\"view\":0,\"reduced\":false}",
+      "evidence": "真实按钮+CDP媒体仿真",
+      "part": "d4-drive"
+    },
+    {
+      "item": "竖屏402x776-login-晴-跟车 7 个关键位置真实驾驶采样齐全",
+      "ok": true,
+      "detail": "{\"got\":[540,570,630,690,750,810,850],\"heroD\":875.52,\"phase\":\"race\"}",
+      "evidence": "真实键盘连续驾驶",
+      "part": "d4-drive"
+    },
+    {
+      "item": "竖屏402x776-login-晴-跟车 570–810 m 峡谷进入/收束/展开可辨且岩壁不侵入车道、不穿模、不遮挡",
+      "ok": true,
+      "detail": "{\"spread\":[{\"d\":540,\"onScreen\":33,\"w\":309},{\"d\":570,\"onScreen\":27,\"w\":377},{\"d\":630,\"onScreen\":39,\"w\":394},{\"d\":690,\"onScreen\":21,\"w\":207},{\"d\":750,\"onScreen\":3,\"w\":12},{\"d\":810,\"onScreen\":0,\"w\":null},{\"d\":850,\"onScreen\":0,\"w\":null}],\"hudOverlap\":[0,0,0,0,0,0,0],\"roadOverlap\":[0,0,0,0,0,0,0],\"clearance\":[0,0,0,0,0,0,0]}",
+      "evidence": "真实驾驶+只读网格/像素测量",
+      "part": "d4-drive"
+    },
+    {
+      "item": "竖屏402x776-login-晴-跟车 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"legacyOk\":{\"career\":true,\"cup\":true,\"daily\":true,\"chapter\":true,\"snapshotUnchanged\":true},\"diff\":[],\"rpc\":[\"resolve_session\"],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK",
+      "part": "d4-drive"
+    },
+    {
+      "item": "竖屏402x776-login-晴-车头 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":true,\"course\":\"mesa\",\"L\":2082,\"weather\":\"clear\",\"view\":1,\"reduced\":false}",
+      "evidence": "真实按钮+CDP媒体仿真",
+      "part": "d4-drive"
+    },
+    {
+      "item": "竖屏402x776-login-晴-车头 7 个关键位置真实驾驶采样齐全",
+      "ok": true,
+      "detail": "{\"got\":[540,570,630,690,750,810,850],\"heroD\":875.52,\"phase\":\"race\"}",
+      "evidence": "真实键盘连续驾驶",
+      "part": "d4-drive"
+    },
+    {
+      "item": "竖屏402x776-login-晴-车头 570–810 m 峡谷进入/收束/展开可辨且岩壁不侵入车道、不穿模、不遮挡",
+      "ok": true,
+      "detail": "{\"spread\":[{\"d\":540,\"onScreen\":30,\"w\":336},{\"d\":570,\"onScreen\":21,\"w\":265},{\"d\":630,\"onScreen\":30,\"w\":281},{\"d\":690,\"onScreen\":21,\"w\":247},{\"d\":750,\"onScreen\":3,\"w\":6},{\"d\":810,\"onScreen\":0,\"w\":null},{\"d\":850,\"onScreen\":0,\"w\":null}],\"hudOverlap\":[0,3,0,0,0,0,0],\"roadOverlap\":[0,0,0,0,0,0,0],\"clearance\":[0,0,0,0,0,0,0]}",
+      "evidence": "真实驾驶+只读网格/像素测量",
+      "part": "d4-drive"
+    },
+    {
+      "item": "竖屏402x776-login-晴-车头 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"legacyOk\":{\"career\":true,\"cup\":true,\"daily\":true,\"chapter\":true,\"snapshotUnchanged\":true},\"diff\":[],\"rpc\":[\"resolve_session\"],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK",
+      "part": "d4-drive"
+    },
+    {
+      "item": "竖屏402x776-login-晴-跟车-减少动态效果 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":true,\"course\":\"mesa\",\"L\":2082,\"weather\":\"clear\",\"view\":0,\"reduced\":true}",
+      "evidence": "真实按钮+CDP媒体仿真",
+      "part": "d4-drive"
+    },
+    {
+      "item": "竖屏402x776-login-晴-跟车-减少动态效果 7 个关键位置真实驾驶采样齐全",
+      "ok": true,
+      "detail": "{\"got\":[540,570,630,690,750,810,850],\"heroD\":875.52,\"phase\":\"race\"}",
+      "evidence": "真实键盘连续驾驶",
+      "part": "d4-drive"
+    },
+    {
+      "item": "竖屏402x776-login-晴-跟车-减少动态效果 570–810 m 峡谷进入/收束/展开可辨且岩壁不侵入车道、不穿模、不遮挡",
+      "ok": true,
+      "detail": "{\"spread\":[{\"d\":540,\"onScreen\":27,\"w\":332},{\"d\":570,\"onScreen\":21,\"w\":281},{\"d\":630,\"onScreen\":24,\"w\":238},{\"d\":690,\"onScreen\":21,\"w\":264},{\"d\":750,\"onScreen\":3,\"w\":8},{\"d\":810,\"onScreen\":0,\"w\":null},{\"d\":850,\"onScreen\":0,\"w\":null}],\"hudOverlap\":[0,3,6,6,0,0,0],\"roadOverlap\":[0,0,0,0,0,0,0],\"clearance\":[0,0,0,0,0,0,0]}",
+      "evidence": "真实驾驶+只读网格/像素测量",
+      "part": "d4-drive"
+    },
+    {
+      "item": "竖屏402x776-login-晴-跟车-减少动态效果 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"legacyOk\":{\"career\":true,\"cup\":true,\"daily\":true,\"chapter\":true,\"snapshotUnchanged\":true},\"diff\":[],\"rpc\":[\"resolve_session\"],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK",
+      "part": "d4-drive"
+    },
+    {
+      "item": "横屏776x402-guest-晴-跟车 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":false,\"course\":\"mesa\",\"L\":2082,\"weather\":\"clear\",\"view\":0,\"reduced\":false}",
+      "evidence": "真实按钮+CDP媒体仿真",
+      "part": "d4-drive"
+    },
+    {
+      "item": "横屏776x402-guest-晴-跟车 7 个关键位置真实驾驶采样齐全",
+      "ok": true,
+      "detail": "{\"got\":[540,570,630,690,750,810,850],\"heroD\":875.52,\"phase\":\"race\"}",
+      "evidence": "真实键盘连续驾驶",
+      "part": "d4-drive"
+    },
+    {
+      "item": "横屏776x402-guest-晴-跟车 570–810 m 峡谷进入/收束/展开可辨且岩壁不侵入车道、不穿模、不遮挡",
+      "ok": true,
+      "detail": "{\"spread\":[{\"d\":540,\"onScreen\":132,\"w\":711},{\"d\":570,\"onScreen\":108,\"w\":744},{\"d\":630,\"onScreen\":93,\"w\":651},{\"d\":690,\"onScreen\":60,\"w\":596},{\"d\":750,\"onScreen\":24,\"w\":658},{\"d\":810,\"onScreen\":0,\"w\":null},{\"d\":850,\"onScreen\":0,\"w\":null}],\"hudOverlap\":[11,15,37,22,8,0,0],\"roadOverlap\":[0,0,0,0,0,0,0],\"clearance\":[0,0,0,0,0,0,0]}",
+      "evidence": "真实驾驶+只读网格/像素测量",
+      "part": "d4-drive"
+    },
+    {
+      "item": "横屏776x402-guest-晴-跟车 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"legacyOk\":{\"career\":true,\"cup\":true,\"daily\":true,\"chapter\":true,\"snapshotUnchanged\":true},\"diff\":[],\"rpc\":[],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK",
+      "part": "d4-drive"
+    },
+    {
+      "item": "横屏776x402-guest-晴-车头 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":false,\"course\":\"mesa\",\"L\":2082,\"weather\":\"clear\",\"view\":1,\"reduced\":false}",
+      "evidence": "真实按钮+CDP媒体仿真",
+      "part": "d4-drive"
+    },
+    {
+      "item": "横屏776x402-guest-晴-车头 7 个关键位置真实驾驶采样齐全",
+      "ok": true,
+      "detail": "{\"got\":[540,570,630,690,750,810,850],\"heroD\":875.52,\"phase\":\"race\"}",
+      "evidence": "真实键盘连续驾驶",
+      "part": "d4-drive"
+    },
+    {
+      "item": "横屏776x402-guest-晴-车头 570–810 m 峡谷进入/收束/展开可辨且岩壁不侵入车道、不穿模、不遮挡",
+      "ok": true,
+      "detail": "{\"spread\":[{\"d\":540,\"onScreen\":117,\"w\":591},{\"d\":570,\"onScreen\":93,\"w\":577},{\"d\":630,\"onScreen\":84,\"w\":539},{\"d\":690,\"onScreen\":48,\"w\":569},{\"d\":750,\"onScreen\":12,\"w\":588},{\"d\":810,\"onScreen\":0,\"w\":null},{\"d\":850,\"onScreen\":0,\"w\":null}],\"hudOverlap\":[3,15,24,15,6,0,0],\"roadOverlap\":[0,0,0,0,0,0,0],\"clearance\":[0,0,0,0,0,0,0]}",
+      "evidence": "真实驾驶+只读网格/像素测量",
+      "part": "d4-drive"
+    },
+    {
+      "item": "横屏776x402-guest-晴-车头 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"legacyOk\":{\"career\":true,\"cup\":true,\"daily\":true,\"chapter\":true,\"snapshotUnchanged\":true},\"diff\":[],\"rpc\":[],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK",
+      "part": "d4-drive"
+    },
+    {
+      "item": "横屏776x402-guest-晴-跟车-减少动态效果 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":false,\"course\":\"mesa\",\"L\":2082,\"weather\":\"clear\",\"view\":0,\"reduced\":true}",
+      "evidence": "真实按钮+CDP媒体仿真",
+      "part": "d4-drive"
+    },
+    {
+      "item": "横屏776x402-guest-晴-跟车-减少动态效果 7 个关键位置真实驾驶采样齐全",
+      "ok": true,
+      "detail": "{\"got\":[540,570,630,690,750,810,850],\"heroD\":875.52,\"phase\":\"race\"}",
+      "evidence": "真实键盘连续驾驶",
+      "part": "d4-drive"
+    },
+    {
+      "item": "横屏776x402-guest-晴-跟车-减少动态效果 570–810 m 峡谷进入/收束/展开可辨且岩壁不侵入车道、不穿模、不遮挡",
+      "ok": true,
+      "detail": "{\"spread\":[{\"d\":540,\"onScreen\":116,\"w\":753},{\"d\":570,\"onScreen\":90,\"w\":580},{\"d\":630,\"onScreen\":81,\"w\":704},{\"d\":690,\"onScreen\":54,\"w\":726},{\"d\":750,\"onScreen\":18,\"w\":726},{\"d\":810,\"onScreen\":0,\"w\":null},{\"d\":850,\"onScreen\":0,\"w\":null}],\"hudOverlap\":[16,27,33,22,7,0,0],\"roadOverlap\":[0,0,0,0,0,0,0],\"clearance\":[0,0,0,0,0,0,0]}",
+      "evidence": "真实驾驶+只读网格/像素测量",
+      "part": "d4-drive"
+    },
+    {
+      "item": "横屏776x402-guest-晴-跟车-减少动态效果 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"legacyOk\":{\"career\":true,\"cup\":true,\"daily\":true,\"chapter\":true,\"snapshotUnchanged\":true},\"diff\":[],\"rpc\":[],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK",
+      "part": "d4-drive"
+    },
+    {
+      "item": "横屏776x402-login-晴-跟车 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":true,\"course\":\"mesa\",\"L\":2082,\"weather\":\"clear\",\"view\":0,\"reduced\":false}",
+      "evidence": "真实按钮+CDP媒体仿真",
+      "part": "d4-drive"
+    },
+    {
+      "item": "横屏776x402-login-晴-跟车 7 个关键位置真实驾驶采样齐全",
+      "ok": true,
+      "detail": "{\"got\":[540,570,630,690,750,810,850],\"heroD\":875.52,\"phase\":\"race\"}",
+      "evidence": "真实键盘连续驾驶",
+      "part": "d4-drive"
+    },
+    {
+      "item": "横屏776x402-login-晴-跟车 570–810 m 峡谷进入/收束/展开可辨且岩壁不侵入车道、不穿模、不遮挡",
+      "ok": true,
+      "detail": "{\"spread\":[{\"d\":540,\"onScreen\":132,\"w\":711},{\"d\":570,\"onScreen\":108,\"w\":744},{\"d\":630,\"onScreen\":93,\"w\":651},{\"d\":690,\"onScreen\":60,\"w\":596},{\"d\":750,\"onScreen\":24,\"w\":658},{\"d\":810,\"onScreen\":0,\"w\":null},{\"d\":850,\"onScreen\":0,\"w\":null}],\"hudOverlap\":[11,15,37,22,8,0,0],\"roadOverlap\":[0,0,0,0,0,0,0],\"clearance\":[0,0,0,0,0,0,0]}",
+      "evidence": "真实驾驶+只读网格/像素测量",
+      "part": "d4-drive"
+    },
+    {
+      "item": "横屏776x402-login-晴-跟车 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"legacyOk\":{\"career\":true,\"cup\":true,\"daily\":true,\"chapter\":true,\"snapshotUnchanged\":true},\"diff\":[],\"rpc\":[\"resolve_session\"],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK",
+      "part": "d4-drive"
+    },
+    {
+      "item": "横屏776x402-login-晴-车头 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":true,\"course\":\"mesa\",\"L\":2082,\"weather\":\"clear\",\"view\":1,\"reduced\":false}",
+      "evidence": "真实按钮+CDP媒体仿真",
+      "part": "d4-drive"
+    },
+    {
+      "item": "横屏776x402-login-晴-车头 7 个关键位置真实驾驶采样齐全",
+      "ok": true,
+      "detail": "{\"got\":[540,570,630,690,750,810,850],\"heroD\":875.52,\"phase\":\"race\"}",
+      "evidence": "真实键盘连续驾驶",
+      "part": "d4-drive"
+    },
+    {
+      "item": "横屏776x402-login-晴-车头 570–810 m 峡谷进入/收束/展开可辨且岩壁不侵入车道、不穿模、不遮挡",
+      "ok": true,
+      "detail": "{\"spread\":[{\"d\":540,\"onScreen\":117,\"w\":591},{\"d\":570,\"onScreen\":93,\"w\":577},{\"d\":630,\"onScreen\":84,\"w\":539},{\"d\":690,\"onScreen\":48,\"w\":569},{\"d\":750,\"onScreen\":12,\"w\":588},{\"d\":810,\"onScreen\":0,\"w\":null},{\"d\":850,\"onScreen\":0,\"w\":null}],\"hudOverlap\":[3,15,24,15,6,0,0],\"roadOverlap\":[0,0,0,0,0,0,0],\"clearance\":[0,0,0,0,0,0,0]}",
+      "evidence": "真实驾驶+只读网格/像素测量",
+      "part": "d4-drive"
+    },
+    {
+      "item": "横屏776x402-login-晴-车头 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"legacyOk\":{\"career\":true,\"cup\":true,\"daily\":true,\"chapter\":true,\"snapshotUnchanged\":true},\"diff\":[],\"rpc\":[\"resolve_session\"],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK",
+      "part": "d4-drive"
+    },
+    {
+      "item": "横屏776x402-login-晴-跟车-减少动态效果 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":true,\"course\":\"mesa\",\"L\":2082,\"weather\":\"clear\",\"view\":0,\"reduced\":true}",
+      "evidence": "真实按钮+CDP媒体仿真",
+      "part": "d4-drive"
+    },
+    {
+      "item": "横屏776x402-login-晴-跟车-减少动态效果 7 个关键位置真实驾驶采样齐全",
+      "ok": true,
+      "detail": "{\"got\":[540,570,630,690,750,810,850],\"heroD\":875.52,\"phase\":\"race\"}",
+      "evidence": "真实键盘连续驾驶",
+      "part": "d4-drive"
+    },
+    {
+      "item": "横屏776x402-login-晴-跟车-减少动态效果 570–810 m 峡谷进入/收束/展开可辨且岩壁不侵入车道、不穿模、不遮挡",
+      "ok": true,
+      "detail": "{\"spread\":[{\"d\":540,\"onScreen\":116,\"w\":753},{\"d\":570,\"onScreen\":90,\"w\":580},{\"d\":630,\"onScreen\":81,\"w\":704},{\"d\":690,\"onScreen\":54,\"w\":726},{\"d\":750,\"onScreen\":18,\"w\":726},{\"d\":810,\"onScreen\":0,\"w\":null},{\"d\":850,\"onScreen\":0,\"w\":null}],\"hudOverlap\":[16,27,33,22,7,0,0],\"roadOverlap\":[0,0,0,0,0,0,0],\"clearance\":[0,0,0,0,0,0,0]}",
+      "evidence": "真实驾驶+只读网格/像素测量",
+      "part": "d4-drive"
+    },
+    {
+      "item": "横屏776x402-login-晴-跟车-减少动态效果 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"legacyOk\":{\"career\":true,\"cup\":true,\"daily\":true,\"chapter\":true,\"snapshotUnchanged\":true},\"diff\":[],\"rpc\":[\"resolve_session\"],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK",
+      "part": "d4-drive"
+    },
+    {
+      "item": "PC1280x800-guest-晴-跟车 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":false,\"course\":\"mesa\",\"L\":2082,\"weather\":\"clear\",\"view\":0,\"reduced\":false}",
+      "evidence": "真实按钮+CDP媒体仿真",
+      "part": "d4-drive"
+    },
+    {
+      "item": "PC1280x800-guest-晴-跟车 7 个关键位置真实驾驶采样齐全",
+      "ok": true,
+      "detail": "{\"got\":[540,570,630,690,750,810,850],\"heroD\":875.52,\"phase\":\"race\"}",
+      "evidence": "真实键盘连续驾驶",
+      "part": "d4-drive"
+    },
+    {
+      "item": "PC1280x800-guest-晴-跟车 570–810 m 峡谷进入/收束/展开可辨且岩壁不侵入车道、不穿模、不遮挡",
+      "ok": true,
+      "detail": "{\"spread\":[{\"d\":540,\"onScreen\":116,\"w\":1274},{\"d\":570,\"onScreen\":90,\"w\":957},{\"d\":630,\"onScreen\":93,\"w\":976},{\"d\":690,\"onScreen\":57,\"w\":884},{\"d\":750,\"onScreen\":21,\"w\":1033},{\"d\":810,\"onScreen\":0,\"w\":null},{\"d\":850,\"onScreen\":0,\"w\":null}],\"hudOverlap\":[1,6,20,17,3,0,0],\"roadOverlap\":[0,0,0,0,0,0,0],\"clearance\":[0,0,0,0,0,0,0]}",
+      "evidence": "真实驾驶+只读网格/像素测量",
+      "part": "d4-drive"
+    },
+    {
+      "item": "PC1280x800-guest-晴-跟车 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"legacyOk\":{\"career\":true,\"cup\":true,\"daily\":true,\"chapter\":true,\"snapshotUnchanged\":true},\"diff\":[],\"rpc\":[],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK",
+      "part": "d4-drive"
+    },
+    {
+      "item": "PC1280x800-guest-晴-车头 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":false,\"course\":\"mesa\",\"L\":2082,\"weather\":\"clear\",\"view\":1,\"reduced\":false}",
+      "evidence": "真实按钮+CDP媒体仿真",
+      "part": "d4-drive"
+    },
+    {
+      "item": "PC1280x800-guest-晴-车头 7 个关键位置真实驾驶采样齐全",
+      "ok": true,
+      "detail": "{\"got\":[540,570,630,690,750,810,850],\"heroD\":875.52,\"phase\":\"race\"}",
+      "evidence": "真实键盘连续驾驶",
+      "part": "d4-drive"
+    },
+    {
+      "item": "PC1280x800-guest-晴-车头 570–810 m 峡谷进入/收束/展开可辨且岩壁不侵入车道、不穿模、不遮挡",
+      "ok": true,
+      "detail": "{\"spread\":[{\"d\":540,\"onScreen\":102,\"w\":1029},{\"d\":570,\"onScreen\":72,\"w\":1008},{\"d\":630,\"onScreen\":78,\"w\":968},{\"d\":690,\"onScreen\":42,\"w\":989},{\"d\":750,\"onScreen\":9,\"w\":223},{\"d\":810,\"onScreen\":0,\"w\":null},{\"d\":850,\"onScreen\":0,\"w\":null}],\"hudOverlap\":[0,9,18,9,0,0,0],\"roadOverlap\":[0,0,0,0,0,0,0],\"clearance\":[0,0,0,0,0,0,0]}",
+      "evidence": "真实驾驶+只读网格/像素测量",
+      "part": "d4-drive"
+    },
+    {
+      "item": "PC1280x800-guest-晴-车头 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"legacyOk\":{\"career\":true,\"cup\":true,\"daily\":true,\"chapter\":true,\"snapshotUnchanged\":true},\"diff\":[],\"rpc\":[],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK",
+      "part": "d4-drive"
+    },
+    {
+      "item": "PC1280x800-guest-晴-跟车-减少动态效果 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":false,\"course\":\"mesa\",\"L\":2082,\"weather\":\"clear\",\"view\":0,\"reduced\":true}",
+      "evidence": "真实按钮+CDP媒体仿真",
+      "part": "d4-drive"
+    },
+    {
+      "item": "PC1280x800-guest-晴-跟车-减少动态效果 7 个关键位置真实驾驶采样齐全",
+      "ok": true,
+      "detail": "{\"got\":[540,570,630,690,750,810,850],\"heroD\":875.52,\"phase\":\"race\"}",
+      "evidence": "真实键盘连续驾驶",
+      "part": "d4-drive"
+    },
+    {
+      "item": "PC1280x800-guest-晴-跟车-减少动态效果 570–810 m 峡谷进入/收束/展开可辨且岩壁不侵入车道、不穿模、不遮挡",
+      "ok": true,
+      "detail": "{\"spread\":[{\"d\":540,\"onScreen\":99,\"w\":1012},{\"d\":570,\"onScreen\":78,\"w\":1013},{\"d\":630,\"onScreen\":75,\"w\":906},{\"d\":690,\"onScreen\":48,\"w\":935},{\"d\":750,\"onScreen\":10,\"w\":1037},{\"d\":810,\"onScreen\":0,\"w\":null},{\"d\":850,\"onScreen\":0,\"w\":null}],\"hudOverlap\":[6,9,32,18,3,0,0],\"roadOverlap\":[0,0,0,0,0,0,0],\"clearance\":[0,0,0,0,0,0,0]}",
+      "evidence": "真实驾驶+只读网格/像素测量",
+      "part": "d4-drive"
+    },
+    {
+      "item": "PC1280x800-guest-晴-跟车-减少动态效果 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"legacyOk\":{\"career\":true,\"cup\":true,\"daily\":true,\"chapter\":true,\"snapshotUnchanged\":true},\"diff\":[],\"rpc\":[],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK",
+      "part": "d4-drive"
+    },
+    {
+      "item": "PC1280x800-login-晴-跟车 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":true,\"course\":\"mesa\",\"L\":2082,\"weather\":\"clear\",\"view\":0,\"reduced\":false}",
+      "evidence": "真实按钮+CDP媒体仿真",
+      "part": "d4-drive"
+    },
+    {
+      "item": "PC1280x800-login-晴-跟车 7 个关键位置真实驾驶采样齐全",
+      "ok": true,
+      "detail": "{\"got\":[540,570,630,690,750,810,850],\"heroD\":875.52,\"phase\":\"race\"}",
+      "evidence": "真实键盘连续驾驶",
+      "part": "d4-drive"
+    },
+    {
+      "item": "PC1280x800-login-晴-跟车 570–810 m 峡谷进入/收束/展开可辨且岩壁不侵入车道、不穿模、不遮挡",
+      "ok": true,
+      "detail": "{\"spread\":[{\"d\":540,\"onScreen\":116,\"w\":1274},{\"d\":570,\"onScreen\":90,\"w\":957},{\"d\":630,\"onScreen\":93,\"w\":976},{\"d\":690,\"onScreen\":57,\"w\":884},{\"d\":750,\"onScreen\":21,\"w\":1033},{\"d\":810,\"onScreen\":0,\"w\":null},{\"d\":850,\"onScreen\":0,\"w\":null}],\"hudOverlap\":[1,6,20,17,3,0,0],\"roadOverlap\":[0,0,0,0,0,0,0],\"clearance\":[0,0,0,0,0,0,0]}",
+      "evidence": "真实驾驶+只读网格/像素测量",
+      "part": "d4-drive"
+    },
+    {
+      "item": "PC1280x800-login-晴-跟车 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"legacyOk\":{\"career\":true,\"cup\":true,\"daily\":true,\"chapter\":true,\"snapshotUnchanged\":true},\"diff\":[],\"rpc\":[\"resolve_session\"],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK",
+      "part": "d4-drive"
+    },
+    {
+      "item": "PC1280x800-login-晴-车头 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":true,\"course\":\"mesa\",\"L\":2082,\"weather\":\"clear\",\"view\":1,\"reduced\":false}",
+      "evidence": "真实按钮+CDP媒体仿真",
+      "part": "d4-drive"
+    },
+    {
+      "item": "PC1280x800-login-晴-车头 7 个关键位置真实驾驶采样齐全",
+      "ok": true,
+      "detail": "{\"got\":[540,570,630,690,750,810,850],\"heroD\":875.52,\"phase\":\"race\"}",
+      "evidence": "真实键盘连续驾驶",
+      "part": "d4-drive"
+    },
+    {
+      "item": "PC1280x800-login-晴-车头 570–810 m 峡谷进入/收束/展开可辨且岩壁不侵入车道、不穿模、不遮挡",
+      "ok": true,
+      "detail": "{\"spread\":[{\"d\":540,\"onScreen\":102,\"w\":1029},{\"d\":570,\"onScreen\":72,\"w\":1008},{\"d\":630,\"onScreen\":78,\"w\":968},{\"d\":690,\"onScreen\":42,\"w\":989},{\"d\":750,\"onScreen\":9,\"w\":223},{\"d\":810,\"onScreen\":0,\"w\":null},{\"d\":850,\"onScreen\":0,\"w\":null}],\"hudOverlap\":[0,9,18,9,0,0,0],\"roadOverlap\":[0,0,0,0,0,0,0],\"clearance\":[0,0,0,0,0,0,0]}",
+      "evidence": "真实驾驶+只读网格/像素测量",
+      "part": "d4-drive"
+    },
+    {
+      "item": "PC1280x800-login-晴-车头 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"legacyOk\":{\"career\":true,\"cup\":true,\"daily\":true,\"chapter\":true,\"snapshotUnchanged\":true},\"diff\":[],\"rpc\":[\"resolve_session\"],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK",
+      "part": "d4-drive"
+    },
+    {
+      "item": "PC1280x800-login-晴-跟车-减少动态效果 真实入口与天气/视角/动态效果设置正确",
+      "ok": true,
+      "detail": "{\"loggedIn\":true,\"course\":\"mesa\",\"L\":2082,\"weather\":\"clear\",\"view\":0,\"reduced\":true}",
+      "evidence": "真实按钮+CDP媒体仿真",
+      "part": "d4-drive"
+    },
+    {
+      "item": "PC1280x800-login-晴-跟车-减少动态效果 7 个关键位置真实驾驶采样齐全",
+      "ok": true,
+      "detail": "{\"got\":[540,570,630,690,750,810,850],\"heroD\":875.52,\"phase\":\"race\"}",
+      "evidence": "真实键盘连续驾驶",
+      "part": "d4-drive"
+    },
+    {
+      "item": "PC1280x800-login-晴-跟车-减少动态效果 570–810 m 峡谷进入/收束/展开可辨且岩壁不侵入车道、不穿模、不遮挡",
+      "ok": true,
+      "detail": "{\"spread\":[{\"d\":540,\"onScreen\":99,\"w\":1012},{\"d\":570,\"onScreen\":78,\"w\":1013},{\"d\":630,\"onScreen\":75,\"w\":906},{\"d\":690,\"onScreen\":48,\"w\":935},{\"d\":750,\"onScreen\":10,\"w\":1037},{\"d\":810,\"onScreen\":0,\"w\":null},{\"d\":850,\"onScreen\":0,\"w\":null}],\"hudOverlap\":[6,9,32,18,3,0,0],\"roadOverlap\":[0,0,0,0,0,0,0],\"clearance\":[0,0,0,0,0,0,0]}",
+      "evidence": "真实驾驶+只读网格/像素测量",
+      "part": "d4-drive"
+    },
+    {
+      "item": "PC1280x800-login-晴-跟车-减少动态效果 真实驾驶未污染旧存档且无云覆盖写入与脚本错误",
+      "ok": true,
+      "detail": "{\"legacyOk\":{\"career\":true,\"cup\":true,\"daily\":true,\"chapter\":true,\"snapshotUnchanged\":true},\"diff\":[],\"rpc\":[\"resolve_session\"],\"blocked\":[],\"errs\":[]}",
+      "evidence": "合成存档快照+模拟SDK",
+      "part": "d4-drive"
+    },
+    {
+      "item": "竖屏402x776 [探针] 冰原预告 条件矩阵与距离扫掠全部通过",
+      "ok": true,
+      "detail": "{\"okCount\":29,\"count\":29,\"obsDs\":[760,830],\"climates\":[\"clear\",\"snow\"],\"views\":[0,1],\"reduced\":[false,true],\"sweep\":[700,760,800,840,870],\"geometryOk\":true,\"groups\":{\"m870\":{\"onScreen\":0,\"featureColor\":0,\"minAbsX\":null,\"maxAbsX\":null,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"m906\":{\"onScreen\":0,\"featureColor\":0,\"minAbsX\":null,\"maxAbsX\":null,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}},\"narrow\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}}",
+      "evidence": "[探针] 注入位置",
+      "part": "d3-probe"
+    },
+    {
+      "item": "横屏776x402 [探针] 冰原预告 条件矩阵与距离扫掠全部通过",
+      "ok": true,
+      "detail": "{\"okCount\":29,\"count\":29,\"obsDs\":[760,830],\"climates\":[\"clear\",\"snow\"],\"views\":[0,1],\"reduced\":[false,true],\"sweep\":[700,760,800,840,870],\"geometryOk\":true,\"groups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":627.1964699974698,\"maxX\":690.4559062971041,\"minY\":102.56033281216047,\"maxY\":127.90139991337465},\"m906\":{\"onScreen\":144,\"featureColor\":108,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.100022108053878,\"minX\":740.5651139732715,\"maxX\":744.8399576969853,\"minY\":98.25289819132385,\"maxY\":104.70574961732571}},\"narrow\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}}",
+      "evidence": "[探针] 注入位置",
+      "part": "d3-probe"
+    },
+    {
+      "item": "PC1280x800 [探针] 冰原预告 条件矩阵与距离扫掠全部通过",
+      "ok": true,
+      "detail": "{\"okCount\":29,\"count\":29,\"obsDs\":[760,830],\"climates\":[\"clear\",\"snow\"],\"views\":[0,1],\"reduced\":[false,true],\"sweep\":[700,760,800,840,870],\"geometryOk\":true,\"groups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":1109.0133825866433,\"maxX\":1234.242847719595,\"minY\":240.43748886601657,\"maxY\":289.9044546789281},\"m906\":{\"onScreen\":0,\"featureColor\":0,\"minAbsX\":null,\"maxAbsX\":null,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}},\"narrow\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}}",
+      "evidence": "[探针] 注入位置",
+      "part": "d3-probe"
+    },
+    {
+      "item": "竖屏402x776 [探针] 峡谷轮廓 条件矩阵与距离扫掠全部通过",
+      "ok": true,
+      "detail": "{\"okCount\":13,\"count\":13,\"obsDs\":[480],\"climates\":[\"clear\"],\"views\":[0,1],\"reduced\":[false,true],\"sweep\":[480,540,630,690,750],\"geometryOk\":true,\"groups\":{\"b570\":{\"onScreen\":27,\"featureColor\":27,\"minAbsX\":28.77691510970402,\"maxAbsX\":34.999987828812465,\"minX\":50.99739816315632,\"maxX\":394.69417563999053,\"minY\":299.21692906371675,\"maxY\":444.59629925067213},\"b690\":{\"onScreen\":51,\"featureColor\":51,\"minAbsX\":22.941354917193728,\"maxAbsX\":24.82235223640972,\"minX\":6.885926164153739,\"maxX\":226.61954764765724,\"minY\":330.8360893314423,\"maxY\":460.1155382503295},\"b810\":{\"onScreen\":0,\"featureColor\":0,\"minAbsX\":null,\"maxAbsX\":null,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}},\"narrow\":{\"b570\":{\"onScreen\":30,\"featureColor\":30,\"minAbsX\":28.77691510970402,\"maxAbsX\":35.087457530604176,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"b690\":{\"onScreen\":60,\"featureColor\":60,\"minAbsX\":22.941354917193728,\"maxAbsX\":24.82235223640972,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"b810\":{\"onScreen\":30,\"featureColor\":30,\"minAbsX\":28.97342045640238,\"maxAbsX\":35.000022176743975,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}}",
+      "evidence": "[探针] 注入位置",
+      "part": "d4-probe"
+    },
+    {
+      "item": "横屏776x402 [探针] 峡谷轮廓 条件矩阵与距离扫掠全部通过",
+      "ok": true,
+      "detail": "{\"okCount\":13,\"count\":13,\"obsDs\":[480],\"climates\":[\"clear\"],\"views\":[0,1],\"reduced\":[false,true],\"sweep\":[480,540,630,690,750],\"geometryOk\":true,\"groups\":{\"b570\":{\"onScreen\":30,\"featureColor\":30,\"minAbsX\":28.77691510970402,\"maxAbsX\":35.087457530604176,\"minX\":283.31202132383584,\"maxX\":561.9484125526789,\"minY\":125.95890259726575,\"maxY\":228.1396168080166},\"b690\":{\"onScreen\":60,\"featureColor\":60,\"minAbsX\":22.941354917193728,\"maxAbsX\":24.82235223640972,\"minX\":214.13197666512824,\"maxX\":405.2574709173686,\"minY\":149.7203032926475,\"maxY\":244.6455090102843},\"b810\":{\"onScreen\":30,\"featureColor\":30,\"minAbsX\":28.97342045640238,\"maxAbsX\":35.000022176743975,\"minX\":90.4533279073591,\"maxX\":204.79769467083455,\"minY\":183.5896988475285,\"maxY\":269.87826049756467}},\"narrow\":{\"b570\":{\"onScreen\":30,\"featureColor\":30,\"minAbsX\":28.77691510970402,\"maxAbsX\":35.087457530604176,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"b690\":{\"onScreen\":60,\"featureColor\":60,\"minAbsX\":22.941354917193728,\"maxAbsX\":24.82235223640972,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"b810\":{\"onScreen\":30,\"featureColor\":30,\"minAbsX\":28.97342045640238,\"maxAbsX\":35.000022176743975,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}}",
+      "evidence": "[探针] 注入位置",
+      "part": "d4-probe"
+    },
+    {
+      "item": "PC1280x800 [探针] 峡谷轮廓 条件矩阵与距离扫掠全部通过",
+      "ok": true,
+      "detail": "{\"okCount\":13,\"count\":13,\"obsDs\":[480],\"climates\":[\"clear\"],\"views\":[0,1],\"reduced\":[false,true],\"sweep\":[480,540,630,690,750],\"geometryOk\":true,\"groups\":{\"b570\":{\"onScreen\":30,\"featureColor\":30,\"minAbsX\":28.77691510970402,\"maxAbsX\":35.087457530604176,\"minX\":429.7999148817918,\"maxX\":983.0097449376674,\"minY\":286.0904621123402,\"maxY\":488.78561955190787},\"b690\":{\"onScreen\":60,\"featureColor\":60,\"minAbsX\":22.941354917193728,\"maxAbsX\":24.82235223640972,\"minX\":290.3925031058628,\"maxX\":671.5433572960121,\"minY\":332.7498877672682,\"maxY\":522.2035332919612},\"b810\":{\"onScreen\":30,\"featureColor\":30,\"minAbsX\":28.97342045640238,\"maxAbsX\":35.000022176743975,\"minX\":40.43944638563012,\"maxX\":270.9232052756781,\"minY\":399.9221978398226,\"maxY\":573.6025368902435}},\"narrow\":{\"b570\":{\"onScreen\":30,\"featureColor\":30,\"minAbsX\":28.77691510970402,\"maxAbsX\":35.087457530604176,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"b690\":{\"onScreen\":60,\"featureColor\":60,\"minAbsX\":22.941354917193728,\"maxAbsX\":24.82235223640972,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"b810\":{\"onScreen\":30,\"featureColor\":30,\"minAbsX\":28.97342045640238,\"maxAbsX\":35.000022176743975,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}}",
+      "evidence": "[探针] 注入位置",
+      "part": "d4-probe"
+    },
+    {
+      "item": "基线源码为 9420bc5 提交中的 overdrive.html",
+      "ok": true,
+      "detail": "{\"baselineSha\":\"c00fe99440cfc578ce0bd586720a174211d44b72702282cdf266d8b38c10e0b8\",\"expected\":\"c00fe99440cfc578ce0bd586720a174211d44b72702282cdf266d8b38c10e0b8\"}",
+      "evidence": "git show 只读比对",
+      "part": "perf"
+    },
+    {
+      "item": "竖屏402x776 冰原与峡谷帧时间中位数/P95 与基线相当（无明显性能退化）",
+      "ok": true,
+      "detail": "{\"baseline\":{\"ice\":[0.6,1.2],\"mesa\":[0.4,0.7]},\"current\":{\"ice\":[0.5,1.1],\"mesa\":[0.5,0.7]}}",
+      "evidence": "7 轮交替同条件采样",
+      "part": "perf"
+    },
+    {
+      "item": "竖屏402x776 两图切图耗时与基线相当",
+      "ok": true,
+      "detail": "{\"baseline\":[42.8,34.5],\"current\":[41.3,33.2]}",
+      "evidence": "12/24 次切图",
+      "part": "perf"
+    },
+    {
+      "item": "竖屏402x776 反复切图后 WebGL 活动资源无泄漏且与基线一致",
+      "ok": true,
+      "detail": "{\"baseline\":[{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":20},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":140,\"deleted\":92},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":284,\"deleted\":236}],\"current\":[{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":20},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":140,\"deleted\":92},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":284,\"deleted\":236}],\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}}",
+      "evidence": "WebGL2 create/delete 计数",
+      "part": "perf"
+    },
+    {
+      "item": "竖屏402x776 冰原与峡谷仅增加固定地图护栏网格 576/144 顶点",
+      "ok": true,
+      "detail": "{\"ice\":[92697,93273],\"mesa\":[84798,84942]}",
+      "evidence": "rails.count",
+      "part": "perf"
+    },
+    {
+      "item": "PC1280x800 冰原与峡谷帧时间中位数/P95 与基线相当（无明显性能退化）",
+      "ok": true,
+      "detail": "{\"baseline\":{\"ice\":[0.6,1.3],\"mesa\":[0.3,0.6]},\"current\":{\"ice\":[0.6,1.4],\"mesa\":[0.4,0.6]}}",
+      "evidence": "7 轮交替同条件采样",
+      "part": "perf"
+    },
+    {
+      "item": "PC1280x800 两图切图耗时与基线相当",
+      "ok": true,
+      "detail": "{\"baseline\":[40.9,34.6],\"current\":[38.3,33.9]}",
+      "evidence": "12/24 次切图",
+      "part": "perf"
+    },
+    {
+      "item": "PC1280x800 反复切图后 WebGL 活动资源无泄漏且与基线一致",
+      "ok": true,
+      "detail": "{\"baseline\":[{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":20},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":140,\"deleted\":92},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":284,\"deleted\":236}],\"current\":[{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":20},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":140,\"deleted\":92},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":284,\"deleted\":236}],\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}}",
+      "evidence": "WebGL2 create/delete 计数",
+      "part": "perf"
+    },
+    {
+      "item": "PC1280x800 冰原与峡谷仅增加固定地图护栏网格 576/144 顶点",
+      "ok": true,
+      "detail": "{\"ice\":[92697,93273],\"mesa\":[84798,84942]}",
+      "evidence": "rails.count",
+      "part": "perf"
+    },
+    {
+      "item": "竖屏402x776/未登录 旧成绩/生涯/杯赛/每日 v1 与 A5 影子键兼容",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"lapRecord\":27000,\"careerRaces\":40,\"cup\":true,\"key1\":\"nightshift-trial-v1-port\",\"key2\":\"nightshift-trial-v2-port\",\"key1Weather\":\"nightshift-trial-v1-port-weather-rain\",\"key2Weather\":\"nightshift-trial-v2-port-weather-rain\",\"homeRule\":2,\"dailyRule\":1,\"chapterKey\":\"nightshift-chapters-v1\",\"sampleStep\":3,\"shelterBay\":[[0.56,0.64]],\"iceRanges\":[[942,1248]]}",
+      "evidence": "只读函数评估+合成存档",
+      "part": "regression"
+    },
+    {
+      "item": "竖屏402x776/未登录 随机 R1 路线不包含固定海湾隧道/灯塔或冰原/峡谷新增场景",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0LGDPVR\",\"lantern\":false,\"red\":false,\"iceMarker\":false,\"mesaContour\":false,\"vertices\":59910,\"dCover\":0.2823529411764947,\"exposure\":1}",
+      "evidence": "真实 selectRoute + 网格扫描",
+      "part": "regression"
+    },
+    {
+      "item": "竖屏402x776/未登录 海湾普通比赛、D1 灯塔与 D2 隧道兼容",
+      "ok": true,
+      "detail": "{\"course\":\"bay\",\"L\":1998,\"rails\":79989}",
+      "evidence": "真实按钮+探针",
+      "part": "regression"
+    },
+    {
+      "item": "竖屏402x776/未登录 C 海湾关卡 bay-time 真实入口与赛制、天气、难度不变",
+      "ok": true,
+      "detail": "{\"id\":\"bay-time\",\"course\":\"bay\",\"climate\":\"clear\",\"difficulty\":1,\"cars\":1}",
+      "evidence": "真实章节按钮",
+      "part": "regression"
+    },
+    {
+      "item": "竖屏402x776/未登录 C 海湾关卡 bay-clean 真实入口与赛制、天气、难度不变",
+      "ok": true,
+      "detail": "{\"id\":\"bay-clean\",\"course\":\"bay\",\"climate\":\"rain\",\"difficulty\":1,\"cars\":6}",
+      "evidence": "真实章节按钮",
+      "part": "regression"
+    },
+    {
+      "item": "竖屏402x776/未登录 C 海湾关卡 bay-pursuit 真实入口与赛制、天气、难度不变",
+      "ok": true,
+      "detail": "{\"id\":\"bay-pursuit\",\"course\":\"bay\",\"climate\":\"clear\",\"difficulty\":0,\"cars\":2}",
+      "evidence": "真实章节按钮",
+      "part": "regression"
+    },
+    {
+      "item": "竖屏402x776/未登录 A5 首页新规则 v2 计时入口可用",
+      "ok": true,
+      "detail": "{\"trial\":true,\"rule\":2,\"course\":\"bay\",\"LAPS\":1,\"cars\":1}",
+      "evidence": "真实按钮",
+      "part": "regression"
+    },
+    {
+      "item": "竖屏402x776/未登录 A5 更多工具旧规则 v1 单圈入口可用",
+      "ok": true,
+      "detail": "{\"trial\":true,\"rule\":1,\"course\":\"bay\",\"LAPS\":1,\"cars\":1}",
+      "evidence": "真实按钮",
+      "part": "regression"
+    },
+    {
+      "item": "竖屏402x776/未登录 B1/B3 赛制与自由海湾禁入规则保持不变",
+      "ok": true,
+      "detail": "{\"b1\":{\"mode\":\"elimination\",\"LAPS\":5,\"cars\":6,\"gap\":8,\"elimination\":true,\"pursuit\":false,\"checkpoint\":null},\"b3pursuit\":{\"mode\":\"pursuit\",\"LAPS\":1,\"cars\":2,\"gap\":80,\"elimination\":false,\"pursuit\":true,\"checkpoint\":null},\"b3checkpoint\":{\"mode\":\"checkpoint\",\"LAPS\":1,\"cars\":1,\"gap\":null,\"elimination\":false,\"pursuit\":false,\"checkpoint\":{\"remaining\":9,\"points\":3}},\"bayFree\":{\"pursuit\":\"blocked\",\"checkpoint\":\"blocked\"}}",
+      "evidence": "规则探针",
+      "part": "regression"
+    },
+    {
+      "item": "竖屏402x776/未登录 B2 雾岭下行与 B3 赛制面板入口可见",
+      "ok": true,
+      "detail": "{\"descent\":\"开始雾岭下行\"}",
+      "evidence": "真实面板",
+      "part": "regression"
+    },
+    {
+      "item": "竖屏402x776/未登录 每日挑战入口与 v1 规则保持",
+      "ok": true,
+      "detail": "{\"daily\":true,\"rule\":1,\"course\":\"random-R1-0000001\",\"LAPS\":1}",
+      "evidence": "真实按钮",
+      "part": "regression"
+    },
+    {
+      "item": "竖屏402x776/未登录 三站/六站杯赛顺序与 R1 校验不变",
+      "ok": true,
+      "detail": "{\"three\":[5,1,3],\"six\":[5,0,1,2,3,4],\"r1\":false}",
+      "evidence": "只读函数",
+      "part": "regression"
+    },
+    {
+      "item": "竖屏402x776/未登录 离线回归无云覆盖写入、无写类 RPC、无脚本错误且旧存档未变",
+      "ok": true,
+      "detail": "{\"rpc\":[\"current_challenge\",\"my_rank\",\"claim_entry\"],\"blocked\":[],\"errs\":[],\"keys\":{\"record\":\"{\\\"pb\\\":55000,\\\"lap\\\":27000}\",\"career\":\"{\\\"xp\\\":5000,\\\"credits\\\":12345,\\\"races\\\":40,\\\"wins\\\":15,\\\"owned\\\":[\\\"no77\\\"]}\",\"cup3\":\"{\\\"size\\\":3,\\\"start\\\":0,\\\"level\\\":1,\\\"rounds\\\":[{\\\"order\\\":[0,1,2,3,4,5],\\\"time\\\":126000,\\\"car\\\":0,\\\"paint\\\":0,\\\"flame\\\":0}]}\",\"dailyPlayer\":\"D3D4-TOURIST-00000001\",\"chapter\":\"{\\\"version\\\":1,\\\"stages\\\":{\\\"port-podium\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"port-link\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"port-elimination\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"bay-time\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"bay-clean\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"bay-pursuit\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000}},\\\"awarded\\\":[]}\"}}",
+      "evidence": "合成快照+模拟SDK",
+      "part": "regression"
+    },
+    {
+      "item": "竖屏402x776/登录 旧成绩/生涯/杯赛/每日 v1 与 A5 影子键兼容",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"lapRecord\":27000,\"careerRaces\":40,\"cup\":true,\"key1\":\"nightshift-trial-v1-port\",\"key2\":\"nightshift-trial-v2-port\",\"key1Weather\":\"nightshift-trial-v1-port-weather-rain\",\"key2Weather\":\"nightshift-trial-v2-port-weather-rain\",\"homeRule\":2,\"dailyRule\":1,\"chapterKey\":\"nightshift-chapters-v1\",\"sampleStep\":3,\"shelterBay\":[[0.56,0.64]],\"iceRanges\":[[942,1248]]}",
+      "evidence": "只读函数评估+合成存档",
+      "part": "regression"
+    },
+    {
+      "item": "竖屏402x776/登录 随机 R1 路线不包含固定海湾隧道/灯塔或冰原/峡谷新增场景",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0LGDPVR\",\"lantern\":false,\"red\":false,\"iceMarker\":false,\"mesaContour\":false,\"vertices\":59910,\"dCover\":0.2823529411764947,\"exposure\":1}",
+      "evidence": "真实 selectRoute + 网格扫描",
+      "part": "regression"
+    },
+    {
+      "item": "竖屏402x776/登录 海湾普通比赛、D1 灯塔与 D2 隧道兼容",
+      "ok": true,
+      "detail": "{\"course\":\"bay\",\"L\":1998,\"rails\":79989}",
+      "evidence": "真实按钮+探针",
+      "part": "regression"
+    },
+    {
+      "item": "竖屏402x776/登录 C 海湾关卡 bay-time 真实入口与赛制、天气、难度不变",
+      "ok": true,
+      "detail": "{\"id\":\"bay-time\",\"course\":\"bay\",\"climate\":\"clear\",\"difficulty\":1,\"cars\":1}",
+      "evidence": "真实章节按钮",
+      "part": "regression"
+    },
+    {
+      "item": "竖屏402x776/登录 C 海湾关卡 bay-clean 真实入口与赛制、天气、难度不变",
+      "ok": true,
+      "detail": "{\"id\":\"bay-clean\",\"course\":\"bay\",\"climate\":\"rain\",\"difficulty\":1,\"cars\":6}",
+      "evidence": "真实章节按钮",
+      "part": "regression"
+    },
+    {
+      "item": "竖屏402x776/登录 C 海湾关卡 bay-pursuit 真实入口与赛制、天气、难度不变",
+      "ok": true,
+      "detail": "{\"id\":\"bay-pursuit\",\"course\":\"bay\",\"climate\":\"clear\",\"difficulty\":0,\"cars\":2}",
+      "evidence": "真实章节按钮",
+      "part": "regression"
+    },
+    {
+      "item": "竖屏402x776/登录 A5 首页新规则 v2 计时入口可用",
+      "ok": true,
+      "detail": "{\"trial\":true,\"rule\":2,\"course\":\"bay\",\"LAPS\":1,\"cars\":1}",
+      "evidence": "真实按钮",
+      "part": "regression"
+    },
+    {
+      "item": "竖屏402x776/登录 A5 更多工具旧规则 v1 单圈入口可用",
+      "ok": true,
+      "detail": "{\"trial\":true,\"rule\":1,\"course\":\"bay\",\"LAPS\":1,\"cars\":1}",
+      "evidence": "真实按钮",
+      "part": "regression"
+    },
+    {
+      "item": "竖屏402x776/登录 B1/B3 赛制与自由海湾禁入规则保持不变",
+      "ok": true,
+      "detail": "{\"b1\":{\"mode\":\"elimination\",\"LAPS\":5,\"cars\":6,\"gap\":8,\"elimination\":true,\"pursuit\":false,\"checkpoint\":null},\"b3pursuit\":{\"mode\":\"pursuit\",\"LAPS\":1,\"cars\":2,\"gap\":80,\"elimination\":false,\"pursuit\":true,\"checkpoint\":null},\"b3checkpoint\":{\"mode\":\"checkpoint\",\"LAPS\":1,\"cars\":1,\"gap\":null,\"elimination\":false,\"pursuit\":false,\"checkpoint\":{\"remaining\":9,\"points\":3}},\"bayFree\":{\"pursuit\":\"blocked\",\"checkpoint\":\"blocked\"}}",
+      "evidence": "规则探针",
+      "part": "regression"
+    },
+    {
+      "item": "竖屏402x776/登录 B2 雾岭下行与 B3 赛制面板入口可见",
+      "ok": true,
+      "detail": "{\"descent\":\"开始雾岭下行\"}",
+      "evidence": "真实面板",
+      "part": "regression"
+    },
+    {
+      "item": "竖屏402x776/登录 每日挑战入口与 v1 规则保持",
+      "ok": true,
+      "detail": "{\"daily\":true,\"rule\":1,\"course\":\"random-R1-0000001\",\"LAPS\":1}",
+      "evidence": "真实按钮",
+      "part": "regression"
+    },
+    {
+      "item": "竖屏402x776/登录 三站/六站杯赛顺序与 R1 校验不变",
+      "ok": true,
+      "detail": "{\"three\":[5,1,3],\"six\":[5,0,1,2,3,4],\"r1\":false}",
+      "evidence": "只读函数",
+      "part": "regression"
+    },
+    {
+      "item": "竖屏402x776/登录 离线回归无云覆盖写入、无写类 RPC、无脚本错误且旧存档未变",
+      "ok": true,
+      "detail": "{\"rpc\":[\"resolve_session\",\"current_challenge\",\"my_rank\",\"claim_entry\"],\"blocked\":[],\"errs\":[],\"keys\":{\"record\":\"{\\\"pb\\\":55000,\\\"lap\\\":27000}\",\"career\":\"{\\\"xp\\\":5000,\\\"credits\\\":12345,\\\"races\\\":40,\\\"wins\\\":15,\\\"owned\\\":[\\\"no77\\\"]}\",\"cup3\":\"{\\\"size\\\":3,\\\"start\\\":0,\\\"level\\\":1,\\\"rounds\\\":[{\\\"order\\\":[0,1,2,3,4,5],\\\"time\\\":126000,\\\"car\\\":0,\\\"paint\\\":0,\\\"flame\\\":0}]}\",\"dailyPlayer\":\"D3D4-TOURIST-00000001\",\"chapter\":\"{\\\"version\\\":1,\\\"stages\\\":{\\\"port-podium\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"port-link\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"port-elimination\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"bay-time\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"bay-clean\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"bay-pursuit\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000}},\\\"awarded\\\":[]}\"}}",
+      "evidence": "合成快照+模拟SDK",
+      "part": "regression"
+    },
+    {
+      "item": "横屏776x402/未登录 旧成绩/生涯/杯赛/每日 v1 与 A5 影子键兼容",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"lapRecord\":27000,\"careerRaces\":40,\"cup\":true,\"key1\":\"nightshift-trial-v1-port\",\"key2\":\"nightshift-trial-v2-port\",\"key1Weather\":\"nightshift-trial-v1-port-weather-rain\",\"key2Weather\":\"nightshift-trial-v2-port-weather-rain\",\"homeRule\":2,\"dailyRule\":1,\"chapterKey\":\"nightshift-chapters-v1\",\"sampleStep\":3,\"shelterBay\":[[0.56,0.64]],\"iceRanges\":[[942,1248]]}",
+      "evidence": "只读函数评估+合成存档",
+      "part": "regression"
+    },
+    {
+      "item": "横屏776x402/未登录 随机 R1 路线不包含固定海湾隧道/灯塔或冰原/峡谷新增场景",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0LGDPVR\",\"lantern\":false,\"red\":false,\"iceMarker\":false,\"mesaContour\":false,\"vertices\":59910,\"dCover\":0.2823529411764947,\"exposure\":1}",
+      "evidence": "真实 selectRoute + 网格扫描",
+      "part": "regression"
+    },
+    {
+      "item": "横屏776x402/未登录 海湾普通比赛、D1 灯塔与 D2 隧道兼容",
+      "ok": true,
+      "detail": "{\"course\":\"bay\",\"L\":1998,\"rails\":79989}",
+      "evidence": "真实按钮+探针",
+      "part": "regression"
+    },
+    {
+      "item": "横屏776x402/未登录 C 海湾关卡 bay-time 真实入口与赛制、天气、难度不变",
+      "ok": true,
+      "detail": "{\"id\":\"bay-time\",\"course\":\"bay\",\"climate\":\"clear\",\"difficulty\":1,\"cars\":1}",
+      "evidence": "真实章节按钮",
+      "part": "regression"
+    },
+    {
+      "item": "横屏776x402/未登录 C 海湾关卡 bay-clean 真实入口与赛制、天气、难度不变",
+      "ok": true,
+      "detail": "{\"id\":\"bay-clean\",\"course\":\"bay\",\"climate\":\"rain\",\"difficulty\":1,\"cars\":6}",
+      "evidence": "真实章节按钮",
+      "part": "regression"
+    },
+    {
+      "item": "横屏776x402/未登录 C 海湾关卡 bay-pursuit 真实入口与赛制、天气、难度不变",
+      "ok": true,
+      "detail": "{\"id\":\"bay-pursuit\",\"course\":\"bay\",\"climate\":\"clear\",\"difficulty\":0,\"cars\":2}",
+      "evidence": "真实章节按钮",
+      "part": "regression"
+    },
+    {
+      "item": "横屏776x402/未登录 A5 首页新规则 v2 计时入口可用",
+      "ok": true,
+      "detail": "{\"trial\":true,\"rule\":2,\"course\":\"bay\",\"LAPS\":1,\"cars\":1}",
+      "evidence": "真实按钮",
+      "part": "regression"
+    },
+    {
+      "item": "横屏776x402/未登录 A5 更多工具旧规则 v1 单圈入口可用",
+      "ok": true,
+      "detail": "{\"trial\":true,\"rule\":1,\"course\":\"bay\",\"LAPS\":1,\"cars\":1}",
+      "evidence": "真实按钮",
+      "part": "regression"
+    },
+    {
+      "item": "横屏776x402/未登录 B1/B3 赛制与自由海湾禁入规则保持不变",
+      "ok": true,
+      "detail": "{\"b1\":{\"mode\":\"elimination\",\"LAPS\":5,\"cars\":6,\"gap\":8,\"elimination\":true,\"pursuit\":false,\"checkpoint\":null},\"b3pursuit\":{\"mode\":\"pursuit\",\"LAPS\":1,\"cars\":2,\"gap\":80,\"elimination\":false,\"pursuit\":true,\"checkpoint\":null},\"b3checkpoint\":{\"mode\":\"checkpoint\",\"LAPS\":1,\"cars\":1,\"gap\":null,\"elimination\":false,\"pursuit\":false,\"checkpoint\":{\"remaining\":9,\"points\":3}},\"bayFree\":{\"pursuit\":\"blocked\",\"checkpoint\":\"blocked\"}}",
+      "evidence": "规则探针",
+      "part": "regression"
+    },
+    {
+      "item": "横屏776x402/未登录 B2 雾岭下行与 B3 赛制面板入口可见",
+      "ok": true,
+      "detail": "{\"descent\":\"开始雾岭下行\"}",
+      "evidence": "真实面板",
+      "part": "regression"
+    },
+    {
+      "item": "横屏776x402/未登录 每日挑战入口与 v1 规则保持",
+      "ok": true,
+      "detail": "{\"daily\":true,\"rule\":1,\"course\":\"random-R1-0000001\",\"LAPS\":1}",
+      "evidence": "真实按钮",
+      "part": "regression"
+    },
+    {
+      "item": "横屏776x402/未登录 三站/六站杯赛顺序与 R1 校验不变",
+      "ok": true,
+      "detail": "{\"three\":[5,1,3],\"six\":[5,0,1,2,3,4],\"r1\":false}",
+      "evidence": "只读函数",
+      "part": "regression"
+    },
+    {
+      "item": "横屏776x402/未登录 离线回归无云覆盖写入、无写类 RPC、无脚本错误且旧存档未变",
+      "ok": true,
+      "detail": "{\"rpc\":[\"current_challenge\",\"my_rank\",\"claim_entry\"],\"blocked\":[],\"errs\":[],\"keys\":{\"record\":\"{\\\"pb\\\":55000,\\\"lap\\\":27000}\",\"career\":\"{\\\"xp\\\":5000,\\\"credits\\\":12345,\\\"races\\\":40,\\\"wins\\\":15,\\\"owned\\\":[\\\"no77\\\"]}\",\"cup3\":\"{\\\"size\\\":3,\\\"start\\\":0,\\\"level\\\":1,\\\"rounds\\\":[{\\\"order\\\":[0,1,2,3,4,5],\\\"time\\\":126000,\\\"car\\\":0,\\\"paint\\\":0,\\\"flame\\\":0}]}\",\"dailyPlayer\":\"D3D4-TOURIST-00000001\",\"chapter\":\"{\\\"version\\\":1,\\\"stages\\\":{\\\"port-podium\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"port-link\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"port-elimination\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"bay-time\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"bay-clean\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"bay-pursuit\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000}},\\\"awarded\\\":[]}\"}}",
+      "evidence": "合成快照+模拟SDK",
+      "part": "regression"
+    },
+    {
+      "item": "横屏776x402/登录 旧成绩/生涯/杯赛/每日 v1 与 A5 影子键兼容",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"lapRecord\":27000,\"careerRaces\":40,\"cup\":true,\"key1\":\"nightshift-trial-v1-port\",\"key2\":\"nightshift-trial-v2-port\",\"key1Weather\":\"nightshift-trial-v1-port-weather-rain\",\"key2Weather\":\"nightshift-trial-v2-port-weather-rain\",\"homeRule\":2,\"dailyRule\":1,\"chapterKey\":\"nightshift-chapters-v1\",\"sampleStep\":3,\"shelterBay\":[[0.56,0.64]],\"iceRanges\":[[942,1248]]}",
+      "evidence": "只读函数评估+合成存档",
+      "part": "regression"
+    },
+    {
+      "item": "横屏776x402/登录 随机 R1 路线不包含固定海湾隧道/灯塔或冰原/峡谷新增场景",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0LGDPVR\",\"lantern\":false,\"red\":false,\"iceMarker\":false,\"mesaContour\":false,\"vertices\":59910,\"dCover\":0.2823529411764947,\"exposure\":1}",
+      "evidence": "真实 selectRoute + 网格扫描",
+      "part": "regression"
+    },
+    {
+      "item": "横屏776x402/登录 海湾普通比赛、D1 灯塔与 D2 隧道兼容",
+      "ok": true,
+      "detail": "{\"course\":\"bay\",\"L\":1998,\"rails\":79989}",
+      "evidence": "真实按钮+探针",
+      "part": "regression"
+    },
+    {
+      "item": "横屏776x402/登录 C 海湾关卡 bay-time 真实入口与赛制、天气、难度不变",
+      "ok": true,
+      "detail": "{\"id\":\"bay-time\",\"course\":\"bay\",\"climate\":\"clear\",\"difficulty\":1,\"cars\":1}",
+      "evidence": "真实章节按钮",
+      "part": "regression"
+    },
+    {
+      "item": "横屏776x402/登录 C 海湾关卡 bay-clean 真实入口与赛制、天气、难度不变",
+      "ok": true,
+      "detail": "{\"id\":\"bay-clean\",\"course\":\"bay\",\"climate\":\"rain\",\"difficulty\":1,\"cars\":6}",
+      "evidence": "真实章节按钮",
+      "part": "regression"
+    },
+    {
+      "item": "横屏776x402/登录 C 海湾关卡 bay-pursuit 真实入口与赛制、天气、难度不变",
+      "ok": true,
+      "detail": "{\"id\":\"bay-pursuit\",\"course\":\"bay\",\"climate\":\"clear\",\"difficulty\":0,\"cars\":2}",
+      "evidence": "真实章节按钮",
+      "part": "regression"
+    },
+    {
+      "item": "横屏776x402/登录 A5 首页新规则 v2 计时入口可用",
+      "ok": true,
+      "detail": "{\"trial\":true,\"rule\":2,\"course\":\"bay\",\"LAPS\":1,\"cars\":1}",
+      "evidence": "真实按钮",
+      "part": "regression"
+    },
+    {
+      "item": "横屏776x402/登录 A5 更多工具旧规则 v1 单圈入口可用",
+      "ok": true,
+      "detail": "{\"trial\":true,\"rule\":1,\"course\":\"bay\",\"LAPS\":1,\"cars\":1}",
+      "evidence": "真实按钮",
+      "part": "regression"
+    },
+    {
+      "item": "横屏776x402/登录 B1/B3 赛制与自由海湾禁入规则保持不变",
+      "ok": true,
+      "detail": "{\"b1\":{\"mode\":\"elimination\",\"LAPS\":5,\"cars\":6,\"gap\":8,\"elimination\":true,\"pursuit\":false,\"checkpoint\":null},\"b3pursuit\":{\"mode\":\"pursuit\",\"LAPS\":1,\"cars\":2,\"gap\":80,\"elimination\":false,\"pursuit\":true,\"checkpoint\":null},\"b3checkpoint\":{\"mode\":\"checkpoint\",\"LAPS\":1,\"cars\":1,\"gap\":null,\"elimination\":false,\"pursuit\":false,\"checkpoint\":{\"remaining\":9,\"points\":3}},\"bayFree\":{\"pursuit\":\"blocked\",\"checkpoint\":\"blocked\"}}",
+      "evidence": "规则探针",
+      "part": "regression"
+    },
+    {
+      "item": "横屏776x402/登录 B2 雾岭下行与 B3 赛制面板入口可见",
+      "ok": true,
+      "detail": "{\"descent\":\"开始雾岭下行\"}",
+      "evidence": "真实面板",
+      "part": "regression"
+    },
+    {
+      "item": "横屏776x402/登录 每日挑战入口与 v1 规则保持",
+      "ok": true,
+      "detail": "{\"daily\":true,\"rule\":1,\"course\":\"random-R1-0000001\",\"LAPS\":1}",
+      "evidence": "真实按钮",
+      "part": "regression"
+    },
+    {
+      "item": "横屏776x402/登录 三站/六站杯赛顺序与 R1 校验不变",
+      "ok": true,
+      "detail": "{\"three\":[5,1,3],\"six\":[5,0,1,2,3,4],\"r1\":false}",
+      "evidence": "只读函数",
+      "part": "regression"
+    },
+    {
+      "item": "横屏776x402/登录 离线回归无云覆盖写入、无写类 RPC、无脚本错误且旧存档未变",
+      "ok": true,
+      "detail": "{\"rpc\":[\"resolve_session\",\"current_challenge\",\"my_rank\",\"claim_entry\"],\"blocked\":[],\"errs\":[],\"keys\":{\"record\":\"{\\\"pb\\\":55000,\\\"lap\\\":27000}\",\"career\":\"{\\\"xp\\\":5000,\\\"credits\\\":12345,\\\"races\\\":40,\\\"wins\\\":15,\\\"owned\\\":[\\\"no77\\\"]}\",\"cup3\":\"{\\\"size\\\":3,\\\"start\\\":0,\\\"level\\\":1,\\\"rounds\\\":[{\\\"order\\\":[0,1,2,3,4,5],\\\"time\\\":126000,\\\"car\\\":0,\\\"paint\\\":0,\\\"flame\\\":0}]}\",\"dailyPlayer\":\"D3D4-TOURIST-00000001\",\"chapter\":\"{\\\"version\\\":1,\\\"stages\\\":{\\\"port-podium\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"port-link\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"port-elimination\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"bay-time\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"bay-clean\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"bay-pursuit\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000}},\\\"awarded\\\":[]}\"}}",
+      "evidence": "合成快照+模拟SDK",
+      "part": "regression"
+    },
+    {
+      "item": "PC1280x800/未登录 旧成绩/生涯/杯赛/每日 v1 与 A5 影子键兼容",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"lapRecord\":27000,\"careerRaces\":40,\"cup\":true,\"key1\":\"nightshift-trial-v1-port\",\"key2\":\"nightshift-trial-v2-port\",\"key1Weather\":\"nightshift-trial-v1-port-weather-rain\",\"key2Weather\":\"nightshift-trial-v2-port-weather-rain\",\"homeRule\":2,\"dailyRule\":1,\"chapterKey\":\"nightshift-chapters-v1\",\"sampleStep\":3,\"shelterBay\":[[0.56,0.64]],\"iceRanges\":[[942,1248]]}",
+      "evidence": "只读函数评估+合成存档",
+      "part": "regression"
+    },
+    {
+      "item": "PC1280x800/未登录 随机 R1 路线不包含固定海湾隧道/灯塔或冰原/峡谷新增场景",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0LGDPVR\",\"lantern\":false,\"red\":false,\"iceMarker\":false,\"mesaContour\":false,\"vertices\":59910,\"dCover\":0.2823529411764947,\"exposure\":1}",
+      "evidence": "真实 selectRoute + 网格扫描",
+      "part": "regression"
+    },
+    {
+      "item": "PC1280x800/未登录 海湾普通比赛、D1 灯塔与 D2 隧道兼容",
+      "ok": true,
+      "detail": "{\"course\":\"bay\",\"L\":1998,\"rails\":79989}",
+      "evidence": "真实按钮+探针",
+      "part": "regression"
+    },
+    {
+      "item": "PC1280x800/未登录 C 海湾关卡 bay-time 真实入口与赛制、天气、难度不变",
+      "ok": true,
+      "detail": "{\"id\":\"bay-time\",\"course\":\"bay\",\"climate\":\"clear\",\"difficulty\":1,\"cars\":1}",
+      "evidence": "真实章节按钮",
+      "part": "regression"
+    },
+    {
+      "item": "PC1280x800/未登录 C 海湾关卡 bay-clean 真实入口与赛制、天气、难度不变",
+      "ok": true,
+      "detail": "{\"id\":\"bay-clean\",\"course\":\"bay\",\"climate\":\"rain\",\"difficulty\":1,\"cars\":6}",
+      "evidence": "真实章节按钮",
+      "part": "regression"
+    },
+    {
+      "item": "PC1280x800/未登录 C 海湾关卡 bay-pursuit 真实入口与赛制、天气、难度不变",
+      "ok": true,
+      "detail": "{\"id\":\"bay-pursuit\",\"course\":\"bay\",\"climate\":\"clear\",\"difficulty\":0,\"cars\":2}",
+      "evidence": "真实章节按钮",
+      "part": "regression"
+    },
+    {
+      "item": "PC1280x800/未登录 A5 首页新规则 v2 计时入口可用",
+      "ok": true,
+      "detail": "{\"trial\":true,\"rule\":2,\"course\":\"bay\",\"LAPS\":1,\"cars\":1}",
+      "evidence": "真实按钮",
+      "part": "regression"
+    },
+    {
+      "item": "PC1280x800/未登录 A5 更多工具旧规则 v1 单圈入口可用",
+      "ok": true,
+      "detail": "{\"trial\":true,\"rule\":1,\"course\":\"bay\",\"LAPS\":1,\"cars\":1}",
+      "evidence": "真实按钮",
+      "part": "regression"
+    },
+    {
+      "item": "PC1280x800/未登录 B1/B3 赛制与自由海湾禁入规则保持不变",
+      "ok": true,
+      "detail": "{\"b1\":{\"mode\":\"elimination\",\"LAPS\":5,\"cars\":6,\"gap\":8,\"elimination\":true,\"pursuit\":false,\"checkpoint\":null},\"b3pursuit\":{\"mode\":\"pursuit\",\"LAPS\":1,\"cars\":2,\"gap\":80,\"elimination\":false,\"pursuit\":true,\"checkpoint\":null},\"b3checkpoint\":{\"mode\":\"checkpoint\",\"LAPS\":1,\"cars\":1,\"gap\":null,\"elimination\":false,\"pursuit\":false,\"checkpoint\":{\"remaining\":9,\"points\":3}},\"bayFree\":{\"pursuit\":\"blocked\",\"checkpoint\":\"blocked\"}}",
+      "evidence": "规则探针",
+      "part": "regression"
+    },
+    {
+      "item": "PC1280x800/未登录 B2 雾岭下行与 B3 赛制面板入口可见",
+      "ok": true,
+      "detail": "{\"descent\":\"开始雾岭下行\"}",
+      "evidence": "真实面板",
+      "part": "regression"
+    },
+    {
+      "item": "PC1280x800/未登录 每日挑战入口与 v1 规则保持",
+      "ok": true,
+      "detail": "{\"daily\":true,\"rule\":1,\"course\":\"random-R1-0000001\",\"LAPS\":1}",
+      "evidence": "真实按钮",
+      "part": "regression"
+    },
+    {
+      "item": "PC1280x800/未登录 三站/六站杯赛顺序与 R1 校验不变",
+      "ok": true,
+      "detail": "{\"three\":[5,1,3],\"six\":[5,0,1,2,3,4],\"r1\":false}",
+      "evidence": "只读函数",
+      "part": "regression"
+    },
+    {
+      "item": "PC1280x800/未登录 离线回归无云覆盖写入、无写类 RPC、无脚本错误且旧存档未变",
+      "ok": true,
+      "detail": "{\"rpc\":[\"current_challenge\",\"my_rank\",\"claim_entry\"],\"blocked\":[],\"errs\":[],\"keys\":{\"record\":\"{\\\"pb\\\":55000,\\\"lap\\\":27000}\",\"career\":\"{\\\"xp\\\":5000,\\\"credits\\\":12345,\\\"races\\\":40,\\\"wins\\\":15,\\\"owned\\\":[\\\"no77\\\"]}\",\"cup3\":\"{\\\"size\\\":3,\\\"start\\\":0,\\\"level\\\":1,\\\"rounds\\\":[{\\\"order\\\":[0,1,2,3,4,5],\\\"time\\\":126000,\\\"car\\\":0,\\\"paint\\\":0,\\\"flame\\\":0}]}\",\"dailyPlayer\":\"D3D4-TOURIST-00000001\",\"chapter\":\"{\\\"version\\\":1,\\\"stages\\\":{\\\"port-podium\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"port-link\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"port-elimination\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"bay-time\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"bay-clean\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"bay-pursuit\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000}},\\\"awarded\\\":[]}\"}}",
+      "evidence": "合成快照+模拟SDK",
+      "part": "regression"
+    },
+    {
+      "item": "PC1280x800/登录 旧成绩/生涯/杯赛/每日 v1 与 A5 影子键兼容",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"lapRecord\":27000,\"careerRaces\":40,\"cup\":true,\"key1\":\"nightshift-trial-v1-port\",\"key2\":\"nightshift-trial-v2-port\",\"key1Weather\":\"nightshift-trial-v1-port-weather-rain\",\"key2Weather\":\"nightshift-trial-v2-port-weather-rain\",\"homeRule\":2,\"dailyRule\":1,\"chapterKey\":\"nightshift-chapters-v1\",\"sampleStep\":3,\"shelterBay\":[[0.56,0.64]],\"iceRanges\":[[942,1248]]}",
+      "evidence": "只读函数评估+合成存档",
+      "part": "regression"
+    },
+    {
+      "item": "PC1280x800/登录 随机 R1 路线不包含固定海湾隧道/灯塔或冰原/峡谷新增场景",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0LGDPVR\",\"lantern\":false,\"red\":false,\"iceMarker\":false,\"mesaContour\":false,\"vertices\":59910,\"dCover\":0.2823529411764947,\"exposure\":1}",
+      "evidence": "真实 selectRoute + 网格扫描",
+      "part": "regression"
+    },
+    {
+      "item": "PC1280x800/登录 海湾普通比赛、D1 灯塔与 D2 隧道兼容",
+      "ok": true,
+      "detail": "{\"course\":\"bay\",\"L\":1998,\"rails\":79989}",
+      "evidence": "真实按钮+探针",
+      "part": "regression"
+    },
+    {
+      "item": "PC1280x800/登录 C 海湾关卡 bay-time 真实入口与赛制、天气、难度不变",
+      "ok": true,
+      "detail": "{\"id\":\"bay-time\",\"course\":\"bay\",\"climate\":\"clear\",\"difficulty\":1,\"cars\":1}",
+      "evidence": "真实章节按钮",
+      "part": "regression"
+    },
+    {
+      "item": "PC1280x800/登录 C 海湾关卡 bay-clean 真实入口与赛制、天气、难度不变",
+      "ok": true,
+      "detail": "{\"id\":\"bay-clean\",\"course\":\"bay\",\"climate\":\"rain\",\"difficulty\":1,\"cars\":6}",
+      "evidence": "真实章节按钮",
+      "part": "regression"
+    },
+    {
+      "item": "PC1280x800/登录 C 海湾关卡 bay-pursuit 真实入口与赛制、天气、难度不变",
+      "ok": true,
+      "detail": "{\"id\":\"bay-pursuit\",\"course\":\"bay\",\"climate\":\"clear\",\"difficulty\":0,\"cars\":2}",
+      "evidence": "真实章节按钮",
+      "part": "regression"
+    },
+    {
+      "item": "PC1280x800/登录 A5 首页新规则 v2 计时入口可用",
+      "ok": true,
+      "detail": "{\"trial\":true,\"rule\":2,\"course\":\"bay\",\"LAPS\":1,\"cars\":1}",
+      "evidence": "真实按钮",
+      "part": "regression"
+    },
+    {
+      "item": "PC1280x800/登录 A5 更多工具旧规则 v1 单圈入口可用",
+      "ok": true,
+      "detail": "{\"trial\":true,\"rule\":1,\"course\":\"bay\",\"LAPS\":1,\"cars\":1}",
+      "evidence": "真实按钮",
+      "part": "regression"
+    },
+    {
+      "item": "PC1280x800/登录 B1/B3 赛制与自由海湾禁入规则保持不变",
+      "ok": true,
+      "detail": "{\"b1\":{\"mode\":\"elimination\",\"LAPS\":5,\"cars\":6,\"gap\":8,\"elimination\":true,\"pursuit\":false,\"checkpoint\":null},\"b3pursuit\":{\"mode\":\"pursuit\",\"LAPS\":1,\"cars\":2,\"gap\":80,\"elimination\":false,\"pursuit\":true,\"checkpoint\":null},\"b3checkpoint\":{\"mode\":\"checkpoint\",\"LAPS\":1,\"cars\":1,\"gap\":null,\"elimination\":false,\"pursuit\":false,\"checkpoint\":{\"remaining\":9,\"points\":3}},\"bayFree\":{\"pursuit\":\"blocked\",\"checkpoint\":\"blocked\"}}",
+      "evidence": "规则探针",
+      "part": "regression"
+    },
+    {
+      "item": "PC1280x800/登录 B2 雾岭下行与 B3 赛制面板入口可见",
+      "ok": true,
+      "detail": "{\"descent\":\"开始雾岭下行\"}",
+      "evidence": "真实面板",
+      "part": "regression"
+    },
+    {
+      "item": "PC1280x800/登录 每日挑战入口与 v1 规则保持",
+      "ok": true,
+      "detail": "{\"daily\":true,\"rule\":1,\"course\":\"random-R1-0000001\",\"LAPS\":1}",
+      "evidence": "真实按钮",
+      "part": "regression"
+    },
+    {
+      "item": "PC1280x800/登录 三站/六站杯赛顺序与 R1 校验不变",
+      "ok": true,
+      "detail": "{\"three\":[5,1,3],\"six\":[5,0,1,2,3,4],\"r1\":false}",
+      "evidence": "只读函数",
+      "part": "regression"
+    },
+    {
+      "item": "PC1280x800/登录 离线回归无云覆盖写入、无写类 RPC、无脚本错误且旧存档未变",
+      "ok": true,
+      "detail": "{\"rpc\":[\"resolve_session\",\"current_challenge\",\"my_rank\",\"claim_entry\"],\"blocked\":[],\"errs\":[],\"keys\":{\"record\":\"{\\\"pb\\\":55000,\\\"lap\\\":27000}\",\"career\":\"{\\\"xp\\\":5000,\\\"credits\\\":12345,\\\"races\\\":40,\\\"wins\\\":15,\\\"owned\\\":[\\\"no77\\\"]}\",\"cup3\":\"{\\\"size\\\":3,\\\"start\\\":0,\\\"level\\\":1,\\\"rounds\\\":[{\\\"order\\\":[0,1,2,3,4,5],\\\"time\\\":126000,\\\"car\\\":0,\\\"paint\\\":0,\\\"flame\\\":0}]}\",\"dailyPlayer\":\"D3D4-TOURIST-00000001\",\"chapter\":\"{\\\"version\\\":1,\\\"stages\\\":{\\\"port-podium\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"port-link\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"port-elimination\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"bay-time\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"bay-clean\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000},\\\"bay-pursuit\\\":{\\\"stars\\\":3,\\\"bestTimeMs\\\":30000}},\\\"awarded\\\":[]}\"}}",
+      "evidence": "合成快照+模拟SDK",
+      "part": "regression"
+    },
+    {
+      "item": "本地套件 d3-d4-scene 通过",
+      "ok": true,
+      "detail": "通过：冰湖预告、峡谷轮廓、采样净空及原驾驶物理隔离",
+      "evidence": "Node 本地测试",
+      "part": "local"
+    },
+    {
+      "item": "本地套件 d2-bay-tunnel 通过",
+      "ok": true,
+      "detail": "通过：海湾隧道平滑遮蔽、行车净空、场景接入与物理隔离",
+      "evidence": "Node 本地测试",
+      "part": "local"
+    },
+    {
+      "item": "本地套件 e1-trial-recap 通过",
+      "ok": true,
+      "detail": "通过：120 米失时区间、异常数据、首圈/新纪录、旧三段与每日回调",
+      "evidence": "Node 本地测试",
+      "part": "local"
+    },
+    {
+      "item": "本地套件 d1-bay-lighthouse 通过",
+      "ok": true,
+      "detail": "通过：落日海湾灯塔场景接入、几何净空和玩法数据隔离",
+      "evidence": "Node 本地测试",
+      "part": "local"
+    },
+    {
+      "item": "本地套件 d1-r1-baseline 通过",
+      "ok": true,
+      "detail": "通过：六景观 R1 生成数据与变更前完整样本一致",
+      "evidence": "Node 本地测试",
+      "part": "local"
+    },
+    {
+      "item": "本地套件 d1-r1-mesh-baseline 通过",
+      "ok": true,
+      "detail": "通过：六景观 R1 护栏及地标几何与变更前一致",
+      "evidence": "Node 本地测试",
+      "part": "local"
+    },
+    {
+      "item": "本地套件 c-chapter-progress 通过",
+      "ok": true,
+      "detail": "通过：旧档空初始化、最高星、最佳时间、奖励幂等和损坏保护",
+      "evidence": "Node 本地测试",
+      "part": "local"
+    },
+    {
+      "item": "本地套件 c-chapter-storage 通过",
+      "ok": true,
+      "detail": "通过：旧档保留、写入失败、损坏保护、云快照、恢复及撤销",
+      "evidence": "Node 本地测试",
+      "part": "local"
+    },
+    {
+      "item": "本地套件 c-chapter-objectives 通过",
+      "ok": true,
+      "detail": "通过：六关目标、指定 S 弯、三星层级和章节内顺序",
+      "evidence": "Node 本地测试",
+      "part": "local"
+    },
+    {
+      "item": "本地套件 c-chapter-engine 通过",
+      "ok": true,
+      "detail": "通过：任务地图/赛制隔离、单圈和真实 S 弯事件",
+      "evidence": "Node 本地测试",
+      "part": "local"
+    },
+    {
+      "item": "本地套件 c-chapter-flow 通过",
+      "ok": true,
+      "detail": "通过：章节解锁、结算、重复奖励、旧数据隔离和退出恢复设置",
+      "evidence": "Node 本地测试",
+      "part": "local"
+    },
+    {
+      "item": "本地套件 c-chapter-continuous 通过",
+      "ok": true,
+      "detail": "通过：落日海湾续时与追击连续物理通关 {\"time\":24.6408617020372,\"remaining\":5.359138297961743,\"pursuit\":24.49118250292611}",
+      "evidence": "Node 本地测试",
+      "part": "local"
+    },
+    {
+      "item": "本地套件 a5-trial-entry 通过",
+      "ok": true,
+      "detail": "通过：新旧入口、成绩读取、重开、返回与每日版本隔离",
+      "evidence": "Node 本地测试",
+      "part": "local"
+    },
+    {
+      "item": "本地套件 a5-trial-result 通过",
+      "ok": true,
+      "detail": "通过：新旧成绩分别结算、显示、三段比较和每日回调隔离",
+      "evidence": "Node 本地测试",
+      "part": "local"
+    },
+    {
+      "item": "本地套件 a5-rule-isolation 通过",
+      "ok": true,
+      "detail": "通过：显式规则、旧影子、天气、新旧键隔离、每日固定 v1 和随机地图清理",
+      "evidence": "Node 本地测试",
+      "part": "local"
+    },
+    {
+      "item": "本地套件 a5-cloud-rule-isolation 通过",
+      "ok": true,
+      "detail": "通过：新旧规则云快照收集、摘要、已有键恢复和差异比较；另确认现有撤销不删除新增键",
+      "evidence": "Node 本地测试",
+      "part": "local"
+    },
+    {
+      "item": "本地套件 elimination-core 通过",
+      "ok": true,
+      "detail": "通过：五轮决胜、首轮/决赛出局、同刻排序、插值及提前过线",
+      "evidence": "Node 本地测试",
+      "part": "local"
+    },
+    {
+      "item": "本地套件 elimination-engine 通过",
+      "ok": true,
+      "detail": "通过：连续比赛、真实物理五轮、淘汰车隔离、玩家冠亚军及重开复位",
+      "evidence": "Node 本地测试",
+      "part": "local"
+    },
+    {
+      "item": "本地套件 elimination-compat 通过",
+      "ok": true,
+      "detail": "通过：普通竞速、计时、每日、锦标赛固定输入与上线基线一致",
+      "evidence": "Node 本地测试",
+      "part": "local"
+    },
+    {
+      "item": "本地套件 elimination-entry 通过",
+      "ok": true,
+      "detail": "通过：赛制入口、重开、独立结算、返回和历史数据隔离",
+      "evidence": "Node 本地测试",
+      "part": "local"
+    },
+    {
+      "item": "本地套件 b2-entry 通过",
+      "ok": true,
+      "detail": "通过：单程入口、重开、独立结算与返回恢复",
+      "evidence": "Node 本地测试",
+      "part": "local"
+    },
+    {
+      "item": "本地套件 b2-open-track 通过",
+      "ok": true,
+      "detail": "通过：单程采样、端点方向与旧六图隔离",
+      "evidence": "Node 本地测试",
+      "part": "local"
+    },
+    {
+      "item": "本地套件 b2-drift 通过",
+      "ok": true,
+      "detail": "通过：两组松林 S 弯连续物理行驶和按键连漂",
+      "evidence": "Node 本地测试",
+      "part": "local"
+    },
+    {
+      "item": "本地套件 b2-mesh 通过",
+      "ok": true,
+      "detail": "通过：单程道路、护栏与森林场景真实网格生成",
+      "evidence": "Node 本地测试",
+      "part": "local"
+    },
+    {
+      "item": "本地套件 b2-landmark-geometry 通过",
+      "ok": true,
+      "detail": "通过：瀑布、湖面、大坝、小镇几何及道路净空",
+      "evidence": "Node 本地测试",
+      "part": "local"
+    },
+    {
+      "item": "本地套件 b2-season-compat 通过",
+      "ok": true,
+      "detail": "通过：旧三站/六站顺序与 R1 校验边界",
+      "evidence": "Node 本地测试",
+      "part": "local"
+    },
+    {
+      "item": "本地套件 b3-pursuit-core 通过",
+      "ok": true,
+      "detail": "通过：追击先后、同刻平局、被反超、失败距离和幂等",
+      "evidence": "Node 本地测试",
+      "part": "local"
+    },
+    {
+      "item": "本地套件 b3-pursuit-engine 通过",
+      "ok": true,
+      "detail": "通过：同一步对手先到时玩家无伪造过线记录",
+      "evidence": "Node 本地测试",
+      "part": "local"
+    },
+    {
+      "item": "本地套件 b3-pursuit-entry 通过",
+      "ok": true,
+      "detail": "通过：追击入口、重开、独立结算与返回恢复",
+      "evidence": "Node 本地测试",
+      "part": "local"
+    },
+    {
+      "item": "本地套件 b3-checkpoint-core 通过",
+      "ok": true,
+      "detail": "通过：过点与超时先后、恰好相等、多个检查点及幂等",
+      "evidence": "Node 本地测试",
+      "part": "local"
+    },
+    {
+      "item": "本地套件 b3-checkpoint-engine 通过",
+      "ok": true,
+      "detail": "通过：检查点续时、真实物理超时/完赛和重开",
+      "evidence": "Node 本地测试",
+      "part": "local"
+    },
+    {
+      "item": "本地套件 b3-checkpoint-entry 通过",
+      "ok": true,
+      "detail": "通过：续时入口、重开、独立结算与返回恢复",
+      "evidence": "Node 本地测试",
+      "part": "local"
+    },
+    {
+      "item": "本地套件 steering 通过",
+      "ok": true,
+      "detail": "转向、换向、漂移和计时赛检查通过",
+      "evidence": "Node 本地测试",
+      "part": "local"
+    },
+    {
+      "item": "本地套件 light-brake 通过",
+      "ok": true,
+      "detail": "通过：刹车取消 A1 衔接但不撤回已结算奖励",
+      "evidence": "Node 本地测试",
+      "part": "local"
+    },
+    {
+      "item": "本地套件 perfect-exit 通过",
+      "ok": true,
+      "detail": "通过：键盘释放与同方向双键",
+      "evidence": "Node 本地测试",
+      "part": "local"
+    },
+    {
+      "item": "本地套件 neutral-steering 通过",
+      "ok": true,
+      "detail": "通过：中线停舵、反打、键盘并用、独立触点、取消、释放和模式隔离",
+      "evidence": "Node 本地测试",
+      "part": "local"
+    },
+    {
+      "item": "本地套件 progressive-steering 通过",
+      "ok": true,
+      "detail": "通过：渐进舵量、镜像、满舵、键盘、多指、轻刹、主动出弯与模式隔离",
+      "evidence": "Node 本地测试",
+      "part": "local"
+    },
+    {
+      "item": "本地套件 daily-challenge 通过",
+      "ok": true,
+      "detail": "全部客户端隔离测试通过",
+      "evidence": "Node 本地测试",
+      "part": "local"
+    }
+  ]
+}

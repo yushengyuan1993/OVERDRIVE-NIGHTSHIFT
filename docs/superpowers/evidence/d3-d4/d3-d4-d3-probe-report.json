@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "at": "2026-12-23T08:53:27.672Z",
+    "elapsedMs": 31525,
+    "node": "v22.23.4",
+    "browser": "桌面 Chrome 159 via Playwright channel=chrome（WebGL2/SwiftShader）",
+    "env": "离线 game.invalid + 模拟 SDK + 合成存档；合成测试账号 10007；桌面模拟不描述为实体手机实测",
+    "part": "d3-probe",
+    "shots": false,
+    "productSha256": "7980504ca031a89e4faa08a795ff601cbcde1f58c32bbd3d132f3df058c6b1a6",
+    "baselineSha256": "c00fe99440cfc578ce0bd586720a174211d44b72702282cdf266d8b38c10e0b8"
+  },
+  "summary": {
+    "total": 3,
+    "pass": 3,
+    "fail": 0
+  },
+  "results": [
+    {
+      "item": "竖屏402x776 [探针] 冰原预告 条件矩阵与距离扫掠全部通过",
+      "ok": true,
+      "detail": "{\"okCount\":29,\"count\":29,\"obsDs\":[760,830],\"climates\":[\"clear\",\"snow\"],\"views\":[0,1],\"reduced\":[false,true],\"sweep\":[700,760,800,840,870],\"geometryOk\":true,\"groups\":{\"m870\":{\"onScreen\":0,\"featureColor\":0,\"minAbsX\":null,\"maxAbsX\":null,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"m906\":{\"onScreen\":0,\"featureColor\":0,\"minAbsX\":null,\"maxAbsX\":null,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}},\"narrow\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}}",
+      "evidence": "[探针] 注入位置"
+    },
+    {
+      "item": "横屏776x402 [探针] 冰原预告 条件矩阵与距离扫掠全部通过",
+      "ok": true,
+      "detail": "{\"okCount\":29,\"count\":29,\"obsDs\":[760,830],\"climates\":[\"clear\",\"snow\"],\"views\":[0,1],\"reduced\":[false,true],\"sweep\":[700,760,800,840,870],\"geometryOk\":true,\"groups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":627.1964699974698,\"maxX\":690.4559062971041,\"minY\":102.56033281216047,\"maxY\":127.90139991337465},\"m906\":{\"onScreen\":144,\"featureColor\":108,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.100022108053878,\"minX\":740.5651139732715,\"maxX\":744.8399576969853,\"minY\":98.25289819132385,\"maxY\":104.70574961732571}},\"narrow\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}}",
+      "evidence": "[探针] 注入位置"
+    },
+    {
+      "item": "PC1280x800 [探针] 冰原预告 条件矩阵与距离扫掠全部通过",
+      "ok": true,
+      "detail": "{\"okCount\":29,\"count\":29,\"obsDs\":[760,830],\"climates\":[\"clear\",\"snow\"],\"views\":[0,1],\"reduced\":[false,true],\"sweep\":[700,760,800,840,870],\"geometryOk\":true,\"groups\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":1109.0133825866433,\"maxX\":1234.242847719595,\"minY\":240.43748886601657,\"maxY\":289.9044546789281},\"m906\":{\"onScreen\":0,\"featureColor\":0,\"minAbsX\":null,\"maxAbsX\":null,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}},\"narrow\":{\"m870\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799977898485475,\"maxAbsX\":12.100011086958117,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null},\"m906\":{\"onScreen\":288,\"featureColor\":216,\"minAbsX\":10.799980990946919,\"maxAbsX\":12.10002311463371,\"minX\":null,\"maxX\":null,\"minY\":null,\"maxY\":null}}}",
+      "evidence": "[探针] 注入位置"
+    }
+  ],
+  "d3Log": null,
+  "d4Log": null,
+  "perf": null,
+  "local": null
+}
