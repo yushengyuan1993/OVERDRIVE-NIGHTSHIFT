@@ -1,0 +1,116 @@
+{
+  "meta": {
+    "at": "2026-12-23T03:31:20.692Z",
+    "node": "v22.23.4",
+    "url": "https://overdrive-nightshift-63026.app.workbuddy.host/?sharecode=QRQW5M6N5G",
+    "onlineSha256": "d44f0958f26d30e18cd780b45e9052c33b289e37e21de1d1ee2c0b972c646990",
+    "deploySha256": "d44f0958f26d30e18cd780b45e9052c33b289e37e21de1d1ee2c0b972c646990",
+    "rawEqDeploy": true,
+    "mode": "真实线上 HTML + 注入只读探针 + 模拟 SDK + 合成 localStorage；未登录、未提交成绩、未覆盖真实存档、未写真实云端",
+    "isolation": "fresh context, document route fulfilled with online HTML + probe, SDK from CDN route stub, write RPC blocked"
+  },
+  "source": {
+    "moreModes": true,
+    "checkpointStart": true,
+    "createCheckpointRace": true,
+    "advanceCheckpointRace": true,
+    "checkpointResult": true,
+    "drawCheckpointGate": true,
+    "checkpointText": true,
+    "pursuitStart": true,
+    "descentStart": true,
+    "eliminationStart": true,
+    "legacyTrial": true,
+    "v2": true,
+    "supported": true
+  },
+  "compat": {
+    "pb": 55000,
+    "lapRecord": 27000,
+    "careerRaces": 31,
+    "cup": true,
+    "key1": "nightshift-trial-v1-port",
+    "key2": "nightshift-trial-v2-port",
+    "homeRule": 2,
+    "dailyRule": 1
+  },
+  "summary": {
+    "total": 12,
+    "pass": 12,
+    "fail": 0
+  },
+  "results": [
+    {
+      "item": "线上原始 HTML 与部署产物字节一致",
+      "ok": true,
+      "detail": "{\"online\":\"d44f0958f26d30e18cd780b45e9052c33b289e37e21de1d1ee2c0b972c646990\",\"deploy\":\"d44f0958f26d30e18cd780b45e9052c33b289e37e21de1d1ee2c0b972c646990\"}",
+      "evidence": "sha256 只读比对"
+    },
+    {
+      "item": "线上产物含 B3 续时与 B3 追击/B2/B1/A5 既有标记",
+      "ok": true,
+      "detail": "{\"moreModes\":true,\"checkpointStart\":true,\"createCheckpointRace\":true,\"advanceCheckpointRace\":true,\"checkpointResult\":true,\"drawCheckpointGate\":true,\"checkpointText\":true,\"pursuitStart\":true,\"descentStart\":true,\"eliminationStart\":true,\"legacyTrial\":true,\"v2\":true,\"supported\":true}",
+      "evidence": "HTML 源码只读"
+    },
+    {
+      "item": "线上旧成绩/影子键/杯赛与每日 v1 保持兼容",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"lapRecord\":27000,\"careerRaces\":31,\"cup\":true,\"key1\":\"nightshift-trial-v1-port\",\"key2\":\"nightshift-trial-v2-port\",\"homeRule\":2,\"dailyRule\":1}",
+      "evidence": "只读函数评估+合成存档"
+    },
+    {
+      "item": "线上首页原有入口与更多赛制入口可见可达",
+      "ok": true,
+      "detail": "{\"standard\":{\"visible\":true,\"inViewport\":true,\"hit\":true},\"sprint\":{\"visible\":true,\"inViewport\":true,\"hit\":true},\"cupButton\":{\"visible\":true,\"inViewport\":true,\"hit\":true},\"trial\":{\"visible\":true,\"inViewport\":true,\"hit\":true},\"dailyButton\":{\"visible\":true,\"inViewport\":true,\"hit\":true},\"moreModes\":{\"visible\":true,\"inViewport\":true,\"hit\":true}}",
+      "evidence": "DOM 几何+命中"
+    },
+    {
+      "item": "线上赛制面板标题单行且关闭按钮 44px 位于右上角",
+      "ok": true,
+      "detail": "{\"title\":{\"x\":461.5,\"y\":61.75,\"w\":92,\"h\":34.5},\"close\":{\"x\":774.5,\"y\":57,\"w\":44,\"h\":44},\"overlap\":false}",
+      "evidence": "DOM 几何+命中"
+    },
+    {
+      "item": "线上续时赛预览、胜利条件与重试说明完整且开始按钮可达",
+      "ok": true,
+      "detail": "{\"text\":\"开始续时挑战\",\"visible\":true,\"hit\":true,\"pursuitVisible\":true}",
+      "evidence": "真实页面文本+命中"
+    },
+    {
+      "item": "线上真实入口进入续时赛、单车 9 秒起步与三点各续 7 秒",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"mode\":\"checkpoint\",\"L\":2028,\"laps\":1,\"cars\":[0],\"checkpoint\":{\"config\":{\"mode\":\"checkpoint\",\"course\":\"port\",\"rule\":\"ordinary-current\",\"participants\":[0],\"distance\":2028},\"points\":[507,1014,1521],\"remaining\":9,\"bonus\":7,\"next\":0,\"result\":null}}",
+      "evidence": "真实按钮+只读探针"
+    },
+    {
+      "item": "线上倒计时后开跑且 HUD 显示剩余时间与下一目标",
+      "ok": true,
+      "detail": "{\"d\":[8.58],\"remaining\":8.100000000000051,\"hud\":\"剩余 8.1 秒 | 检查点 1/3 · 499 m | 00:00.900 | 晴朗 | 超频  0% | 68 | KM/H | N₂O    66%\"}",
+      "evidence": "只读主循环推进+HUD文本"
+    },
+    {
+      "item": "线上核查未触发写类云请求",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "模拟SDK"
+    },
+    {
+      "item": "线上核查写类 RPC 拦截计数为 0",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "网络路由拦截"
+    },
+    {
+      "item": "线上核查无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "线上竖屏赛制面板关闭与续时赛开始按钮可见可达",
+      "ok": true,
+      "detail": "{\"start\":{\"visible\":true,\"hit\":true,\"w\":315.859375,\"h\":56},\"close\":{\"visible\":true,\"hit\":true,\"w\":44,\"h\":44},\"errs\":[]}",
+      "evidence": "DOM 几何+命中"
+    }
+  ]
+}
