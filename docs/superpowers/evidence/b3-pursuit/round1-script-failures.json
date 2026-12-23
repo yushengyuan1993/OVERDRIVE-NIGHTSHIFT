@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-23T10:45:00+08:00",
+  "note": "B3 浏览器验证脚本首轮失败摘录：共 10 项失败，全部为测试脚本/探针与断言精度、累计计数问题；产品代码未修改，断言未放宽，逐项修正后重跑全绿。",
+  "firstQuickRun": "40 项中 30/40 通过，10 失败（竖屏402x776/未登录）",
+  "failures": [
+    {"item": "连续真实按键驾驶到终点且实际用时/距离有效", "cause": "drivePursuit 采样未记录 hero.x，noOffRoad 读取 undefined；HUD 采样四舍五入到 0.1 m 导致 .5 边界与 Math.round 差 1 m", "fix": "补记 x 原始值并用未舍入 gap 比对"},
+    {"item": "不操作连续驾驶可自然失败且失败距离非冲线", "cause": "finishCalls 为同页累计值，前一场已调用 1 次", "fix": "断言相对增量 fc0+1"},
+    {"item": "[探针] 成功追上并先过线判胜、排名 1、结算一次", "cause": "边界用例同页累计 finishCalls；「追击成功」在 #result 而非 #stats", "fix": "每个边界用例重置 finishCalls 并读取 resultText"},
+    {"item": "[探针] 途中领先被反超后失败、距离按插值不伪装冲线", "cause": "同上累计 finishCalls 与 resultText 位置", "fix": "同上"},
+    {"item": "[探针] 对手先过线按对手插值时刻结算、玩家为实际距离", "cause": "同上累计 finishCalls", "fix": "同上"},
+    {"item": "[探针] 同一步双方过线按插值先后排序", "cause": "probe 用真实 L(2028) 传给 createPursuit(100) 的 moves，且 simulate 中 human/pilot 覆盖预置速度", "fix": "对 createPursuit(100) 直接调用真实 advancePursuit 并驱动真实 finish；修正对手插值期望 10+1/3 s、玩家距离 99+2/3 m"},
+    {"item": "[探针] 完全同刻平局且结算文案明确", "cause": "同上累计 finishCalls 与 resultText 位置", "fix": "同上"},
+    {"item": "结算只执行一次且边界验证不写存档/无奖励调用", "cause": "finishOnceCheck 在碰撞用例（phase=race）后执行，未处于结算态", "fix": "先布置一次结束再检查 update 不重复结算"},
+    {"item": "重开保留追击模式、双车 80 m 复位与结果清空", "cause": "从暂停重开本就未结算，断言误写 finishCalls===1", "fix": "断言 finishCalls===0"},
+    {"item": "回归无云覆盖写入且无脚本错误", "cause": "每日挑战合法提交调用 submit_result，被误列入云覆盖写集合", "fix": "回归使用与 B2 一致的云覆盖写集合 CLOUD_OVERWRITE，纯追击检查仍用严格 WRITE_RPC"}
+  ]
+}
