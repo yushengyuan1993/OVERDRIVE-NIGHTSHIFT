@@ -1,0 +1,133 @@
+{
+  "meta": {
+    "at": "2026-12-23T08:09:12.265Z",
+    "node": "v22.23.4",
+    "url": "https://overdrive-nightshift-63026.app.workbuddy.host/?sharecode=QRQW5M6N5G",
+    "onlineSha256": "aa7ba1614a14fa71c6c80406d0c89d24e4fa4d8249aa17e4ea7f058421a6f804",
+    "deploySha256": "aa7ba1614a14fa71c6c80406d0c89d24e4fa4d8249aa17e4ea7f058421a6f804",
+    "rawEqDeploy": true,
+    "mode": "真实线上 HTML + 注入只读探针 + 模拟 SDK + 合成 localStorage；未登录、未提交成绩、未覆盖真实存档、未写真实云端",
+    "isolation": "fresh context, document route fulfilled with online HTML + probe, SDK from CDN route stub, write RPC blocked"
+  },
+  "source": {
+    "bayPassage": true,
+    "bayExposure": true,
+    "bayShelter": true,
+    "tunnelKind13": true,
+    "tunnelGain": true,
+    "trialLossWindow": true,
+    "recapClass": true,
+    "bayLighthouse": true,
+    "chapterTabs": true,
+    "chapterKey": true,
+    "checkpointStart": true,
+    "pursuitStart": true,
+    "descentStart": true,
+    "legacyTrial": true,
+    "v2": true,
+    "supported": true
+  },
+  "compat": {
+    "pb": 55000,
+    "lapRecord": 27000,
+    "careerRaces": 31,
+    "cup": true,
+    "key1": "nightshift-trial-v1-port",
+    "key2": "nightshift-trial-v2-port",
+    "homeRule": 2,
+    "dailyRule": 1,
+    "chapterRaw": null,
+    "sampleStep": 3,
+    "bayShelter": [
+      [
+        0.56,
+        0.64
+      ]
+    ]
+  },
+  "summary": {
+    "total": 13,
+    "pass": 13,
+    "fail": 0
+  },
+  "results": [
+    {
+      "item": "线上原始 HTML 与部署产物字节一致",
+      "ok": true,
+      "detail": "{\"online\":\"aa7ba1614a14fa71c6c80406d0c89d24e4fa4d8249aa17e4ea7f058421a6f804\",\"deploy\":\"aa7ba1614a14fa71c6c80406d0c89d24e4fa4d8249aa17e4ea7f058421a6f804\"}",
+      "evidence": "sha256 只读比对"
+    },
+    {
+      "item": "线上产物含 D2 隧道、E1 复盘与 D1/C/B3/B2/B1/A5 既有标记",
+      "ok": true,
+      "detail": "{\"bayPassage\":true,\"bayExposure\":true,\"bayShelter\":true,\"tunnelKind13\":true,\"tunnelGain\":true,\"trialLossWindow\":true,\"recapClass\":true,\"bayLighthouse\":true,\"chapterTabs\":true,\"chapterKey\":true,\"checkpointStart\":true,\"pursuitStart\":true,\"descentStart\":true,\"legacyTrial\":true,\"v2\":true,\"supported\":true}",
+      "evidence": "HTML 源码只读"
+    },
+    {
+      "item": "线上旧成绩/影子键/杯赛与每日 v1 兼容且无章节档",
+      "ok": true,
+      "detail": "{\"pb\":55000,\"lapRecord\":27000,\"careerRaces\":31,\"cup\":true,\"key1\":\"nightshift-trial-v1-port\",\"key2\":\"nightshift-trial-v2-port\",\"homeRule\":2,\"dailyRule\":1,\"chapterRaw\":null,\"sampleStep\":3,\"bayShelter\":[[0.56,0.64]]}",
+      "evidence": "只读函数评估+合成存档"
+    },
+    {
+      "item": "线上首页原有入口与换图/开赛/生涯/更多赛制入口可见可达",
+      "ok": true,
+      "detail": "{\"standard\":{\"visible\":true,\"inViewport\":true,\"hit\":true},\"sprint\":{\"visible\":true,\"inViewport\":true,\"hit\":true},\"cupButton\":{\"visible\":true,\"inViewport\":true,\"hit\":true},\"trial\":{\"visible\":true,\"inViewport\":true,\"hit\":true},\"dailyButton\":{\"visible\":true,\"inViewport\":true,\"hit\":true},\"moreModes\":{\"visible\":true,\"inViewport\":true,\"hit\":true},\"careerButton\":{\"visible\":true,\"inViewport\":true,\"hit\":true},\"next\":{\"visible\":true,\"inViewport\":true,\"hit\":true},\"start\":{\"visible\":true,\"inViewport\":true,\"hit\":true}}",
+      "evidence": "DOM 几何+命中"
+    },
+    {
+      "item": "线上真实换图与开赛进入固定海湾普通竞速且隧道网格生效",
+      "ok": true,
+      "detail": "{\"bayHome\":\"bay\",\"race\":{\"course\":\"bay\",\"L\":1998,\"rails\":79989,\"phase\":\"count\"}}",
+      "evidence": "真实按钮+只读探针"
+    },
+    {
+      "item": "线上 [只读探针] 固定海湾 60% 隧道几何、亮度与着色器正常",
+      "ok": true,
+      "detail": "{\"d\":1198.8,\"shelter\":1,\"exposure\":1.14,\"vertices\":1638,\"onScreen\":765,\"clearanceViolations\":0,\"kind13\":1134,\"glError\":0,\"hud\":\"6 | / 6 | LAP | 1 / 7 | 00:40.000 | 晴朗 | 超频  0% | 单圈  00:40.000 | 259 | KM/H | N₂O    64%\"}",
+      "evidence": "[只读探针] 注入位置；非真实驾驶"
+    },
+    {
+      "item": "线上真实 v2 单圈入口与 E1 失时区间文案可用",
+      "ok": true,
+      "detail": "{\"rule\":2,\"result\":\"比最佳慢 0.400 秒\",\"recap\":[\"本圈失时最多：60–180 m · 比最佳慢 0.400 秒\"],\"loss\":{\"start\":60,\"end\":180,\"lossMs\":400}}",
+      "evidence": "真实按钮+[只读探针]合成轨迹"
+    },
+    {
+      "item": "线上更多赛制入口仍完整（雾岭下行/追击/续时）",
+      "ok": true,
+      "detail": "{\"hasDescent\":true,\"hasPursuit\":true,\"hasCheckpoint\":true}",
+      "evidence": "真实面板"
+    },
+    {
+      "item": "线上生涯「章节」入口与两章六关正常",
+      "ok": true,
+      "detail": "{\"visible\":true,\"hit\":true,\"rows\":[\"冲上领奖台  未通关\",\"连续弯道  未通关\",\"最后车手  未通关\",\"争分夺秒  未通关\",\"雨中驰行  未通关\",\"追上烈风  未通关\"]}",
+      "evidence": "真实按钮+只读文本"
+    },
+    {
+      "item": "线上核查未触发写类云请求",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "模拟SDK"
+    },
+    {
+      "item": "线上核查写类 RPC 拦截计数为 0",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "网络路由拦截"
+    },
+    {
+      "item": "线上核查无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "线上竖屏首页换图与开赛按钮可见可达",
+      "ok": true,
+      "detail": "{\"next\":{\"visible\":true,\"hit\":true},\"start\":{\"visible\":true,\"hit\":true},\"errs\":[]}",
+      "evidence": "DOM 几何+命中"
+    }
+  ]
+}
