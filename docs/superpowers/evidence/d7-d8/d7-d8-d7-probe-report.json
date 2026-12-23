@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "at": "2026-12-23T10:53:01.814Z",
+    "elapsedMs": 359146,
+    "node": "v22.23.4",
+    "browser": "桌面 Chrome 159 via Playwright channel=chrome（WebGL2/SwiftShader）",
+    "env": "离线 game.invalid + 模拟 SDK + 合成存档；合成测试账号 10007；桌面模拟不描述为实体手机实测",
+    "part": "d7-probe",
+    "shots": false,
+    "productSha256": "0e40bceeb3d34e762eb4e69510c71a7e7d709938c8c0a4105db8d77dc5bea620",
+    "baselineSha256": "d632949c85357f58b76e1e3942935bf5cc423297ad1109afc7e915e9b6e15c72"
+  },
+  "summary": {
+    "total": 3,
+    "pass": 3,
+    "fail": 0
+  },
+  "results": [
+    {
+      "item": "竖屏402x776 [探针] 夜港连续弯方向标 条件矩阵与距离扫掠全部通过",
+      "ok": true,
+      "detail": "{\"okCount\":37,\"count\":37,\"obsDs\":[60,420],\"climates\":[\"clear\",\"rain\"],\"views\":[0,1],\"reduced\":[false,true],\"sweep\":[20,60,100,120,140,380,400,420,440,464,509,600],\"anchorCheck\":{\"anchors\":[{\"d\":120,\"dir\":1},{\"d\":464,\"dir\":-1}],\"chevronVertices\":288,\"plateVertices\":144,\"groups\":{\"120:L\":{\"dir\":1,\"plateErr\":0,\"plateCount\":36,\"chevronCount\":72,\"meshSpan\":0.638,\"meshDirOk\":true},\"120:R\":{\"dir\":1,\"plateErr\":0,\"plateCount\":36,\"chevronCount\":72,\"meshSpan\":0.638,\"meshDirOk\":true},\"464:L\":{\"dir\":-1,\"plateErr\":0,\"plateCount\":36,\"chevronCount\":72,\"meshSpan\":0.666,\"meshDirOk\":true},\"464:R\":{\"dir\":-1,\"plateErr\":0,\"plateCount\":36,\"chevronCount\":72,\"meshSpan\":0.666,\"meshDirOk\":true}}}}",
+      "evidence": "[探针] 注入位置"
+    },
+    {
+      "item": "横屏776x402 [探针] 夜港连续弯方向标 条件矩阵与距离扫掠全部通过",
+      "ok": true,
+      "detail": "{\"okCount\":37,\"count\":37,\"obsDs\":[60,420],\"climates\":[\"clear\",\"rain\"],\"views\":[0,1],\"reduced\":[false,true],\"sweep\":[20,60,100,120,140,380,400,420,440,464,509,600],\"anchorCheck\":{\"anchors\":[{\"d\":120,\"dir\":1},{\"d\":464,\"dir\":-1}],\"chevronVertices\":288,\"plateVertices\":144,\"groups\":{\"120:L\":{\"dir\":1,\"plateErr\":0,\"plateCount\":36,\"chevronCount\":72,\"meshSpan\":0.638,\"meshDirOk\":true},\"120:R\":{\"dir\":1,\"plateErr\":0,\"plateCount\":36,\"chevronCount\":72,\"meshSpan\":0.638,\"meshDirOk\":true},\"464:L\":{\"dir\":-1,\"plateErr\":0,\"plateCount\":36,\"chevronCount\":72,\"meshSpan\":0.666,\"meshDirOk\":true},\"464:R\":{\"dir\":-1,\"plateErr\":0,\"plateCount\":36,\"chevronCount\":72,\"meshSpan\":0.666,\"meshDirOk\":true}}}}",
+      "evidence": "[探针] 注入位置"
+    },
+    {
+      "item": "PC1280x800 [探针] 夜港连续弯方向标 条件矩阵与距离扫掠全部通过",
+      "ok": true,
+      "detail": "{\"okCount\":37,\"count\":37,\"obsDs\":[60,420],\"climates\":[\"clear\",\"rain\"],\"views\":[0,1],\"reduced\":[false,true],\"sweep\":[20,60,100,120,140,380,400,420,440,464,509,600],\"anchorCheck\":{\"anchors\":[{\"d\":120,\"dir\":1},{\"d\":464,\"dir\":-1}],\"chevronVertices\":288,\"plateVertices\":144,\"groups\":{\"120:L\":{\"dir\":1,\"plateErr\":0,\"plateCount\":36,\"chevronCount\":72,\"meshSpan\":0.638,\"meshDirOk\":true},\"120:R\":{\"dir\":1,\"plateErr\":0,\"plateCount\":36,\"chevronCount\":72,\"meshSpan\":0.638,\"meshDirOk\":true},\"464:L\":{\"dir\":-1,\"plateErr\":0,\"plateCount\":36,\"chevronCount\":72,\"meshSpan\":0.666,\"meshDirOk\":true},\"464:R\":{\"dir\":-1,\"plateErr\":0,\"plateCount\":36,\"chevronCount\":72,\"meshSpan\":0.666,\"meshDirOk\":true}}}}",
+      "evidence": "[探针] 注入位置"
+    }
+  ],
+  "d7Log": null,
+  "d8Log": null,
+  "perf": null,
+  "local": null
+}
