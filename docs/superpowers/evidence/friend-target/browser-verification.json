@@ -1,0 +1,654 @@
+{
+  "meta": {
+    "at": "2026-12-24T13:25:14.137Z",
+    "elapsedMs": 71697,
+    "environment": "Desktop Chrome (Playwright channel=chrome) + viewport/touch emulation; isolated local PostgreSQL 18.4 @127.0.0.1:55436; isolated simulated SDK via exposed RPC/REST bridge; synthetic data only",
+    "notPhysicalPhone": true,
+    "cloudTouched": false
+  },
+  "summary": {
+    "total": 102,
+    "passed": 102,
+    "failed": 0,
+    "byCondition": {
+      "竖屏402x776-未登录": {
+        "ok": 17,
+        "total": 17
+      },
+      "竖屏402x776-登录": {
+        "ok": 17,
+        "total": 17
+      },
+      "横屏776x402-未登录": {
+        "ok": 17,
+        "total": 17
+      },
+      "横屏776x402-登录": {
+        "ok": 17,
+        "total": 17
+      },
+      "PC1280x800-未登录": {
+        "ok": 17,
+        "total": 17
+      },
+      "PC1280x800-登录": {
+        "ok": 17,
+        "total": 17
+      }
+    }
+  },
+  "results": [
+    {
+      "item": "竖屏402x776-未登录 账号登录状态与界面一致",
+      "ok": true,
+      "detail": "{\"loggedInShown\":false,\"meta\":\"未登录 · 离线游玩不受影响\",\"hasSession\":false}",
+      "evidence": "browser"
+    },
+    {
+      "item": "竖屏402x776-未登录 榜单「目标」按钮布局与可点击性（竖屏/横屏/PC 无溢出/不遮挡）",
+      "ok": true,
+      "detail": "{\"vw\":402,\"rows\":[{\"text\":\"#1夜隼·0200:45.000目标\",\"hasBtn\":true,\"rect\":{\"x\":312.9,\"y\":424.5,\"w\":50,\"h\":44},\"row\":{\"x\":33.1,\"w\":335.9},\"inRow\":true,\"inList\":true,\"inDialog\":true,\"clickable\":true,\"timeNoOverlap\":true,\"hitText\":\"BUTTON#\"},{\"text\":\"#2赤瞳·04（你）00:48.000目标\",\"hasBtn\":true,\"rect\":{\"x\":312.9,\"y\":487.5,\"w\":50,\"h\":44},\"row\":{\"x\":33.1,\"w\":335.9},\"inRow\":true,\"inList\":true,\"inDialog\":true,\"clickable\":true,\"timeNoOverlap\":true,\"hitText\":\"BUTTON#\"},{\"text\":\"#3烈风·0100:50.000目标\",\"hasBtn\":true,\"rect\":{\"x\":312.9,\"y\":550.5,\"w\":50,\"h\":44},\"row\":{\"x\":33.1,\"w\":335.9},\"inRow\":true,\"inList\":true,\"inDialog\":true,\"clickable\":true,\"timeNoOverlap\":true,\"hitText\":\"BUTTON#\"},{\"text\":\"#4赤瞳·0300:52.000目标\",\"hasBtn\":true,\"rect\":{\"x\":312.9,\"y\":613.5,\"w\":50,\"h\":44},\"row\":{\"x\":33.1,\"w\":335.9},\"inRow\":true,\"inList\":true,\"inDialog\":true,\"clickable\":true,\"timeNoOverlap\":true,\"hitText\":\"BUTTON#\"},{\"text\":\"#5流星·_500:56.000目标\",\"hasBtn\":true,\"rect\":{\"x\":312.9,\"y\":676.5,\"w\":50,\"h\":44},\"row\":{\"x\":33.1,\"w\":335.9},\"inRow\":true,\"inList\":true,\"inDialog\":true,\"clickable\":true,\"timeNoOverlap\":true,\"hitText\":\"BUTTON#\"}],\"overflow\":{\"listScroll\":336,\"listClient\":336,\"dialogScroll\":376,\"dialogClient\":376}}",
+      "evidence": "browser"
+    },
+    {
+      "item": "竖屏402x776-未登录 连续选择不同目标：旧响应不覆盖新选择",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标 00:50.000 已准备好，点击分享。\",\"shareVisible\":true,\"creates\":[1,3]}",
+      "evidence": "browser"
+    },
+    {
+      "item": "竖屏402x776-未登录 拒绝源成绩的行：明确失败且不出现分享按钮",
+      "ok": true,
+      "detail": "{\"state\":\"目标暂不可用，请稍后重试或分享赛题。\",\"shareHidden\":true}",
+      "evidence": "browser"
+    },
+    {
+      "item": "竖屏402x776-未登录 分享/复制/手动复制回退，链接与文本无敏感参数",
+      "ok": true,
+      "detail": "{\"keys\":[\"share\",\"sharecode\",\"target\"],\"ref\":\"cf83e00ba6664340b87b048b23e5e99d\",\"shareTitle\":\"超限环线 · 榜单目标\",\"manualState\":\"自动分享不可用，可手动复制下方文本。\"}",
+      "evidence": "browser"
+    },
+    {
+      "item": "竖屏402x776-未登录 手动回退后恢复剪贴板分享：手动文本框收起",
+      "ok": true,
+      "detail": "{\"hidden\":true,\"value\":\"\",\"state\":\"榜单目标已复制。\"}",
+      "evidence": "browser"
+    },
+    {
+      "item": "竖屏402x776-未登录 切换目标后：旧手动文本框不残留",
+      "ok": true,
+      "detail": "{\"hidden\":true,\"value\":\"\",\"state\":\"榜单目标 00:45.000 已准备好，点击分享。\"}",
+      "evidence": "browser"
+    },
+    {
+      "item": "竖屏402x776-未登录 旧赛题分享链接（share=id.version）与旧分享按钮、开赛流程",
+      "ok": true,
+      "detail": "{\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"oldShareLen\":134,\"claimCalls\":1}",
+      "evidence": "browser"
+    },
+    {
+      "item": "竖屏402x776-未登录 有效目标链接：自动打开、冻结时间/对比/有效期、开始挑战",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标 00:50.000 · 你的已提交最佳已超越目标 · 有效期至 2026/12/25 00:24（北京时间）\",\"claim\":{\"p_challenge_id\":2,\"p_player_key\":\"FTUI_PLAYER_ME_00004\"}}",
+      "evidence": "browser"
+    },
+    {
+      "item": "竖屏402x776-未登录 过期目标链接：明确失效、不可开赛",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标已过期或暂不可用，未切换为其他赛题。\",\"startHidden\":true,\"targetShareHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"calls\":[\"current_challenge\",\"get_friend_target\",\"my_rank\"]}",
+      "evidence": "browser"
+    },
+    {
+      "item": "竖屏402x776-未登录 非法格式目标参数：明确无效、不可开赛",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标链接无效，无法进入该目标。\",\"startHidden\":true,\"targetShareHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"calls\":[\"current_challenge\",\"my_rank\"]}",
+      "evidence": "browser"
+    },
+    {
+      "item": "竖屏402x776-未登录 不存在目标引用：明确不可用、不可开赛",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标已过期或暂不可用，未切换为其他赛题。\",\"startHidden\":true,\"targetShareHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"calls\":[\"current_challenge\",\"get_friend_target\",\"my_rank\"]}",
+      "evidence": "browser"
+    },
+    {
+      "item": "竖屏402x776-未登录 不匹配目标（其他赛题）：不切换赛题、不可开赛",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标已过期或暂不可用，未切换为其他赛题。\",\"startHidden\":true,\"targetShareHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"calls\":[\"current_challenge\",\"get_friend_target\",\"my_rank\"]}",
+      "evidence": "browser"
+    },
+    {
+      "item": "竖屏402x776-未登录 源成绩断链目标：不可用、不可开赛",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标已过期或暂不可用，未切换为其他赛题。\",\"startHidden\":true,\"targetShareHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"calls\":[\"current_challenge\",\"get_friend_target\",\"my_rank\"]}",
+      "evidence": "browser"
+    },
+    {
+      "item": "竖屏402x776-未登录 share 参数与目标不一致：不切换、不可开赛",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标已过期或暂不可用，未切换为其他赛题。\",\"startHidden\":true,\"targetShareHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"calls\":[\"current_challenge\",\"get_friend_target\",\"my_rank\"]}",
+      "evidence": "browser"
+    },
+    {
+      "item": "竖屏402x776-未登录 离线（SDK 不可用）：目标不冒充可用、可关闭继续离线",
+      "ok": true,
+      "detail": "{\"meta\":\"云服务暂不可用，今日挑战未加载\",\"startHidden\":true,\"shareHidden\":true}",
+      "evidence": "browser"
+    },
+    {
+      "item": "竖屏402x776-未登录 云服务 RPC 失败：目标不可用、保留赛题与关闭入口",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标已过期或暂不可用，未切换为其他赛题。\",\"startHidden\":true,\"shareVis\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\"}",
+      "evidence": "browser"
+    },
+    {
+      "item": "竖屏402x776-登录 账号登录状态与界面一致",
+      "ok": true,
+      "detail": "{\"loggedInShown\":true,\"meta\":\"已登录 · 编号 10007 · ft_verify\",\"hasSession\":true}",
+      "evidence": "browser"
+    },
+    {
+      "item": "竖屏402x776-登录 榜单「目标」按钮布局与可点击性（竖屏/横屏/PC 无溢出/不遮挡）",
+      "ok": true,
+      "detail": "{\"vw\":402,\"rows\":[{\"text\":\"#1夜隼·0200:45.000目标\",\"hasBtn\":true,\"rect\":{\"x\":312.9,\"y\":424.5,\"w\":50,\"h\":44},\"row\":{\"x\":33.1,\"w\":335.9},\"inRow\":true,\"inList\":true,\"inDialog\":true,\"clickable\":true,\"timeNoOverlap\":true,\"hitText\":\"BUTTON#\"},{\"text\":\"#2赤瞳·04（你）00:48.000目标\",\"hasBtn\":true,\"rect\":{\"x\":312.9,\"y\":487.5,\"w\":50,\"h\":44},\"row\":{\"x\":33.1,\"w\":335.9},\"inRow\":true,\"inList\":true,\"inDialog\":true,\"clickable\":true,\"timeNoOverlap\":true,\"hitText\":\"BUTTON#\"},{\"text\":\"#3烈风·0100:50.000目标\",\"hasBtn\":true,\"rect\":{\"x\":312.9,\"y\":550.5,\"w\":50,\"h\":44},\"row\":{\"x\":33.1,\"w\":335.9},\"inRow\":true,\"inList\":true,\"inDialog\":true,\"clickable\":true,\"timeNoOverlap\":true,\"hitText\":\"BUTTON#\"},{\"text\":\"#4赤瞳·0300:52.000目标\",\"hasBtn\":true,\"rect\":{\"x\":312.9,\"y\":613.5,\"w\":50,\"h\":44},\"row\":{\"x\":33.1,\"w\":335.9},\"inRow\":true,\"inList\":true,\"inDialog\":true,\"clickable\":true,\"timeNoOverlap\":true,\"hitText\":\"BUTTON#\"},{\"text\":\"#5流星·_500:56.000目标\",\"hasBtn\":true,\"rect\":{\"x\":312.9,\"y\":676.5,\"w\":50,\"h\":44},\"row\":{\"x\":33.1,\"w\":335.9},\"inRow\":true,\"inList\":true,\"inDialog\":true,\"clickable\":true,\"timeNoOverlap\":true,\"hitText\":\"BUTTON#\"}],\"overflow\":{\"listScroll\":336,\"listClient\":336,\"dialogScroll\":376,\"dialogClient\":376}}",
+      "evidence": "browser"
+    },
+    {
+      "item": "竖屏402x776-登录 连续选择不同目标：旧响应不覆盖新选择",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标 00:50.000 已准备好，点击分享。\",\"shareVisible\":true,\"creates\":[1,3]}",
+      "evidence": "browser"
+    },
+    {
+      "item": "竖屏402x776-登录 拒绝源成绩的行：明确失败且不出现分享按钮",
+      "ok": true,
+      "detail": "{\"state\":\"目标暂不可用，请稍后重试或分享赛题。\",\"shareHidden\":true}",
+      "evidence": "browser"
+    },
+    {
+      "item": "竖屏402x776-登录 分享/复制/手动复制回退，链接与文本无敏感参数",
+      "ok": true,
+      "detail": "{\"keys\":[\"share\",\"sharecode\",\"target\"],\"ref\":\"cf83e00ba6664340b87b048b23e5e99d\",\"shareTitle\":\"超限环线 · 榜单目标\",\"manualState\":\"自动分享不可用，可手动复制下方文本。\"}",
+      "evidence": "browser"
+    },
+    {
+      "item": "竖屏402x776-登录 手动回退后恢复剪贴板分享：手动文本框收起",
+      "ok": true,
+      "detail": "{\"hidden\":true,\"value\":\"\",\"state\":\"榜单目标已复制。\"}",
+      "evidence": "browser"
+    },
+    {
+      "item": "竖屏402x776-登录 切换目标后：旧手动文本框不残留",
+      "ok": true,
+      "detail": "{\"hidden\":true,\"value\":\"\",\"state\":\"榜单目标 00:45.000 已准备好，点击分享。\"}",
+      "evidence": "browser"
+    },
+    {
+      "item": "竖屏402x776-登录 旧赛题分享链接（share=id.version）与旧分享按钮、开赛流程",
+      "ok": true,
+      "detail": "{\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"oldShareLen\":134,\"claimCalls\":1}",
+      "evidence": "browser"
+    },
+    {
+      "item": "竖屏402x776-登录 有效目标链接：自动打开、冻结时间/对比/有效期、开始挑战",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标 00:50.000 · 你的已提交最佳已超越目标 · 有效期至 2026/12/25 00:24（北京时间）\",\"claim\":{\"p_challenge_id\":2,\"p_player_key\":\"FTUI_PLAYER_ME_00004\"}}",
+      "evidence": "browser"
+    },
+    {
+      "item": "竖屏402x776-登录 过期目标链接：明确失效、不可开赛",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标已过期或暂不可用，未切换为其他赛题。\",\"startHidden\":true,\"targetShareHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"calls\":[\"current_challenge\",\"get_friend_target\",\"my_rank\",\"resolve_session\"]}",
+      "evidence": "browser"
+    },
+    {
+      "item": "竖屏402x776-登录 非法格式目标参数：明确无效、不可开赛",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标链接无效，无法进入该目标。\",\"startHidden\":true,\"targetShareHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"calls\":[\"current_challenge\",\"my_rank\",\"resolve_session\"]}",
+      "evidence": "browser"
+    },
+    {
+      "item": "竖屏402x776-登录 不存在目标引用：明确不可用、不可开赛",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标已过期或暂不可用，未切换为其他赛题。\",\"startHidden\":true,\"targetShareHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"calls\":[\"current_challenge\",\"get_friend_target\",\"my_rank\",\"resolve_session\"]}",
+      "evidence": "browser"
+    },
+    {
+      "item": "竖屏402x776-登录 不匹配目标（其他赛题）：不切换赛题、不可开赛",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标已过期或暂不可用，未切换为其他赛题。\",\"startHidden\":true,\"targetShareHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"calls\":[\"current_challenge\",\"get_friend_target\",\"my_rank\",\"resolve_session\"]}",
+      "evidence": "browser"
+    },
+    {
+      "item": "竖屏402x776-登录 源成绩断链目标：不可用、不可开赛",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标已过期或暂不可用，未切换为其他赛题。\",\"startHidden\":true,\"targetShareHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"calls\":[\"current_challenge\",\"get_friend_target\",\"my_rank\",\"resolve_session\"]}",
+      "evidence": "browser"
+    },
+    {
+      "item": "竖屏402x776-登录 share 参数与目标不一致：不切换、不可开赛",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标已过期或暂不可用，未切换为其他赛题。\",\"startHidden\":true,\"targetShareHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"calls\":[\"current_challenge\",\"get_friend_target\",\"my_rank\",\"resolve_session\"]}",
+      "evidence": "browser"
+    },
+    {
+      "item": "竖屏402x776-登录 离线（SDK 不可用）：目标不冒充可用、可关闭继续离线",
+      "ok": true,
+      "detail": "{\"meta\":\"云服务暂不可用，今日挑战未加载\",\"startHidden\":true,\"shareHidden\":true}",
+      "evidence": "browser"
+    },
+    {
+      "item": "竖屏402x776-登录 云服务 RPC 失败：目标不可用、保留赛题与关闭入口",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标已过期或暂不可用，未切换为其他赛题。\",\"startHidden\":true,\"shareVis\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\"}",
+      "evidence": "browser"
+    },
+    {
+      "item": "横屏776x402-未登录 账号登录状态与界面一致",
+      "ok": true,
+      "detail": "{\"loggedInShown\":false,\"meta\":\"未登录 · 离线游玩不受影响\",\"hasSession\":false}",
+      "evidence": "browser"
+    },
+    {
+      "item": "横屏776x402-未登录 榜单「目标」按钮布局与可点击性（竖屏/横屏/PC 无溢出/不遮挡）",
+      "ok": true,
+      "detail": "{\"vw\":776,\"rows\":[{\"text\":\"#1夜隼·0200:45.000目标\",\"hasBtn\":true,\"rect\":{\"x\":683.6,\"y\":149.6,\"w\":50,\"h\":44},\"row\":{\"x\":337.7,\"w\":401.9},\"inRow\":true,\"inList\":true,\"inDialog\":true,\"clickable\":true,\"timeNoOverlap\":true,\"hitText\":\"BUTTON#\"},{\"text\":\"#2赤瞳·04（你）00:48.000目标\",\"hasBtn\":true,\"rect\":{\"x\":683.6,\"y\":206.6,\"w\":50,\"h\":44},\"row\":{\"x\":337.7,\"w\":401.9},\"inRow\":true,\"inList\":true,\"inDialog\":true,\"clickable\":true,\"timeNoOverlap\":true,\"hitText\":\"BUTTON#\"},{\"text\":\"#3烈风·0100:50.000目标\",\"hasBtn\":true,\"rect\":{\"x\":683.6,\"y\":263.6,\"w\":50,\"h\":44},\"row\":{\"x\":337.7,\"w\":401.9},\"inRow\":true,\"inList\":true,\"inDialog\":true,\"clickable\":true,\"timeNoOverlap\":true,\"hitText\":\"BUTTON#\"},{\"text\":\"#4赤瞳·0300:52.000目标\",\"hasBtn\":true,\"rect\":{\"x\":683.6,\"y\":320.6,\"w\":50,\"h\":44},\"row\":{\"x\":337.7,\"w\":401.9},\"inRow\":true,\"inList\":true,\"inDialog\":true,\"clickable\":true,\"timeNoOverlap\":true,\"hitText\":\"BUTTON#\"},{\"text\":\"#5流星·_500:56.000目标\",\"hasBtn\":true,\"rect\":{\"x\":683.6,\"y\":326.6,\"w\":50,\"h\":44},\"row\":{\"x\":337.7,\"w\":401.9},\"inRow\":true,\"inList\":true,\"inDialog\":true,\"clickable\":true,\"timeNoOverlap\":true,\"hitText\":\"BUTTON#\"}],\"overflow\":{\"listScroll\":402,\"listClient\":402,\"dialogScroll\":735,\"dialogClient\":735}}",
+      "evidence": "browser"
+    },
+    {
+      "item": "横屏776x402-未登录 连续选择不同目标：旧响应不覆盖新选择",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标 00:50.000 已准备好，点击分享。\",\"shareVisible\":true,\"creates\":[1,3]}",
+      "evidence": "browser"
+    },
+    {
+      "item": "横屏776x402-未登录 拒绝源成绩的行：明确失败且不出现分享按钮",
+      "ok": true,
+      "detail": "{\"state\":\"目标暂不可用，请稍后重试或分享赛题。\",\"shareHidden\":true}",
+      "evidence": "browser"
+    },
+    {
+      "item": "横屏776x402-未登录 分享/复制/手动复制回退，链接与文本无敏感参数",
+      "ok": true,
+      "detail": "{\"keys\":[\"share\",\"sharecode\",\"target\"],\"ref\":\"cf83e00ba6664340b87b048b23e5e99d\",\"shareTitle\":\"超限环线 · 榜单目标\",\"manualState\":\"自动分享不可用，可手动复制下方文本。\"}",
+      "evidence": "browser"
+    },
+    {
+      "item": "横屏776x402-未登录 手动回退后恢复剪贴板分享：手动文本框收起",
+      "ok": true,
+      "detail": "{\"hidden\":true,\"value\":\"\",\"state\":\"榜单目标已复制。\"}",
+      "evidence": "browser"
+    },
+    {
+      "item": "横屏776x402-未登录 切换目标后：旧手动文本框不残留",
+      "ok": true,
+      "detail": "{\"hidden\":true,\"value\":\"\",\"state\":\"榜单目标 00:45.000 已准备好，点击分享。\"}",
+      "evidence": "browser"
+    },
+    {
+      "item": "横屏776x402-未登录 旧赛题分享链接（share=id.version）与旧分享按钮、开赛流程",
+      "ok": true,
+      "detail": "{\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"oldShareLen\":134,\"claimCalls\":1}",
+      "evidence": "browser"
+    },
+    {
+      "item": "横屏776x402-未登录 有效目标链接：自动打开、冻结时间/对比/有效期、开始挑战",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标 00:50.000 · 你的已提交最佳已超越目标 · 有效期至 2026/12/25 00:24（北京时间）\",\"claim\":{\"p_challenge_id\":2,\"p_player_key\":\"FTUI_PLAYER_ME_00004\"}}",
+      "evidence": "browser"
+    },
+    {
+      "item": "横屏776x402-未登录 过期目标链接：明确失效、不可开赛",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标已过期或暂不可用，未切换为其他赛题。\",\"startHidden\":true,\"targetShareHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"calls\":[\"current_challenge\",\"get_friend_target\",\"my_rank\"]}",
+      "evidence": "browser"
+    },
+    {
+      "item": "横屏776x402-未登录 非法格式目标参数：明确无效、不可开赛",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标链接无效，无法进入该目标。\",\"startHidden\":true,\"targetShareHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"calls\":[\"current_challenge\",\"my_rank\"]}",
+      "evidence": "browser"
+    },
+    {
+      "item": "横屏776x402-未登录 不存在目标引用：明确不可用、不可开赛",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标已过期或暂不可用，未切换为其他赛题。\",\"startHidden\":true,\"targetShareHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"calls\":[\"current_challenge\",\"get_friend_target\",\"my_rank\"]}",
+      "evidence": "browser"
+    },
+    {
+      "item": "横屏776x402-未登录 不匹配目标（其他赛题）：不切换赛题、不可开赛",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标已过期或暂不可用，未切换为其他赛题。\",\"startHidden\":true,\"targetShareHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"calls\":[\"current_challenge\",\"get_friend_target\",\"my_rank\"]}",
+      "evidence": "browser"
+    },
+    {
+      "item": "横屏776x402-未登录 源成绩断链目标：不可用、不可开赛",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标已过期或暂不可用，未切换为其他赛题。\",\"startHidden\":true,\"targetShareHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"calls\":[\"current_challenge\",\"get_friend_target\",\"my_rank\"]}",
+      "evidence": "browser"
+    },
+    {
+      "item": "横屏776x402-未登录 share 参数与目标不一致：不切换、不可开赛",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标已过期或暂不可用，未切换为其他赛题。\",\"startHidden\":true,\"targetShareHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"calls\":[\"current_challenge\",\"get_friend_target\",\"my_rank\"]}",
+      "evidence": "browser"
+    },
+    {
+      "item": "横屏776x402-未登录 离线（SDK 不可用）：目标不冒充可用、可关闭继续离线",
+      "ok": true,
+      "detail": "{\"meta\":\"云服务暂不可用，今日挑战未加载\",\"startHidden\":true,\"shareHidden\":true}",
+      "evidence": "browser"
+    },
+    {
+      "item": "横屏776x402-未登录 云服务 RPC 失败：目标不可用、保留赛题与关闭入口",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标已过期或暂不可用，未切换为其他赛题。\",\"startHidden\":true,\"shareVis\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\"}",
+      "evidence": "browser"
+    },
+    {
+      "item": "横屏776x402-登录 账号登录状态与界面一致",
+      "ok": true,
+      "detail": "{\"loggedInShown\":true,\"meta\":\"已登录 · 编号 10007 · ft_verify\",\"hasSession\":true}",
+      "evidence": "browser"
+    },
+    {
+      "item": "横屏776x402-登录 榜单「目标」按钮布局与可点击性（竖屏/横屏/PC 无溢出/不遮挡）",
+      "ok": true,
+      "detail": "{\"vw\":776,\"rows\":[{\"text\":\"#1夜隼·0200:45.000目标\",\"hasBtn\":true,\"rect\":{\"x\":683.6,\"y\":149.6,\"w\":50,\"h\":44},\"row\":{\"x\":337.7,\"w\":401.9},\"inRow\":true,\"inList\":true,\"inDialog\":true,\"clickable\":true,\"timeNoOverlap\":true,\"hitText\":\"BUTTON#\"},{\"text\":\"#2赤瞳·04（你）00:48.000目标\",\"hasBtn\":true,\"rect\":{\"x\":683.6,\"y\":206.6,\"w\":50,\"h\":44},\"row\":{\"x\":337.7,\"w\":401.9},\"inRow\":true,\"inList\":true,\"inDialog\":true,\"clickable\":true,\"timeNoOverlap\":true,\"hitText\":\"BUTTON#\"},{\"text\":\"#3烈风·0100:50.000目标\",\"hasBtn\":true,\"rect\":{\"x\":683.6,\"y\":263.6,\"w\":50,\"h\":44},\"row\":{\"x\":337.7,\"w\":401.9},\"inRow\":true,\"inList\":true,\"inDialog\":true,\"clickable\":true,\"timeNoOverlap\":true,\"hitText\":\"BUTTON#\"},{\"text\":\"#4赤瞳·0300:52.000目标\",\"hasBtn\":true,\"rect\":{\"x\":683.6,\"y\":320.6,\"w\":50,\"h\":44},\"row\":{\"x\":337.7,\"w\":401.9},\"inRow\":true,\"inList\":true,\"inDialog\":true,\"clickable\":true,\"timeNoOverlap\":true,\"hitText\":\"BUTTON#\"},{\"text\":\"#5流星·_500:56.000目标\",\"hasBtn\":true,\"rect\":{\"x\":683.6,\"y\":326.6,\"w\":50,\"h\":44},\"row\":{\"x\":337.7,\"w\":401.9},\"inRow\":true,\"inList\":true,\"inDialog\":true,\"clickable\":true,\"timeNoOverlap\":true,\"hitText\":\"BUTTON#\"}],\"overflow\":{\"listScroll\":402,\"listClient\":402,\"dialogScroll\":735,\"dialogClient\":735}}",
+      "evidence": "browser"
+    },
+    {
+      "item": "横屏776x402-登录 连续选择不同目标：旧响应不覆盖新选择",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标 00:50.000 已准备好，点击分享。\",\"shareVisible\":true,\"creates\":[1,3]}",
+      "evidence": "browser"
+    },
+    {
+      "item": "横屏776x402-登录 拒绝源成绩的行：明确失败且不出现分享按钮",
+      "ok": true,
+      "detail": "{\"state\":\"目标暂不可用，请稍后重试或分享赛题。\",\"shareHidden\":true}",
+      "evidence": "browser"
+    },
+    {
+      "item": "横屏776x402-登录 分享/复制/手动复制回退，链接与文本无敏感参数",
+      "ok": true,
+      "detail": "{\"keys\":[\"share\",\"sharecode\",\"target\"],\"ref\":\"cf83e00ba6664340b87b048b23e5e99d\",\"shareTitle\":\"超限环线 · 榜单目标\",\"manualState\":\"自动分享不可用，可手动复制下方文本。\"}",
+      "evidence": "browser"
+    },
+    {
+      "item": "横屏776x402-登录 手动回退后恢复剪贴板分享：手动文本框收起",
+      "ok": true,
+      "detail": "{\"hidden\":true,\"value\":\"\",\"state\":\"榜单目标已复制。\"}",
+      "evidence": "browser"
+    },
+    {
+      "item": "横屏776x402-登录 切换目标后：旧手动文本框不残留",
+      "ok": true,
+      "detail": "{\"hidden\":true,\"value\":\"\",\"state\":\"榜单目标 00:45.000 已准备好，点击分享。\"}",
+      "evidence": "browser"
+    },
+    {
+      "item": "横屏776x402-登录 旧赛题分享链接（share=id.version）与旧分享按钮、开赛流程",
+      "ok": true,
+      "detail": "{\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"oldShareLen\":134,\"claimCalls\":1}",
+      "evidence": "browser"
+    },
+    {
+      "item": "横屏776x402-登录 有效目标链接：自动打开、冻结时间/对比/有效期、开始挑战",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标 00:50.000 · 你的已提交最佳已超越目标 · 有效期至 2026/12/25 00:24（北京时间）\",\"claim\":{\"p_challenge_id\":2,\"p_player_key\":\"FTUI_PLAYER_ME_00004\"}}",
+      "evidence": "browser"
+    },
+    {
+      "item": "横屏776x402-登录 过期目标链接：明确失效、不可开赛",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标已过期或暂不可用，未切换为其他赛题。\",\"startHidden\":true,\"targetShareHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"calls\":[\"current_challenge\",\"get_friend_target\",\"my_rank\",\"resolve_session\"]}",
+      "evidence": "browser"
+    },
+    {
+      "item": "横屏776x402-登录 非法格式目标参数：明确无效、不可开赛",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标链接无效，无法进入该目标。\",\"startHidden\":true,\"targetShareHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"calls\":[\"current_challenge\",\"my_rank\",\"resolve_session\"]}",
+      "evidence": "browser"
+    },
+    {
+      "item": "横屏776x402-登录 不存在目标引用：明确不可用、不可开赛",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标已过期或暂不可用，未切换为其他赛题。\",\"startHidden\":true,\"targetShareHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"calls\":[\"current_challenge\",\"get_friend_target\",\"my_rank\",\"resolve_session\"]}",
+      "evidence": "browser"
+    },
+    {
+      "item": "横屏776x402-登录 不匹配目标（其他赛题）：不切换赛题、不可开赛",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标已过期或暂不可用，未切换为其他赛题。\",\"startHidden\":true,\"targetShareHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"calls\":[\"current_challenge\",\"get_friend_target\",\"my_rank\",\"resolve_session\"]}",
+      "evidence": "browser"
+    },
+    {
+      "item": "横屏776x402-登录 源成绩断链目标：不可用、不可开赛",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标已过期或暂不可用，未切换为其他赛题。\",\"startHidden\":true,\"targetShareHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"calls\":[\"current_challenge\",\"get_friend_target\",\"my_rank\",\"resolve_session\"]}",
+      "evidence": "browser"
+    },
+    {
+      "item": "横屏776x402-登录 share 参数与目标不一致：不切换、不可开赛",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标已过期或暂不可用，未切换为其他赛题。\",\"startHidden\":true,\"targetShareHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"calls\":[\"current_challenge\",\"get_friend_target\",\"resolve_session\",\"my_rank\"]}",
+      "evidence": "browser"
+    },
+    {
+      "item": "横屏776x402-登录 离线（SDK 不可用）：目标不冒充可用、可关闭继续离线",
+      "ok": true,
+      "detail": "{\"meta\":\"云服务暂不可用，今日挑战未加载\",\"startHidden\":true,\"shareHidden\":true}",
+      "evidence": "browser"
+    },
+    {
+      "item": "横屏776x402-登录 云服务 RPC 失败：目标不可用、保留赛题与关闭入口",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标已过期或暂不可用，未切换为其他赛题。\",\"startHidden\":true,\"shareVis\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\"}",
+      "evidence": "browser"
+    },
+    {
+      "item": "PC1280x800-未登录 账号登录状态与界面一致",
+      "ok": true,
+      "detail": "{\"loggedInShown\":false,\"meta\":\"未登录 · 离线游玩不受影响\",\"hasSession\":false}",
+      "evidence": "browser"
+    },
+    {
+      "item": "PC1280x800-未登录 榜单「目标」按钮布局与可点击性（竖屏/横屏/PC 无溢出/不遮挡）",
+      "ok": true,
+      "detail": "{\"vw\":1280,\"rows\":[{\"text\":\"#1夜隼·0200:45.000目标\",\"hasBtn\":true,\"rect\":{\"x\":773,\"y\":436.5,\"w\":50,\"h\":44},\"row\":{\"x\":451,\"w\":378},\"inRow\":true,\"inList\":true,\"inDialog\":true,\"clickable\":true,\"timeNoOverlap\":true,\"hitText\":\"BUTTON#\"},{\"text\":\"#2赤瞳·04（你）00:48.000目标\",\"hasBtn\":true,\"rect\":{\"x\":773,\"y\":499.5,\"w\":50,\"h\":44},\"row\":{\"x\":451,\"w\":378},\"inRow\":true,\"inList\":true,\"inDialog\":true,\"clickable\":true,\"timeNoOverlap\":true,\"hitText\":\"BUTTON#\"},{\"text\":\"#3烈风·0100:50.000目标\",\"hasBtn\":true,\"rect\":{\"x\":773,\"y\":562.5,\"w\":50,\"h\":44},\"row\":{\"x\":451,\"w\":378},\"inRow\":true,\"inList\":true,\"inDialog\":true,\"clickable\":true,\"timeNoOverlap\":true,\"hitText\":\"BUTTON#\"},{\"text\":\"#4赤瞳·0300:52.000目标\",\"hasBtn\":true,\"rect\":{\"x\":773,\"y\":625.5,\"w\":50,\"h\":44},\"row\":{\"x\":451,\"w\":378},\"inRow\":true,\"inList\":true,\"inDialog\":true,\"clickable\":true,\"timeNoOverlap\":true,\"hitText\":\"BUTTON#\"},{\"text\":\"#5流星·_500:56.000目标\",\"hasBtn\":true,\"rect\":{\"x\":773,\"y\":688.5,\"w\":50,\"h\":44},\"row\":{\"x\":451,\"w\":378},\"inRow\":true,\"inList\":true,\"inDialog\":true,\"clickable\":true,\"timeNoOverlap\":true,\"hitText\":\"BUTTON#\"}],\"overflow\":{\"listScroll\":378,\"listClient\":378,\"dialogScroll\":418,\"dialogClient\":418}}",
+      "evidence": "browser"
+    },
+    {
+      "item": "PC1280x800-未登录 连续选择不同目标：旧响应不覆盖新选择",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标 00:50.000 已准备好，点击分享。\",\"shareVisible\":true,\"creates\":[1,3]}",
+      "evidence": "browser"
+    },
+    {
+      "item": "PC1280x800-未登录 拒绝源成绩的行：明确失败且不出现分享按钮",
+      "ok": true,
+      "detail": "{\"state\":\"目标暂不可用，请稍后重试或分享赛题。\",\"shareHidden\":true}",
+      "evidence": "browser"
+    },
+    {
+      "item": "PC1280x800-未登录 分享/复制/手动复制回退，链接与文本无敏感参数",
+      "ok": true,
+      "detail": "{\"keys\":[\"share\",\"sharecode\",\"target\"],\"ref\":\"cf83e00ba6664340b87b048b23e5e99d\",\"shareTitle\":\"超限环线 · 榜单目标\",\"manualState\":\"自动分享不可用，可手动复制下方文本。\"}",
+      "evidence": "browser"
+    },
+    {
+      "item": "PC1280x800-未登录 手动回退后恢复剪贴板分享：手动文本框收起",
+      "ok": true,
+      "detail": "{\"hidden\":true,\"value\":\"\",\"state\":\"榜单目标已复制。\"}",
+      "evidence": "browser"
+    },
+    {
+      "item": "PC1280x800-未登录 切换目标后：旧手动文本框不残留",
+      "ok": true,
+      "detail": "{\"hidden\":true,\"value\":\"\",\"state\":\"榜单目标 00:45.000 已准备好，点击分享。\"}",
+      "evidence": "browser"
+    },
+    {
+      "item": "PC1280x800-未登录 旧赛题分享链接（share=id.version）与旧分享按钮、开赛流程",
+      "ok": true,
+      "detail": "{\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"oldShareLen\":134,\"claimCalls\":1}",
+      "evidence": "browser"
+    },
+    {
+      "item": "PC1280x800-未登录 有效目标链接：自动打开、冻结时间/对比/有效期、开始挑战",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标 00:50.000 · 你的已提交最佳已超越目标 · 有效期至 2026/12/25 00:24（北京时间）\",\"claim\":{\"p_challenge_id\":2,\"p_player_key\":\"FTUI_PLAYER_ME_00004\"}}",
+      "evidence": "browser"
+    },
+    {
+      "item": "PC1280x800-未登录 过期目标链接：明确失效、不可开赛",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标已过期或暂不可用，未切换为其他赛题。\",\"startHidden\":true,\"targetShareHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"calls\":[\"current_challenge\",\"get_friend_target\",\"my_rank\"]}",
+      "evidence": "browser"
+    },
+    {
+      "item": "PC1280x800-未登录 非法格式目标参数：明确无效、不可开赛",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标链接无效，无法进入该目标。\",\"startHidden\":true,\"targetShareHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"calls\":[\"current_challenge\",\"my_rank\"]}",
+      "evidence": "browser"
+    },
+    {
+      "item": "PC1280x800-未登录 不存在目标引用：明确不可用、不可开赛",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标已过期或暂不可用，未切换为其他赛题。\",\"startHidden\":true,\"targetShareHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"calls\":[\"current_challenge\",\"get_friend_target\",\"my_rank\"]}",
+      "evidence": "browser"
+    },
+    {
+      "item": "PC1280x800-未登录 不匹配目标（其他赛题）：不切换赛题、不可开赛",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标已过期或暂不可用，未切换为其他赛题。\",\"startHidden\":true,\"targetShareHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"calls\":[\"current_challenge\",\"get_friend_target\",\"my_rank\"]}",
+      "evidence": "browser"
+    },
+    {
+      "item": "PC1280x800-未登录 源成绩断链目标：不可用、不可开赛",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标已过期或暂不可用，未切换为其他赛题。\",\"startHidden\":true,\"targetShareHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"calls\":[\"current_challenge\",\"get_friend_target\",\"my_rank\"]}",
+      "evidence": "browser"
+    },
+    {
+      "item": "PC1280x800-未登录 share 参数与目标不一致：不切换、不可开赛",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标已过期或暂不可用，未切换为其他赛题。\",\"startHidden\":true,\"targetShareHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"calls\":[\"current_challenge\",\"get_friend_target\",\"my_rank\"]}",
+      "evidence": "browser"
+    },
+    {
+      "item": "PC1280x800-未登录 离线（SDK 不可用）：目标不冒充可用、可关闭继续离线",
+      "ok": true,
+      "detail": "{\"meta\":\"云服务暂不可用，今日挑战未加载\",\"startHidden\":true,\"shareHidden\":true}",
+      "evidence": "browser"
+    },
+    {
+      "item": "PC1280x800-未登录 云服务 RPC 失败：目标不可用、保留赛题与关闭入口",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标已过期或暂不可用，未切换为其他赛题。\",\"startHidden\":true,\"shareVis\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\"}",
+      "evidence": "browser"
+    },
+    {
+      "item": "PC1280x800-登录 账号登录状态与界面一致",
+      "ok": true,
+      "detail": "{\"loggedInShown\":true,\"meta\":\"已登录 · 编号 10007 · ft_verify\",\"hasSession\":true}",
+      "evidence": "browser"
+    },
+    {
+      "item": "PC1280x800-登录 榜单「目标」按钮布局与可点击性（竖屏/横屏/PC 无溢出/不遮挡）",
+      "ok": true,
+      "detail": "{\"vw\":1280,\"rows\":[{\"text\":\"#1夜隼·0200:45.000目标\",\"hasBtn\":true,\"rect\":{\"x\":773,\"y\":436.5,\"w\":50,\"h\":44},\"row\":{\"x\":451,\"w\":378},\"inRow\":true,\"inList\":true,\"inDialog\":true,\"clickable\":true,\"timeNoOverlap\":true,\"hitText\":\"BUTTON#\"},{\"text\":\"#2赤瞳·04（你）00:48.000目标\",\"hasBtn\":true,\"rect\":{\"x\":773,\"y\":499.5,\"w\":50,\"h\":44},\"row\":{\"x\":451,\"w\":378},\"inRow\":true,\"inList\":true,\"inDialog\":true,\"clickable\":true,\"timeNoOverlap\":true,\"hitText\":\"BUTTON#\"},{\"text\":\"#3烈风·0100:50.000目标\",\"hasBtn\":true,\"rect\":{\"x\":773,\"y\":562.5,\"w\":50,\"h\":44},\"row\":{\"x\":451,\"w\":378},\"inRow\":true,\"inList\":true,\"inDialog\":true,\"clickable\":true,\"timeNoOverlap\":true,\"hitText\":\"BUTTON#\"},{\"text\":\"#4赤瞳·0300:52.000目标\",\"hasBtn\":true,\"rect\":{\"x\":773,\"y\":625.5,\"w\":50,\"h\":44},\"row\":{\"x\":451,\"w\":378},\"inRow\":true,\"inList\":true,\"inDialog\":true,\"clickable\":true,\"timeNoOverlap\":true,\"hitText\":\"BUTTON#\"},{\"text\":\"#5流星·_500:56.000目标\",\"hasBtn\":true,\"rect\":{\"x\":773,\"y\":688.5,\"w\":50,\"h\":44},\"row\":{\"x\":451,\"w\":378},\"inRow\":true,\"inList\":true,\"inDialog\":true,\"clickable\":true,\"timeNoOverlap\":true,\"hitText\":\"BUTTON#\"}],\"overflow\":{\"listScroll\":378,\"listClient\":378,\"dialogScroll\":418,\"dialogClient\":418}}",
+      "evidence": "browser"
+    },
+    {
+      "item": "PC1280x800-登录 连续选择不同目标：旧响应不覆盖新选择",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标 00:50.000 已准备好，点击分享。\",\"shareVisible\":true,\"creates\":[1,3]}",
+      "evidence": "browser"
+    },
+    {
+      "item": "PC1280x800-登录 拒绝源成绩的行：明确失败且不出现分享按钮",
+      "ok": true,
+      "detail": "{\"state\":\"目标暂不可用，请稍后重试或分享赛题。\",\"shareHidden\":true}",
+      "evidence": "browser"
+    },
+    {
+      "item": "PC1280x800-登录 分享/复制/手动复制回退，链接与文本无敏感参数",
+      "ok": true,
+      "detail": "{\"keys\":[\"share\",\"sharecode\",\"target\"],\"ref\":\"cf83e00ba6664340b87b048b23e5e99d\",\"shareTitle\":\"超限环线 · 榜单目标\",\"manualState\":\"自动分享不可用，可手动复制下方文本。\"}",
+      "evidence": "browser"
+    },
+    {
+      "item": "PC1280x800-登录 手动回退后恢复剪贴板分享：手动文本框收起",
+      "ok": true,
+      "detail": "{\"hidden\":true,\"value\":\"\",\"state\":\"榜单目标已复制。\"}",
+      "evidence": "browser"
+    },
+    {
+      "item": "PC1280x800-登录 切换目标后：旧手动文本框不残留",
+      "ok": true,
+      "detail": "{\"hidden\":true,\"value\":\"\",\"state\":\"榜单目标 00:45.000 已准备好，点击分享。\"}",
+      "evidence": "browser"
+    },
+    {
+      "item": "PC1280x800-登录 旧赛题分享链接（share=id.version）与旧分享按钮、开赛流程",
+      "ok": true,
+      "detail": "{\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"oldShareLen\":134,\"claimCalls\":1}",
+      "evidence": "browser"
+    },
+    {
+      "item": "PC1280x800-登录 有效目标链接：自动打开、冻结时间/对比/有效期、开始挑战",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标 00:50.000 · 你的已提交最佳已超越目标 · 有效期至 2026/12/25 00:24（北京时间）\",\"claim\":{\"p_challenge_id\":2,\"p_player_key\":\"FTUI_PLAYER_ME_00004\"}}",
+      "evidence": "browser"
+    },
+    {
+      "item": "PC1280x800-登录 过期目标链接：明确失效、不可开赛",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标已过期或暂不可用，未切换为其他赛题。\",\"startHidden\":true,\"targetShareHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"calls\":[\"current_challenge\",\"get_friend_target\",\"my_rank\",\"resolve_session\"]}",
+      "evidence": "browser"
+    },
+    {
+      "item": "PC1280x800-登录 非法格式目标参数：明确无效、不可开赛",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标链接无效，无法进入该目标。\",\"startHidden\":true,\"targetShareHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"calls\":[\"current_challenge\",\"my_rank\",\"resolve_session\"]}",
+      "evidence": "browser"
+    },
+    {
+      "item": "PC1280x800-登录 不存在目标引用：明确不可用、不可开赛",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标已过期或暂不可用，未切换为其他赛题。\",\"startHidden\":true,\"targetShareHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"calls\":[\"current_challenge\",\"get_friend_target\",\"resolve_session\",\"my_rank\"]}",
+      "evidence": "browser"
+    },
+    {
+      "item": "PC1280x800-登录 不匹配目标（其他赛题）：不切换赛题、不可开赛",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标已过期或暂不可用，未切换为其他赛题。\",\"startHidden\":true,\"targetShareHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"calls\":[\"current_challenge\",\"get_friend_target\",\"my_rank\",\"resolve_session\"]}",
+      "evidence": "browser"
+    },
+    {
+      "item": "PC1280x800-登录 源成绩断链目标：不可用、不可开赛",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标已过期或暂不可用，未切换为其他赛题。\",\"startHidden\":true,\"targetShareHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"calls\":[\"current_challenge\",\"get_friend_target\",\"my_rank\",\"resolve_session\"]}",
+      "evidence": "browser"
+    },
+    {
+      "item": "PC1280x800-登录 share 参数与目标不一致：不切换、不可开赛",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标已过期或暂不可用，未切换为其他赛题。\",\"startHidden\":true,\"targetShareHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"calls\":[\"current_challenge\",\"get_friend_target\",\"my_rank\",\"resolve_session\"]}",
+      "evidence": "browser"
+    },
+    {
+      "item": "PC1280x800-登录 离线（SDK 不可用）：目标不冒充可用、可关闭继续离线",
+      "ok": true,
+      "detail": "{\"meta\":\"云服务暂不可用，今日挑战未加载\",\"startHidden\":true,\"shareHidden\":true}",
+      "evidence": "browser"
+    },
+    {
+      "item": "PC1280x800-登录 云服务 RPC 失败：目标不可用、保留赛题与关闭入口",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标已过期或暂不可用，未切换为其他赛题。\",\"startHidden\":true,\"shareVis\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\"}",
+      "evidence": "browser"
+    }
+  ]
+}

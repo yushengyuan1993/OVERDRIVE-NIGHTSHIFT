@@ -1,0 +1,178 @@
+{
+  "at": "2026-12-24T20:45:01+08:00",
+  "mode": "read-only",
+  "applicationId": "wbapp_pq3cvTrWXlXG5n1SZoB8z1",
+  "database": "postgres-8ivzd4tg",
+  "pgVersion": "PostgreSQL 17.11 on x86_64-pc-linux-gnu",
+  "currentRole": "cloudbase_postgres_postgres_8ivzd4tg",
+  "roleAttributes": {
+    "isSuperuser": false,
+    "bypassRls": true,
+    "canLogin": true,
+    "canCreateDb": false,
+    "canCreateRole": false,
+    "canCreateInPublic": true,
+    "canUsePublic": true,
+    "canCreateInDb": true,
+    "canUsePlpgsql": true
+  },
+  "extensions": ["plpgsql"],
+  "databaseSizeBytes": 11982515,
+  "maxConnections": 2048,
+  "tableSizesBytes": {
+    "cloud_save": 335872,
+    "cloud_save_history": 286720,
+    "submissions": 245760,
+    "daily_best": 65536,
+    "entries": 65536,
+    "leaderboard": 49152,
+    "challenges": 49152
+  },
+  "tables": {
+    "challenges": {
+      "rlsEnabled": true,
+      "rlsForced": false,
+      "owner": "cloudbase_postgres_postgres_8ivzd4tg",
+      "acl": {"anon": "r", "authenticated": "arwdDxtm", "service_role": "arwdDxtm"},
+      "columns": ["id", "challenge_date", "version", "map_code", "climate", "difficulty", "start_at", "end_at", "created_at"],
+      "primaryKey": "id",
+      "unique": ["challenges_date_version_key (challenge_date, version)"],
+      "foreignKeys": [],
+      "policies": [{"name": "challenges_read_all", "cmd": "SELECT", "roles": ["anon", "authenticated"], "using": "true"}],
+      "matchesRepo001": "columns/keys/indexes/FK match; table comment absent in cloud; ACL wider than repo note"
+    },
+    "submissions": {
+      "rlsEnabled": true,
+      "rlsForced": false,
+      "owner": "cloudbase_postgres_postgres_8ivzd4tg",
+      "acl": {"anon": "r", "authenticated": "arwdDxtm", "service_role": "arwdDxtm"},
+      "columns": ["id", "challenge_id", "player_key", "submission_id", "time_ms", "map_code", "samples", "received_at", "status", "reject_reason"],
+      "primaryKey": "id",
+      "unique": ["submissions_id_key (submission_id)"],
+      "indexes": ["submissions_board (challenge_id, time_ms)"],
+      "foreignKeys": ["submissions_challenge_id_fkey -> challenges(id)"],
+      "policies": [],
+      "matchesRepo001": "columns/keys/indexes/FK match; repo says no GRANT to anon/authenticated, cloud has table grants but zero RLS policies (default deny)"
+    },
+    "daily_best": {
+      "rlsEnabled": true,
+      "rlsForced": false,
+      "owner": "cloudbase_postgres_postgres_8ivzd4tg",
+      "acl": {"anon": "r", "authenticated": "arwdDxtm", "service_role": "arwdDxtm"},
+      "columns": ["id", "challenge_id", "player_key", "time_ms", "source_submission_id", "updated_at"],
+      "primaryKey": "id",
+      "unique": ["daily_best_challenge_player_key (challenge_id, player_key)"],
+      "indexes": ["daily_best_board (challenge_id, time_ms, updated_at)"],
+      "foreignKeys": ["daily_best_challenge_id_fkey -> challenges(id)"],
+      "policies": [{"name": "daily_best_read_all", "cmd": "SELECT", "roles": ["anon", "authenticated"], "using": "true"}],
+      "sourceSubmissionConstraint": "nullable uuid, no FK, no unique constraint (logical reference guaranteed only by submit_result)",
+      "matchesRepo001": "columns/keys/indexes/FK match"
+    },
+    "entries": {
+      "rlsEnabled": true,
+      "rlsForced": false,
+      "owner": "cloudbase_postgres_postgres_8ivzd4tg",
+      "acl": {"anon": "r", "authenticated": "arwdDxtm", "service_role": "arwdDxtm"},
+      "columns": ["id", "challenge_id", "player_key", "token", "issued_at", "consumed_at"],
+      "primaryKey": "id",
+      "unique": ["entries_token_key (token)"],
+      "indexes": ["entries_player (challenge_id, player_key)"],
+      "foreignKeys": ["entries_challenge_id_fkey -> challenges(id)"],
+      "policies": [],
+      "matchesRepo001": "columns/keys/indexes/FK match; ACL wider than repo note, zero RLS policies (default deny)"
+    }
+  },
+  "rlsPolicyCount": 4,
+  "rlsPolicies": ["challenges_read_all", "daily_best_read_all", "leaderboard_insert", "leaderboard_read_all"],
+  "describeTableRlsFieldDiscrepancy": "db_describe_table returned RLSOn=false while db_list_tables and pg_class.relrowsecurity=true for all four tables",
+  "functions": {
+    "current_challenge": {
+      "signature": "()",
+      "returns": "json",
+      "securityDefiner": true,
+      "config": ["search_path=public"],
+      "executeAcl": ["anon=X", "authenticated=X", "service_role=X", "owner=X"],
+      "liveReadOnlyResult": {"climate": "clear", "difficulty": 1, "end_at": "2026-12-25T00:00:00+08:00", "id": 10, "map_code": "R1-000LFVP", "start_at": "2026-12-24T00:00:00+08:00", "version": 1}
+    },
+    "submit_result": {
+      "signature": "(p_submission_id uuid, p_token text, p_challenge_id bigint, p_player_key text, p_time_ms integer, p_map_code text, p_samples jsonb)",
+      "returns": "json {status, rank}",
+      "securityDefiner": true,
+      "config": ["search_path=public"],
+      "executeAcl": ["anon=X", "authenticated=X", "service_role=X", "owner=X"],
+      "srcChars": 6199,
+      "normalizedSrcChars": 5411,
+      "normalizedSrcMd5": "18c0be64df7b4cdf763dae3cdd84bbb7",
+      "repoDeployNormalizedSrcChars": 5601,
+      "repoDeployNormalizedSrcMd5": "2473789825b36ced406b68d3abd440fc",
+      "markerDiffNote": "deployed body has FOR UPDATE, lock-recheck, ON CONFLICT (submission_id) DO NOTHING, RULE_VERSION_MISMATCH, SUBMISSION_ID_CONFLICT, 600 seconds, LEAST(daily_best.time_ms, EXCLUDED.time_ms), source_submission_id; not byte-identical to repo deploy SQL (cause unverified)",
+      "called": false
+    },
+    "my_rank": {
+      "signature": "(p_challenge_id bigint, p_player_key text)",
+      "returns": "json {rank, total, best_ms}",
+      "securityDefiner": true,
+      "config": ["search_path=public"],
+      "executeAcl": ["anon=X", "authenticated=X", "service_role=X", "owner=X"],
+      "liveReadOnlyProbe": {"best_ms": null, "rank": null, "total": 0}
+    },
+    "claim_entry": {
+      "signature": "(p_challenge_id bigint, p_player_key text)",
+      "returns": "json {token, issued_at, expires_at}",
+      "securityDefiner": true,
+      "config": ["search_path=public"],
+      "executeAcl": ["anon=X", "authenticated=X", "service_role=X", "owner=X"],
+      "called": false
+    }
+  },
+  "linkIntegrityAggregates": {
+    "challengeRows": 21,
+    "submissionsRows": 14,
+    "acceptedRows": 14,
+    "rejectedRows": 0,
+    "dailyBestRows": 8,
+    "dailyBestNullSource": 0,
+    "dailyBestMissingSubmission": 0,
+    "dailyBestSourceNotAccepted": 0,
+    "dailyBestSourceFieldMismatch": 0,
+    "duplicateSourceLinks": 0,
+    "dailyBestChallenges": 4,
+    "submissionChallenges": 4,
+    "note": "Aggregate counts only; no real player rows, tokens or trajectories exported. Small sample, not a guarantee for future real data."
+  },
+  "identityBinding": {
+    "gameAccountColumns": ["uid", "account_no", "username", "access_salt", "access_hash", "recovery_salt", "recovery_hash", "recovery_version", "created_at", "updated_at"],
+    "gameSessionColumns": ["token_hash", "uid", "issued_at", "expires_at", "revoked_at"],
+    "playerKeyToAccountMappingExists": false,
+    "implication": "Server cannot prove share creator owns a game account or guest score; UI must label as shared leaderboard target, not verified account achievement."
+  },
+  "capacityRetentionMaintenance": {
+    "platformQuota": "UNVERIFIED",
+    "rateLimit": "NOT_IMPLEMENTED (design: 5 submits / 10 claims per guest per minute)",
+    "retentionDays": "90 (design value only, not enforced)",
+    "autoCleanup": "NONE (only plpgsql extension, no pg_cron or worker)",
+    "officialBackupOrPitr": "UNVERIFIED (CSV export is not a consistent full backup)",
+    "knownManualMaintenance": ["db_exec_sql mode=read", "db_exec_sql mode=write with precise WHERE", "db_exec_sql mode=migrate", "console per-table CSV export / data delete"]
+  },
+  "blockers": [
+    "No hard technical blocker for tables/unique constraints/RLS/SECURITY DEFINER RPC on current role and SDK.",
+    "Identity attribution to game account is impossible with current schema; UI labeling constraint is mandatory.",
+    "daily_best.source_submission_id is nullable with no FK; create path must verify submissions.status='accepted' directly.",
+    "entries/submissions table ACL wider than repo 001 (mitigated by zero RLS policies); new sensitive tables must be server-only.",
+    "Capacity, retention enforcement, official backup/PITR unverified; no automatic cleanup."
+  ],
+  "minimalInterfaceRecommendation": {
+    "table": "friend_targets (target_ref TEXT PK, source_submission_id UUID NOT NULL UNIQUE, challenge_id BIGINT FK, version INT, map_code TEXT, climate TEXT, time_ms INT, expires_at TIMESTAMPTZ, created_at TIMESTAMPTZ; RLS enabled, server-only)",
+    "rpcs": [
+      "create_friend_target(p_source_submission_id UUID) RETURNS JSON: verify submissions.status='accepted' + challenges.version=1 + now()<=end_at; freeze fields; INSERT ON CONFLICT (source_submission_id) DO NOTHING then SELECT; return whitelist fields only.",
+      "get_friend_target(p_target_ref TEXT) RETURNS JSON: verify expires_at/version/end_at/source accepted; return whitelist or uniform TARGET_UNAVAILABLE; no entry/submit authorization."
+    ],
+    "permissions": "REVOKE EXECUTE FROM PUBLIC; GRANT EXECUTE TO authenticated, anon; SET search_path=public; no direct client access to base table."
+  },
+  "notExecuted": [
+    "No cloud object creation/modification/deletion",
+    "No write RPC invocation",
+    "No real player data export",
+    "No long browser regression, build, commit, push or deploy"
+  ]
+}

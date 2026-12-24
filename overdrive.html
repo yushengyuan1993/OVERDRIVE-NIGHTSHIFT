@@ -734,6 +734,11 @@ dialog:not(.award){max-width:calc(100cqw - 2 * max(6px,var(--left),var(--right))
 #dailyList .row:first-child span:first-child{color:#ffda87}
 #dailyList .row.me{color:var(--lime);background:#d3ff3712}
 #dailyList .t{font:700 14px Arial}
+#dailyList .row{grid-template-columns:38px minmax(0,1fr) 72px 50px;align-items:center}
+#dailyList .row span:nth-child(2){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dailyList .row button{margin:0;min-height:44px;padding:0 3px;font-size:12px;letter-spacing:0}
+#dailyTargetState{margin:0;color:#a6e8e2;font-size:13px;line-height:1.5}
+#dailyTargetState:empty{display:none}
 #dailyList .dailyNote{padding:18px 0;text-align:center;border-top:1px solid #b2d4ff30}
 @container (max-height:540px) and (min-width:540px){
  #daily[open]{width:min(740px,95cqw);padding:10px 16px;grid-template-columns:40% 1fr;grid-template-rows:44px minmax(0,1fr);gap:6px 20px;height:min(93cqh,390px)}
@@ -1017,6 +1022,8 @@ dialog:not(.award){max-width:calc(100cqw - 2 * max(6px,var(--left),var(--right))
       <button class="primary" id="dailyStart" hidden>开始挑战<svg viewBox="0 0 24 24"><path d="m5 5 7 7-7 7m7-14 7 7-7 7"/></svg></button>
       <button class="secondary" id="dailyShare" hidden>分享挑战<svg viewBox="0 0 24 24"><path d="M12 3v12m0-12-4 4m4-4 4 4M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>
       <div id="dailyShareState" role="status"></div>
+      <p id="dailyTargetState" role="status"></p>
+      <button class="secondary" id="dailyTargetShare" hidden>分享榜单目标</button>
       <textarea id="dailyShareText" readonly hidden aria-label="分享文本，可手动复制"></textarea>
       <button class="secondary" id="dailyRetry" hidden>重试提交（0）</button>
       <p id="dailyNote" role="status"></p>
@@ -6319,12 +6326,12 @@ function sharedChallengeFromUrl(){
 // 生成分享链接：使用当前应用 HTTPS 地址，保留 sharecode，仅追加公开挑战标识。
 function shareUrlFor(ch){
   try{
-    const u=new URL(location.href);
-    u.hash='';
-    // 清除既有 OAuth/平台回调参数，避免把临时凭证带入分享链接。
-    for(const k of ['code','state','provider','challenge','oauth','token'])u.searchParams.delete(k);
+    const current=new URL(location.href),u=new URL(current.origin+current.pathname);
+    // 仅保留平台公开分享码；所有回调、身份与未知参数均不传播。
+    const sharecode=current.searchParams.get('sharecode');
+    if(sharecode!==null)u.searchParams.set('sharecode',sharecode);
     u.searchParams.set(SHARE_PARAM,ch.id+'.'+ch.version);
-    if(ch.sharecode==null&&u.searchParams.has('sharecode'))ch.sharecode=u.searchParams.get('sharecode');
+    if(ch.sharecode==null&&sharecode!==null)ch.sharecode=sharecode;
     return u.toString();
   }catch(e){return null}
 }
@@ -6335,6 +6342,39 @@ function shareTextFor(ch,url,bestMs){
   if(Number.isFinite(bestMs)&&bestMs>0)body.push('我的最好圈 '+fmt(bestMs)+'（仅展示，不代表排名）');
   body.push('打开挑战：'+url);
   return [head,...body].join('\n');
+}
+// 目标引用只是公开读取标识；成绩和规则始终以服务端返回为准。
+function rawTargetParam(){try{return new URLSearchParams(location.search).get('target')}catch(e){return null}}
+function friendTargetFromUrl(){
+ try{const q=new URLSearchParams(location.search),a=q.getAll('target');return a.length===1&&/^[0-9a-f]{32}$/.test(a[0])?a[0]:null}catch(e){return null}
+}
+function friendTargetUrl(ch,ref){
+ if(!/^[0-9a-f]{32}$/.test(ref))return null;
+ const base=shareUrlFor(ch);if(!base)return null;
+ const u=new URL(base);u.searchParams.set('target',ref);return u.toString();
+}
+function friendTargetSummary(target,best){
+ let text='榜单目标 '+fmt(target.time_ms);
+ if(Number.isFinite(best)&&best>0)text+=best<target.time_ms?' · 你的已提交最佳已超越目标':best===target.time_ms?' · 你的已提交最佳与目标持平':' · 你的已提交最佳尚未超越目标';
+ if(Number.isFinite(Date.parse(target.expires_at))){
+  try{text+=' · 有效期至 '+new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(target.expires_at))+'（北京时间）'}
+  catch(e){text+=' · 有效期至 '+target.expires_at}
+ }
+ return text;
+}
+function validFriendTarget(data,ref,current){
+ return !!data&&data.valid===true&&data.ref===ref&&Number.isSafeInteger(data.time_ms)&&data.time_ms>0&&
+   typeof data.expires_at==='string'&&Number.isFinite(Date.parse(data.expires_at))&&
+   data.challenge_id===current.id&&data.version===current.version&&data.map_code===(current.map_code||current.mapCode)&&data.climate===current.climate;
+}
+async function loadFriendTarget(ref){
+ const current=today,{data,error}=await cloud.database.rpc('get_friend_target',{p_target_ref:ref});
+ if(error)throw error;if(!current||!validFriendTarget(data,ref,current))throw new Error('TARGET_UNAVAILABLE');return data;
+}
+async function createFriendTarget(bestId){
+ const current=today;if(!current||!Number.isSafeInteger(bestId)||bestId<=0)throw new Error('TARGET_UNAVAILABLE');
+ const {data,error}=await cloud.database.rpc('create_friend_target',{p_best_id:bestId,p_challenge_id:current.id});
+ if(error)throw error;if(!data||!/^[0-9a-f]{32}$/.test(data.ref)||!validFriendTarget(data,data.ref,current))throw new Error('TARGET_UNAVAILABLE');return data;
 }
 let cachedKey=null,keyVolatile=false;
 function playerKey(){
@@ -6467,7 +6507,7 @@ $('dailyClose').onclick=()=>$('daily').close();
 // 只触发一次；面板已开或不在首页时不打扰。forceCloudFail 用于云加载失败/超时时给出明确的"无法确认"。
 function autoOpenShared(cloudFail){
   if(shareAutoShown)return;
-  if(rawShareParam()===null)return;
+  if(rawShareParam()===null&&rawTargetParam()===null)return;
   shareAutoShown=true;
   if($('daily').open||$('home').hidden)return;
   openDaily({auto:true,cloudFail:!!cloudFail});
@@ -6505,13 +6545,13 @@ async function loadToday(){
   return data[0];
 }
 async function loadBoard(today){
-  const {data,error}=await cloud.database.from('daily_best').select('player_key,time_ms,updated_at').eq('challenge_id',today.id).order('time_ms',{ascending:true}).order('updated_at',{ascending:true}).limit(10);
+  const {data,error}=await cloud.database.from('daily_best').select('id,player_key,time_ms,updated_at').eq('challenge_id',today.id).order('time_ms',{ascending:true}).order('updated_at',{ascending:true}).limit(10);
   if(error)throw error;
   const me=await cloud.database.rpc('my_rank',{p_challenge_id:today.id,p_player_key:playerKey()});
   return {list:data||[],mine:me.data};
 }
 // 好友通过分享链接进入时，记录 URL 中的挑战标识与本次会话取得的个人最好圈。
-let incomingShare=null,myBestMs=null;
+let incomingShare=null,myBestMs=null,activeFriendTarget=null,preparedFriendTarget=null,friendRequest=0;
 function setShareState(kind,msg){
   const el=$('dailyShareState');el.className=kind||'';
   el.textContent=msg||'';
@@ -6531,13 +6571,28 @@ function renderBoard(board){
   const key=playerKey(),list=$('dailyList');list.replaceChildren();
   const mine=board.mine;
   myBestMs=mine&&Number.isFinite(mine.best_ms)?mine.best_ms:null;
+  if(activeFriendTarget)$('dailyTargetState').textContent=friendTargetSummary(activeFriendTarget,myBestMs);
   if(!board.list.length){const p=document.createElement('div');p.className='dailyNote';p.textContent='今天还没有成绩，抢占榜首。';list.append(p)}
   board.list.forEach((r,i)=>{
     const row=document.createElement('div');row.className='row'+(r.player_key===key?' me':'');
     const rk=document.createElement('span');rk.textContent='#'+(i+1);
     const nm=document.createElement('span');nm.textContent=alias(r.player_key)+(r.player_key===key?'（你）':'');
     const tm=document.createElement('span');tm.className='t';tm.textContent=fmt(r.time_ms);
-    row.append(rk,nm,tm);list.append(row);
+    row.append(rk,nm,tm);
+    if(Number.isSafeInteger(r.id)&&r.id>0){
+      const button=document.createElement('button');button.type='button';button.textContent='目标';button.setAttribute('aria-label','分享第 '+(i+1)+' 名榜单目标');
+      button.onclick=async()=>{
+        const session=visit,current=today,request=++friendRequest;preparedFriendTarget=null;$('dailyTargetShare').hidden=true;$('dailyShareText').hidden=true;$('dailyShareText').value='';button.disabled=true;$('dailyTargetState').textContent='正在生成榜单目标…';
+        try{
+          const target=await createFriendTarget(r.id);if(session!==visit||request!==friendRequest||current!==today||!$('daily').open)return;
+          const url=friendTargetUrl(current,target.ref);if(!url)throw new Error('TARGET_UNAVAILABLE');
+          preparedFriendTarget={url,text:'超限环线 · 榜单目标 '+fmt(target.time_ms)+'\n打开挑战：'+url};
+          $('dailyTargetState').textContent='榜单目标 '+fmt(target.time_ms)+' 已准备好，点击分享。';$('dailyTargetShare').hidden=false;
+        }catch(e){if(session===visit&&request===friendRequest&&$('daily').open){preparedFriendTarget=null;$('dailyTargetShare').hidden=true;$('dailyTargetState').textContent='目标暂不可用，请稍后重试或分享赛题。'}}
+        finally{button.disabled=false}
+      };row.append(button);
+    }
+    list.append(row);
   });
   if(board.mine&&board.mine.rank!=null){
     const m=$('dailyMine');m.hidden=false;
@@ -6560,7 +6615,9 @@ async function openDaily(opts){
   if(!auto&&(!ready||$('home').hidden||$('daily').open))return;
   if(auto&&($('home').hidden||$('daily').open))return;
   const session=++visit;
-  today=null;myBestMs=null;incomingShare=sharedChallengeFromUrl();
+  today=null;myBestMs=null;incomingShare=sharedChallengeFromUrl();activeFriendTarget=null;preparedFriendTarget=null;
+  const requestedTarget=rawTargetParam()!==null,targetRef=friendTargetFromUrl();
+  $('dailyTargetShare').hidden=true;$('dailyTargetState').textContent='';
   // 链接带 share 参数但格式非法：不把它当成有效分享，也不拿当天赛题冒充原赛题。
   const badParam=auto&&rawShareParam()!==null&&!incomingShare;
   $('daily').showModal();
@@ -6587,9 +6644,17 @@ async function openDaily(opts){
     window.OD.previewChallenge(data.map_code||data.mapCode,data.climate);
     today=data;
     if(keyVolatile)$('dailyMeta').textContent+='（本机存储不可用，刷新后身份可能变更）';
-    $('dailyStart').hidden=false;
+    $('dailyStart').hidden=requestedTarget;
     $('dailyShare').hidden=false;
-    checkIncomingShare(data);
+    if(requestedTarget){
+      if(!targetRef||badParam){$('dailyTargetState').textContent='榜单目标链接无效，无法进入该目标。'}
+      else try{
+        const target=await loadFriendTarget(targetRef);
+        if(session!==visit||!$('daily').open||today!==data)return;
+        if(incomingShare&&(incomingShare.id!==data.id||incomingShare.version!==data.version))throw new Error('TARGET_UNAVAILABLE');
+        activeFriendTarget=target;$('dailyTargetState').textContent=friendTargetSummary(target,null);$('dailyStart').hidden=false;
+      }catch(e){if(session!==visit||!$('daily').open)return;$('dailyTargetState').textContent='榜单目标已过期或暂不可用，未切换为其他赛题。'}
+    }else checkIncomingShare(data);
     $('dailyList').textContent='正在读取排行榜…';
     refresh();
   }catch(e){
@@ -6657,6 +6722,19 @@ $('dailyShare').onclick=async()=>{
     setShareState('isShare','分享文本已复制，可发送给朋友。');
   }catch(e){
     manual('自动复制不可用。');
+  }
+};
+$('dailyTargetShare').onclick=async()=>{
+  const prepared=preparedFriendTarget,session=visit;if(!prepared)return;
+  if(navigator.share){
+    try{await navigator.share({title:'超限环线 · 榜单目标',text:prepared.text});if(session===visit){$('dailyShareText').hidden=true;$('dailyShareText').value='';setShareState('isShare','已分享榜单目标。')}return}
+    catch(e){if(e&&e.name==='AbortError')return}
+  }
+  try{
+    if(!navigator.clipboard||!navigator.clipboard.writeText)throw new Error('no clipboard');
+    await navigator.clipboard.writeText(prepared.text);if(session===visit){$('dailyShareText').hidden=true;$('dailyShareText').value='';setShareState('isShare','榜单目标已复制。')}
+  }catch(e){
+    if(session===visit&&$('daily').open){const ta=$('dailyShareText');ta.value=prepared.text;ta.hidden=false;ta.focus();ta.select();setShareState('isError','自动分享不可用，可手动复制下方文本。')}
   }
 };
 // SDK 动态加载：不阻塞游戏脚本；超时或失败仅隐藏云端入口，离线核心照常运行。

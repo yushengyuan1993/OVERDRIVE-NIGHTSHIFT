@@ -1,0 +1,165 @@
+{
+  "meta": {
+    "at": "2026-12-24T13:11:29.641Z",
+    "elapsedMs": 1924,
+    "environment": "isolated local embedded PostgreSQL 18.4 @127.0.0.1:55435 data=/tmp/od-friend-pg-20261224",
+    "cloudTouched": false
+  },
+  "summary": {
+    "total": 25,
+    "passed": 25,
+    "failed": 0
+  },
+  "results": [
+    {
+      "item": "基线 001/003/002 在隔离库逐条执行成功",
+      "ok": true,
+      "detail": "3 files applied",
+      "evidence": "isolated PostgreSQL"
+    },
+    {
+      "item": "迁移前旧表快照已记录",
+      "ok": true,
+      "detail": "{\"challenges\":{\"count\":1,\"hash\":\"cbd448d0bbc4c33934ba89f77ee377004a0d74d2d14541953d769d90bd9d5c19\"},\"submissions\":{\"count\":1,\"hash\":\"c06c9304f2c4d6d22332f8441d0f8a0eee21c9d6f86007858e31fb15466d4191\"},\"daily_best\":{\"count\":1,\"hash\":\"5e53b2fb49d03edf5a5b18dc36f2538db8b284ec95ee2043b63d302c0d69e29d\"}}",
+      "evidence": "isolated PostgreSQL"
+    },
+    {
+      "item": "009_friend_targets.sql 逐条执行（3 条）",
+      "ok": true,
+      "detail": "{\"statements\":3}",
+      "evidence": "isolated PostgreSQL"
+    },
+    {
+      "item": "新表存在且启用 RLS、无策略、无 anon/authenticated/PUBLIC 授权",
+      "ok": true,
+      "detail": "{\"relrowsecurity\":true,\"relforcerowsecurity\":false,\"owner\":\"postgres\",\"acl\":\"postgres=arwdDxtm/postgres\",\"policies\":0}",
+      "evidence": "isolated PostgreSQL"
+    },
+    {
+      "item": "新表列与约束符合设计",
+      "ok": true,
+      "detail": "[{\"column_name\":\"target_ref\",\"data_type\":\"text\",\"is_nullable\":\"NO\"},{\"column_name\":\"source_submission_id\",\"data_type\":\"uuid\",\"is_nullable\":\"NO\"},{\"column_name\":\"challenge_id\",\"data_type\":\"bigint\",\"is_nullable\":\"NO\"},{\"column_name\":\"version\",\"data_type\":\"integer\",\"is_nullable\":\"NO\"},{\"column_name\":\"map_code\",\"data_type\":\"text\",\"is_nullable\":\"NO\"},{\"column_name\":\"climate\",\"data_type\":\"text\",\"is_nullable\":\"NO\"},{\"column_name\":\"time_ms\",\"data_type\":\"integer\",\"is_nullable\":\"NO\"},{\"column_name\":\"expires_at\",\"data_type\":\"timestamp with time zone\",\"is_nullable\":\"NO\"},{\"column_name\":\"created_at\",\"data_type\":\"timestamp with time zone\",\"is_nullable\":\"NO\"}]",
+      "evidence": "isolated PostgreSQL"
+    },
+    {
+      "item": "新表含主键、source_submission_id 唯一、challenge_id 外键、target_ref 格式与 time_ms 正数检查",
+      "ok": true,
+      "detail": "[{\"conname\":\"friend_targets_challenge_id_fkey\",\"def\":\"FOREIGN KEY (challenge_id) REFERENCES challenges(id)\"},{\"conname\":\"friend_targets_challenge_id_not_null\",\"def\":\"NOT NULL challenge_id\"},{\"conname\":\"friend_targets_climate_not_null\",\"def\":\"NOT NULL climate\"},{\"conname\":\"friend_targets_created_at_not_null\",\"def\":\"NOT NULL created_at\"},{\"conname\":\"friend_targets_expires_at_not_null\",\"def\":\"NOT NULL expires_at\"},{\"conname\":\"friend_targets_map_code_not_null\",\"def\":\"NOT NULL map_code\"},{\"conname\":\"friend_targets_pkey\",\"def\":\"PRIMARY KEY (target_ref)\"},{\"conname\":\"friend_targets_source_submission_id_key\",\"def\":\"UNIQUE (source_submission_id)\"},{\"conname\":\"friend_targets_source_submission_id_not_null\",\"def\":\"NOT NULL source_submission_id\"},{\"conname\":\"friend_targets_target_ref_check\",\"def\":\"CHECK ((target_ref ~ '^[0-9a-f]{32}$'::text))\"},{\"conname\":\"friend_targets_target_ref_not_null\",\"def\":\"NOT NULL target_ref\"},{\"conname\":\"friend_targets_time_ms_check\",\"def\":\"CHECK ((time_ms > 0))\"},{\"conname\":\"friend_targets_time_ms_not_null\",\"def\":\"NOT NULL time_ms\"},{\"conname\":\"friend_targets_version_not_null\",\"def\":\"NOT NULL version\"}]",
+      "evidence": "isolated PostgreSQL"
+    },
+    {
+      "item": "两个 RPC 为 SECURITY DEFINER、固定 search_path、仅 anon/authenticated 可执行",
+      "ok": true,
+      "detail": "[{\"proname\":\"create_friend_target\",\"prosecdef\":true,\"proconfig\":[\"search_path=pg_catalog, public\"],\"owner\":\"postgres\",\"args\":\"p_best_id bigint, p_challenge_id bigint\",\"result\":\"json\",\"acl\":\"postgres=X/postgres | anon=X/postgres | authenticated=X/postgres\",\"anon_exec\":true,\"auth_exec\":true},{\"proname\":\"get_friend_target\",\"prosecdef\":true,\"proconfig\":[\"search_path=pg_catalog, public\"],\"owner\":\"postgres\",\"args\":\"p_target_ref text\",\"result\":\"json\",\"acl\":\"postgres=X/postgres | anon=X/postgres | authenticated=X/postgres\",\"anon_exec\":true,\"auth_exec\":true}]",
+      "evidence": "isolated PostgreSQL"
+    },
+    {
+      "item": "009 迁移不修改旧表/旧数据",
+      "ok": true,
+      "detail": "{\"before009\":{\"challenges\":{\"count\":1,\"hash\":\"cbd448d0bbc4c33934ba89f77ee377004a0d74d2d14541953d769d90bd9d5c19\"},\"submissions\":{\"count\":1,\"hash\":\"c06c9304f2c4d6d22332f8441d0f8a0eee21c9d6f86007858e31fb15466d4191\"},\"daily_best\":{\"count\":1,\"hash\":\"5e53b2fb49d03edf5a5b18dc36f2538db8b284ec95ee2043b63d302c0d69e29d\"}},\"after009\":{\"challenges\":{\"count\":1,\"hash\":\"cbd448d0bbc4c33934ba89f77ee377004a0d74d2d14541953d769d90bd9d5c19\"},\"submissions\":{\"count\":1,\"hash\":\"c06c9304f2c4d6d22332f8441d0f8a0eee21c9d6f86007858e31fb15466d4191\"},\"daily_best\":{\"count\":1,\"hash\":\"5e53b2fb49d03edf5a5b18dc36f2538db8b284ec95ee2043b63d302c0d69e29d\"}}}",
+      "evidence": "isolated PostgreSQL"
+    },
+    {
+      "item": "tests/friend-target-db.sql 单语句执行通过",
+      "ok": true,
+      "detail": "passed",
+      "evidence": "isolated PostgreSQL"
+    },
+    {
+      "item": "tests/friend-target-db.sql 合成数据全部回滚",
+      "ok": true,
+      "detail": "{\"afterSqlTest\":{\"challenges\":{\"count\":1,\"hash\":\"cbd448d0bbc4c33934ba89f77ee377004a0d74d2d14541953d769d90bd9d5c19\"},\"submissions\":{\"count\":1,\"hash\":\"c06c9304f2c4d6d22332f8441d0f8a0eee21c9d6f86007858e31fb15466d4191\"},\"daily_best\":{\"count\":1,\"hash\":\"5e53b2fb49d03edf5a5b18dc36f2538db8b284ec95ee2043b63d302c0d69e29d\"}}}",
+      "evidence": "isolated PostgreSQL"
+    },
+    {
+      "item": "正常创建 + 返回字段白名单（无游客 key/提交 ID/令牌/轨迹）",
+      "ok": true,
+      "detail": "{\"valid\":true,\"ref\":\"cd6f6a9cfb48438d9f525dff188e85ed\",\"challenge_id\":3,\"version\":1,\"map_code\":\"R1-FT00002\",\"climate\":\"clear\",\"time_ms\":50000,\"expires_at\":\"2026-12-24T22:11:29.388247+08:00\"}",
+      "evidence": "isolated PostgreSQL"
+    },
+    {
+      "item": "同来源重试返回相同 ref 且仅一行",
+      "ok": true,
+      "detail": "{\"ref1\":\"cd6f6a9cfb48438d9f525dff188e85ed\",\"ref2\":\"cd6f6a9cfb48438d9f525dff188e85ed\",\"cnt\":1}",
+      "evidence": "isolated PostgreSQL"
+    },
+    {
+      "item": "并发创建同一来源：8 连接全部成功、同一 ref、仅 1 行",
+      "ok": true,
+      "detail": "{\"concErr\":null,\"refs\":[\"e8d6c14831c54a00aada97ba54883987\",\"e8d6c14831c54a00aada97ba54883987\",\"e8d6c14831c54a00aada97ba54883987\",\"e8d6c14831c54a00aada97ba54883987\",\"e8d6c14831c54a00aada97ba54883987\",\"e8d6c14831c54a00aada97ba54883987\",\"e8d6c14831c54a00aada97ba54883987\",\"e8d6c14831c54a00aada97ba54883987\"],\"crows\":1}",
+      "evidence": "isolated PostgreSQL"
+    },
+    {
+      "item": "并发不同来源生成不同 ref",
+      "ok": true,
+      "detail": "[{\"valid\":true,\"ref\":\"105c63f5928e411c9e616fd75a43f63a\",\"challenge_id\":5,\"version\":1,\"map_code\":\"R1-FT00004\",\"climate\":\"clear\",\"time_ms\":46000,\"expires_at\":\"2026-12-24T22:11:29.43089+08:00\"},{\"valid\":true,\"ref\":\"ac0d5cfdc24e4367b2c4e1c2fc58aa28\",\"challenge_id\":5,\"version\":1,\"map_code\":\"R1-FT00004\",\"climate\":\"clear\",\"time_ms\":47000,\"expires_at\":\"2026-12-24T22:11:29.43089+08:00\"}]",
+      "evidence": "isolated PostgreSQL"
+    },
+    {
+      "item": "get_friend_target 有效返回冻结字段",
+      "ok": true,
+      "detail": "{\"valid\":true,\"ref\":\"cd6f6a9cfb48438d9f525dff188e85ed\",\"challenge_id\":3,\"version\":1,\"map_code\":\"R1-FT00002\",\"climate\":\"clear\",\"time_ms\":50000,\"expires_at\":\"2026-12-24T22:11:29.388247+08:00\"}",
+      "evidence": "isolated PostgreSQL"
+    },
+    {
+      "item": "刷新个人最佳不改变已发目标；同一榜单行新来源生成新目标",
+      "ok": true,
+      "detail": "{\"oldRef\":\"cd6f6a9cfb48438d9f525dff188e85ed\",\"oldFrozen\":50000,\"newRef\":\"082966c7d3b24c26ba4e3ea36687f206\",\"newTime\":42000}",
+      "evidence": "isolated PostgreSQL"
+    },
+    {
+      "item": "被拒绝/源提交缺失/空关联/时间不匹配/错误挑战均返回 TARGET_UNAVAILABLE",
+      "ok": true,
+      "detail": "{\"checks\":{\"rejected\":{\"valid\":false,\"reason\":\"TARGET_UNAVAILABLE\"},\"missingSource\":{\"valid\":false,\"reason\":\"TARGET_UNAVAILABLE\"},\"nullSource\":{\"valid\":false,\"reason\":\"TARGET_UNAVAILABLE\"},\"timeMismatch\":{\"valid\":false,\"reason\":\"TARGET_UNAVAILABLE\"}},\"wrongChallenge\":{\"valid\":false,\"reason\":\"TARGET_UNAVAILABLE\"}}",
+      "evidence": "isolated PostgreSQL"
+    },
+    {
+      "item": "版本≠1、未开始、已结束挑战均不能创建",
+      "ok": true,
+      "detail": "{\"vCreate\":{\"valid\":false,\"reason\":\"TARGET_UNAVAILABLE\"},\"fCreate\":{\"valid\":false,\"reason\":\"TARGET_UNAVAILABLE\"},\"eCreate\":{\"valid\":false,\"reason\":\"TARGET_UNAVAILABLE\"}}",
+      "evidence": "isolated PostgreSQL"
+    },
+    {
+      "item": "get: 非法格式/空/不存在/过期均 TARGET_UNAVAILABLE",
+      "ok": true,
+      "detail": "{\"invalids\":{\"nonHex\":{\"valid\":false,\"reason\":\"TARGET_UNAVAILABLE\"},\"short\":{\"valid\":false,\"reason\":\"TARGET_UNAVAILABLE\"},\"null\":{\"valid\":false,\"reason\":\"TARGET_UNAVAILABLE\"},\"unknown\":{\"valid\":false,\"reason\":\"TARGET_UNAVAILABLE\"}},\"gExpired\":{\"valid\":false,\"reason\":\"TARGET_UNAVAILABLE\"}}",
+      "evidence": "isolated PostgreSQL"
+    },
+    {
+      "item": "get 重验源提交 accepted 与挑战窗口：变更后失效，恢复后有效",
+      "ok": true,
+      "detail": "{\"gBefore\":true,\"gRej\":{\"valid\":false,\"reason\":\"TARGET_UNAVAILABLE\"},\"gEnded\":{\"valid\":false,\"reason\":\"TARGET_UNAVAILABLE\"},\"gRestored\":true,\"gWrong\":{\"valid\":false,\"reason\":\"TARGET_UNAVAILABLE\"}}",
+      "evidence": "isolated PostgreSQL"
+    },
+    {
+      "item": "anon 直接 SELECT/INSERT/UPDATE/DELETE 新表全部拒绝（42501），RPC 可执行",
+      "ok": true,
+      "detail": "{\"select\":\"42501\",\"insert\":\"42501\",\"update\":\"42501\",\"delete\":\"42501\",\"rpcGet\":true,\"rpcCreate\":true}",
+      "evidence": "isolated PostgreSQL"
+    },
+    {
+      "item": "authenticated 直接 SELECT/INSERT/UPDATE/DELETE 新表全部拒绝（42501），RPC 可执行",
+      "ok": true,
+      "detail": "{\"select\":\"42501\",\"insert\":\"42501\",\"update\":\"42501\",\"delete\":\"42501\",\"rpcGet\":true,\"rpcCreate\":true}",
+      "evidence": "isolated PostgreSQL"
+    },
+    {
+      "item": "回滚逐条成功：新表/两 RPC 删除，旧表数据逐字节不变，旧目标不可再读",
+      "ok": true,
+      "detail": "{\"rbErr\":null,\"gone\":{\"t\":null,\"f\":0},\"getAfterRollback\":\"42883\",\"targetsBefore\":8,\"oldUnchanged\":true}",
+      "evidence": "isolated PostgreSQL"
+    },
+    {
+      "item": "回滚后可重新应用 009 并再次通过 friend-target-db.sql",
+      "ok": true,
+      "detail": "{\"reapplyErr\":null,\"sqlTest2Err\":null}",
+      "evidence": "isolated PostgreSQL"
+    },
+    {
+      "item": "009 不修改旧表 ACL/RLS（与迁移前基线一致）",
+      "ok": true,
+      "detail": "{\"oldAcl\":[{\"relname\":\"challenges\",\"acl\":\"postgres=arwdDxtm/postgres | authenticated=r/postgres | anon=r/postgres\",\"relrowsecurity\":true},{\"relname\":\"daily_best\",\"acl\":\"postgres=arwdDxtm/postgres | authenticated=r/postgres | anon=r/postgres\",\"relrowsecurity\":true},{\"relname\":\"entries\",\"acl\":null,\"relrowsecurity\":true},{\"relname\":\"submissions\",\"acl\":null,\"relrowsecurity\":true}],\"oldAclBase\":[{\"relname\":\"challenges\",\"acl\":\"postgres=arwdDxtm/postgres | authenticated=r/postgres | anon=r/postgres\",\"relrowsecurity\":true},{\"relname\":\"daily_best\",\"acl\":\"postgres=arwdDxtm/postgres | authenticated=r/postgres | anon=r/postgres\",\"relrowsecurity\":true},{\"relname\":\"entries\",\"acl\":null,\"relrowsecurity\":true},{\"relname\":\"submissions\",\"acl\":null,\"relrowsecurity\":true}]}",
+      "evidence": "isolated PostgreSQL"
+    }
+  ]
+}

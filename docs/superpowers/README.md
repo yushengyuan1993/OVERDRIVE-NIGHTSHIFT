@@ -8,6 +8,10 @@
 
 | 日期 | 讨论纪要 | 关键决定 |
 | --- | --- | --- |
+| 2026-12-24 | [好友目标首期 · 隔离库与浏览器验证](discussions/2026-12-24-friend-target-verification.md) | 仅在本机回环隔离 PostgreSQL 18.4 + 桌面 Chrome 模拟环境（隔离 SDK 桥接真实 RPC）验证：DB 25/25（009 逐条执行、`friend-target-db.sql`、8 连接并发同源同 ref、白名单、拒绝/断链/过期/窗口、anon/authenticated 直接访问 42501、回滚保留旧数据并可再生）；浏览器 102/102（3 视口 × 登录/未登录；发现并修复手动复制文本框残留缺陷 FT-1，修复后全过）；相关 Node/浏览器回归全过。未触碰线上库、未构建/提交/推送/部署；实体手机、真实 GPU、云端迁移与容量/备份边界未验证。 |
+| 2026-12-24 | [好友目标本地实现与交接](discussions/2026-12-24-friend-target-implementation.md) | 已实现公开榜单目标客户端与 SQL 迁移草案；仅本地 Node 隔离回归通过，SQL、数据库权限/并发及浏览器均待 WorkBuddy 隔离验证。 |
+| 2026-12-24 | [好友目标首期 · 云端只读能力核对](discussions/2026-12-24-friend-target-readonly-capability-check.md) | 只读核对线上 `challenges/submissions/daily_best/entries` 结构、索引、RLS/ACL 与 4 个 RPC；四表列/键/索引与仓库一致，但 `entries`/`submissions` 表级 ACL 比仓库宽松（无策略 RLS 兜底），`daily_best.source_submission_id` 可空无 FK（当前 8 行聚合无异常）。当前角色与 SDK 支持建表、唯一约束与 `SECURITY DEFINER` RPC，无硬性技术阻塞；身份归属不可证明、容量/备份/自动清理未核实为前置边界。给出单表 + 两 RPC 最小接口建议；证据 `evidence/friend-target/readonly-capability-check.json`。本轮未创建或修改云端对象。 |
+| 2026-12-24 | [好友目标首期接口与实施约束](plans/2026-12-24-friend-target-first-phase.md) | 冻结服务端已接受的公开日赛成绩，保留旧分享链路与离线游玩；游客身份不能冒充账号归属。WorkBuddy 先只读核对真实库结构及托管边界，Codex 再实施。 |
 | 2026-12-24 | [D10 提交部署与线上核查](discussions/2026-12-24-d10-release.md) | 提交 `53c2d17` 并推送 `origin/master`；产物 `b36bb504…`（383,761 B / gzip 137,436 B，`verified=true`）部署，分享链接不变；线上只读核查 12/12（产物一致、夜港列车/海湾鲸群真实驾驶与同帧 A/B、着色器 7/7、每日 R1/R2 隔离、R2 地图册/生涯章节、写类 RPC=0、脚本错误=0）。21 套历史浏览器回归本轮未执行；实体手机、真实 GPU 与真实云端写入未验证。 |
 | 2026-12-24 | [D10 最终浏览器验收](discussions/2026-12-24-d10-final-acceptance.md) | 当前源码 `953a45a7…` 上按[验收矩阵](plans/2026-12-24-d10-browser-verification-matrix.md)完成最终验收：D10 主体 283/283（matrix 108、deep 84、laps 3、regress 10、focus 21、perf 6、local 49、diag 2）与受影响既有回归 1403/1403（top-menu-bar、d1、d2、d3、d5、d7-d8）全过；验收中修复渐隐尾段过陡与列车网格近距像素占比问题，未放宽断言；其余 21 套历史回归本轮未执行、不计通过。证据 `evidence/d10-final/`，未构建/提交/推送/部署。 |
 | 2026-12-24 | [Codex 与 WorkBuddy 协作约定更新](discussions/2026-12-24-codex-workbuddy-collaboration.md) | Codex 负责首次编写；WorkBuddy 验证期间发现问题可直接修复产品代码及测试并复验。保留证据，构建、提交、推送和部署仍按用户授权执行；适用于当前 D10 及后续任务。 |

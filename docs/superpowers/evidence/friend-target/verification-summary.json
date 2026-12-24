@@ -1,0 +1,79 @@
+{
+  "at": "2026-12-24T13:26:32.687Z",
+  "environment": {
+    "db": "isolated local embedded PostgreSQL 18.4 @127.0.0.1:55435 data=/tmp/od-friend-pg-20261224",
+    "browser": "Desktop Chrome (Playwright channel=chrome) + viewport/touch emulation; isolated local PostgreSQL 18.4 @127.0.0.1:55436; isolated simulated SDK via exposed RPC/REST bridge; synthetic data only",
+    "notPhysicalPhone": true,
+    "cloudTouched": false
+  },
+  "hashes": {
+    "overdrive_html": "19e86ef32618e03accacb76945fcc9105f46d75684cd14cc782a6f93c92a15d2",
+    "migration_009": "582499b8fad3d1982c6167e46be304048e67762542c006c5abdfff9821e7cfa6"
+  },
+  "db": {
+    "total": 25,
+    "passed": 25,
+    "failed": 0
+  },
+  "browser": {
+    "beforeFix": {
+      "total": 102,
+      "passed": 90,
+      "failed": 12
+    },
+    "afterFix": {
+      "total": 102,
+      "passed": 102,
+      "failed": 0,
+      "byCondition": {
+        "竖屏402x776-未登录": {
+          "ok": 17,
+          "total": 17
+        },
+        "竖屏402x776-登录": {
+          "ok": 17,
+          "total": 17
+        },
+        "横屏776x402-未登录": {
+          "ok": 17,
+          "total": 17
+        },
+        "横屏776x402-登录": {
+          "ok": 17,
+          "total": 17
+        },
+        "PC1280x800-未登录": {
+          "ok": 17,
+          "total": 17
+        },
+        "PC1280x800-登录": {
+          "ok": 17,
+          "total": 17
+        }
+      }
+    }
+  },
+  "relatedNodeRegressions": [
+    "daily-challenge.cjs",
+    "daily-share.cjs 84/84",
+    "daily-share-autoopen.cjs 48/48",
+    "daily-page.cjs",
+    "d9-r2-daily.cjs",
+    "d9-r2-book.cjs",
+    "d9-r2-cloud.cjs"
+  ],
+  "defectsFound": [
+    {
+      "id": "FT-1",
+      "description": "手动复制文本回退显示后，成功分享/复制未收起旧文本框；切换新目标时旧目标文本框与链接仍保留",
+      "fixed": true,
+      "evidence": "browser-before-stale-fix.json (90/102, 12 failures); browser-verification.json (102/102 passed)"
+    }
+  ],
+  "notExecuted": [
+    "云端迁移与线上部署（未授权）",
+    "线上数据库/真实玩家数据写入",
+    "实体手机、微信内置浏览器、真实 GPU 未验证",
+    "平台容量/速率限制/自动清理/整库备份（未核实）"
+  ]
+}
