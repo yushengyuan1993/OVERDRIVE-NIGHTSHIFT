@@ -1,0 +1,117 @@
+{
+  "meta": {
+    "at": "2026-12-24T01:38:20.073Z",
+    "elapsedMs": 7040,
+    "node": "v22.23.4",
+    "browser": "桌面 Chrome 159 via Playwright channel=chrome（WebGL2/SwiftShader）",
+    "env": "离线 game.invalid + 模拟 SDK + 合成存档；合成账号 10007；桌面模拟不描述为实体手机实测",
+    "part": "cloud",
+    "productSha256": "b89817f8a8017c4a0372d66fba184d1154b2d69d886f191faa913768fd63f281",
+    "baselineSha256": "0e40bceeb3d34e762eb4e69510c71a7e7d709938c8c0a4105db8d77dc5bea620"
+  },
+  "summary": {
+    "total": 16,
+    "pass": 16,
+    "fail": 0
+  },
+  "results": [
+    {
+      "item": "竖屏402x776/未登录 混合 R1/R2 地图册完整进入云快照且无读取失败",
+      "ok": true,
+      "detail": "{\"maps\":\"{\\\"stars\\\":[\\\"R1-0000001\\\",\\\"R2-H-0000002\\\",\\\"R2-M-0000003\\\"],\\\"recent\\\":[\\\"R2-T-0000004\\\",\\\"R1-0000005\\\"]}\",\"failed\":[]}",
+      "evidence": "[探针] collectSave"
+    },
+    {
+      "item": "竖屏402x776/未登录 恢复旧 R1 云档覆盖本地混合地图册并生成可撤销备份",
+      "ok": true,
+      "detail": "{\"applied\":\"{\\\"stars\\\":[\\\"R1-0000001\\\"],\\\"recent\\\":[\\\"R1-0000005\\\"]}\",\"backupMaps\":\"{\\\"stars\\\":[\\\"R1-0000001\\\",\\\"R2-H-0000002\\\",\\\"R2-M-0000003\\\"],\\\"recent\\\":[\\\"R2-T-0000004\\\",\\\"R1-0000005\\\"]}\",\"pending\":false}",
+      "evidence": "真实恢复按钮+确认弹窗"
+    },
+    {
+      "item": "竖屏402x776/未登录 撤销逐字节恢复本地 R1/R2 混合地图册与身份键",
+      "ok": true,
+      "detail": "{\"applied\":\"{\\\"stars\\\":[\\\"R1-0000001\\\",\\\"R2-H-0000002\\\",\\\"R2-M-0000003\\\"],\\\"recent\\\":[\\\"R2-T-0000004\\\",\\\"R1-0000005\\\"]}\",\"identity\":\"{\\\"account_no\\\":10007,\\\"username\\\":\\\"r2_scene_verify\\\"}\"}",
+      "evidence": "真实撤销按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 云恢复/撤销无写类 RPC 放行、无脚本错误",
+      "ok": true,
+      "detail": "{\"errs\":[],\"blocked\":[],\"rpc\":[\"account_login_identity\",\"save_download\",\"save_download\",\"save_download\",\"save_download\"]}",
+      "evidence": "模拟SDK+拦截"
+    },
+    {
+      "item": "竖屏402x776/登录 混合 R1/R2 地图册完整进入云快照且无读取失败",
+      "ok": true,
+      "detail": "{\"maps\":\"{\\\"stars\\\":[\\\"R1-0000001\\\",\\\"R2-H-0000002\\\",\\\"R2-M-0000003\\\"],\\\"recent\\\":[\\\"R2-T-0000004\\\",\\\"R1-0000005\\\"]}\",\"failed\":[]}",
+      "evidence": "[探针] collectSave"
+    },
+    {
+      "item": "竖屏402x776/登录 恢复旧 R1 云档覆盖本地混合地图册并生成可撤销备份",
+      "ok": true,
+      "detail": "{\"applied\":\"{\\\"stars\\\":[\\\"R1-0000001\\\"],\\\"recent\\\":[\\\"R1-0000005\\\"]}\",\"backupMaps\":\"{\\\"stars\\\":[\\\"R1-0000001\\\",\\\"R2-H-0000002\\\",\\\"R2-M-0000003\\\"],\\\"recent\\\":[\\\"R2-T-0000004\\\",\\\"R1-0000005\\\"]}\",\"pending\":false}",
+      "evidence": "真实恢复按钮+确认弹窗"
+    },
+    {
+      "item": "竖屏402x776/登录 撤销逐字节恢复本地 R1/R2 混合地图册与身份键",
+      "ok": true,
+      "detail": "{\"applied\":\"{\\\"stars\\\":[\\\"R1-0000001\\\",\\\"R2-H-0000002\\\",\\\"R2-M-0000003\\\"],\\\"recent\\\":[\\\"R2-T-0000004\\\",\\\"R1-0000005\\\"]}\",\"identity\":\"{\\\"account_no\\\":10007,\\\"username\\\":\\\"r2_scene_verify\\\"}\"}",
+      "evidence": "真实撤销按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 云恢复/撤销无写类 RPC 放行、无脚本错误",
+      "ok": true,
+      "detail": "{\"errs\":[],\"blocked\":[],\"rpc\":[\"resolve_session\",\"save_download\",\"save_download\",\"save_download\",\"save_download\"]}",
+      "evidence": "模拟SDK+拦截"
+    },
+    {
+      "item": "PC1280x800/未登录 混合 R1/R2 地图册完整进入云快照且无读取失败",
+      "ok": true,
+      "detail": "{\"maps\":\"{\\\"stars\\\":[\\\"R1-0000001\\\",\\\"R2-H-0000002\\\",\\\"R2-M-0000003\\\"],\\\"recent\\\":[\\\"R2-T-0000004\\\",\\\"R1-0000005\\\"]}\",\"failed\":[]}",
+      "evidence": "[探针] collectSave"
+    },
+    {
+      "item": "PC1280x800/未登录 恢复旧 R1 云档覆盖本地混合地图册并生成可撤销备份",
+      "ok": true,
+      "detail": "{\"applied\":\"{\\\"stars\\\":[\\\"R1-0000001\\\"],\\\"recent\\\":[\\\"R1-0000005\\\"]}\",\"backupMaps\":\"{\\\"stars\\\":[\\\"R1-0000001\\\",\\\"R2-H-0000002\\\",\\\"R2-M-0000003\\\"],\\\"recent\\\":[\\\"R2-T-0000004\\\",\\\"R1-0000005\\\"]}\",\"pending\":false}",
+      "evidence": "真实恢复按钮+确认弹窗"
+    },
+    {
+      "item": "PC1280x800/未登录 撤销逐字节恢复本地 R1/R2 混合地图册与身份键",
+      "ok": true,
+      "detail": "{\"applied\":\"{\\\"stars\\\":[\\\"R1-0000001\\\",\\\"R2-H-0000002\\\",\\\"R2-M-0000003\\\"],\\\"recent\\\":[\\\"R2-T-0000004\\\",\\\"R1-0000005\\\"]}\",\"identity\":\"{\\\"account_no\\\":10007,\\\"username\\\":\\\"r2_scene_verify\\\"}\"}",
+      "evidence": "真实撤销按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 云恢复/撤销无写类 RPC 放行、无脚本错误",
+      "ok": true,
+      "detail": "{\"errs\":[],\"blocked\":[],\"rpc\":[\"account_login_identity\",\"save_download\",\"save_download\",\"save_download\",\"save_download\"]}",
+      "evidence": "模拟SDK+拦截"
+    },
+    {
+      "item": "PC1280x800/登录 混合 R1/R2 地图册完整进入云快照且无读取失败",
+      "ok": true,
+      "detail": "{\"maps\":\"{\\\"stars\\\":[\\\"R1-0000001\\\",\\\"R2-H-0000002\\\",\\\"R2-M-0000003\\\"],\\\"recent\\\":[\\\"R2-T-0000004\\\",\\\"R1-0000005\\\"]}\",\"failed\":[]}",
+      "evidence": "[探针] collectSave"
+    },
+    {
+      "item": "PC1280x800/登录 恢复旧 R1 云档覆盖本地混合地图册并生成可撤销备份",
+      "ok": true,
+      "detail": "{\"applied\":\"{\\\"stars\\\":[\\\"R1-0000001\\\"],\\\"recent\\\":[\\\"R1-0000005\\\"]}\",\"backupMaps\":\"{\\\"stars\\\":[\\\"R1-0000001\\\",\\\"R2-H-0000002\\\",\\\"R2-M-0000003\\\"],\\\"recent\\\":[\\\"R2-T-0000004\\\",\\\"R1-0000005\\\"]}\",\"pending\":false}",
+      "evidence": "真实恢复按钮+确认弹窗"
+    },
+    {
+      "item": "PC1280x800/登录 撤销逐字节恢复本地 R1/R2 混合地图册与身份键",
+      "ok": true,
+      "detail": "{\"applied\":\"{\\\"stars\\\":[\\\"R1-0000001\\\",\\\"R2-H-0000002\\\",\\\"R2-M-0000003\\\"],\\\"recent\\\":[\\\"R2-T-0000004\\\",\\\"R1-0000005\\\"]}\",\"identity\":\"{\\\"account_no\\\":10007,\\\"username\\\":\\\"r2_scene_verify\\\"}\"}",
+      "evidence": "真实撤销按钮"
+    },
+    {
+      "item": "PC1280x800/登录 云恢复/撤销无写类 RPC 放行、无脚本错误",
+      "ok": true,
+      "detail": "{\"errs\":[],\"blocked\":[],\"rpc\":[\"resolve_session\",\"save_download\",\"save_download\",\"save_download\",\"save_download\"]}",
+      "evidence": "模拟SDK+拦截"
+    }
+  ],
+  "perf": null,
+  "local": null
+}

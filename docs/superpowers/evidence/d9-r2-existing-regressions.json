@@ -1,0 +1,112 @@
+{
+  "at": "2026-12-24T01:28:17.550Z",
+  "rows": [
+    {
+      "name": "daily-page",
+      "ok": false,
+      "tail": "  operator: 'deepStrictEqual', |   diff: 'simple' | }"
+    },
+    {
+      "name": "daily-share",
+      "ok": true,
+      "tail": "PC1280x800-布局: 3/3 | 总计 84/84 通过 | 每日挑战分享验证全部通过（桌面 Chrome 模拟视口，非实体真机）"
+    },
+    {
+      "name": "daily-share-autoopen",
+      "ok": true,
+      "tail": "sharecode 保留: 1/1 | 总计 48/48 通过 | 分享链接自动打开验证全部通过（桌面 Chrome 模拟视口，非实体真机）"
+    },
+    {
+      "name": "top-menu-bar",
+      "ok": true,
+      "tail": " | ===== 汇总 ===== | 91/91 通过"
+    },
+    {
+      "name": "nonrace-layout",
+      "ok": true,
+      "tail": "  PC1280x800: 29/29 |  | ALL nonrace layout checks passed"
+    },
+    {
+      "name": "logged-in-ui",
+      "ok": true,
+      "tail": "=== 汇总 === 共 96 项，通过 96，失败 0 | 全部登录态 UI 分支验证通过（本地模拟、合成账号，非真实账号/云端）"
+    },
+    {
+      "name": "cloud-save-ux",
+      "ok": true,
+      "tail": " | 结果：50/50 通过 | 边界：桌面 Chrome 模拟视口 + 内存 mock SDK，非实体真机/微信内核；未连接真实云端，未使用真实玩家存档。"
+    },
+    {
+      "name": "a5-restore-undo-browser",
+      "ok": true,
+      "tail": "汇总：141/141 通过，0 失败"
+    },
+    {
+      "name": "a5-trial-entry-browser",
+      "ok": true,
+      "tail": "[A5 入口 PC1280x800/登录] 开始 | 汇总：279/279 通过，0 失败 | 合成快照体积样本：[{\"viewport\":\"竖屏402x776\",\"login\":false,\"chars\":106442,\"bytes\":106442,\"trialKeys\":{\"v1\":5,\"v2\":5}},{\"viewport\":\"竖屏402x776\",\"login\":true,\"chars\":106442,\"bytes\":106442,\"trialKeys\":{\"v1\":5,\"v2\":5}},{\"viewport\":\"横屏776x402\",\"login\":false,\"chars\":106442,\"bytes\":106442,\"trialKeys\":{\"v1\":5,\"v2\":5}},{\"viewport\":\"横屏776x402\",\"login\":true,\"chars\":106442,\"bytes\":106442,\"trialKeys\":{\"v1\":5,\"v2\":5}},{\"viewport\":\"PC1280x800\",\"login\":false,\"chars\":106442,\"bytes\":106442,\"trialKeys\":{\"v1\":5,\"v2\":5}},{\"viewport\":\"PC1280x800\",\"login\":true,\"chars\":106442,\"bytes\":106442,\"trialKeys\":{\"v1\":5,\"v2\":5}}]"
+    },
+    {
+      "name": "a5-rule-isolation-browser",
+      "ok": true,
+      "tail": "[A5 PC1280x800/登录] cloud checked | [A5 PC1280x800/登录] elimination checked | 汇总：210/210 通过，0 失败"
+    },
+    {
+      "name": "a5-v2-physics-browser",
+      "ok": true,
+      "tail": "[A5 v2 PC1280x800/登录] 开始 | [A5 v2 PC1280x800/登录] 完成 | 汇总：168/168 通过，0 失败"
+    },
+    {
+      "name": "device-verification",
+      "ok": false,
+      "tail": "  - landscape/E2 退出后普通赛天气未被挑战污染 新规则 · 晴朗 |  | 真机不可自动化（须按清单在实体设备执行）：真实成绩写入云端、真实跨日换题、真机 GPU 帧率与渲染。"
+    },
+    {
+      "name": "portrait-zoom-button",
+      "ok": true,
+      "tail": " | === 汇总：63/63 === | 全部通过（桌面 Chrome 模拟视口，非实体真机）"
+    },
+    {
+      "name": "text-selection-guard",
+      "ok": true,
+      "tail": "PASS [PC1280x800] 全流程无页面脚本错误 — none |  | 总计 113 项：113 PASS / 0 FAIL"
+    },
+    {
+      "name": "wechat-longpress",
+      "ok": true,
+      "tail": "PASS [横屏776x402] 全流程无脚本错误 — none |  | 总计 18 项：18 PASS / 0 FAIL"
+    },
+    {
+      "name": "account-ui",
+      "ok": true,
+      "tail": "PASS  account UI flow, URL hygiene, offline degradation"
+    },
+    {
+      "name": "username-toolbar",
+      "ok": false,
+      "tail": "  log: [], |   name: 'TimeoutError' | }"
+    }
+  ],
+  "reruns": [
+    {
+      "name": "username-toolbar",
+      "ok": true,
+      "note": "首次与并发浏览器套件争用导致超时；单独复跑 42/42 通过",
+      "at": "2026-12-24T02:03:39.354Z"
+    }
+  ],
+  "baselineChecks": [
+    {
+      "name": "daily-page",
+      "baseline": "fd58bbe",
+      "ok": false,
+      "detail": "同样失败：退出仍沿用挑战天气（期望 晴朗，实际 新规则 · 晴朗），为 A5 引入前缀后测试脚本文案过期，非 R2 产品问题"
+    },
+    {
+      "name": "device-verification",
+      "baseline": "fd58bbe",
+      "ok": false,
+      "detail": "同样失败 2 项：portrait/landscape E2 退出后普通赛天气未被挑战污染（实际 新规则 · 晴朗），同属测试脚本文案过期"
+    }
+  ]
+}

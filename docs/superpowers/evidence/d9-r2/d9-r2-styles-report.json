@@ -1,0 +1,87 @@
+{
+  "meta": {
+    "at": "2026-12-24T01:30:55.565Z",
+    "elapsedMs": 4778,
+    "node": "v22.23.4",
+    "browser": "桌面 Chrome 159 via Playwright channel=chrome（WebGL2/SwiftShader）",
+    "env": "离线 game.invalid + 模拟 SDK + 合成存档；合成账号 10007；桌面模拟不描述为实体手机实测",
+    "part": "styles",
+    "productSha256": "b89817f8a8017c4a0372d66fba184d1154b2d69d886f191faa913768fd63f281",
+    "baselineSha256": "0e40bceeb3d34e762eb4e69510c71a7e7d709938c8c0a4105db8d77dc5bea620"
+  },
+  "summary": {
+    "total": 11,
+    "pass": 11,
+    "fail": 0
+  },
+  "results": [
+    {
+      "item": "R2 地图码解析支持 R1/R2-H/T/M 并拒绝非法风格与越界种子",
+      "ok": true,
+      "detail": "{\"validCode\":[true,true,true,true,false,false],\"isDailyRouteCode\":[true,false],\"parse\":[{\"version\":1,\"seed\":1},{\"version\":2,\"style\":\"H\",\"seed\":2},{\"version\":2,\"style\":\"T\",\"seed\":123},{\"version\":2,\"style\":\"M\",\"seed\":1}]}",
+      "evidence": "[探针] 解析函数"
+    },
+    {
+      "item": "R2 H 风格 20 个确定种子满足风格与受检候选约束",
+      "ok": true,
+      "detail": "{\"sharpMin\":0,\"sharpMax\":2,\"heightMin\":26.8,\"heightMax\":32.4,\"fallbackCount\":1,\"sample\":[{\"code\":\"R2-H-08NXOT1\",\"tries\":4,\"sharp\":0,\"bends\":7,\"height\":27.4,\"theme\":0,\"length\":2598},{\"code\":\"R2-H-0HBVDM2\",\"tries\":2,\"sharp\":1,\"bends\":8,\"height\":32,\"theme\":3,\"length\":2592},{\"code\":\"R2-H-0PZT2F3\",\"tries\":1,\"sharp\":0,\"bends\":9,\"height\":30.1,\"theme\":3,\"length\":2634},{\"code\":\"R2-H-0YNQR84\",\"tries\":1,\"sharp\":0,\"bends\":6,\"height\":32.3,\"theme\":1,\"length\":2562},{\"code\":\"R2-H-17BOG15\",\"tries\":1,\"sharp\":2,\"bends\":8,\"height\":31.9,\"theme\":3,\"length\":2580}]}",
+      "evidence": "[探针] 真实生成器"
+    },
+    {
+      "item": "R2 T 风格 20 个确定种子满足风格与受检候选约束",
+      "ok": true,
+      "detail": "{\"sharpMin\":3,\"sharpMax\":5,\"heightMin\":20.5,\"heightMax\":32.5,\"fallbackCount\":1,\"sample\":[{\"code\":\"R2-T-08NXOT1\",\"tries\":12,\"sharp\":4,\"bends\":6,\"height\":32.5,\"theme\":2,\"length\":2214},{\"code\":\"R2-T-0HBVDM2\",\"tries\":8,\"sharp\":3,\"bends\":9,\"height\":26.3,\"theme\":1,\"length\":2676},{\"code\":\"R2-T-0PZT2F3\",\"tries\":6,\"sharp\":5,\"bends\":9,\"height\":31.3,\"theme\":5,\"length\":2490},{\"code\":\"R2-T-0YNQR84\",\"tries\":13,\"sharp\":3,\"bends\":9,\"height\":32.1,\"theme\":4,\"length\":2100},{\"code\":\"R2-T-17BOG15\",\"tries\":33,\"sharp\":3,\"bends\":6,\"height\":31.3,\"theme\":0,\"length\":2604}]}",
+      "evidence": "[探针] 真实生成器"
+    },
+    {
+      "item": "R2 M 风格 20 个确定种子满足风格与受检候选约束",
+      "ok": true,
+      "detail": "{\"sharpMin\":0,\"sharpMax\":5,\"heightMin\":33.9,\"heightMax\":40.7,\"fallbackCount\":0,\"sample\":[{\"code\":\"R2-M-08NXOT1\",\"tries\":2,\"sharp\":3,\"bends\":9,\"height\":39.5,\"theme\":5,\"length\":2244},{\"code\":\"R2-M-0HBVDM2\",\"tries\":1,\"sharp\":4,\"bends\":8,\"height\":33.9,\"theme\":4,\"length\":2160},{\"code\":\"R2-M-0PZT2F3\",\"tries\":3,\"sharp\":3,\"bends\":6,\"height\":40.6,\"theme\":3,\"length\":2298},{\"code\":\"R2-M-0YNQR84\",\"tries\":1,\"sharp\":2,\"bends\":7,\"height\":38.2,\"theme\":2,\"length\":2286},{\"code\":\"R2-M-17BOG15\",\"tries\":10,\"sharp\":1,\"bends\":9,\"height\":40.6,\"theme\":4,\"length\":2586}]}",
+      "evidence": "[探针] 真实生成器"
+    },
+    {
+      "item": "R2 R2-H-000003F 起终点闭合、道路护栏、驾驶视野与画面正常",
+      "ok": true,
+      "detail": "{\"code\":\"R2-H-000003F\",\"style\":\"H\",\"seed\":123,\"tries\":16,\"theme\":2,\"name\":\"高速 · 冰晶天桥\",\"L\":2616,\"bends\":8,\"sharp\":0,\"heightRange\":26.82,\"knots\":16,\"road\":2832,\"rails\":92727,\"hashes\":[\"f1823091:36816\",\"2a938d48:1205451\",\"c5ea3fa8:10530\",\"db211725:220935\",\"e57744dc:355524\"],\"nan\":0,\"closure\":1.001,\"startAlign\":0.001,\"startP\":[0,37,0],\"finishP\":[0,37,-1],\"onScreenRoad\":146,\"onScreenRail\":4870,\"meanLum\":129.5,\"coloredRatio\":0.938,\"glError\":0,\"outlineLen\":436,\"pads\":12,\"tunnels\":2,\"roadXMax\":10,\"clearRoute\":true,\"safeFallback\":true}",
+      "evidence": "[探针] 真实网格+像素"
+    },
+    {
+      "item": "R2 R2-T-0000007 起终点闭合、道路护栏、驾驶视野与画面正常",
+      "ok": true,
+      "detail": "{\"code\":\"R2-T-0000007\",\"style\":\"T\",\"seed\":7,\"tries\":17,\"theme\":5,\"name\":\"技术 · 地心裂隙\",\"L\":2226,\"bends\":8,\"sharp\":3,\"heightRange\":31.64,\"knots\":17,\"road\":2406,\"rails\":82824,\"hashes\":[\"8768a366:31278\",\"bf665092:1076712\",\"2006dc62:31980\",\"1a79a457:162318\",\"8fbb8cc3:1413204\"],\"nan\":0,\"closure\":1.001,\"startAlign\":0.001,\"startP\":[0,37,0],\"finishP\":[0,37,-1],\"onScreenRoad\":166,\"onScreenRail\":6079,\"meanLum\":81.1,\"coloredRatio\":0.909,\"glError\":0,\"outlineLen\":371,\"pads\":10,\"tunnels\":2,\"roadXMax\":10,\"clearRoute\":true,\"safeFallback\":true}",
+      "evidence": "[探针] 真实网格+像素"
+    },
+    {
+      "item": "R2 R2-M-000000B 起终点闭合、道路护栏、驾驶视野与画面正常",
+      "ok": true,
+      "detail": "{\"code\":\"R2-M-000000B\",\"style\":\"M\",\"seed\":11,\"tries\":16,\"theme\":2,\"name\":\"山地 · 极光冰湖\",\"L\":2136,\"bends\":9,\"sharp\":1,\"heightRange\":39.55,\"knots\":18,\"road\":2316,\"rails\":81849,\"hashes\":[\"1bd771cd:30108\",\"0eb7feb1:1064037\",\"e5109f27:9360\",\"b71d4b07:192855\",\"e8072a96:278538\"],\"nan\":0,\"closure\":1.001,\"startAlign\":0.002,\"startP\":[0,37,0],\"finishP\":[0,37,-1],\"onScreenRoad\":158,\"onScreenRail\":5464,\"meanLum\":126,\"coloredRatio\":0.931,\"glError\":0,\"outlineLen\":356,\"pads\":10,\"tunnels\":2,\"roadXMax\":10,\"clearRoute\":true,\"safeFallback\":true}",
+      "evidence": "[探针] 真实网格+像素"
+    },
+    {
+      "item": "R2 同码复现网格逐字节一致",
+      "ok": true,
+      "detail": "{\"code\":\"R2-H-000003F\"}",
+      "evidence": "[探针] 同码重建"
+    },
+    {
+      "item": "R2 高速/技术/山地三风格网格互不相同",
+      "ok": true,
+      "detail": "[{\"code\":\"R2-H-000003F\",\"hash\":\"f1823091:36816\",\"sharp\":0,\"height\":26.82},{\"code\":\"R2-T-0000007\",\"hash\":\"8768a366:31278\",\"sharp\":3,\"height\":31.64},{\"code\":\"R2-M-000000B\",\"hash\":\"1bd771cd:30108\",\"sharp\":1,\"height\":39.55}]",
+      "evidence": "[探针] 网格哈希"
+    },
+    {
+      "item": "R2 风格可辨性指标差异符合设计（高速急弯少、技术急弯多、山地高差大）",
+      "ok": true,
+      "detail": "[{\"code\":\"R2-H-000003F\",\"sharp\":0,\"height\":26.82},{\"code\":\"R2-T-0000007\",\"sharp\":3,\"height\":31.64},{\"code\":\"R2-M-000000B\",\"sharp\":1,\"height\":39.55}]",
+      "evidence": "[探针] 真实生成"
+    },
+    {
+      "item": "风格检查无脚本错误与云写入",
+      "ok": true,
+      "detail": "{\"errs\":[],\"blocked\":[]}",
+      "evidence": "模拟SDK"
+    }
+  ],
+  "perf": null,
+  "local": null
+}

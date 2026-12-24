@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "at": "2026-12-24T01:33:19.361Z",
+    "elapsedMs": 22506,
+    "node": "v22.23.4",
+    "browser": "桌面 Chrome 159 via Playwright channel=chrome（WebGL2/SwiftShader）",
+    "env": "离线 game.invalid + 模拟 SDK + 合成存档；合成账号 10007；桌面模拟不描述为实体手机实测",
+    "part": "drive",
+    "productSha256": "b89817f8a8017c4a0372d66fba184d1154b2d69d886f191faa913768fd63f281",
+    "baselineSha256": "0e40bceeb3d34e762eb4e69510c71a7e7d709938c8c0a4105db8d77dc5bea620"
+  },
+  "summary": {
+    "total": 4,
+    "pass": 4,
+    "fail": 0
+  },
+  "results": [
+    {
+      "item": "PC-高速 R2-H-000003F 真实浏览器内键盘单圈完赛、画面与最近记录正常",
+      "ok": true,
+      "detail": "{\"checks\":{\"finished\":true,\"physics\":true,\"gl\":true,\"meshes\":true,\"recent\":true,\"clean\":true},\"activeLAPS\":1,\"configuredLAPS\":5,\"glError\":0,\"bookRaw\":\"{\\\"stars\\\":[\\\"R1-0000001\\\"],\\\"recent\\\":[\\\"R2-H-000003F\\\",\\\"R1-0000005\\\"]}\",\"phase\":\"finish\",\"code\":\"R2-H-000003F\",\"elapsed\":32.425,\"L\":2616,\"impacts\":3,\"stuck\":0,\"samples\":[{\"d\":52,\"v\":46.72,\"road\":2832,\"rails\":92727,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d9-r2/shots/r2-PC-高速-R2-H-000003F-p2.png\"},{\"d\":654,\"v\":83.81,\"road\":2832,\"rails\":92727,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d9-r2/shots/r2-PC-高速-R2-H-000003F-p25.png\"},{\"d\":1308,\"v\":80.83,\"road\":2832,\"rails\":92727,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d9-r2/shots/r2-PC-高速-R2-H-000003F-p50.png\"},{\"d\":1962,\"v\":87,\"road\":2832,\"rails\":92727,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d9-r2/shots/r2-PC-高速-R2-H-000003F-p75.png\"},{\"d\":2459,\"v\":75.48,\"road\":2832,\"rails\":92727,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d9-r2/shots/r2-PC-高速-R2-H-000003F-p94.png\"}],\"recent\":[\"R2-H-000003F\",\"R1-0000005\"],\"errs\":[],\"blocked\":[],\"rpc\":[]}",
+      "evidence": "真实按钮+键盘驾驶+截图"
+    },
+    {
+      "item": "PC-技术 R2-T-0000007 真实浏览器内键盘单圈完赛、画面与最近记录正常",
+      "ok": true,
+      "detail": "{\"checks\":{\"finished\":true,\"physics\":true,\"gl\":true,\"meshes\":true,\"recent\":true,\"clean\":true},\"activeLAPS\":1,\"configuredLAPS\":6,\"glError\":0,\"bookRaw\":\"{\\\"stars\\\":[\\\"R1-0000001\\\"],\\\"recent\\\":[\\\"R2-T-0000007\\\",\\\"R1-0000005\\\"]}\",\"phase\":\"finish\",\"code\":\"R2-T-0000007\",\"elapsed\":28.442,\"L\":2226,\"impacts\":1,\"stuck\":0,\"samples\":[{\"d\":45,\"v\":36.55,\"road\":2406,\"rails\":82824,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d9-r2/shots/r2-PC-技术-R2-T-0000007-p2.png\"},{\"d\":557,\"v\":103.99,\"road\":2406,\"rails\":82824,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d9-r2/shots/r2-PC-技术-R2-T-0000007-p25.png\"},{\"d\":1113,\"v\":70.18,\"road\":2406,\"rails\":82824,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d9-r2/shots/r2-PC-技术-R2-T-0000007-p50.png\"},{\"d\":1670,\"v\":78.1,\"road\":2406,\"rails\":82824,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d9-r2/shots/r2-PC-技术-R2-T-0000007-p75.png\"},{\"d\":2092,\"v\":65.91,\"road\":2406,\"rails\":82824,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d9-r2/shots/r2-PC-技术-R2-T-0000007-p94.png\"}],\"recent\":[\"R2-T-0000007\",\"R1-0000005\"],\"errs\":[],\"blocked\":[],\"rpc\":[]}",
+      "evidence": "真实按钮+键盘驾驶+截图"
+    },
+    {
+      "item": "PC-山地 R2-M-000000B 真实浏览器内键盘单圈完赛、画面与最近记录正常",
+      "ok": true,
+      "detail": "{\"checks\":{\"finished\":true,\"physics\":true,\"gl\":true,\"meshes\":true,\"recent\":true,\"clean\":true},\"activeLAPS\":1,\"configuredLAPS\":6,\"glError\":0,\"bookRaw\":\"{\\\"stars\\\":[\\\"R1-0000001\\\"],\\\"recent\\\":[\\\"R2-M-000000B\\\",\\\"R1-0000005\\\"]}\",\"phase\":\"finish\",\"code\":\"R2-M-000000B\",\"elapsed\":26.75,\"L\":2136,\"impacts\":2,\"stuck\":0,\"samples\":[{\"d\":43,\"v\":42.52,\"road\":2316,\"rails\":81849,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d9-r2/shots/r2-PC-山地-R2-M-000000B-p2.png\"},{\"d\":534,\"v\":65.71,\"road\":2316,\"rails\":81849,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d9-r2/shots/r2-PC-山地-R2-M-000000B-p25.png\"},{\"d\":1068,\"v\":89.25,\"road\":2316,\"rails\":81849,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d9-r2/shots/r2-PC-山地-R2-M-000000B-p50.png\"},{\"d\":1602,\"v\":101.46,\"road\":2316,\"rails\":81849,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d9-r2/shots/r2-PC-山地-R2-M-000000B-p75.png\"},{\"d\":2008,\"v\":79.01,\"road\":2316,\"rails\":81849,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d9-r2/shots/r2-PC-山地-R2-M-000000B-p94.png\"}],\"recent\":[\"R2-M-000000B\",\"R1-0000005\"],\"errs\":[],\"blocked\":[],\"rpc\":[]}",
+      "evidence": "真实按钮+键盘驾驶+截图"
+    },
+    {
+      "item": "竖屏-山地 R2-M-000000B 真实浏览器内键盘单圈完赛、画面与最近记录正常",
+      "ok": true,
+      "detail": "{\"checks\":{\"finished\":true,\"physics\":true,\"gl\":true,\"meshes\":true,\"recent\":true,\"clean\":true},\"activeLAPS\":1,\"configuredLAPS\":6,\"glError\":0,\"bookRaw\":\"{\\\"stars\\\":[\\\"R1-0000001\\\"],\\\"recent\\\":[\\\"R2-M-000000B\\\",\\\"R1-0000005\\\"]}\",\"phase\":\"finish\",\"code\":\"R2-M-000000B\",\"elapsed\":26.75,\"L\":2136,\"impacts\":2,\"stuck\":0,\"samples\":[{\"d\":43,\"v\":42.52,\"road\":2316,\"rails\":81849,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d9-r2/shots/r2-竖屏-山地-R2-M-000000B-p2.png\"},{\"d\":534,\"v\":65.71,\"road\":2316,\"rails\":81849,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d9-r2/shots/r2-竖屏-山地-R2-M-000000B-p25.png\"},{\"d\":1068,\"v\":89.25,\"road\":2316,\"rails\":81849,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d9-r2/shots/r2-竖屏-山地-R2-M-000000B-p50.png\"},{\"d\":1602,\"v\":101.46,\"road\":2316,\"rails\":81849,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d9-r2/shots/r2-竖屏-山地-R2-M-000000B-p75.png\"},{\"d\":2008,\"v\":79.01,\"road\":2316,\"rails\":81849,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d9-r2/shots/r2-竖屏-山地-R2-M-000000B-p94.png\"}],\"recent\":[\"R2-M-000000B\",\"R1-0000005\"],\"errs\":[],\"blocked\":[],\"rpc\":[]}",
+      "evidence": "真实按钮+键盘驾驶+截图"
+    }
+  ],
+  "perf": null,
+  "local": null
+}

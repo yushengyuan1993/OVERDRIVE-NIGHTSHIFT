@@ -9,7 +9,7 @@ const runtime=vm.runInNewContext([
  const raceClimate=()=> 'clear',trialClimate=()=>dailyRun?.climate||'clear',raceLaps=()=>6;
  const TRIAL_RULE_V1=1,TRIAL_RULE_V2=2;let activeTrialRule=1;
  const sampleStep=3,selections=new Map(),abs=Math.abs,showForecast=()=>{},showTrialTime=()=>{},$=()=>({textContent:''});`,
- part('const suffix=id=>','function showRouteLabel()'),part('function validTrial(','function sampleGhost()'),part('function readRecord(','function showTrialTime()'),
+ part('function parseRouteCode(', 'function r2Candidate('),part('const suffix=id=>','function showRouteLabel()'),part('function validTrial(','function sampleGhost()'),part('function readRecord(','function showTrialTime()'),
  `({store,trialKey,readRecord,rememberRoute,readBest,saveBest,trialRuleFor:typeof trialRuleFor==='function'?trialRuleFor:null,
  getBest:()=>trialBest,setDaily:v=>{dailyRun=v},setCourse:v=>{course={...course,id:v}},
  setRecent:items=>{recent=items},setStars:items=>{stars.splice(0,stars.length,...items)},

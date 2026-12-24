@@ -1,0 +1,381 @@
+{
+  "meta": {
+    "at": "2026-12-24T01:36:46.375Z",
+    "elapsedMs": 28511,
+    "node": "v22.23.4",
+    "browser": "桌面 Chrome 159 via Playwright channel=chrome（WebGL2/SwiftShader）",
+    "env": "离线 game.invalid + 模拟 SDK + 合成存档；合成账号 10007；桌面模拟不描述为实体手机实测",
+    "part": "book",
+    "productSha256": "b89817f8a8017c4a0372d66fba184d1154b2d69d886f191faa913768fd63f281",
+    "baselineSha256": "0e40bceeb3d34e762eb4e69510c71a7e7d709938c8c0a4105db8d77dc5bea620"
+  },
+  "summary": {
+    "total": 60,
+    "pass": 60,
+    "fail": 0
+  },
+  "results": [
+    {
+      "item": "竖屏402x776/未登录 旧 R1 收藏与混合 R1/R2 收藏、最近记录显示与载入可用",
+      "ok": true,
+      "detail": "{\"stars\":[\"R1-0000001\",\"R2-H-0000002\"],\"recent\":[\"R2-T-0000004\",\"R1-0000005\"],\"raw\":\"{\\\"stars\\\":[\\\"R1-0000001\\\",\\\"R2-H-0000002\\\"],\\\"recent\\\":[\\\"R2-T-0000004\\\",\\\"R1-0000005\\\"]}\",\"labels\":[{\"text\":\"霓虹都市R1-0000001\",\"current\":\"false\"},{\"text\":\"高速 · 夕照海峡R2-H-0000002\",\"current\":\"false\"},{\"text\":\"技术 · 霜星轨道R2-T-0000004\",\"current\":\"false\"},{\"text\":\"风暴海湾R1-0000005\",\"current\":\"false\"}]}",
+      "evidence": "真实地图册"
+    },
+    {
+      "item": "竖屏402x776/未登录 点击混合地图册 R2 收藏可还原同一路线",
+      "ok": true,
+      "detail": "{\"code\":\"R2-H-0000002\",\"style\":\"H\",\"name\":\"高速 · 夕照海峡\"}",
+      "evidence": "真实列表按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 复制 R2 地图码与提示正确",
+      "ok": true,
+      "detail": "{\"clip\":\"R2-H-0000002\",\"note\":\"已复制地图码 R2-H-0000002\"}",
+      "evidence": "真实复制按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 输入地图码 R2-T-0000007 载入路线正确",
+      "ok": true,
+      "detail": "{\"code\":\"R2-T-0000007\",\"style\":\"T\",\"name\":\"技术 · 地心裂隙\",\"preview\":true,\"bookMatch\":true,\"dialogOpen\":true}",
+      "evidence": "真实表单提交"
+    },
+    {
+      "item": "竖屏402x776/未登录 输入地图码 R1-0000001 载入路线正确",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0000001\",\"style\":null,\"name\":\"霓虹都市\",\"preview\":true,\"bookMatch\":true,\"dialogOpen\":true}",
+      "evidence": "真实表单提交"
+    },
+    {
+      "item": "竖屏402x776/未登录 非法 R2 风格码被拒绝且提示更新",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0000001\",\"note\":\"地图码无效，请检查 R1- 或 R2-H/T/M- 与后面的 7 位数字或字母。\"}",
+      "evidence": "真实表单提交"
+    },
+    {
+      "item": "竖屏402x776/未登录 R2 换一张保持山地风格且生成新码",
+      "ok": true,
+      "detail": "{\"before\":\"R2-M-04APGRF\",\"after\":\"R2-M-0THAPOI\"}",
+      "evidence": "真实换一张按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 R2 收藏与取消收藏正确持久化",
+      "ok": true,
+      "detail": "{\"starred\":[\"R2-M-0THAPOI\",\"R1-0000001\",\"R2-H-0000002\"],\"unstarred\":[\"R1-0000001\",\"R2-H-0000002\"]}",
+      "evidence": "真实收藏按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 混合最近记录定向清理仅删除过期随机图成绩键、保留收藏与固定成绩",
+      "ok": true,
+      "detail": "{\"stars\":[\"R1-0000001\",\"R2-H-0000002\"],\"recent\":[\"R2-M-000000B\",\"R1-0000001\",\"R2-H-0000002\",\"R2-T-0000003\",\"R2-M-0000004\",\"R2-H-0000005\",\"R2-T-0000006\",\"R2-M-0000007\",\"R2-H-0000008\",\"R2-T-0000009\"],\"raw\":\"{\\\"stars\\\":[\\\"R1-0000001\\\",\\\"R2-H-0000002\\\"],\\\"recent\\\":[\\\"R2-M-000000B\\\",\\\"R1-0000001\\\",\\\"R2-H-0000002\\\",\\\"R2-T-0000003\\\",\\\"R2-M-0000004\\\",\\\"R2-H-0000005\\\",\\\"R2-T-0000006\\\",\\\"R2-M-0000007\\\",\\\"R2-H-0000008\\\",\\\"R2-T-0000009\\\"]}\",\"keys\":{\"nightshift-record-v1-random-R2-T-0000009\":\"synth-cleanup\",\"nightshift-trial-v1-random-R2-M-000000A\":null,\"nightshift-record-v1-random-R2-H-0000002\":\"synth-cleanup\",\"nightshift-record-v1-weather-auto-standard-6\":\"synth-cleanup\"}}",
+      "evidence": "[探针] 真实 rememberRoute"
+    },
+    {
+      "item": "竖屏402x776/未登录 地图册操作无写类 RPC、无云覆盖与脚本错误",
+      "ok": true,
+      "detail": "{\"errs\":[],\"blocked\":[],\"rpc\":[]}",
+      "evidence": "模拟SDK+拦截"
+    },
+    {
+      "item": "竖屏402x776/登录 旧 R1 收藏与混合 R1/R2 收藏、最近记录显示与载入可用",
+      "ok": true,
+      "detail": "{\"stars\":[\"R1-0000001\",\"R2-H-0000002\"],\"recent\":[\"R2-T-0000004\",\"R1-0000005\"],\"raw\":\"{\\\"stars\\\":[\\\"R1-0000001\\\",\\\"R2-H-0000002\\\"],\\\"recent\\\":[\\\"R2-T-0000004\\\",\\\"R1-0000005\\\"]}\",\"labels\":[{\"text\":\"霓虹都市R1-0000001\",\"current\":\"false\"},{\"text\":\"高速 · 夕照海峡R2-H-0000002\",\"current\":\"false\"},{\"text\":\"技术 · 霜星轨道R2-T-0000004\",\"current\":\"false\"},{\"text\":\"风暴海湾R1-0000005\",\"current\":\"false\"}]}",
+      "evidence": "真实地图册"
+    },
+    {
+      "item": "竖屏402x776/登录 点击混合地图册 R2 收藏可还原同一路线",
+      "ok": true,
+      "detail": "{\"code\":\"R2-H-0000002\",\"style\":\"H\",\"name\":\"高速 · 夕照海峡\"}",
+      "evidence": "真实列表按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 复制 R2 地图码与提示正确",
+      "ok": true,
+      "detail": "{\"clip\":\"R2-H-0000002\",\"note\":\"已复制地图码 R2-H-0000002\"}",
+      "evidence": "真实复制按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 输入地图码 R2-T-0000007 载入路线正确",
+      "ok": true,
+      "detail": "{\"code\":\"R2-T-0000007\",\"style\":\"T\",\"name\":\"技术 · 地心裂隙\",\"preview\":true,\"bookMatch\":true,\"dialogOpen\":true}",
+      "evidence": "真实表单提交"
+    },
+    {
+      "item": "竖屏402x776/登录 输入地图码 R1-0000001 载入路线正确",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0000001\",\"style\":null,\"name\":\"霓虹都市\",\"preview\":true,\"bookMatch\":true,\"dialogOpen\":true}",
+      "evidence": "真实表单提交"
+    },
+    {
+      "item": "竖屏402x776/登录 非法 R2 风格码被拒绝且提示更新",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0000001\",\"note\":\"地图码无效，请检查 R1- 或 R2-H/T/M- 与后面的 7 位数字或字母。\"}",
+      "evidence": "真实表单提交"
+    },
+    {
+      "item": "竖屏402x776/登录 R2 换一张保持山地风格且生成新码",
+      "ok": true,
+      "detail": "{\"before\":\"R2-M-0D7RFGR\",\"after\":\"R2-M-0HKL42S\"}",
+      "evidence": "真实换一张按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 R2 收藏与取消收藏正确持久化",
+      "ok": true,
+      "detail": "{\"starred\":[\"R2-M-0HKL42S\",\"R1-0000001\",\"R2-H-0000002\"],\"unstarred\":[\"R1-0000001\",\"R2-H-0000002\"]}",
+      "evidence": "真实收藏按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 混合最近记录定向清理仅删除过期随机图成绩键、保留收藏与固定成绩",
+      "ok": true,
+      "detail": "{\"stars\":[\"R1-0000001\",\"R2-H-0000002\"],\"recent\":[\"R2-M-000000B\",\"R1-0000001\",\"R2-H-0000002\",\"R2-T-0000003\",\"R2-M-0000004\",\"R2-H-0000005\",\"R2-T-0000006\",\"R2-M-0000007\",\"R2-H-0000008\",\"R2-T-0000009\"],\"raw\":\"{\\\"stars\\\":[\\\"R1-0000001\\\",\\\"R2-H-0000002\\\"],\\\"recent\\\":[\\\"R2-M-000000B\\\",\\\"R1-0000001\\\",\\\"R2-H-0000002\\\",\\\"R2-T-0000003\\\",\\\"R2-M-0000004\\\",\\\"R2-H-0000005\\\",\\\"R2-T-0000006\\\",\\\"R2-M-0000007\\\",\\\"R2-H-0000008\\\",\\\"R2-T-0000009\\\"]}\",\"keys\":{\"nightshift-record-v1-random-R2-T-0000009\":\"synth-cleanup\",\"nightshift-trial-v1-random-R2-M-000000A\":null,\"nightshift-record-v1-random-R2-H-0000002\":\"synth-cleanup\",\"nightshift-record-v1-weather-auto-standard-6\":\"synth-cleanup\"}}",
+      "evidence": "[探针] 真实 rememberRoute"
+    },
+    {
+      "item": "竖屏402x776/登录 地图册操作无写类 RPC、无云覆盖与脚本错误",
+      "ok": true,
+      "detail": "{\"errs\":[],\"blocked\":[],\"rpc\":[\"resolve_session\"]}",
+      "evidence": "模拟SDK+拦截"
+    },
+    {
+      "item": "横屏776x402/未登录 旧 R1 收藏与混合 R1/R2 收藏、最近记录显示与载入可用",
+      "ok": true,
+      "detail": "{\"stars\":[\"R1-0000001\",\"R2-H-0000002\"],\"recent\":[\"R2-T-0000004\",\"R1-0000005\"],\"raw\":\"{\\\"stars\\\":[\\\"R1-0000001\\\",\\\"R2-H-0000002\\\"],\\\"recent\\\":[\\\"R2-T-0000004\\\",\\\"R1-0000005\\\"]}\",\"labels\":[{\"text\":\"霓虹都市R1-0000001\",\"current\":\"false\"},{\"text\":\"高速 · 夕照海峡R2-H-0000002\",\"current\":\"false\"},{\"text\":\"技术 · 霜星轨道R2-T-0000004\",\"current\":\"false\"},{\"text\":\"风暴海湾R1-0000005\",\"current\":\"false\"}]}",
+      "evidence": "真实地图册"
+    },
+    {
+      "item": "横屏776x402/未登录 点击混合地图册 R2 收藏可还原同一路线",
+      "ok": true,
+      "detail": "{\"code\":\"R2-H-0000002\",\"style\":\"H\",\"name\":\"高速 · 夕照海峡\"}",
+      "evidence": "真实列表按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 复制 R2 地图码与提示正确",
+      "ok": true,
+      "detail": "{\"clip\":\"R2-H-0000002\",\"note\":\"已复制地图码 R2-H-0000002\"}",
+      "evidence": "真实复制按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 输入地图码 R2-T-0000007 载入路线正确",
+      "ok": true,
+      "detail": "{\"code\":\"R2-T-0000007\",\"style\":\"T\",\"name\":\"技术 · 地心裂隙\",\"preview\":true,\"bookMatch\":true,\"dialogOpen\":true}",
+      "evidence": "真实表单提交"
+    },
+    {
+      "item": "横屏776x402/未登录 输入地图码 R1-0000001 载入路线正确",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0000001\",\"style\":null,\"name\":\"霓虹都市\",\"preview\":true,\"bookMatch\":true,\"dialogOpen\":true}",
+      "evidence": "真实表单提交"
+    },
+    {
+      "item": "横屏776x402/未登录 非法 R2 风格码被拒绝且提示更新",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0000001\",\"note\":\"地图码无效，请检查 R1- 或 R2-H/T/M- 与后面的 7 位数字或字母。\"}",
+      "evidence": "真实表单提交"
+    },
+    {
+      "item": "横屏776x402/未登录 R2 换一张保持山地风格且生成新码",
+      "ok": true,
+      "detail": "{\"before\":\"R2-M-0JZBS86\",\"after\":\"R2-M-1XWCRNY\"}",
+      "evidence": "真实换一张按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 R2 收藏与取消收藏正确持久化",
+      "ok": true,
+      "detail": "{\"starred\":[\"R2-M-1XWCRNY\",\"R1-0000001\",\"R2-H-0000002\"],\"unstarred\":[\"R1-0000001\",\"R2-H-0000002\"]}",
+      "evidence": "真实收藏按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 混合最近记录定向清理仅删除过期随机图成绩键、保留收藏与固定成绩",
+      "ok": true,
+      "detail": "{\"stars\":[\"R1-0000001\",\"R2-H-0000002\"],\"recent\":[\"R2-M-000000B\",\"R1-0000001\",\"R2-H-0000002\",\"R2-T-0000003\",\"R2-M-0000004\",\"R2-H-0000005\",\"R2-T-0000006\",\"R2-M-0000007\",\"R2-H-0000008\",\"R2-T-0000009\"],\"raw\":\"{\\\"stars\\\":[\\\"R1-0000001\\\",\\\"R2-H-0000002\\\"],\\\"recent\\\":[\\\"R2-M-000000B\\\",\\\"R1-0000001\\\",\\\"R2-H-0000002\\\",\\\"R2-T-0000003\\\",\\\"R2-M-0000004\\\",\\\"R2-H-0000005\\\",\\\"R2-T-0000006\\\",\\\"R2-M-0000007\\\",\\\"R2-H-0000008\\\",\\\"R2-T-0000009\\\"]}\",\"keys\":{\"nightshift-record-v1-random-R2-T-0000009\":\"synth-cleanup\",\"nightshift-trial-v1-random-R2-M-000000A\":null,\"nightshift-record-v1-random-R2-H-0000002\":\"synth-cleanup\",\"nightshift-record-v1-weather-auto-standard-6\":\"synth-cleanup\"}}",
+      "evidence": "[探针] 真实 rememberRoute"
+    },
+    {
+      "item": "横屏776x402/未登录 地图册操作无写类 RPC、无云覆盖与脚本错误",
+      "ok": true,
+      "detail": "{\"errs\":[],\"blocked\":[],\"rpc\":[]}",
+      "evidence": "模拟SDK+拦截"
+    },
+    {
+      "item": "横屏776x402/登录 旧 R1 收藏与混合 R1/R2 收藏、最近记录显示与载入可用",
+      "ok": true,
+      "detail": "{\"stars\":[\"R1-0000001\",\"R2-H-0000002\"],\"recent\":[\"R2-T-0000004\",\"R1-0000005\"],\"raw\":\"{\\\"stars\\\":[\\\"R1-0000001\\\",\\\"R2-H-0000002\\\"],\\\"recent\\\":[\\\"R2-T-0000004\\\",\\\"R1-0000005\\\"]}\",\"labels\":[{\"text\":\"霓虹都市R1-0000001\",\"current\":\"false\"},{\"text\":\"高速 · 夕照海峡R2-H-0000002\",\"current\":\"false\"},{\"text\":\"技术 · 霜星轨道R2-T-0000004\",\"current\":\"false\"},{\"text\":\"风暴海湾R1-0000005\",\"current\":\"false\"}]}",
+      "evidence": "真实地图册"
+    },
+    {
+      "item": "横屏776x402/登录 点击混合地图册 R2 收藏可还原同一路线",
+      "ok": true,
+      "detail": "{\"code\":\"R2-H-0000002\",\"style\":\"H\",\"name\":\"高速 · 夕照海峡\"}",
+      "evidence": "真实列表按钮"
+    },
+    {
+      "item": "横屏776x402/登录 复制 R2 地图码与提示正确",
+      "ok": true,
+      "detail": "{\"clip\":\"R2-H-0000002\",\"note\":\"已复制地图码 R2-H-0000002\"}",
+      "evidence": "真实复制按钮"
+    },
+    {
+      "item": "横屏776x402/登录 输入地图码 R2-T-0000007 载入路线正确",
+      "ok": true,
+      "detail": "{\"code\":\"R2-T-0000007\",\"style\":\"T\",\"name\":\"技术 · 地心裂隙\",\"preview\":true,\"bookMatch\":true,\"dialogOpen\":true}",
+      "evidence": "真实表单提交"
+    },
+    {
+      "item": "横屏776x402/登录 输入地图码 R1-0000001 载入路线正确",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0000001\",\"style\":null,\"name\":\"霓虹都市\",\"preview\":true,\"bookMatch\":true,\"dialogOpen\":true}",
+      "evidence": "真实表单提交"
+    },
+    {
+      "item": "横屏776x402/登录 非法 R2 风格码被拒绝且提示更新",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0000001\",\"note\":\"地图码无效，请检查 R1- 或 R2-H/T/M- 与后面的 7 位数字或字母。\"}",
+      "evidence": "真实表单提交"
+    },
+    {
+      "item": "横屏776x402/登录 R2 换一张保持山地风格且生成新码",
+      "ok": true,
+      "detail": "{\"before\":\"R2-M-1A9F3X6\",\"after\":\"R2-M-00BWYX4\"}",
+      "evidence": "真实换一张按钮"
+    },
+    {
+      "item": "横屏776x402/登录 R2 收藏与取消收藏正确持久化",
+      "ok": true,
+      "detail": "{\"starred\":[\"R2-M-00BWYX4\",\"R1-0000001\",\"R2-H-0000002\"],\"unstarred\":[\"R1-0000001\",\"R2-H-0000002\"]}",
+      "evidence": "真实收藏按钮"
+    },
+    {
+      "item": "横屏776x402/登录 混合最近记录定向清理仅删除过期随机图成绩键、保留收藏与固定成绩",
+      "ok": true,
+      "detail": "{\"stars\":[\"R1-0000001\",\"R2-H-0000002\"],\"recent\":[\"R2-M-000000B\",\"R1-0000001\",\"R2-H-0000002\",\"R2-T-0000003\",\"R2-M-0000004\",\"R2-H-0000005\",\"R2-T-0000006\",\"R2-M-0000007\",\"R2-H-0000008\",\"R2-T-0000009\"],\"raw\":\"{\\\"stars\\\":[\\\"R1-0000001\\\",\\\"R2-H-0000002\\\"],\\\"recent\\\":[\\\"R2-M-000000B\\\",\\\"R1-0000001\\\",\\\"R2-H-0000002\\\",\\\"R2-T-0000003\\\",\\\"R2-M-0000004\\\",\\\"R2-H-0000005\\\",\\\"R2-T-0000006\\\",\\\"R2-M-0000007\\\",\\\"R2-H-0000008\\\",\\\"R2-T-0000009\\\"]}\",\"keys\":{\"nightshift-record-v1-random-R2-T-0000009\":\"synth-cleanup\",\"nightshift-trial-v1-random-R2-M-000000A\":null,\"nightshift-record-v1-random-R2-H-0000002\":\"synth-cleanup\",\"nightshift-record-v1-weather-auto-standard-6\":\"synth-cleanup\"}}",
+      "evidence": "[探针] 真实 rememberRoute"
+    },
+    {
+      "item": "横屏776x402/登录 地图册操作无写类 RPC、无云覆盖与脚本错误",
+      "ok": true,
+      "detail": "{\"errs\":[],\"blocked\":[],\"rpc\":[\"resolve_session\"]}",
+      "evidence": "模拟SDK+拦截"
+    },
+    {
+      "item": "PC1280x800/未登录 旧 R1 收藏与混合 R1/R2 收藏、最近记录显示与载入可用",
+      "ok": true,
+      "detail": "{\"stars\":[\"R1-0000001\",\"R2-H-0000002\"],\"recent\":[\"R2-T-0000004\",\"R1-0000005\"],\"raw\":\"{\\\"stars\\\":[\\\"R1-0000001\\\",\\\"R2-H-0000002\\\"],\\\"recent\\\":[\\\"R2-T-0000004\\\",\\\"R1-0000005\\\"]}\",\"labels\":[{\"text\":\"霓虹都市R1-0000001\",\"current\":\"false\"},{\"text\":\"高速 · 夕照海峡R2-H-0000002\",\"current\":\"false\"},{\"text\":\"技术 · 霜星轨道R2-T-0000004\",\"current\":\"false\"},{\"text\":\"风暴海湾R1-0000005\",\"current\":\"false\"}]}",
+      "evidence": "真实地图册"
+    },
+    {
+      "item": "PC1280x800/未登录 点击混合地图册 R2 收藏可还原同一路线",
+      "ok": true,
+      "detail": "{\"code\":\"R2-H-0000002\",\"style\":\"H\",\"name\":\"高速 · 夕照海峡\"}",
+      "evidence": "真实列表按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 复制 R2 地图码与提示正确",
+      "ok": true,
+      "detail": "{\"clip\":\"R2-H-0000002\",\"note\":\"已复制地图码 R2-H-0000002\"}",
+      "evidence": "真实复制按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 输入地图码 R2-T-0000007 载入路线正确",
+      "ok": true,
+      "detail": "{\"code\":\"R2-T-0000007\",\"style\":\"T\",\"name\":\"技术 · 地心裂隙\",\"preview\":true,\"bookMatch\":true,\"dialogOpen\":true}",
+      "evidence": "真实表单提交"
+    },
+    {
+      "item": "PC1280x800/未登录 输入地图码 R1-0000001 载入路线正确",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0000001\",\"style\":null,\"name\":\"霓虹都市\",\"preview\":true,\"bookMatch\":true,\"dialogOpen\":true}",
+      "evidence": "真实表单提交"
+    },
+    {
+      "item": "PC1280x800/未登录 非法 R2 风格码被拒绝且提示更新",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0000001\",\"note\":\"地图码无效，请检查 R1- 或 R2-H/T/M- 与后面的 7 位数字或字母。\"}",
+      "evidence": "真实表单提交"
+    },
+    {
+      "item": "PC1280x800/未登录 R2 换一张保持山地风格且生成新码",
+      "ok": true,
+      "detail": "{\"before\":\"R2-M-15A5QGA\",\"after\":\"R2-M-0KKX0XI\"}",
+      "evidence": "真实换一张按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 R2 收藏与取消收藏正确持久化",
+      "ok": true,
+      "detail": "{\"starred\":[\"R2-M-0KKX0XI\",\"R1-0000001\",\"R2-H-0000002\"],\"unstarred\":[\"R1-0000001\",\"R2-H-0000002\"]}",
+      "evidence": "真实收藏按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 混合最近记录定向清理仅删除过期随机图成绩键、保留收藏与固定成绩",
+      "ok": true,
+      "detail": "{\"stars\":[\"R1-0000001\",\"R2-H-0000002\"],\"recent\":[\"R2-M-000000B\",\"R1-0000001\",\"R2-H-0000002\",\"R2-T-0000003\",\"R2-M-0000004\",\"R2-H-0000005\",\"R2-T-0000006\",\"R2-M-0000007\",\"R2-H-0000008\",\"R2-T-0000009\"],\"raw\":\"{\\\"stars\\\":[\\\"R1-0000001\\\",\\\"R2-H-0000002\\\"],\\\"recent\\\":[\\\"R2-M-000000B\\\",\\\"R1-0000001\\\",\\\"R2-H-0000002\\\",\\\"R2-T-0000003\\\",\\\"R2-M-0000004\\\",\\\"R2-H-0000005\\\",\\\"R2-T-0000006\\\",\\\"R2-M-0000007\\\",\\\"R2-H-0000008\\\",\\\"R2-T-0000009\\\"]}\",\"keys\":{\"nightshift-record-v1-random-R2-T-0000009\":\"synth-cleanup\",\"nightshift-trial-v1-random-R2-M-000000A\":null,\"nightshift-record-v1-random-R2-H-0000002\":\"synth-cleanup\",\"nightshift-record-v1-weather-auto-standard-6\":\"synth-cleanup\"}}",
+      "evidence": "[探针] 真实 rememberRoute"
+    },
+    {
+      "item": "PC1280x800/未登录 地图册操作无写类 RPC、无云覆盖与脚本错误",
+      "ok": true,
+      "detail": "{\"errs\":[],\"blocked\":[],\"rpc\":[]}",
+      "evidence": "模拟SDK+拦截"
+    },
+    {
+      "item": "PC1280x800/登录 旧 R1 收藏与混合 R1/R2 收藏、最近记录显示与载入可用",
+      "ok": true,
+      "detail": "{\"stars\":[\"R1-0000001\",\"R2-H-0000002\"],\"recent\":[\"R2-T-0000004\",\"R1-0000005\"],\"raw\":\"{\\\"stars\\\":[\\\"R1-0000001\\\",\\\"R2-H-0000002\\\"],\\\"recent\\\":[\\\"R2-T-0000004\\\",\\\"R1-0000005\\\"]}\",\"labels\":[{\"text\":\"霓虹都市R1-0000001\",\"current\":\"false\"},{\"text\":\"高速 · 夕照海峡R2-H-0000002\",\"current\":\"false\"},{\"text\":\"技术 · 霜星轨道R2-T-0000004\",\"current\":\"false\"},{\"text\":\"风暴海湾R1-0000005\",\"current\":\"false\"}]}",
+      "evidence": "真实地图册"
+    },
+    {
+      "item": "PC1280x800/登录 点击混合地图册 R2 收藏可还原同一路线",
+      "ok": true,
+      "detail": "{\"code\":\"R2-H-0000002\",\"style\":\"H\",\"name\":\"高速 · 夕照海峡\"}",
+      "evidence": "真实列表按钮"
+    },
+    {
+      "item": "PC1280x800/登录 复制 R2 地图码与提示正确",
+      "ok": true,
+      "detail": "{\"clip\":\"R2-H-0000002\",\"note\":\"已复制地图码 R2-H-0000002\"}",
+      "evidence": "真实复制按钮"
+    },
+    {
+      "item": "PC1280x800/登录 输入地图码 R2-T-0000007 载入路线正确",
+      "ok": true,
+      "detail": "{\"code\":\"R2-T-0000007\",\"style\":\"T\",\"name\":\"技术 · 地心裂隙\",\"preview\":true,\"bookMatch\":true,\"dialogOpen\":true}",
+      "evidence": "真实表单提交"
+    },
+    {
+      "item": "PC1280x800/登录 输入地图码 R1-0000001 载入路线正确",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0000001\",\"style\":null,\"name\":\"霓虹都市\",\"preview\":true,\"bookMatch\":true,\"dialogOpen\":true}",
+      "evidence": "真实表单提交"
+    },
+    {
+      "item": "PC1280x800/登录 非法 R2 风格码被拒绝且提示更新",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0000001\",\"note\":\"地图码无效，请检查 R1- 或 R2-H/T/M- 与后面的 7 位数字或字母。\"}",
+      "evidence": "真实表单提交"
+    },
+    {
+      "item": "PC1280x800/登录 R2 换一张保持山地风格且生成新码",
+      "ok": true,
+      "detail": "{\"before\":\"R2-M-01FARED\",\"after\":\"R2-M-09XZPBP\"}",
+      "evidence": "真实换一张按钮"
+    },
+    {
+      "item": "PC1280x800/登录 R2 收藏与取消收藏正确持久化",
+      "ok": true,
+      "detail": "{\"starred\":[\"R2-M-09XZPBP\",\"R1-0000001\",\"R2-H-0000002\"],\"unstarred\":[\"R1-0000001\",\"R2-H-0000002\"]}",
+      "evidence": "真实收藏按钮"
+    },
+    {
+      "item": "PC1280x800/登录 混合最近记录定向清理仅删除过期随机图成绩键、保留收藏与固定成绩",
+      "ok": true,
+      "detail": "{\"stars\":[\"R1-0000001\",\"R2-H-0000002\"],\"recent\":[\"R2-M-000000B\",\"R1-0000001\",\"R2-H-0000002\",\"R2-T-0000003\",\"R2-M-0000004\",\"R2-H-0000005\",\"R2-T-0000006\",\"R2-M-0000007\",\"R2-H-0000008\",\"R2-T-0000009\"],\"raw\":\"{\\\"stars\\\":[\\\"R1-0000001\\\",\\\"R2-H-0000002\\\"],\\\"recent\\\":[\\\"R2-M-000000B\\\",\\\"R1-0000001\\\",\\\"R2-H-0000002\\\",\\\"R2-T-0000003\\\",\\\"R2-M-0000004\\\",\\\"R2-H-0000005\\\",\\\"R2-T-0000006\\\",\\\"R2-M-0000007\\\",\\\"R2-H-0000008\\\",\\\"R2-T-0000009\\\"]}\",\"keys\":{\"nightshift-record-v1-random-R2-T-0000009\":\"synth-cleanup\",\"nightshift-trial-v1-random-R2-M-000000A\":null,\"nightshift-record-v1-random-R2-H-0000002\":\"synth-cleanup\",\"nightshift-record-v1-weather-auto-standard-6\":\"synth-cleanup\"}}",
+      "evidence": "[探针] 真实 rememberRoute"
+    },
+    {
+      "item": "PC1280x800/登录 地图册操作无写类 RPC、无云覆盖与脚本错误",
+      "ok": true,
+      "detail": "{\"errs\":[],\"blocked\":[],\"rpc\":[\"resolve_session\"]}",
+      "evidence": "模拟SDK+拦截"
+    }
+  ],
+  "perf": null,
+  "local": null
+}

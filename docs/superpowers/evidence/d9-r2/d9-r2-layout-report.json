@@ -1,0 +1,129 @@
+{
+  "meta": {
+    "at": "2026-12-24T01:27:29.503Z",
+    "elapsedMs": 22150,
+    "node": "v22.23.4",
+    "browser": "桌面 Chrome 159 via Playwright channel=chrome（WebGL2/SwiftShader）",
+    "env": "离线 game.invalid + 模拟 SDK + 合成存档；合成账号 10007；桌面模拟不描述为实体手机实测",
+    "part": "layout",
+    "productSha256": "b89817f8a8017c4a0372d66fba184d1154b2d69d886f191faa913768fd63f281",
+    "baselineSha256": "0e40bceeb3d34e762eb4e69510c71a7e7d709938c8c0a4105db8d77dc5bea620"
+  },
+  "summary": {
+    "total": 18,
+    "pass": 18,
+    "fail": 0
+  },
+  "results": [
+    {
+      "item": "竖屏402x776/未登录 R2 地图册入口与三风格按钮可达",
+      "ok": true,
+      "detail": "{\"bookBtn\":{\"found\":true,\"text\":\"地图册\",\"visible\":true,\"rect\":{\"x\":217.3,\"y\":226.4,\"w\":67.6,\"h\":73.7},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false,\"scrollHeight\":74,\"clientHeight\":74},\"dialog\":{\"reachable\":true,\"inViewport\":true},\"styleBtns\":[{\"sel\":\"#routeStyleH\",\"found\":true,\"text\":\"高速\",\"visible\":true,\"rect\":{\"x\":82.5,\"y\":354.8,\"w\":90.8,\"h\":44},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false,\"scrollHeight\":42,\"clientHeight\":42},{\"sel\":\"#routeStyleT\",\"found\":true,\"text\":\"技术\",\"visible\":true,\"rect\":{\"x\":180.3,\"y\":354.8,\"w\":90.8,\"h\":44},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false,\"scrollHeight\":42,\"clientHeight\":42},{\"sel\":\"#routeStyleM\",\"found\":true,\"text\":\"山地\",\"visible\":true,\"rect\":{\"x\":278.1,\"y\":354.8,\"w\":90.8,\"h\":44},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false,\"scrollHeight\":42,\"clientHeight\":42}],\"form\":true,\"input\":true}",
+      "evidence": "真实触摸/点击"
+    },
+    {
+      "item": "竖屏402x776/未登录 三风格按钮真实生成、预览、起终点与道路护栏基础正常",
+      "ok": true,
+      "detail": "[{\"code\":\"R2-H-1JO4NLV\",\"style\":\"H\",\"L\":2268,\"bends\":9,\"sharp\":2,\"height\":27.61,\"road\":2448,\"rails\":85440,\"preview\":true,\"bookMatch\":true,\"glError\":0},{\"code\":\"R2-T-1EW41KK\",\"style\":\"T\",\"L\":2268,\"bends\":6,\"sharp\":4,\"height\":30.41,\"road\":2448,\"rails\":80934,\"preview\":true,\"bookMatch\":true,\"glError\":0},{\"code\":\"R2-M-0WT3N6M\",\"style\":\"M\",\"L\":2178,\"bends\":9,\"sharp\":1,\"height\":35.85,\"road\":2358,\"rails\":88572,\"preview\":true,\"bookMatch\":true,\"glError\":0}]",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 R2 布局阶段无写类 RPC、无脚本错误",
+      "ok": true,
+      "detail": "{\"errs\":[],\"blocked\":[],\"rpc\":[]}",
+      "evidence": "模拟SDK+拦截"
+    },
+    {
+      "item": "竖屏402x776/登录 R2 地图册入口与三风格按钮可达",
+      "ok": true,
+      "detail": "{\"bookBtn\":{\"found\":true,\"text\":\"地图册\",\"visible\":true,\"rect\":{\"x\":217.3,\"y\":226.4,\"w\":67.6,\"h\":73.7},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false,\"scrollHeight\":74,\"clientHeight\":74},\"dialog\":{\"reachable\":true,\"inViewport\":true},\"styleBtns\":[{\"sel\":\"#routeStyleH\",\"found\":true,\"text\":\"高速\",\"visible\":true,\"rect\":{\"x\":82.5,\"y\":354.8,\"w\":90.8,\"h\":44},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false,\"scrollHeight\":42,\"clientHeight\":42},{\"sel\":\"#routeStyleT\",\"found\":true,\"text\":\"技术\",\"visible\":true,\"rect\":{\"x\":180.3,\"y\":354.8,\"w\":90.8,\"h\":44},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false,\"scrollHeight\":42,\"clientHeight\":42},{\"sel\":\"#routeStyleM\",\"found\":true,\"text\":\"山地\",\"visible\":true,\"rect\":{\"x\":278.1,\"y\":354.8,\"w\":90.8,\"h\":44},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false,\"scrollHeight\":42,\"clientHeight\":42}],\"form\":true,\"input\":true}",
+      "evidence": "真实触摸/点击"
+    },
+    {
+      "item": "竖屏402x776/登录 三风格按钮真实生成、预览、起终点与道路护栏基础正常",
+      "ok": true,
+      "detail": "[{\"code\":\"R2-H-0GWOFXT\",\"style\":\"H\",\"L\":2640,\"bends\":9,\"sharp\":2,\"height\":32.88,\"road\":2856,\"rails\":101352,\"preview\":true,\"bookMatch\":true,\"glError\":0},{\"code\":\"R2-T-15311LL\",\"style\":\"T\",\"L\":2328,\"bends\":9,\"sharp\":3,\"height\":30.54,\"road\":2526,\"rails\":90972,\"preview\":true,\"bookMatch\":true,\"glError\":0},{\"code\":\"R2-M-0JKO043\",\"style\":\"M\",\"L\":2178,\"bends\":8,\"sharp\":2,\"height\":37.87,\"road\":2358,\"rails\":98460,\"preview\":true,\"bookMatch\":true,\"glError\":0}]",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "竖屏402x776/登录 R2 布局阶段无写类 RPC、无脚本错误",
+      "ok": true,
+      "detail": "{\"errs\":[],\"blocked\":[],\"rpc\":[\"resolve_session\"]}",
+      "evidence": "模拟SDK+拦截"
+    },
+    {
+      "item": "横屏776x402/未登录 R2 地图册入口与三风格按钮可达",
+      "ok": true,
+      "detail": "{\"bookBtn\":{\"found\":true,\"text\":\"地图册\",\"visible\":true,\"rect\":{\"x\":225.8,\"y\":157.7,\"w\":44,\"h\":65},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false,\"scrollHeight\":65,\"clientHeight\":65},\"dialog\":{\"reachable\":true,\"inViewport\":true},\"styleBtns\":[{\"sel\":\"#routeStyleH\",\"found\":true,\"text\":\"高速\",\"visible\":true,\"rect\":{\"x\":82.5,\"y\":248.4,\"w\":94.8,\"h\":44},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false,\"scrollHeight\":42,\"clientHeight\":42},{\"sel\":\"#routeStyleT\",\"found\":true,\"text\":\"技术\",\"visible\":true,\"rect\":{\"x\":184.3,\"y\":248.4,\"w\":94.8,\"h\":44},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false,\"scrollHeight\":42,\"clientHeight\":42},{\"sel\":\"#routeStyleM\",\"found\":true,\"text\":\"山地\",\"visible\":true,\"rect\":{\"x\":286.2,\"y\":248.4,\"w\":94.8,\"h\":44},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false,\"scrollHeight\":42,\"clientHeight\":42}],\"form\":true,\"input\":true}",
+      "evidence": "真实触摸/点击"
+    },
+    {
+      "item": "横屏776x402/未登录 三风格按钮真实生成、预览、起终点与道路护栏基础正常",
+      "ok": true,
+      "detail": "[{\"code\":\"R2-H-1FSOULV\",\"style\":\"H\",\"L\":2280,\"bends\":8,\"sharp\":0,\"height\":27.67,\"road\":2460,\"rails\":83109,\"preview\":true,\"bookMatch\":true,\"glError\":0},{\"code\":\"R2-T-1NAB7B1\",\"style\":\"T\",\"L\":2346,\"bends\":7,\"sharp\":3,\"height\":31.94,\"road\":2544,\"rails\":102456,\"preview\":true,\"bookMatch\":true,\"glError\":0},{\"code\":\"R2-M-19UUA8G\",\"style\":\"M\",\"L\":2154,\"bends\":6,\"sharp\":3,\"height\":40.01,\"road\":2334,\"rails\":82869,\"preview\":true,\"bookMatch\":true,\"glError\":0}]",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "横屏776x402/未登录 R2 布局阶段无写类 RPC、无脚本错误",
+      "ok": true,
+      "detail": "{\"errs\":[],\"blocked\":[],\"rpc\":[]}",
+      "evidence": "模拟SDK+拦截"
+    },
+    {
+      "item": "横屏776x402/登录 R2 地图册入口与三风格按钮可达",
+      "ok": true,
+      "detail": "{\"bookBtn\":{\"found\":true,\"text\":\"地图册\",\"visible\":true,\"rect\":{\"x\":225.8,\"y\":157.7,\"w\":44,\"h\":65},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false,\"scrollHeight\":65,\"clientHeight\":65},\"dialog\":{\"reachable\":true,\"inViewport\":true},\"styleBtns\":[{\"sel\":\"#routeStyleH\",\"found\":true,\"text\":\"高速\",\"visible\":true,\"rect\":{\"x\":82.5,\"y\":248.4,\"w\":94.8,\"h\":44},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false,\"scrollHeight\":42,\"clientHeight\":42},{\"sel\":\"#routeStyleT\",\"found\":true,\"text\":\"技术\",\"visible\":true,\"rect\":{\"x\":184.3,\"y\":248.4,\"w\":94.8,\"h\":44},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false,\"scrollHeight\":42,\"clientHeight\":42},{\"sel\":\"#routeStyleM\",\"found\":true,\"text\":\"山地\",\"visible\":true,\"rect\":{\"x\":286.2,\"y\":248.4,\"w\":94.8,\"h\":44},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false,\"scrollHeight\":42,\"clientHeight\":42}],\"form\":true,\"input\":true}",
+      "evidence": "真实触摸/点击"
+    },
+    {
+      "item": "横屏776x402/登录 三风格按钮真实生成、预览、起终点与道路护栏基础正常",
+      "ok": true,
+      "detail": "[{\"code\":\"R2-H-1UF0SW8\",\"style\":\"H\",\"L\":2580,\"bends\":8,\"sharp\":1,\"height\":32.87,\"road\":2796,\"rails\":107832,\"preview\":true,\"bookMatch\":true,\"glError\":0},{\"code\":\"R2-T-1IWBIU8\",\"style\":\"T\",\"L\":2550,\"bends\":9,\"sharp\":3,\"height\":31.43,\"road\":2766,\"rails\":92322,\"preview\":true,\"bookMatch\":true,\"glError\":0},{\"code\":\"R2-M-13DOO07\",\"style\":\"M\",\"L\":2286,\"bends\":9,\"sharp\":1,\"height\":39.88,\"road\":2466,\"rails\":102228,\"preview\":true,\"bookMatch\":true,\"glError\":0}]",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "横屏776x402/登录 R2 布局阶段无写类 RPC、无脚本错误",
+      "ok": true,
+      "detail": "{\"errs\":[],\"blocked\":[],\"rpc\":[\"resolve_session\"]}",
+      "evidence": "模拟SDK+拦截"
+    },
+    {
+      "item": "PC1280x800/未登录 R2 地图册入口与三风格按钮可达",
+      "ok": true,
+      "detail": "{\"bookBtn\":{\"found\":true,\"text\":\"地图册\",\"visible\":true,\"rect\":{\"x\":270,\"y\":363.1,\"w\":70.1,\"h\":86},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false,\"scrollHeight\":86,\"clientHeight\":86},\"dialog\":{\"reachable\":true,\"inViewport\":true},\"styleBtns\":[{\"sel\":\"#routeStyleH\",\"found\":true,\"text\":\"高速\",\"visible\":true,\"rect\":{\"x\":486.5,\"y\":366.8,\"w\":114.2,\"h\":44},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false,\"scrollHeight\":42,\"clientHeight\":42},{\"sel\":\"#routeStyleT\",\"found\":true,\"text\":\"技术\",\"visible\":true,\"rect\":{\"x\":607.6,\"y\":366.8,\"w\":114.2,\"h\":44},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false,\"scrollHeight\":42,\"clientHeight\":42},{\"sel\":\"#routeStyleM\",\"found\":true,\"text\":\"山地\",\"visible\":true,\"rect\":{\"x\":728.8,\"y\":366.8,\"w\":114.2,\"h\":44},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false,\"scrollHeight\":42,\"clientHeight\":42}],\"form\":true,\"input\":true}",
+      "evidence": "真实触摸/点击"
+    },
+    {
+      "item": "PC1280x800/未登录 三风格按钮真实生成、预览、起终点与道路护栏基础正常",
+      "ok": true,
+      "detail": "[{\"code\":\"R2-H-0DS3UIM\",\"style\":\"H\",\"L\":2610,\"bends\":8,\"sharp\":2,\"height\":31.19,\"road\":2826,\"rails\":106188,\"preview\":true,\"bookMatch\":true,\"glError\":0},{\"code\":\"R2-T-1BEKUGC\",\"style\":\"T\",\"L\":2286,\"bends\":8,\"sharp\":4,\"height\":32.07,\"road\":2466,\"rails\":84180,\"preview\":true,\"bookMatch\":true,\"glError\":0},{\"code\":\"R2-M-0FOB96C\",\"style\":\"M\",\"L\":2148,\"bends\":9,\"sharp\":3,\"height\":35.38,\"road\":2328,\"rails\":90138,\"preview\":true,\"bookMatch\":true,\"glError\":0}]",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "PC1280x800/未登录 R2 布局阶段无写类 RPC、无脚本错误",
+      "ok": true,
+      "detail": "{\"errs\":[],\"blocked\":[],\"rpc\":[]}",
+      "evidence": "模拟SDK+拦截"
+    },
+    {
+      "item": "PC1280x800/登录 R2 地图册入口与三风格按钮可达",
+      "ok": true,
+      "detail": "{\"bookBtn\":{\"found\":true,\"text\":\"地图册\",\"visible\":true,\"rect\":{\"x\":270,\"y\":363.1,\"w\":70.1,\"h\":86},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false,\"scrollHeight\":86,\"clientHeight\":86},\"dialog\":{\"reachable\":true,\"inViewport\":true},\"styleBtns\":[{\"sel\":\"#routeStyleH\",\"found\":true,\"text\":\"高速\",\"visible\":true,\"rect\":{\"x\":486.5,\"y\":366.8,\"w\":114.2,\"h\":44},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false,\"scrollHeight\":42,\"clientHeight\":42},{\"sel\":\"#routeStyleT\",\"found\":true,\"text\":\"技术\",\"visible\":true,\"rect\":{\"x\":607.6,\"y\":366.8,\"w\":114.2,\"h\":44},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false,\"scrollHeight\":42,\"clientHeight\":42},{\"sel\":\"#routeStyleM\",\"found\":true,\"text\":\"山地\",\"visible\":true,\"rect\":{\"x\":728.8,\"y\":366.8,\"w\":114.2,\"h\":44},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false,\"scrollHeight\":42,\"clientHeight\":42}],\"form\":true,\"input\":true}",
+      "evidence": "真实触摸/点击"
+    },
+    {
+      "item": "PC1280x800/登录 三风格按钮真实生成、预览、起终点与道路护栏基础正常",
+      "ok": true,
+      "detail": "[{\"code\":\"R2-H-1GTPOIU\",\"style\":\"H\",\"L\":2574,\"bends\":8,\"sharp\":2,\"height\":31.15,\"road\":2790,\"rails\":94491,\"preview\":true,\"bookMatch\":true,\"glError\":0},{\"code\":\"R2-T-1PK2Z5Z\",\"style\":\"T\",\"L\":2268,\"bends\":9,\"sharp\":3,\"height\":23.53,\"road\":2448,\"rails\":85587,\"preview\":true,\"bookMatch\":true,\"glError\":0},{\"code\":\"R2-M-0J5SX6C\",\"style\":\"M\",\"L\":2196,\"bends\":8,\"sharp\":3,\"height\":40.29,\"road\":2376,\"rails\":90642,\"preview\":true,\"bookMatch\":true,\"glError\":0}]",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "PC1280x800/登录 R2 布局阶段无写类 RPC、无脚本错误",
+      "ok": true,
+      "detail": "{\"errs\":[],\"blocked\":[],\"rpc\":[\"resolve_session\"]}",
+      "evidence": "模拟SDK+拦截"
+    }
+  ],
+  "perf": null,
+  "local": null
+}

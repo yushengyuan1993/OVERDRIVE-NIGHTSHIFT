@@ -1,0 +1,151 @@
+{
+  "at": "2026-12-24T02:20:23.475Z",
+  "total": 24,
+  "passed": 24,
+  "rows": [
+    {
+      "name": "d9-r2-browser",
+      "ok": true,
+      "ms": 330279,
+      "tail": "[R2 每日与回归 PC1280x800/登录] | [R2 性能对比 基线 fd58bbe] | [R2 回退旧客户端混合地图册保护] | 汇总 [all]：216/216 通过，0 失败"
+    },
+    {
+      "name": "d9-r2-core",
+      "ok": true,
+      "ms": 12357,
+      "tail": "通过：120 个 R2 种子、三风格、独立几何约束、复现和安全回退"
+    },
+    {
+      "name": "d9-r2-fallback",
+      "ok": true,
+      "ms": 774,
+      "tail": "通过：强制 32 次失败后，三风格实际进入安全回退"
+    },
+    {
+      "name": "d9-r2-play",
+      "ok": true,
+      "ms": 1395,
+      "tail": "通过：三风格道路/护栏/场景网格及新旧计时规则连续单圈"
+    },
+    {
+      "name": "d9-r2-book",
+      "ok": true,
+      "ms": 211,
+      "tail": "通过：R1/R2 地图册、地图码载入、每日赛隔离及定向清理"
+    },
+    {
+      "name": "d9-r2-cloud",
+      "ok": true,
+      "ms": 100,
+      "tail": "通过：R1/R2 混合地图册云快照、旧档恢复与撤销"
+    },
+    {
+      "name": "d9-r2-daily",
+      "ok": true,
+      "ms": 207,
+      "tail": "通过：每日预览与开赛均严格限定 R1"
+    },
+    {
+      "name": "daily-page",
+      "ok": true,
+      "ms": 10267,
+      "tail": "每日挑战页面回归通过"
+    },
+    {
+      "name": "device-verification",
+      "ok": true,
+      "ms": 17321,
+      "tail": " | === 汇总：34 项，通过 34，失败 0 === |  | 真机不可自动化（须按清单在实体设备执行）：真实成绩写入云端、真实跨日换题、真机 GPU 帧率与渲染。"
+    },
+    {
+      "name": "daily-share",
+      "ok": true,
+      "ms": 20829,
+      "tail": "横屏776x402-布局: 3/3 | PC1280x800-布局: 3/3 | 总计 84/84 通过 | 每日挑战分享验证全部通过（桌面 Chrome 模拟视口，非实体真机）"
+    },
+    {
+      "name": "daily-share-autoopen",
+      "ok": true,
+      "ms": 20283,
+      "tail": "PC1280x800-登录态: 2/2 | sharecode 保留: 1/1 | 总计 48/48 通过 | 分享链接自动打开验证全部通过（桌面 Chrome 模拟视口，非实体真机）"
+    },
+    {
+      "name": "top-menu-bar",
+      "ok": true,
+      "ms": 47059,
+      "tail": "PASS  比赛态无脚本错误 |  | ===== 汇总 ===== | 91/91 通过"
+    },
+    {
+      "name": "nonrace-layout",
+      "ok": true,
+      "ms": 9663,
+      "tail": "PASS  [PC1280x800] 旋转后账号入口可见 |   PC1280x800: 29/29 |  | ALL nonrace layout checks passed"
+    },
+    {
+      "name": "logged-in-ui",
+      "ok": true,
+      "ms": 17567,
+      "tail": "=== 汇总 === 共 96 项，通过 96，失败 0 | 全部登录态 UI 分支验证通过（本地模拟、合成账号，非真实账号/云端）"
+    },
+    {
+      "name": "cloud-save-ux",
+      "ok": true,
+      "ms": 42356,
+      "tail": "PASS  未登录：不触发存档 RPC — calls=0 |  | 结果：50/50 通过 | 边界：桌面 Chrome 模拟视口 + 内存 mock SDK，非实体真机/微信内核；未连接真实云端，未使用真实玩家存档。"
+    },
+    {
+      "name": "a5-restore-undo-browser",
+      "ok": true,
+      "ms": 45119,
+      "tail": "汇总：141/141 通过，0 失败"
+    },
+    {
+      "name": "a5-trial-entry-browser",
+      "ok": true,
+      "ms": 43348,
+      "tail": "[A5 入口 PC1280x800/未登录] 开始 | [A5 入口 PC1280x800/登录] 开始 | 汇总：279/279 通过，0 失败 | 合成快照体积样本：[{\"viewport\":\"竖屏402x776\",\"login\":false,\"chars\":106442,\"bytes\":106442,\"trialKeys\":{\"v1\":5,\"v2\":5}},{\"viewport\":\"竖屏402x776\",\"login\":true,\"chars\":106442,\"bytes\":106442,\"trialKeys\":{\"v1\":5,\"v2\":5}},{\"viewport\":\"横屏776x402\",\"login\":false,\"chars\":106442,\"bytes\":106442,\"trialKeys\":{\"v1\":5,\"v2\":5}},{\"viewport\":\"横屏776x402\",\"login\":true,\"chars\":106442,\"bytes\":106442,\"trialKeys\":{\"v1\":5,\"v2\":5}},{\"viewport\":\"PC1280x800\",\"login\":false,\"chars\":106442,\"bytes\":106442,\"trialKeys\":{\"v1\":5,\"v2\":5}},{\"viewport\":\"PC1280x800\",\"login\":true,\"chars\":106442,\"bytes\":106442,\"trialKeys\":{\"v1\":5,\"v2\":5}}]"
+    },
+    {
+      "name": "a5-rule-isolation-browser",
+      "ok": true,
+      "ms": 22799,
+      "tail": "[A5 PC1280x800/登录] daily checked | [A5 PC1280x800/登录] cloud checked | [A5 PC1280x800/登录] elimination checked | 汇总：210/210 通过，0 失败"
+    },
+    {
+      "name": "a5-v2-physics-browser",
+      "ok": true,
+      "ms": 14019,
+      "tail": "[A5 v2 PC1280x800/未登录] 完成 | [A5 v2 PC1280x800/登录] 开始 | [A5 v2 PC1280x800/登录] 完成 | 汇总：168/168 通过，0 失败"
+    },
+    {
+      "name": "portrait-zoom-button",
+      "ok": true,
+      "ms": 9146,
+      "tail": "PASS [PC1280x800] 无页面脚本错误 — none |  | === 汇总：63/63 === | 全部通过（桌面 Chrome 模拟视口，非实体真机）"
+    },
+    {
+      "name": "text-selection-guard",
+      "ok": true,
+      "ms": 7654,
+      "tail": "PASS [PC1280x800] 比赛中长按左键不产生文本选区 — prevented=true selection=\"\" | PASS [PC1280x800] 全流程无页面脚本错误 — none |  | 总计 113 项：113 PASS / 0 FAIL"
+    },
+    {
+      "name": "wechat-longpress",
+      "ok": true,
+      "ms": 5979,
+      "tail": "PASS [横屏776x402] 工具栏按钮 click 仍可用（未被误拦截） — click=1 | PASS [横屏776x402] 全流程无脚本错误 — none |  | 总计 18 项：18 PASS / 0 FAIL"
+    },
+    {
+      "name": "account-ui",
+      "ok": true,
+      "ms": 15678,
+      "tail": "PASS  account UI flow, URL hygiene, offline degradation"
+    },
+    {
+      "name": "username-toolbar",
+      "ok": true,
+      "ms": 24025,
+      "tail": "PASS  PC 1280×800 无脚本错误 |  | ===== 汇总 ===== | 42/42 通过"
+    }
+  ]
+}

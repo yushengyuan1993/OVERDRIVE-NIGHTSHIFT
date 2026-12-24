@@ -1,0 +1,6 @@
+// 测试真实每日挑战桥接的预览和开赛入口，所有节点与服务均为内存桩。
+const assert=require('assert').strict,fs=require('fs'),vm=require('vm');const h=fs.readFileSync(require('path').join(__dirname,'../overdrive.html'),'utf8');
+function p(a,b){const i=h.indexOf(a),j=h.indexOf(b,i+1);assert(i>=0&&j>i,a);return h.slice(i,j)}
+const api=vm.runInNewContext([p('const PI=','// AUDIO AND MESH'),p('const courses=','// ENGINE'),`const window={},nodes=new Map(),$=id=>{if(!nodes.has(id))nodes.set(id,{textContent:'',hidden:false});return nodes.get(id)};const drawRoute=()=>{};let starts=0,selectedRoute=null;function selectRoute(x){selectedRoute=x}function start(){starts++}`,p('let previewRoute=null;','loadCourse(0);resetRace();resize();controls();requestAnimationFrame(loop);'),`({OD:window.OD,force:x=>{previewRoute=x},r2:()=>generateCourseV2(42,'H'),state:()=>({starts,selectedRoute})})`].join('\n'));
+assert.throws(()=>api.OD.previewChallenge('R2-H-0000016','clear'),'每日预览必须拒绝 R2');api.force(api.r2());assert.equal(api.OD.startChallenge('R2-H-0000016','clear',1,()=>{}),false,'每日开赛必须独立拒绝 R2');assert.equal(api.state().starts,0);
+api.OD.previewChallenge('R1-0000001','clear');assert.equal(api.OD.startChallenge('R1-0000001','clear',1,()=>{}),true);assert.equal(api.state().starts,1);assert.equal(api.state().selectedRoute.code,'R1-0000001');console.log('通过：每日预览与开赛均严格限定 R1');

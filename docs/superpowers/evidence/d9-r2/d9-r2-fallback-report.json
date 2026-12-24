@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "at": "2026-12-24T01:43:15.051Z",
+    "elapsedMs": 4172,
+    "node": "v22.23.4",
+    "browser": "桌面 Chrome 159 via Playwright channel=chrome（WebGL2/SwiftShader）",
+    "env": "离线 game.invalid + 模拟 SDK + 合成存档；合成账号 10007；桌面模拟不描述为实体手机实测",
+    "part": "fallback",
+    "productSha256": "b89817f8a8017c4a0372d66fba184d1154b2d69d886f191faa913768fd63f281",
+    "baselineSha256": "0e40bceeb3d34e762eb4e69510c71a7e7d709938c8c0a4105db8d77dc5bea620"
+  },
+  "summary": {
+    "total": 4,
+    "pass": 4,
+    "fail": 0
+  },
+  "results": [
+    {
+      "item": "旧客户端只读加载不改写混合地图册，但内存过滤 R2 条目",
+      "ok": true,
+      "detail": "{\"stars\":[\"R1-0000001\"],\"recent\":[\"R1-0000005\"],\"raw\":\"{\\\"stars\\\":[\\\"R1-0000001\\\",\\\"R2-H-0000002\\\",\\\"R2-M-0000003\\\"],\\\"recent\\\":[\\\"R2-T-0000004\\\",\\\"R1-0000005\\\"]}\",\"labels\":[],\"valid\":[true,false,false],\"memoryStars\":[\"R1-0000001\"],\"memoryRecent\":[\"R1-0000005\"]}",
+      "evidence": "旧客户端 fd58bbe 隔离页"
+    },
+    {
+      "item": "旧客户端写入会过滤并覆盖混合地图册中的 R2 条目（确认回退风险）",
+      "ok": true,
+      "detail": "{\"stars\":[\"R1-0000001\"],\"recent\":[\"R1-0000006\",\"R1-0000005\"],\"raw\":\"{\\\"stars\\\":[\\\"R1-0000001\\\"],\\\"recent\\\":[\\\"R1-0000006\\\",\\\"R1-0000005\\\"]}\",\"labels\":[]}",
+      "evidence": "旧客户端写入模拟"
+    },
+    {
+      "item": "全量快照恢复后新客户端完整读回 R2 收藏、最近记录与路线",
+      "ok": true,
+      "detail": "{\"reloaded\":{\"stars\":[\"R1-0000001\",\"R2-H-0000002\",\"R2-M-0000003\"],\"recent\":[\"R2-T-0000004\",\"R1-0000005\"],\"raw\":\"{\\\"stars\\\":[\\\"R1-0000001\\\",\\\"R2-H-0000002\\\",\\\"R2-M-0000003\\\"],\\\"recent\\\":[\\\"R2-T-0000004\\\",\\\"R1-0000005\\\"]}\",\"labels\":[]},\"measureCode\":\"R2-H-0000002\",\"nan\":0}",
+      "evidence": "全量快照恢复"
+    },
+    {
+      "item": "回退保护前提已核实：快照含完整 nightshift-maps-v1（非只读检查或 CSV 导出）",
+      "ok": true,
+      "detail": "{\"snapshotMaps\":\"{\\\"stars\\\":[\\\"R1-0000001\\\",\\\"R2-H-0000002\\\",\\\"R2-M-0000003\\\"],\\\"recent\\\":[\\\"R2-T-0000004\\\",\\\"R1-0000005\\\"]}\",\"failed\":[],\"keys\":7}",
+      "evidence": "[探针] collectSave"
+    }
+  ],
+  "perf": null,
+  "local": null
+}

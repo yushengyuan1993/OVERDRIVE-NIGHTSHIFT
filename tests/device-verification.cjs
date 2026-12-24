@@ -137,7 +137,7 @@ async function runOrientation(browser, orientation) {
   if (!exitState.pauseHidden) await tap('pause');
   await tap('exit');
   const trialWeather = await txt('#trialWeather');
-  record('E2','退出后普通赛天气未被挑战污染', trialWeather.trim()==='晴朗', trialWeather);
+  record('E2','退出后普通赛天气未被挑战污染', trialWeather.trim()==='新规则 · 晴朗', trialWeather);
 
   // E3 普通计时完赛不提交挑战成绩
   const before = await subs();

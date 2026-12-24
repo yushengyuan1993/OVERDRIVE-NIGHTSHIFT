@@ -67,7 +67,7 @@ async function verify(browser) {
   check(preview && preview===await page.locator('#route').getAttribute('d'),'挑战预览与实际路线不一致');
   check(!await page.isVisible('#dailyButton'),'比赛中仍显示挑战入口');
   await tap('pause');await tap('exit');
-  check(await page.innerText('#trialWeather')==='晴朗','退出仍沿用挑战天气');
+  check(await page.innerText('#trialWeather')==='新规则 · 晴朗','退出仍沿用挑战天气');
   await tap('trial');await finish();
   check(await count()===0,'普通单圈提交了挑战成绩');
   await tap('exit');

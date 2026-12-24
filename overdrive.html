@@ -488,7 +488,8 @@ dialog button{width:100%;margin-top:10px;min-height:48px}
 #routeCard b{display:block;font-size:19px}
 #routeCard small{display:block;line-height:1.6;color:#ccdded;font-size:13px}
 #routeCard em{font:italic 800 13px Arial;color:var(--cyan);letter-spacing:.08em;user-select:text;-webkit-user-select:text}
-.routeActions,#routeForm{display:flex;gap:7px}
+.routeActions,.routeStyles,#routeForm{display:flex;gap:7px}
+.routeStyles{margin-top:8px;align-items:center}.routeStyles span{color:#cadaed;font-size:12px;white-space:nowrap}.routeStyles button{flex:1;border:1px solid #a1c9ed42;border-radius:6px;background:#92b2ff0a}
 #routes .routeActions button,#savedRoutes button,#recentRoutes button,#importRoute{border:1px solid #a1c9ed42;border-radius:6px;background:#92b2ff0a}
 #routes .routeActions button:hover,#routes .routeList button:hover{background:#9bc2ff24}
 #routes #starRoute,#routes #newRoute{color:var(--lime)}
@@ -518,8 +519,8 @@ input,textarea,#bookCode,#routeCard em{-webkit-user-select:text;user-select:text
 @container (max-height:535px) and (min-width:550px) and (orientation:landscape){
  #routes[open]{display:grid;width:min(736px,calc(100cqw - 2 * max(12px,var(--left),var(--right))));grid-template-columns:1fr 1fr;column-gap:14px;align-content:start}
  #routes .careerHead{grid-column:1/-1}
- #routeCard,.routeActions,#routeForm,#routeNote{grid-column:1}
- #routeLibrary{grid-column:2;grid-row:2/6;min-height:0;overflow-y:auto;touch-action:pan-y;max-height:calc(100cqh - 2 * max(10px,var(--top),var(--bottom)) - 72px)}
+ #routeCard,.routeActions,.routeStyles,#routeForm,#routeNote{grid-column:1}
+ #routeLibrary{grid-column:2;grid-row:2/7;min-height:0;overflow-y:auto;touch-action:pan-y;max-height:calc(100cqh - 2 * max(10px,var(--top),var(--bottom)) - 72px)}
  #routeForm{margin-top:6px}
  #routeCard{margin:3px 0 6px;gap:8px;padding:6px}
  #routeCard b{font-size:16px}
@@ -951,8 +952,9 @@ dialog:not(.award){max-width:calc(100cqw - 2 * max(6px,var(--left),var(--right))
     <div class="routeActions">
       <button id="starRoute">☆ 收藏</button><button id="copyRoute">复制地图码</button><button id="newRoute">换一张</button>
     </div>
+    <div class="routeStyles" role="group" aria-label="生成 R2 赛道风格"><span>R2 风格</span><button id="routeStyleH" type="button">高速</button><button id="routeStyleT" type="button">技术</button><button id="routeStyleM" type="button">山地</button></div>
     <form id="routeForm">
-      <input id="routeInput" placeholder="输入地图码 R1-XXXXXXX" aria-label="地图码" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" maxlength="24">
+      <input id="routeInput" placeholder="输入 R1 或 R2 地图码" aria-label="地图码" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" maxlength="24">
       <button id="importRoute" type="submit">载入</button>
     </form>
     <p id="routeNote" role="status"></p>
@@ -2011,6 +2013,60 @@ function generateCourse(seed){
    forecast,extra:[...new Set([...clime.forecast,...(clime.extra||[])])],
    horizon:lerp(base.horizon,clime.horizon,.34),zenith:lerp(base.zenith,clime.zenith,.34),
    lights:[base.lights[0],clime.lights[1]]};
+}
+// R2 风格和种子都编码进地图码；R1 的生成函数及随机流保持原样。
+const r2Styles={H:{name:'高速',salt:0x1f3a92d5,x:.90,z:1.10,y:1},T:{name:'技术',salt:0x5b61d827,x:1.10,z:.90,y:1},M:{name:'山地',salt:0xa9c347b1,x:1,z:1,y:1.25}};
+function parseRouteCode(code){
+ if(typeof code!=='string')return null;
+ let m=/^R1-([0-9A-Z]{7})$/.exec(code);
+ if(m){const seed=parseInt(m[1],36);return seed<=0xffffffff?{version:1,seed}:null}
+ m=/^R2-([HTM])-([0-9A-Z]{7})$/.exec(code);
+ if(!m)return null;const seed=parseInt(m[2],36);
+ return seed<=0xffffffff?{version:2,style:m[1],seed}:null;
+}
+function isDailyRouteCode(code){return parseRouteCode(code)?.version===1}
+function r2Candidate(rand,style){
+ const c=r2Styles[style],knots=courseKnots(rand).map(([x,y,z])=>[Math.round(x*c.x),37+(y-30)*c.y,Math.round(z*c.z)]);
+ const points=makeTrack(knots),turns=findBends(points);return {knots,points,turns};
+}
+function r2Accept(candidate,style){
+ const {points,turns}=candidate;if(!clearRoute(points,turns))return false;
+ const sharp=turns.filter(t=>t.sharp).length;
+ if(style==='H')return sharp<=2;
+ if(style==='T')return sharp>=3;
+ const ys=points.map(p=>p.p[1]);return max(...ys)-min(...ys)>=31;
+}
+// 回退仍执行全部几何与风格检查；绝不返回未验证的路线。
+function r2Fallback(style){
+ if(!Object.hasOwn(r2Styles,style))throw new Error('Unsupported R2 style');
+ const rand=routeRandom(r2Styles[style].salt);
+ for(let i=0;i<256;i++){const c=r2Candidate(rand,style);if(r2Accept(c,style))return c.knots}
+ throw new Error('No safe R2 fallback');
+}
+function generateCourseV2(seed,style){
+ if(!Number.isInteger(seed)||seed<0||seed>0xffffffff||!Object.hasOwn(r2Styles,style))throw new Error('Invalid R2 route');
+ const cfg=r2Styles[style],rand=routeRandom((seed^cfg.salt)>>>0),[theme,deck,climate,name]=regionFor(rand);
+ const base=courses[theme],clime=courses[climate],code='R2-'+style+'-'+seed.toString(36).toUpperCase().padStart(7,'0');
+ let candidate,tries=0;
+ for(;tries<32;tries++){const c=r2Candidate(rand,style);if(r2Accept(c,style)){candidate=c;break}}
+ if(!candidate){const knots=r2Fallback(style),points=makeTrack(knots),turns=findBends(points);candidate={knots,points,turns}}
+ const {knots,points,turns}=candidate,n=points.length,{ranges,pads}=routeFeatures(points,rand),forecast=[...clime.forecast];
+ if(rand()<.5)[forecast[0],forecast[1]]=[forecast[1],forecast[0]];
+ if(rand()<.5)forecast[2]='clear';
+ const tunnels=theme===1?[]:ranges.slice(0,rand()<.5?1:2).map(([a,b])=>[(a+30)/n,(b-60)/n]);
+ const sharp=turns.filter(t=>t.sharp).length;
+ return {id:'random-'+code,code,seed,style,theme,deck,name:cfg.name+' · '+name,knots,ranges,pads,tunnels,tries:tries+1,points,turns,outline:mapRoute(points),
+   level:sharp<3?'入门':sharp<5?'进阶':'挑战',pace:min(5,sharp),laps:Math.round(13300/n),short:n<2320?3:2,
+   forecast,extra:[...new Set([...clime.forecast,...(clime.extra||[])])],horizon:lerp(base.horizon,clime.horizon,.34),zenith:lerp(base.zenith,clime.zenith,.34),lights:[base.lights[0],clime.lights[1]]};
+}
+function generateRouteByCode(code){
+ const parsed=parseRouteCode(code);if(!parsed)throw new Error('Invalid route code');
+ return parsed.version===1?generateCourse(parsed.seed):generateCourseV2(parsed.seed,parsed.style);
+}
+function routeNameByCode(code){
+ const p=parseRouteCode(code);if(!p)return '';
+ const rand=p.version===1?routeRandom(p.seed):routeRandom((p.seed^r2Styles[p.style].salt)>>>0);
+ return (p.version===2?r2Styles[p.style].name+' · ':'')+regionFor(rand)[3];
 }
 function nextBend(){
  if(hero.v<24)return null;
@@ -5001,9 +5057,7 @@ function saveBest(key,best){
 }
 // 地图册只记录版本化地图码。只有完赛才更新游玩顺序，已收藏的成绩不占八个历史名额。
 const bookKey='nightshift-maps-v1',bookData=readBest(bookKey);
-function validCode(code){
- return typeof code==='string'&&/^R1-[0-9A-Z]{7}$/.test(code)&&parseInt(code.slice(3),36)<=0xffffffff;
-}
+function validCode(code){return !!parseRouteCode(code)}
 const codes=list=>Array.isArray(list)?[...new Set(list.filter(validCode))]:[];
 const stars=codes(bookData?.stars).slice(0,12);
 let recent=codes(bookData?.recent).slice(0,20);
@@ -5032,11 +5086,10 @@ function showRouteLabel(){
 function routeList(id,list){
  const box=$(id);box.replaceChildren();
  for(const code of list){
-   const seed=parseInt(code.slice(3),36);
    const button=document.createElement('button'),label=document.createElement('small');
    button.setAttribute('aria-current',String(code===course.code));
-   label.textContent=code;button.append(regionFor(routeRandom(seed))[3],label);
-   button.onclick=()=>selectRoute(generateCourse(seed));
+   label.textContent=code;button.append(routeNameByCode(code),label);
+   button.onclick=()=>selectRoute(generateRouteByCode(code));
    box.append(button);
  }
 }
@@ -5089,8 +5142,8 @@ $('copyRoute').onclick=async()=>{
 $('routeForm').onsubmit=e=>{
  e.preventDefault();
  const code=$('routeInput').value.trim().toUpperCase();
- if(!validCode(code)){$('routeNote').textContent='地图码无效，请检查 R1- 和后面的 7 位数字或字母。';return}
- selectRoute(generateCourse(parseInt(code.slice(3),36)));
+ if(!validCode(code)){$('routeNote').textContent='地图码无效，请检查 R1- 或 R2-H/T/M- 与后面的 7 位数字或字母。';return}
+ selectRoute(generateRouteByCode(code));
 };
 function selectRoute(next,sound='load'){
  if($('routes').open)$('routes').close();
@@ -5099,10 +5152,12 @@ function selectRoute(next,sound='load'){
 }
 function shuffleRoute(){
  // 只在换图时排除相似轮廓。直接输入地图码永远使用原种子，不依赖上一张图。
- const seed=crypto.getRandomValues(new Uint32Array(1))[0];
+ const seed=crypto.getRandomValues(new Uint32Array(1))[0],current=parseRouteCode(course.code);
  let next;
  for(let i=0;i<5;i++){
-   next=generateCourse((seed+Math.imul(i,0x9e3779b1))>>>0);
+   let candidate=(seed+Math.imul(i,0x9e3779b1))>>>0;
+   if(current?.version===2&&candidate===current.seed)candidate=(candidate+1)>>>0;
+   next=current?.version===2?generateCourseV2(candidate,current.style):generateCourse(candidate);
    const {turns,outline}=next;
    const sameTurns=turns.length===bends.length&&turns.every((b,j)=>b.dir===bends[j].dir&&abs(b.start/next.points.length-bends[j].start/L)<.05);
    let delta=0;
@@ -5115,6 +5170,9 @@ function shuffleRoute(){
  selectRoute(next,'random');
 }
 $('shuffle').onclick=$('newRoute').onclick=shuffleRoute;
+for(const style of ['H','T','M'])$('routeStyle'+style).onclick=()=>{
+ const seed=crypto.getRandomValues(new Uint32Array(1))[0];selectRoute(generateCourseV2(seed,style),'random');
+};
 // 只在确认选车时写入。历史成绩始终按原赛道、赛程和天气读取。
 const garageKey='nightshift-garage-v1';
 const validIndex=(i,list)=>Number.isInteger(i)&&i>=0&&i<list.length;
@@ -6144,7 +6202,7 @@ reverse=readBest(flipKey)===true;screenLayout();
 let previewRoute=null;
 window.OD={
   previewChallenge(mapCode,climate){
-    if(!validCode(mapCode))throw new Error('bad map code');
+    if(!isDailyRouteCode(mapCode))throw new Error('bad map code');
     // 弹窗只生成路线数据，不切换首页地图；开赛时复用同一条路线。
     if(previewRoute?.code!==mapCode)previewRoute=generateCourse(parseInt(mapCode.slice(3),36));
     drawRoute($('dailyRoute'),$('dailyOrigin'),previewRoute.outline);
@@ -6154,7 +6212,7 @@ window.OD={
     $('dailyPreview').hidden=false;
   },
   startChallenge(mapCode,climate,id,callback){
-    if(phase!=='home'||previewRoute?.code!==mapCode)return false;
+    if(!isDailyRouteCode(mapCode)||phase!=='home'||previewRoute?.code!==mapCode)return false;
     selectRoute(previewRoute);
     start(true,{mapCode,climate:climates[climate]?climate:null,id,callback});
     return true;
