@@ -1,0 +1,736 @@
+{
+  "at": "2026-12-24T13:46:05.575Z",
+  "elapsedMs": 49332,
+  "environment": {
+    "url": "https://overdrive-nightshift-63026.app.workbuddy.host/?sharecode=QRQW5M6N5G",
+    "browser": "Desktop Chrome (Playwright channel=chrome, headless) + viewport/touch emulation",
+    "notPhysicalPhone": true,
+    "cloud": "real WorkBuddy cloud PostgreSQL 17.11 + real deployed page/SDK; test account 10007 login/logout only",
+    "fixture": {
+      "note": "temporary synthetic public leaderboard fixture cleaned up after verification",
+      "time_ms": 61234,
+      "challenge_share": "10.1"
+    }
+  },
+  "summary": {
+    "total": 112,
+    "passed": 112,
+    "failed": 0,
+    "byScope": {
+      "部署产物": {
+        "total": 1,
+        "passed": 1
+      },
+      "竖屏402x776-未登录": {
+        "total": 18,
+        "passed": 18
+      },
+      "横屏776x402-未登录": {
+        "total": 18,
+        "passed": 18
+      },
+      "PC1280x800-未登录": {
+        "total": 18,
+        "passed": 18
+      },
+      "登录态-10007": {
+        "total": 3,
+        "passed": 3
+      },
+      "竖屏402x776-登录": {
+        "total": 18,
+        "passed": 18
+      },
+      "横屏776x402-登录": {
+        "total": 18,
+        "passed": 18
+      },
+      "PC1280x800-登录": {
+        "total": 18,
+        "passed": 18
+      }
+    }
+  },
+  "targetRefs": {
+    "竖屏402x776-未登录": "478f8352523f451ba13064227ff6d20c",
+    "横屏776x402-未登录": "478f8352523f451ba13064227ff6d20c",
+    "PC1280x800-未登录": "478f8352523f451ba13064227ff6d20c",
+    "竖屏402x776-登录": "478f8352523f451ba13064227ff6d20c",
+    "横屏776x402-登录": "478f8352523f451ba13064227ff6d20c",
+    "PC1280x800-登录": "478f8352523f451ba13064227ff6d20c"
+  },
+  "results": [
+    {
+      "scope": "部署产物",
+      "item": "线上 HTML 与本地部署产物 SHA-256 一致（构建前已由 curl 独立核对）",
+      "ok": true,
+      "detail": "{\"deployed\":\"3763ce995f91cd0c52eeefc5c08cc91d50ad5d39946eb06efa74406b05b76f74\"}"
+    },
+    {
+      "scope": "竖屏402x776-未登录",
+      "item": "账号状态符合预期",
+      "ok": true,
+      "detail": "{\"meta\":\"未登录 · 离线游玩不受影响\",\"loggedIn\":false,\"loggedOut\":true,\"label\":\"账号\"}"
+    },
+    {
+      "scope": "竖屏402x776-未登录",
+      "item": "每日挑战入口可见且可点击",
+      "ok": true,
+      "detail": "{\"ok\":true,\"why\":\"dailyButton\",\"rect\":{\"l\":8,\"t\":14,\"w\":44,\"h\":44},\"viewport\":{\"w\":402,\"h\":776},\"scrollWidth\":402}"
+    },
+    {
+      "scope": "竖屏402x776-未登录",
+      "item": "每日挑战面板与开赛入口正常",
+      "ok": true,
+      "detail": "{\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"startVisible\":true,\"shareVisible\":true,\"targetState\":\"\"}"
+    },
+    {
+      "scope": "竖屏402x776-未登录",
+      "item": "当前榜单出现目标入口",
+      "ok": true,
+      "detail": "{\"count\":1,\"rows\":[{\"text\":\"#1夜隼·3A01:01.234目标\",\"hasButton\":true}],\"start\":false}"
+    },
+    {
+      "scope": "竖屏402x776-未登录",
+      "item": "榜单目标按钮可达可点击",
+      "ok": true,
+      "detail": "{\"ok\":true,\"why\":\"BUTTON\",\"rect\":{\"l\":312.9,\"t\":527.8,\"w\":50,\"h\":44},\"viewport\":{\"w\":402,\"h\":776},\"scrollWidth\":402}"
+    },
+    {
+      "scope": "竖屏402x776-未登录",
+      "item": "真实创建榜单目标并显示分享入口",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标 01:01.234 已准备好，点击分享。\",\"shareHidden\":false,\"shareHit\":true}"
+    },
+    {
+      "scope": "竖屏402x776-未登录",
+      "item": "目标分享文本与链接白名单正确",
+      "ok": true,
+      "detail": "{\"keys\":[\"share\",\"sharecode\",\"target\"],\"share\":\"10.1\",\"state\":\"已分享榜单目标。\",\"textareaHidden\":true}"
+    },
+    {
+      "scope": "竖屏402x776-未登录",
+      "item": "同一目标在所有条件下幂等复用引用",
+      "ok": true,
+      "detail": "{\"ref\":\"478f8352523f451ba13064227ff6d20c\",\"firstRef\":\"478f8352523f451ba13064227ff6d20c\"}"
+    },
+    {
+      "scope": "竖屏402x776-未登录",
+      "item": "有效目标链接真实打开并显示冻结时间/有效期",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标 01:01.234 · 有效期至 2026/12/25 00:00（北京时间）\",\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"startHidden\":false,\"startHit\":true,\"targetShareHidden\":true,\"shareHidden\":false,\"loggedIn\":false,\"metaAccount\":\"未登录 · 离线游玩不受影响\"}"
+    },
+    {
+      "scope": "竖屏402x776-未登录",
+      "item": "目标打开后原赛题分享保留且不显示目标分享",
+      "ok": true,
+      "detail": "{\"shareHidden\":false,\"targetShareHidden\":true}"
+    },
+    {
+      "scope": "竖屏402x776-未登录",
+      "item": "登录态在目标链接保持",
+      "ok": true,
+      "detail": "{\"loggedIn\":false,\"meta\":\"未登录 · 离线游玩不受影响\"}"
+    },
+    {
+      "scope": "竖屏402x776-未登录",
+      "item": "目标链接页面无脚本错误",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "scope": "竖屏402x776-未登录",
+      "item": "旧赛题链接自动打开且不冒充目标",
+      "ok": true,
+      "detail": "{\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"startVisible\":true,\"shareVisible\":true,\"targetState\":\"\",\"targetShareHidden\":true}"
+    },
+    {
+      "scope": "竖屏402x776-未登录",
+      "item": "旧赛题分享文本与参数正确",
+      "ok": true,
+      "detail": "{\"keys\":[\"share\",\"sharecode\"],\"share\":\"10.1\",\"state\":\"已通过系统分享发送。\"}"
+    },
+    {
+      "scope": "竖屏402x776-未登录",
+      "item": "旧分享页面无脚本错误",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "scope": "竖屏402x776-未登录",
+      "item": "不存在目标链接明确不可用且不显示开赛",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标已过期或暂不可用，未切换为其他赛题。\",\"startHidden\":true,\"shareHidden\":false,\"targetShareHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\"}"
+    },
+    {
+      "scope": "竖屏402x776-未登录",
+      "item": "不存在目标页面无脚本错误",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "scope": "竖屏402x776-未登录",
+      "item": "入口页面无脚本错误",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "scope": "横屏776x402-未登录",
+      "item": "账号状态符合预期",
+      "ok": true,
+      "detail": "{\"meta\":\"未登录 · 离线游玩不受影响\",\"loggedIn\":false,\"loggedOut\":true,\"label\":\"账号\"}"
+    },
+    {
+      "scope": "横屏776x402-未登录",
+      "item": "每日挑战入口可见且可点击",
+      "ok": true,
+      "detail": "{\"ok\":true,\"why\":\"SPAN\",\"rect\":{\"l\":206.1,\"t\":6,\"w\":97,\"h\":44},\"viewport\":{\"w\":776,\"h\":402},\"scrollWidth\":776}"
+    },
+    {
+      "scope": "横屏776x402-未登录",
+      "item": "每日挑战面板与开赛入口正常",
+      "ok": true,
+      "detail": "{\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"startVisible\":true,\"shareVisible\":true,\"targetState\":\"\"}"
+    },
+    {
+      "scope": "横屏776x402-未登录",
+      "item": "当前榜单出现目标入口",
+      "ok": true,
+      "detail": "{\"count\":1,\"rows\":[{\"text\":\"#1夜隼·3A01:01.234目标\",\"hasButton\":true}],\"start\":false}"
+    },
+    {
+      "scope": "横屏776x402-未登录",
+      "item": "榜单目标按钮可达可点击",
+      "ok": true,
+      "detail": "{\"ok\":true,\"why\":\"BUTTON\",\"rect\":{\"l\":683.6,\"t\":112.1,\"w\":50,\"h\":44},\"viewport\":{\"w\":776,\"h\":402},\"scrollWidth\":776}"
+    },
+    {
+      "scope": "横屏776x402-未登录",
+      "item": "真实创建榜单目标并显示分享入口",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标 01:01.234 已准备好，点击分享。\",\"shareHidden\":false,\"shareHit\":true}"
+    },
+    {
+      "scope": "横屏776x402-未登录",
+      "item": "目标分享文本与链接白名单正确",
+      "ok": true,
+      "detail": "{\"keys\":[\"share\",\"sharecode\",\"target\"],\"share\":\"10.1\",\"state\":\"已分享榜单目标。\",\"textareaHidden\":true}"
+    },
+    {
+      "scope": "横屏776x402-未登录",
+      "item": "同一目标在所有条件下幂等复用引用",
+      "ok": true,
+      "detail": "{\"ref\":\"478f8352523f451ba13064227ff6d20c\",\"firstRef\":\"478f8352523f451ba13064227ff6d20c\"}"
+    },
+    {
+      "scope": "横屏776x402-未登录",
+      "item": "有效目标链接真实打开并显示冻结时间/有效期",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标 01:01.234 · 有效期至 2026/12/25 00:00（北京时间）\",\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"startHidden\":false,\"startHit\":true,\"targetShareHidden\":true,\"shareHidden\":false,\"loggedIn\":false,\"metaAccount\":\"未登录 · 离线游玩不受影响\"}"
+    },
+    {
+      "scope": "横屏776x402-未登录",
+      "item": "目标打开后原赛题分享保留且不显示目标分享",
+      "ok": true,
+      "detail": "{\"shareHidden\":false,\"targetShareHidden\":true}"
+    },
+    {
+      "scope": "横屏776x402-未登录",
+      "item": "登录态在目标链接保持",
+      "ok": true,
+      "detail": "{\"loggedIn\":false,\"meta\":\"未登录 · 离线游玩不受影响\"}"
+    },
+    {
+      "scope": "横屏776x402-未登录",
+      "item": "目标链接页面无脚本错误",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "scope": "横屏776x402-未登录",
+      "item": "旧赛题链接自动打开且不冒充目标",
+      "ok": true,
+      "detail": "{\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"startVisible\":true,\"shareVisible\":true,\"targetState\":\"\",\"targetShareHidden\":true}"
+    },
+    {
+      "scope": "横屏776x402-未登录",
+      "item": "旧赛题分享文本与参数正确",
+      "ok": true,
+      "detail": "{\"keys\":[\"share\",\"sharecode\"],\"share\":\"10.1\",\"state\":\"已通过系统分享发送。\"}"
+    },
+    {
+      "scope": "横屏776x402-未登录",
+      "item": "旧分享页面无脚本错误",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "scope": "横屏776x402-未登录",
+      "item": "不存在目标链接明确不可用且不显示开赛",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标已过期或暂不可用，未切换为其他赛题。\",\"startHidden\":true,\"shareHidden\":false,\"targetShareHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\"}"
+    },
+    {
+      "scope": "横屏776x402-未登录",
+      "item": "不存在目标页面无脚本错误",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "scope": "横屏776x402-未登录",
+      "item": "入口页面无脚本错误",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "scope": "PC1280x800-未登录",
+      "item": "账号状态符合预期",
+      "ok": true,
+      "detail": "{\"meta\":\"未登录 · 离线游玩不受影响\",\"loggedIn\":false,\"loggedOut\":true,\"label\":\"账号\"}"
+    },
+    {
+      "scope": "PC1280x800-未登录",
+      "item": "每日挑战入口可见且可点击",
+      "ok": true,
+      "detail": "{\"ok\":true,\"why\":\"SPAN\",\"rect\":{\"l\":649.9,\"t\":28,\"w\":109,\"h\":44},\"viewport\":{\"w\":1280,\"h\":800},\"scrollWidth\":1280}"
+    },
+    {
+      "scope": "PC1280x800-未登录",
+      "item": "每日挑战面板与开赛入口正常",
+      "ok": true,
+      "detail": "{\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"startVisible\":true,\"shareVisible\":true,\"targetState\":\"\"}"
+    },
+    {
+      "scope": "PC1280x800-未登录",
+      "item": "当前榜单出现目标入口",
+      "ok": true,
+      "detail": "{\"count\":1,\"rows\":[{\"text\":\"#1夜隼·3A01:01.234目标\",\"hasButton\":true}],\"start\":false}"
+    },
+    {
+      "scope": "PC1280x800-未登录",
+      "item": "榜单目标按钮可达可点击",
+      "ok": true,
+      "detail": "{\"ok\":true,\"why\":\"BUTTON\",\"rect\":{\"l\":773,\"t\":539.8,\"w\":50,\"h\":44},\"viewport\":{\"w\":1280,\"h\":800},\"scrollWidth\":1280}"
+    },
+    {
+      "scope": "PC1280x800-未登录",
+      "item": "真实创建榜单目标并显示分享入口",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标 01:01.234 已准备好，点击分享。\",\"shareHidden\":false,\"shareHit\":true}"
+    },
+    {
+      "scope": "PC1280x800-未登录",
+      "item": "目标分享文本与链接白名单正确",
+      "ok": true,
+      "detail": "{\"keys\":[\"share\",\"sharecode\",\"target\"],\"share\":\"10.1\",\"state\":\"已分享榜单目标。\",\"textareaHidden\":true}"
+    },
+    {
+      "scope": "PC1280x800-未登录",
+      "item": "同一目标在所有条件下幂等复用引用",
+      "ok": true,
+      "detail": "{\"ref\":\"478f8352523f451ba13064227ff6d20c\",\"firstRef\":\"478f8352523f451ba13064227ff6d20c\"}"
+    },
+    {
+      "scope": "PC1280x800-未登录",
+      "item": "有效目标链接真实打开并显示冻结时间/有效期",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标 01:01.234 · 有效期至 2026/12/25 00:00（北京时间）\",\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"startHidden\":false,\"startHit\":true,\"targetShareHidden\":true,\"shareHidden\":false,\"loggedIn\":false,\"metaAccount\":\"未登录 · 离线游玩不受影响\"}"
+    },
+    {
+      "scope": "PC1280x800-未登录",
+      "item": "目标打开后原赛题分享保留且不显示目标分享",
+      "ok": true,
+      "detail": "{\"shareHidden\":false,\"targetShareHidden\":true}"
+    },
+    {
+      "scope": "PC1280x800-未登录",
+      "item": "登录态在目标链接保持",
+      "ok": true,
+      "detail": "{\"loggedIn\":false,\"meta\":\"未登录 · 离线游玩不受影响\"}"
+    },
+    {
+      "scope": "PC1280x800-未登录",
+      "item": "目标链接页面无脚本错误",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "scope": "PC1280x800-未登录",
+      "item": "旧赛题链接自动打开且不冒充目标",
+      "ok": true,
+      "detail": "{\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"startVisible\":true,\"shareVisible\":true,\"targetState\":\"\",\"targetShareHidden\":true}"
+    },
+    {
+      "scope": "PC1280x800-未登录",
+      "item": "旧赛题分享文本与参数正确",
+      "ok": true,
+      "detail": "{\"keys\":[\"share\",\"sharecode\"],\"share\":\"10.1\",\"state\":\"已通过系统分享发送。\"}"
+    },
+    {
+      "scope": "PC1280x800-未登录",
+      "item": "旧分享页面无脚本错误",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "scope": "PC1280x800-未登录",
+      "item": "不存在目标链接明确不可用且不显示开赛",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标已过期或暂不可用，未切换为其他赛题。\",\"startHidden\":true,\"shareHidden\":false,\"targetShareHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\"}"
+    },
+    {
+      "scope": "PC1280x800-未登录",
+      "item": "不存在目标页面无脚本错误",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "scope": "PC1280x800-未登录",
+      "item": "入口页面无脚本错误",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "scope": "登录态-10007",
+      "item": "真实测试账号 10007 登录成功",
+      "ok": true,
+      "detail": "{\"loggedIn\":true,\"meta\":\"已登录 · 编号 10007 · bot\"}"
+    },
+    {
+      "scope": "登录态-10007",
+      "item": "登录页面无脚本错误",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "scope": "竖屏402x776-登录",
+      "item": "账号状态符合预期",
+      "ok": true,
+      "detail": "{\"meta\":\"已登录 · 编号 10007 · bot\",\"loggedIn\":true,\"loggedOut\":false,\"label\":\"已登录\"}"
+    },
+    {
+      "scope": "竖屏402x776-登录",
+      "item": "每日挑战入口可见且可点击",
+      "ok": true,
+      "detail": "{\"ok\":true,\"why\":\"dailyButton\",\"rect\":{\"l\":8,\"t\":14,\"w\":44,\"h\":44},\"viewport\":{\"w\":402,\"h\":776},\"scrollWidth\":402}"
+    },
+    {
+      "scope": "竖屏402x776-登录",
+      "item": "每日挑战面板与开赛入口正常",
+      "ok": true,
+      "detail": "{\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"startVisible\":true,\"shareVisible\":true,\"targetState\":\"\"}"
+    },
+    {
+      "scope": "竖屏402x776-登录",
+      "item": "当前榜单出现目标入口",
+      "ok": true,
+      "detail": "{\"count\":1,\"rows\":[{\"text\":\"#1夜隼·3A01:01.234目标\",\"hasButton\":true}],\"start\":false}"
+    },
+    {
+      "scope": "竖屏402x776-登录",
+      "item": "榜单目标按钮可达可点击",
+      "ok": true,
+      "detail": "{\"ok\":true,\"why\":\"BUTTON\",\"rect\":{\"l\":312.9,\"t\":527.8,\"w\":50,\"h\":44},\"viewport\":{\"w\":402,\"h\":776},\"scrollWidth\":402}"
+    },
+    {
+      "scope": "竖屏402x776-登录",
+      "item": "真实创建榜单目标并显示分享入口",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标 01:01.234 已准备好，点击分享。\",\"shareHidden\":false,\"shareHit\":true}"
+    },
+    {
+      "scope": "竖屏402x776-登录",
+      "item": "目标分享文本与链接白名单正确",
+      "ok": true,
+      "detail": "{\"keys\":[\"share\",\"sharecode\",\"target\"],\"share\":\"10.1\",\"state\":\"已分享榜单目标。\",\"textareaHidden\":true}"
+    },
+    {
+      "scope": "竖屏402x776-登录",
+      "item": "同一目标在所有条件下幂等复用引用",
+      "ok": true,
+      "detail": "{\"ref\":\"478f8352523f451ba13064227ff6d20c\",\"firstRef\":\"478f8352523f451ba13064227ff6d20c\"}"
+    },
+    {
+      "scope": "竖屏402x776-登录",
+      "item": "有效目标链接真实打开并显示冻结时间/有效期",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标 01:01.234 · 有效期至 2026/12/25 00:00（北京时间）\",\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"startHidden\":false,\"startHit\":true,\"targetShareHidden\":true,\"shareHidden\":false,\"loggedIn\":true,\"metaAccount\":\"已登录 · 编号 10007 · bot\"}"
+    },
+    {
+      "scope": "竖屏402x776-登录",
+      "item": "目标打开后原赛题分享保留且不显示目标分享",
+      "ok": true,
+      "detail": "{\"shareHidden\":false,\"targetShareHidden\":true}"
+    },
+    {
+      "scope": "竖屏402x776-登录",
+      "item": "登录态在目标链接保持",
+      "ok": true,
+      "detail": "{\"loggedIn\":true,\"meta\":\"已登录 · 编号 10007 · bot\"}"
+    },
+    {
+      "scope": "竖屏402x776-登录",
+      "item": "目标链接页面无脚本错误",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "scope": "竖屏402x776-登录",
+      "item": "旧赛题链接自动打开且不冒充目标",
+      "ok": true,
+      "detail": "{\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"startVisible\":true,\"shareVisible\":true,\"targetState\":\"\",\"targetShareHidden\":true}"
+    },
+    {
+      "scope": "竖屏402x776-登录",
+      "item": "旧赛题分享文本与参数正确",
+      "ok": true,
+      "detail": "{\"keys\":[\"share\",\"sharecode\"],\"share\":\"10.1\",\"state\":\"已通过系统分享发送。\"}"
+    },
+    {
+      "scope": "竖屏402x776-登录",
+      "item": "旧分享页面无脚本错误",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "scope": "竖屏402x776-登录",
+      "item": "不存在目标链接明确不可用且不显示开赛",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标已过期或暂不可用，未切换为其他赛题。\",\"startHidden\":true,\"shareHidden\":false,\"targetShareHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\"}"
+    },
+    {
+      "scope": "竖屏402x776-登录",
+      "item": "不存在目标页面无脚本错误",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "scope": "竖屏402x776-登录",
+      "item": "入口页面无脚本错误",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "scope": "横屏776x402-登录",
+      "item": "账号状态符合预期",
+      "ok": true,
+      "detail": "{\"meta\":\"已登录 · 编号 10007 · bot\",\"loggedIn\":true,\"loggedOut\":false,\"label\":\"已登录\"}"
+    },
+    {
+      "scope": "横屏776x402-登录",
+      "item": "每日挑战入口可见且可点击",
+      "ok": true,
+      "detail": "{\"ok\":true,\"why\":\"SPAN\",\"rect\":{\"l\":194.1,\"t\":6,\"w\":97,\"h\":44},\"viewport\":{\"w\":776,\"h\":402},\"scrollWidth\":776}"
+    },
+    {
+      "scope": "横屏776x402-登录",
+      "item": "每日挑战面板与开赛入口正常",
+      "ok": true,
+      "detail": "{\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"startVisible\":true,\"shareVisible\":true,\"targetState\":\"\"}"
+    },
+    {
+      "scope": "横屏776x402-登录",
+      "item": "当前榜单出现目标入口",
+      "ok": true,
+      "detail": "{\"count\":1,\"rows\":[{\"text\":\"#1夜隼·3A01:01.234目标\",\"hasButton\":true}],\"start\":false}"
+    },
+    {
+      "scope": "横屏776x402-登录",
+      "item": "榜单目标按钮可达可点击",
+      "ok": true,
+      "detail": "{\"ok\":true,\"why\":\"BUTTON\",\"rect\":{\"l\":683.6,\"t\":112.1,\"w\":50,\"h\":44},\"viewport\":{\"w\":776,\"h\":402},\"scrollWidth\":776}"
+    },
+    {
+      "scope": "横屏776x402-登录",
+      "item": "真实创建榜单目标并显示分享入口",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标 01:01.234 已准备好，点击分享。\",\"shareHidden\":false,\"shareHit\":true}"
+    },
+    {
+      "scope": "横屏776x402-登录",
+      "item": "目标分享文本与链接白名单正确",
+      "ok": true,
+      "detail": "{\"keys\":[\"share\",\"sharecode\",\"target\"],\"share\":\"10.1\",\"state\":\"已分享榜单目标。\",\"textareaHidden\":true}"
+    },
+    {
+      "scope": "横屏776x402-登录",
+      "item": "同一目标在所有条件下幂等复用引用",
+      "ok": true,
+      "detail": "{\"ref\":\"478f8352523f451ba13064227ff6d20c\",\"firstRef\":\"478f8352523f451ba13064227ff6d20c\"}"
+    },
+    {
+      "scope": "横屏776x402-登录",
+      "item": "有效目标链接真实打开并显示冻结时间/有效期",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标 01:01.234 · 有效期至 2026/12/25 00:00（北京时间）\",\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"startHidden\":false,\"startHit\":true,\"targetShareHidden\":true,\"shareHidden\":false,\"loggedIn\":true,\"metaAccount\":\"已登录 · 编号 10007 · bot\"}"
+    },
+    {
+      "scope": "横屏776x402-登录",
+      "item": "目标打开后原赛题分享保留且不显示目标分享",
+      "ok": true,
+      "detail": "{\"shareHidden\":false,\"targetShareHidden\":true}"
+    },
+    {
+      "scope": "横屏776x402-登录",
+      "item": "登录态在目标链接保持",
+      "ok": true,
+      "detail": "{\"loggedIn\":true,\"meta\":\"已登录 · 编号 10007 · bot\"}"
+    },
+    {
+      "scope": "横屏776x402-登录",
+      "item": "目标链接页面无脚本错误",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "scope": "横屏776x402-登录",
+      "item": "旧赛题链接自动打开且不冒充目标",
+      "ok": true,
+      "detail": "{\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"startVisible\":true,\"shareVisible\":true,\"targetState\":\"\",\"targetShareHidden\":true}"
+    },
+    {
+      "scope": "横屏776x402-登录",
+      "item": "旧赛题分享文本与参数正确",
+      "ok": true,
+      "detail": "{\"keys\":[\"share\",\"sharecode\"],\"share\":\"10.1\",\"state\":\"已通过系统分享发送。\"}"
+    },
+    {
+      "scope": "横屏776x402-登录",
+      "item": "旧分享页面无脚本错误",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "scope": "横屏776x402-登录",
+      "item": "不存在目标链接明确不可用且不显示开赛",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标已过期或暂不可用，未切换为其他赛题。\",\"startHidden\":true,\"shareHidden\":false,\"targetShareHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\"}"
+    },
+    {
+      "scope": "横屏776x402-登录",
+      "item": "不存在目标页面无脚本错误",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "scope": "横屏776x402-登录",
+      "item": "入口页面无脚本错误",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "scope": "PC1280x800-登录",
+      "item": "账号状态符合预期",
+      "ok": true,
+      "detail": "{\"meta\":\"已登录 · 编号 10007 · bot\",\"loggedIn\":true,\"loggedOut\":false,\"label\":\"已登录\"}"
+    },
+    {
+      "scope": "PC1280x800-登录",
+      "item": "每日挑战入口可见且可点击",
+      "ok": true,
+      "detail": "{\"ok\":true,\"why\":\"SPAN\",\"rect\":{\"l\":636.9,\"t\":28,\"w\":109,\"h\":44},\"viewport\":{\"w\":1280,\"h\":800},\"scrollWidth\":1280}"
+    },
+    {
+      "scope": "PC1280x800-登录",
+      "item": "每日挑战面板与开赛入口正常",
+      "ok": true,
+      "detail": "{\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"startVisible\":true,\"shareVisible\":true,\"targetState\":\"\"}"
+    },
+    {
+      "scope": "PC1280x800-登录",
+      "item": "当前榜单出现目标入口",
+      "ok": true,
+      "detail": "{\"count\":1,\"rows\":[{\"text\":\"#1夜隼·3A01:01.234目标\",\"hasButton\":true}],\"start\":false}"
+    },
+    {
+      "scope": "PC1280x800-登录",
+      "item": "榜单目标按钮可达可点击",
+      "ok": true,
+      "detail": "{\"ok\":true,\"why\":\"BUTTON\",\"rect\":{\"l\":773,\"t\":539.8,\"w\":50,\"h\":44},\"viewport\":{\"w\":1280,\"h\":800},\"scrollWidth\":1280}"
+    },
+    {
+      "scope": "PC1280x800-登录",
+      "item": "真实创建榜单目标并显示分享入口",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标 01:01.234 已准备好，点击分享。\",\"shareHidden\":false,\"shareHit\":true}"
+    },
+    {
+      "scope": "PC1280x800-登录",
+      "item": "目标分享文本与链接白名单正确",
+      "ok": true,
+      "detail": "{\"keys\":[\"share\",\"sharecode\",\"target\"],\"share\":\"10.1\",\"state\":\"已分享榜单目标。\",\"textareaHidden\":true}"
+    },
+    {
+      "scope": "PC1280x800-登录",
+      "item": "同一目标在所有条件下幂等复用引用",
+      "ok": true,
+      "detail": "{\"ref\":\"478f8352523f451ba13064227ff6d20c\",\"firstRef\":\"478f8352523f451ba13064227ff6d20c\"}"
+    },
+    {
+      "scope": "PC1280x800-登录",
+      "item": "有效目标链接真实打开并显示冻结时间/有效期",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标 01:01.234 · 有效期至 2026/12/25 00:00（北京时间）\",\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"startHidden\":false,\"startHit\":true,\"targetShareHidden\":true,\"shareHidden\":false,\"loggedIn\":true,\"metaAccount\":\"已登录 · 编号 10007 · bot\"}"
+    },
+    {
+      "scope": "PC1280x800-登录",
+      "item": "目标打开后原赛题分享保留且不显示目标分享",
+      "ok": true,
+      "detail": "{\"shareHidden\":false,\"targetShareHidden\":true}"
+    },
+    {
+      "scope": "PC1280x800-登录",
+      "item": "登录态在目标链接保持",
+      "ok": true,
+      "detail": "{\"loggedIn\":true,\"meta\":\"已登录 · 编号 10007 · bot\"}"
+    },
+    {
+      "scope": "PC1280x800-登录",
+      "item": "目标链接页面无脚本错误",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "scope": "PC1280x800-登录",
+      "item": "旧赛题链接自动打开且不冒充目标",
+      "ok": true,
+      "detail": "{\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"startVisible\":true,\"shareVisible\":true,\"targetState\":\"\",\"targetShareHidden\":true}"
+    },
+    {
+      "scope": "PC1280x800-登录",
+      "item": "旧赛题分享文本与参数正确",
+      "ok": true,
+      "detail": "{\"keys\":[\"share\",\"sharecode\"],\"share\":\"10.1\",\"state\":\"已通过系统分享发送。\"}"
+    },
+    {
+      "scope": "PC1280x800-登录",
+      "item": "旧分享页面无脚本错误",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "scope": "PC1280x800-登录",
+      "item": "不存在目标链接明确不可用且不显示开赛",
+      "ok": true,
+      "detail": "{\"state\":\"榜单目标已过期或暂不可用，未切换为其他赛题。\",\"startHidden\":true,\"shareHidden\":false,\"targetShareHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\"}"
+    },
+    {
+      "scope": "PC1280x800-登录",
+      "item": "不存在目标页面无脚本错误",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "scope": "PC1280x800-登录",
+      "item": "入口页面无脚本错误",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "scope": "登录态-10007",
+      "item": "验证后退出登录并撤销会话",
+      "ok": true,
+      "detail": "{\"loggedOut\":true,\"meta\":\"未登录 · 离线游玩不受影响\"}"
+    }
+  ]
+}

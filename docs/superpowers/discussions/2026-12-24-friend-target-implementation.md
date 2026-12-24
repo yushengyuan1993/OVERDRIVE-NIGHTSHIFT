@@ -1,6 +1,6 @@
 # 好友目标首期：本地实现与交接
 
-状态：本地客户端和数据库迁移草案；**隔离库与浏览器专项已验证通过（见[验证记录](2026-12-24-friend-target-verification.md)），数据库迁移尚未在云端执行、线上部署未验证，不可视为已发布**。依据[首期计划](../plans/2026-12-24-friend-target-first-phase.md)与[云端只读核对](2026-12-24-friend-target-readonly-capability-check.md)。
+状态：本地客户端和数据库迁移草案；隔离库与浏览器专项已验证通过（见[验证记录](2026-12-24-friend-target-verification.md)）；**已于 2026-12-24 提交、应用 009 迁移、部署并通过线上真实环境验证（见[发布记录](2026-12-24-friend-target-release.md)）**。依据[首期计划](../plans/2026-12-24-friend-target-first-phase.md)与[云端只读核对](2026-12-24-friend-target-readonly-capability-check.md)。
 
 ## 实现与选择
 
