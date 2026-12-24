@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "at": "2026-12-24T11:35:45.791Z",
+    "url": "https://overdrive-nightshift-63026.app.workbuddy.host/?sharecode=QRQW5M6N5G",
+    "onlineSha256": "b36bb504bd8042a3b06339a022adb8e3d31ebd08bba4b9d02bbebf4082b6164f",
+    "deploySha256": "b36bb504bd8042a3b06339a022adb8e3d31ebd08bba4b9d02bbebf4082b6164f",
+    "rawEqDeploy": true,
+    "mode": "真实线上 HTML + 注入只读探针 + 模拟 SDK + 合成 localStorage；未登录、未提交成绩、未覆盖真实存档、未写真实云端",
+    "device": "桌面 Chrome 159 + Playwright，WebGL2/SwiftShader；竖屏为桌面模拟，非实体手机实测"
+  },
+  "summary": {
+    "total": 12,
+    "pass": 12,
+    "fail": 0
+  },
+  "results": [
+    {
+      "item": "线上原始 HTML 与部署产物 SHA-256 逐字节一致",
+      "ok": true,
+      "detail": "{\"online\":\"b36bb504bd8042a3b06339a022adb8e3d31ebd08bba4b9d02bbebf4082b6164f\",\"deploy\":\"b36bb504bd8042a3b06339a022adb8e3d31ebd08bba4b9d02bbebf4082b6164f\"}",
+      "evidence": "sha256 只读比对"
+    },
+    {
+      "item": "线上产物含 D10 事件实现与既有 R2/每日/生涯标记",
+      "ok": true,
+      "detail": "{\"scenicEventSpec\":true,\"scenicEventPose\":true,\"buildScenicEvent\":true,\"eventTint\":true,\"eventTintScope\":true,\"reflectSkip\":true,\"r2Routes\":true,\"dailyV1\":true,\"chapters\":true,\"sharecode\":true}",
+      "evidence": "HTML 源码只读"
+    },
+    {
+      "item": "线上着色器链接 7/7、0 失败",
+      "ok": true,
+      "detail": "{\"programs\":7,\"linked\":7,\"linkFailures\":0}",
+      "evidence": "只读 GL 计数"
+    },
+    {
+      "item": "线上 port（train）事件规格、净空与浓雾隐藏",
+      "ok": true,
+      "detail": "{\"info\":{\"kind\":\"train\",\"distance\":1100,\"L\":2028,\"center\":[513.9,58,-125.8],\"meshCount\":1080,\"pose\":{\"visible\":false,\"opacity\":0},\"minClear\":73.02,\"box\":{\"x0\":41514.3,\"y0\":-14891.2,\"x1\":223885.4,\"y1\":-2528.6},\"front\":369,\"inView\":0,\"eventTintUniform\":true,\"eventOpacityUniform\":true,\"view\":0,\"reduced\":false,\"heroD\":0,\"glError\":0},\"curve\":[{\"fog\":0,\"opacity\":1,\"visible\":true},{\"fog\":0.5,\"opacity\":1,\"visible\":true},{\"fog\":0.55,\"opacity\":0.75,\"visible\":true},{\"fog\":0.68,\"opacity\":0.1,\"visible\":true},{\"fog\":0.7,\"opacity\":0,\"visible\":false},{\"fog\":0.8,\"opacity\":0,\"visible\":false},{\"fog\":1,\"opacity\":0,\"visible\":false}]}",
+      "evidence": "只读探针"
+    },
+    {
+      "item": "线上 port 真实入口连续驾驶至全显阶段，同帧 A/B 可辨且无行车空间侵入",
+      "ok": true,
+      "detail": "{\"target\":1100,\"opacity\":1,\"visible\":true,\"boxDiff\":1728,\"total\":1728,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"hudSame\":true,\"glError\":0}",
+      "evidence": "真实入口+键盘驾驶+同帧像素 A/B"
+    },
+    {
+      "item": "线上 bay（whales）事件规格、净空与浓雾隐藏",
+      "ok": true,
+      "detail": "{\"info\":{\"kind\":\"whales\",\"distance\":1680,\"L\":1998,\"center\":[-95.3,39.8,-325.5],\"meshCount\":738,\"pose\":{\"visible\":false,\"opacity\":0},\"minClear\":59.95,\"box\":null,\"front\":0,\"inView\":0,\"eventTintUniform\":true,\"eventOpacityUniform\":true,\"view\":0,\"reduced\":false,\"heroD\":0,\"glError\":0},\"curve\":[{\"fog\":0,\"opacity\":1,\"visible\":true},{\"fog\":0.5,\"opacity\":1,\"visible\":true},{\"fog\":0.55,\"opacity\":0.75,\"visible\":true},{\"fog\":0.68,\"opacity\":0.1,\"visible\":true},{\"fog\":0.7,\"opacity\":0,\"visible\":false},{\"fog\":0.8,\"opacity\":0,\"visible\":false},{\"fog\":1,\"opacity\":0,\"visible\":false}]}",
+      "evidence": "只读探针"
+    },
+    {
+      "item": "线上 bay 真实入口连续驾驶至全显阶段，同帧 A/B 可辨且无行车空间侵入",
+      "ok": true,
+      "detail": "{\"target\":1680,\"opacity\":1,\"visible\":true,\"boxDiff\":1854,\"total\":2441,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"hudSame\":true,\"glError\":0}",
+      "evidence": "真实入口+键盘驾驶+同帧像素 A/B"
+    },
+    {
+      "item": "线上每日挑战仍只接受 R1、拒绝 R2",
+      "ok": true,
+      "detail": "{\"previewR2\":\"rejected\",\"startR2\":false,\"previewR1\":\"allowed\",\"startR1\":true,\"startedCode\":\"R1-0000001\"}",
+      "evidence": "真实预览接口"
+    },
+    {
+      "item": "线上 R2 地图册入口与三风格按钮可达",
+      "ok": true,
+      "detail": "{\"book\":{\"found\":true,\"text\":\"★ 收藏\",\"visible\":true,\"reachable\":true},\"styles\":[{\"found\":true,\"text\":\"高速\",\"visible\":true,\"reachable\":true},{\"found\":true,\"text\":\"技术\",\"visible\":true,\"reachable\":true},{\"found\":true,\"text\":\"山地\",\"visible\":true,\"reachable\":true}]}",
+      "evidence": "真实面板"
+    },
+    {
+      "item": "线上生涯「章节」入口保持",
+      "ok": true,
+      "detail": "[\"冲上领奖台  未通关\",\"连续弯道  未通关\",\"最后车手  未通关\",\"争分夺秒  未通关\",\"雨中驰行  未通关\",\"追上烈风  未通关\"]",
+      "evidence": "真实面板"
+    },
+    {
+      "item": "线上竖屏模拟视口开赛入口与夜港事件可用",
+      "ok": true,
+      "detail": "{\"mStart\":{\"found\":true,\"text\":\"开始比赛\",\"visible\":true,\"reachable\":true},\"kind\":\"train\",\"errs\":[]}",
+      "evidence": "桌面 Chrome 模拟视口，非实体手机"
+    },
+    {
+      "item": "线上核查未触发写类云请求、写类拦截为 0、无脚本错误",
+      "ok": true,
+      "detail": "{\"rpc\":[],\"blocked\":[],\"errs\":[]}",
+      "evidence": "模拟SDK+拦截+控制台"
+    }
+  ]
+}
