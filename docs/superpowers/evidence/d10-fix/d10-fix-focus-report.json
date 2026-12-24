@@ -1,0 +1,148 @@
+{
+  "meta": {
+    "at": "2026-12-24T09:17:20.284Z",
+    "elapsedMs": 38709,
+    "node": "v22.23.4",
+    "browser": "桌面 Chrome 159 via Playwright channel=chrome（WebGL2/SwiftShader）",
+    "env": "离线 game.invalid + 模拟 SDK + 合成存档；合成账号 10007；桌面模拟不描述为实体手机实测",
+    "part": "focus",
+    "productSha256": "bc696d4460572ad716724b88445512e4d387706cd1966571b161b7d9c404bcb1",
+    "baselineSha256": "b89817f8a8017c4a0372d66fba184d1154b2d69d886f191faa913768fd63f281"
+  },
+  "summary": {
+    "total": 21,
+    "pass": 21,
+    "fail": 0
+  },
+  "results": [
+    {
+      "item": "PC1280x800-reduced-guest 焦点 浓雾 0.5→0.7 单调衰减且 0.7 起不渲染",
+      "ok": true,
+      "detail": "[{\"fog\":0,\"opacity\":1,\"visible\":true},{\"fog\":0.2,\"opacity\":1,\"visible\":true},{\"fog\":0.4,\"opacity\":1,\"visible\":true},{\"fog\":0.5,\"opacity\":1,\"visible\":true},{\"fog\":0.52,\"opacity\":0.9,\"visible\":true},{\"fog\":0.55,\"opacity\":0.75,\"visible\":true},{\"fog\":0.58,\"opacity\":0.6,\"visible\":true},{\"fog\":0.6,\"opacity\":0.5,\"visible\":true},{\"fog\":0.64,\"opacity\":0.3,\"visible\":true},{\"fog\":0.68,\"opacity\":0.1,\"visible\":true},{\"fog\":0.7,\"opacity\":0,\"visible\":false},{\"fog\":0.8,\"opacity\":0,\"visible\":false},{\"fog\":1,\"opacity\":0,\"visible\":false}]",
+      "evidence": "[探针] 雾值曲线"
+    },
+    {
+      "item": "PC1280x800-reduced-guest 焦点 列车活动范围净空 ≥ 50 m",
+      "ok": true,
+      "detail": "{\"minClear\":72.39}",
+      "evidence": "[探针] meshDiag"
+    },
+    {
+      "item": "PC1280x800-reduced-guest 焦点 port/视角0 完整渐变可辨且净空/叠亮达标",
+      "ok": true,
+      "detail": "[{\"name\":\"o10\",\"d\":918.3,\"opacity\":0.2177,\"visible\":true,\"view\":0,\"inView\":1080,\"boxDiff\":1021,\"total\":1021,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":23,\"hudSame\":true,\"glError\":0},{\"name\":\"o40\",\"d\":922.7,\"opacity\":0.5105,\"visible\":true,\"view\":0,\"inView\":1080,\"boxDiff\":1611,\"total\":1611,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":69,\"hudSame\":true,\"glError\":0},{\"name\":\"o75\",\"d\":927.2,\"opacity\":0.8135,\"visible\":true,\"view\":0,\"inView\":1080,\"boxDiff\":1540,\"total\":1540,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":112,\"hudSame\":true,\"glError\":0},{\"name\":\"o100\",\"d\":960.4,\"opacity\":1,\"visible\":true,\"view\":0,\"inView\":1080,\"boxDiff\":2301,\"total\":2301,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":158,\"hudSame\":true,\"glError\":0},{\"name\":\"out50\",\"d\":1002.6,\"opacity\":0.4905,\"visible\":true,\"view\":0,\"inView\":1080,\"boxDiff\":3826,\"total\":3826,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":92,\"hudSame\":true,\"glError\":0},{\"name\":\"out15\",\"d\":1008.5,\"opacity\":0.0969,\"visible\":true,\"view\":0,\"inView\":1080,\"boxDiff\":890,\"total\":890,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":19,\"hudSame\":true,\"glError\":0}]",
+      "evidence": "真实连续驾驶+同帧 A/B"
+    },
+    {
+      "item": "PC1280x800-reduced-guest 焦点 port/视角1 完整渐变可辨且净空/叠亮达标",
+      "ok": true,
+      "detail": "[{\"name\":\"o10\",\"d\":918.3,\"opacity\":0.2177,\"visible\":true,\"view\":1,\"inView\":1080,\"boxDiff\":1394,\"total\":1394,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":26,\"hudSame\":true,\"glError\":0},{\"name\":\"o40\",\"d\":922.7,\"opacity\":0.5105,\"visible\":true,\"view\":1,\"inView\":1080,\"boxDiff\":1806,\"total\":1806,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":77,\"hudSame\":true,\"glError\":0},{\"name\":\"o75\",\"d\":927.2,\"opacity\":0.8135,\"visible\":true,\"view\":1,\"inView\":1080,\"boxDiff\":1859,\"total\":1859,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":117,\"hudSame\":true,\"glError\":0},{\"name\":\"o100\",\"d\":960.4,\"opacity\":1,\"visible\":true,\"view\":1,\"inView\":1080,\"boxDiff\":2574,\"total\":2574,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":165,\"hudSame\":true,\"glError\":0},{\"name\":\"out50\",\"d\":1002.6,\"opacity\":0.4905,\"visible\":true,\"view\":1,\"inView\":1080,\"boxDiff\":4324,\"total\":4324,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":91,\"hudSame\":true,\"glError\":0},{\"name\":\"out15\",\"d\":1008.5,\"opacity\":0.0969,\"visible\":true,\"view\":1,\"inView\":1080,\"boxDiff\":1044,\"total\":1044,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":21,\"hudSame\":true,\"glError\":0}]",
+      "evidence": "真实连续驾驶+同帧 A/B"
+    },
+    {
+      "item": "PC1280x800-reduced-guest 焦点 bay/视角0 完整渐变可辨且净空/叠亮达标",
+      "ok": true,
+      "detail": "[{\"name\":\"o10\",\"d\":1499.7,\"opacity\":0.3106,\"visible\":true,\"view\":0,\"inView\":738,\"boxDiff\":633,\"total\":652,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":41,\"hudSame\":true,\"glError\":0},{\"name\":\"o40\",\"d\":1502.5,\"opacity\":0.5012,\"visible\":true,\"view\":0,\"inView\":738,\"boxDiff\":1260,\"total\":1643,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":72,\"hudSame\":true,\"glError\":0},{\"name\":\"o75\",\"d\":1508.3,\"opacity\":0.8859,\"visible\":true,\"view\":0,\"inView\":738,\"boxDiff\":1582,\"total\":2070,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":126,\"hudSame\":true,\"glError\":0},{\"name\":\"o100\",\"d\":1540.4,\"opacity\":1,\"visible\":true,\"view\":0,\"inView\":738,\"boxDiff\":2025,\"total\":2503,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":169,\"hudSame\":true,\"glError\":0},{\"name\":\"out50\",\"d\":1582.2,\"opacity\":0.5195,\"visible\":true,\"view\":0,\"inView\":738,\"boxDiff\":2947,\"total\":3502,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":100,\"hudSame\":true,\"glError\":0},{\"name\":\"out15\",\"d\":1588.7,\"opacity\":0.0886,\"visible\":true,\"view\":0,\"inView\":738,\"boxDiff\":1415,\"total\":1415,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":14,\"hudSame\":true,\"glError\":0}]",
+      "evidence": "真实连续驾驶+同帧 A/B"
+    },
+    {
+      "item": "PC1280x800-reduced-guest 焦点 bay/视角1 完整渐变可辨且净空/叠亮达标",
+      "ok": true,
+      "detail": "[{\"name\":\"o10\",\"d\":1499.7,\"opacity\":0.3106,\"visible\":true,\"view\":1,\"inView\":738,\"boxDiff\":1176,\"total\":1353,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":49,\"hudSame\":true,\"glError\":0},{\"name\":\"o40\",\"d\":1502.5,\"opacity\":0.5012,\"visible\":true,\"view\":1,\"inView\":738,\"boxDiff\":1440,\"total\":1832,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":73,\"hudSame\":true,\"glError\":0},{\"name\":\"o75\",\"d\":1508.3,\"opacity\":0.8859,\"visible\":true,\"view\":1,\"inView\":738,\"boxDiff\":1632,\"total\":2105,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":124,\"hudSame\":true,\"glError\":0},{\"name\":\"o100\",\"d\":1540.4,\"opacity\":1,\"visible\":true,\"view\":1,\"inView\":738,\"boxDiff\":2094,\"total\":2668,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":171,\"hudSame\":true,\"glError\":0},{\"name\":\"out50\",\"d\":1582.2,\"opacity\":0.5195,\"visible\":true,\"view\":1,\"inView\":738,\"boxDiff\":3249,\"total\":3731,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":113,\"hudSame\":true,\"glError\":0},{\"name\":\"out15\",\"d\":1588.7,\"opacity\":0.0886,\"visible\":true,\"view\":1,\"inView\":738,\"boxDiff\":1599,\"total\":1599,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":15,\"hudSame\":true,\"glError\":0}]",
+      "evidence": "真实连续驾驶+同帧 A/B"
+    },
+    {
+      "item": "PC1280x800-reduced-guest 焦点 无写类 RPC 与脚本错误",
+      "ok": true,
+      "detail": "{\"errs\":[],\"blocked\":[]}",
+      "evidence": "模拟SDK"
+    },
+    {
+      "item": "横屏776x402-normal-login 焦点 浓雾 0.5→0.7 单调衰减且 0.7 起不渲染",
+      "ok": true,
+      "detail": "[{\"fog\":0,\"opacity\":1,\"visible\":true},{\"fog\":0.2,\"opacity\":1,\"visible\":true},{\"fog\":0.4,\"opacity\":1,\"visible\":true},{\"fog\":0.5,\"opacity\":1,\"visible\":true},{\"fog\":0.52,\"opacity\":0.9,\"visible\":true},{\"fog\":0.55,\"opacity\":0.75,\"visible\":true},{\"fog\":0.58,\"opacity\":0.6,\"visible\":true},{\"fog\":0.6,\"opacity\":0.5,\"visible\":true},{\"fog\":0.64,\"opacity\":0.3,\"visible\":true},{\"fog\":0.68,\"opacity\":0.1,\"visible\":true},{\"fog\":0.7,\"opacity\":0,\"visible\":false},{\"fog\":0.8,\"opacity\":0,\"visible\":false},{\"fog\":1,\"opacity\":0,\"visible\":false}]",
+      "evidence": "[探针] 雾值曲线"
+    },
+    {
+      "item": "横屏776x402-normal-login 焦点 列车活动范围净空 ≥ 50 m",
+      "ok": true,
+      "detail": "{\"minClear\":71.98}",
+      "evidence": "[探针] meshDiag"
+    },
+    {
+      "item": "横屏776x402-normal-login 焦点 port/视角0 完整渐变可辨且净空/叠亮达标",
+      "ok": true,
+      "detail": "[{\"name\":\"o10\",\"d\":918.3,\"opacity\":0.2177,\"visible\":true,\"view\":0,\"inView\":1080,\"boxDiff\":317,\"total\":317,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":29,\"hudSame\":true,\"glError\":0},{\"name\":\"o40\",\"d\":922.7,\"opacity\":0.5105,\"visible\":true,\"view\":0,\"inView\":1080,\"boxDiff\":328,\"total\":328,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":69,\"hudSame\":true,\"glError\":0},{\"name\":\"o75\",\"d\":927.2,\"opacity\":0.8135,\"visible\":true,\"view\":0,\"inView\":1080,\"boxDiff\":377,\"total\":377,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":113,\"hudSame\":true,\"glError\":0},{\"name\":\"o100\",\"d\":960.4,\"opacity\":1,\"visible\":true,\"view\":0,\"inView\":1080,\"boxDiff\":494,\"total\":494,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":156,\"hudSame\":true,\"glError\":0},{\"name\":\"out50\",\"d\":1002.6,\"opacity\":0.4905,\"visible\":true,\"view\":0,\"inView\":1080,\"boxDiff\":799,\"total\":801,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":81,\"hudSame\":true,\"glError\":0},{\"name\":\"out15\",\"d\":1008.5,\"opacity\":0.0969,\"visible\":true,\"view\":0,\"inView\":1080,\"boxDiff\":143,\"total\":143,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":16,\"hudSame\":true,\"glError\":0}]",
+      "evidence": "真实连续驾驶+同帧 A/B"
+    },
+    {
+      "item": "横屏776x402-normal-login 焦点 port/视角1 完整渐变可辨且净空/叠亮达标",
+      "ok": true,
+      "detail": "[{\"name\":\"o10\",\"d\":918.3,\"opacity\":0.2177,\"visible\":true,\"view\":1,\"inView\":1080,\"boxDiff\":325,\"total\":325,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":28,\"hudSame\":true,\"glError\":0},{\"name\":\"o40\",\"d\":922.7,\"opacity\":0.5105,\"visible\":true,\"view\":1,\"inView\":1080,\"boxDiff\":419,\"total\":419,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":73,\"hudSame\":true,\"glError\":0},{\"name\":\"o75\",\"d\":927.2,\"opacity\":0.8135,\"visible\":true,\"view\":1,\"inView\":1080,\"boxDiff\":436,\"total\":436,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":118,\"hudSame\":true,\"glError\":0},{\"name\":\"o100\",\"d\":960.4,\"opacity\":1,\"visible\":true,\"view\":1,\"inView\":1080,\"boxDiff\":559,\"total\":559,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":164,\"hudSame\":true,\"glError\":0},{\"name\":\"out50\",\"d\":1002.6,\"opacity\":0.4905,\"visible\":true,\"view\":1,\"inView\":1080,\"boxDiff\":849,\"total\":849,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":89,\"hudSame\":true,\"glError\":0},{\"name\":\"out15\",\"d\":1008.5,\"opacity\":0.0969,\"visible\":true,\"view\":1,\"inView\":1080,\"boxDiff\":180,\"total\":180,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":18,\"hudSame\":true,\"glError\":0}]",
+      "evidence": "真实连续驾驶+同帧 A/B"
+    },
+    {
+      "item": "横屏776x402-normal-login 焦点 bay/视角0 完整渐变可辨且净空/叠亮达标",
+      "ok": true,
+      "detail": "[{\"name\":\"o10\",\"d\":1499.7,\"opacity\":0.3106,\"visible\":true,\"view\":0,\"inView\":738,\"boxDiff\":127,\"total\":153,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":40,\"hudSame\":true,\"glError\":0},{\"name\":\"o40\",\"d\":1502.5,\"opacity\":0.5012,\"visible\":true,\"view\":0,\"inView\":738,\"boxDiff\":242,\"total\":311,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":64,\"hudSame\":true,\"glError\":0},{\"name\":\"o75\",\"d\":1508.3,\"opacity\":0.8859,\"visible\":true,\"view\":0,\"inView\":738,\"boxDiff\":321,\"total\":443,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":104,\"hudSame\":true,\"glError\":0},{\"name\":\"o100\",\"d\":1540.4,\"opacity\":1,\"visible\":true,\"view\":0,\"inView\":738,\"boxDiff\":519,\"total\":783,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":132,\"hudSame\":true,\"glError\":0},{\"name\":\"out50\",\"d\":1582.2,\"opacity\":0.5195,\"visible\":true,\"view\":0,\"inView\":738,\"boxDiff\":768,\"total\":946,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":77,\"hudSame\":true,\"glError\":0},{\"name\":\"out15\",\"d\":1588.7,\"opacity\":0.0886,\"visible\":true,\"view\":0,\"inView\":738,\"boxDiff\":175,\"total\":175,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":9,\"hudSame\":true,\"glError\":0}]",
+      "evidence": "真实连续驾驶+同帧 A/B"
+    },
+    {
+      "item": "横屏776x402-normal-login 焦点 bay/视角1 完整渐变可辨且净空/叠亮达标",
+      "ok": true,
+      "detail": "[{\"name\":\"o10\",\"d\":1499.7,\"opacity\":0.3106,\"visible\":true,\"view\":1,\"inView\":738,\"boxDiff\":133,\"total\":147,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":40,\"hudSame\":true,\"glError\":0},{\"name\":\"o40\",\"d\":1502.5,\"opacity\":0.5012,\"visible\":true,\"view\":1,\"inView\":738,\"boxDiff\":199,\"total\":225,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":61,\"hudSame\":true,\"glError\":0},{\"name\":\"o75\",\"d\":1508.3,\"opacity\":0.8859,\"visible\":true,\"view\":1,\"inView\":738,\"boxDiff\":377,\"total\":489,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":105,\"hudSame\":true,\"glError\":0},{\"name\":\"o100\",\"d\":1540.4,\"opacity\":1,\"visible\":true,\"view\":1,\"inView\":738,\"boxDiff\":504,\"total\":853,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":139,\"hudSame\":true,\"glError\":0},{\"name\":\"out50\",\"d\":1582.2,\"opacity\":0.5195,\"visible\":true,\"view\":1,\"inView\":738,\"boxDiff\":872,\"total\":1007,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":87,\"hudSame\":true,\"glError\":0},{\"name\":\"out15\",\"d\":1588.7,\"opacity\":0.0886,\"visible\":true,\"view\":1,\"inView\":738,\"boxDiff\":273,\"total\":273,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":10,\"hudSame\":true,\"glError\":0}]",
+      "evidence": "真实连续驾驶+同帧 A/B"
+    },
+    {
+      "item": "横屏776x402-normal-login 焦点 无写类 RPC 与脚本错误",
+      "ok": true,
+      "detail": "{\"errs\":[],\"blocked\":[]}",
+      "evidence": "模拟SDK"
+    },
+    {
+      "item": "竖屏402x776-reduced-guest 焦点 浓雾 0.5→0.7 单调衰减且 0.7 起不渲染",
+      "ok": true,
+      "detail": "[{\"fog\":0,\"opacity\":1,\"visible\":true},{\"fog\":0.2,\"opacity\":1,\"visible\":true},{\"fog\":0.4,\"opacity\":1,\"visible\":true},{\"fog\":0.5,\"opacity\":1,\"visible\":true},{\"fog\":0.52,\"opacity\":0.9,\"visible\":true},{\"fog\":0.55,\"opacity\":0.75,\"visible\":true},{\"fog\":0.58,\"opacity\":0.6,\"visible\":true},{\"fog\":0.6,\"opacity\":0.5,\"visible\":true},{\"fog\":0.64,\"opacity\":0.3,\"visible\":true},{\"fog\":0.68,\"opacity\":0.1,\"visible\":true},{\"fog\":0.7,\"opacity\":0,\"visible\":false},{\"fog\":0.8,\"opacity\":0,\"visible\":false},{\"fog\":1,\"opacity\":0,\"visible\":false}]",
+      "evidence": "[探针] 雾值曲线"
+    },
+    {
+      "item": "竖屏402x776-reduced-guest 焦点 列车活动范围净空 ≥ 50 m",
+      "ok": true,
+      "detail": "{\"minClear\":72.39}",
+      "evidence": "[探针] meshDiag"
+    },
+    {
+      "item": "竖屏402x776-reduced-guest 焦点 port/视角0 完整渐变可辨且净空/叠亮达标",
+      "ok": true,
+      "detail": "[{\"name\":\"o10\",\"d\":918.3,\"opacity\":0.2177,\"visible\":true,\"view\":0,\"inView\":234,\"boxDiff\":267,\"total\":267,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":21,\"hudSame\":true,\"glError\":0},{\"name\":\"o40\",\"d\":922.7,\"opacity\":0.5105,\"visible\":true,\"view\":0,\"inView\":468,\"boxDiff\":525,\"total\":525,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":55,\"hudSame\":true,\"glError\":0},{\"name\":\"o75\",\"d\":927.2,\"opacity\":0.8135,\"visible\":true,\"view\":0,\"inView\":702,\"boxDiff\":746,\"total\":746,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":89,\"hudSame\":true,\"glError\":0},{\"name\":\"o100\",\"d\":960.4,\"opacity\":1,\"visible\":true,\"view\":0,\"inView\":1080,\"boxDiff\":1249,\"total\":1249,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":152,\"hudSame\":true,\"glError\":0},{\"name\":\"out50\",\"d\":1002.6,\"opacity\":0.4905,\"visible\":true,\"view\":0,\"inView\":1080,\"boxDiff\":2046,\"total\":2046,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":87,\"hudSame\":true,\"glError\":0},{\"name\":\"out15\",\"d\":1008.5,\"opacity\":0.0969,\"visible\":true,\"view\":0,\"inView\":990,\"boxDiff\":365,\"total\":365,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":18,\"hudSame\":true,\"glError\":0}]",
+      "evidence": "真实连续驾驶+同帧 A/B"
+    },
+    {
+      "item": "竖屏402x776-reduced-guest 焦点 port/视角1 完整渐变可辨且净空/叠亮达标",
+      "ok": true,
+      "detail": "[{\"name\":\"o10\",\"d\":918.3,\"opacity\":0.2177,\"visible\":true,\"view\":1,\"inView\":126,\"boxDiff\":117,\"total\":117,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":21,\"hudSame\":true,\"glError\":0},{\"name\":\"o40\",\"d\":922.7,\"opacity\":0.5105,\"visible\":true,\"view\":1,\"inView\":315,\"boxDiff\":363,\"total\":363,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":55,\"hudSame\":true,\"glError\":0},{\"name\":\"o75\",\"d\":927.2,\"opacity\":0.8135,\"visible\":true,\"view\":1,\"inView\":522,\"boxDiff\":631,\"total\":631,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":91,\"hudSame\":true,\"glError\":0},{\"name\":\"o100\",\"d\":960.4,\"opacity\":1,\"visible\":true,\"view\":1,\"inView\":1080,\"boxDiff\":1406,\"total\":1406,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":158,\"hudSame\":true,\"glError\":0},{\"name\":\"out50\",\"d\":1002.6,\"opacity\":0.4905,\"visible\":true,\"view\":1,\"inView\":1080,\"boxDiff\":2278,\"total\":2278,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":88,\"hudSame\":true,\"glError\":0},{\"name\":\"out15\",\"d\":1008.5,\"opacity\":0.0969,\"visible\":true,\"view\":1,\"inView\":711,\"boxDiff\":185,\"total\":185,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":19,\"hudSame\":true,\"glError\":0}]",
+      "evidence": "真实连续驾驶+同帧 A/B"
+    },
+    {
+      "item": "竖屏402x776-reduced-guest 焦点 bay/视角0 完整渐变可辨且净空/叠亮达标",
+      "ok": true,
+      "detail": "[{\"name\":\"o10\",\"d\":1499.7,\"opacity\":0.3106,\"visible\":true,\"view\":0,\"inView\":732,\"boxDiff\":415,\"total\":467,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":39,\"hudSame\":true,\"glError\":0},{\"name\":\"o40\",\"d\":1502.5,\"opacity\":0.5012,\"visible\":true,\"view\":0,\"inView\":738,\"boxDiff\":751,\"total\":1084,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":70,\"hudSame\":true,\"glError\":0},{\"name\":\"o75\",\"d\":1508.3,\"opacity\":0.8859,\"visible\":true,\"view\":0,\"inView\":738,\"boxDiff\":931,\"total\":1335,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":116,\"hudSame\":true,\"glError\":0},{\"name\":\"o100\",\"d\":1540.4,\"opacity\":1,\"visible\":true,\"view\":0,\"inView\":738,\"boxDiff\":1112,\"total\":1515,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":154,\"hudSame\":true,\"glError\":0},{\"name\":\"out50\",\"d\":1582.2,\"opacity\":0.5195,\"visible\":true,\"view\":0,\"inView\":738,\"boxDiff\":1615,\"total\":2084,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":79,\"hudSame\":true,\"glError\":0},{\"name\":\"out15\",\"d\":1588.7,\"opacity\":0.0886,\"visible\":true,\"view\":0,\"inView\":738,\"boxDiff\":771,\"total\":771,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":16,\"hudSame\":true,\"glError\":0}]",
+      "evidence": "真实连续驾驶+同帧 A/B"
+    },
+    {
+      "item": "竖屏402x776-reduced-guest 焦点 bay/视角1 完整渐变可辨且净空/叠亮达标",
+      "ok": true,
+      "detail": "[{\"name\":\"o10\",\"d\":1499.7,\"opacity\":0.3106,\"visible\":true,\"view\":1,\"inView\":417,\"boxDiff\":132,\"total\":136,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":41,\"hudSame\":true,\"glError\":0},{\"name\":\"o40\",\"d\":1502.5,\"opacity\":0.5012,\"visible\":true,\"view\":1,\"inView\":417,\"boxDiff\":372,\"total\":451,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":68,\"hudSame\":true,\"glError\":0},{\"name\":\"o75\",\"d\":1508.3,\"opacity\":0.8859,\"visible\":true,\"view\":1,\"inView\":435,\"boxDiff\":525,\"total\":642,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":120,\"hudSame\":true,\"glError\":0},{\"name\":\"o100\",\"d\":1540.4,\"opacity\":1,\"visible\":true,\"view\":1,\"inView\":738,\"boxDiff\":1331,\"total\":1724,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":165,\"hudSame\":true,\"glError\":0},{\"name\":\"out50\",\"d\":1582.2,\"opacity\":0.5195,\"visible\":true,\"view\":1,\"inView\":738,\"boxDiff\":1904,\"total\":2413,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":86,\"hudSame\":true,\"glError\":0},{\"name\":\"out15\",\"d\":1588.7,\"opacity\":0.0886,\"visible\":true,\"view\":1,\"inView\":738,\"boxDiff\":870,\"total\":870,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":14,\"hudSame\":true,\"glError\":0}]",
+      "evidence": "真实连续驾驶+同帧 A/B"
+    },
+    {
+      "item": "竖屏402x776-reduced-guest 焦点 无写类 RPC 与脚本错误",
+      "ok": true,
+      "detail": "{\"errs\":[],\"blocked\":[]}",
+      "evidence": "模拟SDK"
+    }
+  ],
+  "perf": null,
+  "local": null,
+  "existing": null
+}

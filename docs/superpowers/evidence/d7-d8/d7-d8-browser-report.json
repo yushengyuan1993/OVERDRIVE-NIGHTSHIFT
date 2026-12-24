@@ -1,13 +1,13 @@
 {
   "meta": {
-    "at": "2026-12-23T14:00:04.877Z",
-    "elapsedMs": 2164295,
+    "at": "2026-12-24T11:07:15.529Z",
+    "elapsedMs": 2136558,
     "node": "v22.23.4",
     "browser": "桌面 Chrome 159 via Playwright channel=chrome（WebGL2/SwiftShader）",
     "env": "离线 game.invalid + 模拟 SDK + 合成存档；合成测试账号 10007；桌面模拟不描述为实体手机实测",
     "part": "all",
-    "shots": true,
-    "productSha256": "0e40bceeb3d34e762eb4e69510c71a7e7d709938c8c0a4105db8d77dc5bea620",
+    "shots": false,
+    "productSha256": "953a45a76ab1009d3ccee99e14397e569c026b996a3cdbad0104145c24737515",
     "baselineSha256": "d632949c85357f58b76e1e3942935bf5cc423297ad1109afc7e915e9b6e15c72"
   },
   "summary": {
@@ -925,19 +925,19 @@
     {
       "item": "竖屏402x776 夜港与熔芯帧时间中位数/P95 与基线相当（无明显性能退化）",
       "ok": true,
-      "detail": "{\"baseline\":{\"port\":[0.5,0.8],\"rift\":[0.4,0.6]},\"current\":{\"port\":[0.5,0.8],\"rift\":[0.4,0.6]}}",
+      "detail": "{\"baseline\":{\"port\":[0.5,0.7],\"rift\":[0.4,0.5]},\"current\":{\"port\":[0.5,0.7],\"rift\":[0.4,0.6]}}",
       "evidence": "7 轮交替同条件采样"
     },
     {
       "item": "竖屏402x776 两图切图耗时与基线相当",
       "ok": true,
-      "detail": "{\"baseline\":[60.5,55.7],\"current\":[61,55.1]}",
+      "detail": "{\"baseline\":[60.2,55.9],\"current\":[60.5,55.7]}",
       "evidence": "12/24 次切图"
     },
     {
-      "item": "竖屏402x776 反复切图后 WebGL 活动资源无泄漏且与基线一致",
+      "item": "竖屏402x776 反复切图后 WebGL 活动资源无泄漏（夜港常驻 +1 事件网格、切至熔芯后释放并与基线一致）",
       "ok": true,
-      "detail": "{\"baseline\":[{\"buffer\":17,\"vertexArray\":17,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":72,\"deleted\":20},{\"buffer\":17,\"vertexArray\":17,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":144,\"deleted\":92},{\"buffer\":17,\"vertexArray\":17,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":288,\"deleted\":236},{\"programs\":7,\"linked\":7,\"linkFailures\":0,\"fixedRiftUniform\":false,\"fixedRiftValue\":null,\"cityLinked\":true,\"shaderSourceHasFixedRift\":false}],\"current\":[{\"buffer\":17,\"vertexArray\":17,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":72,\"deleted\":20},{\"buffer\":17,\"vertexArray\":17,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":144,\"deleted\":92},{\"buffer\":17,\"vertexArray\":17,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":288,\"deleted\":236},{\"programs\":7,\"linked\":7,\"linkFailures\":0,\"fixedRiftUniform\":true,\"fixedRiftValue\":1,\"cityLinked\":true,\"shaderSourceHasFixedRift\":true}]}",
+      "detail": "{\"baseline\":[{\"buffer\":17,\"vertexArray\":17,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":72,\"deleted\":20},{\"buffer\":17,\"vertexArray\":17,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":144,\"deleted\":92},{\"buffer\":17,\"vertexArray\":17,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":288,\"deleted\":236},{\"programs\":7,\"linked\":7,\"linkFailures\":0,\"fixedRiftUniform\":false,\"fixedRiftValue\":null,\"cityLinked\":true,\"shaderSourceHasFixedRift\":false}],\"current\":[{\"buffer\":18,\"vertexArray\":18,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":76,\"deleted\":22},{\"buffer\":17,\"vertexArray\":17,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":160,\"deleted\":108},{\"buffer\":17,\"vertexArray\":17,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":328,\"deleted\":276},{\"programs\":7,\"linked\":7,\"linkFailures\":0,\"fixedRiftUniform\":true,\"fixedRiftValue\":1,\"cityLinked\":true,\"shaderSourceHasFixedRift\":true}],\"note\":\"gl0 夜港含常驻事件网格 +1 buffer/+1 VAO；12/24 次切图落在熔芯，活动对象与基线一致、create/delete 配对相等\"}",
       "evidence": "WebGL2 create/delete 计数+着色器状态"
     },
     {
@@ -949,19 +949,19 @@
     {
       "item": "PC1280x800 夜港与熔芯帧时间中位数/P95 与基线相当（无明显性能退化）",
       "ok": true,
-      "detail": "{\"baseline\":{\"port\":[0.6,1],\"rift\":[0.5,0.7]},\"current\":{\"port\":[0.5,0.9],\"rift\":[0.4,0.6]}}",
+      "detail": "{\"baseline\":{\"port\":[0.5,0.7],\"rift\":[0.4,0.6]},\"current\":{\"port\":[0.4,0.8],\"rift\":[0.4,0.6]}}",
       "evidence": "7 轮交替同条件采样"
     },
     {
       "item": "PC1280x800 两图切图耗时与基线相当",
       "ok": true,
-      "detail": "{\"baseline\":[58.7,55.5],\"current\":[57.8,55]}",
+      "detail": "{\"baseline\":[55.6,55],\"current\":[53.4,54.5]}",
       "evidence": "12/24 次切图"
     },
     {
-      "item": "PC1280x800 反复切图后 WebGL 活动资源无泄漏且与基线一致",
+      "item": "PC1280x800 反复切图后 WebGL 活动资源无泄漏（夜港常驻 +1 事件网格、切至熔芯后释放并与基线一致）",
       "ok": true,
-      "detail": "{\"baseline\":[{\"buffer\":16,\"vertexArray\":16,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":70,\"deleted\":20},{\"buffer\":16,\"vertexArray\":16,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":142,\"deleted\":92},{\"buffer\":16,\"vertexArray\":16,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":286,\"deleted\":236},{\"programs\":7,\"linked\":7,\"linkFailures\":0,\"fixedRiftUniform\":false,\"fixedRiftValue\":null,\"cityLinked\":true,\"shaderSourceHasFixedRift\":false}],\"current\":[{\"buffer\":16,\"vertexArray\":16,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":70,\"deleted\":20},{\"buffer\":16,\"vertexArray\":16,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":142,\"deleted\":92},{\"buffer\":16,\"vertexArray\":16,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":286,\"deleted\":236},{\"programs\":7,\"linked\":7,\"linkFailures\":0,\"fixedRiftUniform\":true,\"fixedRiftValue\":1,\"cityLinked\":true,\"shaderSourceHasFixedRift\":true}]}",
+      "detail": "{\"baseline\":[{\"buffer\":16,\"vertexArray\":16,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":70,\"deleted\":20},{\"buffer\":16,\"vertexArray\":16,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":142,\"deleted\":92},{\"buffer\":16,\"vertexArray\":16,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":286,\"deleted\":236},{\"programs\":7,\"linked\":7,\"linkFailures\":0,\"fixedRiftUniform\":false,\"fixedRiftValue\":null,\"cityLinked\":true,\"shaderSourceHasFixedRift\":false}],\"current\":[{\"buffer\":17,\"vertexArray\":17,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":74,\"deleted\":22},{\"buffer\":16,\"vertexArray\":16,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":158,\"deleted\":108},{\"buffer\":16,\"vertexArray\":16,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":326,\"deleted\":276},{\"programs\":7,\"linked\":7,\"linkFailures\":0,\"fixedRiftUniform\":true,\"fixedRiftValue\":1,\"cityLinked\":true,\"shaderSourceHasFixedRift\":true}],\"note\":\"gl0 夜港含常驻事件网格 +1 buffer/+1 VAO；12/24 次切图落在熔芯，活动对象与基线一致、create/delete 配对相等\"}",
       "evidence": "WebGL2 create/delete 计数+着色器状态"
     },
     {
@@ -1990,7 +1990,7 @@
       "samples": [
         {
           "d": 20,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-guest-晴-跟车-chase-20.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -2314,7 +2314,7 @@
         },
         {
           "d": 60,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-guest-晴-跟车-chase-60.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -2638,7 +2638,7 @@
         },
         {
           "d": 100,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-guest-晴-跟车-chase-100.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -2960,7 +2960,7 @@
         },
         {
           "d": 120,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-guest-晴-跟车-chase-120.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -3276,7 +3276,7 @@
         },
         {
           "d": 140,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-guest-晴-跟车-chase-140.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -3592,7 +3592,7 @@
         },
         {
           "d": 380,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-guest-晴-跟车-chase-380.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -3906,7 +3906,7 @@
         },
         {
           "d": 400,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-guest-晴-跟车-chase-400.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -4219,7 +4219,7 @@
         },
         {
           "d": 420,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-guest-晴-跟车-chase-420.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -4533,7 +4533,7 @@
         },
         {
           "d": 440,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-guest-晴-跟车-chase-440.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -4834,7 +4834,7 @@
         },
         {
           "d": 464,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-guest-晴-跟车-chase-464.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -5129,7 +5129,7 @@
         },
         {
           "d": 509,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-guest-晴-跟车-chase-509.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -5607,7 +5607,7 @@
       "samples": [
         {
           "d": 20,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-guest-雨-车头-hood-20.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -5900,7 +5900,7 @@
         },
         {
           "d": 60,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-guest-雨-车头-hood-60.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -6194,7 +6194,7 @@
         },
         {
           "d": 100,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-guest-雨-车头-hood-100.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -6500,7 +6500,7 @@
         },
         {
           "d": 120,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-guest-雨-车头-hood-120.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -6806,7 +6806,7 @@
         },
         {
           "d": 140,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-guest-雨-车头-hood-140.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -7112,7 +7112,7 @@
         },
         {
           "d": 380,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-guest-雨-车头-hood-380.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -7384,7 +7384,7 @@
         },
         {
           "d": 400,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-guest-雨-车头-hood-400.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -7656,7 +7656,7 @@
         },
         {
           "d": 420,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-guest-雨-车头-hood-420.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -7928,7 +7928,7 @@
         },
         {
           "d": 440,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-guest-雨-车头-hood-440.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -8198,7 +8198,7 @@
         },
         {
           "d": 464,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-guest-雨-车头-hood-464.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -8464,7 +8464,7 @@
         },
         {
           "d": 509,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-guest-雨-车头-hood-509.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -8920,7 +8920,7 @@
       "samples": [
         {
           "d": 20,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-guest-雨-跟车-减少动态效果-chase-20.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -9244,7 +9244,7 @@
         },
         {
           "d": 60,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-guest-雨-跟车-减少动态效果-chase-60.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -9568,7 +9568,7 @@
         },
         {
           "d": 100,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-guest-雨-跟车-减少动态效果-chase-100.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -9888,7 +9888,7 @@
         },
         {
           "d": 120,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-guest-雨-跟车-减少动态效果-chase-120.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -10204,7 +10204,7 @@
         },
         {
           "d": 140,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-guest-雨-跟车-减少动态效果-chase-140.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -10520,7 +10520,7 @@
         },
         {
           "d": 380,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-guest-雨-跟车-减少动态效果-chase-380.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -10800,7 +10800,7 @@
         },
         {
           "d": 400,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-guest-雨-跟车-减少动态效果-chase-400.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -11082,7 +11082,7 @@
         },
         {
           "d": 420,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-guest-雨-跟车-减少动态效果-chase-420.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -11364,7 +11364,7 @@
         },
         {
           "d": 440,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-guest-雨-跟车-减少动态效果-chase-440.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -11648,7 +11648,7 @@
         },
         {
           "d": 464,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-guest-雨-跟车-减少动态效果-chase-464.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -11924,7 +11924,7 @@
         },
         {
           "d": 509,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-guest-雨-跟车-减少动态效果-chase-509.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -12394,7 +12394,7 @@
       "samples": [
         {
           "d": 20,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-login-晴-跟车-chase-20.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -12718,7 +12718,7 @@
         },
         {
           "d": 60,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-login-晴-跟车-chase-60.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -13042,7 +13042,7 @@
         },
         {
           "d": 100,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-login-晴-跟车-chase-100.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -13364,7 +13364,7 @@
         },
         {
           "d": 120,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-login-晴-跟车-chase-120.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -13680,7 +13680,7 @@
         },
         {
           "d": 140,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-login-晴-跟车-chase-140.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -13996,7 +13996,7 @@
         },
         {
           "d": 380,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-login-晴-跟车-chase-380.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -14310,7 +14310,7 @@
         },
         {
           "d": 400,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-login-晴-跟车-chase-400.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -14623,7 +14623,7 @@
         },
         {
           "d": 420,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-login-晴-跟车-chase-420.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -14937,7 +14937,7 @@
         },
         {
           "d": 440,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-login-晴-跟车-chase-440.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -15238,7 +15238,7 @@
         },
         {
           "d": 464,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-login-晴-跟车-chase-464.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -15533,7 +15533,7 @@
         },
         {
           "d": 509,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-login-晴-跟车-chase-509.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -16014,7 +16014,7 @@
       "samples": [
         {
           "d": 20,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-login-雨-车头-hood-20.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -16307,7 +16307,7 @@
         },
         {
           "d": 60,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-login-雨-车头-hood-60.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -16601,7 +16601,7 @@
         },
         {
           "d": 100,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-login-雨-车头-hood-100.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -16907,7 +16907,7 @@
         },
         {
           "d": 120,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-login-雨-车头-hood-120.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -17213,7 +17213,7 @@
         },
         {
           "d": 140,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-login-雨-车头-hood-140.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -17519,7 +17519,7 @@
         },
         {
           "d": 380,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-login-雨-车头-hood-380.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -17791,7 +17791,7 @@
         },
         {
           "d": 400,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-login-雨-车头-hood-400.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -18063,7 +18063,7 @@
         },
         {
           "d": 420,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-login-雨-车头-hood-420.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -18335,7 +18335,7 @@
         },
         {
           "d": 440,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-login-雨-车头-hood-440.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -18605,7 +18605,7 @@
         },
         {
           "d": 464,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-login-雨-车头-hood-464.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -18871,7 +18871,7 @@
         },
         {
           "d": 509,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-login-雨-车头-hood-509.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -19330,7 +19330,7 @@
       "samples": [
         {
           "d": 20,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-login-雨-跟车-减少动态效果-chase-20.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -19654,7 +19654,7 @@
         },
         {
           "d": 60,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-login-雨-跟车-减少动态效果-chase-60.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -19978,7 +19978,7 @@
         },
         {
           "d": 100,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-login-雨-跟车-减少动态效果-chase-100.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -20298,7 +20298,7 @@
         },
         {
           "d": 120,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-login-雨-跟车-减少动态效果-chase-120.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -20614,7 +20614,7 @@
         },
         {
           "d": 140,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-login-雨-跟车-减少动态效果-chase-140.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -20930,7 +20930,7 @@
         },
         {
           "d": 380,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-login-雨-跟车-减少动态效果-chase-380.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -21210,7 +21210,7 @@
         },
         {
           "d": 400,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-login-雨-跟车-减少动态效果-chase-400.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -21492,7 +21492,7 @@
         },
         {
           "d": 420,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-login-雨-跟车-减少动态效果-chase-420.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -21774,7 +21774,7 @@
         },
         {
           "d": 440,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-login-雨-跟车-减少动态效果-chase-440.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -22058,7 +22058,7 @@
         },
         {
           "d": 464,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-login-雨-跟车-减少动态效果-chase-464.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -22334,7 +22334,7 @@
         },
         {
           "d": 509,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-竖屏402x776-login-雨-跟车-减少动态效果-chase-509.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -22801,7 +22801,7 @@
       "samples": [
         {
           "d": 20,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-guest-晴-跟车-chase-20.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -23124,7 +23124,7 @@
         },
         {
           "d": 60,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-guest-晴-跟车-chase-60.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -23447,7 +23447,7 @@
         },
         {
           "d": 100,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-guest-晴-跟车-chase-100.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -23770,7 +23770,7 @@
         },
         {
           "d": 120,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-guest-晴-跟车-chase-120.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -24085,7 +24085,7 @@
         },
         {
           "d": 140,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-guest-晴-跟车-chase-140.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -24400,7 +24400,7 @@
         },
         {
           "d": 380,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-guest-晴-跟车-chase-380.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -24713,7 +24713,7 @@
         },
         {
           "d": 400,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-guest-晴-跟车-chase-400.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -25025,7 +25025,7 @@
         },
         {
           "d": 420,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-guest-晴-跟车-chase-420.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -25338,7 +25338,7 @@
         },
         {
           "d": 440,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-guest-晴-跟车-chase-440.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -25640,7 +25640,7 @@
         },
         {
           "d": 464,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-guest-晴-跟车-chase-464.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -25938,7 +25938,7 @@
         },
         {
           "d": 509,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-guest-晴-跟车-chase-509.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -26435,7 +26435,7 @@
       "samples": [
         {
           "d": 20,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-guest-雨-车头-hood-20.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -26747,7 +26747,7 @@
         },
         {
           "d": 60,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-guest-雨-车头-hood-60.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -27060,7 +27060,7 @@
         },
         {
           "d": 100,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-guest-雨-车头-hood-100.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -27373,7 +27373,7 @@
         },
         {
           "d": 120,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-guest-雨-车头-hood-120.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -27678,7 +27678,7 @@
         },
         {
           "d": 140,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-guest-雨-车头-hood-140.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -27983,7 +27983,7 @@
         },
         {
           "d": 380,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-guest-雨-车头-hood-380.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -28256,7 +28256,7 @@
         },
         {
           "d": 400,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-guest-雨-车头-hood-400.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -28529,7 +28529,7 @@
         },
         {
           "d": 420,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-guest-雨-车头-hood-420.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -28802,7 +28802,7 @@
         },
         {
           "d": 440,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-guest-雨-车头-hood-440.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -29075,7 +29075,7 @@
         },
         {
           "d": 464,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-guest-雨-车头-hood-464.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -29340,7 +29340,7 @@
         },
         {
           "d": 509,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-guest-雨-车头-hood-509.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -29795,7 +29795,7 @@
       "samples": [
         {
           "d": 20,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-guest-雨-跟车-减少动态效果-chase-20.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -30118,7 +30118,7 @@
         },
         {
           "d": 60,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-guest-雨-跟车-减少动态效果-chase-60.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -30441,7 +30441,7 @@
         },
         {
           "d": 100,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-guest-雨-跟车-减少动态效果-chase-100.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -30764,7 +30764,7 @@
         },
         {
           "d": 120,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-guest-雨-跟车-减少动态效果-chase-120.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -31079,7 +31079,7 @@
         },
         {
           "d": 140,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-guest-雨-跟车-减少动态效果-chase-140.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -31394,7 +31394,7 @@
         },
         {
           "d": 380,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-guest-雨-跟车-减少动态效果-chase-380.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -31687,7 +31687,7 @@
         },
         {
           "d": 400,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-guest-雨-跟车-减少动态效果-chase-400.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -31970,7 +31970,7 @@
         },
         {
           "d": 420,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-guest-雨-跟车-减少动态效果-chase-420.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -32253,7 +32253,7 @@
         },
         {
           "d": 440,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-guest-雨-跟车-减少动态效果-chase-440.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -32536,7 +32536,7 @@
         },
         {
           "d": 464,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-guest-雨-跟车-减少动态效果-chase-464.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -32813,7 +32813,7 @@
         },
         {
           "d": 509,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-guest-雨-跟车-减少动态效果-chase-509.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -33282,7 +33282,7 @@
       "samples": [
         {
           "d": 20,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-login-晴-跟车-chase-20.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -33605,7 +33605,7 @@
         },
         {
           "d": 60,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-login-晴-跟车-chase-60.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -33928,7 +33928,7 @@
         },
         {
           "d": 100,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-login-晴-跟车-chase-100.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -34251,7 +34251,7 @@
         },
         {
           "d": 120,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-login-晴-跟车-chase-120.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -34566,7 +34566,7 @@
         },
         {
           "d": 140,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-login-晴-跟车-chase-140.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -34881,7 +34881,7 @@
         },
         {
           "d": 380,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-login-晴-跟车-chase-380.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -35194,7 +35194,7 @@
         },
         {
           "d": 400,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-login-晴-跟车-chase-400.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -35506,7 +35506,7 @@
         },
         {
           "d": 420,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-login-晴-跟车-chase-420.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -35819,7 +35819,7 @@
         },
         {
           "d": 440,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-login-晴-跟车-chase-440.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -36121,7 +36121,7 @@
         },
         {
           "d": 464,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-login-晴-跟车-chase-464.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -36419,7 +36419,7 @@
         },
         {
           "d": 509,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-login-晴-跟车-chase-509.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -36919,7 +36919,7 @@
       "samples": [
         {
           "d": 20,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-login-雨-车头-hood-20.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -37231,7 +37231,7 @@
         },
         {
           "d": 60,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-login-雨-车头-hood-60.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -37544,7 +37544,7 @@
         },
         {
           "d": 100,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-login-雨-车头-hood-100.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -37857,7 +37857,7 @@
         },
         {
           "d": 120,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-login-雨-车头-hood-120.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -38162,7 +38162,7 @@
         },
         {
           "d": 140,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-login-雨-车头-hood-140.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -38467,7 +38467,7 @@
         },
         {
           "d": 380,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-login-雨-车头-hood-380.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -38740,7 +38740,7 @@
         },
         {
           "d": 400,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-login-雨-车头-hood-400.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -39013,7 +39013,7 @@
         },
         {
           "d": 420,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-login-雨-车头-hood-420.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -39286,7 +39286,7 @@
         },
         {
           "d": 440,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-login-雨-车头-hood-440.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -39559,7 +39559,7 @@
         },
         {
           "d": 464,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-login-雨-车头-hood-464.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -39824,7 +39824,7 @@
         },
         {
           "d": 509,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-login-雨-车头-hood-509.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -40282,7 +40282,7 @@
       "samples": [
         {
           "d": 20,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-login-雨-跟车-减少动态效果-chase-20.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -40605,7 +40605,7 @@
         },
         {
           "d": 60,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-login-雨-跟车-减少动态效果-chase-60.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -40928,7 +40928,7 @@
         },
         {
           "d": 100,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-login-雨-跟车-减少动态效果-chase-100.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -41251,7 +41251,7 @@
         },
         {
           "d": 120,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-login-雨-跟车-减少动态效果-chase-120.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -41566,7 +41566,7 @@
         },
         {
           "d": 140,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-login-雨-跟车-减少动态效果-chase-140.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -41881,7 +41881,7 @@
         },
         {
           "d": 380,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-login-雨-跟车-减少动态效果-chase-380.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -42174,7 +42174,7 @@
         },
         {
           "d": 400,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-login-雨-跟车-减少动态效果-chase-400.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -42457,7 +42457,7 @@
         },
         {
           "d": 420,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-login-雨-跟车-减少动态效果-chase-420.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -42740,7 +42740,7 @@
         },
         {
           "d": 440,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-login-雨-跟车-减少动态效果-chase-440.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -43023,7 +43023,7 @@
         },
         {
           "d": 464,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-login-雨-跟车-减少动态效果-chase-464.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -43300,7 +43300,7 @@
         },
         {
           "d": 509,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-横屏776x402-login-雨-跟车-减少动态效果-chase-509.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -43766,7 +43766,7 @@
       "samples": [
         {
           "d": 20,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-guest-晴-跟车-chase-20.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -44091,7 +44091,7 @@
         },
         {
           "d": 60,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-guest-晴-跟车-chase-60.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -44416,7 +44416,7 @@
         },
         {
           "d": 100,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-guest-晴-跟车-chase-100.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -44741,7 +44741,7 @@
         },
         {
           "d": 120,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-guest-晴-跟车-chase-120.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -45058,7 +45058,7 @@
         },
         {
           "d": 140,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-guest-晴-跟车-chase-140.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -45375,7 +45375,7 @@
         },
         {
           "d": 380,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-guest-晴-跟车-chase-380.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -45690,7 +45690,7 @@
         },
         {
           "d": 400,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-guest-晴-跟车-chase-400.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -46004,7 +46004,7 @@
         },
         {
           "d": 420,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-guest-晴-跟车-chase-420.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -46319,7 +46319,7 @@
         },
         {
           "d": 440,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-guest-晴-跟车-chase-440.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -46623,7 +46623,7 @@
         },
         {
           "d": 464,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-guest-晴-跟车-chase-464.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -46919,7 +46919,7 @@
         },
         {
           "d": 509,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-guest-晴-跟车-chase-509.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -47418,7 +47418,7 @@
       "samples": [
         {
           "d": 20,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-guest-雨-车头-hood-20.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -47733,7 +47733,7 @@
         },
         {
           "d": 60,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-guest-雨-车头-hood-60.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -48048,7 +48048,7 @@
         },
         {
           "d": 100,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-guest-雨-车头-hood-100.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -48363,7 +48363,7 @@
         },
         {
           "d": 120,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-guest-雨-车头-hood-120.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -48670,7 +48670,7 @@
         },
         {
           "d": 140,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-guest-雨-车头-hood-140.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -48977,7 +48977,7 @@
         },
         {
           "d": 380,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-guest-雨-车头-hood-380.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -49252,7 +49252,7 @@
         },
         {
           "d": 400,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-guest-雨-车头-hood-400.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -49527,7 +49527,7 @@
         },
         {
           "d": 420,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-guest-雨-车头-hood-420.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -49802,7 +49802,7 @@
         },
         {
           "d": 440,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-guest-雨-车头-hood-440.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -50077,7 +50077,7 @@
         },
         {
           "d": 464,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-guest-雨-车头-hood-464.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -50344,7 +50344,7 @@
         },
         {
           "d": 509,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-guest-雨-车头-hood-509.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -50801,7 +50801,7 @@
       "samples": [
         {
           "d": 20,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-guest-雨-跟车-减少动态效果-chase-20.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -51126,7 +51126,7 @@
         },
         {
           "d": 60,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-guest-雨-跟车-减少动态效果-chase-60.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -51451,7 +51451,7 @@
         },
         {
           "d": 100,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-guest-雨-跟车-减少动态效果-chase-100.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -51776,7 +51776,7 @@
         },
         {
           "d": 120,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-guest-雨-跟车-减少动态效果-chase-120.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -52093,7 +52093,7 @@
         },
         {
           "d": 140,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-guest-雨-跟车-减少动态效果-chase-140.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -52410,7 +52410,7 @@
         },
         {
           "d": 380,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-guest-雨-跟车-减少动态效果-chase-380.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -52705,7 +52705,7 @@
         },
         {
           "d": 400,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-guest-雨-跟车-减少动态效果-chase-400.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -52990,7 +52990,7 @@
         },
         {
           "d": 420,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-guest-雨-跟车-减少动态效果-chase-420.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -53275,7 +53275,7 @@
         },
         {
           "d": 440,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-guest-雨-跟车-减少动态效果-chase-440.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -53560,7 +53560,7 @@
         },
         {
           "d": 464,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-guest-雨-跟车-减少动态效果-chase-464.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -53837,7 +53837,7 @@
         },
         {
           "d": 509,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-guest-雨-跟车-减少动态效果-chase-509.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -54308,7 +54308,7 @@
       "samples": [
         {
           "d": 20,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-login-晴-跟车-chase-20.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -54633,7 +54633,7 @@
         },
         {
           "d": 60,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-login-晴-跟车-chase-60.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -54958,7 +54958,7 @@
         },
         {
           "d": 100,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-login-晴-跟车-chase-100.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -55283,7 +55283,7 @@
         },
         {
           "d": 120,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-login-晴-跟车-chase-120.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -55600,7 +55600,7 @@
         },
         {
           "d": 140,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-login-晴-跟车-chase-140.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -55917,7 +55917,7 @@
         },
         {
           "d": 380,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-login-晴-跟车-chase-380.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -56232,7 +56232,7 @@
         },
         {
           "d": 400,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-login-晴-跟车-chase-400.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -56546,7 +56546,7 @@
         },
         {
           "d": 420,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-login-晴-跟车-chase-420.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -56861,7 +56861,7 @@
         },
         {
           "d": 440,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-login-晴-跟车-chase-440.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -57165,7 +57165,7 @@
         },
         {
           "d": 464,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-login-晴-跟车-chase-464.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -57461,7 +57461,7 @@
         },
         {
           "d": 509,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-login-晴-跟车-chase-509.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -57963,7 +57963,7 @@
       "samples": [
         {
           "d": 20,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-login-雨-车头-hood-20.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -58278,7 +58278,7 @@
         },
         {
           "d": 60,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-login-雨-车头-hood-60.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -58593,7 +58593,7 @@
         },
         {
           "d": 100,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-login-雨-车头-hood-100.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -58908,7 +58908,7 @@
         },
         {
           "d": 120,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-login-雨-车头-hood-120.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -59215,7 +59215,7 @@
         },
         {
           "d": 140,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-login-雨-车头-hood-140.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -59522,7 +59522,7 @@
         },
         {
           "d": 380,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-login-雨-车头-hood-380.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -59797,7 +59797,7 @@
         },
         {
           "d": 400,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-login-雨-车头-hood-400.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -60072,7 +60072,7 @@
         },
         {
           "d": 420,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-login-雨-车头-hood-420.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -60347,7 +60347,7 @@
         },
         {
           "d": 440,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-login-雨-车头-hood-440.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -60622,7 +60622,7 @@
         },
         {
           "d": 464,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-login-雨-车头-hood-464.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -60889,7 +60889,7 @@
         },
         {
           "d": 509,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-login-雨-车头-hood-509.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -61349,7 +61349,7 @@
       "samples": [
         {
           "d": 20,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-login-雨-跟车-减少动态效果-chase-20.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -61674,7 +61674,7 @@
         },
         {
           "d": 60,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-login-雨-跟车-减少动态效果-chase-60.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -61999,7 +61999,7 @@
         },
         {
           "d": 100,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-login-雨-跟车-减少动态效果-chase-100.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -62324,7 +62324,7 @@
         },
         {
           "d": 120,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-login-雨-跟车-减少动态效果-chase-120.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -62641,7 +62641,7 @@
         },
         {
           "d": 140,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-login-雨-跟车-减少动态效果-chase-140.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -62958,7 +62958,7 @@
         },
         {
           "d": 380,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-login-雨-跟车-减少动态效果-chase-380.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -63253,7 +63253,7 @@
         },
         {
           "d": 400,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-login-雨-跟车-减少动态效果-chase-400.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -63538,7 +63538,7 @@
         },
         {
           "d": 420,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-login-雨-跟车-减少动态效果-chase-420.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -63823,7 +63823,7 @@
         },
         {
           "d": 440,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-login-雨-跟车-减少动态效果-chase-440.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -64108,7 +64108,7 @@
         },
         {
           "d": 464,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-login-雨-跟车-减少动态效果-chase-464.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -64385,7 +64385,7 @@
         },
         {
           "d": 509,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d7-real-driving/d7-PC1280x800-login-雨-跟车-减少动态效果-chase-509.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "port",
@@ -64865,7 +64865,7 @@
       "samples": [
         {
           "d": 60,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-guest-晴-跟车-chase-60.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -65150,7 +65150,7 @@
         },
         {
           "d": 140,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-guest-晴-跟车-chase-140.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -65440,7 +65440,7 @@
         },
         {
           "d": 300,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-guest-晴-跟车-chase-300.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -65720,7 +65720,7 @@
         },
         {
           "d": 440,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-guest-晴-跟车-chase-440.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -65986,7 +65986,7 @@
         },
         {
           "d": 620,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-guest-晴-跟车-chase-620.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -66241,7 +66241,7 @@
         },
         {
           "d": 840,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-guest-晴-跟车-chase-840.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -66489,7 +66489,7 @@
         },
         {
           "d": 1000,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-guest-晴-跟车-chase-1000.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -66735,7 +66735,7 @@
         },
         {
           "d": 1600,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-guest-晴-跟车-chase-1600.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -67191,7 +67191,7 @@
       "samples": [
         {
           "d": 60,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-guest-灰-车头-hood-60.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -67456,7 +67456,7 @@
         },
         {
           "d": 140,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-guest-灰-车头-hood-140.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -67736,7 +67736,7 @@
         },
         {
           "d": 300,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-guest-灰-车头-hood-300.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -68006,7 +68006,7 @@
         },
         {
           "d": 440,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-guest-灰-车头-hood-440.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -68263,7 +68263,7 @@
         },
         {
           "d": 620,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-guest-灰-车头-hood-620.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -68519,7 +68519,7 @@
         },
         {
           "d": 840,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-guest-灰-车头-hood-840.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -68757,7 +68757,7 @@
         },
         {
           "d": 1000,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-guest-灰-车头-hood-1000.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -68992,7 +68992,7 @@
         },
         {
           "d": 1600,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-guest-灰-车头-hood-1600.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -69438,7 +69438,7 @@
       "samples": [
         {
           "d": 60,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-guest-晴-跟车-减少动态效果-chase-60.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -69723,7 +69723,7 @@
         },
         {
           "d": 140,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-guest-晴-跟车-减少动态效果-chase-140.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -70013,7 +70013,7 @@
         },
         {
           "d": 300,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-guest-晴-跟车-减少动态效果-chase-300.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -70293,7 +70293,7 @@
         },
         {
           "d": 440,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-guest-晴-跟车-减少动态效果-chase-440.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -70559,7 +70559,7 @@
         },
         {
           "d": 620,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-guest-晴-跟车-减少动态效果-chase-620.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -70814,7 +70814,7 @@
         },
         {
           "d": 840,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-guest-晴-跟车-减少动态效果-chase-840.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -71051,7 +71051,7 @@
         },
         {
           "d": 1000,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-guest-晴-跟车-减少动态效果-chase-1000.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -71297,7 +71297,7 @@
         },
         {
           "d": 1600,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-guest-晴-跟车-减少动态效果-chase-1600.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -71756,7 +71756,7 @@
       "samples": [
         {
           "d": 60,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-login-晴-跟车-chase-60.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -72041,7 +72041,7 @@
         },
         {
           "d": 140,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-login-晴-跟车-chase-140.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -72331,7 +72331,7 @@
         },
         {
           "d": 300,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-login-晴-跟车-chase-300.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -72611,7 +72611,7 @@
         },
         {
           "d": 440,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-login-晴-跟车-chase-440.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -72877,7 +72877,7 @@
         },
         {
           "d": 620,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-login-晴-跟车-chase-620.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -73132,7 +73132,7 @@
         },
         {
           "d": 840,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-login-晴-跟车-chase-840.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -73380,7 +73380,7 @@
         },
         {
           "d": 1000,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-login-晴-跟车-chase-1000.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -73626,7 +73626,7 @@
         },
         {
           "d": 1600,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-login-晴-跟车-chase-1600.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -74085,7 +74085,7 @@
       "samples": [
         {
           "d": 60,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-login-灰-车头-hood-60.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -74350,7 +74350,7 @@
         },
         {
           "d": 140,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-login-灰-车头-hood-140.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -74630,7 +74630,7 @@
         },
         {
           "d": 300,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-login-灰-车头-hood-300.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -74900,7 +74900,7 @@
         },
         {
           "d": 440,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-login-灰-车头-hood-440.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -75157,7 +75157,7 @@
         },
         {
           "d": 620,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-login-灰-车头-hood-620.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -75413,7 +75413,7 @@
         },
         {
           "d": 840,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-login-灰-车头-hood-840.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -75651,7 +75651,7 @@
         },
         {
           "d": 1000,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-login-灰-车头-hood-1000.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -75886,7 +75886,7 @@
         },
         {
           "d": 1600,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-login-灰-车头-hood-1600.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -76335,7 +76335,7 @@
       "samples": [
         {
           "d": 60,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-login-晴-跟车-减少动态效果-chase-60.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -76620,7 +76620,7 @@
         },
         {
           "d": 140,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-login-晴-跟车-减少动态效果-chase-140.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -76910,7 +76910,7 @@
         },
         {
           "d": 300,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-login-晴-跟车-减少动态效果-chase-300.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -77190,7 +77190,7 @@
         },
         {
           "d": 440,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-login-晴-跟车-减少动态效果-chase-440.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -77456,7 +77456,7 @@
         },
         {
           "d": 620,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-login-晴-跟车-减少动态效果-chase-620.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -77711,7 +77711,7 @@
         },
         {
           "d": 840,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-login-晴-跟车-减少动态效果-chase-840.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -77948,7 +77948,7 @@
         },
         {
           "d": 1000,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-login-晴-跟车-减少动态效果-chase-1000.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -78194,7 +78194,7 @@
         },
         {
           "d": 1600,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-竖屏402x776-login-晴-跟车-减少动态效果-chase-1600.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -78650,7 +78650,7 @@
       "samples": [
         {
           "d": 60,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-guest-晴-跟车-chase-60.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -78939,7 +78939,7 @@
         },
         {
           "d": 140,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-guest-晴-跟车-chase-140.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -79230,7 +79230,7 @@
         },
         {
           "d": 300,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-guest-晴-跟车-chase-300.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -79519,7 +79519,7 @@
         },
         {
           "d": 440,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-guest-晴-跟车-chase-440.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -79806,7 +79806,7 @@
         },
         {
           "d": 620,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-guest-晴-跟车-chase-620.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -80066,7 +80066,7 @@
         },
         {
           "d": 840,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-guest-晴-跟车-chase-840.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -80322,7 +80322,7 @@
         },
         {
           "d": 1000,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-guest-晴-跟车-chase-1000.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -80569,7 +80569,7 @@
         },
         {
           "d": 1600,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-guest-晴-跟车-chase-1600.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -81024,7 +81024,7 @@
       "samples": [
         {
           "d": 60,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-guest-灰-车头-hood-60.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -81303,7 +81303,7 @@
         },
         {
           "d": 140,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-guest-灰-车头-hood-140.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -81584,7 +81584,7 @@
         },
         {
           "d": 300,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-guest-灰-车头-hood-300.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -81863,7 +81863,7 @@
         },
         {
           "d": 440,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-guest-灰-车头-hood-440.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -82131,7 +82131,7 @@
         },
         {
           "d": 620,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-guest-灰-车头-hood-620.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -82392,7 +82392,7 @@
         },
         {
           "d": 840,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-guest-灰-车头-hood-840.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -82639,7 +82639,7 @@
         },
         {
           "d": 1000,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-guest-灰-车头-hood-1000.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -82875,7 +82875,7 @@
         },
         {
           "d": 1600,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-guest-灰-车头-hood-1600.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -83320,7 +83320,7 @@
       "samples": [
         {
           "d": 60,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-guest-晴-跟车-减少动态效果-chase-60.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -83609,7 +83609,7 @@
         },
         {
           "d": 140,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-guest-晴-跟车-减少动态效果-chase-140.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -83900,7 +83900,7 @@
         },
         {
           "d": 300,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-guest-晴-跟车-减少动态效果-chase-300.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -84189,7 +84189,7 @@
         },
         {
           "d": 440,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-guest-晴-跟车-减少动态效果-chase-440.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -84476,7 +84476,7 @@
         },
         {
           "d": 620,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-guest-晴-跟车-减少动态效果-chase-620.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -84734,7 +84734,7 @@
         },
         {
           "d": 840,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-guest-晴-跟车-减少动态效果-chase-840.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -84980,7 +84980,7 @@
         },
         {
           "d": 1000,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-guest-晴-跟车-减少动态效果-chase-1000.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -85225,7 +85225,7 @@
         },
         {
           "d": 1600,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-guest-晴-跟车-减少动态效果-chase-1600.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -85683,7 +85683,7 @@
       "samples": [
         {
           "d": 60,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-login-晴-跟车-chase-60.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -85972,7 +85972,7 @@
         },
         {
           "d": 140,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-login-晴-跟车-chase-140.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -86263,7 +86263,7 @@
         },
         {
           "d": 300,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-login-晴-跟车-chase-300.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -86552,7 +86552,7 @@
         },
         {
           "d": 440,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-login-晴-跟车-chase-440.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -86839,7 +86839,7 @@
         },
         {
           "d": 620,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-login-晴-跟车-chase-620.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -87099,7 +87099,7 @@
         },
         {
           "d": 840,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-login-晴-跟车-chase-840.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -87355,7 +87355,7 @@
         },
         {
           "d": 1000,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-login-晴-跟车-chase-1000.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -87602,7 +87602,7 @@
         },
         {
           "d": 1600,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-login-晴-跟车-chase-1600.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -88060,7 +88060,7 @@
       "samples": [
         {
           "d": 60,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-login-灰-车头-hood-60.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -88339,7 +88339,7 @@
         },
         {
           "d": 140,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-login-灰-车头-hood-140.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -88620,7 +88620,7 @@
         },
         {
           "d": 300,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-login-灰-车头-hood-300.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -88899,7 +88899,7 @@
         },
         {
           "d": 440,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-login-灰-车头-hood-440.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -89167,7 +89167,7 @@
         },
         {
           "d": 620,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-login-灰-车头-hood-620.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -89428,7 +89428,7 @@
         },
         {
           "d": 840,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-login-灰-车头-hood-840.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -89675,7 +89675,7 @@
         },
         {
           "d": 1000,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-login-灰-车头-hood-1000.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -89911,7 +89911,7 @@
         },
         {
           "d": 1600,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-login-灰-车头-hood-1600.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -90359,7 +90359,7 @@
       "samples": [
         {
           "d": 60,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-login-晴-跟车-减少动态效果-chase-60.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -90648,7 +90648,7 @@
         },
         {
           "d": 140,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-login-晴-跟车-减少动态效果-chase-140.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -90939,7 +90939,7 @@
         },
         {
           "d": 300,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-login-晴-跟车-减少动态效果-chase-300.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -91228,7 +91228,7 @@
         },
         {
           "d": 440,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-login-晴-跟车-减少动态效果-chase-440.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -91515,7 +91515,7 @@
         },
         {
           "d": 620,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-login-晴-跟车-减少动态效果-chase-620.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -91773,7 +91773,7 @@
         },
         {
           "d": 840,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-login-晴-跟车-减少动态效果-chase-840.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -92019,7 +92019,7 @@
         },
         {
           "d": 1000,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-login-晴-跟车-减少动态效果-chase-1000.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -92264,7 +92264,7 @@
         },
         {
           "d": 1600,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-横屏776x402-login-晴-跟车-减少动态效果-chase-1600.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -92719,7 +92719,7 @@
       "samples": [
         {
           "d": 60,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-guest-晴-跟车-chase-60.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -93010,7 +93010,7 @@
         },
         {
           "d": 140,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-guest-晴-跟车-chase-140.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -93303,7 +93303,7 @@
         },
         {
           "d": 300,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-guest-晴-跟车-chase-300.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -93594,7 +93594,7 @@
         },
         {
           "d": 440,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-guest-晴-跟车-chase-440.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -93883,7 +93883,7 @@
         },
         {
           "d": 620,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-guest-晴-跟车-chase-620.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -94143,7 +94143,7 @@
         },
         {
           "d": 840,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-guest-晴-跟车-chase-840.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -94392,7 +94392,7 @@
         },
         {
           "d": 1000,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-guest-晴-跟车-chase-1000.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -94639,7 +94639,7 @@
         },
         {
           "d": 1600,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-guest-晴-跟车-chase-1600.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -95096,7 +95096,7 @@
       "samples": [
         {
           "d": 60,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-guest-灰-车头-hood-60.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -95377,7 +95377,7 @@
         },
         {
           "d": 140,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-guest-灰-车头-hood-140.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -95660,7 +95660,7 @@
         },
         {
           "d": 300,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-guest-灰-车头-hood-300.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -95941,7 +95941,7 @@
         },
         {
           "d": 440,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-guest-灰-车头-hood-440.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -96211,7 +96211,7 @@
         },
         {
           "d": 620,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-guest-灰-车头-hood-620.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -96472,7 +96472,7 @@
         },
         {
           "d": 840,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-guest-灰-车头-hood-840.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -96721,7 +96721,7 @@
         },
         {
           "d": 1000,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-guest-灰-车头-hood-1000.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -96957,7 +96957,7 @@
         },
         {
           "d": 1600,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-guest-灰-车头-hood-1600.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -97404,7 +97404,7 @@
       "samples": [
         {
           "d": 60,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-guest-晴-跟车-减少动态效果-chase-60.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -97695,7 +97695,7 @@
         },
         {
           "d": 140,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-guest-晴-跟车-减少动态效果-chase-140.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -97988,7 +97988,7 @@
         },
         {
           "d": 300,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-guest-晴-跟车-减少动态效果-chase-300.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -98279,7 +98279,7 @@
         },
         {
           "d": 440,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-guest-晴-跟车-减少动态效果-chase-440.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -98568,7 +98568,7 @@
         },
         {
           "d": 620,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-guest-晴-跟车-减少动态效果-chase-620.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -98826,7 +98826,7 @@
         },
         {
           "d": 840,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-guest-晴-跟车-减少动态效果-chase-840.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -99075,7 +99075,7 @@
         },
         {
           "d": 1000,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-guest-晴-跟车-减少动态效果-chase-1000.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -99322,7 +99322,7 @@
         },
         {
           "d": 1600,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-guest-晴-跟车-减少动态效果-chase-1600.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -99782,7 +99782,7 @@
       "samples": [
         {
           "d": 60,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-login-晴-跟车-chase-60.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -100073,7 +100073,7 @@
         },
         {
           "d": 140,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-login-晴-跟车-chase-140.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -100366,7 +100366,7 @@
         },
         {
           "d": 300,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-login-晴-跟车-chase-300.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -100657,7 +100657,7 @@
         },
         {
           "d": 440,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-login-晴-跟车-chase-440.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -100946,7 +100946,7 @@
         },
         {
           "d": 620,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-login-晴-跟车-chase-620.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -101206,7 +101206,7 @@
         },
         {
           "d": 840,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-login-晴-跟车-chase-840.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -101455,7 +101455,7 @@
         },
         {
           "d": 1000,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-login-晴-跟车-chase-1000.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -101702,7 +101702,7 @@
         },
         {
           "d": 1600,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-login-晴-跟车-chase-1600.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -102162,7 +102162,7 @@
       "samples": [
         {
           "d": 60,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-login-灰-车头-hood-60.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -102443,7 +102443,7 @@
         },
         {
           "d": 140,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-login-灰-车头-hood-140.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -102726,7 +102726,7 @@
         },
         {
           "d": 300,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-login-灰-车头-hood-300.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -103007,7 +103007,7 @@
         },
         {
           "d": 440,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-login-灰-车头-hood-440.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -103277,7 +103277,7 @@
         },
         {
           "d": 620,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-login-灰-车头-hood-620.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -103538,7 +103538,7 @@
         },
         {
           "d": 840,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-login-灰-车头-hood-840.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -103787,7 +103787,7 @@
         },
         {
           "d": 1000,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-login-灰-车头-hood-1000.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -104023,7 +104023,7 @@
         },
         {
           "d": 1600,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-login-灰-车头-hood-1600.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -104473,7 +104473,7 @@
       "samples": [
         {
           "d": 60,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-login-晴-跟车-减少动态效果-chase-60.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -104764,7 +104764,7 @@
         },
         {
           "d": 140,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-login-晴-跟车-减少动态效果-chase-140.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -105057,7 +105057,7 @@
         },
         {
           "d": 300,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-login-晴-跟车-减少动态效果-chase-300.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -105348,7 +105348,7 @@
         },
         {
           "d": 440,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-login-晴-跟车-减少动态效果-chase-440.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -105637,7 +105637,7 @@
         },
         {
           "d": 620,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-login-晴-跟车-减少动态效果-chase-620.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -105895,7 +105895,7 @@
         },
         {
           "d": 840,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-login-晴-跟车-减少动态效果-chase-840.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -106144,7 +106144,7 @@
         },
         {
           "d": 1000,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-login-晴-跟车-减少动态效果-chase-1000.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -106391,7 +106391,7 @@
         },
         {
           "d": 1600,
-          "savedShot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d7-d8/d8-real-driving/d8-PC1280x800-login-晴-跟车-减少动态效果-chase-1600.png",
+          "savedShot": null,
           "measure": {
             "mode": "scene-measure",
             "kind": "rift",
@@ -106668,12 +106668,12 @@
             "total": 234756
           },
           "portMedian": 0.5,
-          "portP95": 0.8,
+          "portP95": 0.7,
           "riftMedian": 0.4,
-          "riftP95": 0.6,
-          "switch12Median": 60.5,
-          "switch12P95": 371.1,
-          "switch24Median": 55.7,
+          "riftP95": 0.5,
+          "switch12Median": 60.2,
+          "switch12P95": 437.2,
+          "switch24Median": 55.9,
           "gl0": {
             "buffer": 17,
             "vertexArray": 17,
@@ -106717,145 +106717,73 @@
             {
               "port": {
                 "n": 240,
-                "median": 0.4,
-                "p95": 0.6,
-                "mean": 0.436,
-                "min": 0.2,
-                "max": 3,
-                "d": 376.8
-              },
-              "rift": {
-                "n": 240,
-                "median": 0.4,
-                "p95": 0.7,
-                "mean": 0.508,
-                "min": 0.2,
-                "max": 2.9,
-                "d": 415.4
-              },
-              "sw12": {
-                "n": 12,
-                "median": 58.9,
-                "p95": 378.6,
-                "mean": 81.842,
-                "min": 36.5,
-                "max": 378.6
-              },
-              "sw24": {
-                "n": 24,
-                "median": 55.1,
-                "p95": 73,
-                "mean": 53.546,
-                "min": 36.3,
-                "max": 86.9
-              }
-            },
-            {
-              "port": {
-                "n": 240,
-                "median": 0.5,
-                "p95": 0.8,
-                "mean": 0.526,
-                "min": 0.3,
-                "max": 3.3,
-                "d": 376.8
-              },
-              "rift": {
-                "n": 240,
-                "median": 0.4,
-                "p95": 0.5,
-                "mean": 0.374,
-                "min": 0.2,
-                "max": 1.2,
-                "d": 415.4
-              },
-              "sw12": {
-                "n": 12,
-                "median": 68.4,
-                "p95": 371.1,
-                "mean": 90.583,
-                "min": 35.9,
-                "max": 371.1
-              },
-              "sw24": {
-                "n": 24,
-                "median": 56.8,
-                "p95": 75.8,
-                "mean": 52.683,
-                "min": 36,
-                "max": 77.5
-              }
-            },
-            {
-              "port": {
-                "n": 240,
-                "median": 0.6,
-                "p95": 2.1,
-                "mean": 0.777,
-                "min": 0.3,
-                "max": 5.8,
-                "d": 376.8
-              },
-              "rift": {
-                "n": 240,
-                "median": 0.4,
-                "p95": 0.7,
-                "mean": 0.418,
-                "min": 0.2,
-                "max": 0.8,
-                "d": 415.4
-              },
-              "sw12": {
-                "n": 12,
-                "median": 60.6,
-                "p95": 83.2,
-                "mean": 58.867,
-                "min": 39.7,
-                "max": 83.2
-              },
-              "sw24": {
-                "n": 24,
-                "median": 54.5,
-                "p95": 82.2,
-                "mean": 55.483,
-                "min": 36.3,
-                "max": 84.5
-              }
-            },
-            {
-              "port": {
-                "n": 240,
                 "median": 0.7,
-                "p95": 3,
-                "mean": 0.974,
+                "p95": 1.3,
+                "mean": 0.725,
                 "min": 0.3,
-                "max": 10.7,
+                "max": 4.2,
                 "d": 376.8
               },
               "rift": {
                 "n": 240,
                 "median": 0.3,
                 "p95": 0.5,
-                "mean": 0.335,
-                "min": 0.1,
-                "max": 0.9,
+                "mean": 0.355,
+                "min": 0.2,
+                "max": 0.7,
                 "d": 415.4
               },
               "sw12": {
                 "n": 12,
-                "median": 57.2,
-                "p95": 116.5,
-                "mean": 61.233,
-                "min": 37.7,
-                "max": 116.5
+                "median": 63.7,
+                "p95": 423.8,
+                "mean": 91.692,
+                "min": 37.6,
+                "max": 423.8
               },
               "sw24": {
                 "n": 24,
                 "median": 55.9,
-                "p95": 88.4,
-                "mean": 55.017,
-                "min": 36.6,
-                "max": 112.1
+                "p95": 73.2,
+                "mean": 53.792,
+                "min": 35.6,
+                "max": 73.2
+              }
+            },
+            {
+              "port": {
+                "n": 240,
+                "median": 0.4,
+                "p95": 0.7,
+                "mean": 0.459,
+                "min": 0.2,
+                "max": 3.1,
+                "d": 376.8
+              },
+              "rift": {
+                "n": 240,
+                "median": 0.4,
+                "p95": 0.5,
+                "mean": 0.388,
+                "min": 0.2,
+                "max": 1.1,
+                "d": 415.4
+              },
+              "sw12": {
+                "n": 12,
+                "median": 57.5,
+                "p95": 465.3,
+                "mean": 88.767,
+                "min": 38.5,
+                "max": 465.3
+              },
+              "sw24": {
+                "n": 24,
+                "median": 55.7,
+                "p95": 73.5,
+                "mean": 52.379,
+                "min": 35,
+                "max": 83
               }
             },
             {
@@ -106863,107 +106791,179 @@
                 "n": 240,
                 "median": 0.5,
                 "p95": 0.8,
-                "mean": 0.539,
-                "min": 0.3,
-                "max": 3.2,
-                "d": 376.8
-              },
-              "rift": {
-                "n": 240,
-                "median": 0.4,
-                "p95": 0.6,
-                "mean": 0.438,
+                "mean": 0.527,
                 "min": 0.2,
-                "max": 1.9,
-                "d": 415.4
-              },
-              "sw12": {
-                "n": 12,
-                "median": 71.8,
-                "p95": 405.6,
-                "mean": 93.717,
-                "min": 41,
-                "max": 405.6
-              },
-              "sw24": {
-                "n": 24,
-                "median": 54,
-                "p95": 73.9,
-                "mean": 51.592,
-                "min": 36,
-                "max": 75.8
-              }
-            },
-            {
-              "port": {
-                "n": 240,
-                "median": 0.4,
-                "p95": 0.7,
-                "mean": 0.465,
-                "min": 0.2,
-                "max": 3.3,
-                "d": 376.8
-              },
-              "rift": {
-                "n": 240,
-                "median": 0.4,
-                "p95": 0.6,
-                "mean": 0.415,
-                "min": 0.1,
-                "max": 1.1,
-                "d": 415.4
-              },
-              "sw12": {
-                "n": 12,
-                "median": 57.2,
-                "p95": 416,
-                "mean": 84.267,
-                "min": 37.2,
-                "max": 416
-              },
-              "sw24": {
-                "n": 24,
-                "median": 55.7,
-                "p95": 70.3,
-                "mean": 51.708,
-                "min": 35.8,
-                "max": 75.8
-              }
-            },
-            {
-              "port": {
-                "n": 240,
-                "median": 0.6,
-                "p95": 1.4,
-                "mean": 0.679,
-                "min": 0.3,
                 "max": 3.4,
                 "d": 376.8
               },
               "rift": {
                 "n": 240,
                 "median": 0.4,
+                "p95": 0.5,
+                "mean": 0.369,
+                "min": 0.2,
+                "max": 1,
+                "d": 415.4
+              },
+              "sw12": {
+                "n": 12,
+                "median": 60.2,
+                "p95": 445.1,
+                "mean": 87.158,
+                "min": 36.4,
+                "max": 445.1
+              },
+              "sw24": {
+                "n": 24,
+                "median": 56.4,
+                "p95": 86.1,
+                "mean": 54.921,
+                "min": 36,
+                "max": 105.9
+              }
+            },
+            {
+              "port": {
+                "n": 240,
+                "median": 0.5,
                 "p95": 0.7,
-                "mean": 0.389,
+                "mean": 0.518,
+                "min": 0.3,
+                "max": 3.5,
+                "d": 376.8
+              },
+              "rift": {
+                "n": 240,
+                "median": 0.5,
+                "p95": 1.2,
+                "mean": 0.58,
+                "min": 0.2,
+                "max": 5.8,
+                "d": 415.4
+              },
+              "sw12": {
+                "n": 12,
+                "median": 64.4,
+                "p95": 437.2,
+                "mean": 92.267,
+                "min": 42.2,
+                "max": 437.2
+              },
+              "sw24": {
+                "n": 24,
+                "median": 63.3,
+                "p95": 85,
+                "mean": 58.404,
+                "min": 41.3,
+                "max": 86.4
+              }
+            },
+            {
+              "port": {
+                "n": 240,
+                "median": 0.5,
+                "p95": 0.7,
+                "mean": 0.481,
+                "min": 0.2,
+                "max": 3.5,
+                "d": 376.8
+              },
+              "rift": {
+                "n": 240,
+                "median": 0.5,
+                "p95": 0.6,
+                "mean": 0.463,
+                "min": 0.3,
+                "max": 1.1,
+                "d": 415.4
+              },
+              "sw12": {
+                "n": 12,
+                "median": 64,
+                "p95": 421.3,
+                "mean": 90.442,
+                "min": 43.9,
+                "max": 421.3
+              },
+              "sw24": {
+                "n": 24,
+                "median": 63.1,
+                "p95": 84.5,
+                "mean": 59.883,
+                "min": 41.8,
+                "max": 92.2
+              }
+            },
+            {
+              "port": {
+                "n": 240,
+                "median": 0.5,
+                "p95": 0.9,
+                "mean": 0.552,
+                "min": 0.2,
+                "max": 3.3,
+                "d": 376.8
+              },
+              "rift": {
+                "n": 240,
+                "median": 0.3,
+                "p95": 0.5,
+                "mean": 0.32,
                 "min": 0.2,
                 "max": 1.2,
                 "d": 415.4
               },
               "sw12": {
                 "n": 12,
-                "median": 60.5,
-                "p95": 356,
-                "mean": 82.033,
-                "min": 41.1,
-                "max": 356
+                "median": 58.5,
+                "p95": 433.9,
+                "mean": 85.783,
+                "min": 37.5,
+                "max": 433.9
               },
               "sw24": {
                 "n": 24,
-                "median": 55.9,
-                "p95": 78.8,
-                "mean": 52.842,
-                "min": 36.4,
-                "max": 81
+                "median": 53.7,
+                "p95": 64.8,
+                "mean": 49.879,
+                "min": 35.7,
+                "max": 66.7
+              }
+            },
+            {
+              "port": {
+                "n": 240,
+                "median": 0.4,
+                "p95": 0.7,
+                "mean": 0.443,
+                "min": 0.1,
+                "max": 5.8,
+                "d": 376.8
+              },
+              "rift": {
+                "n": 240,
+                "median": 0.3,
+                "p95": 0.5,
+                "mean": 0.36,
+                "min": 0.2,
+                "max": 1.2,
+                "d": 415.4
+              },
+              "sw12": {
+                "n": 12,
+                "median": 56.5,
+                "p95": 465.7,
+                "mean": 87.708,
+                "min": 35.1,
+                "max": 465.7
+              },
+              "sw24": {
+                "n": 24,
+                "median": 54.9,
+                "p95": 67.2,
+                "mean": 50.975,
+                "min": 35,
+                "max": 90.6
               }
             }
           ]
@@ -106988,21 +106988,21 @@
             "total": 234756
           },
           "portMedian": 0.5,
-          "portP95": 0.8,
+          "portP95": 0.7,
           "riftMedian": 0.4,
           "riftP95": 0.6,
-          "switch12Median": 61,
-          "switch12P95": 382,
-          "switch24Median": 55.1,
+          "switch12Median": 60.5,
+          "switch12P95": 440.6,
+          "switch24Median": 55.7,
           "gl0": {
-            "buffer": 17,
-            "vertexArray": 17,
+            "buffer": 18,
+            "vertexArray": 18,
             "texture": 7,
             "framebuffer": 4,
             "program": 7,
             "shader": 0,
-            "created": 72,
-            "deleted": 20
+            "created": 76,
+            "deleted": 22
           },
           "gl12": {
             "buffer": 17,
@@ -107011,8 +107011,8 @@
             "framebuffer": 4,
             "program": 7,
             "shader": 0,
-            "created": 144,
-            "deleted": 92
+            "created": 160,
+            "deleted": 108
           },
           "gl24": {
             "buffer": 17,
@@ -107021,8 +107021,8 @@
             "framebuffer": 4,
             "program": 7,
             "shader": 0,
-            "created": 288,
-            "deleted": 236
+            "created": 328,
+            "deleted": 276
           },
           "glShader": {
             "programs": 7,
@@ -107038,72 +107038,36 @@
               "port": {
                 "n": 240,
                 "median": 0.5,
-                "p95": 1,
-                "mean": 0.607,
-                "min": 0.2,
-                "max": 4.2,
+                "p95": 0.7,
+                "mean": 0.508,
+                "min": 0.3,
+                "max": 3.2,
                 "d": 376.8
               },
               "rift": {
                 "n": 240,
-                "median": 0.4,
+                "median": 0.3,
                 "p95": 0.5,
-                "mean": 0.403,
-                "min": 0.2,
-                "max": 1.3,
+                "mean": 0.422,
+                "min": 0.1,
+                "max": 19.4,
                 "d": 415.4
               },
               "sw12": {
                 "n": 12,
-                "median": 59.8,
-                "p95": 375.9,
-                "mean": 84.375,
-                "min": 38.7,
-                "max": 375.9
+                "median": 59.9,
+                "p95": 440.6,
+                "mean": 90.808,
+                "min": 40.1,
+                "max": 440.6
               },
               "sw24": {
                 "n": 24,
                 "median": 55.1,
-                "p95": 69.7,
-                "mean": 51.55,
-                "min": 35.6,
-                "max": 69.9
-              }
-            },
-            {
-              "port": {
-                "n": 240,
-                "median": 0.4,
-                "p95": 0.8,
-                "mean": 0.481,
-                "min": 0.2,
-                "max": 3.1,
-                "d": 376.8
-              },
-              "rift": {
-                "n": 240,
-                "median": 0.4,
-                "p95": 0.6,
-                "mean": 0.43,
-                "min": 0.2,
-                "max": 1.3,
-                "d": 415.4
-              },
-              "sw12": {
-                "n": 12,
-                "median": 61.5,
-                "p95": 418.8,
-                "mean": 90.425,
-                "min": 38.5,
-                "max": 418.8
-              },
-              "sw24": {
-                "n": 24,
-                "median": 54.8,
-                "p95": 73.5,
-                "mean": 53.946,
-                "min": 35,
-                "max": 77.9
+                "p95": 88.8,
+                "mean": 58.837,
+                "min": 36.9,
+                "max": 107.4
               }
             },
             {
@@ -107111,179 +107075,215 @@
                 "n": 240,
                 "median": 0.5,
                 "p95": 0.9,
-                "mean": 0.517,
+                "mean": 0.527,
                 "min": 0.2,
-                "max": 3.2,
+                "max": 3.1,
+                "d": 376.8
+              },
+              "rift": {
+                "n": 240,
+                "median": 0.4,
+                "p95": 0.8,
+                "mean": 0.503,
+                "min": 0.2,
+                "max": 4.7,
+                "d": 415.4
+              },
+              "sw12": {
+                "n": 12,
+                "median": 59.7,
+                "p95": 455.6,
+                "mean": 96.6,
+                "min": 37.1,
+                "max": 455.6
+              },
+              "sw24": {
+                "n": 24,
+                "median": 59.9,
+                "p95": 94.5,
+                "mean": 56.7,
+                "min": 36.4,
+                "max": 99
+              }
+            },
+            {
+              "port": {
+                "n": 240,
+                "median": 0.6,
+                "p95": 1.9,
+                "mean": 0.747,
+                "min": 0.3,
+                "max": 4,
                 "d": 376.8
               },
               "rift": {
                 "n": 240,
                 "median": 0.4,
                 "p95": 0.6,
-                "mean": 0.411,
+                "mean": 0.4,
                 "min": 0.2,
-                "max": 0.7,
+                "max": 4.9,
                 "d": 415.4
               },
               "sw12": {
                 "n": 12,
-                "median": 61,
-                "p95": 382.2,
-                "mean": 85.958,
-                "min": 38.7,
-                "max": 382.2
+                "median": 61.1,
+                "p95": 355.1,
+                "mean": 83.75,
+                "min": 37.9,
+                "max": 355.1
               },
               "sw24": {
                 "n": 24,
-                "median": 53.8,
-                "p95": 69.5,
-                "mean": 51.438,
-                "min": 36.2,
-                "max": 74.8
+                "median": 53.7,
+                "p95": 76.4,
+                "mean": 52.704,
+                "min": 35.6,
+                "max": 79.2
               }
             },
             {
               "port": {
                 "n": 240,
                 "median": 0.5,
-                "p95": 0.7,
-                "mean": 0.498,
+                "p95": 1,
+                "mean": 0.586,
                 "min": 0.3,
-                "max": 3.2,
+                "max": 3.1,
                 "d": 376.8
               },
               "rift": {
                 "n": 240,
                 "median": 0.4,
-                "p95": 0.5,
-                "mean": 0.385,
+                "p95": 0.6,
+                "mean": 0.406,
                 "min": 0.2,
                 "max": 0.8,
                 "d": 415.4
               },
               "sw12": {
                 "n": 12,
-                "median": 59.6,
-                "p95": 401.3,
-                "mean": 83.175,
-                "min": 38.5,
-                "max": 401.3
+                "median": 60.5,
+                "p95": 420.5,
+                "mean": 86.475,
+                "min": 38.4,
+                "max": 420.5
               },
               "sw24": {
                 "n": 24,
-                "median": 54.4,
-                "p95": 68.8,
-                "mean": 52.008,
-                "min": 36.6,
-                "max": 98
+                "median": 55.8,
+                "p95": 74.2,
+                "mean": 52.475,
+                "min": 37,
+                "max": 90.9
               }
             },
             {
               "port": {
-                "n": 240,
-                "median": 0.5,
-                "p95": 0.8,
-                "mean": 0.569,
-                "min": 0.2,
-                "max": 3.7,
-                "d": 376.8
-              },
-              "rift": {
                 "n": 240,
                 "median": 0.4,
-                "p95": 0.6,
-                "mean": 0.434,
-                "min": 0.3,
-                "max": 1.2,
-                "d": 415.4
-              },
-              "sw12": {
-                "n": 12,
-                "median": 65.7,
-                "p95": 376,
-                "mean": 84.1,
-                "min": 39.4,
-                "max": 376
-              },
-              "sw24": {
-                "n": 24,
-                "median": 56.7,
-                "p95": 98.9,
-                "mean": 59.742,
-                "min": 36.8,
-                "max": 127.9
-              }
-            },
-            {
-              "port": {
-                "n": 240,
-                "median": 0.7,
-                "p95": 2.1,
-                "mean": 0.94,
-                "min": 0.4,
-                "max": 12.7,
+                "p95": 0.7,
+                "mean": 0.472,
+                "min": 0.2,
+                "max": 3.3,
                 "d": 376.8
               },
               "rift": {
                 "n": 240,
                 "median": 0.5,
                 "p95": 0.7,
-                "mean": 0.473,
-                "min": 0.2,
+                "mean": 0.511,
+                "min": 0.3,
                 "max": 1.2,
                 "d": 415.4
               },
               "sw12": {
                 "n": 12,
-                "median": 59.8,
-                "p95": 70.9,
-                "mean": 54.342,
-                "min": 38.5,
-                "max": 70.9
+                "median": 66.5,
+                "p95": 443.3,
+                "mean": 93.592,
+                "min": 43.4,
+                "max": 443.3
               },
               "sw24": {
                 "n": 24,
-                "median": 55.1,
-                "p95": 81.1,
-                "mean": 53,
-                "min": 36.4,
-                "max": 91.9
+                "median": 59.7,
+                "p95": 76.6,
+                "mean": 57.021,
+                "min": 39.8,
+                "max": 84.1
               }
             },
             {
               "port": {
                 "n": 240,
-                "median": 0.5,
-                "p95": 0.8,
-                "mean": 0.533,
+                "median": 0.4,
+                "p95": 0.6,
+                "mean": 0.459,
                 "min": 0.2,
-                "max": 3.4,
+                "max": 3.3,
                 "d": 376.8
               },
               "rift": {
                 "n": 240,
-                "median": 0.5,
-                "p95": 1.3,
-                "mean": 0.584,
-                "min": 0.2,
-                "max": 3.8,
+                "median": 0.3,
+                "p95": 0.5,
+                "mean": 0.346,
+                "min": 0.1,
+                "max": 1.2,
                 "d": 415.4
               },
               "sw12": {
                 "n": 12,
-                "median": 63.8,
-                "p95": 382,
-                "mean": 90.017,
-                "min": 42.2,
-                "max": 382
+                "median": 61.4,
+                "p95": 439.6,
+                "mean": 88.575,
+                "min": 39.5,
+                "max": 439.6
               },
               "sw24": {
                 "n": 24,
-                "median": 56,
-                "p95": 76.8,
-                "mean": 54.208,
-                "min": 35.4,
-                "max": 80.3
+                "median": 55.7,
+                "p95": 69.1,
+                "mean": 52.475,
+                "min": 36.4,
+                "max": 69.4
+              }
+            },
+            {
+              "port": {
+                "n": 240,
+                "median": 0.4,
+                "p95": 0.6,
+                "mean": 0.454,
+                "min": 0.2,
+                "max": 6.7,
+                "d": 376.8
+              },
+              "rift": {
+                "n": 240,
+                "median": 0.3,
+                "p95": 0.4,
+                "mean": 0.302,
+                "min": 0.1,
+                "max": 0.5,
+                "d": 415.4
+              },
+              "sw12": {
+                "n": 12,
+                "median": 55.9,
+                "p95": 482,
+                "mean": 88.7,
+                "min": 36.4,
+                "max": 482
+              },
+              "sw24": {
+                "n": 24,
+                "median": 55,
+                "p95": 71.7,
+                "mean": 50.721,
+                "min": 34,
+                "max": 79.7
               }
             }
           ]
@@ -107309,332 +107309,12 @@
             "landscape": 104316,
             "total": 234756
           },
-          "portMedian": 0.6,
-          "portP95": 1,
-          "riftMedian": 0.5,
-          "riftP95": 0.7,
-          "switch12Median": 58.7,
-          "switch12P95": 75.1,
-          "switch24Median": 55.5,
-          "gl0": {
-            "buffer": 16,
-            "vertexArray": 16,
-            "texture": 7,
-            "framebuffer": 4,
-            "program": 7,
-            "shader": 0,
-            "created": 70,
-            "deleted": 20
-          },
-          "gl12": {
-            "buffer": 16,
-            "vertexArray": 16,
-            "texture": 7,
-            "framebuffer": 4,
-            "program": 7,
-            "shader": 0,
-            "created": 142,
-            "deleted": 92
-          },
-          "gl24": {
-            "buffer": 16,
-            "vertexArray": 16,
-            "texture": 7,
-            "framebuffer": 4,
-            "program": 7,
-            "shader": 0,
-            "created": 286,
-            "deleted": 236
-          },
-          "glShader": {
-            "programs": 7,
-            "linked": 7,
-            "linkFailures": 0,
-            "fixedRiftUniform": false,
-            "fixedRiftValue": null,
-            "cityLinked": true,
-            "shaderSourceHasFixedRift": false
-          },
-          "trials": [
-            {
-              "port": {
-                "n": 240,
-                "median": 0.6,
-                "p95": 1.2,
-                "mean": 1.195,
-                "min": 0.3,
-                "max": 133.5,
-                "d": 376.8
-              },
-              "rift": {
-                "n": 240,
-                "median": 0.5,
-                "p95": 1.8,
-                "mean": 0.763,
-                "min": 0.2,
-                "max": 20.3,
-                "d": 415.4
-              },
-              "sw12": {
-                "n": 12,
-                "median": 58.7,
-                "p95": 72.4,
-                "mean": 56.733,
-                "min": 38.9,
-                "max": 72.4
-              },
-              "sw24": {
-                "n": 24,
-                "median": 55.5,
-                "p95": 70,
-                "mean": 52.829,
-                "min": 36.5,
-                "max": 83.4
-              }
-            },
-            {
-              "port": {
-                "n": 240,
-                "median": 0.5,
-                "p95": 1,
-                "mean": 1.216,
-                "min": 0.2,
-                "max": 163.7,
-                "d": 376.8
-              },
-              "rift": {
-                "n": 240,
-                "median": 0.5,
-                "p95": 0.7,
-                "mean": 0.487,
-                "min": 0.2,
-                "max": 1.5,
-                "d": 415.4
-              },
-              "sw12": {
-                "n": 12,
-                "median": 81.6,
-                "p95": 288.2,
-                "mean": 95.975,
-                "min": 48.4,
-                "max": 288.2
-              },
-              "sw24": {
-                "n": 24,
-                "median": 58.1,
-                "p95": 72.6,
-                "mean": 54.283,
-                "min": 36.1,
-                "max": 99.2
-              }
-            },
-            {
-              "port": {
-                "n": 240,
-                "median": 0.6,
-                "p95": 1,
-                "mean": 1.233,
-                "min": 0.3,
-                "max": 154.3,
-                "d": 376.8
-              },
-              "rift": {
-                "n": 240,
-                "median": 0.4,
-                "p95": 0.6,
-                "mean": 0.427,
-                "min": 0.2,
-                "max": 1.1,
-                "d": 415.4
-              },
-              "sw12": {
-                "n": 12,
-                "median": 53.5,
-                "p95": 72.1,
-                "mean": 54.525,
-                "min": 37.7,
-                "max": 72.1
-              },
-              "sw24": {
-                "n": 24,
-                "median": 55.3,
-                "p95": 69.5,
-                "mean": 52.479,
-                "min": 35.8,
-                "max": 95.2
-              }
-            },
-            {
-              "port": {
-                "n": 240,
-                "median": 0.5,
-                "p95": 0.7,
-                "mean": 1.17,
-                "min": 0.2,
-                "max": 164.6,
-                "d": 376.8
-              },
-              "rift": {
-                "n": 240,
-                "median": 0.5,
-                "p95": 0.6,
-                "mean": 0.476,
-                "min": 0.2,
-                "max": 1.3,
-                "d": 415.4
-              },
-              "sw12": {
-                "n": 12,
-                "median": 55.1,
-                "p95": 71,
-                "mean": 53.783,
-                "min": 39.7,
-                "max": 71
-              },
-              "sw24": {
-                "n": 24,
-                "median": 55.1,
-                "p95": 73.4,
-                "mean": 51.225,
-                "min": 35.6,
-                "max": 76
-              }
-            },
-            {
-              "port": {
-                "n": 240,
-                "median": 0.6,
-                "p95": 1.1,
-                "mean": 1.14,
-                "min": 0.3,
-                "max": 122.6,
-                "d": 376.8
-              },
-              "rift": {
-                "n": 240,
-                "median": 0.5,
-                "p95": 0.9,
-                "mean": 0.529,
-                "min": 0.2,
-                "max": 2.8,
-                "d": 415.4
-              },
-              "sw12": {
-                "n": 12,
-                "median": 52.8,
-                "p95": 81.2,
-                "mean": 55.317,
-                "min": 37.8,
-                "max": 81.2
-              },
-              "sw24": {
-                "n": 24,
-                "median": 56.4,
-                "p95": 103.3,
-                "mean": 59.454,
-                "min": 37.2,
-                "max": 121.5
-              }
-            },
-            {
-              "port": {
-                "n": 240,
-                "median": 0.6,
-                "p95": 1.1,
-                "mean": 1.175,
-                "min": 0.3,
-                "max": 132,
-                "d": 376.8
-              },
-              "rift": {
-                "n": 240,
-                "median": 0.4,
-                "p95": 0.7,
-                "mean": 0.434,
-                "min": 0.2,
-                "max": 1,
-                "d": 415.4
-              },
-              "sw12": {
-                "n": 12,
-                "median": 59.2,
-                "p95": 75.1,
-                "mean": 55.433,
-                "min": 38.9,
-                "max": 75.1
-              },
-              "sw24": {
-                "n": 24,
-                "median": 55.2,
-                "p95": 81.2,
-                "mean": 53.3,
-                "min": 36.8,
-                "max": 85.4
-              }
-            },
-            {
-              "port": {
-                "n": 240,
-                "median": 0.5,
-                "p95": 0.9,
-                "mean": 1.208,
-                "min": 0.2,
-                "max": 163.3,
-                "d": 376.8
-              },
-              "rift": {
-                "n": 240,
-                "median": 0.4,
-                "p95": 0.6,
-                "mean": 0.435,
-                "min": 0.2,
-                "max": 1.2,
-                "d": 415.4
-              },
-              "sw12": {
-                "n": 12,
-                "median": 63.6,
-                "p95": 180.4,
-                "mean": 68.358,
-                "min": 41.1,
-                "max": 180.4
-              },
-              "sw24": {
-                "n": 24,
-                "median": 56.4,
-                "p95": 77.2,
-                "mean": 54.362,
-                "min": 37.9,
-                "max": 100.2
-              }
-            }
-          ]
-        },
-        "current": {
-          "portBarriers": 95772,
-          "riftBarriers": 110601,
-          "portCounts": {
-            "rails": 95772,
-            "road": 2208,
-            "detail": 912,
-            "landmark": 21846,
-            "landscape": 216330,
-            "total": 337068
-          },
-          "riftCounts": {
-            "rails": 110601,
-            "road": 2904,
-            "detail": 2952,
-            "landmark": 13983,
-            "landscape": 104316,
-            "total": 234756
-          },
           "portMedian": 0.5,
-          "portP95": 0.9,
+          "portP95": 0.7,
           "riftMedian": 0.4,
           "riftP95": 0.6,
-          "switch12Median": 57.8,
-          "switch12P95": 72,
+          "switch12Median": 55.6,
+          "switch12P95": 68.7,
           "switch24Median": 55,
           "gl0": {
             "buffer": 16,
@@ -107670,6 +107350,326 @@
             "programs": 7,
             "linked": 7,
             "linkFailures": 0,
+            "fixedRiftUniform": false,
+            "fixedRiftValue": null,
+            "cityLinked": true,
+            "shaderSourceHasFixedRift": false
+          },
+          "trials": [
+            {
+              "port": {
+                "n": 240,
+                "median": 0.4,
+                "p95": 0.7,
+                "mean": 1.263,
+                "min": 0.2,
+                "max": 191.6,
+                "d": 376.8
+              },
+              "rift": {
+                "n": 240,
+                "median": 0.5,
+                "p95": 1.2,
+                "mean": 0.606,
+                "min": 0.2,
+                "max": 7.1,
+                "d": 415.4
+              },
+              "sw12": {
+                "n": 12,
+                "median": 59.8,
+                "p95": 74.8,
+                "mean": 57.925,
+                "min": 39.1,
+                "max": 74.8
+              },
+              "sw24": {
+                "n": 24,
+                "median": 55.4,
+                "p95": 87.8,
+                "mean": 53.196,
+                "min": 34.5,
+                "max": 87.9
+              }
+            },
+            {
+              "port": {
+                "n": 240,
+                "median": 0.5,
+                "p95": 0.7,
+                "mean": 1.194,
+                "min": 0.2,
+                "max": 171,
+                "d": 376.8
+              },
+              "rift": {
+                "n": 240,
+                "median": 0.4,
+                "p95": 0.7,
+                "mean": 0.407,
+                "min": 0.2,
+                "max": 1.2,
+                "d": 415.4
+              },
+              "sw12": {
+                "n": 12,
+                "median": 54.4,
+                "p95": 68.7,
+                "mean": 53.792,
+                "min": 38.5,
+                "max": 68.7
+              },
+              "sw24": {
+                "n": 24,
+                "median": 53.2,
+                "p95": 75.3,
+                "mean": 51.496,
+                "min": 35.2,
+                "max": 95.7
+              }
+            },
+            {
+              "port": {
+                "n": 240,
+                "median": 0.5,
+                "p95": 0.7,
+                "mean": 1.239,
+                "min": 0.2,
+                "max": 180.1,
+                "d": 376.8
+              },
+              "rift": {
+                "n": 240,
+                "median": 0.4,
+                "p95": 0.6,
+                "mean": 0.396,
+                "min": 0.1,
+                "max": 1,
+                "d": 415.4
+              },
+              "sw12": {
+                "n": 12,
+                "median": 58.3,
+                "p95": 66.2,
+                "mean": 52.6,
+                "min": 38.2,
+                "max": 66.2
+              },
+              "sw24": {
+                "n": 24,
+                "median": 54.9,
+                "p95": 68.4,
+                "mean": 51.817,
+                "min": 36.4,
+                "max": 77.8
+              }
+            },
+            {
+              "port": {
+                "n": 240,
+                "median": 0.4,
+                "p95": 0.7,
+                "mean": 1.155,
+                "min": 0.2,
+                "max": 166.1,
+                "d": 376.8
+              },
+              "rift": {
+                "n": 240,
+                "median": 0.6,
+                "p95": 1.4,
+                "mean": 0.732,
+                "min": 0.2,
+                "max": 7.9,
+                "d": 415.4
+              },
+              "sw12": {
+                "n": 12,
+                "median": 55.1,
+                "p95": 67.8,
+                "mean": 53.492,
+                "min": 39.6,
+                "max": 67.8
+              },
+              "sw24": {
+                "n": 24,
+                "median": 55,
+                "p95": 71.1,
+                "mean": 50.842,
+                "min": 33.9,
+                "max": 72.2
+              }
+            },
+            {
+              "port": {
+                "n": 240,
+                "median": 0.4,
+                "p95": 0.7,
+                "mean": 1.224,
+                "min": 0.2,
+                "max": 189,
+                "d": 376.8
+              },
+              "rift": {
+                "n": 240,
+                "median": 0.3,
+                "p95": 0.5,
+                "mean": 0.35,
+                "min": 0.1,
+                "max": 0.8,
+                "d": 415.4
+              },
+              "sw12": {
+                "n": 12,
+                "median": 56,
+                "p95": 69.5,
+                "mean": 52.692,
+                "min": 38.9,
+                "max": 69.5
+              },
+              "sw24": {
+                "n": 24,
+                "median": 53.7,
+                "p95": 73.5,
+                "mean": 50.988,
+                "min": 35.8,
+                "max": 75.8
+              }
+            },
+            {
+              "port": {
+                "n": 240,
+                "median": 0.5,
+                "p95": 0.8,
+                "mean": 1.206,
+                "min": 0.3,
+                "max": 160.9,
+                "d": 376.8
+              },
+              "rift": {
+                "n": 240,
+                "median": 0.4,
+                "p95": 0.5,
+                "mean": 0.394,
+                "min": 0.2,
+                "max": 1.4,
+                "d": 415.4
+              },
+              "sw12": {
+                "n": 12,
+                "median": 55.6,
+                "p95": 69.1,
+                "mean": 54.325,
+                "min": 40.7,
+                "max": 69.1
+              },
+              "sw24": {
+                "n": 24,
+                "median": 56.4,
+                "p95": 84.1,
+                "mean": 54.887,
+                "min": 35.6,
+                "max": 97.1
+              }
+            },
+            {
+              "port": {
+                "n": 240,
+                "median": 0.6,
+                "p95": 1.1,
+                "mean": 1.198,
+                "min": 0.3,
+                "max": 135.7,
+                "d": 376.8
+              },
+              "rift": {
+                "n": 240,
+                "median": 0.4,
+                "p95": 0.6,
+                "mean": 0.462,
+                "min": 0.2,
+                "max": 1.2,
+                "d": 415.4
+              },
+              "sw12": {
+                "n": 12,
+                "median": 54.9,
+                "p95": 67.4,
+                "mean": 53.183,
+                "min": 39.9,
+                "max": 67.4
+              },
+              "sw24": {
+                "n": 24,
+                "median": 55.4,
+                "p95": 74.2,
+                "mean": 51.637,
+                "min": 35.9,
+                "max": 74.4
+              }
+            }
+          ]
+        },
+        "current": {
+          "portBarriers": 95772,
+          "riftBarriers": 110601,
+          "portCounts": {
+            "rails": 95772,
+            "road": 2208,
+            "detail": 912,
+            "landmark": 21846,
+            "landscape": 216330,
+            "total": 337068
+          },
+          "riftCounts": {
+            "rails": 110601,
+            "road": 2904,
+            "detail": 2952,
+            "landmark": 13983,
+            "landscape": 104316,
+            "total": 234756
+          },
+          "portMedian": 0.4,
+          "portP95": 0.8,
+          "riftMedian": 0.4,
+          "riftP95": 0.6,
+          "switch12Median": 53.4,
+          "switch12P95": 72.7,
+          "switch24Median": 54.5,
+          "gl0": {
+            "buffer": 17,
+            "vertexArray": 17,
+            "texture": 7,
+            "framebuffer": 4,
+            "program": 7,
+            "shader": 0,
+            "created": 74,
+            "deleted": 22
+          },
+          "gl12": {
+            "buffer": 16,
+            "vertexArray": 16,
+            "texture": 7,
+            "framebuffer": 4,
+            "program": 7,
+            "shader": 0,
+            "created": 158,
+            "deleted": 108
+          },
+          "gl24": {
+            "buffer": 16,
+            "vertexArray": 16,
+            "texture": 7,
+            "framebuffer": 4,
+            "program": 7,
+            "shader": 0,
+            "created": 326,
+            "deleted": 276
+          },
+          "glShader": {
+            "programs": 7,
+            "linked": 7,
+            "linkFailures": 0,
             "fixedRiftUniform": true,
             "fixedRiftValue": 1,
             "cityLinked": true,
@@ -107679,181 +107679,145 @@
             {
               "port": {
                 "n": 240,
-                "median": 0.5,
+                "median": 0.4,
                 "p95": 0.8,
-                "mean": 1.186,
-                "min": 0.3,
-                "max": 152.6,
+                "mean": 1.206,
+                "min": 0.2,
+                "max": 173.2,
                 "d": 376.8
               },
               "rift": {
                 "n": 240,
-                "median": 0.4,
+                "median": 0.3,
                 "p95": 0.6,
-                "mean": 0.571,
+                "mean": 0.485,
                 "min": 0.2,
-                "max": 10.2,
+                "max": 9.4,
                 "d": 415.4
               },
               "sw12": {
                 "n": 12,
-                "median": 56.8,
-                "p95": 69.1,
-                "mean": 53.458,
-                "min": 37,
-                "max": 69.1
+                "median": 53.3,
+                "p95": 68.5,
+                "mean": 52.217,
+                "min": 38.1,
+                "max": 68.5
               },
               "sw24": {
                 "n": 24,
                 "median": 54.5,
                 "p95": 66.3,
-                "mean": 52.021,
-                "min": 37.5,
-                "max": 76.4
-              }
-            },
-            {
-              "port": {
-                "n": 240,
-                "median": 0.5,
-                "p95": 0.8,
-                "mean": 1.182,
-                "min": 0.2,
-                "max": 164.8,
-                "d": 376.8
-              },
-              "rift": {
-                "n": 240,
-                "median": 0.4,
-                "p95": 0.6,
-                "mean": 0.491,
-                "min": 0.2,
-                "max": 9.2,
-                "d": 415.4
-              },
-              "sw12": {
-                "n": 12,
-                "median": 57.9,
-                "p95": 89.6,
-                "mean": 56.475,
-                "min": 42.2,
-                "max": 89.6
-              },
-              "sw24": {
-                "n": 24,
-                "median": 56.4,
-                "p95": 69.8,
-                "mean": 53.587,
+                "mean": 52.796,
                 "min": 37.7,
-                "max": 77.6
+                "max": 105.8
               }
             },
             {
               "port": {
                 "n": 240,
-                "median": 0.5,
-                "p95": 1,
-                "mean": 1.173,
+                "median": 0.4,
+                "p95": 0.8,
+                "mean": 1.238,
                 "min": 0.2,
-                "max": 145,
-                "d": 376.8
-              },
-              "rift": {
-                "n": 240,
-                "median": 0.5,
-                "p95": 0.7,
-                "mean": 0.494,
-                "min": 0.3,
-                "max": 1.3,
-                "d": 415.4
-              },
-              "sw12": {
-                "n": 12,
-                "median": 58.2,
-                "p95": 74.9,
-                "mean": 54.333,
-                "min": 37.1,
-                "max": 74.9
-              },
-              "sw24": {
-                "n": 24,
-                "median": 54.6,
-                "p95": 86.4,
-                "mean": 54.992,
-                "min": 35.3,
-                "max": 89.4
-              }
-            },
-            {
-              "port": {
-                "n": 240,
-                "median": 0.5,
-                "p95": 0.7,
-                "mean": 1.192,
-                "min": 0.2,
-                "max": 166.8,
+                "max": 185.5,
                 "d": 376.8
               },
               "rift": {
                 "n": 240,
                 "median": 0.4,
                 "p95": 0.6,
-                "mean": 0.395,
+                "mean": 0.43,
                 "min": 0.2,
-                "max": 1.1,
+                "max": 2.5,
                 "d": 415.4
               },
               "sw12": {
                 "n": 12,
-                "median": 62.1,
-                "p95": 121.1,
-                "mean": 65.475,
-                "min": 38.8,
-                "max": 121.1
-              },
-              "sw24": {
-                "n": 24,
-                "median": 56.1,
-                "p95": 78.2,
-                "mean": 53.046,
-                "min": 36.1,
-                "max": 86
-              }
-            },
-            {
-              "port": {
-                "n": 240,
-                "median": 0.7,
-                "p95": 1.9,
-                "mean": 1.124,
-                "min": 0.2,
-                "max": 69.4,
-                "d": 376.8
-              },
-              "rift": {
-                "n": 240,
-                "median": 0.4,
-                "p95": 0.6,
-                "mean": 0.41,
-                "min": 0.2,
-                "max": 1.2,
-                "d": 415.4
-              },
-              "sw12": {
-                "n": 12,
-                "median": 57.8,
-                "p95": 71.5,
-                "mean": 54.442,
+                "median": 53.3,
+                "p95": 72.7,
+                "mean": 53.458,
                 "min": 39.4,
-                "max": 71.5
+                "max": 72.7
               },
               "sw24": {
                 "n": 24,
-                "median": 56.6,
-                "p95": 94.3,
-                "mean": 59.121,
-                "min": 36.3,
-                "max": 99.4
+                "median": 53,
+                "p95": 71.8,
+                "mean": 50.25,
+                "min": 35.4,
+                "max": 72.7
+              }
+            },
+            {
+              "port": {
+                "n": 240,
+                "median": 0.5,
+                "p95": 0.7,
+                "mean": 1.178,
+                "min": 0.2,
+                "max": 165,
+                "d": 376.8
+              },
+              "rift": {
+                "n": 240,
+                "median": 0.3,
+                "p95": 0.6,
+                "mean": 0.358,
+                "min": 0.2,
+                "max": 1.8,
+                "d": 415.4
+              },
+              "sw12": {
+                "n": 12,
+                "median": 53.7,
+                "p95": 73.9,
+                "mean": 55,
+                "min": 38.5,
+                "max": 73.9
+              },
+              "sw24": {
+                "n": 24,
+                "median": 53.8,
+                "p95": 80.8,
+                "mean": 50.875,
+                "min": 34.6,
+                "max": 90.3
+              }
+            },
+            {
+              "port": {
+                "n": 240,
+                "median": 0.4,
+                "p95": 0.7,
+                "mean": 1.246,
+                "min": 0.2,
+                "max": 197.5,
+                "d": 376.8
+              },
+              "rift": {
+                "n": 240,
+                "median": 0.4,
+                "p95": 0.6,
+                "mean": 0.413,
+                "min": 0.2,
+                "max": 1.4,
+                "d": 415.4
+              },
+              "sw12": {
+                "n": 12,
+                "median": 53.4,
+                "p95": 69.3,
+                "mean": 51.892,
+                "min": 38.5,
+                "max": 69.3
+              },
+              "sw24": {
+                "n": 24,
+                "median": 52.3,
+                "p95": 72.4,
+                "mean": 49.929,
+                "min": 35.5,
+                "max": 77.4
               }
             },
             {
@@ -107861,71 +107825,107 @@
                 "n": 240,
                 "median": 0.5,
                 "p95": 0.9,
-                "mean": 1.153,
-                "min": 0.3,
-                "max": 140.9,
+                "mean": 1.198,
+                "min": 0.2,
+                "max": 151.4,
                 "d": 376.8
               },
               "rift": {
                 "n": 240,
                 "median": 0.4,
                 "p95": 0.5,
-                "mean": 0.381,
-                "min": 0.1,
-                "max": 1.7,
+                "mean": 0.374,
+                "min": 0.2,
+                "max": 1.2,
                 "d": 415.4
               },
               "sw12": {
                 "n": 12,
-                "median": 54.1,
-                "p95": 72,
-                "mean": 55.092,
-                "min": 40.8,
-                "max": 72
+                "median": 53.4,
+                "p95": 93.6,
+                "mean": 56.95,
+                "min": 41.6,
+                "max": 93.6
               },
               "sw24": {
                 "n": 24,
                 "median": 55,
-                "p95": 75,
-                "mean": 52.65,
-                "min": 37.6,
-                "max": 96.3
+                "p95": 84.7,
+                "mean": 54.525,
+                "min": 37,
+                "max": 94.3
+              }
+            },
+            {
+              "port": {
+                "n": 240,
+                "median": 0.4,
+                "p95": 0.7,
+                "mean": 1.238,
+                "min": 0.2,
+                "max": 186.9,
+                "d": 376.8
+              },
+              "rift": {
+                "n": 240,
+                "median": 0.4,
+                "p95": 0.7,
+                "mean": 0.451,
+                "min": 0.2,
+                "max": 1.3,
+                "d": 415.4
+              },
+              "sw12": {
+                "n": 12,
+                "median": 53,
+                "p95": 83.9,
+                "mean": 54.458,
+                "min": 40.4,
+                "max": 83.9
+              },
+              "sw24": {
+                "n": 24,
+                "median": 55.5,
+                "p95": 78.4,
+                "mean": 51.942,
+                "min": 35.7,
+                "max": 91.2
               }
             },
             {
               "port": {
                 "n": 240,
                 "median": 0.6,
-                "p95": 0.9,
-                "mean": 1.227,
+                "p95": 1.3,
+                "mean": 1.165,
                 "min": 0.3,
-                "max": 152.9,
+                "max": 109.2,
                 "d": 376.8
               },
               "rift": {
                 "n": 240,
-                "median": 0.6,
-                "p95": 1.9,
-                "mean": 0.898,
+                "median": 0.5,
+                "p95": 1.3,
+                "mean": 0.578,
                 "min": 0.3,
-                "max": 17.1,
+                "max": 2.3,
                 "d": 415.4
               },
               "sw12": {
                 "n": 12,
-                "median": 53.8,
-                "p95": 64.8,
-                "mean": 53.117,
-                "min": 37.2,
-                "max": 64.8
+                "median": 56.5,
+                "p95": 69.3,
+                "mean": 54.567,
+                "min": 40.3,
+                "max": 69.3
               },
               "sw24": {
                 "n": 24,
-                "median": 54.6,
-                "p95": 77.8,
-                "mean": 51.733,
-                "min": 37.2,
-                "max": 81.3
+                "median": 58.9,
+                "p95": 71.9,
+                "mean": 57.496,
+                "min": 36,
+                "max": 100.1
               }
             }
           ]

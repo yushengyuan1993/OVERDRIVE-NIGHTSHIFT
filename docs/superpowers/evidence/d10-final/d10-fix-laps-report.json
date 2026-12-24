@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "at": "2026-12-24T10:06:38.752Z",
+    "elapsedMs": 18736,
+    "node": "v22.23.4",
+    "browser": "桌面 Chrome 159 via Playwright channel=chrome（WebGL2/SwiftShader）",
+    "env": "离线 game.invalid + 模拟 SDK + 合成存档；合成账号 10007；桌面模拟不描述为实体手机实测",
+    "part": "laps",
+    "productSha256": "953a45a76ab1009d3ccee99e14397e569c026b996a3cdbad0104145c24737515",
+    "baselineSha256": "b89817f8a8017c4a0372d66fba184d1154b2d69d886f191faa913768fd63f281"
+  },
+  "summary": {
+    "total": 3,
+    "pass": 3,
+    "fail": 0
+  },
+  "results": [
+    {
+      "item": "port 连续两圈真实单圈驾驶中事件复现且状态一致",
+      "ok": true,
+      "detail": "[{\"lap\":1,\"reached\":1,\"d\":980.4,\"opacity\":1,\"offset\":[-1,-0.22,-0.61],\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10-final/shots/d10-lap-port-lap1-window.png\",\"ab\":{\"w\":1280,\"h\":800,\"opacity\":1,\"visible\":true,\"box\":[584,571,706,613],\"carBox\":[670,228,739,297],\"total\":1939,\"boxDiff\":1939,\"boxPixels\":5289,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":168,\"blowout\":0,\"saturatedDelta\":0,\"brighter\":223,\"darker\":1508,\"roadQuads\":45,\"hudSame\":true,\"glError\":0},\"phase\":\"race\"},{\"lap\":2,\"reached\":1,\"d\":980.4,\"opacity\":1,\"offset\":[-1,-0.22,-0.61],\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10-final/shots/d10-lap-port-lap2-window.png\",\"ab\":{\"w\":1280,\"h\":800,\"opacity\":1,\"visible\":true,\"box\":[584,571,706,613],\"carBox\":[670,228,739,297],\"total\":1939,\"boxDiff\":1939,\"boxPixels\":5289,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":168,\"blowout\":0,\"saturatedDelta\":0,\"brighter\":223,\"darker\":1508,\"roadQuads\":45,\"hudSame\":true,\"glError\":0},\"phase\":\"race\"}]",
+      "evidence": "真实 #trial 单圈连续驾驶两圈"
+    },
+    {
+      "item": "bay 连续两圈真实单圈驾驶中事件复现且状态一致",
+      "ok": true,
+      "detail": "[{\"lap\":1,\"reached\":1,\"d\":1560.3,\"opacity\":1,\"offset\":[4.39,-0.23,1.3],\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10-final/shots/d10-lap-bay-lap1-window.png\",\"ab\":{\"w\":1280,\"h\":800,\"opacity\":1,\"visible\":true,\"box\":[435,672,539,701],\"carBox\":[535,223,604,292],\"total\":3099,\"boxDiff\":2457,\"boxPixels\":3150,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":184,\"blowout\":0,\"saturatedDelta\":60,\"brighter\":0,\"darker\":2396,\"roadQuads\":45,\"hudSame\":true,\"glError\":0},\"phase\":\"race\"},{\"lap\":2,\"reached\":1,\"d\":1560.3,\"opacity\":1,\"offset\":[4.39,-0.23,1.3],\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10-final/shots/d10-lap-bay-lap2-window.png\",\"ab\":{\"w\":1280,\"h\":800,\"opacity\":1,\"visible\":true,\"box\":[435,672,539,701],\"carBox\":[535,223,604,292],\"total\":3099,\"boxDiff\":2457,\"boxPixels\":3150,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":184,\"blowout\":0,\"saturatedDelta\":60,\"brighter\":0,\"darker\":2396,\"roadQuads\":45,\"hudSame\":true,\"glError\":0},\"phase\":\"race\"}]",
+      "evidence": "真实 #trial 单圈连续驾驶两圈"
+    },
+    {
+      "item": "多圈次驾驶无写类 RPC 与脚本错误",
+      "ok": true,
+      "detail": "{\"errs\":[],\"blocked\":[]}",
+      "evidence": "模拟SDK+拦截"
+    }
+  ],
+  "perf": null,
+  "local": null,
+  "existing": null
+}

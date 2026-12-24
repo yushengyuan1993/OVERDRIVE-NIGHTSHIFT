@@ -1,10 +1,10 @@
 {
   "meta": {
-    "at": "2026-12-24T02:18:00.799Z",
+    "at": "2026-12-24T05:42:29.493Z",
     "node": "v22.23.4",
     "chrome": "Google Chrome 159.0.8154.113",
     "mode": "离线 game.invalid + 内存桩模拟 SDK + 合成存档；真实页面按钮；桌面 Chrome 模拟视口，非实体手机",
-    "htmlSha256": "b89817f8a8017c4a0372d66fba184d1154b2d69d886f191faa913768fd63f281",
+    "htmlSha256": "81844f4b7cc05438f2059ce3a4bfc23153bb31a8fe3276dad5de5e16d3ae8c68",
     "environment": "竖屏402x776触控 / 横屏776x402触控 / PC1280x800PC × 登录/未登录(经真实登录按钮)"
   },
   "summary": {
@@ -34,7 +34,7 @@
     {
       "item": "竖屏402x776/未登录 恢复不影响身份与游客队列",
       "ok": true,
-      "detail": "{\"session\":true,\"profile\":true,\"guest\":\"A5-UNDO-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1798078636818}]\"}",
+      "detail": "{\"session\":true,\"profile\":true,\"guest\":\"A5-UNDO-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1798090891170}]\"}",
       "evidence": "真实页面按钮"
     },
     {
@@ -52,7 +52,7 @@
     {
       "item": "竖屏402x776/未登录 撤销后身份与游客队列不变",
       "ok": true,
-      "detail": "{\"session\":true,\"identity\":true,\"guest\":\"A5-UNDO-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1798078636818}]\"}",
+      "detail": "{\"session\":true,\"identity\":true,\"guest\":\"A5-UNDO-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1798090891170}]\"}",
       "evidence": "真实页面按钮"
     },
     {
@@ -94,13 +94,13 @@
     {
       "item": "竖屏402x776/未登录 首次恢复生成含引入清单的备份",
       "ok": true,
-      "detail": "{\"at\":\"2026-12-24T02:17:21.137Z\",\"introduced\":[\"nightshift-trial-v2-bay-weather-storm\"],\"pending\":false}",
+      "detail": "{\"at\":\"2026-12-24T05:41:35.485Z\",\"introduced\":[\"nightshift-trial-v2-bay-weather-storm\"],\"pending\":false}",
       "evidence": "真实页面按钮"
     },
     {
       "item": "竖屏402x776/未登录 新恢复替换备份",
       "ok": true,
-      "detail": "{\"at\":\"2026-12-24T02:17:21.239Z\",\"introduced\":[\"nightshift-trial-v2-ice-weather-storm\"]}",
+      "detail": "{\"at\":\"2026-12-24T05:41:35.584Z\",\"introduced\":[\"nightshift-trial-v2-ice-weather-storm\"]}",
       "evidence": "真实页面按钮"
     },
     {
@@ -112,7 +112,7 @@
     {
       "item": "竖屏402x776/未登录 旧备份副本不能再次撤销",
       "ok": true,
-      "detail": "page.evaluate: Error: 备份已变化，请重新打开撤销\n    at Object.undoSave (https://game.invalid/:6865:68)\n    at eval (eval at evaluate (:377:30), <anonymous>:1:25)\n    at UtilityScript.evaluate (<anonymous>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)",
+      "detail": "page.evaluate: Error: 备份已变化，请重新打开撤销\n    at Object.undoSave (https://game.invalid/:6921:68)\n    at eval (eval at evaluate (:377:30), <anonymous>:1:25)\n    at UtilityScript.evaluate (<anonymous>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)",
       "evidence": "真实页面按钮"
     },
     {
@@ -172,7 +172,7 @@
     {
       "item": "竖屏402x776/登录 恢复不影响身份与游客队列",
       "ok": true,
-      "detail": "{\"session\":true,\"profile\":true,\"guest\":\"A5-UNDO-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1798078644718}]\"}",
+      "detail": "{\"session\":true,\"profile\":true,\"guest\":\"A5-UNDO-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1798090899012}]\"}",
       "evidence": "真实页面按钮"
     },
     {
@@ -190,7 +190,7 @@
     {
       "item": "竖屏402x776/登录 撤销后身份与游客队列不变",
       "ok": true,
-      "detail": "{\"session\":true,\"identity\":true,\"guest\":\"A5-UNDO-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1798078644718}]\"}",
+      "detail": "{\"session\":true,\"identity\":true,\"guest\":\"A5-UNDO-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1798090899012}]\"}",
       "evidence": "真实页面按钮"
     },
     {
@@ -232,13 +232,13 @@
     {
       "item": "竖屏402x776/登录 首次恢复生成含引入清单的备份",
       "ok": true,
-      "detail": "{\"at\":\"2026-12-24T02:17:28.387Z\",\"introduced\":[\"nightshift-trial-v2-bay-weather-storm\"],\"pending\":false}",
+      "detail": "{\"at\":\"2026-12-24T05:41:42.846Z\",\"introduced\":[\"nightshift-trial-v2-bay-weather-storm\"],\"pending\":false}",
       "evidence": "真实页面按钮"
     },
     {
       "item": "竖屏402x776/登录 新恢复替换备份",
       "ok": true,
-      "detail": "{\"at\":\"2026-12-24T02:17:28.470Z\",\"introduced\":[\"nightshift-trial-v2-ice-weather-storm\"]}",
+      "detail": "{\"at\":\"2026-12-24T05:41:43.000Z\",\"introduced\":[\"nightshift-trial-v2-ice-weather-storm\"]}",
       "evidence": "真实页面按钮"
     },
     {
@@ -250,7 +250,7 @@
     {
       "item": "竖屏402x776/登录 旧备份副本不能再次撤销",
       "ok": true,
-      "detail": "page.evaluate: Error: 备份已变化，请重新打开撤销\n    at Object.undoSave (https://game.invalid/:6865:68)\n    at eval (eval at evaluate (:377:30), <anonymous>:1:25)\n    at UtilityScript.evaluate (<anonymous>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)",
+      "detail": "page.evaluate: Error: 备份已变化，请重新打开撤销\n    at Object.undoSave (https://game.invalid/:6921:68)\n    at eval (eval at evaluate (:377:30), <anonymous>:1:25)\n    at UtilityScript.evaluate (<anonymous>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)",
       "evidence": "真实页面按钮"
     },
     {
@@ -316,7 +316,7 @@
     {
       "item": "横屏776x402/未登录 恢复不影响身份与游客队列",
       "ok": true,
-      "detail": "{\"session\":true,\"profile\":true,\"guest\":\"A5-UNDO-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1798078651813}]\"}",
+      "detail": "{\"session\":true,\"profile\":true,\"guest\":\"A5-UNDO-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1798090910525}]\"}",
       "evidence": "真实页面按钮"
     },
     {
@@ -334,7 +334,7 @@
     {
       "item": "横屏776x402/未登录 撤销后身份与游客队列不变",
       "ok": true,
-      "detail": "{\"session\":true,\"identity\":true,\"guest\":\"A5-UNDO-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1798078651813}]\"}",
+      "detail": "{\"session\":true,\"identity\":true,\"guest\":\"A5-UNDO-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1798090910525}]\"}",
       "evidence": "真实页面按钮"
     },
     {
@@ -376,13 +376,13 @@
     {
       "item": "横屏776x402/未登录 首次恢复生成含引入清单的备份",
       "ok": true,
-      "detail": "{\"at\":\"2026-12-24T02:17:35.447Z\",\"introduced\":[\"nightshift-trial-v2-bay-weather-storm\"],\"pending\":false}",
+      "detail": "{\"at\":\"2026-12-24T05:41:55.091Z\",\"introduced\":[\"nightshift-trial-v2-bay-weather-storm\"],\"pending\":false}",
       "evidence": "真实页面按钮"
     },
     {
       "item": "横屏776x402/未登录 新恢复替换备份",
       "ok": true,
-      "detail": "{\"at\":\"2026-12-24T02:17:35.551Z\",\"introduced\":[\"nightshift-trial-v2-ice-weather-storm\"]}",
+      "detail": "{\"at\":\"2026-12-24T05:41:55.194Z\",\"introduced\":[\"nightshift-trial-v2-ice-weather-storm\"]}",
       "evidence": "真实页面按钮"
     },
     {
@@ -394,7 +394,7 @@
     {
       "item": "横屏776x402/未登录 旧备份副本不能再次撤销",
       "ok": true,
-      "detail": "page.evaluate: Error: 备份已变化，请重新打开撤销\n    at Object.undoSave (https://game.invalid/:6865:68)\n    at eval (eval at evaluate (:377:30), <anonymous>:1:25)\n    at UtilityScript.evaluate (<anonymous>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)",
+      "detail": "page.evaluate: Error: 备份已变化，请重新打开撤销\n    at Object.undoSave (https://game.invalid/:6921:68)\n    at eval (eval at evaluate (:377:30), <anonymous>:1:25)\n    at UtilityScript.evaluate (<anonymous>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)",
       "evidence": "真实页面按钮"
     },
     {
@@ -454,7 +454,7 @@
     {
       "item": "横屏776x402/登录 恢复不影响身份与游客队列",
       "ok": true,
-      "detail": "{\"session\":true,\"profile\":true,\"guest\":\"A5-UNDO-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1798078658949}]\"}",
+      "detail": "{\"session\":true,\"profile\":true,\"guest\":\"A5-UNDO-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1798090918766}]\"}",
       "evidence": "真实页面按钮"
     },
     {
@@ -472,7 +472,7 @@
     {
       "item": "横屏776x402/登录 撤销后身份与游客队列不变",
       "ok": true,
-      "detail": "{\"session\":true,\"identity\":true,\"guest\":\"A5-UNDO-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1798078658949}]\"}",
+      "detail": "{\"session\":true,\"identity\":true,\"guest\":\"A5-UNDO-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1798090918766}]\"}",
       "evidence": "真实页面按钮"
     },
     {
@@ -514,13 +514,13 @@
     {
       "item": "横屏776x402/登录 首次恢复生成含引入清单的备份",
       "ok": true,
-      "detail": "{\"at\":\"2026-12-24T02:17:42.449Z\",\"introduced\":[\"nightshift-trial-v2-bay-weather-storm\"],\"pending\":false}",
+      "detail": "{\"at\":\"2026-12-24T05:42:02.598Z\",\"introduced\":[\"nightshift-trial-v2-bay-weather-storm\"],\"pending\":false}",
       "evidence": "真实页面按钮"
     },
     {
       "item": "横屏776x402/登录 新恢复替换备份",
       "ok": true,
-      "detail": "{\"at\":\"2026-12-24T02:17:42.532Z\",\"introduced\":[\"nightshift-trial-v2-ice-weather-storm\"]}",
+      "detail": "{\"at\":\"2026-12-24T05:42:02.698Z\",\"introduced\":[\"nightshift-trial-v2-ice-weather-storm\"]}",
       "evidence": "真实页面按钮"
     },
     {
@@ -532,7 +532,7 @@
     {
       "item": "横屏776x402/登录 旧备份副本不能再次撤销",
       "ok": true,
-      "detail": "page.evaluate: Error: 备份已变化，请重新打开撤销\n    at Object.undoSave (https://game.invalid/:6865:68)\n    at eval (eval at evaluate (:377:30), <anonymous>:1:25)\n    at UtilityScript.evaluate (<anonymous>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)",
+      "detail": "page.evaluate: Error: 备份已变化，请重新打开撤销\n    at Object.undoSave (https://game.invalid/:6921:68)\n    at eval (eval at evaluate (:377:30), <anonymous>:1:25)\n    at UtilityScript.evaluate (<anonymous>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)",
       "evidence": "真实页面按钮"
     },
     {
@@ -598,7 +598,7 @@
     {
       "item": "PC1280x800/未登录 恢复不影响身份与游客队列",
       "ok": true,
-      "detail": "{\"session\":true,\"profile\":true,\"guest\":\"A5-UNDO-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1798078665958}]\"}",
+      "detail": "{\"session\":true,\"profile\":true,\"guest\":\"A5-UNDO-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1798090926182}]\"}",
       "evidence": "真实页面按钮"
     },
     {
@@ -616,7 +616,7 @@
     {
       "item": "PC1280x800/未登录 撤销后身份与游客队列不变",
       "ok": true,
-      "detail": "{\"session\":true,\"identity\":true,\"guest\":\"A5-UNDO-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1798078665958}]\"}",
+      "detail": "{\"session\":true,\"identity\":true,\"guest\":\"A5-UNDO-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1798090926182}]\"}",
       "evidence": "真实页面按钮"
     },
     {
@@ -658,13 +658,13 @@
     {
       "item": "PC1280x800/未登录 首次恢复生成含引入清单的备份",
       "ok": true,
-      "detail": "{\"at\":\"2026-12-24T02:17:49.656Z\",\"introduced\":[\"nightshift-trial-v2-bay-weather-storm\"],\"pending\":false}",
+      "detail": "{\"at\":\"2026-12-24T05:42:10.496Z\",\"introduced\":[\"nightshift-trial-v2-bay-weather-storm\"],\"pending\":false}",
       "evidence": "真实页面按钮"
     },
     {
       "item": "PC1280x800/未登录 新恢复替换备份",
       "ok": true,
-      "detail": "{\"at\":\"2026-12-24T02:17:49.740Z\",\"introduced\":[\"nightshift-trial-v2-ice-weather-storm\"]}",
+      "detail": "{\"at\":\"2026-12-24T05:42:10.629Z\",\"introduced\":[\"nightshift-trial-v2-ice-weather-storm\"]}",
       "evidence": "真实页面按钮"
     },
     {
@@ -676,7 +676,7 @@
     {
       "item": "PC1280x800/未登录 旧备份副本不能再次撤销",
       "ok": true,
-      "detail": "page.evaluate: Error: 备份已变化，请重新打开撤销\n    at Object.undoSave (https://game.invalid/:6865:68)\n    at eval (eval at evaluate (:377:30), <anonymous>:1:25)\n    at UtilityScript.evaluate (<anonymous>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)",
+      "detail": "page.evaluate: Error: 备份已变化，请重新打开撤销\n    at Object.undoSave (https://game.invalid/:6921:68)\n    at eval (eval at evaluate (:377:30), <anonymous>:1:25)\n    at UtilityScript.evaluate (<anonymous>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)",
       "evidence": "真实页面按钮"
     },
     {
@@ -736,7 +736,7 @@
     {
       "item": "PC1280x800/登录 恢复不影响身份与游客队列",
       "ok": true,
-      "detail": "{\"session\":true,\"profile\":true,\"guest\":\"A5-UNDO-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1798078673253}]\"}",
+      "detail": "{\"session\":true,\"profile\":true,\"guest\":\"A5-UNDO-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1798090936467}]\"}",
       "evidence": "真实页面按钮"
     },
     {
@@ -754,7 +754,7 @@
     {
       "item": "PC1280x800/登录 撤销后身份与游客队列不变",
       "ok": true,
-      "detail": "{\"session\":true,\"identity\":true,\"guest\":\"A5-UNDO-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1798078673253}]\"}",
+      "detail": "{\"session\":true,\"identity\":true,\"guest\":\"A5-UNDO-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1798090936467}]\"}",
       "evidence": "真实页面按钮"
     },
     {
@@ -796,13 +796,13 @@
     {
       "item": "PC1280x800/登录 首次恢复生成含引入清单的备份",
       "ok": true,
-      "detail": "{\"at\":\"2026-12-24T02:17:56.809Z\",\"introduced\":[\"nightshift-trial-v2-bay-weather-storm\"],\"pending\":false}",
+      "detail": "{\"at\":\"2026-12-24T05:42:22.191Z\",\"introduced\":[\"nightshift-trial-v2-bay-weather-storm\"],\"pending\":false}",
       "evidence": "真实页面按钮"
     },
     {
       "item": "PC1280x800/登录 新恢复替换备份",
       "ok": true,
-      "detail": "{\"at\":\"2026-12-24T02:17:56.892Z\",\"introduced\":[\"nightshift-trial-v2-ice-weather-storm\"]}",
+      "detail": "{\"at\":\"2026-12-24T05:42:22.329Z\",\"introduced\":[\"nightshift-trial-v2-ice-weather-storm\"]}",
       "evidence": "真实页面按钮"
     },
     {
@@ -814,7 +814,7 @@
     {
       "item": "PC1280x800/登录 旧备份副本不能再次撤销",
       "ok": true,
-      "detail": "page.evaluate: Error: 备份已变化，请重新打开撤销\n    at Object.undoSave (https://game.invalid/:6865:68)\n    at eval (eval at evaluate (:377:30), <anonymous>:1:25)\n    at UtilityScript.evaluate (<anonymous>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)",
+      "detail": "page.evaluate: Error: 备份已变化，请重新打开撤销\n    at Object.undoSave (https://game.invalid/:6921:68)\n    at eval (eval at evaluate (:377:30), <anonymous>:1:25)\n    at UtilityScript.evaluate (<anonymous>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)",
       "evidence": "真实页面按钮"
     },
     {

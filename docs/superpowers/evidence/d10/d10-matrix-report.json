@@ -1,0 +1,742 @@
+{
+  "meta": {
+    "at": "2026-12-24T03:24:33.125Z",
+    "elapsedMs": 74114,
+    "node": "v22.23.4",
+    "browser": "桌面 Chrome 159 via Playwright channel=chrome（WebGL2/SwiftShader）",
+    "env": "离线 game.invalid + 模拟 SDK + 合成存档；合成账号 10007；桌面模拟不描述为实体手机实测",
+    "part": "matrix",
+    "productSha256": "89c5a5b15caae18d6f2a6984dd5fd4fbbecf1632d5e2fbf89b4cefce5663cdef",
+    "baselineSha256": "b89817f8a8017c4a0372d66fba184d1154b2d69d886f191faa913768fd63f281"
+  },
+  "summary": {
+    "total": 120,
+    "pass": 96,
+    "fail": 24
+  },
+  "results": [
+    {
+      "item": "竖屏402x776/未登录/正常动态 夜港初始事件与布局正确、活动范围全赛道净空 ≥ 50 m",
+      "ok": true,
+      "detail": "{\"course\":\"port\",\"event\":{\"kind\":\"train\",\"distance\":1320,\"L\":2028,\"center\":[301.8,37.3,-238.9],\"clearance\":58,\"meshCount\":1080,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[3.76,0.28,-15.55]},\"box\":null,\"front\":0,\"inView\":0,\"view\":0,\"reduced\":false,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":55.8,\"layout\":{\"found\":true,\"text\":\"开始比赛\",\"visible\":true,\"rect\":{\"x\":22.1,\"y\":683.2,\"w\":188.2,\"h\":54},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false}}",
+      "evidence": "真实首页+探针"
+    },
+    {
+      "item": "竖屏402x776/未登录/正常动态 夜港真实连续驾驶穿过列车窗口且渐显渐隐平顺",
+      "ok": true,
+      "detail": "{\"samples\":[{\"name\":\"port-fadein\",\"d\":1150.9,\"opacity\":0.5972,\"view\":0,\"inView\":1080,\"box\":{\"x0\":139.7,\"y0\":229.8,\"x1\":235.5,\"y1\":243},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-mid\",\"d\":1251.2,\"opacity\":1,\"view\":0,\"inView\":1080,\"box\":{\"x0\":200.2,\"y0\":191.7,\"x1\":379.4,\"y1\":218.5},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-full\",\"d\":1321.3,\"opacity\":1,\"view\":0,\"inView\":0,\"box\":{\"x0\":1045.8,\"y0\":-3871.5,\"x1\":15955.8,\"y1\":118.4},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-fadeout\",\"d\":1350,\"opacity\":0.1983,\"view\":0,\"inView\":0,\"box\":{\"x0\":2901.3,\"y0\":-6238,\"x1\":13606,\"y1\":-842.6},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}}],\"reached\":4}",
+      "evidence": "真实键盘连续驾驶+多帧截图"
+    },
+    {
+      "item": "竖屏402x776/未登录/正常动态 夜港列车可辨、不侵入行车走廊与 HUD、无叠亮",
+      "ok": false,
+      "detail": "[{\"opacity\":0.5972,\"boxDiff\":0,\"boxPixels\":1470,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":5249,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":0.1983,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+      "evidence": "同帧事件有/无 A/B 像素差"
+    },
+    {
+      "item": "竖屏402x776/未登录/正常动态 夜港车头视角切换与列车可见",
+      "ok": true,
+      "detail": "{\"viewNow\":1,\"sample\":{\"d\":1390.3,\"view\":1,\"inView\":0}}",
+      "evidence": "真实 #view 按钮+驾驶"
+    },
+    {
+      "item": "竖屏402x776/未登录/正常动态 暂停冻结进程、恢复与重开正常",
+      "ok": true,
+      "detail": "{\"paused\":\"paused\",\"dPause\":1390.26,\"pausedAfter\":1390.26,\"resumed\":\"race\",\"restartD\":0}",
+      "evidence": "真实暂停/继续/重新比赛"
+    },
+    {
+      "item": "竖屏402x776/未登录/正常动态 切图至海湾释放夜港事件网格并创建鲸群、活动范围全赛道净空 ≥ 50 m",
+      "ok": true,
+      "detail": "{\"course\":\"bay\",\"event\":{\"kind\":\"whales\",\"distance\":260,\"L\":1998,\"center\":[21.1,22.1,285.6],\"clearance\":58,\"meshCount\":738,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[8.49,-0.61,-13.55]},\"box\":{\"x0\":52.6,\"y0\":309.1,\"x1\":97.1,\"y1\":322.1},\"front\":738,\"inView\":738,\"view\":1,\"reduced\":false,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":55.35,\"glBefore\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":60,\"deleted\":14},\"glAfter\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":22}}",
+      "evidence": "真实 #next 切图"
+    },
+    {
+      "item": "竖屏402x776/未登录/正常动态 海湾真实连续驾驶穿过鲸群窗口且渐显渐隐平顺",
+      "ok": true,
+      "detail": "[{\"name\":\"bay-fadein\",\"d\":81.1,\"opacity\":0.3171,\"inView\":738,\"box\":{\"x0\":239.9,\"y0\":328.2,\"x1\":298.3,\"y1\":344}},{\"name\":\"bay-full\",\"d\":192.1,\"opacity\":1,\"inView\":0,\"box\":{\"x0\":416.5,\"y0\":336.1,\"x1\":551.3,\"y1\":365}},{\"name\":\"bay-fadeout\",\"d\":282.8,\"opacity\":0.4878,\"inView\":0,\"box\":null}]",
+      "evidence": "真实键盘连续驾驶+多帧截图"
+    },
+    {
+      "item": "竖屏402x776/未登录/正常动态 海湾鲸群可辨、不侵入行车走廊与 HUD、无叠亮",
+      "ok": false,
+      "detail": "[{\"opacity\":0.3171,\"boxDiff\":319,\"boxPixels\":1037,\"roadDiff\":141,\"carDiff\":0,\"maxDelta\":31,\"blowout\":127,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":0.4878,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+      "evidence": "同帧事件有/无 A/B 像素差"
+    },
+    {
+      "item": "竖屏402x776/未登录/正常动态 正常动态下事件随里程平移且进度复现",
+      "ok": true,
+      "detail": "[{\"delta\":200,\"visible\":false,\"opacity\":0,\"offset\":8.49},{\"delta\":190,\"visible\":false,\"opacity\":0,\"offset\":8.49},{\"delta\":180,\"visible\":true,\"opacity\":0.286,\"offset\":7.73},{\"delta\":170,\"visible\":true,\"opacity\":0.571,\"offset\":6.98},{\"delta\":155,\"visible\":true,\"opacity\":1,\"offset\":5.85},{\"delta\":140,\"visible\":true,\"opacity\":1,\"offset\":4.72},{\"delta\":110,\"visible\":true,\"opacity\":1,\"offset\":2.45},{\"delta\":70,\"visible\":true,\"opacity\":1,\"offset\":-0.57},{\"delta\":30,\"visible\":true,\"opacity\":1,\"offset\":-3.58},{\"delta\":0,\"visible\":true,\"opacity\":1,\"offset\":-5.85},{\"delta\":-10,\"visible\":true,\"opacity\":1,\"offset\":-6.6},{\"delta\":-20,\"visible\":true,\"opacity\":0.6,\"offset\":-7.36},{\"delta\":-30,\"visible\":true,\"opacity\":0.2,\"offset\":-8.11},{\"delta\":-40,\"visible\":false,\"opacity\":0,\"offset\":-8.49}]",
+      "evidence": "[探针] 进程采样"
+    },
+    {
+      "item": "竖屏402x776/未登录/正常动态 无写类 RPC、无脚本错误与存档污染",
+      "ok": true,
+      "detail": "{\"errs\":[],\"blocked\":[],\"rpc\":[]}",
+      "evidence": "模拟SDK+拦截+合成存档"
+    },
+    {
+      "item": "竖屏402x776/未登录/减少动态 夜港初始事件与布局正确、活动范围全赛道净空 ≥ 50 m",
+      "ok": true,
+      "detail": "{\"course\":\"port\",\"event\":{\"kind\":\"train\",\"distance\":1320,\"L\":2028,\"center\":[301.8,37.3,-238.9],\"clearance\":58,\"meshCount\":1080,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[0,0,0]},\"box\":null,\"front\":0,\"inView\":0,\"view\":0,\"reduced\":true,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":55.8,\"layout\":{\"found\":true,\"text\":\"开始比赛\",\"visible\":true,\"rect\":{\"x\":22.1,\"y\":683.2,\"w\":188.2,\"h\":54},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false}}",
+      "evidence": "真实首页+探针"
+    },
+    {
+      "item": "竖屏402x776/未登录/减少动态 夜港真实连续驾驶穿过列车窗口且渐显渐隐平顺",
+      "ok": true,
+      "detail": "{\"samples\":[{\"name\":\"port-fadein\",\"d\":1150.9,\"opacity\":0.5972,\"view\":0,\"inView\":1080,\"box\":{\"x0\":108.1,\"y0\":218.4,\"x1\":203.4,\"y1\":231.8},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-mid\",\"d\":1251.2,\"opacity\":1,\"view\":0,\"inView\":1080,\"box\":{\"x0\":204.6,\"y0\":186.9,\"x1\":389.3,\"y1\":214.4},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-full\",\"d\":1321.3,\"opacity\":1,\"view\":0,\"inView\":0,\"box\":{\"x0\":1496.3,\"y0\":-3222.3,\"x1\":13502.4,\"y1\":5.6},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-fadeout\",\"d\":1350,\"opacity\":0.1983,\"view\":0,\"inView\":0,\"box\":null,\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}}],\"reached\":4}",
+      "evidence": "真实键盘连续驾驶+多帧截图"
+    },
+    {
+      "item": "竖屏402x776/未登录/减少动态 夜港列车可辨、不侵入行车走廊与 HUD、无叠亮",
+      "ok": false,
+      "detail": "[{\"opacity\":0.5972,\"boxDiff\":0,\"boxPixels\":1455,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":5610,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":0.1983,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+      "evidence": "同帧事件有/无 A/B 像素差"
+    },
+    {
+      "item": "竖屏402x776/未登录/减少动态 夜港车头视角切换与列车可见",
+      "ok": true,
+      "detail": "{\"viewNow\":1,\"sample\":{\"d\":1390.3,\"view\":1,\"inView\":0}}",
+      "evidence": "真实 #view 按钮+驾驶"
+    },
+    {
+      "item": "竖屏402x776/未登录/减少动态 暂停冻结进程、恢复与重开正常",
+      "ok": true,
+      "detail": "{\"paused\":\"paused\",\"dPause\":1390.26,\"pausedAfter\":1390.26,\"resumed\":\"race\",\"restartD\":0}",
+      "evidence": "真实暂停/继续/重新比赛"
+    },
+    {
+      "item": "竖屏402x776/未登录/减少动态 切图至海湾释放夜港事件网格并创建鲸群、活动范围全赛道净空 ≥ 50 m",
+      "ok": true,
+      "detail": "{\"course\":\"bay\",\"event\":{\"kind\":\"whales\",\"distance\":260,\"L\":1998,\"center\":[21.1,22.1,285.6],\"clearance\":58,\"meshCount\":738,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[0,0,0]},\"box\":{\"x0\":30.7,\"y0\":309,\"x1\":73.2,\"y1\":321.6},\"front\":738,\"inView\":738,\"view\":1,\"reduced\":true,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":54.25,\"glBefore\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":60,\"deleted\":14},\"glAfter\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":22}}",
+      "evidence": "真实 #next 切图"
+    },
+    {
+      "item": "竖屏402x776/未登录/减少动态 海湾真实连续驾驶穿过鲸群窗口且渐显渐隐平顺",
+      "ok": true,
+      "detail": "[{\"name\":\"bay-fadein\",\"d\":81.1,\"opacity\":0.3171,\"inView\":738,\"box\":{\"x0\":215.7,\"y0\":326.9,\"x1\":269.7,\"y1\":341.9}},{\"name\":\"bay-full\",\"d\":192.1,\"opacity\":1,\"inView\":0,\"box\":{\"x0\":457.1,\"y0\":326.7,\"x1\":616.7,\"y1\":360.6}},{\"name\":\"bay-fadeout\",\"d\":282.8,\"opacity\":0.4878,\"inView\":0,\"box\":null}]",
+      "evidence": "真实键盘连续驾驶+多帧截图"
+    },
+    {
+      "item": "竖屏402x776/未登录/减少动态 海湾鲸群可辨、不侵入行车走廊与 HUD、无叠亮",
+      "ok": false,
+      "detail": "[{\"opacity\":0.3171,\"boxDiff\":230,\"boxPixels\":952,\"roadDiff\":249,\"carDiff\":0,\"maxDelta\":26,\"blowout\":73,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":0.4878,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+      "evidence": "同帧事件有/无 A/B 像素差"
+    },
+    {
+      "item": "竖屏402x776/未登录/减少动态 减少动态效果下事件静止且渐变仍随进程变化",
+      "ok": true,
+      "detail": "[{\"delta\":200,\"visible\":false,\"opacity\":0,\"offset\":0},{\"delta\":190,\"visible\":false,\"opacity\":0,\"offset\":0},{\"delta\":180,\"visible\":true,\"opacity\":0.286,\"offset\":0},{\"delta\":170,\"visible\":true,\"opacity\":0.571,\"offset\":0},{\"delta\":155,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":140,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":110,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":70,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":30,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":0,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":-10,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":-20,\"visible\":true,\"opacity\":0.6,\"offset\":0},{\"delta\":-30,\"visible\":true,\"opacity\":0.2,\"offset\":0},{\"delta\":-40,\"visible\":false,\"opacity\":0,\"offset\":0}]",
+      "evidence": "[探针] 进程采样"
+    },
+    {
+      "item": "竖屏402x776/未登录/减少动态 无写类 RPC、无脚本错误与存档污染",
+      "ok": true,
+      "detail": "{\"errs\":[],\"blocked\":[],\"rpc\":[]}",
+      "evidence": "模拟SDK+拦截+合成存档"
+    },
+    {
+      "item": "竖屏402x776/登录/正常动态 夜港初始事件与布局正确、活动范围全赛道净空 ≥ 50 m",
+      "ok": true,
+      "detail": "{\"course\":\"port\",\"event\":{\"kind\":\"train\",\"distance\":1320,\"L\":2028,\"center\":[301.8,37.3,-238.9],\"clearance\":58,\"meshCount\":1080,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[3.76,0.28,-15.55]},\"box\":null,\"front\":0,\"inView\":0,\"view\":0,\"reduced\":false,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":55.8,\"layout\":{\"found\":true,\"text\":\"开始比赛\",\"visible\":true,\"rect\":{\"x\":22.1,\"y\":683.2,\"w\":188.2,\"h\":54},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false}}",
+      "evidence": "真实首页+探针"
+    },
+    {
+      "item": "竖屏402x776/登录/正常动态 夜港真实连续驾驶穿过列车窗口且渐显渐隐平顺",
+      "ok": true,
+      "detail": "{\"samples\":[{\"name\":\"port-fadein\",\"d\":1150.9,\"opacity\":0.5972,\"view\":0,\"inView\":1080,\"box\":{\"x0\":139.7,\"y0\":229.8,\"x1\":235.5,\"y1\":243},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-mid\",\"d\":1251.2,\"opacity\":1,\"view\":0,\"inView\":1080,\"box\":{\"x0\":200.2,\"y0\":191.7,\"x1\":379.4,\"y1\":218.5},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-full\",\"d\":1321.3,\"opacity\":1,\"view\":0,\"inView\":0,\"box\":{\"x0\":1045.8,\"y0\":-3871.5,\"x1\":15955.8,\"y1\":118.4},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-fadeout\",\"d\":1350,\"opacity\":0.1983,\"view\":0,\"inView\":0,\"box\":{\"x0\":2901.3,\"y0\":-6238,\"x1\":13606,\"y1\":-842.6},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}}],\"reached\":4}",
+      "evidence": "真实键盘连续驾驶+多帧截图"
+    },
+    {
+      "item": "竖屏402x776/登录/正常动态 夜港列车可辨、不侵入行车走廊与 HUD、无叠亮",
+      "ok": false,
+      "detail": "[{\"opacity\":0.5972,\"boxDiff\":0,\"boxPixels\":1470,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":5249,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":0.1983,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+      "evidence": "同帧事件有/无 A/B 像素差"
+    },
+    {
+      "item": "竖屏402x776/登录/正常动态 夜港车头视角切换与列车可见",
+      "ok": true,
+      "detail": "{\"viewNow\":1,\"sample\":{\"d\":1390.3,\"view\":1,\"inView\":0}}",
+      "evidence": "真实 #view 按钮+驾驶"
+    },
+    {
+      "item": "竖屏402x776/登录/正常动态 暂停冻结进程、恢复与重开正常",
+      "ok": true,
+      "detail": "{\"paused\":\"paused\",\"dPause\":1390.26,\"pausedAfter\":1390.26,\"resumed\":\"race\",\"restartD\":0}",
+      "evidence": "真实暂停/继续/重新比赛"
+    },
+    {
+      "item": "竖屏402x776/登录/正常动态 切图至海湾释放夜港事件网格并创建鲸群、活动范围全赛道净空 ≥ 50 m",
+      "ok": true,
+      "detail": "{\"course\":\"bay\",\"event\":{\"kind\":\"whales\",\"distance\":260,\"L\":1998,\"center\":[21.1,22.1,285.6],\"clearance\":58,\"meshCount\":738,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[8.49,-0.61,-13.55]},\"box\":{\"x0\":52.6,\"y0\":309.1,\"x1\":97.1,\"y1\":322.1},\"front\":738,\"inView\":738,\"view\":1,\"reduced\":false,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":55.35,\"glBefore\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":60,\"deleted\":14},\"glAfter\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":22}}",
+      "evidence": "真实 #next 切图"
+    },
+    {
+      "item": "竖屏402x776/登录/正常动态 海湾真实连续驾驶穿过鲸群窗口且渐显渐隐平顺",
+      "ok": true,
+      "detail": "[{\"name\":\"bay-fadein\",\"d\":81.1,\"opacity\":0.3171,\"inView\":738,\"box\":{\"x0\":239.9,\"y0\":328.2,\"x1\":298.3,\"y1\":344}},{\"name\":\"bay-full\",\"d\":192.1,\"opacity\":1,\"inView\":0,\"box\":{\"x0\":416.5,\"y0\":336.1,\"x1\":551.3,\"y1\":365}},{\"name\":\"bay-fadeout\",\"d\":282.8,\"opacity\":0.4878,\"inView\":0,\"box\":null}]",
+      "evidence": "真实键盘连续驾驶+多帧截图"
+    },
+    {
+      "item": "竖屏402x776/登录/正常动态 海湾鲸群可辨、不侵入行车走廊与 HUD、无叠亮",
+      "ok": false,
+      "detail": "[{\"opacity\":0.3171,\"boxDiff\":319,\"boxPixels\":1037,\"roadDiff\":141,\"carDiff\":0,\"maxDelta\":31,\"blowout\":127,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":0.4878,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+      "evidence": "同帧事件有/无 A/B 像素差"
+    },
+    {
+      "item": "竖屏402x776/登录/正常动态 正常动态下事件随里程平移且进度复现",
+      "ok": true,
+      "detail": "[{\"delta\":200,\"visible\":false,\"opacity\":0,\"offset\":8.49},{\"delta\":190,\"visible\":false,\"opacity\":0,\"offset\":8.49},{\"delta\":180,\"visible\":true,\"opacity\":0.286,\"offset\":7.73},{\"delta\":170,\"visible\":true,\"opacity\":0.571,\"offset\":6.98},{\"delta\":155,\"visible\":true,\"opacity\":1,\"offset\":5.85},{\"delta\":140,\"visible\":true,\"opacity\":1,\"offset\":4.72},{\"delta\":110,\"visible\":true,\"opacity\":1,\"offset\":2.45},{\"delta\":70,\"visible\":true,\"opacity\":1,\"offset\":-0.57},{\"delta\":30,\"visible\":true,\"opacity\":1,\"offset\":-3.58},{\"delta\":0,\"visible\":true,\"opacity\":1,\"offset\":-5.85},{\"delta\":-10,\"visible\":true,\"opacity\":1,\"offset\":-6.6},{\"delta\":-20,\"visible\":true,\"opacity\":0.6,\"offset\":-7.36},{\"delta\":-30,\"visible\":true,\"opacity\":0.2,\"offset\":-8.11},{\"delta\":-40,\"visible\":false,\"opacity\":0,\"offset\":-8.49}]",
+      "evidence": "[探针] 进程采样"
+    },
+    {
+      "item": "竖屏402x776/登录/正常动态 无写类 RPC、无脚本错误与存档污染",
+      "ok": true,
+      "detail": "{\"errs\":[],\"blocked\":[],\"rpc\":[\"resolve_session\"]}",
+      "evidence": "模拟SDK+拦截+合成存档"
+    },
+    {
+      "item": "竖屏402x776/登录/减少动态 夜港初始事件与布局正确、活动范围全赛道净空 ≥ 50 m",
+      "ok": true,
+      "detail": "{\"course\":\"port\",\"event\":{\"kind\":\"train\",\"distance\":1320,\"L\":2028,\"center\":[301.8,37.3,-238.9],\"clearance\":58,\"meshCount\":1080,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[0,0,0]},\"box\":null,\"front\":0,\"inView\":0,\"view\":0,\"reduced\":true,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":55.8,\"layout\":{\"found\":true,\"text\":\"开始比赛\",\"visible\":true,\"rect\":{\"x\":22.1,\"y\":683.2,\"w\":188.2,\"h\":54},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false}}",
+      "evidence": "真实首页+探针"
+    },
+    {
+      "item": "竖屏402x776/登录/减少动态 夜港真实连续驾驶穿过列车窗口且渐显渐隐平顺",
+      "ok": true,
+      "detail": "{\"samples\":[{\"name\":\"port-fadein\",\"d\":1150.9,\"opacity\":0.5972,\"view\":0,\"inView\":1080,\"box\":{\"x0\":108.1,\"y0\":218.4,\"x1\":203.4,\"y1\":231.8},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-mid\",\"d\":1251.2,\"opacity\":1,\"view\":0,\"inView\":1080,\"box\":{\"x0\":204.6,\"y0\":186.9,\"x1\":389.3,\"y1\":214.4},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-full\",\"d\":1321.3,\"opacity\":1,\"view\":0,\"inView\":0,\"box\":{\"x0\":1496.3,\"y0\":-3222.3,\"x1\":13502.4,\"y1\":5.6},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-fadeout\",\"d\":1350,\"opacity\":0.1983,\"view\":0,\"inView\":0,\"box\":null,\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}}],\"reached\":4}",
+      "evidence": "真实键盘连续驾驶+多帧截图"
+    },
+    {
+      "item": "竖屏402x776/登录/减少动态 夜港列车可辨、不侵入行车走廊与 HUD、无叠亮",
+      "ok": false,
+      "detail": "[{\"opacity\":0.5972,\"boxDiff\":0,\"boxPixels\":1455,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":5610,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":0.1983,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+      "evidence": "同帧事件有/无 A/B 像素差"
+    },
+    {
+      "item": "竖屏402x776/登录/减少动态 夜港车头视角切换与列车可见",
+      "ok": true,
+      "detail": "{\"viewNow\":1,\"sample\":{\"d\":1390.3,\"view\":1,\"inView\":0}}",
+      "evidence": "真实 #view 按钮+驾驶"
+    },
+    {
+      "item": "竖屏402x776/登录/减少动态 暂停冻结进程、恢复与重开正常",
+      "ok": true,
+      "detail": "{\"paused\":\"paused\",\"dPause\":1390.26,\"pausedAfter\":1390.26,\"resumed\":\"race\",\"restartD\":0}",
+      "evidence": "真实暂停/继续/重新比赛"
+    },
+    {
+      "item": "竖屏402x776/登录/减少动态 切图至海湾释放夜港事件网格并创建鲸群、活动范围全赛道净空 ≥ 50 m",
+      "ok": true,
+      "detail": "{\"course\":\"bay\",\"event\":{\"kind\":\"whales\",\"distance\":260,\"L\":1998,\"center\":[21.1,22.1,285.6],\"clearance\":58,\"meshCount\":738,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[0,0,0]},\"box\":{\"x0\":30.7,\"y0\":309,\"x1\":73.2,\"y1\":321.6},\"front\":738,\"inView\":738,\"view\":1,\"reduced\":true,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":54.25,\"glBefore\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":60,\"deleted\":14},\"glAfter\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":22}}",
+      "evidence": "真实 #next 切图"
+    },
+    {
+      "item": "竖屏402x776/登录/减少动态 海湾真实连续驾驶穿过鲸群窗口且渐显渐隐平顺",
+      "ok": true,
+      "detail": "[{\"name\":\"bay-fadein\",\"d\":81.1,\"opacity\":0.3171,\"inView\":738,\"box\":{\"x0\":215.7,\"y0\":326.9,\"x1\":269.7,\"y1\":341.9}},{\"name\":\"bay-full\",\"d\":192.1,\"opacity\":1,\"inView\":0,\"box\":{\"x0\":457.1,\"y0\":326.7,\"x1\":616.7,\"y1\":360.6}},{\"name\":\"bay-fadeout\",\"d\":282.8,\"opacity\":0.4878,\"inView\":0,\"box\":null}]",
+      "evidence": "真实键盘连续驾驶+多帧截图"
+    },
+    {
+      "item": "竖屏402x776/登录/减少动态 海湾鲸群可辨、不侵入行车走廊与 HUD、无叠亮",
+      "ok": false,
+      "detail": "[{\"opacity\":0.3171,\"boxDiff\":230,\"boxPixels\":952,\"roadDiff\":249,\"carDiff\":0,\"maxDelta\":26,\"blowout\":73,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":0.4878,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+      "evidence": "同帧事件有/无 A/B 像素差"
+    },
+    {
+      "item": "竖屏402x776/登录/减少动态 减少动态效果下事件静止且渐变仍随进程变化",
+      "ok": true,
+      "detail": "[{\"delta\":200,\"visible\":false,\"opacity\":0,\"offset\":0},{\"delta\":190,\"visible\":false,\"opacity\":0,\"offset\":0},{\"delta\":180,\"visible\":true,\"opacity\":0.286,\"offset\":0},{\"delta\":170,\"visible\":true,\"opacity\":0.571,\"offset\":0},{\"delta\":155,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":140,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":110,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":70,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":30,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":0,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":-10,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":-20,\"visible\":true,\"opacity\":0.6,\"offset\":0},{\"delta\":-30,\"visible\":true,\"opacity\":0.2,\"offset\":0},{\"delta\":-40,\"visible\":false,\"opacity\":0,\"offset\":0}]",
+      "evidence": "[探针] 进程采样"
+    },
+    {
+      "item": "竖屏402x776/登录/减少动态 无写类 RPC、无脚本错误与存档污染",
+      "ok": true,
+      "detail": "{\"errs\":[],\"blocked\":[],\"rpc\":[\"resolve_session\"]}",
+      "evidence": "模拟SDK+拦截+合成存档"
+    },
+    {
+      "item": "横屏776x402/未登录/正常动态 夜港初始事件与布局正确、活动范围全赛道净空 ≥ 50 m",
+      "ok": true,
+      "detail": "{\"course\":\"port\",\"event\":{\"kind\":\"train\",\"distance\":1320,\"L\":2028,\"center\":[301.8,37.3,-238.9],\"clearance\":58,\"meshCount\":1080,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[3.76,0.28,-15.55]},\"box\":null,\"front\":0,\"inView\":0,\"view\":0,\"reduced\":false,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":55.8,\"layout\":{\"found\":true,\"text\":\"开始比赛\",\"visible\":true,\"rect\":{\"x\":38.8,\"y\":330.7,\"w\":170.6,\"h\":46},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false}}",
+      "evidence": "真实首页+探针"
+    },
+    {
+      "item": "横屏776x402/未登录/正常动态 夜港真实连续驾驶穿过列车窗口且渐显渐隐平顺",
+      "ok": true,
+      "detail": "{\"samples\":[{\"name\":\"port-fadein\",\"d\":1150.9,\"opacity\":0.5972,\"view\":0,\"inView\":1080,\"box\":{\"x0\":345.6,\"y0\":80.6,\"x1\":412.6,\"y1\":89.8},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-mid\",\"d\":1251.2,\"opacity\":1,\"view\":0,\"inView\":1080,\"box\":{\"x0\":391.6,\"y0\":50.3,\"x1\":518.2,\"y1\":69.6},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-full\",\"d\":1321.3,\"opacity\":1,\"view\":0,\"inView\":0,\"box\":{\"x0\":1016,\"y0\":-2224.1,\"x1\":9131.4,\"y1\":-8.2},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-fadeout\",\"d\":1350,\"opacity\":0.1983,\"view\":0,\"inView\":0,\"box\":{\"x0\":2653.6,\"y0\":-4471.7,\"x1\":10719.7,\"y1\":-847.8},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}}],\"reached\":4}",
+      "evidence": "真实键盘连续驾驶+多帧截图"
+    },
+    {
+      "item": "横屏776x402/未登录/正常动态 夜港列车可辨、不侵入行车走廊与 HUD、无叠亮",
+      "ok": false,
+      "detail": "[{\"opacity\":0.5972,\"boxDiff\":0,\"boxPixels\":759,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":2709,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":0.1983,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+      "evidence": "同帧事件有/无 A/B 像素差"
+    },
+    {
+      "item": "横屏776x402/未登录/正常动态 夜港车头视角切换与列车可见",
+      "ok": true,
+      "detail": "{\"viewNow\":1,\"sample\":{\"d\":1390.3,\"view\":1,\"inView\":0}}",
+      "evidence": "真实 #view 按钮+驾驶"
+    },
+    {
+      "item": "横屏776x402/未登录/正常动态 暂停冻结进程、恢复与重开正常",
+      "ok": true,
+      "detail": "{\"paused\":\"paused\",\"dPause\":1390.26,\"pausedAfter\":1390.26,\"resumed\":\"race\",\"restartD\":0}",
+      "evidence": "真实暂停/继续/重新比赛"
+    },
+    {
+      "item": "横屏776x402/未登录/正常动态 切图至海湾释放夜港事件网格并创建鲸群、活动范围全赛道净空 ≥ 50 m",
+      "ok": true,
+      "detail": "{\"course\":\"bay\",\"event\":{\"kind\":\"whales\",\"distance\":260,\"L\":1998,\"center\":[21.1,22.1,285.6],\"clearance\":58,\"meshCount\":738,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[8.49,-0.61,-13.55]},\"box\":{\"x0\":289.2,\"y0\":124.2,\"x1\":320.7,\"y1\":133.5},\"front\":738,\"inView\":738,\"view\":1,\"reduced\":false,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":55.35,\"glBefore\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":60,\"deleted\":14},\"glAfter\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":22}}",
+      "evidence": "真实 #next 切图"
+    },
+    {
+      "item": "横屏776x402/未登录/正常动态 海湾真实连续驾驶穿过鲸群窗口且渐显渐隐平顺",
+      "ok": true,
+      "detail": "[{\"name\":\"bay-fadein\",\"d\":81.1,\"opacity\":0.3171,\"inView\":738,\"box\":{\"x0\":414.6,\"y0\":165.4,\"x1\":454.4,\"y1\":176.1}},{\"name\":\"bay-full\",\"d\":192.1,\"opacity\":1,\"inView\":738,\"box\":{\"x0\":540.3,\"y0\":168.5,\"x1\":635.5,\"y1\":189}},{\"name\":\"bay-fadeout\",\"d\":282.8,\"opacity\":0.4878,\"inView\":0,\"box\":null}]",
+      "evidence": "真实键盘连续驾驶+多帧截图"
+    },
+    {
+      "item": "横屏776x402/未登录/正常动态 海湾鲸群可辨、不侵入行车走廊与 HUD、无叠亮",
+      "ok": false,
+      "detail": "[{\"opacity\":0.3171,\"boxDiff\":122,\"boxPixels\":546,\"roadDiff\":81,\"carDiff\":0,\"maxDelta\":32,\"blowout\":38,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":422,\"boxPixels\":2134,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":153,\"blowout\":11,\"hudSame\":true},{\"opacity\":0.4878,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+      "evidence": "同帧事件有/无 A/B 像素差"
+    },
+    {
+      "item": "横屏776x402/未登录/正常动态 正常动态下事件随里程平移且进度复现",
+      "ok": true,
+      "detail": "[{\"delta\":200,\"visible\":false,\"opacity\":0,\"offset\":8.49},{\"delta\":190,\"visible\":false,\"opacity\":0,\"offset\":8.49},{\"delta\":180,\"visible\":true,\"opacity\":0.286,\"offset\":7.73},{\"delta\":170,\"visible\":true,\"opacity\":0.571,\"offset\":6.98},{\"delta\":155,\"visible\":true,\"opacity\":1,\"offset\":5.85},{\"delta\":140,\"visible\":true,\"opacity\":1,\"offset\":4.72},{\"delta\":110,\"visible\":true,\"opacity\":1,\"offset\":2.45},{\"delta\":70,\"visible\":true,\"opacity\":1,\"offset\":-0.57},{\"delta\":30,\"visible\":true,\"opacity\":1,\"offset\":-3.58},{\"delta\":0,\"visible\":true,\"opacity\":1,\"offset\":-5.85},{\"delta\":-10,\"visible\":true,\"opacity\":1,\"offset\":-6.6},{\"delta\":-20,\"visible\":true,\"opacity\":0.6,\"offset\":-7.36},{\"delta\":-30,\"visible\":true,\"opacity\":0.2,\"offset\":-8.11},{\"delta\":-40,\"visible\":false,\"opacity\":0,\"offset\":-8.49}]",
+      "evidence": "[探针] 进程采样"
+    },
+    {
+      "item": "横屏776x402/未登录/正常动态 无写类 RPC、无脚本错误与存档污染",
+      "ok": true,
+      "detail": "{\"errs\":[],\"blocked\":[],\"rpc\":[]}",
+      "evidence": "模拟SDK+拦截+合成存档"
+    },
+    {
+      "item": "横屏776x402/未登录/减少动态 夜港初始事件与布局正确、活动范围全赛道净空 ≥ 50 m",
+      "ok": true,
+      "detail": "{\"course\":\"port\",\"event\":{\"kind\":\"train\",\"distance\":1320,\"L\":2028,\"center\":[301.8,37.3,-238.9],\"clearance\":58,\"meshCount\":1080,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[0,0,0]},\"box\":null,\"front\":0,\"inView\":0,\"view\":0,\"reduced\":true,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":55.8,\"layout\":{\"found\":true,\"text\":\"开始比赛\",\"visible\":true,\"rect\":{\"x\":38.8,\"y\":330.7,\"w\":170.6,\"h\":46},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false}}",
+      "evidence": "真实首页+探针"
+    },
+    {
+      "item": "横屏776x402/未登录/减少动态 夜港真实连续驾驶穿过列车窗口且渐显渐隐平顺",
+      "ok": true,
+      "detail": "{\"samples\":[{\"name\":\"port-fadein\",\"d\":1150.9,\"opacity\":0.5972,\"view\":0,\"inView\":1080,\"box\":{\"x0\":324.2,\"y0\":73.8,\"x1\":390.2,\"y1\":83.1},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-mid\",\"d\":1251.2,\"opacity\":1,\"view\":0,\"inView\":1080,\"box\":{\"x0\":394.7,\"y0\":47.4,\"x1\":524.8,\"y1\":67.1},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-full\",\"d\":1321.3,\"opacity\":1,\"view\":0,\"inView\":0,\"box\":{\"x0\":1367.8,\"y0\":-1905.3,\"x1\":7945.5,\"y1\":-97.2},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-fadeout\",\"d\":1350,\"opacity\":0.1983,\"view\":0,\"inView\":0,\"box\":null,\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}}],\"reached\":4}",
+      "evidence": "真实键盘连续驾驶+多帧截图"
+    },
+    {
+      "item": "横屏776x402/未登录/减少动态 夜港列车可辨、不侵入行车走廊与 HUD、无叠亮",
+      "ok": false,
+      "detail": "[{\"opacity\":0.5972,\"boxDiff\":0,\"boxPixels\":816,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":2904,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":0.1983,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+      "evidence": "同帧事件有/无 A/B 像素差"
+    },
+    {
+      "item": "横屏776x402/未登录/减少动态 夜港车头视角切换与列车可见",
+      "ok": true,
+      "detail": "{\"viewNow\":1,\"sample\":{\"d\":1390.3,\"view\":1,\"inView\":0}}",
+      "evidence": "真实 #view 按钮+驾驶"
+    },
+    {
+      "item": "横屏776x402/未登录/减少动态 暂停冻结进程、恢复与重开正常",
+      "ok": true,
+      "detail": "{\"paused\":\"paused\",\"dPause\":1390.26,\"pausedAfter\":1390.26,\"resumed\":\"race\",\"restartD\":0}",
+      "evidence": "真实暂停/继续/重新比赛"
+    },
+    {
+      "item": "横屏776x402/未登录/减少动态 切图至海湾释放夜港事件网格并创建鲸群、活动范围全赛道净空 ≥ 50 m",
+      "ok": true,
+      "detail": "{\"course\":\"bay\",\"event\":{\"kind\":\"whales\",\"distance\":260,\"L\":1998,\"center\":[21.1,22.1,285.6],\"clearance\":58,\"meshCount\":738,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[0,0,0]},\"box\":{\"x0\":273.5,\"y0\":124.2,\"x1\":303.6,\"y1\":133.2},\"front\":738,\"inView\":738,\"view\":1,\"reduced\":true,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":54.25,\"glBefore\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":60,\"deleted\":14},\"glAfter\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":22}}",
+      "evidence": "真实 #next 切图"
+    },
+    {
+      "item": "横屏776x402/未登录/减少动态 海湾真实连续驾驶穿过鲸群窗口且渐显渐隐平顺",
+      "ok": true,
+      "detail": "[{\"name\":\"bay-fadein\",\"d\":81.1,\"opacity\":0.3171,\"inView\":738,\"box\":{\"x0\":398,\"y0\":164.7,\"x1\":434.7,\"y1\":174.8}},{\"name\":\"bay-full\",\"d\":192.1,\"opacity\":1,\"inView\":738,\"box\":{\"x0\":562.5,\"y0\":163.9,\"x1\":671,\"y1\":187}},{\"name\":\"bay-fadeout\",\"d\":282.8,\"opacity\":0.4878,\"inView\":0,\"box\":null}]",
+      "evidence": "真实键盘连续驾驶+多帧截图"
+    },
+    {
+      "item": "横屏776x402/未登录/减少动态 海湾鲸群可辨、不侵入行车走廊与 HUD、无叠亮",
+      "ok": false,
+      "detail": "[{\"opacity\":0.3171,\"boxDiff\":83,\"boxPixels\":456,\"roadDiff\":83,\"carDiff\":0,\"maxDelta\":23,\"blowout\":10,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":599,\"boxPixels\":2750,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":133,\"blowout\":10,\"hudSame\":true},{\"opacity\":0.4878,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+      "evidence": "同帧事件有/无 A/B 像素差"
+    },
+    {
+      "item": "横屏776x402/未登录/减少动态 减少动态效果下事件静止且渐变仍随进程变化",
+      "ok": true,
+      "detail": "[{\"delta\":200,\"visible\":false,\"opacity\":0,\"offset\":0},{\"delta\":190,\"visible\":false,\"opacity\":0,\"offset\":0},{\"delta\":180,\"visible\":true,\"opacity\":0.286,\"offset\":0},{\"delta\":170,\"visible\":true,\"opacity\":0.571,\"offset\":0},{\"delta\":155,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":140,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":110,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":70,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":30,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":0,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":-10,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":-20,\"visible\":true,\"opacity\":0.6,\"offset\":0},{\"delta\":-30,\"visible\":true,\"opacity\":0.2,\"offset\":0},{\"delta\":-40,\"visible\":false,\"opacity\":0,\"offset\":0}]",
+      "evidence": "[探针] 进程采样"
+    },
+    {
+      "item": "横屏776x402/未登录/减少动态 无写类 RPC、无脚本错误与存档污染",
+      "ok": true,
+      "detail": "{\"errs\":[],\"blocked\":[],\"rpc\":[]}",
+      "evidence": "模拟SDK+拦截+合成存档"
+    },
+    {
+      "item": "横屏776x402/登录/正常动态 夜港初始事件与布局正确、活动范围全赛道净空 ≥ 50 m",
+      "ok": true,
+      "detail": "{\"course\":\"port\",\"event\":{\"kind\":\"train\",\"distance\":1320,\"L\":2028,\"center\":[301.8,37.3,-238.9],\"clearance\":58,\"meshCount\":1080,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[3.76,0.28,-15.55]},\"box\":null,\"front\":0,\"inView\":0,\"view\":0,\"reduced\":false,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":55.8,\"layout\":{\"found\":true,\"text\":\"开始比赛\",\"visible\":true,\"rect\":{\"x\":38.8,\"y\":330.7,\"w\":170.6,\"h\":46},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false}}",
+      "evidence": "真实首页+探针"
+    },
+    {
+      "item": "横屏776x402/登录/正常动态 夜港真实连续驾驶穿过列车窗口且渐显渐隐平顺",
+      "ok": true,
+      "detail": "{\"samples\":[{\"name\":\"port-fadein\",\"d\":1150.9,\"opacity\":0.5972,\"view\":0,\"inView\":1080,\"box\":{\"x0\":345.6,\"y0\":80.6,\"x1\":412.6,\"y1\":89.8},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-mid\",\"d\":1251.2,\"opacity\":1,\"view\":0,\"inView\":1080,\"box\":{\"x0\":391.6,\"y0\":50.3,\"x1\":518.2,\"y1\":69.6},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-full\",\"d\":1321.3,\"opacity\":1,\"view\":0,\"inView\":0,\"box\":{\"x0\":1016,\"y0\":-2224.1,\"x1\":9131.4,\"y1\":-8.2},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-fadeout\",\"d\":1350,\"opacity\":0.1983,\"view\":0,\"inView\":0,\"box\":{\"x0\":2653.6,\"y0\":-4471.7,\"x1\":10719.7,\"y1\":-847.8},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}}],\"reached\":4}",
+      "evidence": "真实键盘连续驾驶+多帧截图"
+    },
+    {
+      "item": "横屏776x402/登录/正常动态 夜港列车可辨、不侵入行车走廊与 HUD、无叠亮",
+      "ok": false,
+      "detail": "[{\"opacity\":0.5972,\"boxDiff\":0,\"boxPixels\":759,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":2709,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":0.1983,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+      "evidence": "同帧事件有/无 A/B 像素差"
+    },
+    {
+      "item": "横屏776x402/登录/正常动态 夜港车头视角切换与列车可见",
+      "ok": true,
+      "detail": "{\"viewNow\":1,\"sample\":{\"d\":1390.3,\"view\":1,\"inView\":0}}",
+      "evidence": "真实 #view 按钮+驾驶"
+    },
+    {
+      "item": "横屏776x402/登录/正常动态 暂停冻结进程、恢复与重开正常",
+      "ok": true,
+      "detail": "{\"paused\":\"paused\",\"dPause\":1390.26,\"pausedAfter\":1390.26,\"resumed\":\"race\",\"restartD\":0}",
+      "evidence": "真实暂停/继续/重新比赛"
+    },
+    {
+      "item": "横屏776x402/登录/正常动态 切图至海湾释放夜港事件网格并创建鲸群、活动范围全赛道净空 ≥ 50 m",
+      "ok": true,
+      "detail": "{\"course\":\"bay\",\"event\":{\"kind\":\"whales\",\"distance\":260,\"L\":1998,\"center\":[21.1,22.1,285.6],\"clearance\":58,\"meshCount\":738,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[8.49,-0.61,-13.55]},\"box\":{\"x0\":289.2,\"y0\":124.2,\"x1\":320.7,\"y1\":133.5},\"front\":738,\"inView\":738,\"view\":1,\"reduced\":false,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":55.35,\"glBefore\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":60,\"deleted\":14},\"glAfter\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":22}}",
+      "evidence": "真实 #next 切图"
+    },
+    {
+      "item": "横屏776x402/登录/正常动态 海湾真实连续驾驶穿过鲸群窗口且渐显渐隐平顺",
+      "ok": true,
+      "detail": "[{\"name\":\"bay-fadein\",\"d\":81.1,\"opacity\":0.3171,\"inView\":738,\"box\":{\"x0\":414.6,\"y0\":165.4,\"x1\":454.4,\"y1\":176.1}},{\"name\":\"bay-full\",\"d\":192.1,\"opacity\":1,\"inView\":738,\"box\":{\"x0\":540.3,\"y0\":168.5,\"x1\":635.5,\"y1\":189}},{\"name\":\"bay-fadeout\",\"d\":282.8,\"opacity\":0.4878,\"inView\":0,\"box\":null}]",
+      "evidence": "真实键盘连续驾驶+多帧截图"
+    },
+    {
+      "item": "横屏776x402/登录/正常动态 海湾鲸群可辨、不侵入行车走廊与 HUD、无叠亮",
+      "ok": false,
+      "detail": "[{\"opacity\":0.3171,\"boxDiff\":122,\"boxPixels\":546,\"roadDiff\":81,\"carDiff\":0,\"maxDelta\":32,\"blowout\":38,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":422,\"boxPixels\":2134,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":153,\"blowout\":11,\"hudSame\":true},{\"opacity\":0.4878,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+      "evidence": "同帧事件有/无 A/B 像素差"
+    },
+    {
+      "item": "横屏776x402/登录/正常动态 正常动态下事件随里程平移且进度复现",
+      "ok": true,
+      "detail": "[{\"delta\":200,\"visible\":false,\"opacity\":0,\"offset\":8.49},{\"delta\":190,\"visible\":false,\"opacity\":0,\"offset\":8.49},{\"delta\":180,\"visible\":true,\"opacity\":0.286,\"offset\":7.73},{\"delta\":170,\"visible\":true,\"opacity\":0.571,\"offset\":6.98},{\"delta\":155,\"visible\":true,\"opacity\":1,\"offset\":5.85},{\"delta\":140,\"visible\":true,\"opacity\":1,\"offset\":4.72},{\"delta\":110,\"visible\":true,\"opacity\":1,\"offset\":2.45},{\"delta\":70,\"visible\":true,\"opacity\":1,\"offset\":-0.57},{\"delta\":30,\"visible\":true,\"opacity\":1,\"offset\":-3.58},{\"delta\":0,\"visible\":true,\"opacity\":1,\"offset\":-5.85},{\"delta\":-10,\"visible\":true,\"opacity\":1,\"offset\":-6.6},{\"delta\":-20,\"visible\":true,\"opacity\":0.6,\"offset\":-7.36},{\"delta\":-30,\"visible\":true,\"opacity\":0.2,\"offset\":-8.11},{\"delta\":-40,\"visible\":false,\"opacity\":0,\"offset\":-8.49}]",
+      "evidence": "[探针] 进程采样"
+    },
+    {
+      "item": "横屏776x402/登录/正常动态 无写类 RPC、无脚本错误与存档污染",
+      "ok": true,
+      "detail": "{\"errs\":[],\"blocked\":[],\"rpc\":[\"resolve_session\"]}",
+      "evidence": "模拟SDK+拦截+合成存档"
+    },
+    {
+      "item": "横屏776x402/登录/减少动态 夜港初始事件与布局正确、活动范围全赛道净空 ≥ 50 m",
+      "ok": true,
+      "detail": "{\"course\":\"port\",\"event\":{\"kind\":\"train\",\"distance\":1320,\"L\":2028,\"center\":[301.8,37.3,-238.9],\"clearance\":58,\"meshCount\":1080,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[0,0,0]},\"box\":null,\"front\":0,\"inView\":0,\"view\":0,\"reduced\":true,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":55.8,\"layout\":{\"found\":true,\"text\":\"开始比赛\",\"visible\":true,\"rect\":{\"x\":38.8,\"y\":330.7,\"w\":170.6,\"h\":46},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false}}",
+      "evidence": "真实首页+探针"
+    },
+    {
+      "item": "横屏776x402/登录/减少动态 夜港真实连续驾驶穿过列车窗口且渐显渐隐平顺",
+      "ok": true,
+      "detail": "{\"samples\":[{\"name\":\"port-fadein\",\"d\":1150.9,\"opacity\":0.5972,\"view\":0,\"inView\":1080,\"box\":{\"x0\":324.2,\"y0\":73.8,\"x1\":390.2,\"y1\":83.1},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-mid\",\"d\":1251.2,\"opacity\":1,\"view\":0,\"inView\":1080,\"box\":{\"x0\":394.7,\"y0\":47.4,\"x1\":524.8,\"y1\":67.1},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-full\",\"d\":1321.3,\"opacity\":1,\"view\":0,\"inView\":0,\"box\":{\"x0\":1367.8,\"y0\":-1905.3,\"x1\":7945.5,\"y1\":-97.2},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-fadeout\",\"d\":1350,\"opacity\":0.1983,\"view\":0,\"inView\":0,\"box\":null,\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}}],\"reached\":4}",
+      "evidence": "真实键盘连续驾驶+多帧截图"
+    },
+    {
+      "item": "横屏776x402/登录/减少动态 夜港列车可辨、不侵入行车走廊与 HUD、无叠亮",
+      "ok": false,
+      "detail": "[{\"opacity\":0.5972,\"boxDiff\":0,\"boxPixels\":816,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":2904,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":0.1983,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+      "evidence": "同帧事件有/无 A/B 像素差"
+    },
+    {
+      "item": "横屏776x402/登录/减少动态 夜港车头视角切换与列车可见",
+      "ok": true,
+      "detail": "{\"viewNow\":1,\"sample\":{\"d\":1390.3,\"view\":1,\"inView\":0}}",
+      "evidence": "真实 #view 按钮+驾驶"
+    },
+    {
+      "item": "横屏776x402/登录/减少动态 暂停冻结进程、恢复与重开正常",
+      "ok": true,
+      "detail": "{\"paused\":\"paused\",\"dPause\":1390.26,\"pausedAfter\":1390.26,\"resumed\":\"race\",\"restartD\":0}",
+      "evidence": "真实暂停/继续/重新比赛"
+    },
+    {
+      "item": "横屏776x402/登录/减少动态 切图至海湾释放夜港事件网格并创建鲸群、活动范围全赛道净空 ≥ 50 m",
+      "ok": true,
+      "detail": "{\"course\":\"bay\",\"event\":{\"kind\":\"whales\",\"distance\":260,\"L\":1998,\"center\":[21.1,22.1,285.6],\"clearance\":58,\"meshCount\":738,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[0,0,0]},\"box\":{\"x0\":273.5,\"y0\":124.2,\"x1\":303.6,\"y1\":133.2},\"front\":738,\"inView\":738,\"view\":1,\"reduced\":true,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":54.25,\"glBefore\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":60,\"deleted\":14},\"glAfter\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":22}}",
+      "evidence": "真实 #next 切图"
+    },
+    {
+      "item": "横屏776x402/登录/减少动态 海湾真实连续驾驶穿过鲸群窗口且渐显渐隐平顺",
+      "ok": true,
+      "detail": "[{\"name\":\"bay-fadein\",\"d\":81.1,\"opacity\":0.3171,\"inView\":738,\"box\":{\"x0\":398,\"y0\":164.7,\"x1\":434.7,\"y1\":174.8}},{\"name\":\"bay-full\",\"d\":192.1,\"opacity\":1,\"inView\":738,\"box\":{\"x0\":562.5,\"y0\":163.9,\"x1\":671,\"y1\":187}},{\"name\":\"bay-fadeout\",\"d\":282.8,\"opacity\":0.4878,\"inView\":0,\"box\":null}]",
+      "evidence": "真实键盘连续驾驶+多帧截图"
+    },
+    {
+      "item": "横屏776x402/登录/减少动态 海湾鲸群可辨、不侵入行车走廊与 HUD、无叠亮",
+      "ok": false,
+      "detail": "[{\"opacity\":0.3171,\"boxDiff\":83,\"boxPixels\":456,\"roadDiff\":83,\"carDiff\":0,\"maxDelta\":23,\"blowout\":10,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":599,\"boxPixels\":2750,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":133,\"blowout\":10,\"hudSame\":true},{\"opacity\":0.4878,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+      "evidence": "同帧事件有/无 A/B 像素差"
+    },
+    {
+      "item": "横屏776x402/登录/减少动态 减少动态效果下事件静止且渐变仍随进程变化",
+      "ok": true,
+      "detail": "[{\"delta\":200,\"visible\":false,\"opacity\":0,\"offset\":0},{\"delta\":190,\"visible\":false,\"opacity\":0,\"offset\":0},{\"delta\":180,\"visible\":true,\"opacity\":0.286,\"offset\":0},{\"delta\":170,\"visible\":true,\"opacity\":0.571,\"offset\":0},{\"delta\":155,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":140,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":110,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":70,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":30,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":0,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":-10,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":-20,\"visible\":true,\"opacity\":0.6,\"offset\":0},{\"delta\":-30,\"visible\":true,\"opacity\":0.2,\"offset\":0},{\"delta\":-40,\"visible\":false,\"opacity\":0,\"offset\":0}]",
+      "evidence": "[探针] 进程采样"
+    },
+    {
+      "item": "横屏776x402/登录/减少动态 无写类 RPC、无脚本错误与存档污染",
+      "ok": true,
+      "detail": "{\"errs\":[],\"blocked\":[],\"rpc\":[\"resolve_session\"]}",
+      "evidence": "模拟SDK+拦截+合成存档"
+    },
+    {
+      "item": "PC1280x800/未登录/正常动态 夜港初始事件与布局正确、活动范围全赛道净空 ≥ 50 m",
+      "ok": true,
+      "detail": "{\"course\":\"port\",\"event\":{\"kind\":\"train\",\"distance\":1320,\"L\":2028,\"center\":[301.8,37.3,-238.9],\"clearance\":58,\"meshCount\":1080,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[3.76,0.28,-15.55]},\"box\":null,\"front\":0,\"inView\":0,\"view\":0,\"reduced\":false,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":55.8,\"layout\":{\"found\":true,\"text\":\"开始比赛\",\"visible\":true,\"rect\":{\"x\":64,\"y\":571.1,\"w\":195.6,\"h\":62},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false}}",
+      "evidence": "真实首页+探针"
+    },
+    {
+      "item": "PC1280x800/未登录/正常动态 夜港真实连续驾驶穿过列车窗口且渐显渐隐平顺",
+      "ok": true,
+      "detail": "{\"samples\":[{\"name\":\"port-fadein\",\"d\":1150.9,\"opacity\":0.5972,\"view\":0,\"inView\":1080,\"box\":{\"x0\":555.6,\"y0\":196.7,\"x1\":687.3,\"y1\":214.6},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-mid\",\"d\":1251.2,\"opacity\":1,\"view\":0,\"inView\":1080,\"box\":{\"x0\":651.9,\"y0\":138.9,\"x1\":900.2,\"y1\":176.3},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-full\",\"d\":1321.3,\"opacity\":1,\"view\":0,\"inView\":0,\"box\":{\"x0\":1851.6,\"y0\":-4447.8,\"x1\":18341.3,\"y1\":27.3},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-fadeout\",\"d\":1350,\"opacity\":0.1983,\"view\":0,\"inView\":0,\"box\":{\"x0\":4494.9,\"y0\":-5334.3,\"x1\":12794,\"y1\":-1361.2},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}}],\"reached\":4}",
+      "evidence": "真实键盘连续驾驶+多帧截图"
+    },
+    {
+      "item": "PC1280x800/未登录/正常动态 夜港列车可辨、不侵入行车走廊与 HUD、无叠亮",
+      "ok": false,
+      "detail": "[{\"opacity\":0.5972,\"boxDiff\":0,\"boxPixels\":2680,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":10040,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":0.1983,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+      "evidence": "同帧事件有/无 A/B 像素差"
+    },
+    {
+      "item": "PC1280x800/未登录/正常动态 夜港车头视角切换与列车可见",
+      "ok": true,
+      "detail": "{\"viewNow\":1,\"sample\":{\"d\":1390.3,\"view\":1,\"inView\":0}}",
+      "evidence": "真实 #view 按钮+驾驶"
+    },
+    {
+      "item": "PC1280x800/未登录/正常动态 暂停冻结进程、恢复与重开正常",
+      "ok": true,
+      "detail": "{\"paused\":\"paused\",\"dPause\":1390.26,\"pausedAfter\":1390.26,\"resumed\":\"race\",\"restartD\":0}",
+      "evidence": "真实暂停/继续/重新比赛"
+    },
+    {
+      "item": "PC1280x800/未登录/正常动态 切图至海湾释放夜港事件网格并创建鲸群、活动范围全赛道净空 ≥ 50 m",
+      "ok": true,
+      "detail": "{\"course\":\"bay\",\"event\":{\"kind\":\"whales\",\"distance\":260,\"L\":1998,\"center\":[21.1,22.1,285.6],\"clearance\":58,\"meshCount\":738,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[8.49,-0.61,-13.55]},\"box\":{\"x0\":443.3,\"y0\":247.2,\"x1\":506,\"y1\":265.7},\"front\":738,\"inView\":738,\"view\":1,\"reduced\":false,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":55.35,\"glBefore\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":60,\"deleted\":14},\"glAfter\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":22}}",
+      "evidence": "真实 #next 切图"
+    },
+    {
+      "item": "PC1280x800/未登录/正常动态 海湾真实连续驾驶穿过鲸群窗口且渐显渐隐平顺",
+      "ok": true,
+      "detail": "[{\"name\":\"bay-fadein\",\"d\":81.1,\"opacity\":0.3171,\"inView\":738,\"box\":{\"x0\":692.9,\"y0\":329.1,\"x1\":772.1,\"y1\":350.4}},{\"name\":\"bay-full\",\"d\":192.1,\"opacity\":1,\"inView\":738,\"box\":{\"x0\":943.1,\"y0\":335.4,\"x1\":1132.5,\"y1\":376.1}},{\"name\":\"bay-fadeout\",\"d\":282.8,\"opacity\":0.4878,\"inView\":0,\"box\":null}]",
+      "evidence": "真实键盘连续驾驶+多帧截图"
+    },
+    {
+      "item": "PC1280x800/未登录/正常动态 海湾鲸群可辨、不侵入行车走廊与 HUD、无叠亮",
+      "ok": false,
+      "detail": "[{\"opacity\":0.3171,\"boxDiff\":689,\"boxPixels\":1886,\"roadDiff\":477,\"carDiff\":0,\"maxDelta\":36,\"blowout\":254,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":1344,\"boxPixels\":8213,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":148,\"blowout\":77,\"hudSame\":true},{\"opacity\":0.4878,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+      "evidence": "同帧事件有/无 A/B 像素差"
+    },
+    {
+      "item": "PC1280x800/未登录/正常动态 正常动态下事件随里程平移且进度复现",
+      "ok": true,
+      "detail": "[{\"delta\":200,\"visible\":false,\"opacity\":0,\"offset\":8.49},{\"delta\":190,\"visible\":false,\"opacity\":0,\"offset\":8.49},{\"delta\":180,\"visible\":true,\"opacity\":0.286,\"offset\":7.73},{\"delta\":170,\"visible\":true,\"opacity\":0.571,\"offset\":6.98},{\"delta\":155,\"visible\":true,\"opacity\":1,\"offset\":5.85},{\"delta\":140,\"visible\":true,\"opacity\":1,\"offset\":4.72},{\"delta\":110,\"visible\":true,\"opacity\":1,\"offset\":2.45},{\"delta\":70,\"visible\":true,\"opacity\":1,\"offset\":-0.57},{\"delta\":30,\"visible\":true,\"opacity\":1,\"offset\":-3.58},{\"delta\":0,\"visible\":true,\"opacity\":1,\"offset\":-5.85},{\"delta\":-10,\"visible\":true,\"opacity\":1,\"offset\":-6.6},{\"delta\":-20,\"visible\":true,\"opacity\":0.6,\"offset\":-7.36},{\"delta\":-30,\"visible\":true,\"opacity\":0.2,\"offset\":-8.11},{\"delta\":-40,\"visible\":false,\"opacity\":0,\"offset\":-8.49}]",
+      "evidence": "[探针] 进程采样"
+    },
+    {
+      "item": "PC1280x800/未登录/正常动态 无写类 RPC、无脚本错误与存档污染",
+      "ok": true,
+      "detail": "{\"errs\":[],\"blocked\":[],\"rpc\":[]}",
+      "evidence": "模拟SDK+拦截+合成存档"
+    },
+    {
+      "item": "PC1280x800/未登录/减少动态 夜港初始事件与布局正确、活动范围全赛道净空 ≥ 50 m",
+      "ok": true,
+      "detail": "{\"course\":\"port\",\"event\":{\"kind\":\"train\",\"distance\":1320,\"L\":2028,\"center\":[301.8,37.3,-238.9],\"clearance\":58,\"meshCount\":1080,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[0,0,0]},\"box\":null,\"front\":0,\"inView\":0,\"view\":0,\"reduced\":true,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":55.8,\"layout\":{\"found\":true,\"text\":\"开始比赛\",\"visible\":true,\"rect\":{\"x\":64,\"y\":571.1,\"w\":195.6,\"h\":62},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false}}",
+      "evidence": "真实首页+探针"
+    },
+    {
+      "item": "PC1280x800/未登录/减少动态 夜港真实连续驾驶穿过列车窗口且渐显渐隐平顺",
+      "ok": true,
+      "detail": "{\"samples\":[{\"name\":\"port-fadein\",\"d\":1150.9,\"opacity\":0.5972,\"view\":0,\"inView\":1080,\"box\":{\"x0\":513.6,\"y0\":184.5,\"x1\":643.2,\"y1\":202.5},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-mid\",\"d\":1251.2,\"opacity\":1,\"view\":0,\"inView\":1080,\"box\":{\"x0\":658,\"y0\":133.6,\"x1\":913.2,\"y1\":171.7},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-full\",\"d\":1321.3,\"opacity\":1,\"view\":0,\"inView\":0,\"box\":{\"x0\":2509.1,\"y0\":-5699.4,\"x1\":22991,\"y1\":-136.9},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-fadeout\",\"d\":1350,\"opacity\":0.1983,\"view\":0,\"inView\":0,\"box\":null,\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}}],\"reached\":4}",
+      "evidence": "真实键盘连续驾驶+多帧截图"
+    },
+    {
+      "item": "PC1280x800/未登录/减少动态 夜港列车可辨、不侵入行车走廊与 HUD、无叠亮",
+      "ok": false,
+      "detail": "[{\"opacity\":0.5972,\"boxDiff\":0,\"boxPixels\":2640,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":10280,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":0.1983,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+      "evidence": "同帧事件有/无 A/B 像素差"
+    },
+    {
+      "item": "PC1280x800/未登录/减少动态 夜港车头视角切换与列车可见",
+      "ok": true,
+      "detail": "{\"viewNow\":1,\"sample\":{\"d\":1390.3,\"view\":1,\"inView\":0}}",
+      "evidence": "真实 #view 按钮+驾驶"
+    },
+    {
+      "item": "PC1280x800/未登录/减少动态 暂停冻结进程、恢复与重开正常",
+      "ok": true,
+      "detail": "{\"paused\":\"paused\",\"dPause\":1390.26,\"pausedAfter\":1390.26,\"resumed\":\"race\",\"restartD\":0}",
+      "evidence": "真实暂停/继续/重新比赛"
+    },
+    {
+      "item": "PC1280x800/未登录/减少动态 切图至海湾释放夜港事件网格并创建鲸群、活动范围全赛道净空 ≥ 50 m",
+      "ok": true,
+      "detail": "{\"course\":\"bay\",\"event\":{\"kind\":\"whales\",\"distance\":260,\"L\":1998,\"center\":[21.1,22.1,285.6],\"clearance\":58,\"meshCount\":738,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[0,0,0]},\"box\":{\"x0\":412.2,\"y0\":247.2,\"x1\":472.1,\"y1\":265},\"front\":738,\"inView\":738,\"view\":1,\"reduced\":true,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":54.25,\"glBefore\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":60,\"deleted\":14},\"glAfter\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":22}}",
+      "evidence": "真实 #next 切图"
+    },
+    {
+      "item": "PC1280x800/未登录/减少动态 海湾真实连续驾驶穿过鲸群窗口且渐显渐隐平顺",
+      "ok": true,
+      "detail": "[{\"name\":\"bay-fadein\",\"d\":81.1,\"opacity\":0.3171,\"inView\":738,\"box\":{\"x0\":659.9,\"y0\":327.7,\"x1\":733,\"y1\":347.9}},{\"name\":\"bay-full\",\"d\":192.1,\"opacity\":1,\"inView\":738,\"box\":{\"x0\":987.2,\"y0\":326.2,\"x1\":1203.3,\"y1\":372.2}},{\"name\":\"bay-fadeout\",\"d\":282.8,\"opacity\":0.4878,\"inView\":0,\"box\":null}]",
+      "evidence": "真实键盘连续驾驶+多帧截图"
+    },
+    {
+      "item": "PC1280x800/未登录/减少动态 海湾鲸群可辨、不侵入行车走廊与 HUD、无叠亮",
+      "ok": false,
+      "detail": "[{\"opacity\":0.3171,\"boxDiff\":483,\"boxPixels\":1650,\"roadDiff\":523,\"carDiff\":0,\"maxDelta\":29,\"blowout\":185,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":2300,\"boxPixels\":10464,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":152,\"blowout\":101,\"hudSame\":true},{\"opacity\":0.4878,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+      "evidence": "同帧事件有/无 A/B 像素差"
+    },
+    {
+      "item": "PC1280x800/未登录/减少动态 减少动态效果下事件静止且渐变仍随进程变化",
+      "ok": true,
+      "detail": "[{\"delta\":200,\"visible\":false,\"opacity\":0,\"offset\":0},{\"delta\":190,\"visible\":false,\"opacity\":0,\"offset\":0},{\"delta\":180,\"visible\":true,\"opacity\":0.286,\"offset\":0},{\"delta\":170,\"visible\":true,\"opacity\":0.571,\"offset\":0},{\"delta\":155,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":140,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":110,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":70,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":30,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":0,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":-10,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":-20,\"visible\":true,\"opacity\":0.6,\"offset\":0},{\"delta\":-30,\"visible\":true,\"opacity\":0.2,\"offset\":0},{\"delta\":-40,\"visible\":false,\"opacity\":0,\"offset\":0}]",
+      "evidence": "[探针] 进程采样"
+    },
+    {
+      "item": "PC1280x800/未登录/减少动态 无写类 RPC、无脚本错误与存档污染",
+      "ok": true,
+      "detail": "{\"errs\":[],\"blocked\":[],\"rpc\":[]}",
+      "evidence": "模拟SDK+拦截+合成存档"
+    },
+    {
+      "item": "PC1280x800/登录/正常动态 夜港初始事件与布局正确、活动范围全赛道净空 ≥ 50 m",
+      "ok": true,
+      "detail": "{\"course\":\"port\",\"event\":{\"kind\":\"train\",\"distance\":1320,\"L\":2028,\"center\":[301.8,37.3,-238.9],\"clearance\":58,\"meshCount\":1080,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[3.76,0.28,-15.55]},\"box\":null,\"front\":0,\"inView\":0,\"view\":0,\"reduced\":false,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":55.8,\"layout\":{\"found\":true,\"text\":\"开始比赛\",\"visible\":true,\"rect\":{\"x\":64,\"y\":571.1,\"w\":195.6,\"h\":62},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false}}",
+      "evidence": "真实首页+探针"
+    },
+    {
+      "item": "PC1280x800/登录/正常动态 夜港真实连续驾驶穿过列车窗口且渐显渐隐平顺",
+      "ok": true,
+      "detail": "{\"samples\":[{\"name\":\"port-fadein\",\"d\":1150.9,\"opacity\":0.5972,\"view\":0,\"inView\":1080,\"box\":{\"x0\":555.6,\"y0\":196.7,\"x1\":687.3,\"y1\":214.6},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-mid\",\"d\":1251.2,\"opacity\":1,\"view\":0,\"inView\":1080,\"box\":{\"x0\":651.9,\"y0\":138.9,\"x1\":900.2,\"y1\":176.3},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-full\",\"d\":1321.3,\"opacity\":1,\"view\":0,\"inView\":0,\"box\":{\"x0\":1851.6,\"y0\":-4447.8,\"x1\":18341.3,\"y1\":27.3},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-fadeout\",\"d\":1350,\"opacity\":0.1983,\"view\":0,\"inView\":0,\"box\":{\"x0\":4494.9,\"y0\":-5334.3,\"x1\":12794,\"y1\":-1361.2},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}}],\"reached\":4}",
+      "evidence": "真实键盘连续驾驶+多帧截图"
+    },
+    {
+      "item": "PC1280x800/登录/正常动态 夜港列车可辨、不侵入行车走廊与 HUD、无叠亮",
+      "ok": false,
+      "detail": "[{\"opacity\":0.5972,\"boxDiff\":0,\"boxPixels\":2680,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":10040,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":0.1983,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+      "evidence": "同帧事件有/无 A/B 像素差"
+    },
+    {
+      "item": "PC1280x800/登录/正常动态 夜港车头视角切换与列车可见",
+      "ok": true,
+      "detail": "{\"viewNow\":1,\"sample\":{\"d\":1390.3,\"view\":1,\"inView\":0}}",
+      "evidence": "真实 #view 按钮+驾驶"
+    },
+    {
+      "item": "PC1280x800/登录/正常动态 暂停冻结进程、恢复与重开正常",
+      "ok": true,
+      "detail": "{\"paused\":\"paused\",\"dPause\":1390.26,\"pausedAfter\":1390.26,\"resumed\":\"race\",\"restartD\":0}",
+      "evidence": "真实暂停/继续/重新比赛"
+    },
+    {
+      "item": "PC1280x800/登录/正常动态 切图至海湾释放夜港事件网格并创建鲸群、活动范围全赛道净空 ≥ 50 m",
+      "ok": true,
+      "detail": "{\"course\":\"bay\",\"event\":{\"kind\":\"whales\",\"distance\":260,\"L\":1998,\"center\":[21.1,22.1,285.6],\"clearance\":58,\"meshCount\":738,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[8.49,-0.61,-13.55]},\"box\":{\"x0\":443.3,\"y0\":247.2,\"x1\":506,\"y1\":265.7},\"front\":738,\"inView\":738,\"view\":1,\"reduced\":false,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":55.35,\"glBefore\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":60,\"deleted\":14},\"glAfter\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":22}}",
+      "evidence": "真实 #next 切图"
+    },
+    {
+      "item": "PC1280x800/登录/正常动态 海湾真实连续驾驶穿过鲸群窗口且渐显渐隐平顺",
+      "ok": true,
+      "detail": "[{\"name\":\"bay-fadein\",\"d\":81.1,\"opacity\":0.3171,\"inView\":738,\"box\":{\"x0\":692.9,\"y0\":329.1,\"x1\":772.1,\"y1\":350.4}},{\"name\":\"bay-full\",\"d\":192.1,\"opacity\":1,\"inView\":738,\"box\":{\"x0\":943.1,\"y0\":335.4,\"x1\":1132.5,\"y1\":376.1}},{\"name\":\"bay-fadeout\",\"d\":282.8,\"opacity\":0.4878,\"inView\":0,\"box\":null}]",
+      "evidence": "真实键盘连续驾驶+多帧截图"
+    },
+    {
+      "item": "PC1280x800/登录/正常动态 海湾鲸群可辨、不侵入行车走廊与 HUD、无叠亮",
+      "ok": false,
+      "detail": "[{\"opacity\":0.3171,\"boxDiff\":689,\"boxPixels\":1886,\"roadDiff\":477,\"carDiff\":0,\"maxDelta\":36,\"blowout\":254,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":1344,\"boxPixels\":8213,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":148,\"blowout\":77,\"hudSame\":true},{\"opacity\":0.4878,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+      "evidence": "同帧事件有/无 A/B 像素差"
+    },
+    {
+      "item": "PC1280x800/登录/正常动态 正常动态下事件随里程平移且进度复现",
+      "ok": true,
+      "detail": "[{\"delta\":200,\"visible\":false,\"opacity\":0,\"offset\":8.49},{\"delta\":190,\"visible\":false,\"opacity\":0,\"offset\":8.49},{\"delta\":180,\"visible\":true,\"opacity\":0.286,\"offset\":7.73},{\"delta\":170,\"visible\":true,\"opacity\":0.571,\"offset\":6.98},{\"delta\":155,\"visible\":true,\"opacity\":1,\"offset\":5.85},{\"delta\":140,\"visible\":true,\"opacity\":1,\"offset\":4.72},{\"delta\":110,\"visible\":true,\"opacity\":1,\"offset\":2.45},{\"delta\":70,\"visible\":true,\"opacity\":1,\"offset\":-0.57},{\"delta\":30,\"visible\":true,\"opacity\":1,\"offset\":-3.58},{\"delta\":0,\"visible\":true,\"opacity\":1,\"offset\":-5.85},{\"delta\":-10,\"visible\":true,\"opacity\":1,\"offset\":-6.6},{\"delta\":-20,\"visible\":true,\"opacity\":0.6,\"offset\":-7.36},{\"delta\":-30,\"visible\":true,\"opacity\":0.2,\"offset\":-8.11},{\"delta\":-40,\"visible\":false,\"opacity\":0,\"offset\":-8.49}]",
+      "evidence": "[探针] 进程采样"
+    },
+    {
+      "item": "PC1280x800/登录/正常动态 无写类 RPC、无脚本错误与存档污染",
+      "ok": true,
+      "detail": "{\"errs\":[],\"blocked\":[],\"rpc\":[\"resolve_session\"]}",
+      "evidence": "模拟SDK+拦截+合成存档"
+    },
+    {
+      "item": "PC1280x800/登录/减少动态 夜港初始事件与布局正确、活动范围全赛道净空 ≥ 50 m",
+      "ok": true,
+      "detail": "{\"course\":\"port\",\"event\":{\"kind\":\"train\",\"distance\":1320,\"L\":2028,\"center\":[301.8,37.3,-238.9],\"clearance\":58,\"meshCount\":1080,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[0,0,0]},\"box\":null,\"front\":0,\"inView\":0,\"view\":0,\"reduced\":true,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":55.8,\"layout\":{\"found\":true,\"text\":\"开始比赛\",\"visible\":true,\"rect\":{\"x\":64,\"y\":571.1,\"w\":195.6,\"h\":62},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false}}",
+      "evidence": "真实首页+探针"
+    },
+    {
+      "item": "PC1280x800/登录/减少动态 夜港真实连续驾驶穿过列车窗口且渐显渐隐平顺",
+      "ok": true,
+      "detail": "{\"samples\":[{\"name\":\"port-fadein\",\"d\":1150.9,\"opacity\":0.5972,\"view\":0,\"inView\":1080,\"box\":{\"x0\":513.6,\"y0\":184.5,\"x1\":643.2,\"y1\":202.5},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-mid\",\"d\":1251.2,\"opacity\":1,\"view\":0,\"inView\":1080,\"box\":{\"x0\":658,\"y0\":133.6,\"x1\":913.2,\"y1\":171.7},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-full\",\"d\":1321.3,\"opacity\":1,\"view\":0,\"inView\":0,\"box\":{\"x0\":2509.1,\"y0\":-5699.4,\"x1\":22991,\"y1\":-136.9},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-fadeout\",\"d\":1350,\"opacity\":0.1983,\"view\":0,\"inView\":0,\"box\":null,\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}}],\"reached\":4}",
+      "evidence": "真实键盘连续驾驶+多帧截图"
+    },
+    {
+      "item": "PC1280x800/登录/减少动态 夜港列车可辨、不侵入行车走廊与 HUD、无叠亮",
+      "ok": false,
+      "detail": "[{\"opacity\":0.5972,\"boxDiff\":0,\"boxPixels\":2640,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":10280,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":0.1983,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+      "evidence": "同帧事件有/无 A/B 像素差"
+    },
+    {
+      "item": "PC1280x800/登录/减少动态 夜港车头视角切换与列车可见",
+      "ok": true,
+      "detail": "{\"viewNow\":1,\"sample\":{\"d\":1390.3,\"view\":1,\"inView\":0}}",
+      "evidence": "真实 #view 按钮+驾驶"
+    },
+    {
+      "item": "PC1280x800/登录/减少动态 暂停冻结进程、恢复与重开正常",
+      "ok": true,
+      "detail": "{\"paused\":\"paused\",\"dPause\":1390.26,\"pausedAfter\":1390.26,\"resumed\":\"race\",\"restartD\":0}",
+      "evidence": "真实暂停/继续/重新比赛"
+    },
+    {
+      "item": "PC1280x800/登录/减少动态 切图至海湾释放夜港事件网格并创建鲸群、活动范围全赛道净空 ≥ 50 m",
+      "ok": true,
+      "detail": "{\"course\":\"bay\",\"event\":{\"kind\":\"whales\",\"distance\":260,\"L\":1998,\"center\":[21.1,22.1,285.6],\"clearance\":58,\"meshCount\":738,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[0,0,0]},\"box\":{\"x0\":412.2,\"y0\":247.2,\"x1\":472.1,\"y1\":265},\"front\":738,\"inView\":738,\"view\":1,\"reduced\":true,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":54.25,\"glBefore\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":60,\"deleted\":14},\"glAfter\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":22}}",
+      "evidence": "真实 #next 切图"
+    },
+    {
+      "item": "PC1280x800/登录/减少动态 海湾真实连续驾驶穿过鲸群窗口且渐显渐隐平顺",
+      "ok": true,
+      "detail": "[{\"name\":\"bay-fadein\",\"d\":81.1,\"opacity\":0.3171,\"inView\":738,\"box\":{\"x0\":659.9,\"y0\":327.7,\"x1\":733,\"y1\":347.9}},{\"name\":\"bay-full\",\"d\":192.1,\"opacity\":1,\"inView\":738,\"box\":{\"x0\":987.2,\"y0\":326.2,\"x1\":1203.3,\"y1\":372.2}},{\"name\":\"bay-fadeout\",\"d\":282.8,\"opacity\":0.4878,\"inView\":0,\"box\":null}]",
+      "evidence": "真实键盘连续驾驶+多帧截图"
+    },
+    {
+      "item": "PC1280x800/登录/减少动态 海湾鲸群可辨、不侵入行车走廊与 HUD、无叠亮",
+      "ok": false,
+      "detail": "[{\"opacity\":0.3171,\"boxDiff\":483,\"boxPixels\":1650,\"roadDiff\":523,\"carDiff\":0,\"maxDelta\":29,\"blowout\":185,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":2300,\"boxPixels\":10464,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":152,\"blowout\":101,\"hudSame\":true},{\"opacity\":0.4878,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+      "evidence": "同帧事件有/无 A/B 像素差"
+    },
+    {
+      "item": "PC1280x800/登录/减少动态 减少动态效果下事件静止且渐变仍随进程变化",
+      "ok": true,
+      "detail": "[{\"delta\":200,\"visible\":false,\"opacity\":0,\"offset\":0},{\"delta\":190,\"visible\":false,\"opacity\":0,\"offset\":0},{\"delta\":180,\"visible\":true,\"opacity\":0.286,\"offset\":0},{\"delta\":170,\"visible\":true,\"opacity\":0.571,\"offset\":0},{\"delta\":155,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":140,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":110,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":70,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":30,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":0,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":-10,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":-20,\"visible\":true,\"opacity\":0.6,\"offset\":0},{\"delta\":-30,\"visible\":true,\"opacity\":0.2,\"offset\":0},{\"delta\":-40,\"visible\":false,\"opacity\":0,\"offset\":0}]",
+      "evidence": "[探针] 进程采样"
+    },
+    {
+      "item": "PC1280x800/登录/减少动态 无写类 RPC、无脚本错误与存档污染",
+      "ok": true,
+      "detail": "{\"errs\":[],\"blocked\":[],\"rpc\":[\"resolve_session\"]}",
+      "evidence": "模拟SDK+拦截+合成存档"
+    }
+  ],
+  "perf": null,
+  "local": null,
+  "existing": null
+}

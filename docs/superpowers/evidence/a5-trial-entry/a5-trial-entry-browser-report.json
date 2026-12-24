@@ -1,10 +1,10 @@
 {
   "meta": {
-    "at": "2026-12-24T02:18:44.147Z",
+    "at": "2026-12-24T05:43:19.845Z",
     "node": "v22.23.4",
     "chrome": "Google Chrome 159.0.8154.113",
     "mode": "离线 game.invalid + 内存桩模拟 SDK + 合成存档；真实页面按钮；桌面 Chrome 模拟视口，非实体手机",
-    "htmlSha256": "b89817f8a8017c4a0372d66fba184d1154b2d69d886f191faa913768fd63f281",
+    "htmlSha256": "81844f4b7cc05438f2059ce3a4bfc23153bb31a8fe3276dad5de5e16d3ae8c68",
     "environment": "竖屏402x776触控 / 横屏776x402触控 / PC1280x800PC × 登录/未登录（未登录经真实登录按钮进入云面板）",
     "platformSnapshotLimitVerified": false,
     "platformSnapshotLimitNote": "仅使用本地合成快照估算体积；未查询平台实际 payload 上限、版本保留容量、资源点或跨设备真实同步。"
@@ -326,7 +326,7 @@
     {
       "item": "竖屏402x776/未登录 恢复不改变身份与游客队列",
       "ok": true,
-      "detail": "{\"session\":\"{\\\"token\\\":\\\"SYNTH-A5-ENTRY\\\",\\\"expires_at\\\":\\\"2030-01-01T00:00:00.000Z\\\"}\",\"profile\":\"{\\\"account_no\\\":10098,\\\"username\\\":\\\"a5_entry_verify\\\"}\",\"guest\":\"A5-ENTRY-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-entry-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1798078681872}]\"}",
+      "detail": "{\"session\":\"{\\\"token\\\":\\\"SYNTH-A5-ENTRY\\\",\\\"expires_at\\\":\\\"2030-01-01T00:00:00.000Z\\\"}\",\"profile\":\"{\\\"account_no\\\":10098,\\\"username\\\":\\\"a5_entry_verify\\\"}\",\"guest\":\"A5-ENTRY-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-entry-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1798090952072}]\"}",
       "evidence": "注入探针"
     },
     {
@@ -602,7 +602,7 @@
     {
       "item": "竖屏402x776/登录 恢复不改变身份与游客队列",
       "ok": true,
-      "detail": "{\"session\":\"{\\\"token\\\":\\\"SYNTH-A5-ENTRY\\\",\\\"expires_at\\\":\\\"2030-01-01T00:00:00.000Z\\\"}\",\"profile\":\"{\\\"account_no\\\":10098,\\\"username\\\":\\\"a5_entry_verify\\\"}\",\"guest\":\"A5-ENTRY-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-entry-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1798078689154}]\"}",
+      "detail": "{\"session\":\"{\\\"token\\\":\\\"SYNTH-A5-ENTRY\\\",\\\"expires_at\\\":\\\"2030-01-01T00:00:00.000Z\\\"}\",\"profile\":\"{\\\"account_no\\\":10098,\\\"username\\\":\\\"a5_entry_verify\\\"}\",\"guest\":\"A5-ENTRY-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-entry-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1798090961856}]\"}",
       "evidence": "注入探针"
     },
     {
@@ -884,7 +884,7 @@
     {
       "item": "横屏776x402/未登录 恢复不改变身份与游客队列",
       "ok": true,
-      "detail": "{\"session\":\"{\\\"token\\\":\\\"SYNTH-A5-ENTRY\\\",\\\"expires_at\\\":\\\"2030-01-01T00:00:00.000Z\\\"}\",\"profile\":\"{\\\"account_no\\\":10098,\\\"username\\\":\\\"a5_entry_verify\\\"}\",\"guest\":\"A5-ENTRY-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-entry-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1798078696097}]\"}",
+      "detail": "{\"session\":\"{\\\"token\\\":\\\"SYNTH-A5-ENTRY\\\",\\\"expires_at\\\":\\\"2030-01-01T00:00:00.000Z\\\"}\",\"profile\":\"{\\\"account_no\\\":10098,\\\"username\\\":\\\"a5_entry_verify\\\"}\",\"guest\":\"A5-ENTRY-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-entry-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1798090970151}]\"}",
       "evidence": "注入探针"
     },
     {
@@ -1160,7 +1160,7 @@
     {
       "item": "横屏776x402/登录 恢复不改变身份与游客队列",
       "ok": true,
-      "detail": "{\"session\":\"{\\\"token\\\":\\\"SYNTH-A5-ENTRY\\\",\\\"expires_at\\\":\\\"2030-01-01T00:00:00.000Z\\\"}\",\"profile\":\"{\\\"account_no\\\":10098,\\\"username\\\":\\\"a5_entry_verify\\\"}\",\"guest\":\"A5-ENTRY-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-entry-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1798078703219}]\"}",
+      "detail": "{\"session\":\"{\\\"token\\\":\\\"SYNTH-A5-ENTRY\\\",\\\"expires_at\\\":\\\"2030-01-01T00:00:00.000Z\\\"}\",\"profile\":\"{\\\"account_no\\\":10098,\\\"username\\\":\\\"a5_entry_verify\\\"}\",\"guest\":\"A5-ENTRY-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-entry-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1798090977774}]\"}",
       "evidence": "注入探针"
     },
     {
@@ -1442,7 +1442,7 @@
     {
       "item": "PC1280x800/未登录 恢复不改变身份与游客队列",
       "ok": true,
-      "detail": "{\"session\":\"{\\\"token\\\":\\\"SYNTH-A5-ENTRY\\\",\\\"expires_at\\\":\\\"2030-01-01T00:00:00.000Z\\\"}\",\"profile\":\"{\\\"account_no\\\":10098,\\\"username\\\":\\\"a5_entry_verify\\\"}\",\"guest\":\"A5-ENTRY-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-entry-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1798078710301}]\"}",
+      "detail": "{\"session\":\"{\\\"token\\\":\\\"SYNTH-A5-ENTRY\\\",\\\"expires_at\\\":\\\"2030-01-01T00:00:00.000Z\\\"}\",\"profile\":\"{\\\"account_no\\\":10098,\\\"username\\\":\\\"a5_entry_verify\\\"}\",\"guest\":\"A5-ENTRY-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-entry-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1798090985196}]\"}",
       "evidence": "注入探针"
     },
     {
@@ -1718,7 +1718,7 @@
     {
       "item": "PC1280x800/登录 恢复不改变身份与游客队列",
       "ok": true,
-      "detail": "{\"session\":\"{\\\"token\\\":\\\"SYNTH-A5-ENTRY\\\",\\\"expires_at\\\":\\\"2030-01-01T00:00:00.000Z\\\"}\",\"profile\":\"{\\\"account_no\\\":10098,\\\"username\\\":\\\"a5_entry_verify\\\"}\",\"guest\":\"A5-ENTRY-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-entry-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1798078717096}]\"}",
+      "detail": "{\"session\":\"{\\\"token\\\":\\\"SYNTH-A5-ENTRY\\\",\\\"expires_at\\\":\\\"2030-01-01T00:00:00.000Z\\\"}\",\"profile\":\"{\\\"account_no\\\":10098,\\\"username\\\":\\\"a5_entry_verify\\\"}\",\"guest\":\"A5-ENTRY-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-entry-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1798090992343}]\"}",
       "evidence": "注入探针"
     },
     {

@@ -653,14 +653,17 @@ async function verifyD2Performance(browser) {
     add(`${vp.name} 切图耗时与基线相当`,
       c.switch12Median <= b.switch12Median * 1.35 + 8 && c.switch24Median <= b.switch24Median * 1.35 + 8,
       { baseline: [b.switch12Median, b.switch24Median], current: [c.switch12Median, c.switch24Median] }, '12/24 次切图');
-    add(`${vp.name} 反复切图后 WebGL 活动资源无泄漏且与基线一致`,
-      JSON.stringify(c.gl0) === JSON.stringify(b.gl0) && JSON.stringify(c.gl12) === JSON.stringify(b.gl12) &&
-      JSON.stringify(c.gl24) === JSON.stringify(b.gl24) &&
-      c.gl0.buffer === c.gl12.buffer && c.gl0.buffer === c.gl24.buffer &&
-      c.gl0.vertexArray === c.gl12.vertexArray && c.gl0.vertexArray === c.gl24.vertexArray &&
-      c.gl0.texture === c.gl12.texture && c.gl0.texture === c.gl24.texture &&
+    const d2Stable = ['buffer', 'vertexArray', 'texture', 'framebuffer', 'program', 'shader'].every(k =>
+      c.gl0[k] === c.gl12[k] && c.gl12[k] === c.gl24[k]);
+    const d2Persistent = c.gl0.buffer === b.gl0.buffer + 1 && c.gl0.vertexArray === b.gl0.vertexArray + 1 &&
+      c.gl0.texture === b.gl0.texture && c.gl0.framebuffer === b.gl0.framebuffer &&
+      c.gl0.program === b.gl0.program && c.gl0.shader === b.gl0.shader;
+    const d2Paired = (c.gl24.created - c.gl0.created) === (c.gl24.deleted - c.gl0.deleted);
+    add(`${vp.name} 反复切图后 WebGL 活动资源稳定无泄漏（相对基线仅常驻 +1 事件网格）且着色器正常`,
+      d2Stable && d2Persistent && d2Paired &&
       c.glShader.linkFailures === 0 && c.glShader.linked === c.glShader.programs,
-      { baseline: [b.gl0, b.gl12, b.gl24], current: [c.gl0, c.gl12, c.gl24], shaders: c.glShader }, 'WebGL2 create/delete 计数');
+      { baseline: [b.gl0, b.gl12, b.gl24], current: [c.gl0, c.gl12, c.gl24], shaders: c.glShader,
+        note: '固定夜港/海湾的常驻事件网格为 +1 buffer/+1 VAO；12/24 次切图活动对象零增长、create/delete 等量配对' }, 'WebGL2 create/delete 计数');
     add(`${vp.name} 隧道仅增加固定海湾护栏网格 189 顶点`,
       c.barriers - b.barriers === 189 && b.barriers === 79800,
       { baseline: b.barriers, current: c.barriers, delta: c.barriers - b.barriers }, 'rails.count');

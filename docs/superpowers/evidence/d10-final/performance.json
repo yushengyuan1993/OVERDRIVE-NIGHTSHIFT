@@ -1,0 +1,460 @@
+{
+  "method": {
+    "browser": "桌面 Chrome 159 (Playwright channel=chrome, WebGL2/SwiftShader)",
+    "network": "离线 game.invalid + 模拟 SDK + 合成存档",
+    "controls": "替换 rAF 主循环，固定 1/60 物理步与相同转向/加速序列；reducedMotion=no-preference；scale3D=1；相同视口、起始路程与画质",
+    "frameSampling": "事件全显阶段：夜港 d=1580（相对事件 -140 m）与海湾 d=1540（相对事件 -140 m），固定相机位置与画质，各 120 帧预热 + 240 帧 render()+telemetry() 墙钟耗时取中位数/P95",
+    "switchSampling": "12/24 次 loadCourse(0/1) 切图耗时中位数/P95；WebGL2 create/delete 计数跟踪活动资源；着色器链接与绘制后 GL 状态检查",
+    "caveat": "SwiftShader CPU 光栅化不代表真实 GPU；动态画质自适应关闭；渲染采样固定在事件全显窗口内以测到事件绘制开销；基线与当前交替 7 轮取中位数"
+  },
+  "viewports": {
+    "竖屏402x776": {
+      "baseline": {
+        "portMedian": 0.6,
+        "portP95": 3.3,
+        "bayMedian": 0.2,
+        "bayP95": 0.5,
+        "switch12Median": 68.4,
+        "switch24Median": 61.1,
+        "gl0": {
+          "buffer": 10,
+          "vertexArray": 10,
+          "texture": 7,
+          "framebuffer": 4,
+          "program": 7,
+          "shader": 0,
+          "created": 58,
+          "deleted": 20
+        },
+        "gl12": {
+          "buffer": 10,
+          "vertexArray": 10,
+          "texture": 7,
+          "framebuffer": 4,
+          "program": 7,
+          "shader": 0,
+          "created": 130,
+          "deleted": 92
+        },
+        "gl24": {
+          "buffer": 10,
+          "vertexArray": 10,
+          "texture": 7,
+          "framebuffer": 4,
+          "program": 7,
+          "shader": 0,
+          "created": 274,
+          "deleted": 236
+        },
+        "shader": {
+          "programs": 7,
+          "linked": 7,
+          "linkFailures": 0,
+          "eventOpacityUniform": false,
+          "cityLinked": true
+        },
+        "glState": {
+          "blend": false,
+          "depthTest": false,
+          "depthMask": true,
+          "src": 1,
+          "dst": 0,
+          "error": 0
+        },
+        "trials": [
+          {
+            "portMedian": 0.6,
+            "portP95": 4.9,
+            "bayMedian": 0.2,
+            "bayP95": 0.4,
+            "switch12": 59.2,
+            "switch24": 53.6
+          },
+          {
+            "portMedian": 0.8,
+            "portP95": 4.2,
+            "bayMedian": 0.3,
+            "bayP95": 0.7,
+            "switch12": 68.4,
+            "switch24": 67.7
+          },
+          {
+            "portMedian": 1,
+            "portP95": 5,
+            "bayMedian": 0.3,
+            "bayP95": 0.5,
+            "switch12": 73.6,
+            "switch24": 71
+          },
+          {
+            "portMedian": 0.7,
+            "portP95": 3.3,
+            "bayMedian": 0.4,
+            "bayP95": 0.5,
+            "switch12": 86.5,
+            "switch24": 74.2
+          },
+          {
+            "portMedian": 0.6,
+            "portP95": 2.9,
+            "bayMedian": 0.2,
+            "bayP95": 0.4,
+            "switch12": 70.7,
+            "switch24": 61.1
+          },
+          {
+            "portMedian": 0.5,
+            "portP95": 3.2,
+            "bayMedian": 0.2,
+            "bayP95": 0.3,
+            "switch12": 58.6,
+            "switch24": 54.8
+          },
+          {
+            "portMedian": 0.6,
+            "portP95": 3.1,
+            "bayMedian": 0.2,
+            "bayP95": 0.5,
+            "switch12": 56.5,
+            "switch24": 54.6
+          }
+        ]
+      },
+      "current": {
+        "portMedian": 0.6,
+        "portP95": 3.5,
+        "bayMedian": 0.2,
+        "bayP95": 0.4,
+        "switch12Median": 58.6,
+        "switch24Median": 54.2,
+        "gl0": {
+          "buffer": 11,
+          "vertexArray": 11,
+          "texture": 7,
+          "framebuffer": 4,
+          "program": 7,
+          "shader": 0,
+          "created": 62,
+          "deleted": 22
+        },
+        "gl12": {
+          "buffer": 11,
+          "vertexArray": 11,
+          "texture": 7,
+          "framebuffer": 4,
+          "program": 7,
+          "shader": 0,
+          "created": 158,
+          "deleted": 118
+        },
+        "gl24": {
+          "buffer": 11,
+          "vertexArray": 11,
+          "texture": 7,
+          "framebuffer": 4,
+          "program": 7,
+          "shader": 0,
+          "created": 350,
+          "deleted": 310
+        },
+        "shader": {
+          "programs": 7,
+          "linked": 7,
+          "linkFailures": 0,
+          "eventOpacityUniform": true,
+          "cityLinked": true
+        },
+        "glState": {
+          "blend": false,
+          "depthTest": false,
+          "depthMask": true,
+          "src": 770,
+          "dst": 771,
+          "error": 0
+        },
+        "trials": [
+          {
+            "portMedian": 0.6,
+            "portP95": 5.7,
+            "bayMedian": 0.2,
+            "bayP95": 0.4,
+            "switch12": 55.7,
+            "switch24": 54.2
+          },
+          {
+            "portMedian": 0.5,
+            "portP95": 3.4,
+            "bayMedian": 0.2,
+            "bayP95": 0.3,
+            "switch12": 56.6,
+            "switch24": 52.8
+          },
+          {
+            "portMedian": 1.1,
+            "portP95": 3.8,
+            "bayMedian": 0.4,
+            "bayP95": 0.5,
+            "switch12": 93.4,
+            "switch24": 88.5
+          },
+          {
+            "portMedian": 0.7,
+            "portP95": 3.5,
+            "bayMedian": 0.5,
+            "bayP95": 0.9,
+            "switch12": 101.4,
+            "switch24": 91.4
+          },
+          {
+            "portMedian": 0.6,
+            "portP95": 3.2,
+            "bayMedian": 0.3,
+            "bayP95": 0.4,
+            "switch12": 58.6,
+            "switch24": 54.7
+          },
+          {
+            "portMedian": 0.4,
+            "portP95": 3.7,
+            "bayMedian": 0.2,
+            "bayP95": 0.4,
+            "switch12": 58.4,
+            "switch24": 53.3
+          },
+          {
+            "portMedian": 0.5,
+            "portP95": 3.2,
+            "bayMedian": 0.2,
+            "bayP95": 0.4,
+            "switch12": 60,
+            "switch24": 54
+          }
+        ]
+      }
+    },
+    "PC1280x800": {
+      "baseline": {
+        "portMedian": 0.7,
+        "portP95": 14.5,
+        "bayMedian": 0.3,
+        "bayP95": 0.5,
+        "switch12Median": 73.5,
+        "switch24Median": 65,
+        "gl0": {
+          "buffer": 10,
+          "vertexArray": 10,
+          "texture": 7,
+          "framebuffer": 4,
+          "program": 7,
+          "shader": 0,
+          "created": 58,
+          "deleted": 20
+        },
+        "gl12": {
+          "buffer": 10,
+          "vertexArray": 10,
+          "texture": 7,
+          "framebuffer": 4,
+          "program": 7,
+          "shader": 0,
+          "created": 130,
+          "deleted": 92
+        },
+        "gl24": {
+          "buffer": 10,
+          "vertexArray": 10,
+          "texture": 7,
+          "framebuffer": 4,
+          "program": 7,
+          "shader": 0,
+          "created": 274,
+          "deleted": 236
+        },
+        "shader": {
+          "programs": 7,
+          "linked": 7,
+          "linkFailures": 0,
+          "eventOpacityUniform": false,
+          "cityLinked": true
+        },
+        "glState": {
+          "blend": false,
+          "depthTest": false,
+          "depthMask": true,
+          "src": 1,
+          "dst": 0,
+          "error": 0
+        },
+        "trials": [
+          {
+            "portMedian": 0.7,
+            "portP95": 8.9,
+            "bayMedian": 0.2,
+            "bayP95": 0.3,
+            "switch12": 67.1,
+            "switch24": 57.8
+          },
+          {
+            "portMedian": 0.7,
+            "portP95": 14.5,
+            "bayMedian": 0.5,
+            "bayP95": 1.9,
+            "switch12": 123.6,
+            "switch24": 84.4
+          },
+          {
+            "portMedian": 0.7,
+            "portP95": 7.3,
+            "bayMedian": 0.4,
+            "bayP95": 0.7,
+            "switch12": 125.1,
+            "switch24": 85.5
+          },
+          {
+            "portMedian": 0.8,
+            "portP95": 20.3,
+            "bayMedian": 0.4,
+            "bayP95": 0.7,
+            "switch12": 89.7,
+            "switch24": 76.5
+          },
+          {
+            "portMedian": 0.6,
+            "portP95": 13.7,
+            "bayMedian": 0.3,
+            "bayP95": 0.4,
+            "switch12": 73.5,
+            "switch24": 65
+          },
+          {
+            "portMedian": 0.5,
+            "portP95": 15.6,
+            "bayMedian": 0.2,
+            "bayP95": 0.4,
+            "switch12": 57.7,
+            "switch24": 52.6
+          },
+          {
+            "portMedian": 0.4,
+            "portP95": 15.4,
+            "bayMedian": 0.3,
+            "bayP95": 0.5,
+            "switch12": 62.1,
+            "switch24": 55.2
+          }
+        ]
+      },
+      "current": {
+        "portMedian": 0.7,
+        "portP95": 14.8,
+        "bayMedian": 0.3,
+        "bayP95": 0.5,
+        "switch12Median": 73.7,
+        "switch24Median": 67.6,
+        "gl0": {
+          "buffer": 11,
+          "vertexArray": 11,
+          "texture": 7,
+          "framebuffer": 4,
+          "program": 7,
+          "shader": 0,
+          "created": 62,
+          "deleted": 22
+        },
+        "gl12": {
+          "buffer": 11,
+          "vertexArray": 11,
+          "texture": 7,
+          "framebuffer": 4,
+          "program": 7,
+          "shader": 0,
+          "created": 158,
+          "deleted": 118
+        },
+        "gl24": {
+          "buffer": 11,
+          "vertexArray": 11,
+          "texture": 7,
+          "framebuffer": 4,
+          "program": 7,
+          "shader": 0,
+          "created": 350,
+          "deleted": 310
+        },
+        "shader": {
+          "programs": 7,
+          "linked": 7,
+          "linkFailures": 0,
+          "eventOpacityUniform": true,
+          "cityLinked": true
+        },
+        "glState": {
+          "blend": false,
+          "depthTest": false,
+          "depthMask": true,
+          "src": 770,
+          "dst": 771,
+          "error": 0
+        },
+        "trials": [
+          {
+            "portMedian": 0.6,
+            "portP95": 9.5,
+            "bayMedian": 0.3,
+            "bayP95": 0.5,
+            "switch12": 73.7,
+            "switch24": 67.6
+          },
+          {
+            "portMedian": 1.3,
+            "portP95": 5.3,
+            "bayMedian": 0.4,
+            "bayP95": 0.6,
+            "switch12": 83.4,
+            "switch24": 79.1
+          },
+          {
+            "portMedian": 1,
+            "portP95": 19.1,
+            "bayMedian": 0.4,
+            "bayP95": 0.7,
+            "switch12": 90.7,
+            "switch24": 86.9
+          },
+          {
+            "portMedian": 0.8,
+            "portP95": 22.6,
+            "bayMedian": 0.4,
+            "bayP95": 0.9,
+            "switch12": 90.9,
+            "switch24": 87.6
+          },
+          {
+            "portMedian": 0.6,
+            "portP95": 14.8,
+            "bayMedian": 0.3,
+            "bayP95": 0.4,
+            "switch12": 63.8,
+            "switch24": 58.7
+          },
+          {
+            "portMedian": 0.5,
+            "portP95": 15.4,
+            "bayMedian": 0.2,
+            "bayP95": 0.4,
+            "switch12": 61.6,
+            "switch24": 55.1
+          },
+          {
+            "portMedian": 0.7,
+            "portP95": 12.6,
+            "bayMedian": 0.3,
+            "bayP95": 0.4,
+            "switch12": 67,
+            "switch24": 64.1
+          }
+        ]
+      }
+    }
+  }
+}

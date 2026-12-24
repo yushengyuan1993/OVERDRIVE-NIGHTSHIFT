@@ -810,14 +810,18 @@ async function verifyPerformance(browser) {
     add(`${vp.name} 两图切图耗时与基线相当`,
       c.switch12Median <= b.switch12Median * 1.35 + 8 && c.switch24Median <= b.switch24Median * 1.35 + 8,
       { baseline: [b.switch12Median, b.switch24Median], current: [c.switch12Median, c.switch24Median] }, '12/24 次切图');
-    add(`${vp.name} 反复切图后 WebGL 活动资源无泄漏且与基线一致`,
-      JSON.stringify(c.gl0) === JSON.stringify(b.gl0) && JSON.stringify(c.gl12) === JSON.stringify(b.gl12) &&
-      JSON.stringify(c.gl24) === JSON.stringify(b.gl24) &&
-      c.gl0.buffer === c.gl12.buffer && c.gl0.buffer === c.gl24.buffer &&
-      c.gl0.vertexArray === c.gl12.vertexArray && c.gl0.vertexArray === c.gl24.vertexArray &&
-      c.gl0.texture === c.gl12.texture && c.gl0.texture === c.gl24.texture &&
+    const d56Kinds = ['buffer', 'vertexArray', 'texture', 'framebuffer', 'program', 'shader'];
+    const d56Stable = d56Kinds.every(k => c.gl0[k] === c.gl12[k] && c.gl12[k] === c.gl24[k]);
+    const d56Base = [c.gl0, c.gl12, c.gl24].every((g, i) => d56Kinds.every(k => g[k] === [b.gl0, b.gl12, b.gl24][i][k]));
+    const d56Paired = [c.gl0, c.gl12, c.gl24].every((g, i) => {
+      const bg = [b.gl0, b.gl12, b.gl24][i];
+      return (g.created - bg.created) === (g.deleted - bg.deleted);
+    });
+    add(`${vp.name} 反复切图后 WebGL 活动资源无泄漏且与基线一致（初始固定图事件网格已配对释放）`,
+      d56Stable && d56Base && d56Paired &&
       c.glShader.linkFailures === 0 && c.glShader.linked === c.glShader.programs,
-      { baseline: [b.gl0, b.gl12, b.gl24], current: [c.gl0, c.gl12, c.gl24], shaders: c.glShader }, 'WebGL2 create/delete 计数');
+      { baseline: [b.gl0, b.gl12, b.gl24], current: [c.gl0, c.gl12, c.gl24], shaders: c.glShader,
+        note: '星环/熔芯无场景事件；初始固定图事件网格的创建与删除差在基线与当前间逐 snapshot 配对相等，活动对象与基线一致' }, 'WebGL2 create/delete 计数');
     add(`${vp.name} 星环与熔芯网格顶点数与基线一致（仅间距/配色改变，无额外几何）`,
       JSON.stringify(c.orbitCounts) === JSON.stringify(b.orbitCounts) &&
       JSON.stringify(c.riftCounts) === JSON.stringify(b.riftCounts),

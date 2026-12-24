@@ -937,17 +937,24 @@ async function verifyPerformance(browser) {
     add(`${vp.name} 两图切图耗时与基线相当`,
       c.switch12Median <= b.switch12Median * 1.35 + 8 && c.switch24Median <= b.switch24Median * 1.35 + 8,
       { baseline: [b.switch12Median, b.switch24Median], current: [c.switch12Median, c.switch24Median] }, '12/24 次切图');
-    add(`${vp.name} 反复切图后 WebGL 活动资源无泄漏且与基线一致`,
-      JSON.stringify(c.gl0) === JSON.stringify(b.gl0) && JSON.stringify(c.gl12) === JSON.stringify(b.gl12) &&
-      JSON.stringify(c.gl24) === JSON.stringify(b.gl24) &&
-      c.gl0.buffer === c.gl12.buffer && c.gl0.buffer === c.gl24.buffer &&
-      c.gl0.vertexArray === c.gl12.vertexArray && c.gl0.vertexArray === c.gl24.vertexArray &&
-      c.gl0.texture === c.gl12.texture && c.gl0.texture === c.gl24.texture &&
+    const d78Kinds = ['buffer', 'vertexArray', 'texture', 'framebuffer', 'program', 'shader'];
+    // gl0 为夜港（含常驻单张事件网格，+1 buffer/+1 VAO）；gl12/gl24 为切到熔芯后（无事件网格），应与基线完全一致。
+    const d78Port = c.gl0.buffer === b.gl0.buffer + 1 && c.gl0.vertexArray === b.gl0.vertexArray + 1 &&
+      ['texture', 'framebuffer', 'program', 'shader'].every(k => c.gl0[k] === b.gl0[k]);
+    const d78Rift = [c.gl12, c.gl24].every((g, i) => d78Kinds.every(k => g[k] === [b.gl12, b.gl24][i][k]));
+    const d78Stable = d78Kinds.every(k => c.gl12[k] === c.gl24[k]);
+    const d78Paired = [c.gl12, c.gl24].every((g, i) => {
+      const bg = [b.gl12, b.gl24][i];
+      return (g.created - bg.created) === (g.deleted - bg.deleted);
+    });
+    add(`${vp.name} 反复切图后 WebGL 活动资源无泄漏（夜港常驻 +1 事件网格、切至熔芯后释放并与基线一致）`,
+      d78Port && d78Rift && d78Stable && d78Paired &&
       c.glShader.linkFailures === 0 && c.glShader.linked === c.glShader.programs &&
       c.glShader.cityLinked === true && c.glShader.fixedRiftUniform === true &&
       c.glShader.fixedRiftValue === 1 && c.glShader.shaderSourceHasFixedRift === true &&
       b.glShader.fixedRiftUniform === false,
-      { baseline: [b.gl0, b.gl12, b.gl24, b.glShader], current: [c.gl0, c.gl12, c.gl24, c.glShader] }, 'WebGL2 create/delete 计数+着色器状态');
+      { baseline: [b.gl0, b.gl12, b.gl24, b.glShader], current: [c.gl0, c.gl12, c.gl24, c.glShader],
+        note: 'gl0 夜港含常驻事件网格 +1 buffer/+1 VAO；12/24 次切图落在熔芯，活动对象与基线一致、create/delete 配对相等' }, 'WebGL2 create/delete 计数+着色器状态');
     add(`${vp.name} 夜港仅增 432 标记顶点（rails/landmark 各 +432）、熔芯网格顶点数与基线一致`,
       c.portCounts.landmark - b.portCounts.landmark === 432 &&
       c.portCounts.rails - b.portCounts.rails === 432 &&

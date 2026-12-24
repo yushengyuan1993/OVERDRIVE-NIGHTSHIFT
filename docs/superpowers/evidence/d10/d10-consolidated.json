@@ -1,0 +1,1672 @@
+{
+  "at": "2026-12-24T04:27:11.951Z",
+  "parts": {
+    "matrix": {
+      "summary": {
+        "total": 120,
+        "pass": 96,
+        "fail": 24
+      },
+      "meta": {
+        "at": "2026-12-24T03:24:33.125Z",
+        "elapsedMs": 74114,
+        "node": "v22.23.4",
+        "browser": "桌面 Chrome 159 via Playwright channel=chrome（WebGL2/SwiftShader）",
+        "env": "离线 game.invalid + 模拟 SDK + 合成存档；合成账号 10007；桌面模拟不描述为实体手机实测",
+        "part": "matrix",
+        "productSha256": "89c5a5b15caae18d6f2a6984dd5fd4fbbecf1632d5e2fbf89b4cefce5663cdef",
+        "baselineSha256": "b89817f8a8017c4a0372d66fba184d1154b2d69d886f191faa913768fd63f281"
+      },
+      "results": [
+        {
+          "item": "竖屏402x776/未登录/正常动态 夜港初始事件与布局正确、活动范围全赛道净空 ≥ 50 m",
+          "ok": true,
+          "detail": "{\"course\":\"port\",\"event\":{\"kind\":\"train\",\"distance\":1320,\"L\":2028,\"center\":[301.8,37.3,-238.9],\"clearance\":58,\"meshCount\":1080,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[3.76,0.28,-15.55]},\"box\":null,\"front\":0,\"inView\":0,\"view\":0,\"reduced\":false,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":55.8,\"layout\":{\"found\":true,\"text\":\"开始比赛\",\"visible\":true,\"rect\":{\"x\":22.1,\"y\":683.2,\"w\":188.2,\"h\":54},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false}}",
+          "evidence": "真实首页+探针"
+        },
+        {
+          "item": "竖屏402x776/未登录/正常动态 夜港真实连续驾驶穿过列车窗口且渐显渐隐平顺",
+          "ok": true,
+          "detail": "{\"samples\":[{\"name\":\"port-fadein\",\"d\":1150.9,\"opacity\":0.5972,\"view\":0,\"inView\":1080,\"box\":{\"x0\":139.7,\"y0\":229.8,\"x1\":235.5,\"y1\":243},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-mid\",\"d\":1251.2,\"opacity\":1,\"view\":0,\"inView\":1080,\"box\":{\"x0\":200.2,\"y0\":191.7,\"x1\":379.4,\"y1\":218.5},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-full\",\"d\":1321.3,\"opacity\":1,\"view\":0,\"inView\":0,\"box\":{\"x0\":1045.8,\"y0\":-3871.5,\"x1\":15955.8,\"y1\":118.4},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-fadeout\",\"d\":1350,\"opacity\":0.1983,\"view\":0,\"inView\":0,\"box\":{\"x0\":2901.3,\"y0\":-6238,\"x1\":13606,\"y1\":-842.6},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}}],\"reached\":4}",
+          "evidence": "真实键盘连续驾驶+多帧截图"
+        },
+        {
+          "item": "竖屏402x776/未登录/正常动态 夜港列车可辨、不侵入行车走廊与 HUD、无叠亮",
+          "ok": false,
+          "detail": "[{\"opacity\":0.5972,\"boxDiff\":0,\"boxPixels\":1470,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":5249,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":0.1983,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+          "evidence": "同帧事件有/无 A/B 像素差"
+        },
+        {
+          "item": "竖屏402x776/未登录/正常动态 夜港车头视角切换与列车可见",
+          "ok": true,
+          "detail": "{\"viewNow\":1,\"sample\":{\"d\":1390.3,\"view\":1,\"inView\":0}}",
+          "evidence": "真实 #view 按钮+驾驶"
+        },
+        {
+          "item": "竖屏402x776/未登录/正常动态 暂停冻结进程、恢复与重开正常",
+          "ok": true,
+          "detail": "{\"paused\":\"paused\",\"dPause\":1390.26,\"pausedAfter\":1390.26,\"resumed\":\"race\",\"restartD\":0}",
+          "evidence": "真实暂停/继续/重新比赛"
+        },
+        {
+          "item": "竖屏402x776/未登录/正常动态 切图至海湾释放夜港事件网格并创建鲸群、活动范围全赛道净空 ≥ 50 m",
+          "ok": true,
+          "detail": "{\"course\":\"bay\",\"event\":{\"kind\":\"whales\",\"distance\":260,\"L\":1998,\"center\":[21.1,22.1,285.6],\"clearance\":58,\"meshCount\":738,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[8.49,-0.61,-13.55]},\"box\":{\"x0\":52.6,\"y0\":309.1,\"x1\":97.1,\"y1\":322.1},\"front\":738,\"inView\":738,\"view\":1,\"reduced\":false,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":55.35,\"glBefore\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":60,\"deleted\":14},\"glAfter\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":22}}",
+          "evidence": "真实 #next 切图"
+        },
+        {
+          "item": "竖屏402x776/未登录/正常动态 海湾真实连续驾驶穿过鲸群窗口且渐显渐隐平顺",
+          "ok": true,
+          "detail": "[{\"name\":\"bay-fadein\",\"d\":81.1,\"opacity\":0.3171,\"inView\":738,\"box\":{\"x0\":239.9,\"y0\":328.2,\"x1\":298.3,\"y1\":344}},{\"name\":\"bay-full\",\"d\":192.1,\"opacity\":1,\"inView\":0,\"box\":{\"x0\":416.5,\"y0\":336.1,\"x1\":551.3,\"y1\":365}},{\"name\":\"bay-fadeout\",\"d\":282.8,\"opacity\":0.4878,\"inView\":0,\"box\":null}]",
+          "evidence": "真实键盘连续驾驶+多帧截图"
+        },
+        {
+          "item": "竖屏402x776/未登录/正常动态 海湾鲸群可辨、不侵入行车走廊与 HUD、无叠亮",
+          "ok": false,
+          "detail": "[{\"opacity\":0.3171,\"boxDiff\":319,\"boxPixels\":1037,\"roadDiff\":141,\"carDiff\":0,\"maxDelta\":31,\"blowout\":127,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":0.4878,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+          "evidence": "同帧事件有/无 A/B 像素差"
+        },
+        {
+          "item": "竖屏402x776/未登录/正常动态 正常动态下事件随里程平移且进度复现",
+          "ok": true,
+          "detail": "[{\"delta\":200,\"visible\":false,\"opacity\":0,\"offset\":8.49},{\"delta\":190,\"visible\":false,\"opacity\":0,\"offset\":8.49},{\"delta\":180,\"visible\":true,\"opacity\":0.286,\"offset\":7.73},{\"delta\":170,\"visible\":true,\"opacity\":0.571,\"offset\":6.98},{\"delta\":155,\"visible\":true,\"opacity\":1,\"offset\":5.85},{\"delta\":140,\"visible\":true,\"opacity\":1,\"offset\":4.72},{\"delta\":110,\"visible\":true,\"opacity\":1,\"offset\":2.45},{\"delta\":70,\"visible\":true,\"opacity\":1,\"offset\":-0.57},{\"delta\":30,\"visible\":true,\"opacity\":1,\"offset\":-3.58},{\"delta\":0,\"visible\":true,\"opacity\":1,\"offset\":-5.85},{\"delta\":-10,\"visible\":true,\"opacity\":1,\"offset\":-6.6},{\"delta\":-20,\"visible\":true,\"opacity\":0.6,\"offset\":-7.36},{\"delta\":-30,\"visible\":true,\"opacity\":0.2,\"offset\":-8.11},{\"delta\":-40,\"visible\":false,\"opacity\":0,\"offset\":-8.49}]",
+          "evidence": "[探针] 进程采样"
+        },
+        {
+          "item": "竖屏402x776/未登录/正常动态 无写类 RPC、无脚本错误与存档污染",
+          "ok": true,
+          "detail": "{\"errs\":[],\"blocked\":[],\"rpc\":[]}",
+          "evidence": "模拟SDK+拦截+合成存档"
+        },
+        {
+          "item": "竖屏402x776/未登录/减少动态 夜港初始事件与布局正确、活动范围全赛道净空 ≥ 50 m",
+          "ok": true,
+          "detail": "{\"course\":\"port\",\"event\":{\"kind\":\"train\",\"distance\":1320,\"L\":2028,\"center\":[301.8,37.3,-238.9],\"clearance\":58,\"meshCount\":1080,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[0,0,0]},\"box\":null,\"front\":0,\"inView\":0,\"view\":0,\"reduced\":true,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":55.8,\"layout\":{\"found\":true,\"text\":\"开始比赛\",\"visible\":true,\"rect\":{\"x\":22.1,\"y\":683.2,\"w\":188.2,\"h\":54},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false}}",
+          "evidence": "真实首页+探针"
+        },
+        {
+          "item": "竖屏402x776/未登录/减少动态 夜港真实连续驾驶穿过列车窗口且渐显渐隐平顺",
+          "ok": true,
+          "detail": "{\"samples\":[{\"name\":\"port-fadein\",\"d\":1150.9,\"opacity\":0.5972,\"view\":0,\"inView\":1080,\"box\":{\"x0\":108.1,\"y0\":218.4,\"x1\":203.4,\"y1\":231.8},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-mid\",\"d\":1251.2,\"opacity\":1,\"view\":0,\"inView\":1080,\"box\":{\"x0\":204.6,\"y0\":186.9,\"x1\":389.3,\"y1\":214.4},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-full\",\"d\":1321.3,\"opacity\":1,\"view\":0,\"inView\":0,\"box\":{\"x0\":1496.3,\"y0\":-3222.3,\"x1\":13502.4,\"y1\":5.6},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-fadeout\",\"d\":1350,\"opacity\":0.1983,\"view\":0,\"inView\":0,\"box\":null,\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}}],\"reached\":4}",
+          "evidence": "真实键盘连续驾驶+多帧截图"
+        },
+        {
+          "item": "竖屏402x776/未登录/减少动态 夜港列车可辨、不侵入行车走廊与 HUD、无叠亮",
+          "ok": false,
+          "detail": "[{\"opacity\":0.5972,\"boxDiff\":0,\"boxPixels\":1455,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":5610,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":0.1983,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+          "evidence": "同帧事件有/无 A/B 像素差"
+        },
+        {
+          "item": "竖屏402x776/未登录/减少动态 夜港车头视角切换与列车可见",
+          "ok": true,
+          "detail": "{\"viewNow\":1,\"sample\":{\"d\":1390.3,\"view\":1,\"inView\":0}}",
+          "evidence": "真实 #view 按钮+驾驶"
+        },
+        {
+          "item": "竖屏402x776/未登录/减少动态 暂停冻结进程、恢复与重开正常",
+          "ok": true,
+          "detail": "{\"paused\":\"paused\",\"dPause\":1390.26,\"pausedAfter\":1390.26,\"resumed\":\"race\",\"restartD\":0}",
+          "evidence": "真实暂停/继续/重新比赛"
+        },
+        {
+          "item": "竖屏402x776/未登录/减少动态 切图至海湾释放夜港事件网格并创建鲸群、活动范围全赛道净空 ≥ 50 m",
+          "ok": true,
+          "detail": "{\"course\":\"bay\",\"event\":{\"kind\":\"whales\",\"distance\":260,\"L\":1998,\"center\":[21.1,22.1,285.6],\"clearance\":58,\"meshCount\":738,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[0,0,0]},\"box\":{\"x0\":30.7,\"y0\":309,\"x1\":73.2,\"y1\":321.6},\"front\":738,\"inView\":738,\"view\":1,\"reduced\":true,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":54.25,\"glBefore\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":60,\"deleted\":14},\"glAfter\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":22}}",
+          "evidence": "真实 #next 切图"
+        },
+        {
+          "item": "竖屏402x776/未登录/减少动态 海湾真实连续驾驶穿过鲸群窗口且渐显渐隐平顺",
+          "ok": true,
+          "detail": "[{\"name\":\"bay-fadein\",\"d\":81.1,\"opacity\":0.3171,\"inView\":738,\"box\":{\"x0\":215.7,\"y0\":326.9,\"x1\":269.7,\"y1\":341.9}},{\"name\":\"bay-full\",\"d\":192.1,\"opacity\":1,\"inView\":0,\"box\":{\"x0\":457.1,\"y0\":326.7,\"x1\":616.7,\"y1\":360.6}},{\"name\":\"bay-fadeout\",\"d\":282.8,\"opacity\":0.4878,\"inView\":0,\"box\":null}]",
+          "evidence": "真实键盘连续驾驶+多帧截图"
+        },
+        {
+          "item": "竖屏402x776/未登录/减少动态 海湾鲸群可辨、不侵入行车走廊与 HUD、无叠亮",
+          "ok": false,
+          "detail": "[{\"opacity\":0.3171,\"boxDiff\":230,\"boxPixels\":952,\"roadDiff\":249,\"carDiff\":0,\"maxDelta\":26,\"blowout\":73,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":0.4878,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+          "evidence": "同帧事件有/无 A/B 像素差"
+        },
+        {
+          "item": "竖屏402x776/未登录/减少动态 减少动态效果下事件静止且渐变仍随进程变化",
+          "ok": true,
+          "detail": "[{\"delta\":200,\"visible\":false,\"opacity\":0,\"offset\":0},{\"delta\":190,\"visible\":false,\"opacity\":0,\"offset\":0},{\"delta\":180,\"visible\":true,\"opacity\":0.286,\"offset\":0},{\"delta\":170,\"visible\":true,\"opacity\":0.571,\"offset\":0},{\"delta\":155,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":140,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":110,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":70,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":30,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":0,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":-10,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":-20,\"visible\":true,\"opacity\":0.6,\"offset\":0},{\"delta\":-30,\"visible\":true,\"opacity\":0.2,\"offset\":0},{\"delta\":-40,\"visible\":false,\"opacity\":0,\"offset\":0}]",
+          "evidence": "[探针] 进程采样"
+        },
+        {
+          "item": "竖屏402x776/未登录/减少动态 无写类 RPC、无脚本错误与存档污染",
+          "ok": true,
+          "detail": "{\"errs\":[],\"blocked\":[],\"rpc\":[]}",
+          "evidence": "模拟SDK+拦截+合成存档"
+        },
+        {
+          "item": "竖屏402x776/登录/正常动态 夜港初始事件与布局正确、活动范围全赛道净空 ≥ 50 m",
+          "ok": true,
+          "detail": "{\"course\":\"port\",\"event\":{\"kind\":\"train\",\"distance\":1320,\"L\":2028,\"center\":[301.8,37.3,-238.9],\"clearance\":58,\"meshCount\":1080,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[3.76,0.28,-15.55]},\"box\":null,\"front\":0,\"inView\":0,\"view\":0,\"reduced\":false,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":55.8,\"layout\":{\"found\":true,\"text\":\"开始比赛\",\"visible\":true,\"rect\":{\"x\":22.1,\"y\":683.2,\"w\":188.2,\"h\":54},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false}}",
+          "evidence": "真实首页+探针"
+        },
+        {
+          "item": "竖屏402x776/登录/正常动态 夜港真实连续驾驶穿过列车窗口且渐显渐隐平顺",
+          "ok": true,
+          "detail": "{\"samples\":[{\"name\":\"port-fadein\",\"d\":1150.9,\"opacity\":0.5972,\"view\":0,\"inView\":1080,\"box\":{\"x0\":139.7,\"y0\":229.8,\"x1\":235.5,\"y1\":243},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-mid\",\"d\":1251.2,\"opacity\":1,\"view\":0,\"inView\":1080,\"box\":{\"x0\":200.2,\"y0\":191.7,\"x1\":379.4,\"y1\":218.5},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-full\",\"d\":1321.3,\"opacity\":1,\"view\":0,\"inView\":0,\"box\":{\"x0\":1045.8,\"y0\":-3871.5,\"x1\":15955.8,\"y1\":118.4},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-fadeout\",\"d\":1350,\"opacity\":0.1983,\"view\":0,\"inView\":0,\"box\":{\"x0\":2901.3,\"y0\":-6238,\"x1\":13606,\"y1\":-842.6},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}}],\"reached\":4}",
+          "evidence": "真实键盘连续驾驶+多帧截图"
+        },
+        {
+          "item": "竖屏402x776/登录/正常动态 夜港列车可辨、不侵入行车走廊与 HUD、无叠亮",
+          "ok": false,
+          "detail": "[{\"opacity\":0.5972,\"boxDiff\":0,\"boxPixels\":1470,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":5249,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":0.1983,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+          "evidence": "同帧事件有/无 A/B 像素差"
+        },
+        {
+          "item": "竖屏402x776/登录/正常动态 夜港车头视角切换与列车可见",
+          "ok": true,
+          "detail": "{\"viewNow\":1,\"sample\":{\"d\":1390.3,\"view\":1,\"inView\":0}}",
+          "evidence": "真实 #view 按钮+驾驶"
+        },
+        {
+          "item": "竖屏402x776/登录/正常动态 暂停冻结进程、恢复与重开正常",
+          "ok": true,
+          "detail": "{\"paused\":\"paused\",\"dPause\":1390.26,\"pausedAfter\":1390.26,\"resumed\":\"race\",\"restartD\":0}",
+          "evidence": "真实暂停/继续/重新比赛"
+        },
+        {
+          "item": "竖屏402x776/登录/正常动态 切图至海湾释放夜港事件网格并创建鲸群、活动范围全赛道净空 ≥ 50 m",
+          "ok": true,
+          "detail": "{\"course\":\"bay\",\"event\":{\"kind\":\"whales\",\"distance\":260,\"L\":1998,\"center\":[21.1,22.1,285.6],\"clearance\":58,\"meshCount\":738,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[8.49,-0.61,-13.55]},\"box\":{\"x0\":52.6,\"y0\":309.1,\"x1\":97.1,\"y1\":322.1},\"front\":738,\"inView\":738,\"view\":1,\"reduced\":false,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":55.35,\"glBefore\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":60,\"deleted\":14},\"glAfter\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":22}}",
+          "evidence": "真实 #next 切图"
+        },
+        {
+          "item": "竖屏402x776/登录/正常动态 海湾真实连续驾驶穿过鲸群窗口且渐显渐隐平顺",
+          "ok": true,
+          "detail": "[{\"name\":\"bay-fadein\",\"d\":81.1,\"opacity\":0.3171,\"inView\":738,\"box\":{\"x0\":239.9,\"y0\":328.2,\"x1\":298.3,\"y1\":344}},{\"name\":\"bay-full\",\"d\":192.1,\"opacity\":1,\"inView\":0,\"box\":{\"x0\":416.5,\"y0\":336.1,\"x1\":551.3,\"y1\":365}},{\"name\":\"bay-fadeout\",\"d\":282.8,\"opacity\":0.4878,\"inView\":0,\"box\":null}]",
+          "evidence": "真实键盘连续驾驶+多帧截图"
+        },
+        {
+          "item": "竖屏402x776/登录/正常动态 海湾鲸群可辨、不侵入行车走廊与 HUD、无叠亮",
+          "ok": false,
+          "detail": "[{\"opacity\":0.3171,\"boxDiff\":319,\"boxPixels\":1037,\"roadDiff\":141,\"carDiff\":0,\"maxDelta\":31,\"blowout\":127,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":0.4878,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+          "evidence": "同帧事件有/无 A/B 像素差"
+        },
+        {
+          "item": "竖屏402x776/登录/正常动态 正常动态下事件随里程平移且进度复现",
+          "ok": true,
+          "detail": "[{\"delta\":200,\"visible\":false,\"opacity\":0,\"offset\":8.49},{\"delta\":190,\"visible\":false,\"opacity\":0,\"offset\":8.49},{\"delta\":180,\"visible\":true,\"opacity\":0.286,\"offset\":7.73},{\"delta\":170,\"visible\":true,\"opacity\":0.571,\"offset\":6.98},{\"delta\":155,\"visible\":true,\"opacity\":1,\"offset\":5.85},{\"delta\":140,\"visible\":true,\"opacity\":1,\"offset\":4.72},{\"delta\":110,\"visible\":true,\"opacity\":1,\"offset\":2.45},{\"delta\":70,\"visible\":true,\"opacity\":1,\"offset\":-0.57},{\"delta\":30,\"visible\":true,\"opacity\":1,\"offset\":-3.58},{\"delta\":0,\"visible\":true,\"opacity\":1,\"offset\":-5.85},{\"delta\":-10,\"visible\":true,\"opacity\":1,\"offset\":-6.6},{\"delta\":-20,\"visible\":true,\"opacity\":0.6,\"offset\":-7.36},{\"delta\":-30,\"visible\":true,\"opacity\":0.2,\"offset\":-8.11},{\"delta\":-40,\"visible\":false,\"opacity\":0,\"offset\":-8.49}]",
+          "evidence": "[探针] 进程采样"
+        },
+        {
+          "item": "竖屏402x776/登录/正常动态 无写类 RPC、无脚本错误与存档污染",
+          "ok": true,
+          "detail": "{\"errs\":[],\"blocked\":[],\"rpc\":[\"resolve_session\"]}",
+          "evidence": "模拟SDK+拦截+合成存档"
+        },
+        {
+          "item": "竖屏402x776/登录/减少动态 夜港初始事件与布局正确、活动范围全赛道净空 ≥ 50 m",
+          "ok": true,
+          "detail": "{\"course\":\"port\",\"event\":{\"kind\":\"train\",\"distance\":1320,\"L\":2028,\"center\":[301.8,37.3,-238.9],\"clearance\":58,\"meshCount\":1080,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[0,0,0]},\"box\":null,\"front\":0,\"inView\":0,\"view\":0,\"reduced\":true,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":55.8,\"layout\":{\"found\":true,\"text\":\"开始比赛\",\"visible\":true,\"rect\":{\"x\":22.1,\"y\":683.2,\"w\":188.2,\"h\":54},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false}}",
+          "evidence": "真实首页+探针"
+        },
+        {
+          "item": "竖屏402x776/登录/减少动态 夜港真实连续驾驶穿过列车窗口且渐显渐隐平顺",
+          "ok": true,
+          "detail": "{\"samples\":[{\"name\":\"port-fadein\",\"d\":1150.9,\"opacity\":0.5972,\"view\":0,\"inView\":1080,\"box\":{\"x0\":108.1,\"y0\":218.4,\"x1\":203.4,\"y1\":231.8},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-mid\",\"d\":1251.2,\"opacity\":1,\"view\":0,\"inView\":1080,\"box\":{\"x0\":204.6,\"y0\":186.9,\"x1\":389.3,\"y1\":214.4},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-full\",\"d\":1321.3,\"opacity\":1,\"view\":0,\"inView\":0,\"box\":{\"x0\":1496.3,\"y0\":-3222.3,\"x1\":13502.4,\"y1\":5.6},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-fadeout\",\"d\":1350,\"opacity\":0.1983,\"view\":0,\"inView\":0,\"box\":null,\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}}],\"reached\":4}",
+          "evidence": "真实键盘连续驾驶+多帧截图"
+        },
+        {
+          "item": "竖屏402x776/登录/减少动态 夜港列车可辨、不侵入行车走廊与 HUD、无叠亮",
+          "ok": false,
+          "detail": "[{\"opacity\":0.5972,\"boxDiff\":0,\"boxPixels\":1455,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":5610,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":0.1983,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+          "evidence": "同帧事件有/无 A/B 像素差"
+        },
+        {
+          "item": "竖屏402x776/登录/减少动态 夜港车头视角切换与列车可见",
+          "ok": true,
+          "detail": "{\"viewNow\":1,\"sample\":{\"d\":1390.3,\"view\":1,\"inView\":0}}",
+          "evidence": "真实 #view 按钮+驾驶"
+        },
+        {
+          "item": "竖屏402x776/登录/减少动态 暂停冻结进程、恢复与重开正常",
+          "ok": true,
+          "detail": "{\"paused\":\"paused\",\"dPause\":1390.26,\"pausedAfter\":1390.26,\"resumed\":\"race\",\"restartD\":0}",
+          "evidence": "真实暂停/继续/重新比赛"
+        },
+        {
+          "item": "竖屏402x776/登录/减少动态 切图至海湾释放夜港事件网格并创建鲸群、活动范围全赛道净空 ≥ 50 m",
+          "ok": true,
+          "detail": "{\"course\":\"bay\",\"event\":{\"kind\":\"whales\",\"distance\":260,\"L\":1998,\"center\":[21.1,22.1,285.6],\"clearance\":58,\"meshCount\":738,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[0,0,0]},\"box\":{\"x0\":30.7,\"y0\":309,\"x1\":73.2,\"y1\":321.6},\"front\":738,\"inView\":738,\"view\":1,\"reduced\":true,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":54.25,\"glBefore\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":60,\"deleted\":14},\"glAfter\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":22}}",
+          "evidence": "真实 #next 切图"
+        },
+        {
+          "item": "竖屏402x776/登录/减少动态 海湾真实连续驾驶穿过鲸群窗口且渐显渐隐平顺",
+          "ok": true,
+          "detail": "[{\"name\":\"bay-fadein\",\"d\":81.1,\"opacity\":0.3171,\"inView\":738,\"box\":{\"x0\":215.7,\"y0\":326.9,\"x1\":269.7,\"y1\":341.9}},{\"name\":\"bay-full\",\"d\":192.1,\"opacity\":1,\"inView\":0,\"box\":{\"x0\":457.1,\"y0\":326.7,\"x1\":616.7,\"y1\":360.6}},{\"name\":\"bay-fadeout\",\"d\":282.8,\"opacity\":0.4878,\"inView\":0,\"box\":null}]",
+          "evidence": "真实键盘连续驾驶+多帧截图"
+        },
+        {
+          "item": "竖屏402x776/登录/减少动态 海湾鲸群可辨、不侵入行车走廊与 HUD、无叠亮",
+          "ok": false,
+          "detail": "[{\"opacity\":0.3171,\"boxDiff\":230,\"boxPixels\":952,\"roadDiff\":249,\"carDiff\":0,\"maxDelta\":26,\"blowout\":73,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":0.4878,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+          "evidence": "同帧事件有/无 A/B 像素差"
+        },
+        {
+          "item": "竖屏402x776/登录/减少动态 减少动态效果下事件静止且渐变仍随进程变化",
+          "ok": true,
+          "detail": "[{\"delta\":200,\"visible\":false,\"opacity\":0,\"offset\":0},{\"delta\":190,\"visible\":false,\"opacity\":0,\"offset\":0},{\"delta\":180,\"visible\":true,\"opacity\":0.286,\"offset\":0},{\"delta\":170,\"visible\":true,\"opacity\":0.571,\"offset\":0},{\"delta\":155,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":140,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":110,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":70,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":30,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":0,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":-10,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":-20,\"visible\":true,\"opacity\":0.6,\"offset\":0},{\"delta\":-30,\"visible\":true,\"opacity\":0.2,\"offset\":0},{\"delta\":-40,\"visible\":false,\"opacity\":0,\"offset\":0}]",
+          "evidence": "[探针] 进程采样"
+        },
+        {
+          "item": "竖屏402x776/登录/减少动态 无写类 RPC、无脚本错误与存档污染",
+          "ok": true,
+          "detail": "{\"errs\":[],\"blocked\":[],\"rpc\":[\"resolve_session\"]}",
+          "evidence": "模拟SDK+拦截+合成存档"
+        },
+        {
+          "item": "横屏776x402/未登录/正常动态 夜港初始事件与布局正确、活动范围全赛道净空 ≥ 50 m",
+          "ok": true,
+          "detail": "{\"course\":\"port\",\"event\":{\"kind\":\"train\",\"distance\":1320,\"L\":2028,\"center\":[301.8,37.3,-238.9],\"clearance\":58,\"meshCount\":1080,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[3.76,0.28,-15.55]},\"box\":null,\"front\":0,\"inView\":0,\"view\":0,\"reduced\":false,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":55.8,\"layout\":{\"found\":true,\"text\":\"开始比赛\",\"visible\":true,\"rect\":{\"x\":38.8,\"y\":330.7,\"w\":170.6,\"h\":46},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false}}",
+          "evidence": "真实首页+探针"
+        },
+        {
+          "item": "横屏776x402/未登录/正常动态 夜港真实连续驾驶穿过列车窗口且渐显渐隐平顺",
+          "ok": true,
+          "detail": "{\"samples\":[{\"name\":\"port-fadein\",\"d\":1150.9,\"opacity\":0.5972,\"view\":0,\"inView\":1080,\"box\":{\"x0\":345.6,\"y0\":80.6,\"x1\":412.6,\"y1\":89.8},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-mid\",\"d\":1251.2,\"opacity\":1,\"view\":0,\"inView\":1080,\"box\":{\"x0\":391.6,\"y0\":50.3,\"x1\":518.2,\"y1\":69.6},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-full\",\"d\":1321.3,\"opacity\":1,\"view\":0,\"inView\":0,\"box\":{\"x0\":1016,\"y0\":-2224.1,\"x1\":9131.4,\"y1\":-8.2},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-fadeout\",\"d\":1350,\"opacity\":0.1983,\"view\":0,\"inView\":0,\"box\":{\"x0\":2653.6,\"y0\":-4471.7,\"x1\":10719.7,\"y1\":-847.8},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}}],\"reached\":4}",
+          "evidence": "真实键盘连续驾驶+多帧截图"
+        },
+        {
+          "item": "横屏776x402/未登录/正常动态 夜港列车可辨、不侵入行车走廊与 HUD、无叠亮",
+          "ok": false,
+          "detail": "[{\"opacity\":0.5972,\"boxDiff\":0,\"boxPixels\":759,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":2709,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":0.1983,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+          "evidence": "同帧事件有/无 A/B 像素差"
+        },
+        {
+          "item": "横屏776x402/未登录/正常动态 夜港车头视角切换与列车可见",
+          "ok": true,
+          "detail": "{\"viewNow\":1,\"sample\":{\"d\":1390.3,\"view\":1,\"inView\":0}}",
+          "evidence": "真实 #view 按钮+驾驶"
+        },
+        {
+          "item": "横屏776x402/未登录/正常动态 暂停冻结进程、恢复与重开正常",
+          "ok": true,
+          "detail": "{\"paused\":\"paused\",\"dPause\":1390.26,\"pausedAfter\":1390.26,\"resumed\":\"race\",\"restartD\":0}",
+          "evidence": "真实暂停/继续/重新比赛"
+        },
+        {
+          "item": "横屏776x402/未登录/正常动态 切图至海湾释放夜港事件网格并创建鲸群、活动范围全赛道净空 ≥ 50 m",
+          "ok": true,
+          "detail": "{\"course\":\"bay\",\"event\":{\"kind\":\"whales\",\"distance\":260,\"L\":1998,\"center\":[21.1,22.1,285.6],\"clearance\":58,\"meshCount\":738,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[8.49,-0.61,-13.55]},\"box\":{\"x0\":289.2,\"y0\":124.2,\"x1\":320.7,\"y1\":133.5},\"front\":738,\"inView\":738,\"view\":1,\"reduced\":false,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":55.35,\"glBefore\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":60,\"deleted\":14},\"glAfter\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":22}}",
+          "evidence": "真实 #next 切图"
+        },
+        {
+          "item": "横屏776x402/未登录/正常动态 海湾真实连续驾驶穿过鲸群窗口且渐显渐隐平顺",
+          "ok": true,
+          "detail": "[{\"name\":\"bay-fadein\",\"d\":81.1,\"opacity\":0.3171,\"inView\":738,\"box\":{\"x0\":414.6,\"y0\":165.4,\"x1\":454.4,\"y1\":176.1}},{\"name\":\"bay-full\",\"d\":192.1,\"opacity\":1,\"inView\":738,\"box\":{\"x0\":540.3,\"y0\":168.5,\"x1\":635.5,\"y1\":189}},{\"name\":\"bay-fadeout\",\"d\":282.8,\"opacity\":0.4878,\"inView\":0,\"box\":null}]",
+          "evidence": "真实键盘连续驾驶+多帧截图"
+        },
+        {
+          "item": "横屏776x402/未登录/正常动态 海湾鲸群可辨、不侵入行车走廊与 HUD、无叠亮",
+          "ok": false,
+          "detail": "[{\"opacity\":0.3171,\"boxDiff\":122,\"boxPixels\":546,\"roadDiff\":81,\"carDiff\":0,\"maxDelta\":32,\"blowout\":38,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":422,\"boxPixels\":2134,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":153,\"blowout\":11,\"hudSame\":true},{\"opacity\":0.4878,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+          "evidence": "同帧事件有/无 A/B 像素差"
+        },
+        {
+          "item": "横屏776x402/未登录/正常动态 正常动态下事件随里程平移且进度复现",
+          "ok": true,
+          "detail": "[{\"delta\":200,\"visible\":false,\"opacity\":0,\"offset\":8.49},{\"delta\":190,\"visible\":false,\"opacity\":0,\"offset\":8.49},{\"delta\":180,\"visible\":true,\"opacity\":0.286,\"offset\":7.73},{\"delta\":170,\"visible\":true,\"opacity\":0.571,\"offset\":6.98},{\"delta\":155,\"visible\":true,\"opacity\":1,\"offset\":5.85},{\"delta\":140,\"visible\":true,\"opacity\":1,\"offset\":4.72},{\"delta\":110,\"visible\":true,\"opacity\":1,\"offset\":2.45},{\"delta\":70,\"visible\":true,\"opacity\":1,\"offset\":-0.57},{\"delta\":30,\"visible\":true,\"opacity\":1,\"offset\":-3.58},{\"delta\":0,\"visible\":true,\"opacity\":1,\"offset\":-5.85},{\"delta\":-10,\"visible\":true,\"opacity\":1,\"offset\":-6.6},{\"delta\":-20,\"visible\":true,\"opacity\":0.6,\"offset\":-7.36},{\"delta\":-30,\"visible\":true,\"opacity\":0.2,\"offset\":-8.11},{\"delta\":-40,\"visible\":false,\"opacity\":0,\"offset\":-8.49}]",
+          "evidence": "[探针] 进程采样"
+        },
+        {
+          "item": "横屏776x402/未登录/正常动态 无写类 RPC、无脚本错误与存档污染",
+          "ok": true,
+          "detail": "{\"errs\":[],\"blocked\":[],\"rpc\":[]}",
+          "evidence": "模拟SDK+拦截+合成存档"
+        },
+        {
+          "item": "横屏776x402/未登录/减少动态 夜港初始事件与布局正确、活动范围全赛道净空 ≥ 50 m",
+          "ok": true,
+          "detail": "{\"course\":\"port\",\"event\":{\"kind\":\"train\",\"distance\":1320,\"L\":2028,\"center\":[301.8,37.3,-238.9],\"clearance\":58,\"meshCount\":1080,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[0,0,0]},\"box\":null,\"front\":0,\"inView\":0,\"view\":0,\"reduced\":true,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":55.8,\"layout\":{\"found\":true,\"text\":\"开始比赛\",\"visible\":true,\"rect\":{\"x\":38.8,\"y\":330.7,\"w\":170.6,\"h\":46},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false}}",
+          "evidence": "真实首页+探针"
+        },
+        {
+          "item": "横屏776x402/未登录/减少动态 夜港真实连续驾驶穿过列车窗口且渐显渐隐平顺",
+          "ok": true,
+          "detail": "{\"samples\":[{\"name\":\"port-fadein\",\"d\":1150.9,\"opacity\":0.5972,\"view\":0,\"inView\":1080,\"box\":{\"x0\":324.2,\"y0\":73.8,\"x1\":390.2,\"y1\":83.1},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-mid\",\"d\":1251.2,\"opacity\":1,\"view\":0,\"inView\":1080,\"box\":{\"x0\":394.7,\"y0\":47.4,\"x1\":524.8,\"y1\":67.1},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-full\",\"d\":1321.3,\"opacity\":1,\"view\":0,\"inView\":0,\"box\":{\"x0\":1367.8,\"y0\":-1905.3,\"x1\":7945.5,\"y1\":-97.2},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-fadeout\",\"d\":1350,\"opacity\":0.1983,\"view\":0,\"inView\":0,\"box\":null,\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}}],\"reached\":4}",
+          "evidence": "真实键盘连续驾驶+多帧截图"
+        },
+        {
+          "item": "横屏776x402/未登录/减少动态 夜港列车可辨、不侵入行车走廊与 HUD、无叠亮",
+          "ok": false,
+          "detail": "[{\"opacity\":0.5972,\"boxDiff\":0,\"boxPixels\":816,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":2904,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":0.1983,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+          "evidence": "同帧事件有/无 A/B 像素差"
+        },
+        {
+          "item": "横屏776x402/未登录/减少动态 夜港车头视角切换与列车可见",
+          "ok": true,
+          "detail": "{\"viewNow\":1,\"sample\":{\"d\":1390.3,\"view\":1,\"inView\":0}}",
+          "evidence": "真实 #view 按钮+驾驶"
+        },
+        {
+          "item": "横屏776x402/未登录/减少动态 暂停冻结进程、恢复与重开正常",
+          "ok": true,
+          "detail": "{\"paused\":\"paused\",\"dPause\":1390.26,\"pausedAfter\":1390.26,\"resumed\":\"race\",\"restartD\":0}",
+          "evidence": "真实暂停/继续/重新比赛"
+        },
+        {
+          "item": "横屏776x402/未登录/减少动态 切图至海湾释放夜港事件网格并创建鲸群、活动范围全赛道净空 ≥ 50 m",
+          "ok": true,
+          "detail": "{\"course\":\"bay\",\"event\":{\"kind\":\"whales\",\"distance\":260,\"L\":1998,\"center\":[21.1,22.1,285.6],\"clearance\":58,\"meshCount\":738,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[0,0,0]},\"box\":{\"x0\":273.5,\"y0\":124.2,\"x1\":303.6,\"y1\":133.2},\"front\":738,\"inView\":738,\"view\":1,\"reduced\":true,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":54.25,\"glBefore\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":60,\"deleted\":14},\"glAfter\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":22}}",
+          "evidence": "真实 #next 切图"
+        },
+        {
+          "item": "横屏776x402/未登录/减少动态 海湾真实连续驾驶穿过鲸群窗口且渐显渐隐平顺",
+          "ok": true,
+          "detail": "[{\"name\":\"bay-fadein\",\"d\":81.1,\"opacity\":0.3171,\"inView\":738,\"box\":{\"x0\":398,\"y0\":164.7,\"x1\":434.7,\"y1\":174.8}},{\"name\":\"bay-full\",\"d\":192.1,\"opacity\":1,\"inView\":738,\"box\":{\"x0\":562.5,\"y0\":163.9,\"x1\":671,\"y1\":187}},{\"name\":\"bay-fadeout\",\"d\":282.8,\"opacity\":0.4878,\"inView\":0,\"box\":null}]",
+          "evidence": "真实键盘连续驾驶+多帧截图"
+        },
+        {
+          "item": "横屏776x402/未登录/减少动态 海湾鲸群可辨、不侵入行车走廊与 HUD、无叠亮",
+          "ok": false,
+          "detail": "[{\"opacity\":0.3171,\"boxDiff\":83,\"boxPixels\":456,\"roadDiff\":83,\"carDiff\":0,\"maxDelta\":23,\"blowout\":10,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":599,\"boxPixels\":2750,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":133,\"blowout\":10,\"hudSame\":true},{\"opacity\":0.4878,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+          "evidence": "同帧事件有/无 A/B 像素差"
+        },
+        {
+          "item": "横屏776x402/未登录/减少动态 减少动态效果下事件静止且渐变仍随进程变化",
+          "ok": true,
+          "detail": "[{\"delta\":200,\"visible\":false,\"opacity\":0,\"offset\":0},{\"delta\":190,\"visible\":false,\"opacity\":0,\"offset\":0},{\"delta\":180,\"visible\":true,\"opacity\":0.286,\"offset\":0},{\"delta\":170,\"visible\":true,\"opacity\":0.571,\"offset\":0},{\"delta\":155,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":140,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":110,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":70,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":30,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":0,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":-10,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":-20,\"visible\":true,\"opacity\":0.6,\"offset\":0},{\"delta\":-30,\"visible\":true,\"opacity\":0.2,\"offset\":0},{\"delta\":-40,\"visible\":false,\"opacity\":0,\"offset\":0}]",
+          "evidence": "[探针] 进程采样"
+        },
+        {
+          "item": "横屏776x402/未登录/减少动态 无写类 RPC、无脚本错误与存档污染",
+          "ok": true,
+          "detail": "{\"errs\":[],\"blocked\":[],\"rpc\":[]}",
+          "evidence": "模拟SDK+拦截+合成存档"
+        },
+        {
+          "item": "横屏776x402/登录/正常动态 夜港初始事件与布局正确、活动范围全赛道净空 ≥ 50 m",
+          "ok": true,
+          "detail": "{\"course\":\"port\",\"event\":{\"kind\":\"train\",\"distance\":1320,\"L\":2028,\"center\":[301.8,37.3,-238.9],\"clearance\":58,\"meshCount\":1080,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[3.76,0.28,-15.55]},\"box\":null,\"front\":0,\"inView\":0,\"view\":0,\"reduced\":false,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":55.8,\"layout\":{\"found\":true,\"text\":\"开始比赛\",\"visible\":true,\"rect\":{\"x\":38.8,\"y\":330.7,\"w\":170.6,\"h\":46},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false}}",
+          "evidence": "真实首页+探针"
+        },
+        {
+          "item": "横屏776x402/登录/正常动态 夜港真实连续驾驶穿过列车窗口且渐显渐隐平顺",
+          "ok": true,
+          "detail": "{\"samples\":[{\"name\":\"port-fadein\",\"d\":1150.9,\"opacity\":0.5972,\"view\":0,\"inView\":1080,\"box\":{\"x0\":345.6,\"y0\":80.6,\"x1\":412.6,\"y1\":89.8},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-mid\",\"d\":1251.2,\"opacity\":1,\"view\":0,\"inView\":1080,\"box\":{\"x0\":391.6,\"y0\":50.3,\"x1\":518.2,\"y1\":69.6},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-full\",\"d\":1321.3,\"opacity\":1,\"view\":0,\"inView\":0,\"box\":{\"x0\":1016,\"y0\":-2224.1,\"x1\":9131.4,\"y1\":-8.2},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-fadeout\",\"d\":1350,\"opacity\":0.1983,\"view\":0,\"inView\":0,\"box\":{\"x0\":2653.6,\"y0\":-4471.7,\"x1\":10719.7,\"y1\":-847.8},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}}],\"reached\":4}",
+          "evidence": "真实键盘连续驾驶+多帧截图"
+        },
+        {
+          "item": "横屏776x402/登录/正常动态 夜港列车可辨、不侵入行车走廊与 HUD、无叠亮",
+          "ok": false,
+          "detail": "[{\"opacity\":0.5972,\"boxDiff\":0,\"boxPixels\":759,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":2709,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":0.1983,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+          "evidence": "同帧事件有/无 A/B 像素差"
+        },
+        {
+          "item": "横屏776x402/登录/正常动态 夜港车头视角切换与列车可见",
+          "ok": true,
+          "detail": "{\"viewNow\":1,\"sample\":{\"d\":1390.3,\"view\":1,\"inView\":0}}",
+          "evidence": "真实 #view 按钮+驾驶"
+        },
+        {
+          "item": "横屏776x402/登录/正常动态 暂停冻结进程、恢复与重开正常",
+          "ok": true,
+          "detail": "{\"paused\":\"paused\",\"dPause\":1390.26,\"pausedAfter\":1390.26,\"resumed\":\"race\",\"restartD\":0}",
+          "evidence": "真实暂停/继续/重新比赛"
+        },
+        {
+          "item": "横屏776x402/登录/正常动态 切图至海湾释放夜港事件网格并创建鲸群、活动范围全赛道净空 ≥ 50 m",
+          "ok": true,
+          "detail": "{\"course\":\"bay\",\"event\":{\"kind\":\"whales\",\"distance\":260,\"L\":1998,\"center\":[21.1,22.1,285.6],\"clearance\":58,\"meshCount\":738,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[8.49,-0.61,-13.55]},\"box\":{\"x0\":289.2,\"y0\":124.2,\"x1\":320.7,\"y1\":133.5},\"front\":738,\"inView\":738,\"view\":1,\"reduced\":false,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":55.35,\"glBefore\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":60,\"deleted\":14},\"glAfter\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":22}}",
+          "evidence": "真实 #next 切图"
+        },
+        {
+          "item": "横屏776x402/登录/正常动态 海湾真实连续驾驶穿过鲸群窗口且渐显渐隐平顺",
+          "ok": true,
+          "detail": "[{\"name\":\"bay-fadein\",\"d\":81.1,\"opacity\":0.3171,\"inView\":738,\"box\":{\"x0\":414.6,\"y0\":165.4,\"x1\":454.4,\"y1\":176.1}},{\"name\":\"bay-full\",\"d\":192.1,\"opacity\":1,\"inView\":738,\"box\":{\"x0\":540.3,\"y0\":168.5,\"x1\":635.5,\"y1\":189}},{\"name\":\"bay-fadeout\",\"d\":282.8,\"opacity\":0.4878,\"inView\":0,\"box\":null}]",
+          "evidence": "真实键盘连续驾驶+多帧截图"
+        },
+        {
+          "item": "横屏776x402/登录/正常动态 海湾鲸群可辨、不侵入行车走廊与 HUD、无叠亮",
+          "ok": false,
+          "detail": "[{\"opacity\":0.3171,\"boxDiff\":122,\"boxPixels\":546,\"roadDiff\":81,\"carDiff\":0,\"maxDelta\":32,\"blowout\":38,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":422,\"boxPixels\":2134,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":153,\"blowout\":11,\"hudSame\":true},{\"opacity\":0.4878,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+          "evidence": "同帧事件有/无 A/B 像素差"
+        },
+        {
+          "item": "横屏776x402/登录/正常动态 正常动态下事件随里程平移且进度复现",
+          "ok": true,
+          "detail": "[{\"delta\":200,\"visible\":false,\"opacity\":0,\"offset\":8.49},{\"delta\":190,\"visible\":false,\"opacity\":0,\"offset\":8.49},{\"delta\":180,\"visible\":true,\"opacity\":0.286,\"offset\":7.73},{\"delta\":170,\"visible\":true,\"opacity\":0.571,\"offset\":6.98},{\"delta\":155,\"visible\":true,\"opacity\":1,\"offset\":5.85},{\"delta\":140,\"visible\":true,\"opacity\":1,\"offset\":4.72},{\"delta\":110,\"visible\":true,\"opacity\":1,\"offset\":2.45},{\"delta\":70,\"visible\":true,\"opacity\":1,\"offset\":-0.57},{\"delta\":30,\"visible\":true,\"opacity\":1,\"offset\":-3.58},{\"delta\":0,\"visible\":true,\"opacity\":1,\"offset\":-5.85},{\"delta\":-10,\"visible\":true,\"opacity\":1,\"offset\":-6.6},{\"delta\":-20,\"visible\":true,\"opacity\":0.6,\"offset\":-7.36},{\"delta\":-30,\"visible\":true,\"opacity\":0.2,\"offset\":-8.11},{\"delta\":-40,\"visible\":false,\"opacity\":0,\"offset\":-8.49}]",
+          "evidence": "[探针] 进程采样"
+        },
+        {
+          "item": "横屏776x402/登录/正常动态 无写类 RPC、无脚本错误与存档污染",
+          "ok": true,
+          "detail": "{\"errs\":[],\"blocked\":[],\"rpc\":[\"resolve_session\"]}",
+          "evidence": "模拟SDK+拦截+合成存档"
+        },
+        {
+          "item": "横屏776x402/登录/减少动态 夜港初始事件与布局正确、活动范围全赛道净空 ≥ 50 m",
+          "ok": true,
+          "detail": "{\"course\":\"port\",\"event\":{\"kind\":\"train\",\"distance\":1320,\"L\":2028,\"center\":[301.8,37.3,-238.9],\"clearance\":58,\"meshCount\":1080,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[0,0,0]},\"box\":null,\"front\":0,\"inView\":0,\"view\":0,\"reduced\":true,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":55.8,\"layout\":{\"found\":true,\"text\":\"开始比赛\",\"visible\":true,\"rect\":{\"x\":38.8,\"y\":330.7,\"w\":170.6,\"h\":46},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false}}",
+          "evidence": "真实首页+探针"
+        },
+        {
+          "item": "横屏776x402/登录/减少动态 夜港真实连续驾驶穿过列车窗口且渐显渐隐平顺",
+          "ok": true,
+          "detail": "{\"samples\":[{\"name\":\"port-fadein\",\"d\":1150.9,\"opacity\":0.5972,\"view\":0,\"inView\":1080,\"box\":{\"x0\":324.2,\"y0\":73.8,\"x1\":390.2,\"y1\":83.1},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-mid\",\"d\":1251.2,\"opacity\":1,\"view\":0,\"inView\":1080,\"box\":{\"x0\":394.7,\"y0\":47.4,\"x1\":524.8,\"y1\":67.1},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-full\",\"d\":1321.3,\"opacity\":1,\"view\":0,\"inView\":0,\"box\":{\"x0\":1367.8,\"y0\":-1905.3,\"x1\":7945.5,\"y1\":-97.2},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-fadeout\",\"d\":1350,\"opacity\":0.1983,\"view\":0,\"inView\":0,\"box\":null,\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}}],\"reached\":4}",
+          "evidence": "真实键盘连续驾驶+多帧截图"
+        },
+        {
+          "item": "横屏776x402/登录/减少动态 夜港列车可辨、不侵入行车走廊与 HUD、无叠亮",
+          "ok": false,
+          "detail": "[{\"opacity\":0.5972,\"boxDiff\":0,\"boxPixels\":816,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":2904,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":0.1983,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+          "evidence": "同帧事件有/无 A/B 像素差"
+        },
+        {
+          "item": "横屏776x402/登录/减少动态 夜港车头视角切换与列车可见",
+          "ok": true,
+          "detail": "{\"viewNow\":1,\"sample\":{\"d\":1390.3,\"view\":1,\"inView\":0}}",
+          "evidence": "真实 #view 按钮+驾驶"
+        },
+        {
+          "item": "横屏776x402/登录/减少动态 暂停冻结进程、恢复与重开正常",
+          "ok": true,
+          "detail": "{\"paused\":\"paused\",\"dPause\":1390.26,\"pausedAfter\":1390.26,\"resumed\":\"race\",\"restartD\":0}",
+          "evidence": "真实暂停/继续/重新比赛"
+        },
+        {
+          "item": "横屏776x402/登录/减少动态 切图至海湾释放夜港事件网格并创建鲸群、活动范围全赛道净空 ≥ 50 m",
+          "ok": true,
+          "detail": "{\"course\":\"bay\",\"event\":{\"kind\":\"whales\",\"distance\":260,\"L\":1998,\"center\":[21.1,22.1,285.6],\"clearance\":58,\"meshCount\":738,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[0,0,0]},\"box\":{\"x0\":273.5,\"y0\":124.2,\"x1\":303.6,\"y1\":133.2},\"front\":738,\"inView\":738,\"view\":1,\"reduced\":true,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":54.25,\"glBefore\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":60,\"deleted\":14},\"glAfter\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":22}}",
+          "evidence": "真实 #next 切图"
+        },
+        {
+          "item": "横屏776x402/登录/减少动态 海湾真实连续驾驶穿过鲸群窗口且渐显渐隐平顺",
+          "ok": true,
+          "detail": "[{\"name\":\"bay-fadein\",\"d\":81.1,\"opacity\":0.3171,\"inView\":738,\"box\":{\"x0\":398,\"y0\":164.7,\"x1\":434.7,\"y1\":174.8}},{\"name\":\"bay-full\",\"d\":192.1,\"opacity\":1,\"inView\":738,\"box\":{\"x0\":562.5,\"y0\":163.9,\"x1\":671,\"y1\":187}},{\"name\":\"bay-fadeout\",\"d\":282.8,\"opacity\":0.4878,\"inView\":0,\"box\":null}]",
+          "evidence": "真实键盘连续驾驶+多帧截图"
+        },
+        {
+          "item": "横屏776x402/登录/减少动态 海湾鲸群可辨、不侵入行车走廊与 HUD、无叠亮",
+          "ok": false,
+          "detail": "[{\"opacity\":0.3171,\"boxDiff\":83,\"boxPixels\":456,\"roadDiff\":83,\"carDiff\":0,\"maxDelta\":23,\"blowout\":10,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":599,\"boxPixels\":2750,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":133,\"blowout\":10,\"hudSame\":true},{\"opacity\":0.4878,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+          "evidence": "同帧事件有/无 A/B 像素差"
+        },
+        {
+          "item": "横屏776x402/登录/减少动态 减少动态效果下事件静止且渐变仍随进程变化",
+          "ok": true,
+          "detail": "[{\"delta\":200,\"visible\":false,\"opacity\":0,\"offset\":0},{\"delta\":190,\"visible\":false,\"opacity\":0,\"offset\":0},{\"delta\":180,\"visible\":true,\"opacity\":0.286,\"offset\":0},{\"delta\":170,\"visible\":true,\"opacity\":0.571,\"offset\":0},{\"delta\":155,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":140,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":110,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":70,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":30,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":0,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":-10,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":-20,\"visible\":true,\"opacity\":0.6,\"offset\":0},{\"delta\":-30,\"visible\":true,\"opacity\":0.2,\"offset\":0},{\"delta\":-40,\"visible\":false,\"opacity\":0,\"offset\":0}]",
+          "evidence": "[探针] 进程采样"
+        },
+        {
+          "item": "横屏776x402/登录/减少动态 无写类 RPC、无脚本错误与存档污染",
+          "ok": true,
+          "detail": "{\"errs\":[],\"blocked\":[],\"rpc\":[\"resolve_session\"]}",
+          "evidence": "模拟SDK+拦截+合成存档"
+        },
+        {
+          "item": "PC1280x800/未登录/正常动态 夜港初始事件与布局正确、活动范围全赛道净空 ≥ 50 m",
+          "ok": true,
+          "detail": "{\"course\":\"port\",\"event\":{\"kind\":\"train\",\"distance\":1320,\"L\":2028,\"center\":[301.8,37.3,-238.9],\"clearance\":58,\"meshCount\":1080,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[3.76,0.28,-15.55]},\"box\":null,\"front\":0,\"inView\":0,\"view\":0,\"reduced\":false,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":55.8,\"layout\":{\"found\":true,\"text\":\"开始比赛\",\"visible\":true,\"rect\":{\"x\":64,\"y\":571.1,\"w\":195.6,\"h\":62},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false}}",
+          "evidence": "真实首页+探针"
+        },
+        {
+          "item": "PC1280x800/未登录/正常动态 夜港真实连续驾驶穿过列车窗口且渐显渐隐平顺",
+          "ok": true,
+          "detail": "{\"samples\":[{\"name\":\"port-fadein\",\"d\":1150.9,\"opacity\":0.5972,\"view\":0,\"inView\":1080,\"box\":{\"x0\":555.6,\"y0\":196.7,\"x1\":687.3,\"y1\":214.6},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-mid\",\"d\":1251.2,\"opacity\":1,\"view\":0,\"inView\":1080,\"box\":{\"x0\":651.9,\"y0\":138.9,\"x1\":900.2,\"y1\":176.3},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-full\",\"d\":1321.3,\"opacity\":1,\"view\":0,\"inView\":0,\"box\":{\"x0\":1851.6,\"y0\":-4447.8,\"x1\":18341.3,\"y1\":27.3},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-fadeout\",\"d\":1350,\"opacity\":0.1983,\"view\":0,\"inView\":0,\"box\":{\"x0\":4494.9,\"y0\":-5334.3,\"x1\":12794,\"y1\":-1361.2},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}}],\"reached\":4}",
+          "evidence": "真实键盘连续驾驶+多帧截图"
+        },
+        {
+          "item": "PC1280x800/未登录/正常动态 夜港列车可辨、不侵入行车走廊与 HUD、无叠亮",
+          "ok": false,
+          "detail": "[{\"opacity\":0.5972,\"boxDiff\":0,\"boxPixels\":2680,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":10040,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":0.1983,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+          "evidence": "同帧事件有/无 A/B 像素差"
+        },
+        {
+          "item": "PC1280x800/未登录/正常动态 夜港车头视角切换与列车可见",
+          "ok": true,
+          "detail": "{\"viewNow\":1,\"sample\":{\"d\":1390.3,\"view\":1,\"inView\":0}}",
+          "evidence": "真实 #view 按钮+驾驶"
+        },
+        {
+          "item": "PC1280x800/未登录/正常动态 暂停冻结进程、恢复与重开正常",
+          "ok": true,
+          "detail": "{\"paused\":\"paused\",\"dPause\":1390.26,\"pausedAfter\":1390.26,\"resumed\":\"race\",\"restartD\":0}",
+          "evidence": "真实暂停/继续/重新比赛"
+        },
+        {
+          "item": "PC1280x800/未登录/正常动态 切图至海湾释放夜港事件网格并创建鲸群、活动范围全赛道净空 ≥ 50 m",
+          "ok": true,
+          "detail": "{\"course\":\"bay\",\"event\":{\"kind\":\"whales\",\"distance\":260,\"L\":1998,\"center\":[21.1,22.1,285.6],\"clearance\":58,\"meshCount\":738,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[8.49,-0.61,-13.55]},\"box\":{\"x0\":443.3,\"y0\":247.2,\"x1\":506,\"y1\":265.7},\"front\":738,\"inView\":738,\"view\":1,\"reduced\":false,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":55.35,\"glBefore\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":60,\"deleted\":14},\"glAfter\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":22}}",
+          "evidence": "真实 #next 切图"
+        },
+        {
+          "item": "PC1280x800/未登录/正常动态 海湾真实连续驾驶穿过鲸群窗口且渐显渐隐平顺",
+          "ok": true,
+          "detail": "[{\"name\":\"bay-fadein\",\"d\":81.1,\"opacity\":0.3171,\"inView\":738,\"box\":{\"x0\":692.9,\"y0\":329.1,\"x1\":772.1,\"y1\":350.4}},{\"name\":\"bay-full\",\"d\":192.1,\"opacity\":1,\"inView\":738,\"box\":{\"x0\":943.1,\"y0\":335.4,\"x1\":1132.5,\"y1\":376.1}},{\"name\":\"bay-fadeout\",\"d\":282.8,\"opacity\":0.4878,\"inView\":0,\"box\":null}]",
+          "evidence": "真实键盘连续驾驶+多帧截图"
+        },
+        {
+          "item": "PC1280x800/未登录/正常动态 海湾鲸群可辨、不侵入行车走廊与 HUD、无叠亮",
+          "ok": false,
+          "detail": "[{\"opacity\":0.3171,\"boxDiff\":689,\"boxPixels\":1886,\"roadDiff\":477,\"carDiff\":0,\"maxDelta\":36,\"blowout\":254,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":1344,\"boxPixels\":8213,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":148,\"blowout\":77,\"hudSame\":true},{\"opacity\":0.4878,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+          "evidence": "同帧事件有/无 A/B 像素差"
+        },
+        {
+          "item": "PC1280x800/未登录/正常动态 正常动态下事件随里程平移且进度复现",
+          "ok": true,
+          "detail": "[{\"delta\":200,\"visible\":false,\"opacity\":0,\"offset\":8.49},{\"delta\":190,\"visible\":false,\"opacity\":0,\"offset\":8.49},{\"delta\":180,\"visible\":true,\"opacity\":0.286,\"offset\":7.73},{\"delta\":170,\"visible\":true,\"opacity\":0.571,\"offset\":6.98},{\"delta\":155,\"visible\":true,\"opacity\":1,\"offset\":5.85},{\"delta\":140,\"visible\":true,\"opacity\":1,\"offset\":4.72},{\"delta\":110,\"visible\":true,\"opacity\":1,\"offset\":2.45},{\"delta\":70,\"visible\":true,\"opacity\":1,\"offset\":-0.57},{\"delta\":30,\"visible\":true,\"opacity\":1,\"offset\":-3.58},{\"delta\":0,\"visible\":true,\"opacity\":1,\"offset\":-5.85},{\"delta\":-10,\"visible\":true,\"opacity\":1,\"offset\":-6.6},{\"delta\":-20,\"visible\":true,\"opacity\":0.6,\"offset\":-7.36},{\"delta\":-30,\"visible\":true,\"opacity\":0.2,\"offset\":-8.11},{\"delta\":-40,\"visible\":false,\"opacity\":0,\"offset\":-8.49}]",
+          "evidence": "[探针] 进程采样"
+        },
+        {
+          "item": "PC1280x800/未登录/正常动态 无写类 RPC、无脚本错误与存档污染",
+          "ok": true,
+          "detail": "{\"errs\":[],\"blocked\":[],\"rpc\":[]}",
+          "evidence": "模拟SDK+拦截+合成存档"
+        },
+        {
+          "item": "PC1280x800/未登录/减少动态 夜港初始事件与布局正确、活动范围全赛道净空 ≥ 50 m",
+          "ok": true,
+          "detail": "{\"course\":\"port\",\"event\":{\"kind\":\"train\",\"distance\":1320,\"L\":2028,\"center\":[301.8,37.3,-238.9],\"clearance\":58,\"meshCount\":1080,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[0,0,0]},\"box\":null,\"front\":0,\"inView\":0,\"view\":0,\"reduced\":true,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":55.8,\"layout\":{\"found\":true,\"text\":\"开始比赛\",\"visible\":true,\"rect\":{\"x\":64,\"y\":571.1,\"w\":195.6,\"h\":62},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false}}",
+          "evidence": "真实首页+探针"
+        },
+        {
+          "item": "PC1280x800/未登录/减少动态 夜港真实连续驾驶穿过列车窗口且渐显渐隐平顺",
+          "ok": true,
+          "detail": "{\"samples\":[{\"name\":\"port-fadein\",\"d\":1150.9,\"opacity\":0.5972,\"view\":0,\"inView\":1080,\"box\":{\"x0\":513.6,\"y0\":184.5,\"x1\":643.2,\"y1\":202.5},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-mid\",\"d\":1251.2,\"opacity\":1,\"view\":0,\"inView\":1080,\"box\":{\"x0\":658,\"y0\":133.6,\"x1\":913.2,\"y1\":171.7},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-full\",\"d\":1321.3,\"opacity\":1,\"view\":0,\"inView\":0,\"box\":{\"x0\":2509.1,\"y0\":-5699.4,\"x1\":22991,\"y1\":-136.9},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-fadeout\",\"d\":1350,\"opacity\":0.1983,\"view\":0,\"inView\":0,\"box\":null,\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}}],\"reached\":4}",
+          "evidence": "真实键盘连续驾驶+多帧截图"
+        },
+        {
+          "item": "PC1280x800/未登录/减少动态 夜港列车可辨、不侵入行车走廊与 HUD、无叠亮",
+          "ok": false,
+          "detail": "[{\"opacity\":0.5972,\"boxDiff\":0,\"boxPixels\":2640,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":10280,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":0.1983,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+          "evidence": "同帧事件有/无 A/B 像素差"
+        },
+        {
+          "item": "PC1280x800/未登录/减少动态 夜港车头视角切换与列车可见",
+          "ok": true,
+          "detail": "{\"viewNow\":1,\"sample\":{\"d\":1390.3,\"view\":1,\"inView\":0}}",
+          "evidence": "真实 #view 按钮+驾驶"
+        },
+        {
+          "item": "PC1280x800/未登录/减少动态 暂停冻结进程、恢复与重开正常",
+          "ok": true,
+          "detail": "{\"paused\":\"paused\",\"dPause\":1390.26,\"pausedAfter\":1390.26,\"resumed\":\"race\",\"restartD\":0}",
+          "evidence": "真实暂停/继续/重新比赛"
+        },
+        {
+          "item": "PC1280x800/未登录/减少动态 切图至海湾释放夜港事件网格并创建鲸群、活动范围全赛道净空 ≥ 50 m",
+          "ok": true,
+          "detail": "{\"course\":\"bay\",\"event\":{\"kind\":\"whales\",\"distance\":260,\"L\":1998,\"center\":[21.1,22.1,285.6],\"clearance\":58,\"meshCount\":738,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[0,0,0]},\"box\":{\"x0\":412.2,\"y0\":247.2,\"x1\":472.1,\"y1\":265},\"front\":738,\"inView\":738,\"view\":1,\"reduced\":true,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":54.25,\"glBefore\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":60,\"deleted\":14},\"glAfter\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":22}}",
+          "evidence": "真实 #next 切图"
+        },
+        {
+          "item": "PC1280x800/未登录/减少动态 海湾真实连续驾驶穿过鲸群窗口且渐显渐隐平顺",
+          "ok": true,
+          "detail": "[{\"name\":\"bay-fadein\",\"d\":81.1,\"opacity\":0.3171,\"inView\":738,\"box\":{\"x0\":659.9,\"y0\":327.7,\"x1\":733,\"y1\":347.9}},{\"name\":\"bay-full\",\"d\":192.1,\"opacity\":1,\"inView\":738,\"box\":{\"x0\":987.2,\"y0\":326.2,\"x1\":1203.3,\"y1\":372.2}},{\"name\":\"bay-fadeout\",\"d\":282.8,\"opacity\":0.4878,\"inView\":0,\"box\":null}]",
+          "evidence": "真实键盘连续驾驶+多帧截图"
+        },
+        {
+          "item": "PC1280x800/未登录/减少动态 海湾鲸群可辨、不侵入行车走廊与 HUD、无叠亮",
+          "ok": false,
+          "detail": "[{\"opacity\":0.3171,\"boxDiff\":483,\"boxPixels\":1650,\"roadDiff\":523,\"carDiff\":0,\"maxDelta\":29,\"blowout\":185,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":2300,\"boxPixels\":10464,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":152,\"blowout\":101,\"hudSame\":true},{\"opacity\":0.4878,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+          "evidence": "同帧事件有/无 A/B 像素差"
+        },
+        {
+          "item": "PC1280x800/未登录/减少动态 减少动态效果下事件静止且渐变仍随进程变化",
+          "ok": true,
+          "detail": "[{\"delta\":200,\"visible\":false,\"opacity\":0,\"offset\":0},{\"delta\":190,\"visible\":false,\"opacity\":0,\"offset\":0},{\"delta\":180,\"visible\":true,\"opacity\":0.286,\"offset\":0},{\"delta\":170,\"visible\":true,\"opacity\":0.571,\"offset\":0},{\"delta\":155,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":140,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":110,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":70,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":30,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":0,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":-10,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":-20,\"visible\":true,\"opacity\":0.6,\"offset\":0},{\"delta\":-30,\"visible\":true,\"opacity\":0.2,\"offset\":0},{\"delta\":-40,\"visible\":false,\"opacity\":0,\"offset\":0}]",
+          "evidence": "[探针] 进程采样"
+        },
+        {
+          "item": "PC1280x800/未登录/减少动态 无写类 RPC、无脚本错误与存档污染",
+          "ok": true,
+          "detail": "{\"errs\":[],\"blocked\":[],\"rpc\":[]}",
+          "evidence": "模拟SDK+拦截+合成存档"
+        },
+        {
+          "item": "PC1280x800/登录/正常动态 夜港初始事件与布局正确、活动范围全赛道净空 ≥ 50 m",
+          "ok": true,
+          "detail": "{\"course\":\"port\",\"event\":{\"kind\":\"train\",\"distance\":1320,\"L\":2028,\"center\":[301.8,37.3,-238.9],\"clearance\":58,\"meshCount\":1080,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[3.76,0.28,-15.55]},\"box\":null,\"front\":0,\"inView\":0,\"view\":0,\"reduced\":false,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":55.8,\"layout\":{\"found\":true,\"text\":\"开始比赛\",\"visible\":true,\"rect\":{\"x\":64,\"y\":571.1,\"w\":195.6,\"h\":62},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false}}",
+          "evidence": "真实首页+探针"
+        },
+        {
+          "item": "PC1280x800/登录/正常动态 夜港真实连续驾驶穿过列车窗口且渐显渐隐平顺",
+          "ok": true,
+          "detail": "{\"samples\":[{\"name\":\"port-fadein\",\"d\":1150.9,\"opacity\":0.5972,\"view\":0,\"inView\":1080,\"box\":{\"x0\":555.6,\"y0\":196.7,\"x1\":687.3,\"y1\":214.6},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-mid\",\"d\":1251.2,\"opacity\":1,\"view\":0,\"inView\":1080,\"box\":{\"x0\":651.9,\"y0\":138.9,\"x1\":900.2,\"y1\":176.3},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-full\",\"d\":1321.3,\"opacity\":1,\"view\":0,\"inView\":0,\"box\":{\"x0\":1851.6,\"y0\":-4447.8,\"x1\":18341.3,\"y1\":27.3},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-fadeout\",\"d\":1350,\"opacity\":0.1983,\"view\":0,\"inView\":0,\"box\":{\"x0\":4494.9,\"y0\":-5334.3,\"x1\":12794,\"y1\":-1361.2},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}}],\"reached\":4}",
+          "evidence": "真实键盘连续驾驶+多帧截图"
+        },
+        {
+          "item": "PC1280x800/登录/正常动态 夜港列车可辨、不侵入行车走廊与 HUD、无叠亮",
+          "ok": false,
+          "detail": "[{\"opacity\":0.5972,\"boxDiff\":0,\"boxPixels\":2680,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":10040,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":0.1983,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+          "evidence": "同帧事件有/无 A/B 像素差"
+        },
+        {
+          "item": "PC1280x800/登录/正常动态 夜港车头视角切换与列车可见",
+          "ok": true,
+          "detail": "{\"viewNow\":1,\"sample\":{\"d\":1390.3,\"view\":1,\"inView\":0}}",
+          "evidence": "真实 #view 按钮+驾驶"
+        },
+        {
+          "item": "PC1280x800/登录/正常动态 暂停冻结进程、恢复与重开正常",
+          "ok": true,
+          "detail": "{\"paused\":\"paused\",\"dPause\":1390.26,\"pausedAfter\":1390.26,\"resumed\":\"race\",\"restartD\":0}",
+          "evidence": "真实暂停/继续/重新比赛"
+        },
+        {
+          "item": "PC1280x800/登录/正常动态 切图至海湾释放夜港事件网格并创建鲸群、活动范围全赛道净空 ≥ 50 m",
+          "ok": true,
+          "detail": "{\"course\":\"bay\",\"event\":{\"kind\":\"whales\",\"distance\":260,\"L\":1998,\"center\":[21.1,22.1,285.6],\"clearance\":58,\"meshCount\":738,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[8.49,-0.61,-13.55]},\"box\":{\"x0\":443.3,\"y0\":247.2,\"x1\":506,\"y1\":265.7},\"front\":738,\"inView\":738,\"view\":1,\"reduced\":false,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":55.35,\"glBefore\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":60,\"deleted\":14},\"glAfter\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":22}}",
+          "evidence": "真实 #next 切图"
+        },
+        {
+          "item": "PC1280x800/登录/正常动态 海湾真实连续驾驶穿过鲸群窗口且渐显渐隐平顺",
+          "ok": true,
+          "detail": "[{\"name\":\"bay-fadein\",\"d\":81.1,\"opacity\":0.3171,\"inView\":738,\"box\":{\"x0\":692.9,\"y0\":329.1,\"x1\":772.1,\"y1\":350.4}},{\"name\":\"bay-full\",\"d\":192.1,\"opacity\":1,\"inView\":738,\"box\":{\"x0\":943.1,\"y0\":335.4,\"x1\":1132.5,\"y1\":376.1}},{\"name\":\"bay-fadeout\",\"d\":282.8,\"opacity\":0.4878,\"inView\":0,\"box\":null}]",
+          "evidence": "真实键盘连续驾驶+多帧截图"
+        },
+        {
+          "item": "PC1280x800/登录/正常动态 海湾鲸群可辨、不侵入行车走廊与 HUD、无叠亮",
+          "ok": false,
+          "detail": "[{\"opacity\":0.3171,\"boxDiff\":689,\"boxPixels\":1886,\"roadDiff\":477,\"carDiff\":0,\"maxDelta\":36,\"blowout\":254,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":1344,\"boxPixels\":8213,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":148,\"blowout\":77,\"hudSame\":true},{\"opacity\":0.4878,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+          "evidence": "同帧事件有/无 A/B 像素差"
+        },
+        {
+          "item": "PC1280x800/登录/正常动态 正常动态下事件随里程平移且进度复现",
+          "ok": true,
+          "detail": "[{\"delta\":200,\"visible\":false,\"opacity\":0,\"offset\":8.49},{\"delta\":190,\"visible\":false,\"opacity\":0,\"offset\":8.49},{\"delta\":180,\"visible\":true,\"opacity\":0.286,\"offset\":7.73},{\"delta\":170,\"visible\":true,\"opacity\":0.571,\"offset\":6.98},{\"delta\":155,\"visible\":true,\"opacity\":1,\"offset\":5.85},{\"delta\":140,\"visible\":true,\"opacity\":1,\"offset\":4.72},{\"delta\":110,\"visible\":true,\"opacity\":1,\"offset\":2.45},{\"delta\":70,\"visible\":true,\"opacity\":1,\"offset\":-0.57},{\"delta\":30,\"visible\":true,\"opacity\":1,\"offset\":-3.58},{\"delta\":0,\"visible\":true,\"opacity\":1,\"offset\":-5.85},{\"delta\":-10,\"visible\":true,\"opacity\":1,\"offset\":-6.6},{\"delta\":-20,\"visible\":true,\"opacity\":0.6,\"offset\":-7.36},{\"delta\":-30,\"visible\":true,\"opacity\":0.2,\"offset\":-8.11},{\"delta\":-40,\"visible\":false,\"opacity\":0,\"offset\":-8.49}]",
+          "evidence": "[探针] 进程采样"
+        },
+        {
+          "item": "PC1280x800/登录/正常动态 无写类 RPC、无脚本错误与存档污染",
+          "ok": true,
+          "detail": "{\"errs\":[],\"blocked\":[],\"rpc\":[\"resolve_session\"]}",
+          "evidence": "模拟SDK+拦截+合成存档"
+        },
+        {
+          "item": "PC1280x800/登录/减少动态 夜港初始事件与布局正确、活动范围全赛道净空 ≥ 50 m",
+          "ok": true,
+          "detail": "{\"course\":\"port\",\"event\":{\"kind\":\"train\",\"distance\":1320,\"L\":2028,\"center\":[301.8,37.3,-238.9],\"clearance\":58,\"meshCount\":1080,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[0,0,0]},\"box\":null,\"front\":0,\"inView\":0,\"view\":0,\"reduced\":true,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":55.8,\"layout\":{\"found\":true,\"text\":\"开始比赛\",\"visible\":true,\"rect\":{\"x\":64,\"y\":571.1,\"w\":195.6,\"h\":62},\"inViewport\":true,\"reachable\":true,\"hidden\":false,\"disabled\":false}}",
+          "evidence": "真实首页+探针"
+        },
+        {
+          "item": "PC1280x800/登录/减少动态 夜港真实连续驾驶穿过列车窗口且渐显渐隐平顺",
+          "ok": true,
+          "detail": "{\"samples\":[{\"name\":\"port-fadein\",\"d\":1150.9,\"opacity\":0.5972,\"view\":0,\"inView\":1080,\"box\":{\"x0\":513.6,\"y0\":184.5,\"x1\":643.2,\"y1\":202.5},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-mid\",\"d\":1251.2,\"opacity\":1,\"view\":0,\"inView\":1080,\"box\":{\"x0\":658,\"y0\":133.6,\"x1\":913.2,\"y1\":171.7},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-full\",\"d\":1321.3,\"opacity\":1,\"view\":0,\"inView\":0,\"box\":{\"x0\":2509.1,\"y0\":-5699.4,\"x1\":22991,\"y1\":-136.9},\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}},{\"name\":\"port-fadeout\",\"d\":1350,\"opacity\":0.1983,\"view\":0,\"inView\":0,\"box\":null,\"glState\":{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}}],\"reached\":4}",
+          "evidence": "真实键盘连续驾驶+多帧截图"
+        },
+        {
+          "item": "PC1280x800/登录/减少动态 夜港列车可辨、不侵入行车走廊与 HUD、无叠亮",
+          "ok": false,
+          "detail": "[{\"opacity\":0.5972,\"boxDiff\":0,\"boxPixels\":2640,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":10280,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true},{\"opacity\":0.1983,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+          "evidence": "同帧事件有/无 A/B 像素差"
+        },
+        {
+          "item": "PC1280x800/登录/减少动态 夜港车头视角切换与列车可见",
+          "ok": true,
+          "detail": "{\"viewNow\":1,\"sample\":{\"d\":1390.3,\"view\":1,\"inView\":0}}",
+          "evidence": "真实 #view 按钮+驾驶"
+        },
+        {
+          "item": "PC1280x800/登录/减少动态 暂停冻结进程、恢复与重开正常",
+          "ok": true,
+          "detail": "{\"paused\":\"paused\",\"dPause\":1390.26,\"pausedAfter\":1390.26,\"resumed\":\"race\",\"restartD\":0}",
+          "evidence": "真实暂停/继续/重新比赛"
+        },
+        {
+          "item": "PC1280x800/登录/减少动态 切图至海湾释放夜港事件网格并创建鲸群、活动范围全赛道净空 ≥ 50 m",
+          "ok": true,
+          "detail": "{\"course\":\"bay\",\"event\":{\"kind\":\"whales\",\"distance\":260,\"L\":1998,\"center\":[21.1,22.1,285.6],\"clearance\":58,\"meshCount\":738,\"pose\":{\"visible\":false,\"opacity\":0,\"offset\":[0,0,0]},\"box\":{\"x0\":412.2,\"y0\":247.2,\"x1\":472.1,\"y1\":265},\"front\":738,\"inView\":738,\"view\":1,\"reduced\":true,\"weather\":\"auto\",\"heroD\":0,\"glError\":0},\"minClear\":54.25,\"glBefore\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":60,\"deleted\":14},\"glAfter\":{\"buffer\":14,\"vertexArray\":14,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":22}}",
+          "evidence": "真实 #next 切图"
+        },
+        {
+          "item": "PC1280x800/登录/减少动态 海湾真实连续驾驶穿过鲸群窗口且渐显渐隐平顺",
+          "ok": true,
+          "detail": "[{\"name\":\"bay-fadein\",\"d\":81.1,\"opacity\":0.3171,\"inView\":738,\"box\":{\"x0\":659.9,\"y0\":327.7,\"x1\":733,\"y1\":347.9}},{\"name\":\"bay-full\",\"d\":192.1,\"opacity\":1,\"inView\":738,\"box\":{\"x0\":987.2,\"y0\":326.2,\"x1\":1203.3,\"y1\":372.2}},{\"name\":\"bay-fadeout\",\"d\":282.8,\"opacity\":0.4878,\"inView\":0,\"box\":null}]",
+          "evidence": "真实键盘连续驾驶+多帧截图"
+        },
+        {
+          "item": "PC1280x800/登录/减少动态 海湾鲸群可辨、不侵入行车走廊与 HUD、无叠亮",
+          "ok": false,
+          "detail": "[{\"opacity\":0.3171,\"boxDiff\":483,\"boxPixels\":1650,\"roadDiff\":523,\"carDiff\":0,\"maxDelta\":29,\"blowout\":185,\"hudSame\":true},{\"opacity\":1,\"boxDiff\":2300,\"boxPixels\":10464,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":152,\"blowout\":101,\"hudSame\":true},{\"opacity\":0.4878,\"boxDiff\":0,\"boxPixels\":0,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"hudSame\":true}]",
+          "evidence": "同帧事件有/无 A/B 像素差"
+        },
+        {
+          "item": "PC1280x800/登录/减少动态 减少动态效果下事件静止且渐变仍随进程变化",
+          "ok": true,
+          "detail": "[{\"delta\":200,\"visible\":false,\"opacity\":0,\"offset\":0},{\"delta\":190,\"visible\":false,\"opacity\":0,\"offset\":0},{\"delta\":180,\"visible\":true,\"opacity\":0.286,\"offset\":0},{\"delta\":170,\"visible\":true,\"opacity\":0.571,\"offset\":0},{\"delta\":155,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":140,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":110,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":70,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":30,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":0,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":-10,\"visible\":true,\"opacity\":1,\"offset\":0},{\"delta\":-20,\"visible\":true,\"opacity\":0.6,\"offset\":0},{\"delta\":-30,\"visible\":true,\"opacity\":0.2,\"offset\":0},{\"delta\":-40,\"visible\":false,\"opacity\":0,\"offset\":0}]",
+          "evidence": "[探针] 进程采样"
+        },
+        {
+          "item": "PC1280x800/登录/减少动态 无写类 RPC、无脚本错误与存档污染",
+          "ok": true,
+          "detail": "{\"errs\":[],\"blocked\":[],\"rpc\":[\"resolve_session\"]}",
+          "evidence": "模拟SDK+拦截+合成存档"
+        }
+      ]
+    },
+    "deep": {
+      "summary": {
+        "total": 39,
+        "pass": 5,
+        "fail": 34
+      },
+      "meta": {
+        "at": "2026-12-24T03:38:49.860Z",
+        "elapsedMs": 117567,
+        "node": "v22.23.4",
+        "browser": "桌面 Chrome 159 via Playwright channel=chrome（WebGL2/SwiftShader）",
+        "env": "离线 game.invalid + 模拟 SDK + 合成存档；合成账号 10007；桌面模拟不描述为实体手机实测",
+        "part": "deep",
+        "productSha256": "89c5a5b15caae18d6f2a6984dd5fd4fbbecf1632d5e2fbf89b4cefce5663cdef",
+        "baselineSha256": "b89817f8a8017c4a0372d66fba184d1154b2d69d886f191faa913768fd63f281"
+      },
+      "results": [
+        {
+          "item": "PC1280x800-normal port/clear/视角0 事件可辨且半透明阶段无行车净空侵入与叠亮",
+          "ok": false,
+          "detail": "[{\"name\":\"o10\",\"d\":1140.3,\"opacity\":0.2929,\"view\":0,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":2944,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-port-clear-v0-o10.png\"},{\"name\":\"o40\",\"d\":1153.5,\"opacity\":0.6729,\"view\":0,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":2565,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-port-clear-v0-o40.png\"},{\"name\":\"o75\",\"d\":1172,\"opacity\":1,\"view\":0,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":3358,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-port-clear-v0-o75.png\"},{\"name\":\"o100\",\"d\":1211.6,\"opacity\":1,\"view\":0,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":4914,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-port-clear-v0-o100.png\"},{\"name\":\"out50\",\"d\":1305.9,\"opacity\":1,\"view\":0,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-port-clear-v0-out50.png\"},{\"name\":\"out15\",\"d\":1305.9,\"opacity\":1,\"view\":0,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-port-clear-v0-out15.png\"}]",
+          "evidence": "真实连续驾驶+像素 A/B+截图"
+        },
+        {
+          "item": "PC1280x800-normal port/clear/视角1 事件可辨且半透明阶段无行车净空侵入与叠亮",
+          "ok": false,
+          "detail": "[{\"name\":\"o10\",\"d\":1140.3,\"opacity\":0.2929,\"view\":1,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":2926,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-port-clear-v1-o10.png\"},{\"name\":\"o40\",\"d\":1153.5,\"opacity\":0.6729,\"view\":1,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":2660,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-port-clear-v1-o40.png\"},{\"name\":\"o75\",\"d\":1172,\"opacity\":1,\"view\":1,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":3825,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-port-clear-v1-o75.png\"},{\"name\":\"o100\",\"d\":1211.6,\"opacity\":1,\"view\":1,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":5790,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-port-clear-v1-o100.png\"},{\"name\":\"out50\",\"d\":1305.9,\"opacity\":1,\"view\":1,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-port-clear-v1-out50.png\"},{\"name\":\"out15\",\"d\":1305.9,\"opacity\":1,\"view\":1,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-port-clear-v1-out15.png\"}]",
+          "evidence": "真实连续驾驶+像素 A/B+截图"
+        },
+        {
+          "item": "PC1280x800-normal port/fog/视角0 事件可辨且半透明阶段无行车净空侵入与叠亮",
+          "ok": false,
+          "detail": "[{\"name\":\"o10\",\"d\":1140.3,\"opacity\":0.2929,\"view\":0,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":2944,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-port-fog-v0-o10.png\"},{\"name\":\"o40\",\"d\":1153.5,\"opacity\":0.6729,\"view\":0,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":2565,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-port-fog-v0-o40.png\"},{\"name\":\"o75\",\"d\":1172,\"opacity\":1,\"view\":0,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":3358,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-port-fog-v0-o75.png\"},{\"name\":\"o100\",\"d\":1211.6,\"opacity\":1,\"view\":0,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":4914,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-port-fog-v0-o100.png\"},{\"name\":\"out50\",\"d\":1305.9,\"opacity\":1,\"view\":0,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-port-fog-v0-out50.png\"},{\"name\":\"out15\",\"d\":1305.9,\"opacity\":1,\"view\":0,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-port-fog-v0-out15.png\"}]",
+          "evidence": "真实连续驾驶+像素 A/B+截图"
+        },
+        {
+          "item": "PC1280x800-normal port/fog/视角1 事件可辨且半透明阶段无行车净空侵入与叠亮",
+          "ok": false,
+          "detail": "[{\"name\":\"o10\",\"d\":1140.3,\"opacity\":0.2929,\"view\":1,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":2926,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-port-fog-v1-o10.png\"},{\"name\":\"o40\",\"d\":1153.5,\"opacity\":0.6729,\"view\":1,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":2660,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-port-fog-v1-o40.png\"},{\"name\":\"o75\",\"d\":1172,\"opacity\":1,\"view\":1,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":3825,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-port-fog-v1-o75.png\"},{\"name\":\"o100\",\"d\":1211.6,\"opacity\":1,\"view\":1,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":5790,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-port-fog-v1-o100.png\"},{\"name\":\"out50\",\"d\":1305.9,\"opacity\":1,\"view\":1,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-port-fog-v1-out50.png\"},{\"name\":\"out15\",\"d\":1305.9,\"opacity\":1,\"view\":1,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-port-fog-v1-out15.png\"}]",
+          "evidence": "真实连续驾驶+像素 A/B+截图"
+        },
+        {
+          "item": "PC1280x800-normal port/rain/视角0 事件可辨且半透明阶段无行车净空侵入与叠亮",
+          "ok": false,
+          "detail": "[{\"name\":\"o10\",\"d\":1139.1,\"opacity\":0.2612,\"view\":0,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":2898,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-port-rain-v0-o10.png\"},{\"name\":\"o40\",\"d\":1153.5,\"opacity\":0.6726,\"view\":0,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":2412,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-port-rain-v0-o40.png\"},{\"name\":\"o75\",\"d\":1173.1,\"opacity\":1,\"view\":0,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":3358,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-port-rain-v0-o75.png\"},{\"name\":\"o100\",\"d\":1211.3,\"opacity\":1,\"view\":0,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":4860,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-port-rain-v0-o100.png\"},{\"name\":\"out50\",\"d\":1305.1,\"opacity\":1,\"view\":0,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-port-rain-v0-out50.png\"},{\"name\":\"out15\",\"d\":1305.1,\"opacity\":1,\"view\":0,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-port-rain-v0-out15.png\"}]",
+          "evidence": "真实连续驾驶+像素 A/B+截图"
+        },
+        {
+          "item": "PC1280x800-normal port/rain/视角1 事件可辨且半透明阶段无行车净空侵入与叠亮",
+          "ok": false,
+          "detail": "[{\"name\":\"o10\",\"d\":1139.1,\"opacity\":0.2612,\"view\":1,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":2990,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-port-rain-v1-o10.png\"},{\"name\":\"o40\",\"d\":1153.5,\"opacity\":0.6726,\"view\":1,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":2641,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-port-rain-v1-o40.png\"},{\"name\":\"o75\",\"d\":1173.1,\"opacity\":1,\"view\":1,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":3800,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-port-rain-v1-o75.png\"},{\"name\":\"o100\",\"d\":1211.3,\"opacity\":1,\"view\":1,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":5921,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-port-rain-v1-o100.png\"},{\"name\":\"out50\",\"d\":1305.1,\"opacity\":1,\"view\":1,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-port-rain-v1-out50.png\"},{\"name\":\"out15\",\"d\":1305.1,\"opacity\":1,\"view\":1,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-port-rain-v1-out15.png\"}]",
+          "evidence": "真实连续驾驶+像素 A/B+截图"
+        },
+        {
+          "item": "PC1280x800-normal bay/clear/视角0 事件可辨且半透明阶段无行车净空侵入与叠亮",
+          "ok": false,
+          "detail": "[{\"name\":\"o10\",\"d\":79.2,\"opacity\":0.2618,\"view\":0,\"inView\":738,\"boxDiff\":647,\"boxPixels\":1694,\"total\":718,\"roadDiff\":0,\"carDiff\":0,\"blowout\":252,\"maxDelta\":36,\"hudSame\":true,\"brighter\":19,\"darker\":238,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-bay-clear-v0-o10.png\"},{\"name\":\"o40\",\"d\":93.2,\"opacity\":0.6626,\"view\":0,\"inView\":738,\"boxDiff\":1370,\"boxPixels\":1886,\"total\":1919,\"roadDiff\":0,\"carDiff\":0,\"blowout\":81,\"maxDelta\":90,\"hudSame\":true,\"brighter\":29,\"darker\":1205,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-bay-clear-v0-o40.png\"},{\"name\":\"o75\",\"d\":113.2,\"opacity\":1,\"view\":0,\"inView\":738,\"boxDiff\":1472,\"boxPixels\":1955,\"total\":2017,\"roadDiff\":0,\"carDiff\":0,\"blowout\":70,\"maxDelta\":139,\"hudSame\":true,\"brighter\":30,\"darker\":1274,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-bay-clear-v0-o75.png\"},{\"name\":\"o100\",\"d\":152,\"opacity\":1,\"view\":0,\"inView\":738,\"boxDiff\":1880,\"boxPixels\":2860,\"total\":2572,\"roadDiff\":0,\"carDiff\":0,\"blowout\":156,\"maxDelta\":150,\"hudSame\":true,\"brighter\":52,\"darker\":1845,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-bay-clear-v0-o100.png\"},{\"name\":\"out50\",\"d\":245.6,\"opacity\":1,\"view\":0,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-bay-clear-v0-out50.png\"},{\"name\":\"out15\",\"d\":245.6,\"opacity\":1,\"view\":0,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-bay-clear-v0-out15.png\"}]",
+          "evidence": "真实连续驾驶+像素 A/B+截图"
+        },
+        {
+          "item": "PC1280x800-normal bay/clear/视角1 事件可辨且半透明阶段无行车净空侵入与叠亮",
+          "ok": false,
+          "detail": "[{\"name\":\"o10\",\"d\":79.2,\"opacity\":0.2618,\"view\":1,\"inView\":738,\"boxDiff\":737,\"boxPixels\":1863,\"total\":920,\"roadDiff\":554,\"carDiff\":0,\"blowout\":262,\"maxDelta\":38,\"hudSame\":true,\"brighter\":15,\"darker\":360,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-bay-clear-v1-o10.png\"},{\"name\":\"o40\",\"d\":93.2,\"opacity\":0.6626,\"view\":1,\"inView\":738,\"boxDiff\":1541,\"boxPixels\":2150,\"total\":2072,\"roadDiff\":977,\"carDiff\":0,\"blowout\":20,\"maxDelta\":81,\"hudSame\":true,\"brighter\":13,\"darker\":1347,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-bay-clear-v1-o40.png\"},{\"name\":\"o75\",\"d\":113.2,\"opacity\":1,\"view\":1,\"inView\":738,\"boxDiff\":1534,\"boxPixels\":2225,\"total\":2077,\"roadDiff\":0,\"carDiff\":0,\"blowout\":20,\"maxDelta\":139,\"hudSame\":true,\"brighter\":33,\"darker\":1407,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-bay-clear-v1-o75.png\"},{\"name\":\"o100\",\"d\":152,\"opacity\":1,\"view\":1,\"inView\":738,\"boxDiff\":1654,\"boxPixels\":3393,\"total\":1823,\"roadDiff\":0,\"carDiff\":0,\"blowout\":18,\"maxDelta\":164,\"hudSame\":true,\"brighter\":36,\"darker\":1239,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-bay-clear-v1-o100.png\"},{\"name\":\"out50\",\"d\":245.6,\"opacity\":1,\"view\":1,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-bay-clear-v1-out50.png\"},{\"name\":\"out15\",\"d\":245.6,\"opacity\":1,\"view\":1,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-bay-clear-v1-out15.png\"}]",
+          "evidence": "真实连续驾驶+像素 A/B+截图"
+        },
+        {
+          "item": "PC1280x800-normal bay/fog/视角0 事件可辨且半透明阶段无行车净空侵入与叠亮",
+          "ok": true,
+          "detail": "[{\"name\":\"o10\",\"d\":79.2,\"opacity\":0.2618,\"view\":0,\"inView\":738,\"boxDiff\":5,\"boxPixels\":1694,\"total\":5,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":5,\"hudSame\":true,\"brighter\":0,\"darker\":4,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-bay-fog-v0-o10.png\"},{\"name\":\"o40\",\"d\":93.2,\"opacity\":0.6626,\"view\":0,\"inView\":738,\"boxDiff\":278,\"boxPixels\":1886,\"total\":278,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":8,\"hudSame\":true,\"brighter\":0,\"darker\":252,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-bay-fog-v0-o40.png\"},{\"name\":\"o75\",\"d\":113.2,\"opacity\":1,\"view\":0,\"inView\":738,\"boxDiff\":258,\"boxPixels\":1955,\"total\":258,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":9,\"hudSame\":true,\"brighter\":0,\"darker\":238,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-bay-fog-v0-o75.png\"},{\"name\":\"o100\",\"d\":152,\"opacity\":1,\"view\":0,\"inView\":738,\"boxDiff\":482,\"boxPixels\":2860,\"total\":482,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":11,\"hudSame\":true,\"brighter\":0,\"darker\":475,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-bay-fog-v0-o100.png\"},{\"name\":\"out50\",\"d\":245.6,\"opacity\":1,\"view\":0,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-bay-fog-v0-out50.png\"},{\"name\":\"out15\",\"d\":245.6,\"opacity\":1,\"view\":0,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-bay-fog-v0-out15.png\"}]",
+          "evidence": "真实连续驾驶+像素 A/B+截图"
+        },
+        {
+          "item": "PC1280x800-normal bay/fog/视角1 事件可辨且半透明阶段无行车净空侵入与叠亮",
+          "ok": false,
+          "detail": "[{\"name\":\"o10\",\"d\":79.2,\"opacity\":0.2618,\"view\":1,\"inView\":738,\"boxDiff\":0,\"boxPixels\":1863,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-bay-fog-v1-o10.png\"},{\"name\":\"o40\",\"d\":93.2,\"opacity\":0.6626,\"view\":1,\"inView\":738,\"boxDiff\":243,\"boxPixels\":2150,\"total\":243,\"roadDiff\":157,\"carDiff\":0,\"blowout\":0,\"maxDelta\":8,\"hudSame\":true,\"brighter\":0,\"darker\":149,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-bay-fog-v1-o40.png\"},{\"name\":\"o75\",\"d\":113.2,\"opacity\":1,\"view\":1,\"inView\":738,\"boxDiff\":298,\"boxPixels\":2225,\"total\":298,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":9,\"hudSame\":true,\"brighter\":0,\"darker\":269,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-bay-fog-v1-o75.png\"},{\"name\":\"o100\",\"d\":152,\"opacity\":1,\"view\":1,\"inView\":738,\"boxDiff\":136,\"boxPixels\":3393,\"total\":136,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":9,\"hudSame\":true,\"brighter\":1,\"darker\":59,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-bay-fog-v1-o100.png\"},{\"name\":\"out50\",\"d\":245.6,\"opacity\":1,\"view\":1,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-bay-fog-v1-out50.png\"},{\"name\":\"out15\",\"d\":245.6,\"opacity\":1,\"view\":1,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-bay-fog-v1-out15.png\"}]",
+          "evidence": "真实连续驾驶+像素 A/B+截图"
+        },
+        {
+          "item": "PC1280x800-normal bay/rain/视角0 事件可辨且半透明阶段无行车净空侵入与叠亮",
+          "ok": false,
+          "detail": "[{\"name\":\"o10\",\"d\":79.2,\"opacity\":0.2618,\"view\":0,\"inView\":738,\"boxDiff\":492,\"boxPixels\":1694,\"total\":499,\"roadDiff\":0,\"carDiff\":0,\"blowout\":110,\"maxDelta\":28,\"hudSame\":true,\"brighter\":9,\"darker\":240,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-bay-rain-v0-o10.png\"},{\"name\":\"o40\",\"d\":93.2,\"opacity\":0.6626,\"view\":0,\"inView\":738,\"boxDiff\":1266,\"boxPixels\":1886,\"total\":1715,\"roadDiff\":0,\"carDiff\":0,\"blowout\":249,\"maxDelta\":65,\"hudSame\":true,\"brighter\":19,\"darker\":1017,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-bay-rain-v0-o40.png\"},{\"name\":\"o75\",\"d\":113.2,\"opacity\":1,\"view\":0,\"inView\":738,\"boxDiff\":1441,\"boxPixels\":1932,\"total\":1979,\"roadDiff\":0,\"carDiff\":0,\"blowout\":67,\"maxDelta\":102,\"hudSame\":true,\"brighter\":20,\"darker\":1324,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-bay-rain-v0-o75.png\"},{\"name\":\"o100\",\"d\":152.2,\"opacity\":1,\"view\":0,\"inView\":738,\"boxDiff\":2096,\"boxPixels\":2970,\"total\":2761,\"roadDiff\":0,\"carDiff\":0,\"blowout\":143,\"maxDelta\":120,\"hudSame\":true,\"brighter\":23,\"darker\":2054,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-bay-rain-v0-o100.png\"},{\"name\":\"out50\",\"d\":245.7,\"opacity\":1,\"view\":0,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-bay-rain-v0-out50.png\"},{\"name\":\"out15\",\"d\":245.7,\"opacity\":1,\"view\":0,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-bay-rain-v0-out15.png\"}]",
+          "evidence": "真实连续驾驶+像素 A/B+截图"
+        },
+        {
+          "item": "PC1280x800-normal bay/rain/视角1 事件可辨且半透明阶段无行车净空侵入与叠亮",
+          "ok": false,
+          "detail": "[{\"name\":\"o10\",\"d\":79.2,\"opacity\":0.2618,\"view\":1,\"inView\":738,\"boxDiff\":564,\"boxPixels\":1863,\"total\":666,\"roadDiff\":401,\"carDiff\":0,\"blowout\":179,\"maxDelta\":28,\"hudSame\":true,\"brighter\":1,\"darker\":338,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-bay-rain-v1-o10.png\"},{\"name\":\"o40\",\"d\":93.2,\"opacity\":0.6626,\"view\":1,\"inView\":738,\"boxDiff\":1488,\"boxPixels\":2150,\"total\":1935,\"roadDiff\":934,\"carDiff\":0,\"blowout\":36,\"maxDelta\":65,\"hudSame\":true,\"brighter\":8,\"darker\":1299,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-bay-rain-v1-o40.png\"},{\"name\":\"o75\",\"d\":113.2,\"opacity\":1,\"view\":1,\"inView\":738,\"boxDiff\":1644,\"boxPixels\":2225,\"total\":2188,\"roadDiff\":0,\"carDiff\":0,\"blowout\":7,\"maxDelta\":109,\"hudSame\":true,\"brighter\":19,\"darker\":1530,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-bay-rain-v1-o75.png\"},{\"name\":\"o100\",\"d\":152.2,\"opacity\":1,\"view\":1,\"inView\":738,\"boxDiff\":1857,\"boxPixels\":3276,\"total\":2086,\"roadDiff\":0,\"carDiff\":0,\"blowout\":17,\"maxDelta\":135,\"hudSame\":true,\"brighter\":25,\"darker\":1465,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-bay-rain-v1-o100.png\"},{\"name\":\"out50\",\"d\":245.7,\"opacity\":1,\"view\":1,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-bay-rain-v1-out50.png\"},{\"name\":\"out15\",\"d\":245.7,\"opacity\":1,\"view\":1,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-PC1280x800-normal-bay-rain-v1-out15.png\"}]",
+          "evidence": "真实连续驾驶+像素 A/B+截图"
+        },
+        {
+          "item": "PC1280x800-normal 深度视觉驾驶期间无写类 RPC、无脚本错误",
+          "ok": true,
+          "detail": "{\"errs\":[],\"blocked\":[],\"rpc\":[\"resolve_session\"]}",
+          "evidence": "模拟SDK+拦截"
+        },
+        {
+          "item": "竖屏402x776-normal port/clear/视角0 事件可辨且半透明阶段无行车净空侵入与叠亮",
+          "ok": false,
+          "detail": "[{\"name\":\"o10\",\"d\":1140.3,\"opacity\":0.2929,\"view\":0,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":1710,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-port-clear-v0-o10.png\"},{\"name\":\"o40\",\"d\":1153.5,\"opacity\":0.6729,\"view\":0,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":1470,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-port-clear-v0-o40.png\"},{\"name\":\"o75\",\"d\":1172,\"opacity\":1,\"view\":0,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":1802,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-port-clear-v0-o75.png\"},{\"name\":\"o100\",\"d\":1211.6,\"opacity\":1,\"view\":0,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":2640,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-port-clear-v0-o100.png\"},{\"name\":\"out50\",\"d\":1305.9,\"opacity\":1,\"view\":0,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-port-clear-v0-out50.png\"},{\"name\":\"out15\",\"d\":1305.9,\"opacity\":1,\"view\":0,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-port-clear-v0-out15.png\"}]",
+          "evidence": "真实连续驾驶+像素 A/B+截图"
+        },
+        {
+          "item": "竖屏402x776-normal port/clear/视角1 事件可辨且半透明阶段无行车净空侵入与叠亮",
+          "ok": false,
+          "detail": "[{\"name\":\"o10\",\"d\":1140.3,\"opacity\":0.2929,\"view\":1,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":1649,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-port-clear-v1-o10.png\"},{\"name\":\"o40\",\"d\":1153.5,\"opacity\":0.6729,\"view\":1,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":1530,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-port-clear-v1-o40.png\"},{\"name\":\"o75\",\"d\":1172,\"opacity\":1,\"view\":1,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":2016,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-port-clear-v1-o75.png\"},{\"name\":\"o100\",\"d\":1211.6,\"opacity\":1,\"view\":1,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":3243,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-port-clear-v1-o100.png\"},{\"name\":\"out50\",\"d\":1305.9,\"opacity\":1,\"view\":1,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-port-clear-v1-out50.png\"},{\"name\":\"out15\",\"d\":1305.9,\"opacity\":1,\"view\":1,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-port-clear-v1-out15.png\"}]",
+          "evidence": "真实连续驾驶+像素 A/B+截图"
+        },
+        {
+          "item": "竖屏402x776-normal port/fog/视角0 事件可辨且半透明阶段无行车净空侵入与叠亮",
+          "ok": false,
+          "detail": "[{\"name\":\"o10\",\"d\":1140.3,\"opacity\":0.2929,\"view\":0,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":1710,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-port-fog-v0-o10.png\"},{\"name\":\"o40\",\"d\":1153.5,\"opacity\":0.6729,\"view\":0,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":1470,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-port-fog-v0-o40.png\"},{\"name\":\"o75\",\"d\":1172,\"opacity\":1,\"view\":0,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":1802,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-port-fog-v0-o75.png\"},{\"name\":\"o100\",\"d\":1211.6,\"opacity\":1,\"view\":0,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":2640,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-port-fog-v0-o100.png\"},{\"name\":\"out50\",\"d\":1305.9,\"opacity\":1,\"view\":0,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-port-fog-v0-out50.png\"},{\"name\":\"out15\",\"d\":1305.9,\"opacity\":1,\"view\":0,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-port-fog-v0-out15.png\"}]",
+          "evidence": "真实连续驾驶+像素 A/B+截图"
+        },
+        {
+          "item": "竖屏402x776-normal port/fog/视角1 事件可辨且半透明阶段无行车净空侵入与叠亮",
+          "ok": false,
+          "detail": "[{\"name\":\"o10\",\"d\":1140.3,\"opacity\":0.2929,\"view\":1,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":1649,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-port-fog-v1-o10.png\"},{\"name\":\"o40\",\"d\":1153.5,\"opacity\":0.6729,\"view\":1,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":1530,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-port-fog-v1-o40.png\"},{\"name\":\"o75\",\"d\":1172,\"opacity\":1,\"view\":1,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":2016,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-port-fog-v1-o75.png\"},{\"name\":\"o100\",\"d\":1211.6,\"opacity\":1,\"view\":1,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":3243,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-port-fog-v1-o100.png\"},{\"name\":\"out50\",\"d\":1305.9,\"opacity\":1,\"view\":1,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-port-fog-v1-out50.png\"},{\"name\":\"out15\",\"d\":1305.9,\"opacity\":1,\"view\":1,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-port-fog-v1-out15.png\"}]",
+          "evidence": "真实连续驾驶+像素 A/B+截图"
+        },
+        {
+          "item": "竖屏402x776-normal port/rain/视角0 事件可辨且半透明阶段无行车净空侵入与叠亮",
+          "ok": false,
+          "detail": "[{\"name\":\"o10\",\"d\":1139.1,\"opacity\":0.2612,\"view\":0,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":1564,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-port-rain-v0-o10.png\"},{\"name\":\"o40\",\"d\":1153.5,\"opacity\":0.6726,\"view\":0,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":1455,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-port-rain-v0-o40.png\"},{\"name\":\"o75\",\"d\":1173.1,\"opacity\":1,\"view\":0,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":1696,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-port-rain-v0-o75.png\"},{\"name\":\"o100\",\"d\":1211.3,\"opacity\":1,\"view\":0,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":2489,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-port-rain-v0-o100.png\"},{\"name\":\"out50\",\"d\":1305.1,\"opacity\":1,\"view\":0,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-port-rain-v0-out50.png\"},{\"name\":\"out15\",\"d\":1305.1,\"opacity\":1,\"view\":0,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-port-rain-v0-out15.png\"}]",
+          "evidence": "真实连续驾驶+像素 A/B+截图"
+        },
+        {
+          "item": "竖屏402x776-normal port/rain/视角1 事件可辨且半透明阶段无行车净空侵入与叠亮",
+          "ok": false,
+          "detail": "[{\"name\":\"o10\",\"d\":1139.1,\"opacity\":0.2612,\"view\":1,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":1728,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-port-rain-v1-o10.png\"},{\"name\":\"o40\",\"d\":1153.5,\"opacity\":0.6726,\"view\":1,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":1515,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-port-rain-v1-o40.png\"},{\"name\":\"o75\",\"d\":1173.1,\"opacity\":1,\"view\":1,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":2128,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-port-rain-v1-o75.png\"},{\"name\":\"o100\",\"d\":1211.3,\"opacity\":1,\"view\":1,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":3220,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-port-rain-v1-o100.png\"},{\"name\":\"out50\",\"d\":1305.1,\"opacity\":1,\"view\":1,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-port-rain-v1-out50.png\"},{\"name\":\"out15\",\"d\":1305.1,\"opacity\":1,\"view\":1,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-port-rain-v1-out15.png\"}]",
+          "evidence": "真实连续驾驶+像素 A/B+截图"
+        },
+        {
+          "item": "竖屏402x776-normal bay/clear/视角0 事件可辨且半透明阶段无行车净空侵入与叠亮",
+          "ok": false,
+          "detail": "[{\"name\":\"o10\",\"d\":79.2,\"opacity\":0.2618,\"view\":0,\"inView\":738,\"boxDiff\":271,\"boxPixels\":952,\"total\":274,\"roadDiff\":0,\"carDiff\":0,\"blowout\":104,\"maxDelta\":34,\"hudSame\":true,\"brighter\":11,\"darker\":90,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-bay-clear-v0-o10.png\"},{\"name\":\"o40\",\"d\":93.2,\"opacity\":0.6626,\"view\":0,\"inView\":738,\"boxDiff\":845,\"boxPixels\":1020,\"total\":1308,\"roadDiff\":0,\"carDiff\":0,\"blowout\":30,\"maxDelta\":85,\"hudSame\":true,\"brighter\":16,\"darker\":586,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-bay-clear-v0-o40.png\"},{\"name\":\"o75\",\"d\":113.2,\"opacity\":1,\"view\":0,\"inView\":738,\"boxDiff\":804,\"boxPixels\":1037,\"total\":1101,\"roadDiff\":0,\"carDiff\":0,\"blowout\":3,\"maxDelta\":139,\"hudSame\":true,\"brighter\":27,\"darker\":408,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-bay-clear-v0-o75.png\"},{\"name\":\"o100\",\"d\":152,\"opacity\":1,\"view\":0,\"inView\":738,\"boxDiff\":935,\"boxPixels\":1482,\"total\":1343,\"roadDiff\":0,\"carDiff\":0,\"blowout\":18,\"maxDelta\":144,\"hudSame\":true,\"brighter\":21,\"darker\":744,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-bay-clear-v0-o100.png\"},{\"name\":\"out50\",\"d\":245.6,\"opacity\":1,\"view\":0,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-bay-clear-v0-out50.png\"},{\"name\":\"out15\",\"d\":245.6,\"opacity\":1,\"view\":0,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-bay-clear-v0-out15.png\"}]",
+          "evidence": "真实连续驾驶+像素 A/B+截图"
+        },
+        {
+          "item": "竖屏402x776-normal bay/clear/视角1 事件可辨且半透明阶段无行车净空侵入与叠亮",
+          "ok": false,
+          "detail": "[{\"name\":\"o10\",\"d\":79.2,\"opacity\":0.2618,\"view\":1,\"inView\":738,\"boxDiff\":374,\"boxPixels\":1003,\"total\":498,\"roadDiff\":203,\"carDiff\":0,\"blowout\":150,\"maxDelta\":36,\"hudSame\":true,\"brighter\":23,\"darker\":171,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-bay-clear-v1-o10.png\"},{\"name\":\"o40\",\"d\":93.2,\"opacity\":0.6626,\"view\":1,\"inView\":738,\"boxDiff\":838,\"boxPixels\":1152,\"total\":1388,\"roadDiff\":484,\"carDiff\":0,\"blowout\":10,\"maxDelta\":88,\"hudSame\":true,\"brighter\":16,\"darker\":764,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-bay-clear-v1-o40.png\"},{\"name\":\"o75\",\"d\":113.2,\"opacity\":1,\"view\":1,\"inView\":738,\"boxDiff\":1048,\"boxPixels\":1235,\"total\":1607,\"roadDiff\":0,\"carDiff\":0,\"blowout\":7,\"maxDelta\":142,\"hudSame\":true,\"brighter\":19,\"darker\":955,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-bay-clear-v1-o75.png\"},{\"name\":\"o100\",\"d\":152,\"opacity\":1,\"view\":1,\"inView\":738,\"boxDiff\":1184,\"boxPixels\":1764,\"total\":1538,\"roadDiff\":0,\"carDiff\":0,\"blowout\":9,\"maxDelta\":153,\"hudSame\":true,\"brighter\":31,\"darker\":1000,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-bay-clear-v1-o100.png\"},{\"name\":\"out50\",\"d\":245.6,\"opacity\":1,\"view\":1,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-bay-clear-v1-out50.png\"},{\"name\":\"out15\",\"d\":245.6,\"opacity\":1,\"view\":1,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-bay-clear-v1-out15.png\"}]",
+          "evidence": "真实连续驾驶+像素 A/B+截图"
+        },
+        {
+          "item": "竖屏402x776-normal bay/fog/视角0 事件可辨且半透明阶段无行车净空侵入与叠亮",
+          "ok": true,
+          "detail": "[{\"name\":\"o10\",\"d\":79.2,\"opacity\":0.2618,\"view\":0,\"inView\":738,\"boxDiff\":3,\"boxPixels\":952,\"total\":3,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":5,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-bay-fog-v0-o10.png\"},{\"name\":\"o40\",\"d\":93.2,\"opacity\":0.6626,\"view\":0,\"inView\":738,\"boxDiff\":148,\"boxPixels\":1020,\"total\":148,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":7,\"hudSame\":true,\"brighter\":0,\"darker\":137,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-bay-fog-v0-o40.png\"},{\"name\":\"o75\",\"d\":113.2,\"opacity\":1,\"view\":0,\"inView\":738,\"boxDiff\":126,\"boxPixels\":1037,\"total\":126,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":8,\"hudSame\":true,\"brighter\":0,\"darker\":119,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-bay-fog-v0-o75.png\"},{\"name\":\"o100\",\"d\":152,\"opacity\":1,\"view\":0,\"inView\":738,\"boxDiff\":227,\"boxPixels\":1482,\"total\":227,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":9,\"hudSame\":true,\"brighter\":0,\"darker\":219,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-bay-fog-v0-o100.png\"},{\"name\":\"out50\",\"d\":245.6,\"opacity\":1,\"view\":0,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-bay-fog-v0-out50.png\"},{\"name\":\"out15\",\"d\":245.6,\"opacity\":1,\"view\":0,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-bay-fog-v0-out15.png\"}]",
+          "evidence": "真实连续驾驶+像素 A/B+截图"
+        },
+        {
+          "item": "竖屏402x776-normal bay/fog/视角1 事件可辨且半透明阶段无行车净空侵入与叠亮",
+          "ok": false,
+          "detail": "[{\"name\":\"o10\",\"d\":79.2,\"opacity\":0.2618,\"view\":1,\"inView\":738,\"boxDiff\":0,\"boxPixels\":1003,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-bay-fog-v1-o10.png\"},{\"name\":\"o40\",\"d\":93.2,\"opacity\":0.6626,\"view\":1,\"inView\":738,\"boxDiff\":124,\"boxPixels\":1152,\"total\":124,\"roadDiff\":41,\"carDiff\":0,\"blowout\":0,\"maxDelta\":7,\"hudSame\":true,\"brighter\":0,\"darker\":73,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-bay-fog-v1-o40.png\"},{\"name\":\"o75\",\"d\":113.2,\"opacity\":1,\"view\":1,\"inView\":738,\"boxDiff\":171,\"boxPixels\":1235,\"total\":171,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":9,\"hudSame\":true,\"brighter\":0,\"darker\":142,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-bay-fog-v1-o75.png\"},{\"name\":\"o100\",\"d\":152,\"opacity\":1,\"view\":1,\"inView\":738,\"boxDiff\":118,\"boxPixels\":1764,\"total\":118,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":10,\"hudSame\":true,\"brighter\":0,\"darker\":94,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-bay-fog-v1-o100.png\"},{\"name\":\"out50\",\"d\":245.6,\"opacity\":1,\"view\":1,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-bay-fog-v1-out50.png\"},{\"name\":\"out15\",\"d\":245.6,\"opacity\":1,\"view\":1,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-bay-fog-v1-out15.png\"}]",
+          "evidence": "真实连续驾驶+像素 A/B+截图"
+        },
+        {
+          "item": "竖屏402x776-normal bay/rain/视角0 事件可辨且半透明阶段无行车净空侵入与叠亮",
+          "ok": false,
+          "detail": "[{\"name\":\"o10\",\"d\":79.2,\"opacity\":0.2618,\"view\":0,\"inView\":738,\"boxDiff\":206,\"boxPixels\":952,\"total\":206,\"roadDiff\":0,\"carDiff\":0,\"blowout\":19,\"maxDelta\":26,\"hudSame\":true,\"brighter\":4,\"darker\":122,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-bay-rain-v0-o10.png\"},{\"name\":\"o40\",\"d\":93.2,\"opacity\":0.6626,\"view\":0,\"inView\":738,\"boxDiff\":702,\"boxPixels\":1020,\"total\":1033,\"roadDiff\":0,\"carDiff\":0,\"blowout\":189,\"maxDelta\":55,\"hudSame\":true,\"brighter\":12,\"darker\":450,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-bay-rain-v0-o40.png\"},{\"name\":\"o75\",\"d\":113.2,\"opacity\":1,\"view\":0,\"inView\":738,\"boxDiff\":803,\"boxPixels\":1037,\"total\":1150,\"roadDiff\":0,\"carDiff\":0,\"blowout\":5,\"maxDelta\":99,\"hudSame\":true,\"brighter\":14,\"darker\":511,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-bay-rain-v0-o75.png\"},{\"name\":\"o100\",\"d\":152.2,\"opacity\":1,\"view\":0,\"inView\":738,\"boxDiff\":1069,\"boxPixels\":1463,\"total\":1610,\"roadDiff\":0,\"carDiff\":0,\"blowout\":15,\"maxDelta\":109,\"hudSame\":true,\"brighter\":12,\"darker\":1048,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-bay-rain-v0-o100.png\"},{\"name\":\"out50\",\"d\":245.7,\"opacity\":1,\"view\":0,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-bay-rain-v0-out50.png\"},{\"name\":\"out15\",\"d\":245.7,\"opacity\":1,\"view\":0,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-bay-rain-v0-out15.png\"}]",
+          "evidence": "真实连续驾驶+像素 A/B+截图"
+        },
+        {
+          "item": "竖屏402x776-normal bay/rain/视角1 事件可辨且半透明阶段无行车净空侵入与叠亮",
+          "ok": false,
+          "detail": "[{\"name\":\"o10\",\"d\":79.2,\"opacity\":0.2618,\"view\":1,\"inView\":738,\"boxDiff\":274,\"boxPixels\":1003,\"total\":333,\"roadDiff\":124,\"carDiff\":0,\"blowout\":51,\"maxDelta\":26,\"hudSame\":true,\"brighter\":4,\"darker\":163,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-bay-rain-v1-o10.png\"},{\"name\":\"o40\",\"d\":93.2,\"opacity\":0.6626,\"view\":1,\"inView\":738,\"boxDiff\":780,\"boxPixels\":1152,\"total\":1227,\"roadDiff\":416,\"carDiff\":0,\"blowout\":34,\"maxDelta\":61,\"hudSame\":true,\"brighter\":15,\"darker\":701,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-bay-rain-v1-o40.png\"},{\"name\":\"o75\",\"d\":113.2,\"opacity\":1,\"view\":1,\"inView\":738,\"boxDiff\":1061,\"boxPixels\":1235,\"total\":1587,\"roadDiff\":0,\"carDiff\":0,\"blowout\":8,\"maxDelta\":111,\"hudSame\":true,\"brighter\":18,\"darker\":983,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-bay-rain-v1-o75.png\"},{\"name\":\"o100\",\"d\":152.2,\"opacity\":1,\"view\":1,\"inView\":738,\"boxDiff\":1250,\"boxPixels\":1764,\"total\":1658,\"roadDiff\":0,\"carDiff\":0,\"blowout\":7,\"maxDelta\":138,\"hudSame\":true,\"brighter\":19,\"darker\":1166,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-bay-rain-v1-o100.png\"},{\"name\":\"out50\",\"d\":245.7,\"opacity\":1,\"view\":1,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-bay-rain-v1-out50.png\"},{\"name\":\"out15\",\"d\":245.7,\"opacity\":1,\"view\":1,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-normal-bay-rain-v1-out15.png\"}]",
+          "evidence": "真实连续驾驶+像素 A/B+截图"
+        },
+        {
+          "item": "竖屏402x776-normal 深度视觉驾驶期间无写类 RPC、无脚本错误",
+          "ok": true,
+          "detail": "{\"errs\":[],\"blocked\":[],\"rpc\":[\"resolve_session\"]}",
+          "evidence": "模拟SDK+拦截"
+        },
+        {
+          "item": "竖屏402x776-reduced port/clear/视角0 事件可辨且半透明阶段无行车净空侵入与叠亮",
+          "ok": false,
+          "detail": "[{\"name\":\"o10\",\"d\":1140.3,\"opacity\":0.2929,\"view\":0,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":1692,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-port-clear-v0-o10.png\"},{\"name\":\"o40\",\"d\":1153.5,\"opacity\":0.6729,\"view\":0,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":1470,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-port-clear-v0-o40.png\"},{\"name\":\"o75\",\"d\":1172,\"opacity\":1,\"view\":0,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":1819,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-port-clear-v0-o75.png\"},{\"name\":\"o100\",\"d\":1211.6,\"opacity\":1,\"view\":0,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":2680,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-port-clear-v0-o100.png\"},{\"name\":\"out50\",\"d\":1305.9,\"opacity\":1,\"view\":0,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-port-clear-v0-out50.png\"},{\"name\":\"out15\",\"d\":1305.9,\"opacity\":1,\"view\":0,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-port-clear-v0-out15.png\"}]",
+          "evidence": "真实连续驾驶+像素 A/B+截图"
+        },
+        {
+          "item": "竖屏402x776-reduced port/clear/视角1 事件可辨且半透明阶段无行车净空侵入与叠亮",
+          "ok": false,
+          "detail": "[{\"name\":\"o10\",\"d\":1140.3,\"opacity\":0.2929,\"view\":1,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":1746,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-port-clear-v1-o10.png\"},{\"name\":\"o40\",\"d\":1153.5,\"opacity\":0.6729,\"view\":1,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":1530,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-port-clear-v1-o40.png\"},{\"name\":\"o75\",\"d\":1172,\"opacity\":1,\"view\":1,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":2128,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-port-clear-v1-o75.png\"},{\"name\":\"o100\",\"d\":1211.6,\"opacity\":1,\"view\":1,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":3312,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-port-clear-v1-o100.png\"},{\"name\":\"out50\",\"d\":1305.9,\"opacity\":1,\"view\":1,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-port-clear-v1-out50.png\"},{\"name\":\"out15\",\"d\":1305.9,\"opacity\":1,\"view\":1,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-port-clear-v1-out15.png\"}]",
+          "evidence": "真实连续驾驶+像素 A/B+截图"
+        },
+        {
+          "item": "竖屏402x776-reduced port/fog/视角0 事件可辨且半透明阶段无行车净空侵入与叠亮",
+          "ok": false,
+          "detail": "[{\"name\":\"o10\",\"d\":1140.3,\"opacity\":0.2929,\"view\":0,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":1692,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-port-fog-v0-o10.png\"},{\"name\":\"o40\",\"d\":1153.5,\"opacity\":0.6729,\"view\":0,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":1470,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-port-fog-v0-o40.png\"},{\"name\":\"o75\",\"d\":1172,\"opacity\":1,\"view\":0,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":1819,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-port-fog-v0-o75.png\"},{\"name\":\"o100\",\"d\":1211.6,\"opacity\":1,\"view\":0,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":2680,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-port-fog-v0-o100.png\"},{\"name\":\"out50\",\"d\":1305.9,\"opacity\":1,\"view\":0,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-port-fog-v0-out50.png\"},{\"name\":\"out15\",\"d\":1305.9,\"opacity\":1,\"view\":0,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-port-fog-v0-out15.png\"}]",
+          "evidence": "真实连续驾驶+像素 A/B+截图"
+        },
+        {
+          "item": "竖屏402x776-reduced port/fog/视角1 事件可辨且半透明阶段无行车净空侵入与叠亮",
+          "ok": false,
+          "detail": "[{\"name\":\"o10\",\"d\":1140.3,\"opacity\":0.2929,\"view\":1,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":1746,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-port-fog-v1-o10.png\"},{\"name\":\"o40\",\"d\":1153.5,\"opacity\":0.6729,\"view\":1,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":1530,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-port-fog-v1-o40.png\"},{\"name\":\"o75\",\"d\":1172,\"opacity\":1,\"view\":1,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":2128,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-port-fog-v1-o75.png\"},{\"name\":\"o100\",\"d\":1211.6,\"opacity\":1,\"view\":1,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":3312,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-port-fog-v1-o100.png\"},{\"name\":\"out50\",\"d\":1305.9,\"opacity\":1,\"view\":1,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-port-fog-v1-out50.png\"},{\"name\":\"out15\",\"d\":1305.9,\"opacity\":1,\"view\":1,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-port-fog-v1-out15.png\"}]",
+          "evidence": "真实连续驾驶+像素 A/B+截图"
+        },
+        {
+          "item": "竖屏402x776-reduced port/rain/视角0 事件可辨且半透明阶段无行车净空侵入与叠亮",
+          "ok": false,
+          "detail": "[{\"name\":\"o10\",\"d\":1139.1,\"opacity\":0.2612,\"view\":0,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":1786,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-port-rain-v0-o10.png\"},{\"name\":\"o40\",\"d\":1153.5,\"opacity\":0.6726,\"view\":0,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":1470,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-port-rain-v0-o40.png\"},{\"name\":\"o75\",\"d\":1173.1,\"opacity\":1,\"view\":0,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":1836,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-port-rain-v0-o75.png\"},{\"name\":\"o100\",\"d\":1211.3,\"opacity\":1,\"view\":0,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":2680,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-port-rain-v0-o100.png\"},{\"name\":\"out50\",\"d\":1305.1,\"opacity\":1,\"view\":0,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-port-rain-v0-out50.png\"},{\"name\":\"out15\",\"d\":1305.1,\"opacity\":1,\"view\":0,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-port-rain-v0-out15.png\"}]",
+          "evidence": "真实连续驾驶+像素 A/B+截图"
+        },
+        {
+          "item": "竖屏402x776-reduced port/rain/视角1 事件可辨且半透明阶段无行车净空侵入与叠亮",
+          "ok": false,
+          "detail": "[{\"name\":\"o10\",\"d\":1139.1,\"opacity\":0.2612,\"view\":1,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":1632,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-port-rain-v1-o10.png\"},{\"name\":\"o40\",\"d\":1153.5,\"opacity\":0.6726,\"view\":1,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":1428,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-port-rain-v1-o40.png\"},{\"name\":\"o75\",\"d\":1173.1,\"opacity\":1,\"view\":1,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":2128,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-port-rain-v1-o75.png\"},{\"name\":\"o100\",\"d\":1211.3,\"opacity\":1,\"view\":1,\"inView\":1080,\"boxDiff\":0,\"boxPixels\":3456,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-port-rain-v1-o100.png\"},{\"name\":\"out50\",\"d\":1305.1,\"opacity\":1,\"view\":1,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-port-rain-v1-out50.png\"},{\"name\":\"out15\",\"d\":1305.1,\"opacity\":1,\"view\":1,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-port-rain-v1-out15.png\"}]",
+          "evidence": "真实连续驾驶+像素 A/B+截图"
+        },
+        {
+          "item": "竖屏402x776-reduced bay/clear/视角0 事件可辨且半透明阶段无行车净空侵入与叠亮",
+          "ok": false,
+          "detail": "[{\"name\":\"o10\",\"d\":79.2,\"opacity\":0.2618,\"view\":0,\"inView\":738,\"boxDiff\":174,\"boxPixels\":832,\"total\":174,\"roadDiff\":0,\"carDiff\":0,\"blowout\":57,\"maxDelta\":28,\"hudSame\":true,\"brighter\":8,\"darker\":73,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-bay-clear-v0-o10.png\"},{\"name\":\"o40\",\"d\":93.2,\"opacity\":0.6626,\"view\":0,\"inView\":738,\"boxDiff\":664,\"boxPixels\":912,\"total\":1016,\"roadDiff\":0,\"carDiff\":0,\"blowout\":85,\"maxDelta\":63,\"hudSame\":true,\"brighter\":3,\"darker\":433,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-bay-clear-v0-o40.png\"},{\"name\":\"o75\",\"d\":113.2,\"opacity\":1,\"view\":0,\"inView\":738,\"boxDiff\":898,\"boxPixels\":1134,\"total\":1386,\"roadDiff\":0,\"carDiff\":0,\"blowout\":7,\"maxDelta\":123,\"hudSame\":true,\"brighter\":13,\"darker\":740,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-bay-clear-v0-o75.png\"},{\"name\":\"o100\",\"d\":152,\"opacity\":1,\"view\":0,\"inView\":738,\"boxDiff\":1583,\"boxPixels\":1806,\"total\":2218,\"roadDiff\":0,\"carDiff\":0,\"blowout\":19,\"maxDelta\":150,\"hudSame\":true,\"brighter\":26,\"darker\":1324,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-bay-clear-v0-o100.png\"},{\"name\":\"out50\",\"d\":245.6,\"opacity\":1,\"view\":0,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-bay-clear-v0-out50.png\"},{\"name\":\"out15\",\"d\":245.6,\"opacity\":1,\"view\":0,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-bay-clear-v0-out15.png\"}]",
+          "evidence": "真实连续驾驶+像素 A/B+截图"
+        },
+        {
+          "item": "竖屏402x776-reduced bay/clear/视角1 事件可辨且半透明阶段无行车净空侵入与叠亮",
+          "ok": false,
+          "detail": "[{\"name\":\"o10\",\"d\":79.2,\"opacity\":0.2618,\"view\":1,\"inView\":738,\"boxDiff\":257,\"boxPixels\":880,\"total\":321,\"roadDiff\":291,\"carDiff\":0,\"blowout\":87,\"maxDelta\":30,\"hudSame\":true,\"brighter\":7,\"darker\":126,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-bay-clear-v1-o10.png\"},{\"name\":\"o40\",\"d\":93.2,\"opacity\":0.6626,\"view\":1,\"inView\":738,\"boxDiff\":813,\"boxPixels\":1062,\"total\":1256,\"roadDiff\":858,\"carDiff\":0,\"blowout\":12,\"maxDelta\":72,\"hudSame\":true,\"brighter\":8,\"darker\":661,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-bay-clear-v1-o40.png\"},{\"name\":\"o75\",\"d\":113.2,\"opacity\":1,\"view\":1,\"inView\":738,\"boxDiff\":1077,\"boxPixels\":1340,\"total\":1658,\"roadDiff\":2,\"carDiff\":0,\"blowout\":25,\"maxDelta\":119,\"hudSame\":true,\"brighter\":15,\"darker\":963,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-bay-clear-v1-o75.png\"},{\"name\":\"o100\",\"d\":152,\"opacity\":1,\"view\":1,\"inView\":738,\"boxDiff\":1405,\"boxPixels\":2116,\"total\":1819,\"roadDiff\":0,\"carDiff\":0,\"blowout\":15,\"maxDelta\":157,\"hudSame\":true,\"brighter\":36,\"darker\":1173,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-bay-clear-v1-o100.png\"},{\"name\":\"out50\",\"d\":245.6,\"opacity\":1,\"view\":1,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-bay-clear-v1-out50.png\"},{\"name\":\"out15\",\"d\":245.6,\"opacity\":1,\"view\":1,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-bay-clear-v1-out15.png\"}]",
+          "evidence": "真实连续驾驶+像素 A/B+截图"
+        },
+        {
+          "item": "竖屏402x776-reduced bay/fog/视角0 事件可辨且半透明阶段无行车净空侵入与叠亮",
+          "ok": false,
+          "detail": "[{\"name\":\"o10\",\"d\":79.2,\"opacity\":0.2618,\"view\":0,\"inView\":738,\"boxDiff\":0,\"boxPixels\":832,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-bay-fog-v0-o10.png\"},{\"name\":\"o40\",\"d\":93.2,\"opacity\":0.6626,\"view\":0,\"inView\":738,\"boxDiff\":130,\"boxPixels\":912,\"total\":130,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":6,\"hudSame\":true,\"brighter\":0,\"darker\":78,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-bay-fog-v0-o40.png\"},{\"name\":\"o75\",\"d\":113.2,\"opacity\":1,\"view\":0,\"inView\":738,\"boxDiff\":242,\"boxPixels\":1134,\"total\":242,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":8,\"hudSame\":true,\"brighter\":0,\"darker\":207,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-bay-fog-v0-o75.png\"},{\"name\":\"o100\",\"d\":152,\"opacity\":1,\"view\":0,\"inView\":738,\"boxDiff\":323,\"boxPixels\":1806,\"total\":323,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":9,\"hudSame\":true,\"brighter\":0,\"darker\":312,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-bay-fog-v0-o100.png\"},{\"name\":\"out50\",\"d\":245.6,\"opacity\":1,\"view\":0,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-bay-fog-v0-out50.png\"},{\"name\":\"out15\",\"d\":245.6,\"opacity\":1,\"view\":0,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-bay-fog-v0-out15.png\"}]",
+          "evidence": "真实连续驾驶+像素 A/B+截图"
+        },
+        {
+          "item": "竖屏402x776-reduced bay/fog/视角1 事件可辨且半透明阶段无行车净空侵入与叠亮",
+          "ok": false,
+          "detail": "[{\"name\":\"o10\",\"d\":79.2,\"opacity\":0.2618,\"view\":1,\"inView\":738,\"boxDiff\":1,\"boxPixels\":880,\"total\":1,\"roadDiff\":1,\"carDiff\":0,\"blowout\":0,\"maxDelta\":5,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-bay-fog-v1-o10.png\"},{\"name\":\"o40\",\"d\":93.2,\"opacity\":0.6626,\"view\":1,\"inView\":738,\"boxDiff\":179,\"boxPixels\":1062,\"total\":179,\"roadDiff\":156,\"carDiff\":0,\"blowout\":0,\"maxDelta\":8,\"hudSame\":true,\"brighter\":0,\"darker\":96,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-bay-fog-v1-o40.png\"},{\"name\":\"o75\",\"d\":113.2,\"opacity\":1,\"view\":1,\"inView\":738,\"boxDiff\":183,\"boxPixels\":1340,\"total\":183,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":10,\"hudSame\":true,\"brighter\":0,\"darker\":118,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-bay-fog-v1-o75.png\"},{\"name\":\"o100\",\"d\":152,\"opacity\":1,\"view\":1,\"inView\":738,\"boxDiff\":213,\"boxPixels\":2116,\"total\":213,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":10,\"hudSame\":true,\"brighter\":0,\"darker\":186,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-bay-fog-v1-o100.png\"},{\"name\":\"out50\",\"d\":245.6,\"opacity\":1,\"view\":1,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-bay-fog-v1-out50.png\"},{\"name\":\"out15\",\"d\":245.6,\"opacity\":1,\"view\":1,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-bay-fog-v1-out15.png\"}]",
+          "evidence": "真实连续驾驶+像素 A/B+截图"
+        },
+        {
+          "item": "竖屏402x776-reduced bay/rain/视角0 事件可辨且半透明阶段无行车净空侵入与叠亮",
+          "ok": false,
+          "detail": "[{\"name\":\"o10\",\"d\":79.2,\"opacity\":0.2618,\"view\":0,\"inView\":738,\"boxDiff\":157,\"boxPixels\":832,\"total\":157,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":20,\"hudSame\":true,\"brighter\":0,\"darker\":89,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-bay-rain-v0-o10.png\"},{\"name\":\"o40\",\"d\":93.2,\"opacity\":0.6626,\"view\":0,\"inView\":738,\"boxDiff\":505,\"boxPixels\":912,\"total\":714,\"roadDiff\":0,\"carDiff\":0,\"blowout\":178,\"maxDelta\":48,\"hudSame\":true,\"brighter\":1,\"darker\":331,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-bay-rain-v0-o40.png\"},{\"name\":\"o75\",\"d\":113.2,\"opacity\":1,\"view\":0,\"inView\":738,\"boxDiff\":851,\"boxPixels\":1134,\"total\":1253,\"roadDiff\":0,\"carDiff\":0,\"blowout\":22,\"maxDelta\":79,\"hudSame\":true,\"brighter\":9,\"darker\":708,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-bay-rain-v0-o75.png\"},{\"name\":\"o100\",\"d\":152.2,\"opacity\":1,\"view\":0,\"inView\":738,\"boxDiff\":1496,\"boxPixels\":1785,\"total\":2228,\"roadDiff\":0,\"carDiff\":0,\"blowout\":26,\"maxDelta\":116,\"hudSame\":true,\"brighter\":15,\"darker\":1481,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-bay-rain-v0-o100.png\"},{\"name\":\"out50\",\"d\":245.7,\"opacity\":1,\"view\":0,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-bay-rain-v0-out50.png\"},{\"name\":\"out15\",\"d\":245.7,\"opacity\":1,\"view\":0,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-bay-rain-v0-out15.png\"}]",
+          "evidence": "真实连续驾驶+像素 A/B+截图"
+        },
+        {
+          "item": "竖屏402x776-reduced bay/rain/视角1 事件可辨且半透明阶段无行车净空侵入与叠亮",
+          "ok": false,
+          "detail": "[{\"name\":\"o10\",\"d\":79.2,\"opacity\":0.2618,\"view\":1,\"inView\":738,\"boxDiff\":205,\"boxPixels\":880,\"total\":216,\"roadDiff\":216,\"carDiff\":0,\"blowout\":11,\"maxDelta\":23,\"hudSame\":true,\"brighter\":0,\"darker\":138,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-bay-rain-v1-o10.png\"},{\"name\":\"o40\",\"d\":93.2,\"opacity\":0.6626,\"view\":1,\"inView\":738,\"boxDiff\":689,\"boxPixels\":1062,\"total\":1027,\"roadDiff\":714,\"carDiff\":0,\"blowout\":145,\"maxDelta\":55,\"hudSame\":true,\"brighter\":4,\"darker\":547,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-bay-rain-v1-o40.png\"},{\"name\":\"o75\",\"d\":113.2,\"opacity\":1,\"view\":1,\"inView\":738,\"boxDiff\":901,\"boxPixels\":1360,\"total\":1347,\"roadDiff\":11,\"carDiff\":0,\"blowout\":11,\"maxDelta\":81,\"hudSame\":true,\"brighter\":8,\"darker\":860,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-bay-rain-v1-o75.png\"},{\"name\":\"o100\",\"d\":152.2,\"opacity\":1,\"view\":1,\"inView\":738,\"boxDiff\":1616,\"boxPixels\":2116,\"total\":2145,\"roadDiff\":0,\"carDiff\":0,\"blowout\":10,\"maxDelta\":135,\"hudSame\":true,\"brighter\":18,\"darker\":1445,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-bay-rain-v1-o100.png\"},{\"name\":\"out50\",\"d\":245.7,\"opacity\":1,\"view\":1,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-bay-rain-v1-out50.png\"},{\"name\":\"out15\",\"d\":245.7,\"opacity\":1,\"view\":1,\"inView\":0,\"boxDiff\":0,\"boxPixels\":0,\"total\":0,\"roadDiff\":0,\"carDiff\":0,\"blowout\":0,\"maxDelta\":0,\"hudSame\":true,\"brighter\":0,\"darker\":0,\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-deep-竖屏402x776-reduced-bay-rain-v1-out15.png\"}]",
+          "evidence": "真实连续驾驶+像素 A/B+截图"
+        },
+        {
+          "item": "竖屏402x776-reduced 深度视觉驾驶期间无写类 RPC、无脚本错误",
+          "ok": true,
+          "detail": "{\"errs\":[],\"blocked\":[],\"rpc\":[\"resolve_session\"]}",
+          "evidence": "模拟SDK+拦截"
+        }
+      ]
+    },
+    "laps": {
+      "summary": {
+        "total": 3,
+        "pass": 2,
+        "fail": 1
+      },
+      "meta": {
+        "at": "2026-12-24T03:23:11.494Z",
+        "elapsedMs": 7197,
+        "node": "v22.23.4",
+        "browser": "桌面 Chrome 159 via Playwright channel=chrome（WebGL2/SwiftShader）",
+        "env": "离线 game.invalid + 模拟 SDK + 合成存档；合成账号 10007；桌面模拟不描述为实体手机实测",
+        "part": "laps",
+        "productSha256": "89c5a5b15caae18d6f2a6984dd5fd4fbbecf1632d5e2fbf89b4cefce5663cdef",
+        "baselineSha256": "b89817f8a8017c4a0372d66fba184d1154b2d69d886f191faa913768fd63f281"
+      },
+      "results": [
+        {
+          "item": "port 连续两圈真实单圈驾驶中事件复现且状态一致",
+          "ok": false,
+          "detail": "[{\"lap\":1,\"reached\":1,\"d\":1202.3,\"opacity\":1,\"offset\":[-1.34,-0.1,5.55],\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-lap-port-lap1-window.png\",\"ab\":{\"w\":1280,\"h\":800,\"opacity\":1,\"visible\":true,\"box\":[531,588,701,612],\"carBox\":[558,223,627,292],\"total\":0,\"boxDiff\":0,\"boxPixels\":4275,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"brighter\":0,\"darker\":0,\"hudSame\":true,\"glError\":0},\"phase\":\"race\"},{\"lap\":2,\"reached\":1,\"d\":1202.3,\"opacity\":1,\"offset\":[-1.34,-0.1,5.55],\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-lap-port-lap2-window.png\",\"ab\":{\"w\":1280,\"h\":800,\"opacity\":1,\"visible\":true,\"box\":[531,588,701,612],\"carBox\":[558,223,627,292],\"total\":0,\"boxDiff\":0,\"boxPixels\":4275,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":0,\"blowout\":0,\"brighter\":0,\"darker\":0,\"hudSame\":true,\"glError\":0},\"phase\":\"race\"}]",
+          "evidence": "真实 #trial 单圈连续驾驶两圈"
+        },
+        {
+          "item": "bay 连续两圈真实单圈驾驶中事件复现且状态一致",
+          "ok": true,
+          "detail": "[{\"lap\":1,\"reached\":1,\"d\":142.3,\"opacity\":1,\"offset\":[3.04,-0.22,-4.85],\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-lap-bay-lap1-window.png\",\"ab\":{\"w\":1280,\"h\":800,\"opacity\":1,\"visible\":true,\"box\":[756,475,856,500],\"carBox\":[521,246,590,315],\"total\":2368,\"boxDiff\":1845,\"boxPixels\":2626,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":145,\"blowout\":74,\"brighter\":45,\"darker\":1612,\"hudSame\":true,\"glError\":0},\"phase\":\"race\"},{\"lap\":2,\"reached\":1,\"d\":142.3,\"opacity\":1,\"offset\":[3.04,-0.22,-4.85],\"shot\":\"/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d10/shots/d10-lap-bay-lap2-window.png\",\"ab\":{\"w\":1280,\"h\":800,\"opacity\":1,\"visible\":true,\"box\":[756,475,856,500],\"carBox\":[521,246,590,315],\"total\":2368,\"boxDiff\":1845,\"boxPixels\":2626,\"roadDiff\":0,\"carDiff\":0,\"maxDelta\":145,\"blowout\":74,\"brighter\":45,\"darker\":1612,\"hudSame\":true,\"glError\":0},\"phase\":\"race\"}]",
+          "evidence": "真实 #trial 单圈连续驾驶两圈"
+        },
+        {
+          "item": "多圈次驾驶无写类 RPC 与脚本错误",
+          "ok": true,
+          "detail": "{\"errs\":[],\"blocked\":[]}",
+          "evidence": "模拟SDK+拦截"
+        }
+      ]
+    },
+    "perf": {
+      "summary": {
+        "total": 6,
+        "pass": 6,
+        "fail": 0
+      },
+      "meta": {
+        "at": "2026-12-24T03:36:50.210Z",
+        "elapsedMs": 146941,
+        "node": "v22.23.4",
+        "browser": "桌面 Chrome 159 via Playwright channel=chrome（WebGL2/SwiftShader）",
+        "env": "离线 game.invalid + 模拟 SDK + 合成存档；合成账号 10007；桌面模拟不描述为实体手机实测",
+        "part": "perf",
+        "productSha256": "89c5a5b15caae18d6f2a6984dd5fd4fbbecf1632d5e2fbf89b4cefce5663cdef",
+        "baselineSha256": "b89817f8a8017c4a0372d66fba184d1154b2d69d886f191faa913768fd63f281"
+      },
+      "results": [
+        {
+          "item": "竖屏402x776 事件窗口帧时间中位数与 P95 相对基线 a2659f5 无明显退化",
+          "ok": true,
+          "detail": "{\"baseline\":{\"port\":[0.7,1.7],\"bay\":[0.4,0.7]},\"current\":{\"port\":[0.7,1.3],\"bay\":[0.3,0.5]}}",
+          "evidence": "7 轮交替同条件采样"
+        },
+        {
+          "item": "竖屏402x776 含事件固定图切图耗时与基线相当",
+          "ok": true,
+          "detail": "{\"baseline\":[66,57.3],\"current\":[65,56.9]}",
+          "evidence": "12/24 次切图"
+        },
+        {
+          "item": "竖屏402x776 反复切图后 WebGL 活动资源仅常驻 +1 事件网格且无泄漏、着色器链接与渲染状态正确",
+          "ok": true,
+          "detail": "{\"baseline\":[{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":20},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":140,\"deleted\":92},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":284,\"deleted\":236}],\"current\":[{\"buffer\":16,\"vertexArray\":16,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":72,\"deleted\":22},{\"buffer\":16,\"vertexArray\":16,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":168,\"deleted\":118},{\"buffer\":16,\"vertexArray\":16,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":360,\"deleted\":310},{\"programs\":7,\"linked\":7,\"linkFailures\":0,\"eventOpacityUniform\":true,\"cityLinked\":true},{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}],\"note\":\"相对基线固定 +1 buffer/VAO 为常驻单张事件网格；12/24 次切图后活动对象零增长、create/delete 等量配对\"}",
+          "evidence": "WebGL2 create/delete 计数+GL 状态"
+        },
+        {
+          "item": "PC1280x800 事件窗口帧时间中位数与 P95 相对基线 a2659f5 无明显退化",
+          "ok": true,
+          "detail": "{\"baseline\":{\"port\":[0.6,3.5],\"bay\":[0.4,0.9]},\"current\":{\"port\":[0.7,1.5],\"bay\":[0.4,0.7]}}",
+          "evidence": "7 轮交替同条件采样"
+        },
+        {
+          "item": "PC1280x800 含事件固定图切图耗时与基线相当",
+          "ok": true,
+          "detail": "{\"baseline\":[68.5,58.6],\"current\":[61.4,55.8]}",
+          "evidence": "12/24 次切图"
+        },
+        {
+          "item": "PC1280x800 反复切图后 WebGL 活动资源仅常驻 +1 事件网格且无泄漏、着色器链接与渲染状态正确",
+          "ok": true,
+          "detail": "{\"baseline\":[{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":20},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":140,\"deleted\":92},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":284,\"deleted\":236}],\"current\":[{\"buffer\":16,\"vertexArray\":16,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":72,\"deleted\":22},{\"buffer\":16,\"vertexArray\":16,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":168,\"deleted\":118},{\"buffer\":16,\"vertexArray\":16,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":360,\"deleted\":310},{\"programs\":7,\"linked\":7,\"linkFailures\":0,\"eventOpacityUniform\":true,\"cityLinked\":true},{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}],\"note\":\"相对基线固定 +1 buffer/VAO 为常驻单张事件网格；12/24 次切图后活动对象零增长、create/delete 等量配对\"}",
+          "evidence": "WebGL2 create/delete 计数+GL 状态"
+        }
+      ]
+    },
+    "regress": {
+      "summary": {
+        "total": 10,
+        "pass": 10,
+        "fail": 0
+      },
+      "meta": {
+        "at": "2026-12-24T03:15:01.717Z",
+        "elapsedMs": 7934,
+        "node": "v22.23.4",
+        "browser": "桌面 Chrome 159 via Playwright channel=chrome（WebGL2/SwiftShader）",
+        "env": "离线 game.invalid + 模拟 SDK + 合成存档；合成账号 10007；桌面模拟不描述为实体手机实测",
+        "part": "regress",
+        "productSha256": "89c5a5b15caae18d6f2a6984dd5fd4fbbecf1632d5e2fbf89b4cefce5663cdef",
+        "baselineSha256": "b89817f8a8017c4a0372d66fba184d1154b2d69d886f191faa913768fd63f281"
+      },
+      "results": [
+        {
+          "item": "R1 六景观坐标、弯道、网格与基线 a2659f5 一致且仅夜港/海湾有事件",
+          "ok": true,
+          "detail": "[{\"id\":\"port\",\"event\":\"train\",\"hashes\":[\"fda55bc9:28704\",\"0a792ee8:1245036\",\"995a5577:11856\",\"b38c3c47:283998\",\"899cd5f1:2812290\"],\"baseHashes\":[\"fda55bc9:28704\",\"0a792ee8:1245036\",\"995a5577:11856\",\"b38c3c47:283998\",\"899cd5f1:2812290\"],\"match\":true},{\"id\":\"bay\",\"event\":\"whales\",\"hashes\":[\"0790e6a5:28080\",\"d9e7f3b0:1039857\",\"af2298e1:50193\",\"c9d67482:184626\",\"67ef42d7:88647\"],\"baseHashes\":[\"0790e6a5:28080\",\"d9e7f3b0:1039857\",\"af2298e1:50193\",\"c9d67482:184626\",\"67ef42d7:88647\"],\"match\":true},{\"id\":\"ice\",\"event\":null,\"hashes\":[\"98a97e1d:32214\",\"e9b0e19f:1212549\",\"a5636940:12870\",\"8909a3c7:150423\",\"0facc4fe:262158\"],\"baseHashes\":[\"98a97e1d:32214\",\"e9b0e19f:1212549\",\"a5636940:12870\",\"8909a3c7:150423\",\"0facc4fe:262158\"],\"match\":true},{\"id\":\"mesa\",\"event\":null,\"hashes\":[\"31d5e4e2:29406\",\"af9deaa6:1104246\",\"7d61f857:34944\",\"0809daee:135408\",\"9a47b9fe:1068639\"],\"baseHashes\":[\"31d5e4e2:29406\",\"af9deaa6:1104246\",\"7d61f857:34944\",\"0809daee:135408\",\"9a47b9fe:1068639\"],\"match\":true},{\"id\":\"orbit\",\"event\":null,\"hashes\":[\"b93995e9:35490\",\"3b71375e:1585974\",\"bd59a225:42120\",\"c2c9a1da:403416\",\"83f2465f:971568\"],\"baseHashes\":[\"b93995e9:35490\",\"3b71375e:1585974\",\"bd59a225:42120\",\"c2c9a1da:403416\",\"83f2465f:971568\"],\"match\":true},{\"id\":\"rift\",\"event\":null,\"hashes\":[\"cc75e584:37752\",\"ff94efda:1437813\",\"b89ea54a:38376\",\"c919755c:181779\",\"9e6a7b5a:1356108\"],\"baseHashes\":[\"cc75e584:37752\",\"ff94efda:1437813\",\"b89ea54a:38376\",\"c919755c:181779\",\"9e6a7b5a:1356108\"],\"match\":true}]",
+          "evidence": "[探针] 网格哈希"
+        },
+        {
+          "item": "R2 随机赛道与 R1 地图码载入正常且随机图不继承场景事件",
+          "ok": true,
+          "detail": "{\"styles\":[true,true,true],\"r2h\":\"R2-H-1QP0P1Y\",\"r2Event\":null,\"r1\":\"R1-0000001\",\"r1Event\":null}",
+          "evidence": "真实地图册表单"
+        },
+        {
+          "item": "每日挑战预览与真实开赛仍只接受 R1，拒绝 R2 且分享文本可用",
+          "ok": true,
+          "detail": "{\"dailyMeta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"previewR2\":\"rejected:bad map code\",\"startR2\":false,\"previewR1\":\"allowed\",\"previewCode\":\"R1-0000001\",\"previewPath\":\"M93.5,51.7L93.5,51.0L93.5,50.3L93.6,49.5L93.6,48.8L93.6,48.1L93.7,47.4L93.7,46.7L93.8,46.0L93.9,45.3L93.9,44.6L93.9,43.9L94.0,43.2L94.0,42.5L94.0,41.8L94.0,41.1L94.0,40.3L93.9,39.6L93.8,38.9L93.7,38.2L93.6,37.5L93.5,36.8L93.3,36.2L93.0,35.5L92.8,34.8L92.5,34.2L92.3,33.5L92.0,32.9L91.6,32.3L91.3,31.7L91.0,31.1L90.6,30.5L90.2,29.9L89.8,29.3L89.5,28.7L89.0,28.1L88.6,27.5L88.2,27.0L87.8,26.4L87.4,25.9L86.9,25.3L86.5,24.7L86.0,24.2L85.6,23.6L85.1,23.1L84.7,22.6L84.2,22.0L83.7,21.5L83.3,21.0L82.8,20.5L82.3,20.0L81.8,19.5L81.3,19.0L80.8,18.5L80.2,18.0L79.7,17.6L79.1,17.1L78.6,16.7L78.0,16.3L77.4,15.9L76.9,15.5L76.3,15.1L75.6,14.8L75.0,14.4L74.4,14.1L73.8,13.8L73.1,13.5L72.5,13.2L71.9,12.9L71.2,12.6L70.6,12.4L69.9,12.1L69.2,11.9L68.6,11.7L67.9,11.5L67.2,11.3L66.5,11.1L65.8,11.0L65.1,10.9L64.4,10.8L63.7,10.8L63.0,10.8L62.3,10.8L61.6,10.9L60.9,11.0L60.2,11.2L59.5,11.3L58.8,11.5L58.2,11.8L57.5,12.0L56.9,12.3L56.2,12.6L55.6,12.9L54.9,13.2L54.3,13.6L53.7,13.9L53.1,14.3L52.5,14.7L51.9,15.1L51.3,15.5L50.8,15.9L50.2,16.3L49.6,16.7L49.1,17.2L48.5,17.7L48.0,18.1L47.6,18.7L47.1,19.2L46.7,19.8L46.4,20.4L46.0,21.1L45.7,21.7L45.4,22.3L45.1,23.0L44.8,23.6L44.5,24.2L44.2,24.9L43.8,25.5L43.5,26.1L43.1,26.7L42.7,27.3L42.3,27.9L41.8,28.4L41.3,28.8L40.7,29.2L40.0,29.5L39.4,29.8L38.7,30.0L38.0,30.1L37.3,30.2L36.6,30.3L35.9,30.3L35.2,30.4L34.5,30.4L33.8,30.5L33.1,30.5L32.4,30.6L31.7,30.7L31.0,30.9L30.3,31.0L29.6,31.2L28.9,31.4L28.2,31.6L27.6,31.7L26.9,31.9L26.2,32.0L25.5,32.2L24.8,32.3L24.1,32.5L23.4,32.6L22.7,32.8L22.0,33.0L21.3,33.1L20.7,33.3L20.0,33.5L19.3,33.7L18.6,33.9L17.9,34.1L17.3,34.4L16.6,34.7L16.0,35.0L15.4,35.3L14.7,35.6L14.1,36.0L13.6,36.4L13.0,36.9L12.5,37.4L12.0,37.9L11.5,38.4L11.1,38.9L10.7,39.5L10.2,40.1L9.9,40.7L9.5,41.3L9.1,41.9L8.8,42.5L8.5,43.1L8.2,43.8L7.9,44.4L7.6,45.1L7.4,45.8L7.1,46.4L6.9,47.1L6.7,47.8L6.5,48.5L6.4,49.2L6.3,49.9L6.2,50.6L6.1,51.3L6.0,52.0L6.0,52.7L6.0,53.4L6.1,54.1L6.1,54.8L6.2,55.5L6.3,56.2L6.5,56.9L6.6,57.6L6.8,58.3L7.0,59.0L7.2,59.6L7.4,60.3L7.7,61.0L7.9,61.6L8.2,62.3L8.5,62.9L8.8,63.6L9.1,64.2L9.4,64.8L9.8,65.5L10.2,66.1L10.5,66.7L10.9,67.3L11.3,67.8L11.8,68.4L12.2,68.9L12.7,69.5L13.2,70.0L13.7,70.5L14.2,71.0L14.7,71.4L15.3,71.9L15.8,72.4L16.4,72.8L16.9,73.2L17.5,73.6L18.1,74.0L18.7,74.4L19.3,74.8L19.9,75.2L20.5,75.6L21.1,75.9L21.7,76.3L22.3,76.6L23.0,76.9L23.6,77.3L24.2,77.6L24.9,77.9L25.5,78.2L26.2,78.4L26.9,78.7L27.5,78.9L28.2,79.1L28.9,79.3L29.6,79.5L30.3,79.6L31.0,79.8L31.6,79.9L32.3,80.1L33.0,80.2L33.7,80.3L34.4,80.4L35.1,80.5L35.9,80.5L36.6,80.6L37.3,80.7L38.0,80.7L38.7,80.7L39.4,80.7L40.1,80.6L40.8,80.5L41.5,80.4L42.2,80.2L42.9,80.1L43.6,79.9L44.3,79.7L44.9,79.6L45.6,79.4L46.3,79.3L47.0,79.2L47.7,79.1L48.4,79.1L49.1,79.1L49.8,79.2L50.5,79.3L51.2,79.5L51.9,79.8L52.5,80.1L53.1,80.5L53.7,80.8L54.3,81.2L54.9,81.6L55.5,82.0L56.1,82.4L56.7,82.8L57.3,83.1L57.9,83.5L58.5,83.8L59.1,84.2L59.8,84.5L60.4,84.7L61.1,85.0L61.8,85.2L62.4,85.5L63.1,85.8L63.7,86.0L64.4,86.3L65.0,86.6L65.7,86.8L66.4,87.1L67.0,87.3L67.7,87.6L68.4,87.8L69.0,88.0L69.7,88.3L70.4,88.5L71.1,88.6L71.8,88.8L72.4,89.0L73.1,89.1L73.9,89.2L74.6,89.2L75.3,89.2L76.0,89.2L76.7,89.1L77.4,88.9L78.0,88.7L78.7,88.5L79.4,88.2L80.0,87.9L80.6,87.5L81.2,87.1L81.8,86.7L82.4,86.3L82.9,85.9L83.5,85.4L84.0,85.0L84.5,84.5L85.0,84.0L85.5,83.5L86.0,83.0L86.5,82.4L87.0,81.9L87.4,81.4L87.9,80.8L88.3,80.2L88.7,79.7L89.1,79.1L89.5,78.5L89.9,77.9L90.2,77.3L90.5,76.7L90.8,76.0L91.1,75.4L91.4,74.7L91.6,74.0L91.8,73.4L92.0,72.7L92.2,72.0L92.4,71.4L92.6,70.7L92.8,70.0L92.9,69.3L93.1,68.6L93.2,67.9L93.3,67.2L93.5,66.5L93.6,65.8L93.7,65.1L93.7,64.4L93.8,63.7L93.8,63.0L93.9,62.3L93.9,61.6L93.9,60.9L93.8,60.2L93.8,59.5L93.8,58.8L93.8,58.0L93.7,57.3L93.7,56.6L93.6,55.9L93.6,55.2L93.6,54.5L93.5,53.8L93.5,53.1L93.5,52.4Z\",\"previewVisible\":true,\"startR1\":true,\"startedCourse\":\"R1-0000001\",\"shareLink\":null,\"shareText\":null,\"dailyState\":{\"daily\":true,\"rule\":1,\"code\":\"R1-0000001\"}}",
+          "evidence": "真实每日面板+开赛+只读探针"
+        },
+        {
+          "item": "每日分享文本保留 R1 赛题与平台 sharecode",
+          "ok": true,
+          "detail": "{\"text\":\"超限环线 · 每日挑战 #1\\n赛题 R1-0000001 · 晴朗 · 单圈计时 · 取今日最快圈\\n打开挑战：https://game.invalid/?sharecode=QRQW5M6N5G&share=1.1\",\"state\":\"分享文本已复制，可发送给朋友。\"}",
+          "evidence": "真实分享按钮"
+        },
+        {
+          "item": "A5 新规则/经典规则单圈与影子入口保持",
+          "ok": true,
+          "detail": "{\"v2\":{\"rule\":2,\"LAPS\":1,\"cars\":1},\"v1\":{\"rule\":1,\"LAPS\":1,\"cars\":1}}",
+          "evidence": "真实入口"
+        },
+        {
+          "item": "B1 淘汰赛 / B3 追击与检查点 / 海湾禁入规则保持",
+          "ok": true,
+          "detail": "{\"b1\":{\"elimination\":true,\"LAPS\":5,\"cars\":6},\"pursuit\":{\"pursuit\":true,\"cars\":2,\"gap\":80},\"checkpoint\":{\"checkpoint\":true,\"remaining\":9,\"points\":3},\"bayFree\":{\"pursuit\":\"blocked\",\"checkpoint\":\"blocked\"}}",
+          "evidence": "[探针] 规则"
+        },
+        {
+          "item": "B2 雾岭下行与 B3 赛制面板入口可见",
+          "ok": true,
+          "detail": "{\"text\":\" 更多赛制× 末位淘汰赛 夜港高架 · 约 2–3 分钟每圈淘汰最后一位车手，坚持到最后获胜。出局后可以重试。 开始淘汰赛 雾岭下行 雾岭森林 · 4.63 km · 约 1 分钟从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。 开始雾岭下行 追击赛 夜港高架 · 约 20–35 秒对手领先 80 米出发，先到终点\"}",
+          "evidence": "真实面板"
+        },
+        {
+          "item": "C 生涯海湾关卡真实入口与赛制保持",
+          "ok": true,
+          "detail": "{\"id\":\"bay-time\",\"course\":\"bay\",\"LAPS\":1,\"cars\":1}",
+          "evidence": "真实章节按钮"
+        },
+        {
+          "item": "三站/六站杯赛顺序与 R1 校验不变",
+          "ok": true,
+          "detail": "{\"three\":[5,1,3],\"six\":[5,0,1,2,3,4],\"r1\":true}",
+          "evidence": "[探针] 只读"
+        },
+        {
+          "item": "存档快照完整、旧数据未污染、无写类 RPC 与脚本错误",
+          "ok": true,
+          "detail": "{\"keys\":{\"record\":\"{\\\"pb\\\":55000,\\\"lap\\\":27000}\",\"career\":\"{\\\"xp\\\":5000,\\\"credits\\\":12345,\\\"races\\\":40,\\\"wins\\\":15,\\\"owned\\\":[\\\"no77\\\"]}\",\"cup3\":\"{\\\"size\\\":3,\\\"start\\\":0,\\\"level\\\":1,\\\"rounds\\\":[{\\\"order\\\":[0,1,2,3,4,5],\\\"time\\\":126000,\\\"car\\\":0,\\\"paint\\\":0,\\\"flame\\\":0}]}\",\"dailyPlayer\":\"D10-TOURIST-00000001\",\"maps\":\"{\\\"stars\\\":[\\\"R1-0000001\\\",\\\"R2-H-0000002\\\",\\\"R2-M-0000003\\\"],\\\"recent\\\":[\\\"R1-0000005\\\",\\\"R2-T-0000004\\\"]}\"},\"failed\":[],\"snapshotKeys\":8,\"errs\":[],\"blocked\":[],\"rpc\":[\"resolve_session\",\"current_challenge\",\"my_rank\",\"claim_entry\",\"current_challenge\",\"my_rank\"]}",
+          "evidence": "collectSave+模拟SDK"
+        }
+      ]
+    },
+    "local": {
+      "summary": {
+        "total": 48,
+        "pass": 48,
+        "fail": 0
+      },
+      "meta": {
+        "at": "2026-12-24T03:39:27.742Z",
+        "elapsedMs": 36173,
+        "node": "v22.23.4",
+        "browser": "桌面 Chrome 159 via Playwright channel=chrome（WebGL2/SwiftShader）",
+        "env": "离线 game.invalid + 模拟 SDK + 合成存档；合成账号 10007；桌面模拟不描述为实体手机实测",
+        "part": "local",
+        "productSha256": "89c5a5b15caae18d6f2a6984dd5fd4fbbecf1632d5e2fbf89b4cefce5663cdef",
+        "baselineSha256": "b89817f8a8017c4a0372d66fba184d1154b2d69d886f191faa913768fd63f281"
+      },
+      "results": [
+        {
+          "item": "本地套件 d10-scenic-events 通过",
+          "ok": true,
+          "detail": "通过：真实切图函数资源释放和两条路线轨道/物理基线",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 d9-r2-core 通过",
+          "ok": true,
+          "detail": "通过：120 个 R2 种子、三风格、独立几何约束、复现和安全回退",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 d9-r2-fallback 通过",
+          "ok": true,
+          "detail": "通过：强制 32 次失败后，三风格实际进入安全回退",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 d9-r2-play 通过",
+          "ok": true,
+          "detail": "通过：三风格道路/护栏/场景网格及新旧计时规则连续单圈",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 d9-r2-book 通过",
+          "ok": true,
+          "detail": "通过：R1/R2 地图册、地图码载入、每日赛隔离及定向清理",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 d9-r2-cloud 通过",
+          "ok": true,
+          "detail": "通过：R1/R2 混合地图册云快照、旧档恢复与撤销",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 d9-r2-daily 通过",
+          "ok": true,
+          "detail": "通过：每日预览与开赛均严格限定 R1",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 d1-r1-baseline 通过",
+          "ok": true,
+          "detail": "通过：六景观 R1 生成数据与变更前完整样本一致",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 d1-r1-mesh-baseline 通过",
+          "ok": true,
+          "detail": "通过：六景观 R1 护栏及地标几何与变更前一致",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 d7-d8-port-rift 通过",
+          "ok": true,
+          "detail": "通过：连续弯参照、固定熔岩隔离、采样净空和原驾驶物理",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 d5-d6-orbit-rift 通过",
+          "ok": true,
+          "detail": "通过：光环间距、熔岩颜色、采样净空、R1 隔离与驾驶物理",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 d3-d4-scene 通过",
+          "ok": true,
+          "detail": "通过：冰湖预告、峡谷轮廓、采样净空及原驾驶物理隔离",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 d2-bay-tunnel 通过",
+          "ok": true,
+          "detail": "通过：海湾隧道平滑遮蔽、行车净空、场景接入与物理隔离",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 e1-trial-recap 通过",
+          "ok": true,
+          "detail": "通过：120 米失时区间、异常数据、首圈/新纪录、旧三段与每日回调",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 d1-bay-lighthouse 通过",
+          "ok": true,
+          "detail": "通过：落日海湾灯塔场景接入、几何净空和玩法数据隔离",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 c-chapter-progress 通过",
+          "ok": true,
+          "detail": "通过：旧档空初始化、最高星、最佳时间、奖励幂等和损坏保护",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 c-chapter-storage 通过",
+          "ok": true,
+          "detail": "通过：旧档保留、写入失败、损坏保护、云快照、恢复及撤销",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 c-chapter-objectives 通过",
+          "ok": true,
+          "detail": "通过：六关目标、指定 S 弯、三星层级和章节内顺序",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 c-chapter-engine 通过",
+          "ok": true,
+          "detail": "通过：任务地图/赛制隔离、单圈和真实 S 弯事件",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 c-chapter-flow 通过",
+          "ok": true,
+          "detail": "通过：章节解锁、结算、重复奖励、旧数据隔离和退出恢复设置",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 c-chapter-continuous 通过",
+          "ok": true,
+          "detail": "通过：落日海湾续时与追击连续物理通关 {\"time\":24.6408617020372,\"remaining\":5.359138297961743,\"pursuit\":24.49118250292611}",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 a5-trial-entry 通过",
+          "ok": true,
+          "detail": "通过：新旧入口、成绩读取、重开、返回与每日版本隔离",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 a5-trial-result 通过",
+          "ok": true,
+          "detail": "通过：新旧成绩分别结算、显示、三段比较和每日回调隔离",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 a5-rule-isolation 通过",
+          "ok": true,
+          "detail": "通过：显式规则、旧影子、天气、新旧键隔离、每日固定 v1 和随机地图清理",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 a5-cloud-rule-isolation 通过",
+          "ok": true,
+          "detail": "通过：新旧规则云快照收集、摘要、已有键恢复和差异比较；另确认现有撤销不删除新增键",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 a5-restore-undo 通过",
+          "ok": true,
+          "detail": "通过：新增键撤销、修改保留、重复/旧备份、身份保护、存储失败回滚和不完整备份保护",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 elimination-core 通过",
+          "ok": true,
+          "detail": "通过：五轮决胜、首轮/决赛出局、同刻排序、插值及提前过线",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 elimination-engine 通过",
+          "ok": true,
+          "detail": "通过：连续比赛、真实物理五轮、淘汰车隔离、玩家冠亚军及重开复位",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 elimination-compat 通过",
+          "ok": true,
+          "detail": "通过：普通竞速、计时、每日、锦标赛固定输入与上线基线一致",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 elimination-entry 通过",
+          "ok": true,
+          "detail": "通过：赛制入口、重开、独立结算、返回和历史数据隔离",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 b2-entry 通过",
+          "ok": true,
+          "detail": "通过：单程入口、重开、独立结算与返回恢复",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 b2-open-track 通过",
+          "ok": true,
+          "detail": "通过：单程采样、端点方向与旧六图隔离",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 b2-drift 通过",
+          "ok": true,
+          "detail": "通过：两组松林 S 弯连续物理行驶和按键连漂",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 b2-mesh 通过",
+          "ok": true,
+          "detail": "通过：单程道路、护栏与森林场景真实网格生成",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 b2-landmark-geometry 通过",
+          "ok": true,
+          "detail": "通过：瀑布、湖面、大坝、小镇几何及道路净空",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 b2-season-compat 通过",
+          "ok": true,
+          "detail": "通过：旧三站/六站顺序与 R1 校验边界",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 b3-pursuit-core 通过",
+          "ok": true,
+          "detail": "通过：追击先后、同刻平局、被反超、失败距离和幂等",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 b3-pursuit-engine 通过",
+          "ok": true,
+          "detail": "通过：同一步对手先到时玩家无伪造过线记录",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 b3-pursuit-entry 通过",
+          "ok": true,
+          "detail": "通过：追击入口、重开、独立结算与返回恢复",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 b3-checkpoint-core 通过",
+          "ok": true,
+          "detail": "通过：过点与超时先后、恰好相等、多个检查点及幂等",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 b3-checkpoint-engine 通过",
+          "ok": true,
+          "detail": "通过：检查点续时、真实物理超时/完赛和重开",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 b3-checkpoint-entry 通过",
+          "ok": true,
+          "detail": "通过：续时入口、重开、独立结算与返回恢复",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 steering 通过",
+          "ok": true,
+          "detail": "转向、换向、漂移和计时赛检查通过",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 light-brake 通过",
+          "ok": true,
+          "detail": "通过：刹车取消 A1 衔接但不撤回已结算奖励",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 perfect-exit 通过",
+          "ok": true,
+          "detail": "通过：键盘释放与同方向双键",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 neutral-steering 通过",
+          "ok": true,
+          "detail": "通过：中线停舵、反打、键盘并用、独立触点、取消、释放和模式隔离",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 progressive-steering 通过",
+          "ok": true,
+          "detail": "通过：渐进舵量、镜像、满舵、键盘、多指、轻刹、主动出弯与模式隔离",
+          "evidence": "Node 本地测试"
+        },
+        {
+          "item": "本地套件 daily-challenge 通过",
+          "ok": true,
+          "detail": "全部客户端隔离测试通过",
+          "evidence": "Node 本地测试"
+        }
+      ]
+    },
+    "existing": {
+      "summary": {
+        "total": 27,
+        "pass": 22,
+        "fail": 5
+      },
+      "meta": {
+        "at": "2026-12-24T04:25:59.258Z",
+        "elapsedMs": 2789879,
+        "node": "v22.23.4",
+        "browser": "桌面 Chrome 159 via Playwright channel=chrome（WebGL2/SwiftShader）",
+        "env": "离线 game.invalid + 模拟 SDK + 合成存档；合成账号 10007；桌面模拟不描述为实体手机实测",
+        "part": "existing",
+        "productSha256": "89c5a5b15caae18d6f2a6984dd5fd4fbbecf1632d5e2fbf89b4cefce5663cdef",
+        "baselineSha256": "b89817f8a8017c4a0372d66fba184d1154b2d69d886f191faa913768fd63f281"
+      },
+      "results": [
+        {
+          "item": "既有 Playwright 回归 daily-page 通过",
+          "ok": true,
+          "detail": "每日挑战页面回归通过",
+          "evidence": "浏览器回归"
+        },
+        {
+          "item": "既有 Playwright 回归 device-verification 通过",
+          "ok": true,
+          "detail": "=== 汇总：34 项，通过 34，失败 0 === |  | 真机不可自动化（须按清单在实体设备执行）：真实成绩写入云端、真实跨日换题、真机 GPU 帧率与渲染。",
+          "evidence": "浏览器回归"
+        },
+        {
+          "item": "既有 Playwright 回归 daily-share 通过",
+          "ok": true,
+          "detail": "PC1280x800-布局: 3/3 | 总计 84/84 通过 | 每日挑战分享验证全部通过（桌面 Chrome 模拟视口，非实体真机）",
+          "evidence": "浏览器回归"
+        },
+        {
+          "item": "既有 Playwright 回归 daily-share-autoopen 通过",
+          "ok": true,
+          "detail": "sharecode 保留: 1/1 | 总计 48/48 通过 | 分享链接自动打开验证全部通过（桌面 Chrome 模拟视口，非实体真机）",
+          "evidence": "浏览器回归"
+        },
+        {
+          "item": "既有 Playwright 回归 top-menu-bar 通过",
+          "ok": true,
+          "detail": " | ===== 汇总 ===== | 91/91 通过",
+          "evidence": "浏览器回归"
+        },
+        {
+          "item": "既有 Playwright 回归 nonrace-layout 通过",
+          "ok": true,
+          "detail": "  PC1280x800: 29/29 |  | ALL nonrace layout checks passed",
+          "evidence": "浏览器回归"
+        },
+        {
+          "item": "既有 Playwright 回归 logged-in-ui 通过",
+          "ok": true,
+          "detail": "=== 汇总 === 共 96 项，通过 96，失败 0 | 全部登录态 UI 分支验证通过（本地模拟、合成账号，非真实账号/云端）",
+          "evidence": "浏览器回归"
+        },
+        {
+          "item": "既有 Playwright 回归 cloud-save-ux 通过",
+          "ok": true,
+          "detail": " | 结果：50/50 通过 | 边界：桌面 Chrome 模拟视口 + 内存 mock SDK，非实体真机/微信内核；未连接真实云端，未使用真实玩家存档。",
+          "evidence": "浏览器回归"
+        },
+        {
+          "item": "既有 Playwright 回归 a5-restore-undo-browser 通过",
+          "ok": true,
+          "detail": "汇总：141/141 通过，0 失败",
+          "evidence": "浏览器回归"
+        },
+        {
+          "item": "既有 Playwright 回归 a5-trial-entry-browser 通过",
+          "ok": true,
+          "detail": "[A5 入口 PC1280x800/登录] 开始 | 汇总：279/279 通过，0 失败 | 合成快照体积样本：[{\"viewport\":\"竖屏402x776\",\"login\":false,\"chars\":106442,\"bytes\":106442,\"trialKeys\":{\"v1\":5,\"v2\":5}},{\"viewport\":\"竖屏402x776\",\"login\":true,\"chars\":106442,\"bytes\":106442,\"trialKeys\":{\"v1\":5,\"v2\":5}},{\"viewport\":\"横屏776x402\",\"login\":false,\"chars\":106442,\"bytes\":106442,\"trialKeys\":{\"v1\":5,\"v2\":5}},{\"viewport\":\"横屏776x402\",\"login\":true,\"chars\":106442,\"bytes\":106442,\"trialKeys\":{\"v1\":5,\"v2\":5}},{\"viewport\":\"PC1280x800\",\"login\":false,\"chars\":106442,\"bytes\":106442,\"trialKeys\":{\"v1\":5,\"v2\":5}},{\"viewport\":\"PC1280x800\",\"login\":true,\"chars\":106442,\"bytes\":106442,\"trialKeys\":{\"v1\":5,\"v2\":5}}]",
+          "evidence": "浏览器回归"
+        },
+        {
+          "item": "既有 Playwright 回归 a5-rule-isolation-browser 通过",
+          "ok": true,
+          "detail": "[A5 PC1280x800/登录] cloud checked | [A5 PC1280x800/登录] elimination checked | 汇总：210/210 通过，0 失败",
+          "evidence": "浏览器回归"
+        },
+        {
+          "item": "既有 Playwright 回归 a5-v2-physics-browser 通过",
+          "ok": true,
+          "detail": "[A5 v2 PC1280x800/登录] 开始 | [A5 v2 PC1280x800/登录] 完成 | 汇总：168/168 通过，0 失败",
+          "evidence": "浏览器回归"
+        },
+        {
+          "item": "既有 Playwright 回归 portrait-zoom-button 通过",
+          "ok": true,
+          "detail": " | === 汇总：63/63 === | 全部通过（桌面 Chrome 模拟视口，非实体真机）",
+          "evidence": "浏览器回归"
+        },
+        {
+          "item": "既有 Playwright 回归 text-selection-guard 通过",
+          "ok": true,
+          "detail": "PASS [PC1280x800] 全流程无页面脚本错误 — none |  | 总计 113 项：113 PASS / 0 FAIL",
+          "evidence": "浏览器回归"
+        },
+        {
+          "item": "既有 Playwright 回归 wechat-longpress 通过",
+          "ok": true,
+          "detail": "PASS [横屏776x402] 全流程无脚本错误 — none |  | 总计 18 项：18 PASS / 0 FAIL",
+          "evidence": "浏览器回归"
+        },
+        {
+          "item": "既有 Playwright 回归 account-ui 通过",
+          "ok": true,
+          "detail": "PASS  account UI flow, URL hygiene, offline degradation",
+          "evidence": "浏览器回归"
+        },
+        {
+          "item": "既有 Playwright 回归 username-toolbar 通过",
+          "ok": true,
+          "detail": " | ===== 汇总 ===== | 42/42 通过",
+          "evidence": "浏览器回归"
+        },
+        {
+          "item": "既有 Playwright 回归 d1-bay-lighthouse-browser 通过",
+          "ok": false,
+          "detail": "FAIL 横屏776x402/登录 海湾普通比赛入口与灯塔所在末段弯道区间一致 {\"course\":\"bay\",\"L\":1998,\"rails\":79989,\"lastBend\":{\"start\":1575,\"end\":1844,\"dir\":-1}} | FAIL PC1280x800/未登录 海湾普通比赛入口与灯塔所在末段弯道区间一致 {\"course\":\"bay\",\"L\":1998,\"rails\":79989,\"lastBend\":{\"start\":1575,\"end\":1844,\"dir\":-1}} | FAIL PC1280x800/登录 海湾普通比赛入口与灯塔所在末段弯道区间一致 {\"course\":\"bay\",\"L\":1998,\"rails\":79989,\"lastBend\":{\"start\":1575,\"end\":1844,\"dir\":-1}}",
+          "evidence": "浏览器回归"
+        },
+        {
+          "item": "既有 Playwright 回归 d2-e1-browser 通过",
+          "ok": false,
+          "detail": "汇总 [all]：260/262 通过，2 失败 | FAIL 竖屏402x776 反复切图后 WebGL 活动资源无泄漏且与基线一致 {\"baseline\":[{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":20},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":140,\"deleted\":92},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":284,\"deleted\":236}],\"current\":[{\"buffer\":16,\"vertexArray\":16,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":72,\"deleted\":22},{\"buffer\":16,\"vertexArray\":16,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":168,\"deleted\":118},{\"buffer\":16,\"vertexArray\":16,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":360,\"deleted\":310}],\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}} | FAIL PC1280x800 反复切图后 WebGL 活动资源无泄漏且与基线一致 {\"baseline\":[{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":20},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":140,\"deleted\":92},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":284,\"deleted\":236}],\"current\":[{\"buffer\":16,\"vertexArray\":16,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":72,\"deleted\":22},{\"buffer\":16,\"vertexArray\":16,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":168,\"deleted\":118},{\"buffer\":16,\"vertexArray\":16,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":360,\"deleted\":310}],\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}}",
+          "evidence": "浏览器回归"
+        },
+        {
+          "item": "既有 Playwright 回归 d3-d4-browser 通过",
+          "ok": false,
+          "detail": "汇总 [all]：291/293 通过，2 失败 | FAIL 竖屏402x776 反复切图后 WebGL 活动资源无泄漏且与基线一致 {\"baseline\":[{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":20},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":140,\"deleted\":92},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":284,\"deleted\":236}],\"current\":[{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":70,\"deleted\":22},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":142,\"deleted\":94},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":286,\"deleted\":238}],\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}} | FAIL PC1280x800 反复切图后 WebGL 活动资源无泄漏且与基线一致 {\"baseline\":[{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":20},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":140,\"deleted\":92},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":284,\"deleted\":236}],\"current\":[{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":70,\"deleted\":22},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":142,\"deleted\":94},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":286,\"deleted\":238}],\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}}",
+          "evidence": "浏览器回归"
+        },
+        {
+          "item": "既有 Playwright 回归 d5-d6-browser 通过",
+          "ok": false,
+          "detail": "[D6 真实驾驶 PC1280x800-login-晴-跟车-减少动态效果] | [D5/D6 性能对比 竖屏402x776] | [D5/D6 性能对比 PC1280x800]",
+          "evidence": "浏览器回归"
+        },
+        {
+          "item": "既有 Playwright 回归 d7-d8-browser 通过",
+          "ok": false,
+          "detail": "[D7 真实驾驶 横屏776x402-login-雨-跟车-减少动态效果] | [D7 真实驾驶 PC1280x800-guest-晴-跟车] | [D7 真实驾驶 PC1280x800-guest-雨-车头]",
+          "evidence": "浏览器回归"
+        },
+        {
+          "item": "既有 Playwright 回归 b1-elimination-browser 通过",
+          "ok": true,
+          "detail": "[B1 主矩阵 PC1280x800/登录] 开始 | [B1 既有功能 PC1280x800/登录] 开始 | 汇总：276/276 通过，0 失败",
+          "evidence": "浏览器回归"
+        },
+        {
+          "item": "既有 Playwright 回归 b3-checkpoint-browser 通过",
+          "ok": true,
+          "detail": "[B3 续时流程 PC1280x800/登录] | [B3 续时回归 PC1280x800/登录] | 汇总：265/265 通过，0 失败 -> b3-checkpoint-browser-report.json",
+          "evidence": "浏览器回归"
+        },
+        {
+          "item": "既有 Playwright 回归 b3-pursuit-browser 通过",
+          "ok": true,
+          "detail": "[B3 流程 PC1280x800/登录] | [B3 回归 PC1280x800/登录] | 汇总：235/235 通过，0 失败 -> b3-pursuit-browser-report.json",
+          "evidence": "浏览器回归"
+        },
+        {
+          "item": "既有 Playwright 回归 b2-mist-descent-browser 通过",
+          "ok": true,
+          "detail": "[B2 S弯边界 横屏776x402/探针边界] | [B2 S弯边界 PC1280x800/探针边界] | 汇总：268/268 通过，0 失败 -> b2-mist-descent-browser-report.json",
+          "evidence": "浏览器回归"
+        },
+        {
+          "item": "既有 Playwright 回归 c-career-browser 通过",
+          "ok": true,
+          "detail": "[C 回归 PC1280x800/未登录] | [C 回归 PC1280x800/登录] | C 章节浏览器验收： { total: 348, passed: 348, failed: 0 } sha 89c5a5b15caa",
+          "evidence": "浏览器回归"
+        }
+      ]
+    }
+  },
+  "summary": {
+    "total": 253,
+    "pass": 189,
+    "fail": 64
+  },
+  "existingSuites": {
+    "total": 27,
+    "pass": 22,
+    "fail": 5,
+    "timeout": 0
+  },
+  "ownSummary": {
+    "total": 226,
+    "pass": 167,
+    "fail": 59
+  }
+}

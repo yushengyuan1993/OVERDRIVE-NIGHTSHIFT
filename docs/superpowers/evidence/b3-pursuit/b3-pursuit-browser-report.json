@@ -1,9 +1,9 @@
 {
   "meta": {
-    "at": "2026-12-23T02:50:35.825Z",
+    "at": "2026-12-24T06:47:34.445Z",
     "node": "v22.23.4",
     "chrome": "Google Chrome 159.0.8154.113",
-    "htmlSha256": "2c52fbce4e8dee64b93716ad6ac444b3b1adcdda959352ee10f4b17b59f73322",
+    "htmlSha256": "81844f4b7cc05438f2059ce3a4bfc23153bb31a8fe3276dad5de5e16d3ae8c68",
     "mode": "离线 game.invalid + 内存桩模拟 SDK + 合成存档；桌面 Chrome 模拟视口，非实体手机；未验证微信内置浏览器",
     "environment": "竖屏402x776触控 / 横屏776x402触控 / PC1280x800PC × 登录/未登录；账号 10007 为合成账号",
     "evidencePolicy": "真实入口/按钮/键盘=Playwright；触点=CDP Input.dispatchTouchEvent；注入探针=读取真实内部函数状态或布置胜负边界；不布置连续驾驶位置；非实体手机实测；玩家主观体验未执行",
@@ -37,13 +37,13 @@
     {
       "item": "竖屏402x776/未登录 追击入口含地图/预计时长/胜利条件/重试说明",
       "ok": true,
-      "detail": "{\"start\":{\"found\":true,\"text\":\"开始追击赛\",\"visible\":true,\"rect\":{\"x\":43.0625,\"y\":705.90625,\"w\":315.859375,\"h\":56},\"inViewport\":true,\"reachable\":true,\"hit\":true,\"font\":\"18px\",\"color\":\"rgb(255, 255, 255)\",\"scrollHeight\":54,\"clientHeight\":54,\"overflowY\":\"visible\",\"open\":false,\"hidden\":false,\"attrs\":{\"id\":\"pursuitStart\",\"class\":\"secondary\"}},\"modesText\":\"更多赛制× 末位淘汰赛 夜港高架 · 约 2–3 分钟每圈淘汰最后一位车手，坚持到最后获胜。出局后可以重试。 开始淘汰赛 雾岭下行 雾岭森林 · 4.63 km · 约 1 分钟从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。 开始雾岭下行 追击赛 夜港高架 · 约 20–35 秒对手领先 80 米出发，先到终点获胜；失败或平局后可以重试。 开始追击赛\"}",
+      "detail": "{\"start\":{\"found\":true,\"text\":\"开始追击赛\",\"visible\":true,\"rect\":{\"x\":43.0625,\"y\":705.90625,\"w\":315.859375,\"h\":56},\"inViewport\":true,\"reachable\":true,\"hit\":true,\"font\":\"18px\",\"color\":\"rgb(255, 255, 255)\",\"scrollHeight\":54,\"clientHeight\":54,\"overflowY\":\"visible\",\"open\":false,\"hidden\":false,\"attrs\":{\"id\":\"pursuitStart\",\"class\":\"secondary\"}},\"modesText\":\"更多赛制× 末位淘汰赛 夜港高架 · 约 2–3 分钟每圈淘汰最后一位车手，坚持到最后获胜。出局后可以重试。 开始淘汰赛 雾岭下行 雾岭森林 · 4.63 km · 约 1 分钟从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。 开始雾岭下行 追击赛 夜港高架 · 约 20–35 秒对手领先 80 米出发，先到终点获胜；失败或平局后可以重试。 开始追击赛 检查点续时 夜港高架 · 约 25–35 秒初始 9 秒，每过一个检查点增加 7 秒，在时间耗尽前到达终点；失败后可以重试。 开始续时挑战\"}",
       "evidence": "真实文本+DOM 几何"
     },
     {
       "item": "竖屏402x776/未登录 面板可滚动且按钮可达、关闭按钮触控可点",
       "ok": true,
-      "detail": "{\"dialog\":{\"scrollHeight\":762,\"clientHeight\":720,\"overflowY\":\"auto\"},\"start\":{\"x\":43.0625,\"y\":705.90625,\"w\":315.859375,\"h\":56},\"close\":{\"x\":314.921875,\"y\":56.15625,\"w\":44,\"h\":44}}",
+      "detail": "{\"dialog\":{\"scrollHeight\":949,\"clientHeight\":720,\"overflowY\":\"auto\"},\"start\":{\"x\":43.0625,\"y\":705.90625,\"w\":315.859375,\"h\":56},\"close\":{\"x\":314.921875,\"y\":56.15625,\"w\":44,\"h\":44}}",
       "evidence": "DOM 几何"
     },
     {
@@ -277,13 +277,13 @@
     {
       "item": "竖屏402x776/登录 追击入口含地图/预计时长/胜利条件/重试说明",
       "ok": true,
-      "detail": "{\"start\":{\"found\":true,\"text\":\"开始追击赛\",\"visible\":true,\"rect\":{\"x\":43.0625,\"y\":705.90625,\"w\":315.859375,\"h\":56},\"inViewport\":true,\"reachable\":true,\"hit\":true,\"font\":\"18px\",\"color\":\"rgb(255, 255, 255)\",\"scrollHeight\":54,\"clientHeight\":54,\"overflowY\":\"visible\",\"open\":false,\"hidden\":false,\"attrs\":{\"id\":\"pursuitStart\",\"class\":\"secondary\"}},\"modesText\":\"更多赛制× 末位淘汰赛 夜港高架 · 约 2–3 分钟每圈淘汰最后一位车手，坚持到最后获胜。出局后可以重试。 开始淘汰赛 雾岭下行 雾岭森林 · 4.63 km · 约 1 分钟从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。 开始雾岭下行 追击赛 夜港高架 · 约 20–35 秒对手领先 80 米出发，先到终点获胜；失败或平局后可以重试。 开始追击赛\"}",
+      "detail": "{\"start\":{\"found\":true,\"text\":\"开始追击赛\",\"visible\":true,\"rect\":{\"x\":43.0625,\"y\":705.90625,\"w\":315.859375,\"h\":56},\"inViewport\":true,\"reachable\":true,\"hit\":true,\"font\":\"18px\",\"color\":\"rgb(255, 255, 255)\",\"scrollHeight\":54,\"clientHeight\":54,\"overflowY\":\"visible\",\"open\":false,\"hidden\":false,\"attrs\":{\"id\":\"pursuitStart\",\"class\":\"secondary\"}},\"modesText\":\"更多赛制× 末位淘汰赛 夜港高架 · 约 2–3 分钟每圈淘汰最后一位车手，坚持到最后获胜。出局后可以重试。 开始淘汰赛 雾岭下行 雾岭森林 · 4.63 km · 约 1 分钟从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。 开始雾岭下行 追击赛 夜港高架 · 约 20–35 秒对手领先 80 米出发，先到终点获胜；失败或平局后可以重试。 开始追击赛 检查点续时 夜港高架 · 约 25–35 秒初始 9 秒，每过一个检查点增加 7 秒，在时间耗尽前到达终点；失败后可以重试。 开始续时挑战\"}",
       "evidence": "真实文本+DOM 几何"
     },
     {
       "item": "竖屏402x776/登录 面板可滚动且按钮可达、关闭按钮触控可点",
       "ok": true,
-      "detail": "{\"dialog\":{\"scrollHeight\":762,\"clientHeight\":720,\"overflowY\":\"auto\"},\"start\":{\"x\":43.0625,\"y\":705.90625,\"w\":315.859375,\"h\":56},\"close\":{\"x\":314.921875,\"y\":56.15625,\"w\":44,\"h\":44}}",
+      "detail": "{\"dialog\":{\"scrollHeight\":949,\"clientHeight\":720,\"overflowY\":\"auto\"},\"start\":{\"x\":43.0625,\"y\":705.90625,\"w\":315.859375,\"h\":56},\"close\":{\"x\":314.921875,\"y\":56.15625,\"w\":44,\"h\":44}}",
       "evidence": "DOM 几何"
     },
     {
@@ -511,13 +511,13 @@
     {
       "item": "横屏776x402/未登录 追击入口含地图/预计时长/胜利条件/重试说明",
       "ok": true,
-      "detail": "{\"start\":{\"found\":true,\"text\":\"开始追击赛\",\"visible\":true,\"rect\":{\"x\":209.5,\"y\":692.8125,\"w\":357,\"h\":56},\"inViewport\":false,\"reachable\":true,\"hit\":false,\"font\":\"18px\",\"color\":\"rgb(255, 255, 255)\",\"scrollHeight\":54,\"clientHeight\":54,\"overflowY\":\"visible\",\"open\":false,\"hidden\":false,\"attrs\":{\"id\":\"pursuitStart\",\"class\":\"secondary\"}},\"modesText\":\"更多赛制× 末位淘汰赛 夜港高架 · 约 2–3 分钟每圈淘汰最后一位车手，坚持到最后获胜。出局后可以重试。 开始淘汰赛 雾岭下行 雾岭森林 · 4.63 km · 约 1 分钟从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。 开始雾岭下行 追击赛 夜港高架 · 约 20–35 秒对手领先 80 米出发，先到终点获胜；失败或平局后可以重试。 开始追击赛\"}",
+      "detail": "{\"start\":{\"found\":true,\"text\":\"开始追击赛\",\"visible\":true,\"rect\":{\"x\":209.5,\"y\":692.8125,\"w\":357,\"h\":56},\"inViewport\":false,\"reachable\":true,\"hit\":false,\"font\":\"18px\",\"color\":\"rgb(255, 255, 255)\",\"scrollHeight\":54,\"clientHeight\":54,\"overflowY\":\"visible\",\"open\":false,\"hidden\":false,\"attrs\":{\"id\":\"pursuitStart\",\"class\":\"secondary\"}},\"modesText\":\"更多赛制× 末位淘汰赛 夜港高架 · 约 2–3 分钟每圈淘汰最后一位车手，坚持到最后获胜。出局后可以重试。 开始淘汰赛 雾岭下行 雾岭森林 · 4.63 km · 约 1 分钟从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。 开始雾岭下行 追击赛 夜港高架 · 约 20–35 秒对手领先 80 米出发，先到终点获胜；失败或平局后可以重试。 开始追击赛 检查点续时 夜港高架 · 约 25–35 秒初始 9 秒，每过一个检查点增加 7 秒，在时间耗尽前到达终点；失败后可以重试。 开始续时挑战\"}",
       "evidence": "真实文本+DOM 几何"
     },
     {
       "item": "横屏776x402/未登录 面板可滚动且按钮可达、关闭按钮触控可点",
       "ok": true,
-      "detail": "{\"dialog\":{\"scrollHeight\":762,\"clientHeight\":372,\"overflowY\":\"auto\"},\"start\":{\"x\":209.5,\"y\":692.8125,\"w\":357,\"h\":56},\"close\":{\"x\":522.5,\"y\":43.0625,\"w\":44,\"h\":44}}",
+      "detail": "{\"dialog\":{\"scrollHeight\":949,\"clientHeight\":372,\"overflowY\":\"auto\"},\"start\":{\"x\":209.5,\"y\":692.8125,\"w\":357,\"h\":56},\"close\":{\"x\":522.5,\"y\":43.0625,\"w\":44,\"h\":44}}",
       "evidence": "DOM 几何"
     },
     {
@@ -745,13 +745,13 @@
     {
       "item": "横屏776x402/登录 追击入口含地图/预计时长/胜利条件/重试说明",
       "ok": true,
-      "detail": "{\"start\":{\"found\":true,\"text\":\"开始追击赛\",\"visible\":true,\"rect\":{\"x\":209.5,\"y\":692.8125,\"w\":357,\"h\":56},\"inViewport\":false,\"reachable\":true,\"hit\":false,\"font\":\"18px\",\"color\":\"rgb(255, 255, 255)\",\"scrollHeight\":54,\"clientHeight\":54,\"overflowY\":\"visible\",\"open\":false,\"hidden\":false,\"attrs\":{\"id\":\"pursuitStart\",\"class\":\"secondary\"}},\"modesText\":\"更多赛制× 末位淘汰赛 夜港高架 · 约 2–3 分钟每圈淘汰最后一位车手，坚持到最后获胜。出局后可以重试。 开始淘汰赛 雾岭下行 雾岭森林 · 4.63 km · 约 1 分钟从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。 开始雾岭下行 追击赛 夜港高架 · 约 20–35 秒对手领先 80 米出发，先到终点获胜；失败或平局后可以重试。 开始追击赛\"}",
+      "detail": "{\"start\":{\"found\":true,\"text\":\"开始追击赛\",\"visible\":true,\"rect\":{\"x\":209.5,\"y\":692.8125,\"w\":357,\"h\":56},\"inViewport\":false,\"reachable\":true,\"hit\":false,\"font\":\"18px\",\"color\":\"rgb(255, 255, 255)\",\"scrollHeight\":54,\"clientHeight\":54,\"overflowY\":\"visible\",\"open\":false,\"hidden\":false,\"attrs\":{\"id\":\"pursuitStart\",\"class\":\"secondary\"}},\"modesText\":\"更多赛制× 末位淘汰赛 夜港高架 · 约 2–3 分钟每圈淘汰最后一位车手，坚持到最后获胜。出局后可以重试。 开始淘汰赛 雾岭下行 雾岭森林 · 4.63 km · 约 1 分钟从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。 开始雾岭下行 追击赛 夜港高架 · 约 20–35 秒对手领先 80 米出发，先到终点获胜；失败或平局后可以重试。 开始追击赛 检查点续时 夜港高架 · 约 25–35 秒初始 9 秒，每过一个检查点增加 7 秒，在时间耗尽前到达终点；失败后可以重试。 开始续时挑战\"}",
       "evidence": "真实文本+DOM 几何"
     },
     {
       "item": "横屏776x402/登录 面板可滚动且按钮可达、关闭按钮触控可点",
       "ok": true,
-      "detail": "{\"dialog\":{\"scrollHeight\":762,\"clientHeight\":372,\"overflowY\":\"auto\"},\"start\":{\"x\":209.5,\"y\":692.8125,\"w\":357,\"h\":56},\"close\":{\"x\":522.5,\"y\":43.0625,\"w\":44,\"h\":44}}",
+      "detail": "{\"dialog\":{\"scrollHeight\":949,\"clientHeight\":372,\"overflowY\":\"auto\"},\"start\":{\"x\":209.5,\"y\":692.8125,\"w\":357,\"h\":56},\"close\":{\"x\":522.5,\"y\":43.0625,\"w\":44,\"h\":44}}",
       "evidence": "DOM 几何"
     },
     {
@@ -979,13 +979,13 @@
     {
       "item": "PC1280x800/未登录 追击入口含地图/预计时长/胜利条件/重试说明",
       "ok": true,
-      "detail": "{\"start\":{\"found\":true,\"text\":\"开始追击赛\",\"visible\":true,\"rect\":{\"x\":461.5,\"y\":706.75,\"w\":357,\"h\":56},\"inViewport\":true,\"reachable\":true,\"hit\":true,\"font\":\"18px\",\"color\":\"rgb(255, 255, 255)\",\"scrollHeight\":54,\"clientHeight\":54,\"overflowY\":\"visible\",\"open\":false,\"hidden\":false,\"attrs\":{\"id\":\"pursuitStart\",\"class\":\"secondary\"}},\"modesText\":\"更多赛制× 末位淘汰赛 夜港高架 · 约 2–3 分钟每圈淘汰最后一位车手，坚持到最后获胜。出局后可以重试。 开始淘汰赛 雾岭下行 雾岭森林 · 4.63 km · 约 1 分钟从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。 开始雾岭下行 追击赛 夜港高架 · 约 20–35 秒对手领先 80 米出发，先到终点获胜；失败或平局后可以重试。 开始追击赛\"}",
+      "detail": "{\"start\":{\"found\":true,\"text\":\"开始追击赛\",\"visible\":true,\"rect\":{\"x\":461.5,\"y\":706.75,\"w\":357,\"h\":56},\"inViewport\":true,\"reachable\":true,\"hit\":true,\"font\":\"18px\",\"color\":\"rgb(255, 255, 255)\",\"scrollHeight\":54,\"clientHeight\":54,\"overflowY\":\"visible\",\"open\":false,\"hidden\":false,\"attrs\":{\"id\":\"pursuitStart\",\"class\":\"secondary\"}},\"modesText\":\"更多赛制× 末位淘汰赛 夜港高架 · 约 2–3 分钟每圈淘汰最后一位车手，坚持到最后获胜。出局后可以重试。 开始淘汰赛 雾岭下行 雾岭森林 · 4.63 km · 约 1 分钟从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。 开始雾岭下行 追击赛 夜港高架 · 约 20–35 秒对手领先 80 米出发，先到终点获胜；失败或平局后可以重试。 开始追击赛 检查点续时 夜港高架 · 约 25–35 秒初始 9 秒，每过一个检查点增加 7 秒，在时间耗尽前到达终点；失败后可以重试。 开始续时挑战\"}",
       "evidence": "真实文本+DOM 几何"
     },
     {
       "item": "PC1280x800/未登录 面板可滚动且按钮可达、关闭按钮触控可点",
       "ok": true,
-      "detail": "{\"dialog\":{\"scrollHeight\":762,\"clientHeight\":742,\"overflowY\":\"auto\"},\"start\":{\"x\":461.5,\"y\":706.75,\"w\":357,\"h\":56},\"close\":{\"x\":774.5,\"y\":57,\"w\":44,\"h\":44}}",
+      "detail": "{\"dialog\":{\"scrollHeight\":949,\"clientHeight\":742,\"overflowY\":\"auto\"},\"start\":{\"x\":461.5,\"y\":706.75,\"w\":357,\"h\":56},\"close\":{\"x\":774.5,\"y\":57,\"w\":44,\"h\":44}}",
       "evidence": "DOM 几何"
     },
     {
@@ -1213,13 +1213,13 @@
     {
       "item": "PC1280x800/登录 追击入口含地图/预计时长/胜利条件/重试说明",
       "ok": true,
-      "detail": "{\"start\":{\"found\":true,\"text\":\"开始追击赛\",\"visible\":true,\"rect\":{\"x\":461.5,\"y\":706.75,\"w\":357,\"h\":56},\"inViewport\":true,\"reachable\":true,\"hit\":true,\"font\":\"18px\",\"color\":\"rgb(255, 255, 255)\",\"scrollHeight\":54,\"clientHeight\":54,\"overflowY\":\"visible\",\"open\":false,\"hidden\":false,\"attrs\":{\"id\":\"pursuitStart\",\"class\":\"secondary\"}},\"modesText\":\"更多赛制× 末位淘汰赛 夜港高架 · 约 2–3 分钟每圈淘汰最后一位车手，坚持到最后获胜。出局后可以重试。 开始淘汰赛 雾岭下行 雾岭森林 · 4.63 km · 约 1 分钟从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。 开始雾岭下行 追击赛 夜港高架 · 约 20–35 秒对手领先 80 米出发，先到终点获胜；失败或平局后可以重试。 开始追击赛\"}",
+      "detail": "{\"start\":{\"found\":true,\"text\":\"开始追击赛\",\"visible\":true,\"rect\":{\"x\":461.5,\"y\":706.75,\"w\":357,\"h\":56},\"inViewport\":true,\"reachable\":true,\"hit\":true,\"font\":\"18px\",\"color\":\"rgb(255, 255, 255)\",\"scrollHeight\":54,\"clientHeight\":54,\"overflowY\":\"visible\",\"open\":false,\"hidden\":false,\"attrs\":{\"id\":\"pursuitStart\",\"class\":\"secondary\"}},\"modesText\":\"更多赛制× 末位淘汰赛 夜港高架 · 约 2–3 分钟每圈淘汰最后一位车手，坚持到最后获胜。出局后可以重试。 开始淘汰赛 雾岭下行 雾岭森林 · 4.63 km · 约 1 分钟从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。 开始雾岭下行 追击赛 夜港高架 · 约 20–35 秒对手领先 80 米出发，先到终点获胜；失败或平局后可以重试。 开始追击赛 检查点续时 夜港高架 · 约 25–35 秒初始 9 秒，每过一个检查点增加 7 秒，在时间耗尽前到达终点；失败后可以重试。 开始续时挑战\"}",
       "evidence": "真实文本+DOM 几何"
     },
     {
       "item": "PC1280x800/登录 面板可滚动且按钮可达、关闭按钮触控可点",
       "ok": true,
-      "detail": "{\"dialog\":{\"scrollHeight\":762,\"clientHeight\":742,\"overflowY\":\"auto\"},\"start\":{\"x\":461.5,\"y\":706.75,\"w\":357,\"h\":56},\"close\":{\"x\":774.5,\"y\":57,\"w\":44,\"h\":44}}",
+      "detail": "{\"dialog\":{\"scrollHeight\":949,\"clientHeight\":742,\"overflowY\":\"auto\"},\"start\":{\"x\":461.5,\"y\":706.75,\"w\":357,\"h\":56},\"close\":{\"x\":774.5,\"y\":57,\"w\":44,\"h\":44}}",
       "evidence": "DOM 几何"
     },
     {

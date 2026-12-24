@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "at": "2026-12-24T10:14:42.241Z",
+    "elapsedMs": 63316,
+    "node": "v22.23.4",
+    "browser": "桌面 Chrome 159 via Playwright channel=chrome（WebGL2/SwiftShader）",
+    "env": "离线 game.invalid + 模拟 SDK + 合成存档；合成账号 10007；桌面模拟不描述为实体手机实测",
+    "part": "diag",
+    "productSha256": "953a45a76ab1009d3ccee99e14397e569c026b996a3cdbad0104145c24737515",
+    "baselineSha256": "b89817f8a8017c4a0372d66fba184d1154b2d69d886f191faa913768fd63f281"
+  },
+  "summary": {
+    "total": 2,
+    "pass": 2,
+    "fail": 0
+  },
+  "results": [
+    {
+      "item": "关闭事件时场景画面与 a2659f5 基线逐像素一致",
+      "ok": true,
+      "detail": "{\"current\":{\"hash\":\"a8e2fd9\",\"w\":1280,\"h\":800,\"event\":false,\"phase\":\"race\",\"heroD\":1543.31,\"fog\":0,\"view\":0},\"baseline\":{\"hash\":\"a8e2fd9\",\"w\":1280,\"h\":800,\"event\":false,\"phase\":\"race\",\"heroD\":1543.31,\"fog\":0,\"view\":0},\"equal\":true}",
+      "evidence": "[探针] frameHash"
+    },
+    {
+      "item": "诊断阶段无写类 RPC 与脚本错误",
+      "ok": true,
+      "detail": "{\"errs\":[],\"blocked\":[]}",
+      "evidence": "模拟SDK"
+    }
+  ],
+  "perf": null,
+  "local": null,
+  "existing": null
+}

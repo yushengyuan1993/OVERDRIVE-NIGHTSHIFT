@@ -1,0 +1,3356 @@
+[
+  {
+    "stage": "o10",
+    "d": 77.3,
+    "good": 15,
+    "rows": [
+      {
+        "c": [
+          260,
+          -1,
+          55,
+          24
+        ],
+        "minCenterClear": 52.6,
+        "meshClear": 49.9,
+        "box": {
+          "x0": 239.1,
+          "y0": 239.2,
+          "x1": 330.6,
+          "y1": 254.3
+        },
+        "inView": 1080,
+        "boxDiff": 0,
+        "total": 0,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          55,
+          36
+        ],
+        "minCenterClear": 51.5,
+        "meshClear": 48.8,
+        "box": {
+          "x0": 237.7,
+          "y0": 202.9,
+          "x1": 330.4,
+          "y1": 218.1
+        },
+        "inView": 1080,
+        "boxDiff": 93,
+        "total": 93,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          55,
+          48
+        ],
+        "minCenterClear": 50.4,
+        "meshClear": 47.7,
+        "box": {
+          "x0": 236.2,
+          "y0": 164,
+          "x1": 330.1,
+          "y1": 183.9
+        },
+        "inView": 1080,
+        "boxDiff": 513,
+        "total": 513,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          55,
+          60
+        ],
+        "minCenterClear": 49.4,
+        "meshClear": 46.6,
+        "box": {
+          "x0": 234.7,
+          "y0": 124.1,
+          "x1": 329.9,
+          "y1": 149
+        },
+        "inView": 1080,
+        "boxDiff": 109,
+        "total": 109,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          60,
+          24
+        ],
+        "minCenterClear": 57.5,
+        "meshClear": 54.9,
+        "box": {
+          "x0": 230.4,
+          "y0": 240.3,
+          "x1": 320.8,
+          "y1": 255.1
+        },
+        "inView": 1080,
+        "boxDiff": 0,
+        "total": 0,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          60,
+          36
+        ],
+        "minCenterClear": 56.4,
+        "meshClear": 53.8,
+        "box": {
+          "x0": 228.9,
+          "y0": 204.8,
+          "x1": 320.4,
+          "y1": 219.5
+        },
+        "inView": 1080,
+        "boxDiff": 28,
+        "total": 28,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          60,
+          48
+        ],
+        "minCenterClear": 55.4,
+        "meshClear": 52.7,
+        "box": {
+          "x0": 227.3,
+          "y0": 166.9,
+          "x1": 320.1,
+          "y1": 186.1
+        },
+        "inView": 1080,
+        "boxDiff": 426,
+        "total": 426,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          60,
+          60
+        ],
+        "minCenterClear": 54.3,
+        "meshClear": 51.6,
+        "box": {
+          "x0": 225.8,
+          "y0": 127.9,
+          "x1": 319.7,
+          "y1": 151.8
+        },
+        "inView": 1080,
+        "boxDiff": 189,
+        "total": 189,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          65,
+          24
+        ],
+        "minCenterClear": 62.5,
+        "meshClear": 59.9,
+        "box": {
+          "x0": 222,
+          "y0": 241.3,
+          "x1": 311.3,
+          "y1": 255.9
+        },
+        "inView": 1080,
+        "boxDiff": 0,
+        "total": 0,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          65,
+          36
+        ],
+        "minCenterClear": 61.4,
+        "meshClear": 58.8,
+        "box": {
+          "x0": 220.4,
+          "y0": 206.7,
+          "x1": 310.9,
+          "y1": 221
+        },
+        "inView": 1080,
+        "boxDiff": 39,
+        "total": 39,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          65,
+          48
+        ],
+        "minCenterClear": 60.4,
+        "meshClear": 57.7,
+        "box": {
+          "x0": 218.8,
+          "y0": 169.6,
+          "x1": 310.4,
+          "y1": 188.1
+        },
+        "inView": 1080,
+        "boxDiff": 327,
+        "total": 327,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          65,
+          60
+        ],
+        "minCenterClear": 59.3,
+        "meshClear": 56.5,
+        "box": {
+          "x0": 217.2,
+          "y0": 131.5,
+          "x1": 309.9,
+          "y1": 154.6
+        },
+        "inView": 1080,
+        "boxDiff": 211,
+        "total": 211,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          70,
+          24
+        ],
+        "minCenterClear": 67.5,
+        "meshClear": 64.8,
+        "box": {
+          "x0": 214,
+          "y0": 242.3,
+          "x1": 302.2,
+          "y1": 256.7
+        },
+        "inView": 1080,
+        "boxDiff": 0,
+        "total": 0,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          70,
+          36
+        ],
+        "minCenterClear": 66.4,
+        "meshClear": 63.7,
+        "box": {
+          "x0": 212.4,
+          "y0": 208.6,
+          "x1": 301.7,
+          "y1": 222.3
+        },
+        "inView": 1080,
+        "boxDiff": 39,
+        "total": 39,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          70,
+          48
+        ],
+        "minCenterClear": 65.3,
+        "meshClear": 62.6,
+        "box": {
+          "x0": 210.7,
+          "y0": 172.2,
+          "x1": 301.1,
+          "y1": 190.1
+        },
+        "inView": 1080,
+        "boxDiff": 235,
+        "total": 235,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          70,
+          60
+        ],
+        "minCenterClear": 64.3,
+        "meshClear": 61.5,
+        "box": {
+          "x0": 209,
+          "y0": 135,
+          "x1": 300.5,
+          "y1": 157.3
+        },
+        "inView": 1080,
+        "boxDiff": 207,
+        "total": 207,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          75,
+          24
+        ],
+        "minCenterClear": 72.5,
+        "meshClear": 69.8,
+        "box": {
+          "x0": 206.3,
+          "y0": 243.3,
+          "x1": 293.4,
+          "y1": 257.4
+        },
+        "inView": 1080,
+        "boxDiff": 0,
+        "total": 0,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          75,
+          36
+        ],
+        "minCenterClear": 71.4,
+        "meshClear": 68.7,
+        "box": {
+          "x0": 204.6,
+          "y0": 210.3,
+          "x1": 292.8,
+          "y1": 223.6
+        },
+        "inView": 1080,
+        "boxDiff": 43,
+        "total": 43,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          75,
+          48
+        ],
+        "minCenterClear": 70.3,
+        "meshClear": 67.6,
+        "box": {
+          "x0": 202.9,
+          "y0": 174.8,
+          "x1": 292.2,
+          "y1": 192.1
+        },
+        "inView": 1080,
+        "boxDiff": 221,
+        "total": 221,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          75,
+          60
+        ],
+        "minCenterClear": 69.3,
+        "meshClear": 66.5,
+        "box": {
+          "x0": 201.1,
+          "y0": 138.3,
+          "x1": 291.5,
+          "y1": 159.8
+        },
+        "inView": 1080,
+        "boxDiff": 130,
+        "total": 130,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          80,
+          24
+        ],
+        "minCenterClear": 77.4,
+        "meshClear": 74.8,
+        "box": {
+          "x0": 198.9,
+          "y0": 244.2,
+          "x1": 285,
+          "y1": 258.1
+        },
+        "inView": 1080,
+        "boxDiff": 0,
+        "total": 0,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          80,
+          36
+        ],
+        "minCenterClear": 76.4,
+        "meshClear": 73.7,
+        "box": {
+          "x0": 197.1,
+          "y0": 212,
+          "x1": 284.3,
+          "y1": 224.9
+        },
+        "inView": 1080,
+        "boxDiff": 37,
+        "total": 37,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          80,
+          48
+        ],
+        "minCenterClear": 75.3,
+        "meshClear": 72.6,
+        "box": {
+          "x0": 195.3,
+          "y0": 177.2,
+          "x1": 283.6,
+          "y1": 193.9
+        },
+        "inView": 1080,
+        "boxDiff": 204,
+        "total": 204,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          80,
+          60
+        ],
+        "minCenterClear": 74.2,
+        "meshClear": 71.5,
+        "box": {
+          "x0": 193.5,
+          "y0": 141.5,
+          "x1": 282.8,
+          "y1": 162.3
+        },
+        "inView": 1080,
+        "boxDiff": 88,
+        "total": 88,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      }
+    ]
+  },
+  {
+    "stage": "o40",
+    "d": 81.3,
+    "good": 15,
+    "rows": [
+      {
+        "c": [
+          260,
+          -1,
+          55,
+          24
+        ],
+        "minCenterClear": 52.6,
+        "meshClear": 49.9,
+        "box": {
+          "x0": 232.9,
+          "y0": 237.8,
+          "x1": 325.7,
+          "y1": 252.8
+        },
+        "inView": 1080,
+        "boxDiff": 0,
+        "total": 0,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          55,
+          36
+        ],
+        "minCenterClear": 51.5,
+        "meshClear": 48.8,
+        "box": {
+          "x0": 231.4,
+          "y0": 200.3,
+          "x1": 325.4,
+          "y1": 216.3
+        },
+        "inView": 1080,
+        "boxDiff": 162,
+        "total": 162,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          55,
+          48
+        ],
+        "minCenterClear": 50.4,
+        "meshClear": 47.7,
+        "box": {
+          "x0": 229.8,
+          "y0": 160.6,
+          "x1": 325.1,
+          "y1": 181.5
+        },
+        "inView": 1080,
+        "boxDiff": 870,
+        "total": 870,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          55,
+          60
+        ],
+        "minCenterClear": 49.4,
+        "meshClear": 46.6,
+        "box": {
+          "x0": 228.2,
+          "y0": 119.8,
+          "x1": 324.7,
+          "y1": 146
+        },
+        "inView": 1080,
+        "boxDiff": 1241,
+        "total": 1241,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          60,
+          24
+        ],
+        "minCenterClear": 57.5,
+        "meshClear": 54.9,
+        "box": {
+          "x0": 224,
+          "y0": 238.9,
+          "x1": 315.7,
+          "y1": 253.7
+        },
+        "inView": 1080,
+        "boxDiff": 0,
+        "total": 0,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          60,
+          36
+        ],
+        "minCenterClear": 56.4,
+        "meshClear": 53.8,
+        "box": {
+          "x0": 222.3,
+          "y0": 202.4,
+          "x1": 315.2,
+          "y1": 217.8
+        },
+        "inView": 1080,
+        "boxDiff": 88,
+        "total": 88,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          60,
+          48
+        ],
+        "minCenterClear": 55.4,
+        "meshClear": 52.7,
+        "box": {
+          "x0": 220.7,
+          "y0": 163.6,
+          "x1": 314.8,
+          "y1": 183.8
+        },
+        "inView": 1080,
+        "boxDiff": 671,
+        "total": 671,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          60,
+          60
+        ],
+        "minCenterClear": 54.3,
+        "meshClear": 51.6,
+        "box": {
+          "x0": 219,
+          "y0": 123.8,
+          "x1": 314.4,
+          "y1": 148.9
+        },
+        "inView": 1080,
+        "boxDiff": 1013,
+        "total": 1013,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          65,
+          24
+        ],
+        "minCenterClear": 62.5,
+        "meshClear": 59.9,
+        "box": {
+          "x0": 215.4,
+          "y0": 239.9,
+          "x1": 306,
+          "y1": 254.6
+        },
+        "inView": 1080,
+        "boxDiff": 0,
+        "total": 0,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          65,
+          36
+        ],
+        "minCenterClear": 61.4,
+        "meshClear": 58.8,
+        "box": {
+          "x0": 213.7,
+          "y0": 204.4,
+          "x1": 305.5,
+          "y1": 219.3
+        },
+        "inView": 1080,
+        "boxDiff": 95,
+        "total": 95,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          65,
+          48
+        ],
+        "minCenterClear": 60.4,
+        "meshClear": 57.7,
+        "box": {
+          "x0": 212,
+          "y0": 166.4,
+          "x1": 305,
+          "y1": 185.9
+        },
+        "inView": 1080,
+        "boxDiff": 522,
+        "total": 522,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          65,
+          60
+        ],
+        "minCenterClear": 59.3,
+        "meshClear": 56.5,
+        "box": {
+          "x0": 210.2,
+          "y0": 127.5,
+          "x1": 304.4,
+          "y1": 151.8
+        },
+        "inView": 1080,
+        "boxDiff": 807,
+        "total": 807,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          70,
+          24
+        ],
+        "minCenterClear": 67.5,
+        "meshClear": 64.8,
+        "box": {
+          "x0": 207.2,
+          "y0": 241,
+          "x1": 296.7,
+          "y1": 255.4
+        },
+        "inView": 1080,
+        "boxDiff": 0,
+        "total": 0,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          70,
+          36
+        ],
+        "minCenterClear": 66.4,
+        "meshClear": 63.7,
+        "box": {
+          "x0": 205.5,
+          "y0": 206.3,
+          "x1": 296.1,
+          "y1": 220.7
+        },
+        "inView": 1080,
+        "boxDiff": 96,
+        "total": 96,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          70,
+          48
+        ],
+        "minCenterClear": 65.3,
+        "meshClear": 62.6,
+        "box": {
+          "x0": 203.7,
+          "y0": 169.2,
+          "x1": 295.5,
+          "y1": 188
+        },
+        "inView": 1080,
+        "boxDiff": 404,
+        "total": 404,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          70,
+          60
+        ],
+        "minCenterClear": 64.3,
+        "meshClear": 61.5,
+        "box": {
+          "x0": 201.8,
+          "y0": 131.2,
+          "x1": 294.9,
+          "y1": 154.5
+        },
+        "inView": 1080,
+        "boxDiff": 635,
+        "total": 635,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          75,
+          24
+        ],
+        "minCenterClear": 72.5,
+        "meshClear": 69.8,
+        "box": {
+          "x0": 199.3,
+          "y0": 242,
+          "x1": 287.8,
+          "y1": 256.1
+        },
+        "inView": 1080,
+        "boxDiff": 0,
+        "total": 0,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          75,
+          36
+        ],
+        "minCenterClear": 71.4,
+        "meshClear": 68.7,
+        "box": {
+          "x0": 197.5,
+          "y0": 208.1,
+          "x1": 287.1,
+          "y1": 222
+        },
+        "inView": 1080,
+        "boxDiff": 86,
+        "total": 86,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          75,
+          48
+        ],
+        "minCenterClear": 70.3,
+        "meshClear": 67.6,
+        "box": {
+          "x0": 195.7,
+          "y0": 171.8,
+          "x1": 286.4,
+          "y1": 190
+        },
+        "inView": 1080,
+        "boxDiff": 331,
+        "total": 331,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          75,
+          60
+        ],
+        "minCenterClear": 69.3,
+        "meshClear": 66.5,
+        "box": {
+          "x0": 193.8,
+          "y0": 134.6,
+          "x1": 285.7,
+          "y1": 157.2
+        },
+        "inView": 1080,
+        "boxDiff": 495,
+        "total": 495,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          80,
+          24
+        ],
+        "minCenterClear": 77.4,
+        "meshClear": 74.8,
+        "box": {
+          "x0": 191.8,
+          "y0": 242.9,
+          "x1": 279.2,
+          "y1": 256.9
+        },
+        "inView": 1080,
+        "boxDiff": 0,
+        "total": 0,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          80,
+          36
+        ],
+        "minCenterClear": 76.4,
+        "meshClear": 73.7,
+        "box": {
+          "x0": 189.9,
+          "y0": 209.8,
+          "x1": 278.4,
+          "y1": 223.3
+        },
+        "inView": 1080,
+        "boxDiff": 72,
+        "total": 72,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          80,
+          48
+        ],
+        "minCenterClear": 75.3,
+        "meshClear": 72.6,
+        "box": {
+          "x0": 188,
+          "y0": 174.3,
+          "x1": 277.6,
+          "y1": 191.9
+        },
+        "inView": 1080,
+        "boxDiff": 275,
+        "total": 275,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          80,
+          60
+        ],
+        "minCenterClear": 74.2,
+        "meshClear": 71.5,
+        "box": {
+          "x0": 186.1,
+          "y0": 138,
+          "x1": 276.8,
+          "y1": 159.7
+        },
+        "inView": 1080,
+        "boxDiff": 349,
+        "total": 349,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      }
+    ]
+  },
+  {
+    "stage": "o75",
+    "d": 87.5,
+    "good": 15,
+    "rows": [
+      {
+        "c": [
+          260,
+          -1,
+          55,
+          24
+        ],
+        "minCenterClear": 52.6,
+        "meshClear": 49.9,
+        "box": {
+          "x0": 220.8,
+          "y0": 235.7,
+          "x1": 315.6,
+          "y1": 250.7
+        },
+        "inView": 1080,
+        "boxDiff": 0,
+        "total": 0,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          55,
+          36
+        ],
+        "minCenterClear": 51.5,
+        "meshClear": 48.8,
+        "box": {
+          "x0": 219.1,
+          "y0": 196.4,
+          "x1": 315.2,
+          "y1": 213.8
+        },
+        "inView": 1080,
+        "boxDiff": 259,
+        "total": 259,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          55,
+          48
+        ],
+        "minCenterClear": 50.4,
+        "meshClear": 47.7,
+        "box": {
+          "x0": 217.4,
+          "y0": 155.3,
+          "x1": 314.8,
+          "y1": 178.1
+        },
+        "inView": 1080,
+        "boxDiff": 891,
+        "total": 891,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          55,
+          60
+        ],
+        "minCenterClear": 49.4,
+        "meshClear": 46.6,
+        "box": {
+          "x0": 215.6,
+          "y0": 113,
+          "x1": 314.4,
+          "y1": 141.6
+        },
+        "inView": 1080,
+        "boxDiff": 1289,
+        "total": 1289,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          60,
+          24
+        ],
+        "minCenterClear": 57.5,
+        "meshClear": 54.9,
+        "box": {
+          "x0": 211.6,
+          "y0": 236.9,
+          "x1": 305.3,
+          "y1": 251.7
+        },
+        "inView": 1080,
+        "boxDiff": 0,
+        "total": 0,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          60,
+          36
+        ],
+        "minCenterClear": 56.4,
+        "meshClear": 53.8,
+        "box": {
+          "x0": 209.8,
+          "y0": 198.6,
+          "x1": 304.8,
+          "y1": 215.4
+        },
+        "inView": 1080,
+        "boxDiff": 151,
+        "total": 151,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          60,
+          48
+        ],
+        "minCenterClear": 55.4,
+        "meshClear": 52.7,
+        "box": {
+          "x0": 208,
+          "y0": 158.5,
+          "x1": 304.2,
+          "y1": 180.4
+        },
+        "inView": 1080,
+        "boxDiff": 673,
+        "total": 673,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          60,
+          60
+        ],
+        "minCenterClear": 54.3,
+        "meshClear": 51.6,
+        "box": {
+          "x0": 206.1,
+          "y0": 117.3,
+          "x1": 303.7,
+          "y1": 144.7
+        },
+        "inView": 1080,
+        "boxDiff": 1085,
+        "total": 1085,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          65,
+          24
+        ],
+        "minCenterClear": 62.5,
+        "meshClear": 59.9,
+        "box": {
+          "x0": 202.7,
+          "y0": 238.1,
+          "x1": 295.4,
+          "y1": 252.6
+        },
+        "inView": 1080,
+        "boxDiff": 0,
+        "total": 0,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          65,
+          36
+        ],
+        "minCenterClear": 61.4,
+        "meshClear": 58.8,
+        "box": {
+          "x0": 200.8,
+          "y0": 200.7,
+          "x1": 294.7,
+          "y1": 216.9
+        },
+        "inView": 1080,
+        "boxDiff": 127,
+        "total": 127,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          65,
+          48
+        ],
+        "minCenterClear": 60.4,
+        "meshClear": 57.7,
+        "box": {
+          "x0": 198.9,
+          "y0": 161.5,
+          "x1": 294.1,
+          "y1": 182.7
+        },
+        "inView": 1080,
+        "boxDiff": 482,
+        "total": 482,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          65,
+          60
+        ],
+        "minCenterClear": 59.3,
+        "meshClear": 56.5,
+        "box": {
+          "x0": 197,
+          "y0": 121.3,
+          "x1": 293.4,
+          "y1": 147.7
+        },
+        "inView": 1080,
+        "boxDiff": 865,
+        "total": 865,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          70,
+          24
+        ],
+        "minCenterClear": 67.5,
+        "meshClear": 64.8,
+        "box": {
+          "x0": 194.2,
+          "y0": 239.2,
+          "x1": 285.8,
+          "y1": 253.5
+        },
+        "inView": 1080,
+        "boxDiff": 0,
+        "total": 0,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          70,
+          36
+        ],
+        "minCenterClear": 66.4,
+        "meshClear": 63.7,
+        "box": {
+          "x0": 192.3,
+          "y0": 202.8,
+          "x1": 285.1,
+          "y1": 218.4
+        },
+        "inView": 1080,
+        "boxDiff": 101,
+        "total": 101,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          70,
+          48
+        ],
+        "minCenterClear": 65.3,
+        "meshClear": 62.6,
+        "box": {
+          "x0": 190.3,
+          "y0": 164.4,
+          "x1": 284.4,
+          "y1": 184.8
+        },
+        "inView": 1080,
+        "boxDiff": 304,
+        "total": 304,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          70,
+          60
+        ],
+        "minCenterClear": 64.3,
+        "meshClear": 61.5,
+        "box": {
+          "x0": 188.3,
+          "y0": 125.1,
+          "x1": 283.6,
+          "y1": 150.5
+        },
+        "inView": 1080,
+        "boxDiff": 685,
+        "total": 685,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          75,
+          24
+        ],
+        "minCenterClear": 72.5,
+        "meshClear": 69.8,
+        "box": {
+          "x0": 186.1,
+          "y0": 240.2,
+          "x1": 276.6,
+          "y1": 254.4
+        },
+        "inView": 1080,
+        "boxDiff": 0,
+        "total": 0,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          75,
+          36
+        ],
+        "minCenterClear": 71.4,
+        "meshClear": 68.7,
+        "box": {
+          "x0": 184.1,
+          "y0": 204.7,
+          "x1": 275.8,
+          "y1": 219.8
+        },
+        "inView": 1080,
+        "boxDiff": 70,
+        "total": 70,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          75,
+          48
+        ],
+        "minCenterClear": 70.3,
+        "meshClear": 67.6,
+        "box": {
+          "x0": 182,
+          "y0": 167.2,
+          "x1": 275,
+          "y1": 186.9
+        },
+        "inView": 1080,
+        "boxDiff": 181,
+        "total": 181,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          75,
+          60
+        ],
+        "minCenterClear": 69.3,
+        "meshClear": 66.5,
+        "box": {
+          "x0": 179.9,
+          "y0": 128.8,
+          "x1": 274.1,
+          "y1": 153.3
+        },
+        "inView": 1080,
+        "boxDiff": 513,
+        "total": 513,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          80,
+          24
+        ],
+        "minCenterClear": 77.4,
+        "meshClear": 74.8,
+        "box": {
+          "x0": 178.2,
+          "y0": 241.2,
+          "x1": 267.8,
+          "y1": 255.2
+        },
+        "inView": 1080,
+        "boxDiff": 0,
+        "total": 0,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          80,
+          36
+        ],
+        "minCenterClear": 76.4,
+        "meshClear": 73.7,
+        "box": {
+          "x0": 176.2,
+          "y0": 206.6,
+          "x1": 266.9,
+          "y1": 221.2
+        },
+        "inView": 1080,
+        "boxDiff": 50,
+        "total": 50,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          80,
+          48
+        ],
+        "minCenterClear": 75.3,
+        "meshClear": 72.6,
+        "box": {
+          "x0": 174.1,
+          "y0": 169.9,
+          "x1": 266,
+          "y1": 188.9
+        },
+        "inView": 1080,
+        "boxDiff": 107,
+        "total": 107,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          80,
+          60
+        ],
+        "minCenterClear": 74.2,
+        "meshClear": 71.5,
+        "box": {
+          "x0": 172,
+          "y0": 132.3,
+          "x1": 265.1,
+          "y1": 155.9
+        },
+        "inView": 1080,
+        "boxDiff": 370,
+        "total": 370,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      }
+    ]
+  },
+  {
+    "stage": "o100",
+    "d": 121.3,
+    "good": 14,
+    "rows": [
+      {
+        "c": [
+          260,
+          -1,
+          55,
+          24
+        ],
+        "minCenterClear": 52.6,
+        "meshClear": 49.9,
+        "box": {
+          "x0": 173.3,
+          "y0": 219.5,
+          "x1": 285.2,
+          "y1": 239.4
+        },
+        "inView": 1080,
+        "boxDiff": 0,
+        "total": 0,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          55,
+          36
+        ],
+        "minCenterClear": 51.5,
+        "meshClear": 48.8,
+        "box": {
+          "x0": 170.9,
+          "y0": 170.1,
+          "x1": 284.6,
+          "y1": 198.2
+        },
+        "inView": 1080,
+        "boxDiff": 211,
+        "total": 211,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          55,
+          48
+        ],
+        "minCenterClear": 50.4,
+        "meshClear": 47.7,
+        "box": {
+          "x0": 168.6,
+          "y0": 119.1,
+          "x1": 284.1,
+          "y1": 155.9
+        },
+        "inView": 1080,
+        "boxDiff": 1730,
+        "total": 1730,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          55,
+          60
+        ],
+        "minCenterClear": 49.4,
+        "meshClear": 46.6,
+        "box": {
+          "x0": 166.1,
+          "y0": 66.4,
+          "x1": 283.5,
+          "y1": 112.5
+        },
+        "inView": 1080,
+        "boxDiff": 1828,
+        "total": 1828,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          60,
+          24
+        ],
+        "minCenterClear": 57.5,
+        "meshClear": 54.9,
+        "box": {
+          "x0": 162,
+          "y0": 221.5,
+          "x1": 272.7,
+          "y1": 240.7
+        },
+        "inView": 1080,
+        "boxDiff": 0,
+        "total": 0,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          60,
+          36
+        ],
+        "minCenterClear": 56.4,
+        "meshClear": 53.8,
+        "box": {
+          "x0": 159.5,
+          "y0": 173.4,
+          "x1": 272.1,
+          "y1": 200.4
+        },
+        "inView": 1080,
+        "boxDiff": 106,
+        "total": 106,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          60,
+          48
+        ],
+        "minCenterClear": 55.4,
+        "meshClear": 52.7,
+        "box": {
+          "x0": 157,
+          "y0": 123.8,
+          "x1": 271.4,
+          "y1": 159.1
+        },
+        "inView": 1080,
+        "boxDiff": 1385,
+        "total": 1385,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          60,
+          60
+        ],
+        "minCenterClear": 54.3,
+        "meshClear": 51.6,
+        "box": {
+          "x0": 154.4,
+          "y0": 72.6,
+          "x1": 270.6,
+          "y1": 116.7
+        },
+        "inView": 1080,
+        "boxDiff": 1574,
+        "total": 1574,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          65,
+          24
+        ],
+        "minCenterClear": 62.5,
+        "meshClear": 59.9,
+        "box": {
+          "x0": 151.2,
+          "y0": 223.5,
+          "x1": 260.9,
+          "y1": 241.9
+        },
+        "inView": 1080,
+        "boxDiff": 0,
+        "total": 0,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          65,
+          36
+        ],
+        "minCenterClear": 61.4,
+        "meshClear": 58.8,
+        "box": {
+          "x0": 148.7,
+          "y0": 176.6,
+          "x1": 260,
+          "y1": 202.5
+        },
+        "inView": 1080,
+        "boxDiff": 55,
+        "total": 55,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          65,
+          48
+        ],
+        "minCenterClear": 60.4,
+        "meshClear": 57.7,
+        "box": {
+          "x0": 146.1,
+          "y0": 128.3,
+          "x1": 259.2,
+          "y1": 162.1
+        },
+        "inView": 1080,
+        "boxDiff": 1105,
+        "total": 1105,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          65,
+          60
+        ],
+        "minCenterClear": 59.3,
+        "meshClear": 56.5,
+        "box": {
+          "x0": 143.4,
+          "y0": 78.6,
+          "x1": 258.3,
+          "y1": 120.7
+        },
+        "inView": 1080,
+        "boxDiff": 1250,
+        "total": 1250,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          70,
+          24
+        ],
+        "minCenterClear": 67.5,
+        "meshClear": 64.8,
+        "box": {
+          "x0": 141,
+          "y0": 225.3,
+          "x1": 249.5,
+          "y1": 243.1
+        },
+        "inView": 1080,
+        "boxDiff": 0,
+        "total": 0,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          70,
+          36
+        ],
+        "minCenterClear": 66.4,
+        "meshClear": 63.7,
+        "box": {
+          "x0": 138.4,
+          "y0": 179.7,
+          "x1": 248.6,
+          "y1": 204.6
+        },
+        "inView": 1080,
+        "boxDiff": 9,
+        "total": 9,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          70,
+          48
+        ],
+        "minCenterClear": 65.3,
+        "meshClear": 62.6,
+        "box": {
+          "x0": 135.7,
+          "y0": 132.6,
+          "x1": 247.6,
+          "y1": 165
+        },
+        "inView": 1080,
+        "boxDiff": 856,
+        "total": 856,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          70,
+          60
+        ],
+        "minCenterClear": 64.3,
+        "meshClear": 61.5,
+        "box": {
+          "x0": 132.9,
+          "y0": 84.2,
+          "x1": 246.6,
+          "y1": 124.5
+        },
+        "inView": 1080,
+        "boxDiff": 962,
+        "total": 962,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          75,
+          24
+        ],
+        "minCenterClear": 72.5,
+        "meshClear": 69.8,
+        "box": {
+          "x0": 131.2,
+          "y0": 227.1,
+          "x1": 238.6,
+          "y1": 244.3
+        },
+        "inView": 1080,
+        "boxDiff": 0,
+        "total": 0,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          75,
+          36
+        ],
+        "minCenterClear": 71.4,
+        "meshClear": 68.7,
+        "box": {
+          "x0": 128.5,
+          "y0": 182.5,
+          "x1": 237.5,
+          "y1": 206.5
+        },
+        "inView": 1080,
+        "boxDiff": 2,
+        "total": 2,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          75,
+          48
+        ],
+        "minCenterClear": 70.3,
+        "meshClear": 67.6,
+        "box": {
+          "x0": 125.7,
+          "y0": 136.7,
+          "x1": 236.5,
+          "y1": 167.8
+        },
+        "inView": 1080,
+        "boxDiff": 641,
+        "total": 641,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          75,
+          60
+        ],
+        "minCenterClear": 69.3,
+        "meshClear": 66.5,
+        "box": {
+          "x0": 122.9,
+          "y0": 89.5,
+          "x1": 235.3,
+          "y1": 128.2
+        },
+        "inView": 1080,
+        "boxDiff": 707,
+        "total": 707,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          80,
+          24
+        ],
+        "minCenterClear": 77.4,
+        "meshClear": 74.8,
+        "box": {
+          "x0": 121.9,
+          "y0": 228.8,
+          "x1": 228.1,
+          "y1": 245.4
+        },
+        "inView": 1080,
+        "boxDiff": 0,
+        "total": 0,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          80,
+          36
+        ],
+        "minCenterClear": 76.4,
+        "meshClear": 73.7,
+        "box": {
+          "x0": 119.1,
+          "y0": 185.3,
+          "x1": 227,
+          "y1": 208.4
+        },
+        "inView": 1080,
+        "boxDiff": 0,
+        "total": 0,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          80,
+          48
+        ],
+        "minCenterClear": 75.3,
+        "meshClear": 72.6,
+        "box": {
+          "x0": 116.3,
+          "y0": 140.6,
+          "x1": 225.8,
+          "y1": 170.5
+        },
+        "inView": 1080,
+        "boxDiff": 434,
+        "total": 434,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          80,
+          60
+        ],
+        "minCenterClear": 74.2,
+        "meshClear": 71.5,
+        "box": {
+          "x0": 113.4,
+          "y0": 94.6,
+          "x1": 224.6,
+          "y1": 131.7
+        },
+        "inView": 1080,
+        "boxDiff": 479,
+        "total": 479,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      }
+    ]
+  },
+  {
+    "stage": "out50",
+    "d": 162.8,
+    "good": 20,
+    "rows": [
+      {
+        "c": [
+          260,
+          -1,
+          55,
+          24
+        ],
+        "minCenterClear": 52.6,
+        "meshClear": 49.9,
+        "box": {
+          "x0": 103.8,
+          "y0": 163.7,
+          "x1": 260.3,
+          "y1": 197.8
+        },
+        "inView": 1080,
+        "boxDiff": 528,
+        "total": 528,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          55,
+          36
+        ],
+        "minCenterClear": 51.5,
+        "meshClear": 48.8,
+        "box": {
+          "x0": 97,
+          "y0": 92.7,
+          "x1": 257.5,
+          "y1": 142.9
+        },
+        "inView": 1080,
+        "boxDiff": 850,
+        "total": 850,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          55,
+          48
+        ],
+        "minCenterClear": 50.4,
+        "meshClear": 47.7,
+        "box": {
+          "x0": 89.8,
+          "y0": 18.3,
+          "x1": 254.6,
+          "y1": 86
+        },
+        "inView": 1080,
+        "boxDiff": 3223,
+        "total": 3223,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          55,
+          60
+        ],
+        "minCenterClear": 49.4,
+        "meshClear": 46.6,
+        "box": {
+          "x0": 82.2,
+          "y0": -59.6,
+          "x1": 251.6,
+          "y1": 27
+        },
+        "inView": 287,
+        "boxDiff": 652,
+        "total": 652,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          60,
+          24
+        ],
+        "minCenterClear": 57.5,
+        "meshClear": 54.9,
+        "box": {
+          "x0": 89.9,
+          "y0": 168.8,
+          "x1": 244.3,
+          "y1": 200.9
+        },
+        "inView": 1080,
+        "boxDiff": 503,
+        "total": 503,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          60,
+          36
+        ],
+        "minCenterClear": 56.4,
+        "meshClear": 53.8,
+        "box": {
+          "x0": 83,
+          "y0": 100.5,
+          "x1": 241.3,
+          "y1": 147.6
+        },
+        "inView": 1080,
+        "boxDiff": 697,
+        "total": 697,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          60,
+          48
+        ],
+        "minCenterClear": 55.4,
+        "meshClear": 52.7,
+        "box": {
+          "x0": 75.7,
+          "y0": 29,
+          "x1": 238.2,
+          "y1": 92.4
+        },
+        "inView": 1080,
+        "boxDiff": 2535,
+        "total": 2535,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          60,
+          60
+        ],
+        "minCenterClear": 54.3,
+        "meshClear": 51.6,
+        "box": {
+          "x0": 68.1,
+          "y0": -45.8,
+          "x1": 234.9,
+          "y1": 35.2
+        },
+        "inView": 500,
+        "boxDiff": 1170,
+        "total": 1170,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          65,
+          24
+        ],
+        "minCenterClear": 62.5,
+        "meshClear": 59.9,
+        "box": {
+          "x0": 76.9,
+          "y0": 173.7,
+          "x1": 229.1,
+          "y1": 203.9
+        },
+        "inView": 1080,
+        "boxDiff": 462,
+        "total": 462,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          65,
+          36
+        ],
+        "minCenterClear": 61.4,
+        "meshClear": 58.8,
+        "box": {
+          "x0": 69.9,
+          "y0": 107.7,
+          "x1": 226,
+          "y1": 152.1
+        },
+        "inView": 1080,
+        "boxDiff": 595,
+        "total": 595,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          65,
+          48
+        ],
+        "minCenterClear": 60.4,
+        "meshClear": 57.7,
+        "box": {
+          "x0": 62.6,
+          "y0": 38.9,
+          "x1": 222.7,
+          "y1": 98.5
+        },
+        "inView": 1080,
+        "boxDiff": 1765,
+        "total": 1765,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          65,
+          60
+        ],
+        "minCenterClear": 59.3,
+        "meshClear": 56.5,
+        "box": {
+          "x0": 55,
+          "y0": -33.1,
+          "x1": 219.3,
+          "y1": 43
+        },
+        "inView": 715,
+        "boxDiff": 1567,
+        "total": 1567,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          70,
+          24
+        ],
+        "minCenterClear": 67.5,
+        "meshClear": 64.8,
+        "box": {
+          "x0": 64.7,
+          "y0": 178.2,
+          "x1": 214.8,
+          "y1": 206.8
+        },
+        "inView": 1080,
+        "boxDiff": 409,
+        "total": 409,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          70,
+          36
+        ],
+        "minCenterClear": 66.4,
+        "meshClear": 63.7,
+        "box": {
+          "x0": 57.7,
+          "y0": 114.5,
+          "x1": 211.5,
+          "y1": 156.3
+        },
+        "inView": 1080,
+        "boxDiff": 499,
+        "total": 499,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          70,
+          48
+        ],
+        "minCenterClear": 65.3,
+        "meshClear": 62.6,
+        "box": {
+          "x0": 50.4,
+          "y0": 48.1,
+          "x1": 208,
+          "y1": 104.2
+        },
+        "inView": 1080,
+        "boxDiff": 1234,
+        "total": 1234,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          70,
+          60
+        ],
+        "minCenterClear": 64.3,
+        "meshClear": 61.5,
+        "box": {
+          "x0": 42.8,
+          "y0": -21.2,
+          "x1": 204.4,
+          "y1": 50.3
+        },
+        "inView": 914,
+        "boxDiff": 1794,
+        "total": 1794,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          75,
+          24
+        ],
+        "minCenterClear": 72.5,
+        "meshClear": 69.8,
+        "box": {
+          "x0": 53.3,
+          "y0": 182.4,
+          "x1": 201.2,
+          "y1": 209.4
+        },
+        "inView": 1080,
+        "boxDiff": 408,
+        "total": 408,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          75,
+          36
+        ],
+        "minCenterClear": 71.4,
+        "meshClear": 68.7,
+        "box": {
+          "x0": 46.2,
+          "y0": 120.8,
+          "x1": 197.7,
+          "y1": 160.4
+        },
+        "inView": 1080,
+        "boxDiff": 451,
+        "total": 451,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          75,
+          48
+        ],
+        "minCenterClear": 70.3,
+        "meshClear": 67.6,
+        "box": {
+          "x0": 39,
+          "y0": 56.7,
+          "x1": 194.1,
+          "y1": 109.7
+        },
+        "inView": 1080,
+        "boxDiff": 1021,
+        "total": 1021,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          75,
+          60
+        ],
+        "minCenterClear": 69.3,
+        "meshClear": 66.5,
+        "box": {
+          "x0": 31.4,
+          "y0": -10,
+          "x1": 190.4,
+          "y1": 57.3
+        },
+        "inView": 1044,
+        "boxDiff": 1384,
+        "total": 1384,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          80,
+          24
+        ],
+        "minCenterClear": 77.4,
+        "meshClear": 74.8,
+        "box": {
+          "x0": 42.5,
+          "y0": 186.4,
+          "x1": 188.3,
+          "y1": 212
+        },
+        "inView": 1080,
+        "boxDiff": 412,
+        "total": 412,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          80,
+          36
+        ],
+        "minCenterClear": 76.4,
+        "meshClear": 73.7,
+        "box": {
+          "x0": 35.5,
+          "y0": 126.8,
+          "x1": 184.7,
+          "y1": 164.2
+        },
+        "inView": 1080,
+        "boxDiff": 424,
+        "total": 424,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          80,
+          48
+        ],
+        "minCenterClear": 75.3,
+        "meshClear": 72.6,
+        "box": {
+          "x0": 28.2,
+          "y0": 64.8,
+          "x1": 181,
+          "y1": 114.9
+        },
+        "inView": 1080,
+        "boxDiff": 902,
+        "total": 902,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          80,
+          60
+        ],
+        "minCenterClear": 74.2,
+        "meshClear": 71.5,
+        "box": {
+          "x0": 20.6,
+          "y0": 0.3,
+          "x1": 177.2,
+          "y1": 63.9
+        },
+        "inView": 1080,
+        "boxDiff": 1262,
+        "total": 1262,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      }
+    ]
+  },
+  {
+    "stage": "out15",
+    "d": 169.5,
+    "good": 18,
+    "rows": [
+      {
+        "c": [
+          260,
+          -1,
+          55,
+          24
+        ],
+        "minCenterClear": 52.6,
+        "meshClear": 49.9,
+        "box": {
+          "x0": 65.4,
+          "y0": 157.6,
+          "x1": 233,
+          "y1": 195.4
+        },
+        "inView": 1080,
+        "boxDiff": 28,
+        "total": 28,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          55,
+          36
+        ],
+        "minCenterClear": 51.5,
+        "meshClear": 48.8,
+        "box": {
+          "x0": 56.4,
+          "y0": 81.5,
+          "x1": 228.8,
+          "y1": 138.1
+        },
+        "inView": 1080,
+        "boxDiff": 21,
+        "total": 21,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          55,
+          48
+        ],
+        "minCenterClear": 50.4,
+        "meshClear": 47.7,
+        "box": {
+          "x0": 46.9,
+          "y0": 1.8,
+          "x1": 224.5,
+          "y1": 78.6
+        },
+        "inView": 1080,
+        "boxDiff": 23,
+        "total": 23,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          55,
+          60
+        ],
+        "minCenterClear": 49.4,
+        "meshClear": 46.6,
+        "box": {
+          "x0": 37,
+          "y0": -82,
+          "x1": 220,
+          "y1": 16.8
+        },
+        "inView": 67,
+        "boxDiff": 0,
+        "total": 0,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          60,
+          24
+        ],
+        "minCenterClear": 57.5,
+        "meshClear": 54.9,
+        "box": {
+          "x0": 50.9,
+          "y0": 163.6,
+          "x1": 216.4,
+          "y1": 199.1
+        },
+        "inView": 1080,
+        "boxDiff": 24,
+        "total": 24,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          60,
+          36
+        ],
+        "minCenterClear": 56.4,
+        "meshClear": 53.8,
+        "box": {
+          "x0": 41.9,
+          "y0": 90.5,
+          "x1": 212.1,
+          "y1": 143.4
+        },
+        "inView": 1080,
+        "boxDiff": 20,
+        "total": 20,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          60,
+          48
+        ],
+        "minCenterClear": 55.4,
+        "meshClear": 52.7,
+        "box": {
+          "x0": 32.4,
+          "y0": 13.9,
+          "x1": 207.5,
+          "y1": 85.7
+        },
+        "inView": 1080,
+        "boxDiff": 18,
+        "total": 18,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          60,
+          60
+        ],
+        "minCenterClear": 54.3,
+        "meshClear": 51.6,
+        "box": {
+          "x0": 22.5,
+          "y0": -66.4,
+          "x1": 202.9,
+          "y1": 25.8
+        },
+        "inView": 247,
+        "boxDiff": 0,
+        "total": 0,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          65,
+          24
+        ],
+        "minCenterClear": 62.5,
+        "meshClear": 59.9,
+        "box": {
+          "x0": 37.4,
+          "y0": 169.2,
+          "x1": 200.7,
+          "y1": 202.5
+        },
+        "inView": 1080,
+        "boxDiff": 23,
+        "total": 23,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          65,
+          36
+        ],
+        "minCenterClear": 61.4,
+        "meshClear": 58.8,
+        "box": {
+          "x0": 28.4,
+          "y0": 98.8,
+          "x1": 196.2,
+          "y1": 148.4
+        },
+        "inView": 1080,
+        "boxDiff": 22,
+        "total": 22,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          65,
+          48
+        ],
+        "minCenterClear": 60.4,
+        "meshClear": 57.7,
+        "box": {
+          "x0": 19,
+          "y0": 25.2,
+          "x1": 191.5,
+          "y1": 92.4
+        },
+        "inView": 1080,
+        "boxDiff": 14,
+        "total": 14,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          65,
+          60
+        ],
+        "minCenterClear": 59.3,
+        "meshClear": 56.5,
+        "box": {
+          "x0": 9.1,
+          "y0": -51.9,
+          "x1": 186.7,
+          "y1": 34.3
+        },
+        "inView": 445,
+        "boxDiff": 0,
+        "total": 0,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          70,
+          24
+        ],
+        "minCenterClear": 67.5,
+        "meshClear": 64.8,
+        "box": {
+          "x0": 24.8,
+          "y0": 174.5,
+          "x1": 185.9,
+          "y1": 205.8
+        },
+        "inView": 1080,
+        "boxDiff": 20,
+        "total": 20,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          70,
+          36
+        ],
+        "minCenterClear": 66.4,
+        "meshClear": 63.7,
+        "box": {
+          "x0": 15.8,
+          "y0": 106.5,
+          "x1": 181.2,
+          "y1": 153.1
+        },
+        "inView": 1080,
+        "boxDiff": 19,
+        "total": 19,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          70,
+          48
+        ],
+        "minCenterClear": 65.3,
+        "meshClear": 62.6,
+        "box": {
+          "x0": 6.4,
+          "y0": 35.6,
+          "x1": 176.4,
+          "y1": 98.7
+        },
+        "inView": 1080,
+        "boxDiff": 17,
+        "total": 17,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          70,
+          60
+        ],
+        "minCenterClear": 64.3,
+        "meshClear": 61.5,
+        "box": {
+          "x0": -3.4,
+          "y0": -38.5,
+          "x1": 171.5,
+          "y1": 42.4
+        },
+        "inView": 657,
+        "boxDiff": 4,
+        "total": 4,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          75,
+          24
+        ],
+        "minCenterClear": 72.5,
+        "meshClear": 69.8,
+        "box": {
+          "x0": 12.9,
+          "y0": 179.4,
+          "x1": 171.8,
+          "y1": 208.9
+        },
+        "inView": 1080,
+        "boxDiff": 18,
+        "total": 18,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          75,
+          36
+        ],
+        "minCenterClear": 71.4,
+        "meshClear": 68.7,
+        "box": {
+          "x0": 4,
+          "y0": 113.8,
+          "x1": 167.1,
+          "y1": 157.6
+        },
+        "inView": 1080,
+        "boxDiff": 21,
+        "total": 21,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          75,
+          48
+        ],
+        "minCenterClear": 70.3,
+        "meshClear": 67.6,
+        "box": {
+          "x0": -5.4,
+          "y0": 45.4,
+          "x1": 162.2,
+          "y1": 104.7
+        },
+        "inView": 1062,
+        "boxDiff": 19,
+        "total": 19,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          75,
+          60
+        ],
+        "minCenterClear": 69.3,
+        "meshClear": 66.5,
+        "box": {
+          "x0": -15.1,
+          "y0": -25.9,
+          "x1": 157.1,
+          "y1": 50
+        },
+        "inView": 860,
+        "boxDiff": 17,
+        "total": 17,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          80,
+          24
+        ],
+        "minCenterClear": 77.4,
+        "meshClear": 74.8,
+        "box": {
+          "x0": 1.8,
+          "y0": 184,
+          "x1": 158.5,
+          "y1": 211.8
+        },
+        "inView": 1080,
+        "boxDiff": 20,
+        "total": 20,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          80,
+          36
+        ],
+        "minCenterClear": 76.4,
+        "meshClear": 73.7,
+        "box": {
+          "x0": -7.1,
+          "y0": 120.6,
+          "x1": 153.6,
+          "y1": 161.9
+        },
+        "inView": 1044,
+        "boxDiff": 22,
+        "total": 22,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          80,
+          48
+        ],
+        "minCenterClear": 75.3,
+        "meshClear": 72.6,
+        "box": {
+          "x0": -16.4,
+          "y0": 54.5,
+          "x1": 148.6,
+          "y1": 110.4
+        },
+        "inView": 999,
+        "boxDiff": 14,
+        "total": 14,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      },
+      {
+        "c": [
+          260,
+          -1,
+          80,
+          60
+        ],
+        "minCenterClear": 74.2,
+        "meshClear": 71.5,
+        "box": {
+          "x0": -26,
+          "y0": -14.2,
+          "x1": 143.4,
+          "y1": 57.2
+        },
+        "inView": 954,
+        "boxDiff": 20,
+        "total": 20,
+        "roadDiff": 0,
+        "carDiff": 0,
+        "blowout": 0,
+        "hudSame": true
+      }
+    ]
+  }
+]

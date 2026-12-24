@@ -1,0 +1,495 @@
+{
+  "baseline": {
+    "current": {
+      "hash": "a8e2fd9",
+      "w": 1280,
+      "h": 800,
+      "event": false,
+      "phase": "race",
+      "heroD": 1543.31,
+      "fog": 0,
+      "view": 0
+    },
+    "baseline": {
+      "hash": "a8e2fd9",
+      "w": 1280,
+      "h": 800,
+      "event": false,
+      "phase": "race",
+      "heroD": 1543.31,
+      "fog": 0,
+      "view": 0
+    },
+    "equal": true
+  },
+  "diag": [
+    {
+      "map": "port",
+      "view": 0,
+      "stage": "o40",
+      "opacity": 0,
+      "box": null,
+      "carBox": [
+        677,
+        210,
+        746,
+        279
+      ],
+      "roadPolyY": [
+        235.5572524265575,
+        434.18164739165445
+      ],
+      "total": 0,
+      "road": 0,
+      "roadMirror": 0,
+      "roadBloom": 0,
+      "roadDirect": 0,
+      "roadBox": 0,
+      "roadY": [
+        0,
+        0,
+        0
+      ],
+      "car": 0,
+      "carMirror": 0,
+      "carBloom": 0,
+      "carDirect": 0,
+      "blow": 0,
+      "blowMirror": 0,
+      "blowBloom": 0,
+      "blowDirect": 0,
+      "brighter": 0,
+      "darker": 0,
+      "samples": []
+    },
+    {
+      "map": "port",
+      "view": 0,
+      "stage": "o100",
+      "opacity": 0,
+      "box": null,
+      "carBox": [
+        671,
+        220,
+        740,
+        289
+      ],
+      "roadPolyY": [
+        248.63600453884305,
+        441.7330074845655
+      ],
+      "total": 0,
+      "road": 0,
+      "roadMirror": 0,
+      "roadBloom": 0,
+      "roadDirect": 0,
+      "roadBox": 0,
+      "roadY": [
+        0,
+        0,
+        0
+      ],
+      "car": 0,
+      "carMirror": 0,
+      "carBloom": 0,
+      "carDirect": 0,
+      "blow": 0,
+      "blowMirror": 0,
+      "blowBloom": 0,
+      "blowDirect": 0,
+      "brighter": 0,
+      "darker": 0,
+      "samples": []
+    },
+    {
+      "map": "port",
+      "view": 0,
+      "stage": "out50",
+      "opacity": 0,
+      "box": null,
+      "carBox": [
+        619,
+        212,
+        688,
+        281
+      ],
+      "roadPolyY": [
+        275.9138669271292,
+        440.5824106399724
+      ],
+      "total": 0,
+      "road": 0,
+      "roadMirror": 0,
+      "roadBloom": 0,
+      "roadDirect": 0,
+      "roadBox": 0,
+      "roadY": [
+        0,
+        0,
+        0
+      ],
+      "car": 0,
+      "carMirror": 0,
+      "carBloom": 0,
+      "carDirect": 0,
+      "blow": 0,
+      "blowMirror": 0,
+      "blowBloom": 0,
+      "blowDirect": 0,
+      "brighter": 0,
+      "darker": 0,
+      "samples": []
+    },
+    {
+      "map": "port",
+      "view": 1,
+      "stage": "o40",
+      "opacity": 0,
+      "box": null,
+      "carBox": null,
+      "roadPolyY": [
+        195.63700817298115,
+        402.23821493488606
+      ],
+      "total": 0,
+      "road": 0,
+      "roadMirror": 0,
+      "roadBloom": 0,
+      "roadDirect": 0,
+      "roadBox": 0,
+      "roadY": [
+        0,
+        0,
+        0
+      ],
+      "car": 0,
+      "carMirror": 0,
+      "carBloom": 0,
+      "carDirect": 0,
+      "blow": 0,
+      "blowMirror": 0,
+      "blowBloom": 0,
+      "blowDirect": 0,
+      "brighter": 0,
+      "darker": 0,
+      "samples": []
+    },
+    {
+      "map": "port",
+      "view": 1,
+      "stage": "o100",
+      "opacity": 0,
+      "box": null,
+      "carBox": null,
+      "roadPolyY": [
+        228.43449795027732,
+        422.3291713075806
+      ],
+      "total": 0,
+      "road": 0,
+      "roadMirror": 0,
+      "roadBloom": 0,
+      "roadDirect": 0,
+      "roadBox": 0,
+      "roadY": [
+        0,
+        0,
+        0
+      ],
+      "car": 0,
+      "carMirror": 0,
+      "carBloom": 0,
+      "carDirect": 0,
+      "blow": 0,
+      "blowMirror": 0,
+      "blowBloom": 0,
+      "blowDirect": 0,
+      "brighter": 0,
+      "darker": 0,
+      "samples": []
+    },
+    {
+      "map": "port",
+      "view": 1,
+      "stage": "out50",
+      "opacity": 0,
+      "box": null,
+      "carBox": null,
+      "roadPolyY": [
+        331.9099219026655,
+        415.11694327485003
+      ],
+      "total": 0,
+      "road": 0,
+      "roadMirror": 0,
+      "roadBloom": 0,
+      "roadDirect": 0,
+      "roadBox": 0,
+      "roadY": [
+        0,
+        0,
+        0
+      ],
+      "car": 0,
+      "carMirror": 0,
+      "carBloom": 0,
+      "carDirect": 0,
+      "blow": 0,
+      "blowMirror": 0,
+      "blowBloom": 0,
+      "blowDirect": 0,
+      "brighter": 0,
+      "darker": 0,
+      "samples": []
+    },
+    {
+      "map": "bay",
+      "view": 1,
+      "stage": "o40",
+      "opacity": 0.5012,
+      "box": [
+        336,
+        547,
+        423,
+        569
+      ],
+      "carBox": null,
+      "roadPolyY": [
+        53.448867685935966,
+        388.06560230821333
+      ],
+      "total": 1832,
+      "road": 0,
+      "roadMirror": 0,
+      "roadBloom": 0,
+      "roadDirect": 0,
+      "roadBox": 0,
+      "roadY": [
+        0,
+        0,
+        0
+      ],
+      "car": 0,
+      "carMirror": 0,
+      "carBloom": 0,
+      "carDirect": 0,
+      "blow": 7,
+      "blowMirror": 0,
+      "blowBloom": 7,
+      "blowDirect": 0,
+      "brighter": 0,
+      "darker": 1832,
+      "samples": []
+    },
+    {
+      "map": "bay",
+      "view": 1,
+      "stage": "o100",
+      "opacity": 1,
+      "box": [
+        370,
+        624,
+        473,
+        652
+      ],
+      "carBox": null,
+      "roadPolyY": [
+        30.67303533866891,
+        435.13786209891504
+      ],
+      "total": 2668,
+      "road": 0,
+      "roadMirror": 0,
+      "roadBloom": 0,
+      "roadDirect": 0,
+      "roadBox": 0,
+      "roadY": [
+        0,
+        0,
+        0
+      ],
+      "car": 0,
+      "carMirror": 0,
+      "carBloom": 0,
+      "carDirect": 0,
+      "blow": 27,
+      "blowMirror": 0,
+      "blowBloom": 27,
+      "blowDirect": 0,
+      "brighter": 0,
+      "darker": 2668,
+      "samples": []
+    },
+    {
+      "map": "bay",
+      "view": 1,
+      "stage": "out50",
+      "opacity": 0.5195,
+      "box": [
+        504,
+        672,
+        633,
+        705
+      ],
+      "carBox": null,
+      "roadPolyY": [
+        7.7803593834732965,
+        505.7040671335524
+      ],
+      "total": 3731,
+      "road": 0,
+      "roadMirror": 0,
+      "roadBloom": 0,
+      "roadDirect": 0,
+      "roadBox": 0,
+      "roadY": [
+        0,
+        0,
+        0
+      ],
+      "car": 0,
+      "carMirror": 0,
+      "carBloom": 0,
+      "carDirect": 0,
+      "blow": 64,
+      "blowMirror": 0,
+      "blowBloom": 64,
+      "blowDirect": 0,
+      "brighter": 0,
+      "darker": 3731,
+      "samples": []
+    },
+    {
+      "map": "bay",
+      "view": 0,
+      "stage": "o40",
+      "opacity": 0.5012,
+      "box": [
+        376,
+        585,
+        458,
+        606
+      ],
+      "carBox": [
+        538,
+        207,
+        607,
+        276
+      ],
+      "roadPolyY": [
+        195.84244821990205,
+        426.6460740629284
+      ],
+      "total": 1643,
+      "road": 0,
+      "roadMirror": 0,
+      "roadBloom": 0,
+      "roadDirect": 0,
+      "roadBox": 0,
+      "roadY": [
+        0,
+        0,
+        0
+      ],
+      "car": 0,
+      "carMirror": 0,
+      "carBloom": 0,
+      "carDirect": 0,
+      "blow": 6,
+      "blowMirror": 0,
+      "blowBloom": 6,
+      "blowDirect": 0,
+      "brighter": 0,
+      "darker": 1643,
+      "samples": []
+    },
+    {
+      "map": "bay",
+      "view": 0,
+      "stage": "o100",
+      "opacity": 1,
+      "box": [
+        408,
+        658,
+        506,
+        686
+      ],
+      "carBox": [
+        533,
+        213,
+        602,
+        282
+      ],
+      "roadPolyY": [
+        202.53046244905306,
+        470.509923318893
+      ],
+      "total": 2503,
+      "road": 0,
+      "roadMirror": 0,
+      "roadBloom": 0,
+      "roadDirect": 0,
+      "roadBox": 0,
+      "roadY": [
+        0,
+        0,
+        0
+      ],
+      "car": 0,
+      "carMirror": 0,
+      "carBloom": 0,
+      "carDirect": 0,
+      "blow": 41,
+      "blowMirror": 0,
+      "blowBloom": 41,
+      "blowDirect": 0,
+      "brighter": 0,
+      "darker": 2503,
+      "samples": []
+    },
+    {
+      "map": "bay",
+      "view": 0,
+      "stage": "out50",
+      "opacity": 0.5195,
+      "box": [
+        525,
+        704,
+        647,
+        736
+      ],
+      "carBox": [
+        543,
+        212,
+        612,
+        281
+      ],
+      "roadPolyY": [
+        203.86589999319233,
+        531.9362666604306
+      ],
+      "total": 3502,
+      "road": 0,
+      "roadMirror": 0,
+      "roadBloom": 0,
+      "roadDirect": 0,
+      "roadBox": 0,
+      "roadY": [
+        0,
+        0,
+        0
+      ],
+      "car": 0,
+      "carMirror": 0,
+      "carBloom": 0,
+      "carDirect": 0,
+      "blow": 59,
+      "blowMirror": 0,
+      "blowBloom": 59,
+      "blowDirect": 0,
+      "brighter": 0,
+      "darker": 3502,
+      "samples": []
+    }
+  ]
+}

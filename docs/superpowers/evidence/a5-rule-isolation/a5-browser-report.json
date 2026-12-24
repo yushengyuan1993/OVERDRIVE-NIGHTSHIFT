@@ -1,10 +1,10 @@
 {
   "meta": {
-    "at": "2026-12-24T02:19:06.949Z",
+    "at": "2026-12-24T05:43:46.653Z",
     "node": "v22.23.4",
     "chrome": "Google Chrome 159.0.8154.113",
     "mode": "离线 game.invalid + 内存桩模拟 SDK + 合成存档；桌面 Chrome 模拟视口，非实体手机",
-    "htmlSha256": "b89817f8a8017c4a0372d66fba184d1154b2d69d886f191faa913768fd63f281",
+    "htmlSha256": "81844f4b7cc05438f2059ce3a4bfc23153bb31a8fe3276dad5de5e16d3ae8c68",
     "environment": "竖屏402x776触控 / 横屏776x402触控 / PC1280x800PC × 登录/未登录"
   },
   "summary": {

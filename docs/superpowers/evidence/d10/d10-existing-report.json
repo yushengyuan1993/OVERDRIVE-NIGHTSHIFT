@@ -1,0 +1,320 @@
+{
+  "meta": {
+    "at": "2026-12-24T04:25:59.258Z",
+    "elapsedMs": 2789879,
+    "node": "v22.23.4",
+    "browser": "桌面 Chrome 159 via Playwright channel=chrome（WebGL2/SwiftShader）",
+    "env": "离线 game.invalid + 模拟 SDK + 合成存档；合成账号 10007；桌面模拟不描述为实体手机实测",
+    "part": "existing",
+    "productSha256": "89c5a5b15caae18d6f2a6984dd5fd4fbbecf1632d5e2fbf89b4cefce5663cdef",
+    "baselineSha256": "b89817f8a8017c4a0372d66fba184d1154b2d69d886f191faa913768fd63f281"
+  },
+  "summary": {
+    "total": 27,
+    "pass": 22,
+    "fail": 5
+  },
+  "results": [
+    {
+      "item": "既有 Playwright 回归 daily-page 通过",
+      "ok": true,
+      "detail": "每日挑战页面回归通过",
+      "evidence": "浏览器回归"
+    },
+    {
+      "item": "既有 Playwright 回归 device-verification 通过",
+      "ok": true,
+      "detail": "=== 汇总：34 项，通过 34，失败 0 === |  | 真机不可自动化（须按清单在实体设备执行）：真实成绩写入云端、真实跨日换题、真机 GPU 帧率与渲染。",
+      "evidence": "浏览器回归"
+    },
+    {
+      "item": "既有 Playwright 回归 daily-share 通过",
+      "ok": true,
+      "detail": "PC1280x800-布局: 3/3 | 总计 84/84 通过 | 每日挑战分享验证全部通过（桌面 Chrome 模拟视口，非实体真机）",
+      "evidence": "浏览器回归"
+    },
+    {
+      "item": "既有 Playwright 回归 daily-share-autoopen 通过",
+      "ok": true,
+      "detail": "sharecode 保留: 1/1 | 总计 48/48 通过 | 分享链接自动打开验证全部通过（桌面 Chrome 模拟视口，非实体真机）",
+      "evidence": "浏览器回归"
+    },
+    {
+      "item": "既有 Playwright 回归 top-menu-bar 通过",
+      "ok": true,
+      "detail": " | ===== 汇总 ===== | 91/91 通过",
+      "evidence": "浏览器回归"
+    },
+    {
+      "item": "既有 Playwright 回归 nonrace-layout 通过",
+      "ok": true,
+      "detail": "  PC1280x800: 29/29 |  | ALL nonrace layout checks passed",
+      "evidence": "浏览器回归"
+    },
+    {
+      "item": "既有 Playwright 回归 logged-in-ui 通过",
+      "ok": true,
+      "detail": "=== 汇总 === 共 96 项，通过 96，失败 0 | 全部登录态 UI 分支验证通过（本地模拟、合成账号，非真实账号/云端）",
+      "evidence": "浏览器回归"
+    },
+    {
+      "item": "既有 Playwright 回归 cloud-save-ux 通过",
+      "ok": true,
+      "detail": " | 结果：50/50 通过 | 边界：桌面 Chrome 模拟视口 + 内存 mock SDK，非实体真机/微信内核；未连接真实云端，未使用真实玩家存档。",
+      "evidence": "浏览器回归"
+    },
+    {
+      "item": "既有 Playwright 回归 a5-restore-undo-browser 通过",
+      "ok": true,
+      "detail": "汇总：141/141 通过，0 失败",
+      "evidence": "浏览器回归"
+    },
+    {
+      "item": "既有 Playwright 回归 a5-trial-entry-browser 通过",
+      "ok": true,
+      "detail": "[A5 入口 PC1280x800/登录] 开始 | 汇总：279/279 通过，0 失败 | 合成快照体积样本：[{\"viewport\":\"竖屏402x776\",\"login\":false,\"chars\":106442,\"bytes\":106442,\"trialKeys\":{\"v1\":5,\"v2\":5}},{\"viewport\":\"竖屏402x776\",\"login\":true,\"chars\":106442,\"bytes\":106442,\"trialKeys\":{\"v1\":5,\"v2\":5}},{\"viewport\":\"横屏776x402\",\"login\":false,\"chars\":106442,\"bytes\":106442,\"trialKeys\":{\"v1\":5,\"v2\":5}},{\"viewport\":\"横屏776x402\",\"login\":true,\"chars\":106442,\"bytes\":106442,\"trialKeys\":{\"v1\":5,\"v2\":5}},{\"viewport\":\"PC1280x800\",\"login\":false,\"chars\":106442,\"bytes\":106442,\"trialKeys\":{\"v1\":5,\"v2\":5}},{\"viewport\":\"PC1280x800\",\"login\":true,\"chars\":106442,\"bytes\":106442,\"trialKeys\":{\"v1\":5,\"v2\":5}}]",
+      "evidence": "浏览器回归"
+    },
+    {
+      "item": "既有 Playwright 回归 a5-rule-isolation-browser 通过",
+      "ok": true,
+      "detail": "[A5 PC1280x800/登录] cloud checked | [A5 PC1280x800/登录] elimination checked | 汇总：210/210 通过，0 失败",
+      "evidence": "浏览器回归"
+    },
+    {
+      "item": "既有 Playwright 回归 a5-v2-physics-browser 通过",
+      "ok": true,
+      "detail": "[A5 v2 PC1280x800/登录] 开始 | [A5 v2 PC1280x800/登录] 完成 | 汇总：168/168 通过，0 失败",
+      "evidence": "浏览器回归"
+    },
+    {
+      "item": "既有 Playwright 回归 portrait-zoom-button 通过",
+      "ok": true,
+      "detail": " | === 汇总：63/63 === | 全部通过（桌面 Chrome 模拟视口，非实体真机）",
+      "evidence": "浏览器回归"
+    },
+    {
+      "item": "既有 Playwright 回归 text-selection-guard 通过",
+      "ok": true,
+      "detail": "PASS [PC1280x800] 全流程无页面脚本错误 — none |  | 总计 113 项：113 PASS / 0 FAIL",
+      "evidence": "浏览器回归"
+    },
+    {
+      "item": "既有 Playwright 回归 wechat-longpress 通过",
+      "ok": true,
+      "detail": "PASS [横屏776x402] 全流程无脚本错误 — none |  | 总计 18 项：18 PASS / 0 FAIL",
+      "evidence": "浏览器回归"
+    },
+    {
+      "item": "既有 Playwright 回归 account-ui 通过",
+      "ok": true,
+      "detail": "PASS  account UI flow, URL hygiene, offline degradation",
+      "evidence": "浏览器回归"
+    },
+    {
+      "item": "既有 Playwright 回归 username-toolbar 通过",
+      "ok": true,
+      "detail": " | ===== 汇总 ===== | 42/42 通过",
+      "evidence": "浏览器回归"
+    },
+    {
+      "item": "既有 Playwright 回归 d1-bay-lighthouse-browser 通过",
+      "ok": false,
+      "detail": "FAIL 横屏776x402/登录 海湾普通比赛入口与灯塔所在末段弯道区间一致 {\"course\":\"bay\",\"L\":1998,\"rails\":79989,\"lastBend\":{\"start\":1575,\"end\":1844,\"dir\":-1}} | FAIL PC1280x800/未登录 海湾普通比赛入口与灯塔所在末段弯道区间一致 {\"course\":\"bay\",\"L\":1998,\"rails\":79989,\"lastBend\":{\"start\":1575,\"end\":1844,\"dir\":-1}} | FAIL PC1280x800/登录 海湾普通比赛入口与灯塔所在末段弯道区间一致 {\"course\":\"bay\",\"L\":1998,\"rails\":79989,\"lastBend\":{\"start\":1575,\"end\":1844,\"dir\":-1}}",
+      "evidence": "浏览器回归"
+    },
+    {
+      "item": "既有 Playwright 回归 d2-e1-browser 通过",
+      "ok": false,
+      "detail": "汇总 [all]：260/262 通过，2 失败 | FAIL 竖屏402x776 反复切图后 WebGL 活动资源无泄漏且与基线一致 {\"baseline\":[{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":20},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":140,\"deleted\":92},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":284,\"deleted\":236}],\"current\":[{\"buffer\":16,\"vertexArray\":16,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":72,\"deleted\":22},{\"buffer\":16,\"vertexArray\":16,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":168,\"deleted\":118},{\"buffer\":16,\"vertexArray\":16,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":360,\"deleted\":310}],\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}} | FAIL PC1280x800 反复切图后 WebGL 活动资源无泄漏且与基线一致 {\"baseline\":[{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":20},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":140,\"deleted\":92},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":284,\"deleted\":236}],\"current\":[{\"buffer\":16,\"vertexArray\":16,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":72,\"deleted\":22},{\"buffer\":16,\"vertexArray\":16,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":168,\"deleted\":118},{\"buffer\":16,\"vertexArray\":16,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":360,\"deleted\":310}],\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}}",
+      "evidence": "浏览器回归"
+    },
+    {
+      "item": "既有 Playwright 回归 d3-d4-browser 通过",
+      "ok": false,
+      "detail": "汇总 [all]：291/293 通过，2 失败 | FAIL 竖屏402x776 反复切图后 WebGL 活动资源无泄漏且与基线一致 {\"baseline\":[{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":20},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":140,\"deleted\":92},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":284,\"deleted\":236}],\"current\":[{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":70,\"deleted\":22},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":142,\"deleted\":94},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":286,\"deleted\":238}],\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}} | FAIL PC1280x800 反复切图后 WebGL 活动资源无泄漏且与基线一致 {\"baseline\":[{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":20},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":140,\"deleted\":92},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":284,\"deleted\":236}],\"current\":[{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":70,\"deleted\":22},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":142,\"deleted\":94},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":286,\"deleted\":238}],\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}}",
+      "evidence": "浏览器回归"
+    },
+    {
+      "item": "既有 Playwright 回归 d5-d6-browser 通过",
+      "ok": false,
+      "detail": "[D6 真实驾驶 PC1280x800-login-晴-跟车-减少动态效果] | [D5/D6 性能对比 竖屏402x776] | [D5/D6 性能对比 PC1280x800]",
+      "evidence": "浏览器回归"
+    },
+    {
+      "item": "既有 Playwright 回归 d7-d8-browser 通过",
+      "ok": false,
+      "detail": "[D7 真实驾驶 横屏776x402-login-雨-跟车-减少动态效果] | [D7 真实驾驶 PC1280x800-guest-晴-跟车] | [D7 真实驾驶 PC1280x800-guest-雨-车头]",
+      "evidence": "浏览器回归"
+    },
+    {
+      "item": "既有 Playwright 回归 b1-elimination-browser 通过",
+      "ok": true,
+      "detail": "[B1 主矩阵 PC1280x800/登录] 开始 | [B1 既有功能 PC1280x800/登录] 开始 | 汇总：276/276 通过，0 失败",
+      "evidence": "浏览器回归"
+    },
+    {
+      "item": "既有 Playwright 回归 b3-checkpoint-browser 通过",
+      "ok": true,
+      "detail": "[B3 续时流程 PC1280x800/登录] | [B3 续时回归 PC1280x800/登录] | 汇总：265/265 通过，0 失败 -> b3-checkpoint-browser-report.json",
+      "evidence": "浏览器回归"
+    },
+    {
+      "item": "既有 Playwright 回归 b3-pursuit-browser 通过",
+      "ok": true,
+      "detail": "[B3 流程 PC1280x800/登录] | [B3 回归 PC1280x800/登录] | 汇总：235/235 通过，0 失败 -> b3-pursuit-browser-report.json",
+      "evidence": "浏览器回归"
+    },
+    {
+      "item": "既有 Playwright 回归 b2-mist-descent-browser 通过",
+      "ok": true,
+      "detail": "[B2 S弯边界 横屏776x402/探针边界] | [B2 S弯边界 PC1280x800/探针边界] | 汇总：268/268 通过，0 失败 -> b2-mist-descent-browser-report.json",
+      "evidence": "浏览器回归"
+    },
+    {
+      "item": "既有 Playwright 回归 c-career-browser 通过",
+      "ok": true,
+      "detail": "[C 回归 PC1280x800/未登录] | [C 回归 PC1280x800/登录] | C 章节浏览器验收： { total: 348, passed: 348, failed: 0 } sha 89c5a5b15caa",
+      "evidence": "浏览器回归"
+    }
+  ],
+  "perf": null,
+  "local": null,
+  "existing": [
+    {
+      "name": "daily-page",
+      "ok": true,
+      "tail": "每日挑战页面回归通过"
+    },
+    {
+      "name": "device-verification",
+      "ok": true,
+      "tail": "=== 汇总：34 项，通过 34，失败 0 === |  | 真机不可自动化（须按清单在实体设备执行）：真实成绩写入云端、真实跨日换题、真机 GPU 帧率与渲染。"
+    },
+    {
+      "name": "daily-share",
+      "ok": true,
+      "tail": "PC1280x800-布局: 3/3 | 总计 84/84 通过 | 每日挑战分享验证全部通过（桌面 Chrome 模拟视口，非实体真机）"
+    },
+    {
+      "name": "daily-share-autoopen",
+      "ok": true,
+      "tail": "sharecode 保留: 1/1 | 总计 48/48 通过 | 分享链接自动打开验证全部通过（桌面 Chrome 模拟视口，非实体真机）"
+    },
+    {
+      "name": "top-menu-bar",
+      "ok": true,
+      "tail": " | ===== 汇总 ===== | 91/91 通过"
+    },
+    {
+      "name": "nonrace-layout",
+      "ok": true,
+      "tail": "  PC1280x800: 29/29 |  | ALL nonrace layout checks passed"
+    },
+    {
+      "name": "logged-in-ui",
+      "ok": true,
+      "tail": "=== 汇总 === 共 96 项，通过 96，失败 0 | 全部登录态 UI 分支验证通过（本地模拟、合成账号，非真实账号/云端）"
+    },
+    {
+      "name": "cloud-save-ux",
+      "ok": true,
+      "tail": " | 结果：50/50 通过 | 边界：桌面 Chrome 模拟视口 + 内存 mock SDK，非实体真机/微信内核；未连接真实云端，未使用真实玩家存档。"
+    },
+    {
+      "name": "a5-restore-undo-browser",
+      "ok": true,
+      "tail": "汇总：141/141 通过，0 失败"
+    },
+    {
+      "name": "a5-trial-entry-browser",
+      "ok": true,
+      "tail": "[A5 入口 PC1280x800/登录] 开始 | 汇总：279/279 通过，0 失败 | 合成快照体积样本：[{\"viewport\":\"竖屏402x776\",\"login\":false,\"chars\":106442,\"bytes\":106442,\"trialKeys\":{\"v1\":5,\"v2\":5}},{\"viewport\":\"竖屏402x776\",\"login\":true,\"chars\":106442,\"bytes\":106442,\"trialKeys\":{\"v1\":5,\"v2\":5}},{\"viewport\":\"横屏776x402\",\"login\":false,\"chars\":106442,\"bytes\":106442,\"trialKeys\":{\"v1\":5,\"v2\":5}},{\"viewport\":\"横屏776x402\",\"login\":true,\"chars\":106442,\"bytes\":106442,\"trialKeys\":{\"v1\":5,\"v2\":5}},{\"viewport\":\"PC1280x800\",\"login\":false,\"chars\":106442,\"bytes\":106442,\"trialKeys\":{\"v1\":5,\"v2\":5}},{\"viewport\":\"PC1280x800\",\"login\":true,\"chars\":106442,\"bytes\":106442,\"trialKeys\":{\"v1\":5,\"v2\":5}}]"
+    },
+    {
+      "name": "a5-rule-isolation-browser",
+      "ok": true,
+      "tail": "[A5 PC1280x800/登录] cloud checked | [A5 PC1280x800/登录] elimination checked | 汇总：210/210 通过，0 失败"
+    },
+    {
+      "name": "a5-v2-physics-browser",
+      "ok": true,
+      "tail": "[A5 v2 PC1280x800/登录] 开始 | [A5 v2 PC1280x800/登录] 完成 | 汇总：168/168 通过，0 失败"
+    },
+    {
+      "name": "portrait-zoom-button",
+      "ok": true,
+      "tail": " | === 汇总：63/63 === | 全部通过（桌面 Chrome 模拟视口，非实体真机）"
+    },
+    {
+      "name": "text-selection-guard",
+      "ok": true,
+      "tail": "PASS [PC1280x800] 全流程无页面脚本错误 — none |  | 总计 113 项：113 PASS / 0 FAIL"
+    },
+    {
+      "name": "wechat-longpress",
+      "ok": true,
+      "tail": "PASS [横屏776x402] 全流程无脚本错误 — none |  | 总计 18 项：18 PASS / 0 FAIL"
+    },
+    {
+      "name": "account-ui",
+      "ok": true,
+      "tail": "PASS  account UI flow, URL hygiene, offline degradation"
+    },
+    {
+      "name": "username-toolbar",
+      "ok": true,
+      "tail": " | ===== 汇总 ===== | 42/42 通过"
+    },
+    {
+      "name": "d1-bay-lighthouse-browser",
+      "ok": false,
+      "tail": "FAIL 横屏776x402/登录 海湾普通比赛入口与灯塔所在末段弯道区间一致 {\"course\":\"bay\",\"L\":1998,\"rails\":79989,\"lastBend\":{\"start\":1575,\"end\":1844,\"dir\":-1}} | FAIL PC1280x800/未登录 海湾普通比赛入口与灯塔所在末段弯道区间一致 {\"course\":\"bay\",\"L\":1998,\"rails\":79989,\"lastBend\":{\"start\":1575,\"end\":1844,\"dir\":-1}} | FAIL PC1280x800/登录 海湾普通比赛入口与灯塔所在末段弯道区间一致 {\"course\":\"bay\",\"L\":1998,\"rails\":79989,\"lastBend\":{\"start\":1575,\"end\":1844,\"dir\":-1}}"
+    },
+    {
+      "name": "d2-e1-browser",
+      "ok": false,
+      "tail": "汇总 [all]：260/262 通过，2 失败 | FAIL 竖屏402x776 反复切图后 WebGL 活动资源无泄漏且与基线一致 {\"baseline\":[{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":20},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":140,\"deleted\":92},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":284,\"deleted\":236}],\"current\":[{\"buffer\":16,\"vertexArray\":16,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":72,\"deleted\":22},{\"buffer\":16,\"vertexArray\":16,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":168,\"deleted\":118},{\"buffer\":16,\"vertexArray\":16,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":360,\"deleted\":310}],\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}} | FAIL PC1280x800 反复切图后 WebGL 活动资源无泄漏且与基线一致 {\"baseline\":[{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":20},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":140,\"deleted\":92},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":284,\"deleted\":236}],\"current\":[{\"buffer\":16,\"vertexArray\":16,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":72,\"deleted\":22},{\"buffer\":16,\"vertexArray\":16,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":168,\"deleted\":118},{\"buffer\":16,\"vertexArray\":16,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":360,\"deleted\":310}],\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}}"
+    },
+    {
+      "name": "d3-d4-browser",
+      "ok": false,
+      "tail": "汇总 [all]：291/293 通过，2 失败 | FAIL 竖屏402x776 反复切图后 WebGL 活动资源无泄漏且与基线一致 {\"baseline\":[{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":20},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":140,\"deleted\":92},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":284,\"deleted\":236}],\"current\":[{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":70,\"deleted\":22},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":142,\"deleted\":94},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":286,\"deleted\":238}],\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}} | FAIL PC1280x800 反复切图后 WebGL 活动资源无泄漏且与基线一致 {\"baseline\":[{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":20},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":140,\"deleted\":92},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":284,\"deleted\":236}],\"current\":[{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":70,\"deleted\":22},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":142,\"deleted\":94},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":286,\"deleted\":238}],\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}}"
+    },
+    {
+      "name": "d5-d6-browser",
+      "ok": false,
+      "tail": "[D6 真实驾驶 PC1280x800-login-晴-跟车-减少动态效果] | [D5/D6 性能对比 竖屏402x776] | [D5/D6 性能对比 PC1280x800]"
+    },
+    {
+      "name": "d7-d8-browser",
+      "ok": false,
+      "tail": "[D7 真实驾驶 横屏776x402-login-雨-跟车-减少动态效果] | [D7 真实驾驶 PC1280x800-guest-晴-跟车] | [D7 真实驾驶 PC1280x800-guest-雨-车头]"
+    },
+    {
+      "name": "b1-elimination-browser",
+      "ok": true,
+      "tail": "[B1 主矩阵 PC1280x800/登录] 开始 | [B1 既有功能 PC1280x800/登录] 开始 | 汇总：276/276 通过，0 失败"
+    },
+    {
+      "name": "b3-checkpoint-browser",
+      "ok": true,
+      "tail": "[B3 续时流程 PC1280x800/登录] | [B3 续时回归 PC1280x800/登录] | 汇总：265/265 通过，0 失败 -> b3-checkpoint-browser-report.json"
+    },
+    {
+      "name": "b3-pursuit-browser",
+      "ok": true,
+      "tail": "[B3 流程 PC1280x800/登录] | [B3 回归 PC1280x800/登录] | 汇总：235/235 通过，0 失败 -> b3-pursuit-browser-report.json"
+    },
+    {
+      "name": "b2-mist-descent-browser",
+      "ok": true,
+      "tail": "[B2 S弯边界 横屏776x402/探针边界] | [B2 S弯边界 PC1280x800/探针边界] | 汇总：268/268 通过，0 失败 -> b2-mist-descent-browser-report.json"
+    },
+    {
+      "name": "c-career-browser",
+      "ok": true,
+      "tail": "[C 回归 PC1280x800/未登录] | [C 回归 PC1280x800/登录] | C 章节浏览器验收： { total: 348, passed: 348, failed: 0 } sha 89c5a5b15caa"
+    }
+  ]
+}

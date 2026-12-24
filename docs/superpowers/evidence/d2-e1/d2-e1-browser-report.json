@@ -1,13 +1,13 @@
 {
   "meta": {
-    "at": "2026-12-23T08:06:49.467Z",
-    "elapsedMs": 481000,
+    "at": "2026-12-24T10:25:47.262Z",
+    "elapsedMs": 488061,
     "node": "v22.23.4",
     "browser": "桌面 Chrome 159 via Playwright channel=chrome（WebGL2/SwiftShader）",
     "env": "离线 game.invalid + 模拟 SDK + 合成存档；合成测试账号 10007；桌面模拟不描述为实体手机实测",
     "part": "all",
-    "shots": true,
-    "productSha256": "c00fe99440cfc578ce0bd586720a174211d44b72702282cdf266d8b38c10e0b8",
+    "shots": false,
+    "productSha256": "953a45a76ab1009d3ccee99e14397e569c026b996a3cdbad0104145c24737515",
     "baselineSha256": "8b6dbbdd0816b610428c1f35eeee961b0f4b8896b3fb6c2dc5b7952892049fff"
   },
   "summary": {
@@ -511,19 +511,19 @@
     {
       "item": "竖屏402x776 帧时间中位数/P95 与基线相当（隧道无性能明显退化）",
       "ok": true,
-      "detail": "{\"baseline\":{\"start\":[0.7,2.1],\"tunnel\":[0.6,1.3]},\"current\":{\"start\":[0.6,1.3],\"tunnel\":[0.5,0.7]}}",
+      "detail": "{\"baseline\":{\"start\":[0.7,1.6],\"tunnel\":[0.6,1]},\"current\":{\"start\":[0.7,1.7],\"tunnel\":[0.6,0.9]}}",
       "evidence": "同条件 3 轮交替采样"
     },
     {
       "item": "竖屏402x776 切图耗时与基线相当",
       "ok": true,
-      "detail": "{\"baseline\":[100.3,74.4],\"current\":[79.4,75.2]}",
+      "detail": "{\"baseline\":[89.5,80.8],\"current\":[91,80.1]}",
       "evidence": "12/24 次切图"
     },
     {
-      "item": "竖屏402x776 反复切图后 WebGL 活动资源无泄漏且与基线一致",
+      "item": "竖屏402x776 反复切图后 WebGL 活动资源稳定无泄漏（相对基线仅常驻 +1 事件网格）且着色器正常",
       "ok": true,
-      "detail": "{\"baseline\":[{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":20},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":140,\"deleted\":92},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":284,\"deleted\":236}],\"current\":[{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":20},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":140,\"deleted\":92},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":284,\"deleted\":236}],\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}}",
+      "detail": "{\"baseline\":[{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":20},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":140,\"deleted\":92},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":284,\"deleted\":236}],\"current\":[{\"buffer\":16,\"vertexArray\":16,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":72,\"deleted\":22},{\"buffer\":16,\"vertexArray\":16,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":168,\"deleted\":118},{\"buffer\":16,\"vertexArray\":16,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":360,\"deleted\":310}],\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0},\"note\":\"固定夜港/海湾的常驻事件网格为 +1 buffer/+1 VAO；12/24 次切图活动对象零增长、create/delete 等量配对\"}",
       "evidence": "WebGL2 create/delete 计数"
     },
     {
@@ -535,19 +535,19 @@
     {
       "item": "PC1280x800 帧时间中位数/P95 与基线相当（隧道无性能明显退化）",
       "ok": true,
-      "detail": "{\"baseline\":{\"start\":[0.5,0.9],\"tunnel\":[0.4,0.7]},\"current\":{\"start\":[0.5,0.8],\"tunnel\":[0.4,0.7]}}",
+      "detail": "{\"baseline\":{\"start\":[0.6,1.2],\"tunnel\":[0.6,1.2]},\"current\":{\"start\":[0.7,1.5],\"tunnel\":[0.6,1]}}",
       "evidence": "同条件 3 轮交替采样"
     },
     {
       "item": "PC1280x800 切图耗时与基线相当",
       "ok": true,
-      "detail": "{\"baseline\":[73.1,65.8],\"current\":[68.9,65.4]}",
+      "detail": "{\"baseline\":[97,82.6],\"current\":[98.5,84.1]}",
       "evidence": "12/24 次切图"
     },
     {
-      "item": "PC1280x800 反复切图后 WebGL 活动资源无泄漏且与基线一致",
+      "item": "PC1280x800 反复切图后 WebGL 活动资源稳定无泄漏（相对基线仅常驻 +1 事件网格）且着色器正常",
       "ok": true,
-      "detail": "{\"baseline\":[{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":20},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":140,\"deleted\":92},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":284,\"deleted\":236}],\"current\":[{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":20},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":140,\"deleted\":92},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":284,\"deleted\":236}],\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0}}",
+      "detail": "{\"baseline\":[{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":68,\"deleted\":20},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":140,\"deleted\":92},{\"buffer\":15,\"vertexArray\":15,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":284,\"deleted\":236}],\"current\":[{\"buffer\":16,\"vertexArray\":16,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":72,\"deleted\":22},{\"buffer\":16,\"vertexArray\":16,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":168,\"deleted\":118},{\"buffer\":16,\"vertexArray\":16,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":360,\"deleted\":310}],\"shaders\":{\"programs\":7,\"linked\":7,\"linkFailures\":0},\"note\":\"固定夜港/海湾的常驻事件网格为 +1 buffer/+1 VAO；12/24 次切图活动对象零增长、create/delete 等量配对\"}",
       "evidence": "WebGL2 create/delete 计数"
     },
     {
@@ -1605,7 +1605,7 @@
           "rain": 0,
           "onScreen": 403,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-guest-晴-跟车-chase-520.png"
+          "shot": null
         },
         {
           "frac": 0.565,
@@ -1616,7 +1616,7 @@
           "rain": 0,
           "onScreen": 1221,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-guest-晴-跟车-chase-565.png"
+          "shot": null
         },
         {
           "frac": 0.6,
@@ -1627,7 +1627,7 @@
           "rain": 0,
           "onScreen": 708,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-guest-晴-跟车-chase-600.png"
+          "shot": null
         },
         {
           "frac": 0.635,
@@ -1638,7 +1638,7 @@
           "rain": 0,
           "onScreen": 78,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-guest-晴-跟车-chase-635.png"
+          "shot": null
         },
         {
           "frac": 0.68,
@@ -1649,7 +1649,7 @@
           "rain": 0,
           "onScreen": 0,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-guest-晴-跟车-chase-680.png"
+          "shot": null
         }
       ]
     },
@@ -1668,7 +1668,7 @@
           "rain": 0.48,
           "onScreen": 202,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-guest-雨-车头-hood-520.png"
+          "shot": null
         },
         {
           "frac": 0.565,
@@ -1679,7 +1679,7 @@
           "rain": 0.1473,
           "onScreen": 1119,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-guest-雨-车头-hood-565.png"
+          "shot": null
         },
         {
           "frac": 0.6,
@@ -1690,7 +1690,7 @@
           "rain": 0,
           "onScreen": 600,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-guest-雨-车头-hood-600.png"
+          "shot": null
         },
         {
           "frac": 0.635,
@@ -1701,7 +1701,7 @@
           "rain": 0.2228,
           "onScreen": 0,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-guest-雨-车头-hood-635.png"
+          "shot": null
         },
         {
           "frac": 0.68,
@@ -1712,7 +1712,7 @@
           "rain": 0.48,
           "onScreen": 0,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-guest-雨-车头-hood-680.png"
+          "shot": null
         }
       ]
     },
@@ -1731,7 +1731,7 @@
           "rain": 0.48,
           "onScreen": 181,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-guest-雨-跟车-减少动态-chase-520.png"
+          "shot": null
         },
         {
           "frac": 0.565,
@@ -1742,7 +1742,7 @@
           "rain": 0.1473,
           "onScreen": 1194,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-guest-雨-跟车-减少动态-chase-565.png"
+          "shot": null
         },
         {
           "frac": 0.6,
@@ -1753,7 +1753,7 @@
           "rain": 0,
           "onScreen": 693,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-guest-雨-跟车-减少动态-chase-600.png"
+          "shot": null
         },
         {
           "frac": 0.635,
@@ -1764,7 +1764,7 @@
           "rain": 0.2228,
           "onScreen": 78,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-guest-雨-跟车-减少动态-chase-635.png"
+          "shot": null
         },
         {
           "frac": 0.68,
@@ -1775,7 +1775,7 @@
           "rain": 0.48,
           "onScreen": 0,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-guest-雨-跟车-减少动态-chase-680.png"
+          "shot": null
         }
       ]
     },
@@ -1794,7 +1794,7 @@
           "rain": 0,
           "onScreen": 403,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-login-晴-跟车-chase-520.png"
+          "shot": null
         },
         {
           "frac": 0.565,
@@ -1805,7 +1805,7 @@
           "rain": 0,
           "onScreen": 1221,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-login-晴-跟车-chase-565.png"
+          "shot": null
         },
         {
           "frac": 0.6,
@@ -1816,7 +1816,7 @@
           "rain": 0,
           "onScreen": 708,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-login-晴-跟车-chase-600.png"
+          "shot": null
         },
         {
           "frac": 0.635,
@@ -1827,7 +1827,7 @@
           "rain": 0,
           "onScreen": 78,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-login-晴-跟车-chase-635.png"
+          "shot": null
         },
         {
           "frac": 0.68,
@@ -1838,7 +1838,7 @@
           "rain": 0,
           "onScreen": 0,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-login-晴-跟车-chase-680.png"
+          "shot": null
         }
       ]
     },
@@ -1857,7 +1857,7 @@
           "rain": 0.48,
           "onScreen": 202,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-login-雨-车头-hood-520.png"
+          "shot": null
         },
         {
           "frac": 0.565,
@@ -1868,7 +1868,7 @@
           "rain": 0.1473,
           "onScreen": 1119,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-login-雨-车头-hood-565.png"
+          "shot": null
         },
         {
           "frac": 0.6,
@@ -1879,7 +1879,7 @@
           "rain": 0,
           "onScreen": 600,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-login-雨-车头-hood-600.png"
+          "shot": null
         },
         {
           "frac": 0.635,
@@ -1890,7 +1890,7 @@
           "rain": 0.2228,
           "onScreen": 0,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-login-雨-车头-hood-635.png"
+          "shot": null
         },
         {
           "frac": 0.68,
@@ -1901,7 +1901,7 @@
           "rain": 0.48,
           "onScreen": 0,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-login-雨-车头-hood-680.png"
+          "shot": null
         }
       ]
     },
@@ -1920,7 +1920,7 @@
           "rain": 0.48,
           "onScreen": 181,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-login-雨-跟车-减少动态-chase-520.png"
+          "shot": null
         },
         {
           "frac": 0.565,
@@ -1931,7 +1931,7 @@
           "rain": 0.1473,
           "onScreen": 1194,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-login-雨-跟车-减少动态-chase-565.png"
+          "shot": null
         },
         {
           "frac": 0.6,
@@ -1942,7 +1942,7 @@
           "rain": 0,
           "onScreen": 693,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-login-雨-跟车-减少动态-chase-600.png"
+          "shot": null
         },
         {
           "frac": 0.635,
@@ -1953,7 +1953,7 @@
           "rain": 0.2228,
           "onScreen": 78,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-login-雨-跟车-减少动态-chase-635.png"
+          "shot": null
         },
         {
           "frac": 0.68,
@@ -1964,7 +1964,7 @@
           "rain": 0.48,
           "onScreen": 0,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-竖屏402x776-login-雨-跟车-减少动态-chase-680.png"
+          "shot": null
         }
       ]
     },
@@ -1983,7 +1983,7 @@
           "rain": 0,
           "onScreen": 1638,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-guest-晴-跟车-chase-520.png"
+          "shot": null
         },
         {
           "frac": 0.565,
@@ -1994,7 +1994,7 @@
           "rain": 0,
           "onScreen": 1272,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-guest-晴-跟车-chase-565.png"
+          "shot": null
         },
         {
           "frac": 0.6,
@@ -2005,7 +2005,7 @@
           "rain": 0,
           "onScreen": 750,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-guest-晴-跟车-chase-600.png"
+          "shot": null
         },
         {
           "frac": 0.635,
@@ -2016,7 +2016,7 @@
           "rain": 0,
           "onScreen": 190,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-guest-晴-跟车-chase-635.png"
+          "shot": null
         },
         {
           "frac": 0.68,
@@ -2027,7 +2027,7 @@
           "rain": 0,
           "onScreen": 0,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-guest-晴-跟车-chase-680.png"
+          "shot": null
         }
       ]
     },
@@ -2046,7 +2046,7 @@
           "rain": 0.48,
           "onScreen": 1638,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-guest-雨-车头-hood-520.png"
+          "shot": null
         },
         {
           "frac": 0.565,
@@ -2057,7 +2057,7 @@
           "rain": 0.1473,
           "onScreen": 1179,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-guest-雨-车头-hood-565.png"
+          "shot": null
         },
         {
           "frac": 0.6,
@@ -2068,7 +2068,7 @@
           "rain": 0,
           "onScreen": 690,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-guest-雨-车头-hood-600.png"
+          "shot": null
         },
         {
           "frac": 0.635,
@@ -2079,7 +2079,7 @@
           "rain": 0.2228,
           "onScreen": 0,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-guest-雨-车头-hood-635.png"
+          "shot": null
         },
         {
           "frac": 0.68,
@@ -2090,7 +2090,7 @@
           "rain": 0.48,
           "onScreen": 0,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-guest-雨-车头-hood-680.png"
+          "shot": null
         }
       ]
     },
@@ -2109,7 +2109,7 @@
           "rain": 0.48,
           "onScreen": 1638,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-guest-雨-跟车-减少动态-chase-520.png"
+          "shot": null
         },
         {
           "frac": 0.565,
@@ -2120,7 +2120,7 @@
           "rain": 0.1473,
           "onScreen": 1245,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-guest-雨-跟车-减少动态-chase-565.png"
+          "shot": null
         },
         {
           "frac": 0.6,
@@ -2131,7 +2131,7 @@
           "rain": 0,
           "onScreen": 741,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-guest-雨-跟车-减少动态-chase-600.png"
+          "shot": null
         },
         {
           "frac": 0.635,
@@ -2142,7 +2142,7 @@
           "rain": 0.2228,
           "onScreen": 174,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-guest-雨-跟车-减少动态-chase-635.png"
+          "shot": null
         },
         {
           "frac": 0.68,
@@ -2153,7 +2153,7 @@
           "rain": 0.48,
           "onScreen": 0,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-guest-雨-跟车-减少动态-chase-680.png"
+          "shot": null
         }
       ]
     },
@@ -2172,7 +2172,7 @@
           "rain": 0,
           "onScreen": 1638,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-login-晴-跟车-chase-520.png"
+          "shot": null
         },
         {
           "frac": 0.565,
@@ -2183,7 +2183,7 @@
           "rain": 0,
           "onScreen": 1272,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-login-晴-跟车-chase-565.png"
+          "shot": null
         },
         {
           "frac": 0.6,
@@ -2194,7 +2194,7 @@
           "rain": 0,
           "onScreen": 750,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-login-晴-跟车-chase-600.png"
+          "shot": null
         },
         {
           "frac": 0.635,
@@ -2205,7 +2205,7 @@
           "rain": 0,
           "onScreen": 190,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-login-晴-跟车-chase-635.png"
+          "shot": null
         },
         {
           "frac": 0.68,
@@ -2216,7 +2216,7 @@
           "rain": 0,
           "onScreen": 0,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-login-晴-跟车-chase-680.png"
+          "shot": null
         }
       ]
     },
@@ -2235,7 +2235,7 @@
           "rain": 0.48,
           "onScreen": 1638,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-login-雨-车头-hood-520.png"
+          "shot": null
         },
         {
           "frac": 0.565,
@@ -2246,7 +2246,7 @@
           "rain": 0.1473,
           "onScreen": 1179,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-login-雨-车头-hood-565.png"
+          "shot": null
         },
         {
           "frac": 0.6,
@@ -2257,7 +2257,7 @@
           "rain": 0,
           "onScreen": 690,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-login-雨-车头-hood-600.png"
+          "shot": null
         },
         {
           "frac": 0.635,
@@ -2268,7 +2268,7 @@
           "rain": 0.2228,
           "onScreen": 0,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-login-雨-车头-hood-635.png"
+          "shot": null
         },
         {
           "frac": 0.68,
@@ -2279,7 +2279,7 @@
           "rain": 0.48,
           "onScreen": 0,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-login-雨-车头-hood-680.png"
+          "shot": null
         }
       ]
     },
@@ -2298,7 +2298,7 @@
           "rain": 0.48,
           "onScreen": 1638,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-login-雨-跟车-减少动态-chase-520.png"
+          "shot": null
         },
         {
           "frac": 0.565,
@@ -2309,7 +2309,7 @@
           "rain": 0.1473,
           "onScreen": 1245,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-login-雨-跟车-减少动态-chase-565.png"
+          "shot": null
         },
         {
           "frac": 0.6,
@@ -2320,7 +2320,7 @@
           "rain": 0,
           "onScreen": 741,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-login-雨-跟车-减少动态-chase-600.png"
+          "shot": null
         },
         {
           "frac": 0.635,
@@ -2331,7 +2331,7 @@
           "rain": 0.2228,
           "onScreen": 174,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-login-雨-跟车-减少动态-chase-635.png"
+          "shot": null
         },
         {
           "frac": 0.68,
@@ -2342,7 +2342,7 @@
           "rain": 0.48,
           "onScreen": 0,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-横屏776x402-login-雨-跟车-减少动态-chase-680.png"
+          "shot": null
         }
       ]
     },
@@ -2361,7 +2361,7 @@
           "rain": 0,
           "onScreen": 1638,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-guest-晴-跟车-chase-520.png"
+          "shot": null
         },
         {
           "frac": 0.565,
@@ -2372,7 +2372,7 @@
           "rain": 0,
           "onScreen": 1269,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-guest-晴-跟车-chase-565.png"
+          "shot": null
         },
         {
           "frac": 0.6,
@@ -2383,7 +2383,7 @@
           "rain": 0,
           "onScreen": 765,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-guest-晴-跟车-chase-600.png"
+          "shot": null
         },
         {
           "frac": 0.635,
@@ -2394,7 +2394,7 @@
           "rain": 0,
           "onScreen": 168,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-guest-晴-跟车-chase-635.png"
+          "shot": null
         },
         {
           "frac": 0.68,
@@ -2405,7 +2405,7 @@
           "rain": 0,
           "onScreen": 0,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-guest-晴-跟车-chase-680.png"
+          "shot": null
         }
       ]
     },
@@ -2424,7 +2424,7 @@
           "rain": 0.48,
           "onScreen": 1638,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-guest-雨-车头-hood-520.png"
+          "shot": null
         },
         {
           "frac": 0.565,
@@ -2435,7 +2435,7 @@
           "rain": 0.1473,
           "onScreen": 1179,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-guest-雨-车头-hood-565.png"
+          "shot": null
         },
         {
           "frac": 0.6,
@@ -2446,7 +2446,7 @@
           "rain": 0,
           "onScreen": 681,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-guest-雨-车头-hood-600.png"
+          "shot": null
         },
         {
           "frac": 0.635,
@@ -2457,7 +2457,7 @@
           "rain": 0.2228,
           "onScreen": 0,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-guest-雨-车头-hood-635.png"
+          "shot": null
         },
         {
           "frac": 0.68,
@@ -2468,7 +2468,7 @@
           "rain": 0.48,
           "onScreen": 0,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-guest-雨-车头-hood-680.png"
+          "shot": null
         }
       ]
     },
@@ -2487,7 +2487,7 @@
           "rain": 0.48,
           "onScreen": 1638,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-guest-雨-跟车-减少动态-chase-520.png"
+          "shot": null
         },
         {
           "frac": 0.565,
@@ -2498,7 +2498,7 @@
           "rain": 0.1473,
           "onScreen": 1233,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-guest-雨-跟车-减少动态-chase-565.png"
+          "shot": null
         },
         {
           "frac": 0.6,
@@ -2509,7 +2509,7 @@
           "rain": 0,
           "onScreen": 750,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-guest-雨-跟车-减少动态-chase-600.png"
+          "shot": null
         },
         {
           "frac": 0.635,
@@ -2520,7 +2520,7 @@
           "rain": 0.2228,
           "onScreen": 195,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-guest-雨-跟车-减少动态-chase-635.png"
+          "shot": null
         },
         {
           "frac": 0.68,
@@ -2531,7 +2531,7 @@
           "rain": 0.48,
           "onScreen": 0,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-guest-雨-跟车-减少动态-chase-680.png"
+          "shot": null
         }
       ]
     },
@@ -2550,7 +2550,7 @@
           "rain": 0,
           "onScreen": 1638,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-login-晴-跟车-chase-520.png"
+          "shot": null
         },
         {
           "frac": 0.565,
@@ -2561,7 +2561,7 @@
           "rain": 0,
           "onScreen": 1269,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-login-晴-跟车-chase-565.png"
+          "shot": null
         },
         {
           "frac": 0.6,
@@ -2572,7 +2572,7 @@
           "rain": 0,
           "onScreen": 765,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-login-晴-跟车-chase-600.png"
+          "shot": null
         },
         {
           "frac": 0.635,
@@ -2583,7 +2583,7 @@
           "rain": 0,
           "onScreen": 168,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-login-晴-跟车-chase-635.png"
+          "shot": null
         },
         {
           "frac": 0.68,
@@ -2594,7 +2594,7 @@
           "rain": 0,
           "onScreen": 0,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-login-晴-跟车-chase-680.png"
+          "shot": null
         }
       ]
     },
@@ -2613,7 +2613,7 @@
           "rain": 0.48,
           "onScreen": 1638,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-login-雨-车头-hood-520.png"
+          "shot": null
         },
         {
           "frac": 0.565,
@@ -2624,7 +2624,7 @@
           "rain": 0.1473,
           "onScreen": 1179,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-login-雨-车头-hood-565.png"
+          "shot": null
         },
         {
           "frac": 0.6,
@@ -2635,7 +2635,7 @@
           "rain": 0,
           "onScreen": 681,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-login-雨-车头-hood-600.png"
+          "shot": null
         },
         {
           "frac": 0.635,
@@ -2646,7 +2646,7 @@
           "rain": 0.2228,
           "onScreen": 0,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-login-雨-车头-hood-635.png"
+          "shot": null
         },
         {
           "frac": 0.68,
@@ -2657,7 +2657,7 @@
           "rain": 0.48,
           "onScreen": 0,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-login-雨-车头-hood-680.png"
+          "shot": null
         }
       ]
     },
@@ -2676,7 +2676,7 @@
           "rain": 0.48,
           "onScreen": 1638,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-login-雨-跟车-减少动态-chase-520.png"
+          "shot": null
         },
         {
           "frac": 0.565,
@@ -2687,7 +2687,7 @@
           "rain": 0.1473,
           "onScreen": 1233,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-login-雨-跟车-减少动态-chase-565.png"
+          "shot": null
         },
         {
           "frac": 0.6,
@@ -2698,7 +2698,7 @@
           "rain": 0,
           "onScreen": 750,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-login-雨-跟车-减少动态-chase-600.png"
+          "shot": null
         },
         {
           "frac": 0.635,
@@ -2709,7 +2709,7 @@
           "rain": 0.2228,
           "onScreen": 195,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-login-雨-跟车-减少动态-chase-635.png"
+          "shot": null
         },
         {
           "frac": 0.68,
@@ -2720,7 +2720,7 @@
           "rain": 0.48,
           "onScreen": 0,
           "clearance": 0,
-          "shot": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/docs/superpowers/evidence/d2-e1/real-driving/d2-PC1280x800-login-雨-跟车-减少动态-chase-680.png"
+          "shot": null
         }
       ]
     }
@@ -2739,12 +2739,12 @@
         "baseline": {
           "barriers": 79800,
           "startMedian": 0.7,
-          "startP95": 2.1,
+          "startP95": 1.6,
           "tunnelMedian": 0.6,
-          "tunnelP95": 1.3,
-          "switch12Median": 100.3,
-          "switch12P95": 243.5,
-          "switch24Median": 74.4,
+          "tunnelP95": 1,
+          "switch12Median": 89.5,
+          "switch12P95": 138.9,
+          "switch24Median": 80.8,
           "gl0": {
             "buffer": 15,
             "vertexArray": 15,
@@ -2784,295 +2784,295 @@
             {
               "start": {
                 "n": 300,
-                "median": 0.9,
-                "p95": 5.6,
-                "mean": 2.08,
-                "min": 0.4,
-                "max": 39.5,
+                "median": 0.7,
+                "p95": 1.6,
+                "mean": 0.836,
+                "min": 0.5,
+                "max": 3.8,
                 "d": 372.2
               },
               "tunnel": {
                 "n": 240,
-                "median": 0.5,
-                "p95": 0.9,
-                "mean": 0.588,
-                "min": 0.2,
-                "max": 6.1,
+                "median": 0.8,
+                "p95": 3.1,
+                "mean": 1.226,
+                "min": 0.4,
+                "max": 14,
                 "d": 1443
               },
               "sw12": {
                 "n": 12,
-                "median": 135.9,
-                "p95": 515.1,
-                "mean": 182.575,
-                "min": 26.5,
-                "max": 515.1
+                "median": 98.2,
+                "p95": 135.8,
+                "mean": 81.692,
+                "min": 30.7,
+                "max": 135.8
               },
               "sw24": {
                 "n": 24,
-                "median": 75,
-                "p95": 110.5,
-                "mean": 65.513,
-                "min": 24.7,
-                "max": 214.8
+                "median": 87.4,
+                "p95": 177.9,
+                "mean": 78.933,
+                "min": 27.6,
+                "max": 188.1
               }
             },
             {
               "start": {
                 "n": 300,
                 "median": 0.6,
-                "p95": 1.1,
-                "mean": 0.663,
-                "min": 0.2,
-                "max": 3.7,
+                "p95": 0.9,
+                "mean": 0.654,
+                "min": 0.4,
+                "max": 2.1,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
+                "median": 0.7,
+                "p95": 1.7,
+                "mean": 0.771,
+                "min": 0.3,
+                "max": 6.2,
+                "d": 1443
+              },
+              "sw12": {
+                "n": 12,
+                "median": 89.4,
+                "p95": 150.2,
+                "mean": 81.475,
+                "min": 29.1,
+                "max": 150.2
+              },
+              "sw24": {
+                "n": 24,
+                "median": 79.7,
+                "p95": 109.8,
+                "mean": 65.663,
+                "min": 27.5,
+                "max": 118.4
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.6,
+                "p95": 2.2,
+                "mean": 0.854,
+                "min": 0.4,
+                "max": 6.5,
                 "d": 372.2
               },
               "tunnel": {
                 "n": 240,
                 "median": 0.6,
-                "p95": 1.3,
-                "mean": 0.677,
-                "min": 0.2,
-                "max": 2,
+                "p95": 1.6,
+                "mean": 0.79,
+                "min": 0.3,
+                "max": 12.4,
                 "d": 1443
               },
               "sw12": {
                 "n": 12,
-                "median": 98.7,
-                "p95": 163.6,
-                "mean": 86.258,
-                "min": 26.4,
-                "max": 163.6
+                "median": 89,
+                "p95": 138.9,
+                "mean": 71.775,
+                "min": 28.1,
+                "max": 138.9
               },
               "sw24": {
                 "n": 24,
-                "median": 73.4,
-                "p95": 102.2,
-                "mean": 56.796,
-                "min": 23.4,
-                "max": 106.1
+                "median": 75.3,
+                "p95": 97.8,
+                "mean": 60.287,
+                "min": 25.2,
+                "max": 137.4
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.6,
+                "p95": 1.3,
+                "mean": 0.704,
+                "min": 0.4,
+                "max": 10.6,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
+                "median": 0.5,
+                "p95": 1,
+                "mean": 0.646,
+                "min": 0.3,
+                "max": 8.8,
+                "d": 1443
+              },
+              "sw12": {
+                "n": 12,
+                "median": 85.3,
+                "p95": 116.9,
+                "mean": 67.517,
+                "min": 25.2,
+                "max": 116.9
+              },
+              "sw24": {
+                "n": 24,
+                "median": 76.3,
+                "p95": 122,
+                "mean": 62.446,
+                "min": 24.4,
+                "max": 138.6
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.8,
+                "p95": 2,
+                "mean": 0.962,
+                "min": 0.4,
+                "max": 11.7,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
+                "median": 0.5,
+                "p95": 0.7,
+                "mean": 0.525,
+                "min": 0.2,
+                "max": 1.8,
+                "d": 1443
+              },
+              "sw12": {
+                "n": 12,
+                "median": 89.5,
+                "p95": 187.5,
+                "mean": 85.242,
+                "min": 28.2,
+                "max": 187.5
+              },
+              "sw24": {
+                "n": 24,
+                "median": 80.8,
+                "p95": 100.9,
+                "mean": 61.329,
+                "min": 26.8,
+                "max": 110
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.8,
+                "p95": 2.7,
+                "mean": 1.092,
+                "min": 0.4,
+                "max": 8.7,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
+                "median": 0.6,
+                "p95": 1,
+                "mean": 0.668,
+                "min": 0.4,
+                "max": 2.3,
+                "d": 1443
+              },
+              "sw12": {
+                "n": 12,
+                "median": 96.7,
+                "p95": 137.6,
+                "mean": 78.475,
+                "min": 29.9,
+                "max": 137.6
+              },
+              "sw24": {
+                "n": 24,
+                "median": 82.8,
+                "p95": 123.3,
+                "mean": 72.008,
+                "min": 28.4,
+                "max": 128.2
               }
             },
             {
               "start": {
                 "n": 300,
                 "median": 0.7,
-                "p95": 2.2,
-                "mean": 1.023,
+                "p95": 1.4,
+                "mean": 0.83,
                 "min": 0.4,
-                "max": 27.3,
-                "d": 372.2
-              },
-              "tunnel": {
-                "n": 240,
-                "median": 1.5,
-                "p95": 10.5,
-                "mean": 2.978,
-                "min": 0.5,
-                "max": 73.5,
-                "d": 1443
-              },
-              "sw12": {
-                "n": 12,
-                "median": 100.7,
-                "p95": 199.5,
-                "mean": 104.917,
-                "min": 29.7,
-                "max": 199.5
-              },
-              "sw24": {
-                "n": 24,
-                "median": 74.4,
-                "p95": 114.4,
-                "mean": 62.592,
-                "min": 24.3,
-                "max": 126.8
-              }
-            },
-            {
-              "start": {
-                "n": 300,
-                "median": 0.8,
-                "p95": 4.4,
-                "mean": 1.928,
-                "min": 0.5,
-                "max": 85.3,
-                "d": 372.2
-              },
-              "tunnel": {
-                "n": 240,
-                "median": 0.8,
-                "p95": 2,
-                "mean": 0.947,
-                "min": 0.3,
-                "max": 6.9,
-                "d": 1443
-              },
-              "sw12": {
-                "n": 12,
-                "median": 176,
-                "p95": 326.3,
-                "mean": 161.95,
-                "min": 40,
-                "max": 326.3
-              },
-              "sw24": {
-                "n": 24,
-                "median": 87.8,
-                "p95": 120.3,
-                "mean": 70.417,
-                "min": 30.3,
-                "max": 184.2
-              }
-            },
-            {
-              "start": {
-                "n": 300,
-                "median": 0.8,
-                "p95": 2.1,
-                "mean": 0.955,
-                "min": 0.4,
-                "max": 6.2,
+                "max": 5.7,
                 "d": 372.2
               },
               "tunnel": {
                 "n": 240,
                 "median": 0.6,
-                "p95": 1.3,
-                "mean": 0.707,
+                "p95": 0.9,
+                "mean": 0.627,
                 "min": 0.3,
                 "max": 3.6,
                 "d": 1443
               },
               "sw12": {
                 "n": 12,
-                "median": 100.3,
-                "p95": 131.3,
-                "mean": 76.358,
-                "min": 29.8,
-                "max": 131.3
+                "median": 91.5,
+                "p95": 139.3,
+                "mean": 82.567,
+                "min": 28.6,
+                "max": 139.3
               },
               "sw24": {
                 "n": 24,
-                "median": 86.5,
-                "p95": 93.7,
-                "mean": 62,
-                "min": 28.1,
-                "max": 121.4
-              }
-            },
-            {
-              "start": {
-                "n": 300,
-                "median": 0.4,
-                "p95": 0.8,
-                "mean": 0.479,
-                "min": 0.2,
-                "max": 1.5,
-                "d": 372.2
-              },
-              "tunnel": {
-                "n": 240,
-                "median": 0.6,
-                "p95": 2.3,
-                "mean": 0.817,
-                "min": 0.2,
-                "max": 8.9,
-                "d": 1443
-              },
-              "sw12": {
-                "n": 12,
-                "median": 67.3,
-                "p95": 371.9,
-                "mean": 80.808,
-                "min": 21.8,
-                "max": 371.9
-              },
-              "sw24": {
-                "n": 24,
-                "median": 69.9,
-                "p95": 187.9,
-                "mean": 66.508,
-                "min": 21.7,
-                "max": 193.7
-              }
-            },
-            {
-              "start": {
-                "n": 300,
-                "median": 0.5,
-                "p95": 0.7,
-                "mean": 0.471,
-                "min": 0.2,
-                "max": 1.3,
-                "d": 372.2
-              },
-              "tunnel": {
-                "n": 240,
-                "median": 0.5,
-                "p95": 0.8,
-                "mean": 0.513,
-                "min": 0.2,
-                "max": 1.4,
-                "d": 1443
-              },
-              "sw12": {
-                "n": 12,
-                "median": 69,
-                "p95": 243.5,
-                "mean": 70.592,
-                "min": 21.3,
-                "max": 243.5
-              },
-              "sw24": {
-                "n": 24,
-                "median": 61.3,
-                "p95": 69,
-                "mean": 44.25,
-                "min": 19.9,
-                "max": 82.9
+                "median": 84.9,
+                "p95": 113.9,
+                "mean": 67.1,
+                "min": 31.6,
+                "max": 117.2
               }
             }
           ]
         },
         "current": {
           "barriers": 79989,
-          "startMedian": 0.6,
-          "startP95": 1.3,
-          "tunnelMedian": 0.5,
-          "tunnelP95": 0.7,
-          "switch12Median": 79.4,
-          "switch12P95": 203.4,
-          "switch24Median": 75.2,
+          "startMedian": 0.7,
+          "startP95": 1.7,
+          "tunnelMedian": 0.6,
+          "tunnelP95": 0.9,
+          "switch12Median": 91,
+          "switch12P95": 142.2,
+          "switch24Median": 80.1,
           "gl0": {
-            "buffer": 15,
-            "vertexArray": 15,
+            "buffer": 16,
+            "vertexArray": 16,
             "texture": 7,
             "framebuffer": 4,
             "program": 7,
             "shader": 0,
-            "created": 68,
-            "deleted": 20
+            "created": 72,
+            "deleted": 22
           },
           "gl12": {
-            "buffer": 15,
-            "vertexArray": 15,
+            "buffer": 16,
+            "vertexArray": 16,
             "texture": 7,
             "framebuffer": 4,
             "program": 7,
             "shader": 0,
-            "created": 140,
-            "deleted": 92
+            "created": 168,
+            "deleted": 118
           },
           "gl24": {
-            "buffer": 15,
-            "vertexArray": 15,
+            "buffer": 16,
+            "vertexArray": 16,
             "texture": 7,
             "framebuffer": 4,
             "program": 7,
             "shader": 0,
-            "created": 284,
-            "deleted": 236
+            "created": 360,
+            "deleted": 310
           },
           "glShader": {
             "programs": 7,
@@ -3083,145 +3083,145 @@
             {
               "start": {
                 "n": 300,
-                "median": 0.6,
-                "p95": 1.3,
-                "mean": 0.733,
-                "min": 0.4,
-                "max": 2.8,
+                "median": 0.8,
+                "p95": 2.2,
+                "mean": 1.009,
+                "min": 0.5,
+                "max": 5.8,
                 "d": 372.2
               },
               "tunnel": {
                 "n": 240,
                 "median": 0.6,
-                "p95": 0.9,
-                "mean": 0.593,
-                "min": 0.2,
-                "max": 1.5,
+                "p95": 0.8,
+                "mean": 0.588,
+                "min": 0.3,
+                "max": 1.8,
                 "d": 1443
               },
               "sw12": {
                 "n": 12,
-                "median": 79.4,
-                "p95": 130,
-                "mean": 68.175,
-                "min": 27.9,
-                "max": 130
+                "median": 97.7,
+                "p95": 121.8,
+                "mean": 75.083,
+                "min": 32.2,
+                "max": 121.8
+              },
+              "sw24": {
+                "n": 24,
+                "median": 90.8,
+                "p95": 112.9,
+                "mean": 67.954,
+                "min": 28.7,
+                "max": 128.8
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.7,
+                "p95": 1.7,
+                "mean": 0.801,
+                "min": 0.4,
+                "max": 3.6,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
+                "median": 0.7,
+                "p95": 1.9,
+                "mean": 0.89,
+                "min": 0.4,
+                "max": 10.5,
+                "d": 1443
+              },
+              "sw12": {
+                "n": 12,
+                "median": 99.2,
+                "p95": 142.2,
+                "mean": 76.983,
+                "min": 33.1,
+                "max": 142.2
+              },
+              "sw24": {
+                "n": 24,
+                "median": 90.7,
+                "p95": 184,
+                "mean": 81.308,
+                "min": 28.8,
+                "max": 226.3
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.6,
+                "p95": 1.5,
+                "mean": 0.77,
+                "min": 0.3,
+                "max": 7,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
+                "median": 0.5,
+                "p95": 0.9,
+                "mean": 0.517,
+                "min": 0.2,
+                "max": 2.3,
+                "d": 1443
+              },
+              "sw12": {
+                "n": 12,
+                "median": 104.5,
+                "p95": 236.8,
+                "mean": 101.117,
+                "min": 28.1,
+                "max": 236.8
               },
               "sw24": {
                 "n": 24,
                 "median": 77.8,
-                "p95": 100.1,
-                "mean": 59.013,
-                "min": 25.6,
-                "max": 105.1
+                "p95": 98.5,
+                "mean": 58.917,
+                "min": 25.3,
+                "max": 118.5
               }
             },
             {
               "start": {
                 "n": 300,
-                "median": 0.5,
-                "p95": 0.8,
-                "mean": 0.562,
-                "min": 0.3,
-                "max": 1.5,
+                "median": 0.8,
+                "p95": 2.4,
+                "mean": 1.087,
+                "min": 0.4,
+                "max": 12.4,
                 "d": 372.2
               },
               "tunnel": {
                 "n": 240,
                 "median": 0.5,
                 "p95": 0.7,
-                "mean": 0.477,
+                "mean": 0.509,
                 "min": 0.2,
-                "max": 1.5,
+                "max": 1.8,
                 "d": 1443
               },
               "sw12": {
                 "n": 12,
-                "median": 77.6,
-                "p95": 113.2,
-                "mean": 63.642,
-                "min": 27.1,
-                "max": 113.2
+                "median": 88.3,
+                "p95": 140.3,
+                "mean": 70.225,
+                "min": 27.8,
+                "max": 140.3
               },
               "sw24": {
                 "n": 24,
-                "median": 75.2,
-                "p95": 89.8,
-                "mean": 54.483,
-                "min": 24.9,
-                "max": 91.3
-              }
-            },
-            {
-              "start": {
-                "n": 300,
-                "median": 1.1,
-                "p95": 4.2,
-                "mean": 1.584,
-                "min": 0.4,
-                "max": 14.9,
-                "d": 372.2
-              },
-              "tunnel": {
-                "n": 240,
-                "median": 0.5,
-                "p95": 0.9,
-                "mean": 0.584,
-                "min": 0.2,
-                "max": 7.2,
-                "d": 1443
-              },
-              "sw12": {
-                "n": 12,
-                "median": 97.1,
-                "p95": 203.4,
-                "mean": 81.992,
-                "min": 27.5,
-                "max": 203.4
-              },
-              "sw24": {
-                "n": 24,
-                "median": 80.1,
-                "p95": 144.8,
-                "mean": 69.342,
-                "min": 24.9,
-                "max": 158.9
-              }
-            },
-            {
-              "start": {
-                "n": 300,
-                "median": 0.7,
-                "p95": 2.5,
-                "mean": 1.086,
-                "min": 0.4,
-                "max": 11.5,
-                "d": 372.2
-              },
-              "tunnel": {
-                "n": 240,
-                "median": 0.6,
-                "p95": 1.4,
-                "mean": 0.723,
-                "min": 0.3,
-                "max": 2.9,
-                "d": 1443
-              },
-              "sw12": {
-                "n": 12,
-                "median": 140.7,
-                "p95": 274.6,
-                "mean": 142.317,
-                "min": 28.6,
-                "max": 274.6
-              },
-              "sw24": {
-                "n": 24,
-                "median": 88.9,
-                "p95": 154.9,
-                "mean": 85.738,
-                "min": 27,
-                "max": 244.2
+                "median": 73.3,
+                "p95": 85.1,
+                "mean": 53.696,
+                "min": 24.4,
+                "max": 113.4
               }
             },
             {
@@ -3229,107 +3229,107 @@
                 "n": 300,
                 "median": 0.7,
                 "p95": 1.3,
-                "mean": 0.746,
-                "min": 0.4,
-                "max": 2.2,
-                "d": 372.2
-              },
-              "tunnel": {
-                "n": 240,
-                "median": 0.5,
-                "p95": 0.6,
-                "mean": 0.464,
-                "min": 0.2,
-                "max": 1.6,
-                "d": 1443
-              },
-              "sw12": {
-                "n": 12,
-                "median": 94.6,
-                "p95": 143,
-                "mean": 77.908,
-                "min": 29.2,
-                "max": 143
-              },
-              "sw24": {
-                "n": 24,
-                "median": 74.8,
-                "p95": 100.5,
-                "mean": 58.013,
-                "min": 24,
-                "max": 115
-              }
-            },
-            {
-              "start": {
-                "n": 300,
-                "median": 0.5,
-                "p95": 1,
-                "mean": 0.604,
+                "mean": 0.749,
                 "min": 0.3,
-                "max": 2.1,
+                "max": 3.9,
                 "d": 372.2
               },
               "tunnel": {
                 "n": 240,
-                "median": 0.4,
-                "p95": 0.7,
-                "mean": 0.401,
-                "min": 0.2,
-                "max": 1.2,
+                "median": 0.6,
+                "p95": 0.9,
+                "mean": 0.619,
+                "min": 0.3,
+                "max": 2.3,
                 "d": 1443
               },
               "sw12": {
                 "n": 12,
-                "median": 76.1,
-                "p95": 216.8,
-                "mean": 74.967,
-                "min": 25.6,
-                "max": 216.8
+                "median": 91,
+                "p95": 134,
+                "mean": 75.283,
+                "min": 28.3,
+                "max": 134
               },
               "sw24": {
                 "n": 24,
-                "median": 63.6,
-                "p95": 72,
-                "mean": 47.267,
-                "min": 21.2,
-                "max": 99.9
+                "median": 77.3,
+                "p95": 90.8,
+                "mean": 56.196,
+                "min": 24.3,
+                "max": 96.8
               }
             },
             {
               "start": {
                 "n": 300,
-                "median": 0.5,
-                "p95": 0.9,
-                "mean": 0.571,
-                "min": 0.2,
-                "max": 1.7,
+                "median": 0.8,
+                "p95": 1.8,
+                "mean": 0.931,
+                "min": 0.4,
+                "max": 6.2,
                 "d": 372.2
               },
               "tunnel": {
                 "n": 240,
-                "median": 0.4,
-                "p95": 0.6,
-                "mean": 0.367,
-                "min": 0.1,
-                "max": 0.9,
+                "median": 0.5,
+                "p95": 0.8,
+                "mean": 0.546,
+                "min": 0.3,
+                "max": 2,
                 "d": 1443
               },
               "sw12": {
                 "n": 12,
-                "median": 65.9,
-                "p95": 222,
-                "mean": 69.117,
-                "min": 21.7,
-                "max": 222
+                "median": 90.6,
+                "p95": 146,
+                "mean": 73.175,
+                "min": 27.2,
+                "max": 146
               },
               "sw24": {
                 "n": 24,
-                "median": 60.2,
-                "p95": 87,
-                "mean": 44.987,
-                "min": 19.5,
-                "max": 87.9
+                "median": 80.1,
+                "p95": 102.4,
+                "mean": 61.779,
+                "min": 27.1,
+                "max": 104.3
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.7,
+                "p95": 1.1,
+                "mean": 0.717,
+                "min": 0.4,
+                "max": 3.2,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
+                "median": 0.7,
+                "p95": 2,
+                "mean": 0.941,
+                "min": 0.3,
+                "max": 12,
+                "d": 1443
+              },
+              "sw12": {
+                "n": 12,
+                "median": 90.2,
+                "p95": 142.3,
+                "mean": 76.708,
+                "min": 30,
+                "max": 142.3
+              },
+              "sw24": {
+                "n": 24,
+                "median": 83.2,
+                "p95": 125.1,
+                "mean": 63.113,
+                "min": 26.8,
+                "max": 130.3
               }
             }
           ]
@@ -3338,13 +3338,13 @@
       "PC1280x800": {
         "baseline": {
           "barriers": 79800,
-          "startMedian": 0.5,
-          "startP95": 0.9,
-          "tunnelMedian": 0.4,
-          "tunnelP95": 0.7,
-          "switch12Median": 73.1,
-          "switch12P95": 772.2,
-          "switch24Median": 65.8,
+          "startMedian": 0.6,
+          "startP95": 1.2,
+          "tunnelMedian": 0.6,
+          "tunnelP95": 1.2,
+          "switch12Median": 97,
+          "switch12P95": 142.7,
+          "switch24Median": 82.6,
           "gl0": {
             "buffer": 15,
             "vertexArray": 15,
@@ -3384,217 +3384,73 @@
             {
               "start": {
                 "n": 300,
-                "median": 0.5,
-                "p95": 0.8,
-                "mean": 0.746,
-                "min": 0.2,
-                "max": 75.8,
+                "median": 0.7,
+                "p95": 1.3,
+                "mean": 0.764,
+                "min": 0.3,
+                "max": 12.1,
                 "d": 372.2
               },
               "tunnel": {
                 "n": 240,
-                "median": 0.4,
-                "p95": 0.6,
-                "mean": 0.418,
-                "min": 0.2,
+                "median": 0.7,
+                "p95": 1.3,
+                "mean": 0.723,
+                "min": 0.3,
                 "max": 2.3,
                 "d": 1443
               },
               "sw12": {
                 "n": 12,
-                "median": 63,
-                "p95": 740.9,
-                "mean": 110.058,
-                "min": 20.8,
-                "max": 740.9
+                "median": 97.2,
+                "p95": 170.9,
+                "mean": 83.892,
+                "min": 30.9,
+                "max": 170.9
               },
               "sw24": {
                 "n": 24,
-                "median": 60.1,
-                "p95": 76.7,
-                "mean": 45.254,
-                "min": 19.6,
-                "max": 82.2
+                "median": 85.4,
+                "p95": 124.6,
+                "mean": 69.796,
+                "min": 29.7,
+                "max": 128.6
               }
             },
             {
               "start": {
                 "n": 300,
-                "median": 0.5,
-                "p95": 0.9,
-                "mean": 0.687,
-                "min": 0.2,
-                "max": 39.9,
+                "median": 0.7,
+                "p95": 2.9,
+                "mean": 1.036,
+                "min": 0.4,
+                "max": 9.2,
                 "d": 372.2
               },
               "tunnel": {
                 "n": 240,
-                "median": 0.4,
-                "p95": 0.8,
-                "mean": 0.462,
-                "min": 0.2,
-                "max": 1.3,
-                "d": 1443
-              },
-              "sw12": {
-                "n": 12,
-                "median": 73.1,
-                "p95": 802,
-                "mean": 121.292,
-                "min": 25.2,
-                "max": 802
-              },
-              "sw24": {
-                "n": 24,
-                "median": 69.8,
-                "p95": 85,
-                "mean": 52.283,
-                "min": 22,
-                "max": 91.5
-              }
-            },
-            {
-              "start": {
-                "n": 300,
-                "median": 0.5,
-                "p95": 1.2,
-                "mean": 0.597,
-                "min": 0.2,
-                "max": 2.9,
-                "d": 372.2
-              },
-              "tunnel": {
-                "n": 240,
-                "median": 0.4,
-                "p95": 0.7,
-                "mean": 0.483,
-                "min": 0.2,
-                "max": 8.5,
-                "d": 1443
-              },
-              "sw12": {
-                "n": 12,
-                "median": 73.7,
-                "p95": 113.7,
-                "mean": 57.3,
-                "min": 24.7,
-                "max": 113.7
-              },
-              "sw24": {
-                "n": 24,
-                "median": 69,
-                "p95": 88.3,
-                "mean": 53.663,
-                "min": 23.2,
-                "max": 108.5
-              }
-            },
-            {
-              "start": {
-                "n": 300,
-                "median": 0.5,
-                "p95": 0.9,
-                "mean": 0.722,
+                "median": 0.7,
+                "p95": 1.6,
+                "mean": 0.823,
                 "min": 0.3,
-                "max": 43.2,
-                "d": 372.2
-              },
-              "tunnel": {
-                "n": 240,
-                "median": 0.5,
-                "p95": 0.9,
-                "mean": 0.553,
-                "min": 0.2,
-                "max": 2.6,
+                "max": 4.1,
                 "d": 1443
               },
               "sw12": {
                 "n": 12,
-                "median": 69.7,
-                "p95": 766.9,
-                "mean": 115.35,
-                "min": 23.5,
-                "max": 766.9
+                "median": 100.5,
+                "p95": 153.2,
+                "mean": 79.258,
+                "min": 32.2,
+                "max": 153.2
               },
               "sw24": {
                 "n": 24,
-                "median": 66.1,
-                "p95": 83,
-                "mean": 49.208,
-                "min": 20.4,
-                "max": 87.7
-              }
-            },
-            {
-              "start": {
-                "n": 300,
-                "median": 0.5,
-                "p95": 0.9,
-                "mean": 0.735,
-                "min": 0.2,
-                "max": 70.8,
-                "d": 372.2
-              },
-              "tunnel": {
-                "n": 240,
-                "median": 0.4,
-                "p95": 0.6,
-                "mean": 0.437,
-                "min": 0.2,
-                "max": 1.3,
-                "d": 1443
-              },
-              "sw12": {
-                "n": 12,
-                "median": 70,
-                "p95": 772.2,
-                "mean": 116.492,
-                "min": 23.2,
-                "max": 772.2
-              },
-              "sw24": {
-                "n": 24,
-                "median": 61.5,
-                "p95": 72.4,
-                "mean": 45.617,
-                "min": 19.5,
-                "max": 89.8
-              }
-            },
-            {
-              "start": {
-                "n": 300,
-                "median": 0.5,
-                "p95": 0.8,
-                "mean": 0.737,
-                "min": 0.2,
-                "max": 61.6,
-                "d": 372.2
-              },
-              "tunnel": {
-                "n": 240,
-                "median": 0.4,
-                "p95": 0.5,
-                "mean": 0.44,
-                "min": 0.2,
-                "max": 18.1,
-                "d": 1443
-              },
-              "sw12": {
-                "n": 12,
-                "median": 76.4,
-                "p95": 808.3,
-                "mean": 120.9,
-                "min": 21.5,
-                "max": 808.3
-              },
-              "sw24": {
-                "n": 24,
-                "median": 63.4,
-                "p95": 72.2,
-                "mean": 45.346,
-                "min": 20.2,
-                "max": 82.5
+                "median": 82.6,
+                "p95": 121.4,
+                "mean": 69.563,
+                "min": 27.7,
+                "max": 159
               }
             },
             {
@@ -3602,77 +3458,221 @@
                 "n": 300,
                 "median": 0.6,
                 "p95": 1.1,
-                "mean": 0.746,
+                "mean": 0.702,
                 "min": 0.3,
-                "max": 40.9,
+                "max": 13.5,
                 "d": 372.2
               },
               "tunnel": {
                 "n": 240,
-                "median": 0.4,
-                "p95": 0.8,
-                "mean": 0.46,
-                "min": 0.2,
-                "max": 1.2,
+                "median": 0.5,
+                "p95": 1.2,
+                "mean": 0.638,
+                "min": 0.3,
+                "max": 4,
                 "d": 1443
               },
               "sw12": {
                 "n": 12,
-                "median": 75,
-                "p95": 834.6,
-                "mean": 121.6,
-                "min": 23.5,
-                "max": 834.6
+                "median": 86.8,
+                "p95": 114.4,
+                "mean": 66.342,
+                "min": 27.8,
+                "max": 114.4
               },
               "sw24": {
                 "n": 24,
-                "median": 65.8,
-                "p95": 80.2,
-                "mean": 49.804,
-                "min": 22,
-                "max": 90
+                "median": 77.6,
+                "p95": 100.2,
+                "mean": 59.6,
+                "min": 24.4,
+                "max": 116.9
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.6,
+                "p95": 1.2,
+                "mean": 0.722,
+                "min": 0.3,
+                "max": 3.8,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
+                "median": 0.5,
+                "p95": 0.9,
+                "mean": 0.571,
+                "min": 0.3,
+                "max": 1.9,
+                "d": 1443
+              },
+              "sw12": {
+                "n": 12,
+                "median": 80.2,
+                "p95": 140.9,
+                "mean": 68.692,
+                "min": 29.6,
+                "max": 140.9
+              },
+              "sw24": {
+                "n": 24,
+                "median": 75.1,
+                "p95": 91.6,
+                "mean": 56.421,
+                "min": 25.1,
+                "max": 94.4
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.6,
+                "p95": 1.2,
+                "mean": 0.709,
+                "min": 0.3,
+                "max": 5.3,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
+                "median": 0.6,
+                "p95": 1,
+                "mean": 0.6,
+                "min": 0.2,
+                "max": 1.8,
+                "d": 1443
+              },
+              "sw12": {
+                "n": 12,
+                "median": 83.6,
+                "p95": 120.8,
+                "mean": 68.658,
+                "min": 27.8,
+                "max": 120.8
+              },
+              "sw24": {
+                "n": 24,
+                "median": 81.5,
+                "p95": 157.7,
+                "mean": 75.183,
+                "min": 26.7,
+                "max": 199.8
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.6,
+                "p95": 1,
+                "mean": 0.677,
+                "min": 0.3,
+                "max": 1.6,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
+                "median": 0.6,
+                "p95": 1,
+                "mean": 0.652,
+                "min": 0.4,
+                "max": 1.9,
+                "d": 1443
+              },
+              "sw12": {
+                "n": 12,
+                "median": 97,
+                "p95": 149.2,
+                "mean": 81.358,
+                "min": 31.7,
+                "max": 149.2
+              },
+              "sw24": {
+                "n": 24,
+                "median": 95.8,
+                "p95": 192.7,
+                "mean": 94.879,
+                "min": 30,
+                "max": 222.2
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.7,
+                "p95": 1.8,
+                "mean": 0.845,
+                "min": 0.4,
+                "max": 3.7,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
+                "median": 0.8,
+                "p95": 1.7,
+                "mean": 0.949,
+                "min": 0.4,
+                "max": 7.9,
+                "d": 1443
+              },
+              "sw12": {
+                "n": 12,
+                "median": 98,
+                "p95": 142.7,
+                "mean": 78.883,
+                "min": 30.4,
+                "max": 142.7
+              },
+              "sw24": {
+                "n": 24,
+                "median": 89.2,
+                "p95": 147,
+                "mean": 74.821,
+                "min": 28.8,
+                "max": 156.8
               }
             }
           ]
         },
         "current": {
           "barriers": 79989,
-          "startMedian": 0.5,
-          "startP95": 0.8,
-          "tunnelMedian": 0.4,
-          "tunnelP95": 0.7,
-          "switch12Median": 68.9,
-          "switch12P95": 779.9,
-          "switch24Median": 65.4,
+          "startMedian": 0.7,
+          "startP95": 1.5,
+          "tunnelMedian": 0.6,
+          "tunnelP95": 1,
+          "switch12Median": 98.5,
+          "switch12P95": 160.2,
+          "switch24Median": 84.1,
           "gl0": {
-            "buffer": 15,
-            "vertexArray": 15,
+            "buffer": 16,
+            "vertexArray": 16,
             "texture": 7,
             "framebuffer": 4,
             "program": 7,
             "shader": 0,
-            "created": 68,
-            "deleted": 20
+            "created": 72,
+            "deleted": 22
           },
           "gl12": {
-            "buffer": 15,
-            "vertexArray": 15,
+            "buffer": 16,
+            "vertexArray": 16,
             "texture": 7,
             "framebuffer": 4,
             "program": 7,
             "shader": 0,
-            "created": 140,
-            "deleted": 92
+            "created": 168,
+            "deleted": 118
           },
           "gl24": {
-            "buffer": 15,
-            "vertexArray": 15,
+            "buffer": 16,
+            "vertexArray": 16,
             "texture": 7,
             "framebuffer": 4,
             "program": 7,
             "shader": 0,
-            "created": 284,
-            "deleted": 236
+            "created": 360,
+            "deleted": 310
           },
           "glShader": {
             "programs": 7,
@@ -3683,253 +3683,253 @@
             {
               "start": {
                 "n": 300,
-                "median": 0.5,
-                "p95": 1,
-                "mean": 0.763,
-                "min": 0.2,
-                "max": 63.9,
-                "d": 372.2
-              },
-              "tunnel": {
-                "n": 240,
-                "median": 0.4,
-                "p95": 0.8,
-                "mean": 0.487,
-                "min": 0.2,
-                "max": 3.6,
-                "d": 1443
-              },
-              "sw12": {
-                "n": 12,
-                "median": 66,
-                "p95": 745.9,
-                "mean": 112.225,
-                "min": 22.1,
-                "max": 745.9
-              },
-              "sw24": {
-                "n": 24,
-                "median": 63.5,
-                "p95": 82.8,
-                "mean": 47.875,
-                "min": 20.4,
-                "max": 82.8
-              }
-            },
-            {
-              "start": {
-                "n": 300,
-                "median": 0.5,
-                "p95": 0.9,
-                "mean": 0.709,
-                "min": 0.2,
-                "max": 43.1,
-                "d": 372.2
-              },
-              "tunnel": {
-                "n": 240,
-                "median": 0.4,
-                "p95": 0.7,
-                "mean": 0.443,
-                "min": 0.2,
-                "max": 1.7,
-                "d": 1443
-              },
-              "sw12": {
-                "n": 12,
-                "median": 68.9,
-                "p95": 781.4,
-                "mean": 115.467,
-                "min": 22,
-                "max": 781.4
-              },
-              "sw24": {
-                "n": 24,
-                "median": 65.4,
-                "p95": 81.6,
-                "mean": 48.933,
-                "min": 20.8,
-                "max": 88.7
-              }
-            },
-            {
-              "start": {
-                "n": 300,
-                "median": 0.6,
-                "p95": 0.9,
-                "mean": 0.751,
-                "min": 0.3,
-                "max": 44.3,
-                "d": 372.2
-              },
-              "tunnel": {
-                "n": 240,
-                "median": 0.4,
-                "p95": 0.7,
-                "mean": 0.508,
-                "min": 0.2,
-                "max": 15.3,
-                "d": 1443
-              },
-              "sw12": {
-                "n": 12,
-                "median": 74.7,
-                "p95": 669.3,
-                "mean": 123.292,
-                "min": 24.4,
-                "max": 669.3
-              },
-              "sw24": {
-                "n": 24,
-                "median": 70.6,
-                "p95": 86.2,
-                "mean": 50.908,
-                "min": 22.7,
-                "max": 98.8
-              }
-            },
-            {
-              "start": {
-                "n": 300,
-                "median": 0.6,
-                "p95": 0.8,
-                "mean": 0.738,
-                "min": 0.2,
-                "max": 45.1,
-                "d": 372.2
-              },
-              "tunnel": {
-                "n": 240,
-                "median": 0.5,
-                "p95": 0.6,
-                "mean": 0.478,
-                "min": 0.2,
-                "max": 1.1,
-                "d": 1443
-              },
-              "sw12": {
-                "n": 12,
-                "median": 70.1,
-                "p95": 807.9,
-                "mean": 119.967,
-                "min": 23.5,
-                "max": 807.9
-              },
-              "sw24": {
-                "n": 24,
-                "median": 67.9,
-                "p95": 83.8,
-                "mean": 50.408,
-                "min": 21.2,
-                "max": 87.5
-              }
-            },
-            {
-              "start": {
-                "n": 300,
-                "median": 0.5,
-                "p95": 0.8,
-                "mean": 0.781,
-                "min": 0.2,
-                "max": 68.5,
-                "d": 372.2
-              },
-              "tunnel": {
-                "n": 240,
                 "median": 0.7,
                 "p95": 1.2,
-                "mean": 0.758,
+                "mean": 0.73,
                 "min": 0.4,
-                "max": 2.5,
-                "d": 1443
-              },
-              "sw12": {
-                "n": 12,
-                "median": 65.2,
-                "p95": 779.9,
-                "mean": 113.992,
-                "min": 22.2,
-                "max": 779.9
-              },
-              "sw24": {
-                "n": 24,
-                "median": 63.4,
-                "p95": 82.9,
-                "mean": 48.521,
-                "min": 20.1,
-                "max": 93.9
-              }
-            },
-            {
-              "start": {
-                "n": 300,
-                "median": 0.4,
-                "p95": 0.8,
-                "mean": 0.673,
-                "min": 0.2,
-                "max": 58.2,
+                "max": 3.1,
                 "d": 372.2
               },
               "tunnel": {
                 "n": 240,
-                "median": 0.4,
-                "p95": 0.6,
-                "mean": 0.459,
-                "min": 0.2,
-                "max": 12.3,
+                "median": 0.6,
+                "p95": 1,
+                "mean": 0.707,
+                "min": 0.4,
+                "max": 6.2,
                 "d": 1443
               },
               "sw12": {
                 "n": 12,
-                "median": 66.3,
-                "p95": 92.8,
-                "mean": 51.433,
-                "min": 22.6,
-                "max": 92.8
+                "median": 98.9,
+                "p95": 145.4,
+                "mean": 82.825,
+                "min": 31.8,
+                "max": 145.4
               },
               "sw24": {
                 "n": 24,
-                "median": 64,
-                "p95": 77.6,
-                "mean": 47.608,
-                "min": 20.1,
-                "max": 84.2
+                "median": 91.9,
+                "p95": 139,
+                "mean": 73.367,
+                "min": 28.7,
+                "max": 220.8
               }
             },
             {
               "start": {
                 "n": 300,
+                "median": 0.7,
+                "p95": 1.5,
+                "mean": 0.834,
+                "min": 0.3,
+                "max": 4.9,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
+                "median": 0.6,
+                "p95": 1.7,
+                "mean": 1.443,
+                "min": 0.4,
+                "max": 79.2,
+                "d": 1443
+              },
+              "sw12": {
+                "n": 12,
+                "median": 108.7,
+                "p95": 160.2,
+                "mean": 86.7,
+                "min": 30.4,
+                "max": 160.2
+              },
+              "sw24": {
+                "n": 24,
+                "median": 84.1,
+                "p95": 104.2,
+                "mean": 66.9,
+                "min": 28.2,
+                "max": 129
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.8,
+                "p95": 1.6,
+                "mean": 0.903,
+                "min": 0.4,
+                "max": 8.3,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
                 "median": 0.5,
-                "p95": 0.8,
-                "mean": 0.78,
-                "min": 0.2,
-                "max": 85.8,
-                "d": 372.2
-              },
-              "tunnel": {
-                "n": 240,
-                "median": 0.4,
-                "p95": 0.6,
-                "mean": 0.535,
-                "min": 0.2,
-                "max": 32.9,
+                "p95": 0.7,
+                "mean": 0.515,
+                "min": 0.3,
+                "max": 1.6,
                 "d": 1443
               },
               "sw12": {
                 "n": 12,
-                "median": 72.9,
-                "p95": 800.4,
-                "mean": 120.433,
-                "min": 23.3,
-                "max": 800.4
+                "median": 79.8,
+                "p95": 124.6,
+                "mean": 66.083,
+                "min": 26.2,
+                "max": 124.6
               },
               "sw24": {
                 "n": 24,
-                "median": 69.5,
-                "p95": 86.3,
-                "mean": 51.413,
-                "min": 20.9,
-                "max": 87.6
+                "median": 78.8,
+                "p95": 147.2,
+                "mean": 70.225,
+                "min": 27.4,
+                "max": 169.3
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 1,
+                "p95": 2.5,
+                "mean": 1.234,
+                "min": 0.5,
+                "max": 11.3,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
+                "median": 0.5,
+                "p95": 0.7,
+                "mean": 0.507,
+                "min": 0.3,
+                "max": 1.8,
+                "d": 1443
+              },
+              "sw12": {
+                "n": 12,
+                "median": 98.5,
+                "p95": 120.3,
+                "mean": 74.108,
+                "min": 31.1,
+                "max": 120.3
+              },
+              "sw24": {
+                "n": 24,
+                "median": 75.4,
+                "p95": 108.5,
+                "mean": 61.946,
+                "min": 24.5,
+                "max": 132.1
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.6,
+                "p95": 1.3,
+                "mean": 0.709,
+                "min": 0.4,
+                "max": 2,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
+                "median": 0.6,
+                "p95": 0.8,
+                "mean": 0.598,
+                "min": 0.4,
+                "max": 1.5,
+                "d": 1443
+              },
+              "sw12": {
+                "n": 12,
+                "median": 106.9,
+                "p95": 240.9,
+                "mean": 93.475,
+                "min": 31.7,
+                "max": 240.9
+              },
+              "sw24": {
+                "n": 24,
+                "median": 87,
+                "p95": 151.2,
+                "mean": 77.342,
+                "min": 27.8,
+                "max": 186.6
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 1.1,
+                "p95": 3.4,
+                "mean": 1.42,
+                "min": 0.5,
+                "max": 14.7,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
+                "median": 0.8,
+                "p95": 3,
+                "mean": 1.056,
+                "min": 0.4,
+                "max": 12.1,
+                "d": 1443
+              },
+              "sw12": {
+                "n": 12,
+                "median": 93.9,
+                "p95": 168.3,
+                "mean": 83.075,
+                "min": 31.3,
+                "max": 168.3
+              },
+              "sw24": {
+                "n": 24,
+                "median": 95.1,
+                "p95": 190.1,
+                "mean": 88.517,
+                "min": 30.4,
+                "max": 199.5
+              }
+            },
+            {
+              "start": {
+                "n": 300,
+                "median": 0.7,
+                "p95": 1.2,
+                "mean": 0.781,
+                "min": 0.4,
+                "max": 12.6,
+                "d": 372.2
+              },
+              "tunnel": {
+                "n": 240,
+                "median": 0.5,
+                "p95": 1.3,
+                "mean": 0.661,
+                "min": 0.2,
+                "max": 6,
+                "d": 1443
+              },
+              "sw12": {
+                "n": 12,
+                "median": 91.5,
+                "p95": 206.2,
+                "mean": 91.142,
+                "min": 30.9,
+                "max": 206.2
+              },
+              "sw24": {
+                "n": 24,
+                "median": 78.2,
+                "p95": 177.1,
+                "mean": 71.233,
+                "min": 25.4,
+                "max": 190.5
               }
             }
           ]

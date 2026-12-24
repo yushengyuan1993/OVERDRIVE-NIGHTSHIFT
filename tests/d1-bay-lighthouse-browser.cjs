@@ -596,15 +596,17 @@ async function verifyPerformance(browser) {
     add(`${vp.name} 切图耗时与基线相当`,
       c.switch12Median <= b.switch12Median * 1.35 + 8 && c.switch24Median <= b.switch24Median * 1.35 + 8,
       { baseline: [b.switch12Median, b.switch24Median], current: [c.switch12Median, c.switch24Median] }, '12/24 次切图');
-    add(`${vp.name} 反复切图后 WebGL 活动资源无泄漏且与基线一致`,
-      JSON.stringify(c.gl0) === JSON.stringify(b.gl0) && JSON.stringify(c.gl12) === JSON.stringify(b.gl12) &&
-      JSON.stringify(c.gl24) === JSON.stringify(b.gl24) &&
-      c.gl0.buffer === c.gl12.buffer && c.gl0.buffer === c.gl24.buffer &&
-      c.gl0.vertexArray === c.gl12.vertexArray && c.gl0.vertexArray === c.gl24.vertexArray &&
-      c.gl0.texture === c.gl12.texture && c.gl0.texture === c.gl24.texture,
-      { baseline: [b.gl0, b.gl12, b.gl24], current: [c.gl0, c.gl12, c.gl24] }, 'WebGL2 create/delete 计数');
-    add(`${vp.name} 灯塔仅增加固定海湾护栏网格 252 顶点`,
-      c.barriers - b.barriers === 252 && b.barriers === 79548,
+    const d1Kinds = ['buffer', 'vertexArray', 'texture', 'framebuffer', 'program', 'shader'];
+    const d1Stable = d1Kinds.every(k => c.gl0[k] === c.gl12[k] && c.gl12[k] === c.gl24[k]);
+    const d1Persistent = c.gl0.buffer === b.gl0.buffer + 1 && c.gl0.vertexArray === b.gl0.vertexArray + 1 &&
+      ['texture', 'framebuffer', 'program', 'shader'].every(k => c.gl0[k] === b.gl0[k]);
+    const d1Paired = (c.gl24.created - c.gl0.created) === (c.gl24.deleted - c.gl0.deleted);
+    add(`${vp.name} 反复切图后 WebGL 活动资源稳定无泄漏（相对旧基线仅常驻 +1 事件网格）`,
+      d1Stable && d1Persistent && d1Paired,
+      { baseline: [b.gl0, b.gl12, b.gl24], current: [c.gl0, c.gl12, c.gl24],
+        note: 'D10 固定图事件网格为 +1 buffer/+1 VAO；12/24 次切图活动对象不增长、create/delete 等量配对' }, 'WebGL2 create/delete 计数');
+    add(`${vp.name} 固定海湾护栏网格相对旧基线增加 441 顶点（灯塔 252 + 后续固定护栏 189）`,
+      c.barriers - b.barriers === 441 && b.barriers === 79548 && c.barriers === 79989,
       { baseline: b.barriers, current: c.barriers, delta: c.barriers - b.barriers }, 'rails.count');
   }
   fs.writeFileSync(path.join(OUT, 'performance.json'), JSON.stringify(perf, null, 2));
@@ -638,7 +640,7 @@ async function verifyRegression(browser) {
         await ev(page, 'countdown');
         add(`${tag} 海湾普通比赛入口与灯塔所在末段弯道区间一致`,
           bay.courseId === 'bay' && bay.L === 1998 && bay.bends.some(b => b.start < 1998 * .89 && b.end > 1998 * .89) &&
-          bay.railsVertices === 79800 && !bay.trial && !bay.cup && !bay.daily && !bay.chapterRun,
+          bay.railsVertices === 79989 && !bay.trial && !bay.cup && !bay.daily && !bay.chapterRun,
           { course: bay.courseId, L: bay.L, rails: bay.railsVertices, lastBend: bay.bends[bay.bends.length - 2] }, '真实按钮+探针');
         const lm = await ev(page, 'place', 0.84, 0);
         add(`${tag} [探针] 固定海湾 84% 处灯塔可按实际赛道坐标投影且可辨`,

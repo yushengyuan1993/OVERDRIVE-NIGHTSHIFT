@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "at": "2026-12-24T09:08:41.700Z",
+    "elapsedMs": 23706,
+    "node": "v22.23.4",
+    "browser": "桌面 Chrome 159 via Playwright channel=chrome（WebGL2/SwiftShader）",
+    "env": "离线 game.invalid + 模拟 SDK + 合成存档；合成账号 10007；桌面模拟不描述为实体手机实测",
+    "part": "scan",
+    "productSha256": "c7d20da1e4805f8e4c0e436beaf590facb9c2a8e9e01cb3c05aad7ccef236c59",
+    "baselineSha256": "b89817f8a8017c4a0372d66fba184d1154b2d69d886f191faa913768fd63f281"
+  },
+  "summary": {
+    "total": 0,
+    "pass": 0,
+    "fail": 0
+  },
+  "results": [],
+  "perf": null,
+  "local": null,
+  "existing": null
+}

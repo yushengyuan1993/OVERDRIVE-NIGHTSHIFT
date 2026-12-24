@@ -1,0 +1,39 @@
+{
+  "at": "2026-12-24T19:07:16+08:00",
+  "startedAt": "2026-12-24T17:49:08+08:00",
+  "elapsedMinutes": 78,
+  "productSha256": "953a45a76ab1009d3ccee99e14397e569c026b996a3cdbad0104145c24737515",
+  "baselineSha256Ref": "a2659f5:overdrive.html",
+  "environment": "桌面 Chrome 159 + Playwright channel=chrome（WebGL2/SwiftShader）；离线 game.invalid + 模拟 SDK + 合成存档/账号 10007；写类 RPC=0；竖屏402x776、横屏776x402、PC1280x800 为桌面模拟，不描述为实体手机实测",
+  "evidenceDir": "docs/superpowers/evidence/d10-final",
+  "d10Parts": {
+    "matrix": { "pass": 108, "total": 108, "seconds": 193, "report": "d10-fix-matrix-report.json", "covers": "18 组矩阵（3 视口×登录/未登录×正常/减少动态）、真实入口连续驾驶+同帧 A/B、净空/近路面/自车/HUD/叠亮/暂停/重开/切图/减少动态/无写类 RPC" },
+    "deep": { "pass": 84, "total": 84, "seconds": 358, "report": "d10-fix-deep-report.json", "covers": "6 状态×晴朗/小雨/浓雾×两视角×6 阶段完整渐变、浓雾 0.5→0.7 隐藏与雾值曲线、真实驾驶+同帧像素对照" },
+    "laps": { "pass": 3, "total": 3, "seconds": 19, "report": "d10-fix-laps-report.json", "covers": "夜港/海湾各连续两圈事件复现与安全净空" },
+    "regress": { "pass": 10, "total": 10, "seconds": 14, "report": "d10-fix-regress-report.json", "covers": "R1/R2 六景观指纹、每日挑战、A5、B1/B2/B3、C 生涯、杯赛、存档快照与无写类 RPC" },
+    "focus": { "pass": 21, "total": 21, "seconds": 54, "report": "d10-fix-focus-report.json", "covers": "3 组代表视口/动态效果×两图×两视角×6 阶段、浓雾曲线、列车净空、无写类 RPC（被 matrix/deep 超集覆盖）" },
+    "perf": { "pass": 6, "total": 6, "seconds": 159, "report": "d10-fix-perf-report.json", "covers": "基线 a2659f5 交替 7 轮帧时间中位数/P95、12/24 次切图耗时、反复切图后 WebGL 资源、着色器链接 7/7 与 GL 状态（单独串行）" },
+    "local": { "pass": 49, "total": 49, "seconds": 94, "report": "d10-fix-local-report.json", "covers": "49 套本地 Node 检查（含 d10-scenic-events、d10-scenic-occlusion）" },
+    "diag": { "pass": 2, "total": 2, "seconds": 63, "report": "d10-fix-diag-report.json", "covers": "关闭事件与 a2659f5 逐像素哈希一致 a8e2fd9、五路像素来源分解（被 matrix/deep 超集覆盖）" }
+  },
+  "affectedExistingSuites": {
+    "top-menu-bar": { "pass": 91, "total": 91, "seconds": 87, "covers": "菜单入口与顶部栏" },
+    "d1-bay-lighthouse-browser": { "pass": 174, "total": 174, "seconds": 252, "covers": "海湾灯塔、R1/R2 地图、护栏顶点 79989、WebGL 资源与性能" },
+    "d2-e1-browser": { "pass": 262, "total": 262, "seconds": 491, "covers": "D2/E1 真实驾驶、R1 网格与 WebGL 资源" },
+    "d3-d4-browser": { "pass": 293, "total": 293, "seconds": 480, "covers": "D3/D4 真实驾驶、WebGL 资源" },
+    "d5-d6-browser": { "pass": 288, "total": 288, "seconds": 578, "covers": "D5/D6 真实驾驶、WebGL 资源" },
+    "d7-d8-browser": { "pass": 295, "total": 295, "seconds": 2140, "covers": "D7 夜港（含场景事件）与 D8 熔芯真实驾驶、city 着色器 uniform、WebGL 资源与性能" }
+  },
+  "notExecutedOnFinalSha": [
+    "daily-page", "device-verification", "daily-share", "daily-share-autoopen", "nonrace-layout", "logged-in-ui",
+    "cloud-save-ux", "a5-restore-undo-browser", "a5-trial-entry-browser", "a5-rule-isolation-browser",
+    "a5-v2-physics-browser", "portrait-zoom-button", "text-selection-guard", "wechat-longpress", "account-ui",
+    "username-toolbar", "b1-elimination-browser", "b3-checkpoint-browser", "b3-pursuit-browser",
+    "b2-mist-descent-browser", "c-career-browser"
+  ],
+  "fixesDuringAcceptance": [
+    "scenicEventPose 淡出因子改为 clamp((delta-90)/15)**.6，修复小雨下 out15 尾段透明度 0.0058 低于像素差阈值的问题",
+    "buildScenicEvent 列车网格等比缩放 0.85，使 PC 近距半透明阶段像素数不超过既有比例上限，未放宽断言"
+  ],
+  "reusePolicy": "此前 matrix/deep/laps/perf/regress 与 27 套既有回归运行于 505b456e…（列车选址不同），按源码/测试/环境一致性要求一律不复用；本轮全部重跑受影响的 6 套既有回归，其余 21 套明确记为未执行，不计通过"
+}

@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "at": "2026-12-24T10:11:50.725Z",
+    "elapsedMs": 158547,
+    "node": "v22.23.4",
+    "browser": "桌面 Chrome 159 via Playwright channel=chrome（WebGL2/SwiftShader）",
+    "env": "离线 game.invalid + 模拟 SDK + 合成存档；合成账号 10007；桌面模拟不描述为实体手机实测",
+    "part": "perf",
+    "productSha256": "953a45a76ab1009d3ccee99e14397e569c026b996a3cdbad0104145c24737515",
+    "baselineSha256": "b89817f8a8017c4a0372d66fba184d1154b2d69d886f191faa913768fd63f281"
+  },
+  "summary": {
+    "total": 6,
+    "pass": 6,
+    "fail": 0
+  },
+  "results": [
+    {
+      "item": "竖屏402x776 事件窗口帧时间中位数与 P95 相对基线 a2659f5 无明显退化",
+      "ok": true,
+      "detail": "{\"baseline\":{\"port\":[0.6,3.3],\"bay\":[0.2,0.5]},\"current\":{\"port\":[0.6,3.5],\"bay\":[0.2,0.4]}}",
+      "evidence": "7 轮交替同条件采样"
+    },
+    {
+      "item": "竖屏402x776 含事件固定图切图耗时与基线相当",
+      "ok": true,
+      "detail": "{\"baseline\":[68.4,61.1],\"current\":[58.6,54.2]}",
+      "evidence": "12/24 次切图"
+    },
+    {
+      "item": "竖屏402x776 反复切图后 WebGL 活动资源仅常驻 +1 事件网格且无泄漏、着色器链接与渲染状态正确",
+      "ok": true,
+      "detail": "{\"baseline\":[{\"buffer\":10,\"vertexArray\":10,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":58,\"deleted\":20},{\"buffer\":10,\"vertexArray\":10,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":130,\"deleted\":92},{\"buffer\":10,\"vertexArray\":10,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":274,\"deleted\":236}],\"current\":[{\"buffer\":11,\"vertexArray\":11,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":62,\"deleted\":22},{\"buffer\":11,\"vertexArray\":11,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":158,\"deleted\":118},{\"buffer\":11,\"vertexArray\":11,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":350,\"deleted\":310},{\"programs\":7,\"linked\":7,\"linkFailures\":0,\"eventOpacityUniform\":true,\"cityLinked\":true},{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}],\"note\":\"相对基线固定 +1 buffer/VAO 为常驻单张事件网格；12/24 次切图后活动对象零增长、create/delete 等量配对\"}",
+      "evidence": "WebGL2 create/delete 计数+GL 状态"
+    },
+    {
+      "item": "PC1280x800 事件窗口帧时间中位数与 P95 相对基线 a2659f5 无明显退化",
+      "ok": true,
+      "detail": "{\"baseline\":{\"port\":[0.7,14.5],\"bay\":[0.3,0.5]},\"current\":{\"port\":[0.7,14.8],\"bay\":[0.3,0.5]}}",
+      "evidence": "7 轮交替同条件采样"
+    },
+    {
+      "item": "PC1280x800 含事件固定图切图耗时与基线相当",
+      "ok": true,
+      "detail": "{\"baseline\":[73.5,65],\"current\":[73.7,67.6]}",
+      "evidence": "12/24 次切图"
+    },
+    {
+      "item": "PC1280x800 反复切图后 WebGL 活动资源仅常驻 +1 事件网格且无泄漏、着色器链接与渲染状态正确",
+      "ok": true,
+      "detail": "{\"baseline\":[{\"buffer\":10,\"vertexArray\":10,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":58,\"deleted\":20},{\"buffer\":10,\"vertexArray\":10,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":130,\"deleted\":92},{\"buffer\":10,\"vertexArray\":10,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":274,\"deleted\":236}],\"current\":[{\"buffer\":11,\"vertexArray\":11,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":62,\"deleted\":22},{\"buffer\":11,\"vertexArray\":11,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":158,\"deleted\":118},{\"buffer\":11,\"vertexArray\":11,\"texture\":7,\"framebuffer\":4,\"program\":7,\"shader\":0,\"created\":350,\"deleted\":310},{\"programs\":7,\"linked\":7,\"linkFailures\":0,\"eventOpacityUniform\":true,\"cityLinked\":true},{\"blend\":false,\"depthTest\":false,\"depthMask\":true,\"src\":770,\"dst\":771,\"error\":0}],\"note\":\"相对基线固定 +1 buffer/VAO 为常驻单张事件网格；12/24 次切图后活动对象零增长、create/delete 等量配对\"}",
+      "evidence": "WebGL2 create/delete 计数+GL 状态"
+    }
+  ],
+  "perf": null,
+  "local": null,
+  "existing": null
+}
