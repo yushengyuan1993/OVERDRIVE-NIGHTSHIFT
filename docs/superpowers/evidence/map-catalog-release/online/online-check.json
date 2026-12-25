@@ -1,0 +1,322 @@
+{
+  "env": {
+    "liveUrl": "https://overdrive-nightshift-63026.app.workbuddy.host/?sharecode=QRQW5M6N5G",
+    "sourceSha256": "af9e5798afad1fa8fa7e5bb3d2fdb4c290bb7923f4726a8e711ea37302de3180",
+    "artifactSha256": "e5f38382bbbb637b513eacc0e854c73f488a60cefc384a176423bcc176a331d8",
+    "liveHtmlSha256": "e5f38382bbbb637b513eacc0e854c73f488a60cefc384a176423bcc176a331d8",
+    "liveHttpStatus": 200,
+    "browser": "Playwright 1.66.0 + 桌面 Chrome 159.0.8154.113 headless (视口模拟，非实体手机)",
+    "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics, Unspecified Version)",
+    "viewports": [
+      "竖屏402x776(402x776,触控视口模拟)",
+      "横屏776x402(776x402,触控视口模拟)",
+      "PC1280x800(1280x800,桌面视口)"
+    ],
+    "account": 10007,
+    "sessionTokenHashes": [
+      "1a082093ba0bda0832725dfbd76450c32f3d2ae60141d3dc3059de188f9d17d9",
+      "e6bb92ba5e9399a3aa24853dc730dafdacc605fe851a1586fd599f59b7963496",
+      "e402a1ac112ab01acf1bc2736512d8e52993a4e373a76b797e404021b9bde825"
+    ],
+    "notes": [
+      "桌面 Chrome 视口模拟，非实体手机；真实部署页面与真实云端 SDK/RPC/PostgreSQL。",
+      "只读为主：未点击每日开始/提交/分享/上传/恢复，不生成或修改线上成绩、赛题、存档、密码、用户名。",
+      "登录态使用测试账号 10007 界面登录，验证后界面退出并撤销本次临时会话；未修改账号资料。",
+      "雾岭入口点击会进入本地离线单程比赛（不计生涯/每日成绩，不调用提交类 RPC），随后暂停退出。"
+    ],
+    "liveHtmlBytes": 298199,
+    "viewportBoots": [
+      {
+        "tag": "竖屏402x776/未登录",
+        "readyMs": 2277
+      },
+      {
+        "tag": "竖屏402x776/登录",
+        "readyMs": 2306
+      },
+      {
+        "tag": "横屏776x402/未登录",
+        "readyMs": 1803
+      },
+      {
+        "tag": "横屏776x402/登录",
+        "readyMs": 1672
+      },
+      {
+        "tag": "PC1280x800/未登录",
+        "readyMs": 1433
+      },
+      {
+        "tag": "PC1280x800/登录",
+        "readyMs": 1883
+      }
+    ]
+  },
+  "startedAt": "2026-12-25T06:00:18.106Z",
+  "elapsedSec": 55.9,
+  "total": 52,
+  "passed": 52,
+  "failed": 0,
+  "results": [
+    {
+      "item": "部署版本：线上页面 HTTP 200 且压缩部署 HTML SHA-256/字节数与本地产物一致",
+      "ok": true,
+      "detail": "{\"status\":200,\"artifact\":\"e5f38382bbbb637b513eacc0e854c73f488a60cefc384a176423bcc176a331d8\",\"live\":\"e5f38382bbbb637b513eacc0e854c73f488a60cefc384a176423bcc176a331d8\",\"bytes\":298199}"
+    },
+    {
+      "item": "竖屏402x776/未登录 部署页面与云端 SDK 就绪：首页六图起点正确、账号/每日入口可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"readyMs\":2277,\"boot\":{\"sdk\":true,\"dailyHidden\":false,\"accountHidden\":false,\"label\":\"账号\",\"courseName\":\"夜港高架\",\"steps\":6,\"homeVisible\":true,\"startVisible\":true,\"docOverflowX\":true},\"hitA\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":44,\"h\":44,\"x\":57,\"y\":14,\"right\":101,\"bottom\":58,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountButton\"},\"hitD\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":44,\"h\":44,\"x\":8,\"y\":14,\"right\":52,\"bottom\":58,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyButton\"},\"errors\":[]}"
+    },
+    {
+      "item": "竖屏402x776/未登录 首页六图切换顺序与原名正常（夜港高架→…→熔芯裂谷→夜港高架）",
+      "ok": true,
+      "detail": "{\"cycle\":[{\"name\":\"落日海湾\",\"stage\":\"02 / 06 · 混凝土\"},{\"name\":\"极光冰原\",\"stage\":\"03 / 06 · 压雪\"},{\"name\":\"赤岩峡谷\",\"stage\":\"04 / 06 · 夯土\"},{\"name\":\"星环天际\",\"stage\":\"05 / 06 · 合金\"},{\"name\":\"熔芯裂谷\",\"stage\":\"06 / 06 · 黑曜岩\"},{\"name\":\"夜港高架\",\"stage\":\"01 / 06 · 沥青\"}]}"
+    },
+    {
+      "item": "竖屏402x776/未登录 雾岭入口预览正常：单程路线、起终点分离、4.63 km 说明、开始按钮可点、面板无横向溢出",
+      "ok": true,
+      "detail": "{\"preview\":{\"details\":\"雾岭森林 · 4.63 km · 约 1 分钟\",\"pathLen\":7697,\"origin\":[\"49.27267812289409\",\"94\"],\"finish\":[\"49.58399887761107\",\"6\"]},\"modesInfo\":{\"open\":true,\"left\":14,\"right\":388,\"top\":27,\"bottom\":749,\"inViewport\":true,\"scrollW\":372,\"clientW\":372,\"overflowX\":true,\"docOverflowX\":true},\"hitStart\":{\"hidden\":false,\"display\":\"inline-flex\",\"visibility\":\"visible\",\"w\":316,\"h\":56,\"x\":43,\"y\":519,\"right\":359,\"bottom\":575,\"inViewport\":true,\"hit\":true,\"hitEl\":\"descentStart\"}}"
+    },
+    {
+      "item": "竖屏402x776/未登录 雾岭下行从真实入口启动：单程比赛界面进入且无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"pauseVisible\":true,\"active\":true,\"modesOpen\":false,\"docOverflowX\":true}"
+    },
+    {
+      "item": "竖屏402x776/未登录 雾岭暂停面板显示退出入口，退出回首页并恢复夜港高架",
+      "ok": true,
+      "detail": "{\"paused\":{\"open\":true,\"exitVisible\":true,\"text\":\"雾岭下行 · 晴朗 · 单程穿越比赛已暂停当前排名6 / 6已行驶0.00 km比赛用时00:00.000继续比赛横屏沉浸声音设置重新比赛返回首页\",\"docOverflowX\":true},\"back\":{\"homeVisible\":true,\"courseName\":\"夜港高架\",\"docOverflowX\":true}}"
+    },
+    {
+      "item": "竖屏402x776/未登录 未登录账号面板：状态「未登录」、无会话、布局正常且登录入口可点",
+      "ok": true,
+      "detail": "{\"acc\":{\"meta\":\"未登录 · 离线游玩不受影响\",\"label\":\"账号\",\"outHidden\":false,\"inHidden\":true,\"hasSession\":false},\"info\":{\"open\":true,\"left\":14,\"right\":388,\"top\":166,\"bottom\":610,\"inViewport\":true,\"scrollW\":372,\"clientW\":372,\"overflowX\":true,\"docOverflowX\":true},\"hitLogin\":{\"hidden\":false,\"display\":\"inline-flex\",\"visibility\":\"visible\",\"w\":316,\"h\":44,\"x\":43,\"y\":537,\"right\":359,\"bottom\":581,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogin\"}}"
+    },
+    {
+      "item": "竖屏402x776/未登录 每日挑战入口与面板正常：加载当前赛题、开始/分享/关闭可点、无横向溢出",
+      "ok": true,
+      "detail": "{\"daily\":{\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"listText\":\"今天还没有成绩，抢占榜首。\",\"consentHidden\":true,\"manageHidden\":true},\"info\":{\"open\":true,\"left\":12,\"right\":390,\"top\":149,\"bottom\":627,\"inViewport\":true,\"scrollW\":376,\"clientW\":376,\"overflowX\":true,\"docOverflowX\":true},\"hitStart\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":336,\"h\":44,\"x\":33,\"y\":346,\"right\":369,\"bottom\":390,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"hitShare\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":336,\"h\":44,\"x\":33,\"y\":398,\"right\":369,\"bottom\":442,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"},\"hitClose\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":44,\"h\":44,\"x\":325,\"y\":166,\"right\":369,\"bottom\":210,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"}}"
+    },
+    {
+      "item": "竖屏402x776/未登录 全程只读边界：无提交/领证/上传/恢复/改资料/目标/影子写入类 RPC，无脚本错误",
+      "ok": true,
+      "detail": "{\"forbidden\":[],\"rpcCalls\":[\"current_challenge\",\"my_rank\"],\"errors\":[]}"
+    },
+    {
+      "item": "竖屏402x776/登录 部署页面与云端 SDK 就绪：首页六图起点正确、账号/每日入口可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"readyMs\":2306,\"boot\":{\"sdk\":true,\"dailyHidden\":false,\"accountHidden\":false,\"label\":\"账号\",\"courseName\":\"夜港高架\",\"steps\":6,\"homeVisible\":true,\"startVisible\":true,\"docOverflowX\":true},\"hitA\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":44,\"h\":44,\"x\":57,\"y\":14,\"right\":101,\"bottom\":58,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountButton\"},\"hitD\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":44,\"h\":44,\"x\":8,\"y\":14,\"right\":52,\"bottom\":58,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyButton\"},\"errors\":[]}"
+    },
+    {
+      "item": "竖屏402x776/登录 首页六图切换顺序与原名正常（夜港高架→…→熔芯裂谷→夜港高架）",
+      "ok": true,
+      "detail": "{\"cycle\":[{\"name\":\"落日海湾\",\"stage\":\"02 / 06 · 混凝土\"},{\"name\":\"极光冰原\",\"stage\":\"03 / 06 · 压雪\"},{\"name\":\"赤岩峡谷\",\"stage\":\"04 / 06 · 夯土\"},{\"name\":\"星环天际\",\"stage\":\"05 / 06 · 合金\"},{\"name\":\"熔芯裂谷\",\"stage\":\"06 / 06 · 黑曜岩\"},{\"name\":\"夜港高架\",\"stage\":\"01 / 06 · 沥青\"}]}"
+    },
+    {
+      "item": "竖屏402x776/登录 雾岭入口预览正常：单程路线、起终点分离、4.63 km 说明、开始按钮可点、面板无横向溢出",
+      "ok": true,
+      "detail": "{\"preview\":{\"details\":\"雾岭森林 · 4.63 km · 约 1 分钟\",\"pathLen\":7697,\"origin\":[\"49.27267812289409\",\"94\"],\"finish\":[\"49.58399887761107\",\"6\"]},\"modesInfo\":{\"open\":true,\"left\":14,\"right\":388,\"top\":27,\"bottom\":749,\"inViewport\":true,\"scrollW\":372,\"clientW\":372,\"overflowX\":true,\"docOverflowX\":true},\"hitStart\":{\"hidden\":false,\"display\":\"inline-flex\",\"visibility\":\"visible\",\"w\":316,\"h\":56,\"x\":43,\"y\":519,\"right\":359,\"bottom\":575,\"inViewport\":true,\"hit\":true,\"hitEl\":\"descentStart\"}}"
+    },
+    {
+      "item": "竖屏402x776/登录 雾岭下行从真实入口启动：单程比赛界面进入且无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"pauseVisible\":true,\"active\":true,\"modesOpen\":false,\"docOverflowX\":true}"
+    },
+    {
+      "item": "竖屏402x776/登录 雾岭暂停面板显示退出入口，退出回首页并恢复夜港高架",
+      "ok": true,
+      "detail": "{\"paused\":{\"open\":true,\"exitVisible\":true,\"text\":\"雾岭下行 · 晴朗 · 单程穿越比赛已暂停当前排名6 / 6已行驶0.00 km比赛用时00:00.000继续比赛横屏沉浸声音设置重新比赛返回首页\",\"docOverflowX\":true},\"back\":{\"homeVisible\":true,\"courseName\":\"夜港高架\",\"docOverflowX\":true}}"
+    },
+    {
+      "item": "竖屏402x776/登录 测试账号 10007 真实登录成功：显示已登录，无密码/存档修改操作",
+      "ok": true,
+      "detail": "{\"acc\":{\"meta\":\"已登录 · 编号 10007 · bot\",\"label\":\"已登录\",\"note\":\"登录成功。\",\"inHidden\":false,\"outHidden\":true,\"myNo\":\"10007\",\"hasSession\":true},\"info\":{\"open\":true,\"left\":14,\"right\":388,\"top\":27,\"bottom\":749,\"inViewport\":true,\"scrollW\":372,\"clientW\":372,\"overflowX\":true,\"docOverflowX\":true},\"tokenHash\":\"1a082093ba0bda0832725dfbd76450c32f3d2ae60141d3dc3059de188f9d17d9\"}"
+    },
+    {
+      "item": "竖屏402x776/登录 每日挑战入口与面板正常：加载当前赛题、开始/分享/关闭可点、无横向溢出",
+      "ok": true,
+      "detail": "{\"daily\":{\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"listText\":\"今天还没有成绩，抢占榜首。\",\"consentHidden\":false,\"manageHidden\":false},\"info\":{\"open\":true,\"left\":12,\"right\":390,\"top\":97,\"bottom\":679,\"inViewport\":true,\"scrollW\":376,\"clientW\":376,\"overflowX\":true,\"docOverflowX\":true},\"hitStart\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":336,\"h\":44,\"x\":33,\"y\":346,\"right\":369,\"bottom\":390,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"hitShare\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":336,\"h\":44,\"x\":33,\"y\":398,\"right\":369,\"bottom\":442,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"},\"hitClose\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":44,\"h\":44,\"x\":325,\"y\":114,\"right\":369,\"bottom\":158,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"}}"
+    },
+    {
+      "item": "竖屏402x776/登录 退出登录：恢复未登录并清除本地会话",
+      "ok": true,
+      "detail": "{\"meta\":\"未登录 · 离线游玩不受影响\",\"label\":\"账号\",\"note\":\"已退出登录。本机存档保持不变。\",\"outHidden\":false,\"hasSession\":false}"
+    },
+    {
+      "item": "竖屏402x776/登录 全程只读边界：无提交/领证/上传/恢复/改资料/目标/影子写入类 RPC，无脚本错误",
+      "ok": true,
+      "detail": "{\"forbidden\":[],\"rpcCalls\":[\"account_login_identity\",\"save_download\",\"current_challenge\",\"my_rank\",\"session_revoke\"],\"errors\":[]}"
+    },
+    {
+      "item": "横屏776x402/未登录 部署页面与云端 SDK 就绪：首页六图起点正确、账号/每日入口可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"readyMs\":1803,\"boot\":{\"sdk\":true,\"dailyHidden\":false,\"accountHidden\":false,\"label\":\"账号\",\"courseName\":\"夜港高架\",\"steps\":6,\"homeVisible\":true,\"startVisible\":true,\"docOverflowX\":true},\"hitA\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":63,\"h\":44,\"x\":310,\"y\":6,\"right\":373,\"bottom\":50,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountLabel\"},\"hitD\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":97,\"h\":44,\"x\":206,\"y\":6,\"right\":303,\"bottom\":50,\"inViewport\":true,\"hit\":true,\"hitEl\":\"SPAN\"},\"errors\":[]}"
+    },
+    {
+      "item": "横屏776x402/未登录 首页六图切换顺序与原名正常（夜港高架→…→熔芯裂谷→夜港高架）",
+      "ok": true,
+      "detail": "{\"cycle\":[{\"name\":\"落日海湾\",\"stage\":\"02 / 06 · 混凝土\"},{\"name\":\"极光冰原\",\"stage\":\"03 / 06 · 压雪\"},{\"name\":\"赤岩峡谷\",\"stage\":\"04 / 06 · 夯土\"},{\"name\":\"星环天际\",\"stage\":\"05 / 06 · 合金\"},{\"name\":\"熔芯裂谷\",\"stage\":\"06 / 06 · 黑曜岩\"},{\"name\":\"夜港高架\",\"stage\":\"01 / 06 · 沥青\"}]}"
+    },
+    {
+      "item": "横屏776x402/未登录 雾岭入口预览正常：单程路线、起终点分离、4.63 km 说明、开始按钮可点、面板无横向溢出",
+      "ok": true,
+      "detail": "{\"preview\":{\"details\":\"雾岭森林 · 4.63 km · 约 1 分钟\",\"pathLen\":7697,\"origin\":[\"49.27267812289409\",\"94\"],\"finish\":[\"49.58399887761107\",\"6\"]},\"modesInfo\":{\"open\":true,\"left\":181,\"right\":596,\"top\":14,\"bottom\":388,\"inViewport\":true,\"scrollW\":413,\"clientW\":413,\"overflowX\":true,\"docOverflowX\":true},\"hitStart\":{\"hidden\":false,\"display\":\"inline-flex\",\"visibility\":\"visible\",\"w\":357,\"h\":56,\"x\":210,\"y\":173,\"right\":567,\"bottom\":229,\"inViewport\":true,\"hit\":true,\"hitEl\":\"descentStart\"}}"
+    },
+    {
+      "item": "横屏776x402/未登录 雾岭下行从真实入口启动：单程比赛界面进入且无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"pauseVisible\":true,\"active\":true,\"modesOpen\":false,\"docOverflowX\":true}"
+    },
+    {
+      "item": "横屏776x402/未登录 雾岭暂停面板显示退出入口，退出回首页并恢复夜港高架",
+      "ok": true,
+      "detail": "{\"paused\":{\"open\":true,\"exitVisible\":true,\"text\":\"雾岭下行 · 晴朗 · 单程穿越比赛已暂停当前排名6 / 6已行驶0.00 km比赛用时00:00.000继续比赛横屏沉浸声音设置重新比赛返回首页\",\"docOverflowX\":true},\"back\":{\"homeVisible\":true,\"courseName\":\"夜港高架\",\"docOverflowX\":true}}"
+    },
+    {
+      "item": "横屏776x402/未登录 未登录账号面板：状态「未登录」、无会话、布局正常且登录入口可点",
+      "ok": true,
+      "detail": "{\"acc\":{\"meta\":\"未登录 · 离线游玩不受影响\",\"label\":\"账号\",\"outHidden\":false,\"inHidden\":true,\"hasSession\":false},\"info\":{\"open\":true,\"left\":181,\"right\":596,\"top\":14,\"bottom\":388,\"inViewport\":true,\"scrollW\":413,\"clientW\":413,\"overflowX\":true,\"docOverflowX\":true},\"hitLogin\":{\"hidden\":false,\"display\":\"inline-flex\",\"visibility\":\"visible\",\"w\":357,\"h\":44,\"x\":210,\"y\":313,\"right\":567,\"bottom\":357,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogin\"}}"
+    },
+    {
+      "item": "横屏776x402/未登录 每日挑战入口与面板正常：加载当前赛题、开始/分享/关闭可点、无横向溢出",
+      "ok": true,
+      "detail": "{\"daily\":{\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"listText\":\"今天还没有成绩，抢占榜首。\",\"consentHidden\":true,\"manageHidden\":true},\"info\":{\"open\":true,\"left\":19,\"right\":757,\"top\":14,\"bottom\":388,\"inViewport\":true,\"scrollW\":735,\"clientW\":735,\"overflowX\":true,\"docOverflowX\":true},\"hitStart\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":281,\"h\":44,\"x\":36,\"y\":201,\"right\":318,\"bottom\":245,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"hitShare\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":281,\"h\":44,\"x\":36,\"y\":253,\"right\":318,\"bottom\":297,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"},\"hitClose\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":44,\"h\":44,\"x\":696,\"y\":25,\"right\":740,\"bottom\":69,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"}}"
+    },
+    {
+      "item": "横屏776x402/未登录 全程只读边界：无提交/领证/上传/恢复/改资料/目标/影子写入类 RPC，无脚本错误",
+      "ok": true,
+      "detail": "{\"forbidden\":[],\"rpcCalls\":[\"current_challenge\",\"my_rank\"],\"errors\":[]}"
+    },
+    {
+      "item": "横屏776x402/登录 部署页面与云端 SDK 就绪：首页六图起点正确、账号/每日入口可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"readyMs\":1672,\"boot\":{\"sdk\":true,\"dailyHidden\":false,\"accountHidden\":false,\"label\":\"账号\",\"courseName\":\"夜港高架\",\"steps\":6,\"homeVisible\":true,\"startVisible\":true,\"docOverflowX\":true},\"hitA\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":63,\"h\":44,\"x\":310,\"y\":6,\"right\":373,\"bottom\":50,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountLabel\"},\"hitD\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":97,\"h\":44,\"x\":206,\"y\":6,\"right\":303,\"bottom\":50,\"inViewport\":true,\"hit\":true,\"hitEl\":\"SPAN\"},\"errors\":[]}"
+    },
+    {
+      "item": "横屏776x402/登录 首页六图切换顺序与原名正常（夜港高架→…→熔芯裂谷→夜港高架）",
+      "ok": true,
+      "detail": "{\"cycle\":[{\"name\":\"落日海湾\",\"stage\":\"02 / 06 · 混凝土\"},{\"name\":\"极光冰原\",\"stage\":\"03 / 06 · 压雪\"},{\"name\":\"赤岩峡谷\",\"stage\":\"04 / 06 · 夯土\"},{\"name\":\"星环天际\",\"stage\":\"05 / 06 · 合金\"},{\"name\":\"熔芯裂谷\",\"stage\":\"06 / 06 · 黑曜岩\"},{\"name\":\"夜港高架\",\"stage\":\"01 / 06 · 沥青\"}]}"
+    },
+    {
+      "item": "横屏776x402/登录 雾岭入口预览正常：单程路线、起终点分离、4.63 km 说明、开始按钮可点、面板无横向溢出",
+      "ok": true,
+      "detail": "{\"preview\":{\"details\":\"雾岭森林 · 4.63 km · 约 1 分钟\",\"pathLen\":7697,\"origin\":[\"49.27267812289409\",\"94\"],\"finish\":[\"49.58399887761107\",\"6\"]},\"modesInfo\":{\"open\":true,\"left\":181,\"right\":596,\"top\":14,\"bottom\":388,\"inViewport\":true,\"scrollW\":413,\"clientW\":413,\"overflowX\":true,\"docOverflowX\":true},\"hitStart\":{\"hidden\":false,\"display\":\"inline-flex\",\"visibility\":\"visible\",\"w\":357,\"h\":56,\"x\":210,\"y\":173,\"right\":567,\"bottom\":229,\"inViewport\":true,\"hit\":true,\"hitEl\":\"descentStart\"}}"
+    },
+    {
+      "item": "横屏776x402/登录 雾岭下行从真实入口启动：单程比赛界面进入且无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"pauseVisible\":true,\"active\":true,\"modesOpen\":false,\"docOverflowX\":true}"
+    },
+    {
+      "item": "横屏776x402/登录 雾岭暂停面板显示退出入口，退出回首页并恢复夜港高架",
+      "ok": true,
+      "detail": "{\"paused\":{\"open\":true,\"exitVisible\":true,\"text\":\"雾岭下行 · 晴朗 · 单程穿越比赛已暂停当前排名6 / 6已行驶0.00 km比赛用时00:00.000继续比赛横屏沉浸声音设置重新比赛返回首页\",\"docOverflowX\":true},\"back\":{\"homeVisible\":true,\"courseName\":\"夜港高架\",\"docOverflowX\":true}}"
+    },
+    {
+      "item": "横屏776x402/登录 测试账号 10007 真实登录成功：显示已登录，无密码/存档修改操作",
+      "ok": true,
+      "detail": "{\"acc\":{\"meta\":\"已登录 · 编号 10007 · bot\",\"label\":\"已登录\",\"note\":\"登录成功。\",\"inHidden\":false,\"outHidden\":true,\"myNo\":\"10007\",\"hasSession\":true},\"info\":{\"open\":true,\"left\":181,\"right\":596,\"top\":14,\"bottom\":388,\"inViewport\":true,\"scrollW\":413,\"clientW\":413,\"overflowX\":true,\"docOverflowX\":true},\"tokenHash\":\"e6bb92ba5e9399a3aa24853dc730dafdacc605fe851a1586fd599f59b7963496\"}"
+    },
+    {
+      "item": "横屏776x402/登录 每日挑战入口与面板正常：加载当前赛题、开始/分享/关闭可点、无横向溢出",
+      "ok": true,
+      "detail": "{\"daily\":{\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"listText\":\"今天还没有成绩，抢占榜首。\",\"consentHidden\":false,\"manageHidden\":false},\"info\":{\"open\":true,\"left\":19,\"right\":757,\"top\":14,\"bottom\":388,\"inViewport\":true,\"scrollW\":735,\"clientW\":735,\"overflowX\":true,\"docOverflowX\":true},\"hitStart\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":281,\"h\":44,\"x\":36,\"y\":253,\"right\":318,\"bottom\":297,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"hitShare\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":281,\"h\":44,\"x\":36,\"y\":305,\"right\":318,\"bottom\":349,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"},\"hitClose\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":44,\"h\":44,\"x\":696,\"y\":25,\"right\":740,\"bottom\":69,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"}}"
+    },
+    {
+      "item": "横屏776x402/登录 退出登录：恢复未登录并清除本地会话",
+      "ok": true,
+      "detail": "{\"meta\":\"未登录 · 离线游玩不受影响\",\"label\":\"账号\",\"note\":\"已退出登录。本机存档保持不变。\",\"outHidden\":false,\"hasSession\":false}"
+    },
+    {
+      "item": "横屏776x402/登录 全程只读边界：无提交/领证/上传/恢复/改资料/目标/影子写入类 RPC，无脚本错误",
+      "ok": true,
+      "detail": "{\"forbidden\":[],\"rpcCalls\":[\"account_login_identity\",\"save_download\",\"current_challenge\",\"my_rank\",\"session_revoke\"],\"errors\":[]}"
+    },
+    {
+      "item": "PC1280x800/未登录 部署页面与云端 SDK 就绪：首页六图起点正确、账号/每日入口可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"readyMs\":1433,\"boot\":{\"sdk\":true,\"dailyHidden\":false,\"accountHidden\":false,\"label\":\"账号\",\"courseName\":\"夜港高架\",\"steps\":6,\"homeVisible\":true,\"startVisible\":true,\"docOverflowX\":true},\"hitA\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":71,\"h\":44,\"x\":769,\"y\":28,\"right\":840,\"bottom\":72,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountLabel\"},\"hitD\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":109,\"h\":44,\"x\":650,\"y\":28,\"right\":759,\"bottom\":72,\"inViewport\":true,\"hit\":true,\"hitEl\":\"SPAN\"},\"errors\":[]}"
+    },
+    {
+      "item": "PC1280x800/未登录 首页六图切换顺序与原名正常（夜港高架→…→熔芯裂谷→夜港高架）",
+      "ok": true,
+      "detail": "{\"cycle\":[{\"name\":\"落日海湾\",\"stage\":\"02 / 06 · 混凝土\"},{\"name\":\"极光冰原\",\"stage\":\"03 / 06 · 压雪\"},{\"name\":\"赤岩峡谷\",\"stage\":\"04 / 06 · 夯土\"},{\"name\":\"星环天际\",\"stage\":\"05 / 06 · 合金\"},{\"name\":\"熔芯裂谷\",\"stage\":\"06 / 06 · 黑曜岩\"},{\"name\":\"夜港高架\",\"stage\":\"01 / 06 · 沥青\"}]}"
+    },
+    {
+      "item": "PC1280x800/未登录 雾岭入口预览正常：单程路线、起终点分离、4.63 km 说明、开始按钮可点、面板无横向溢出",
+      "ok": true,
+      "detail": "{\"preview\":{\"details\":\"雾岭森林 · 4.63 km · 约 1 分钟\",\"pathLen\":7697,\"origin\":[\"49.27267812289409\",\"94\"],\"finish\":[\"49.58399887761107\",\"6\"]},\"modesInfo\":{\"open\":true,\"left\":433,\"right\":848,\"top\":28,\"bottom\":772,\"inViewport\":true,\"scrollW\":413,\"clientW\":413,\"overflowX\":true,\"docOverflowX\":true},\"hitStart\":{\"hidden\":false,\"display\":\"inline-flex\",\"visibility\":\"visible\",\"w\":357,\"h\":56,\"x\":462,\"y\":520,\"right\":819,\"bottom\":576,\"inViewport\":true,\"hit\":true,\"hitEl\":\"descentStart\"}}"
+    },
+    {
+      "item": "PC1280x800/未登录 雾岭下行从真实入口启动：单程比赛界面进入且无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"pauseVisible\":true,\"active\":true,\"modesOpen\":false,\"docOverflowX\":true}"
+    },
+    {
+      "item": "PC1280x800/未登录 雾岭暂停面板显示退出入口，退出回首页并恢复夜港高架",
+      "ok": true,
+      "detail": "{\"paused\":{\"open\":true,\"exitVisible\":true,\"text\":\"雾岭下行 · 晴朗 · 单程穿越比赛已暂停当前排名6 / 6已行驶0.00 km比赛用时00:00.000继续比赛横屏沉浸声音设置重新比赛返回首页\",\"docOverflowX\":true},\"back\":{\"homeVisible\":true,\"courseName\":\"夜港高架\",\"docOverflowX\":true}}"
+    },
+    {
+      "item": "PC1280x800/未登录 未登录账号面板：状态「未登录」、无会话、布局正常且登录入口可点",
+      "ok": true,
+      "detail": "{\"acc\":{\"meta\":\"未登录 · 离线游玩不受影响\",\"label\":\"账号\",\"outHidden\":false,\"inHidden\":true,\"hasSession\":false},\"info\":{\"open\":true,\"left\":433,\"right\":848,\"top\":178,\"bottom\":622,\"inViewport\":true,\"scrollW\":413,\"clientW\":413,\"overflowX\":true,\"docOverflowX\":true},\"hitLogin\":{\"hidden\":false,\"display\":\"inline-flex\",\"visibility\":\"visible\",\"w\":357,\"h\":44,\"x\":462,\"y\":549,\"right\":819,\"bottom\":593,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogin\"}}"
+    },
+    {
+      "item": "PC1280x800/未登录 每日挑战入口与面板正常：加载当前赛题、开始/分享/关闭可点、无横向溢出",
+      "ok": true,
+      "detail": "{\"daily\":{\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"listText\":\"今天还没有成绩，抢占榜首。\",\"consentHidden\":true,\"manageHidden\":true},\"info\":{\"open\":true,\"left\":430,\"right\":850,\"top\":161,\"bottom\":639,\"inViewport\":true,\"scrollW\":418,\"clientW\":418,\"overflowX\":true,\"docOverflowX\":true},\"hitStart\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":378,\"h\":44,\"x\":451,\"y\":358,\"right\":829,\"bottom\":402,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"hitShare\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":378,\"h\":44,\"x\":451,\"y\":410,\"right\":829,\"bottom\":454,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"},\"hitClose\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":44,\"h\":44,\"x\":785,\"y\":178,\"right\":829,\"bottom\":222,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"}}"
+    },
+    {
+      "item": "PC1280x800/未登录 全程只读边界：无提交/领证/上传/恢复/改资料/目标/影子写入类 RPC，无脚本错误",
+      "ok": true,
+      "detail": "{\"forbidden\":[],\"rpcCalls\":[\"current_challenge\",\"my_rank\"],\"errors\":[]}"
+    },
+    {
+      "item": "PC1280x800/登录 部署页面与云端 SDK 就绪：首页六图起点正确、账号/每日入口可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"readyMs\":1883,\"boot\":{\"sdk\":true,\"dailyHidden\":false,\"accountHidden\":false,\"label\":\"账号\",\"courseName\":\"夜港高架\",\"steps\":6,\"homeVisible\":true,\"startVisible\":true,\"docOverflowX\":true},\"hitA\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":71,\"h\":44,\"x\":769,\"y\":28,\"right\":840,\"bottom\":72,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountLabel\"},\"hitD\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":109,\"h\":44,\"x\":650,\"y\":28,\"right\":759,\"bottom\":72,\"inViewport\":true,\"hit\":true,\"hitEl\":\"SPAN\"},\"errors\":[]}"
+    },
+    {
+      "item": "PC1280x800/登录 首页六图切换顺序与原名正常（夜港高架→…→熔芯裂谷→夜港高架）",
+      "ok": true,
+      "detail": "{\"cycle\":[{\"name\":\"落日海湾\",\"stage\":\"02 / 06 · 混凝土\"},{\"name\":\"极光冰原\",\"stage\":\"03 / 06 · 压雪\"},{\"name\":\"赤岩峡谷\",\"stage\":\"04 / 06 · 夯土\"},{\"name\":\"星环天际\",\"stage\":\"05 / 06 · 合金\"},{\"name\":\"熔芯裂谷\",\"stage\":\"06 / 06 · 黑曜岩\"},{\"name\":\"夜港高架\",\"stage\":\"01 / 06 · 沥青\"}]}"
+    },
+    {
+      "item": "PC1280x800/登录 雾岭入口预览正常：单程路线、起终点分离、4.63 km 说明、开始按钮可点、面板无横向溢出",
+      "ok": true,
+      "detail": "{\"preview\":{\"details\":\"雾岭森林 · 4.63 km · 约 1 分钟\",\"pathLen\":7697,\"origin\":[\"49.27267812289409\",\"94\"],\"finish\":[\"49.58399887761107\",\"6\"]},\"modesInfo\":{\"open\":true,\"left\":433,\"right\":848,\"top\":28,\"bottom\":772,\"inViewport\":true,\"scrollW\":413,\"clientW\":413,\"overflowX\":true,\"docOverflowX\":true},\"hitStart\":{\"hidden\":false,\"display\":\"inline-flex\",\"visibility\":\"visible\",\"w\":357,\"h\":56,\"x\":462,\"y\":520,\"right\":819,\"bottom\":576,\"inViewport\":true,\"hit\":true,\"hitEl\":\"descentStart\"}}"
+    },
+    {
+      "item": "PC1280x800/登录 雾岭下行从真实入口启动：单程比赛界面进入且无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"pauseVisible\":true,\"active\":true,\"modesOpen\":false,\"docOverflowX\":true}"
+    },
+    {
+      "item": "PC1280x800/登录 雾岭暂停面板显示退出入口，退出回首页并恢复夜港高架",
+      "ok": true,
+      "detail": "{\"paused\":{\"open\":true,\"exitVisible\":true,\"text\":\"雾岭下行 · 晴朗 · 单程穿越比赛已暂停当前排名6 / 6已行驶0.00 km比赛用时00:00.000继续比赛横屏沉浸声音设置重新比赛返回首页\",\"docOverflowX\":true},\"back\":{\"homeVisible\":true,\"courseName\":\"夜港高架\",\"docOverflowX\":true}}"
+    },
+    {
+      "item": "PC1280x800/登录 测试账号 10007 真实登录成功：显示已登录，无密码/存档修改操作",
+      "ok": true,
+      "detail": "{\"acc\":{\"meta\":\"已登录 · 编号 10007 · bot\",\"label\":\"已登录\",\"note\":\"登录成功。\",\"inHidden\":false,\"outHidden\":true,\"myNo\":\"10007\",\"hasSession\":true},\"info\":{\"open\":true,\"left\":433,\"right\":848,\"top\":28,\"bottom\":772,\"inViewport\":true,\"scrollW\":413,\"clientW\":413,\"overflowX\":true,\"docOverflowX\":true},\"tokenHash\":\"e402a1ac112ab01acf1bc2736512d8e52993a4e373a76b797e404021b9bde825\"}"
+    },
+    {
+      "item": "PC1280x800/登录 每日挑战入口与面板正常：加载当前赛题、开始/分享/关闭可点、无横向溢出",
+      "ok": true,
+      "detail": "{\"daily\":{\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"listText\":\"今天还没有成绩，抢占榜首。\",\"consentHidden\":false,\"manageHidden\":false},\"info\":{\"open\":true,\"left\":430,\"right\":850,\"top\":109,\"bottom\":691,\"inViewport\":true,\"scrollW\":418,\"clientW\":418,\"overflowX\":true,\"docOverflowX\":true},\"hitStart\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":378,\"h\":44,\"x\":451,\"y\":358,\"right\":829,\"bottom\":402,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"hitShare\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":378,\"h\":44,\"x\":451,\"y\":410,\"right\":829,\"bottom\":454,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"},\"hitClose\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":44,\"h\":44,\"x\":785,\"y\":126,\"right\":829,\"bottom\":170,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"}}"
+    },
+    {
+      "item": "PC1280x800/登录 退出登录：恢复未登录并清除本地会话",
+      "ok": true,
+      "detail": "{\"meta\":\"未登录 · 离线游玩不受影响\",\"label\":\"账号\",\"note\":\"已退出登录。本机存档保持不变。\",\"outHidden\":false,\"hasSession\":false}"
+    },
+    {
+      "item": "PC1280x800/登录 全程只读边界：无提交/领证/上传/恢复/改资料/目标/影子写入类 RPC，无脚本错误",
+      "ok": true,
+      "detail": "{\"forbidden\":[],\"rpcCalls\":[\"account_login_identity\",\"save_download\",\"current_challenge\",\"my_rank\",\"session_revoke\"],\"errors\":[]}"
+    }
+  ]
+}
