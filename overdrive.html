@@ -651,6 +651,13 @@ dialog:not(.award){max-width:calc(100cqw - 2 * max(6px,var(--left),var(--right))
 #daily button{margin:0;min-height:44px}
 #dailyClose{width:44px;height:44px}
 .dailyActions{display:grid;gap:8px;align-content:start}
+#dailyGhostConsentWrap{display:flex;align-items:center;gap:9px;min-height:44px;font-size:13px;line-height:1.45;color:#dcecff}
+#dailyGhostConsentWrap[hidden]{display:none}
+#dailyGhostConsent{width:22px;height:22px;flex:0 0 22px;accent-color:var(--lime)}
+#dailyGhostState:empty,#dailyGhostList:empty{display:none}
+#dailyGhostList>div{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid #b2d4ff2c}
+#dailyGhostList>div>span{flex:1;min-width:100px}
+#dailyGhostList button{min-width:58px;min-height:44px}
 /* 账号与云存档面板 */
 #account button,#acConfirm button{margin:0;min-height:44px}
 #accountClose{flex:0 0 44px;width:44px;min-width:44px}
@@ -1019,11 +1026,16 @@ dialog:not(.award){max-width:calc(100cqw - 2 * max(6px,var(--left),var(--right))
         <div><div id="dailyName"></div><span id="dailyCode"></span></div>
       </div>
       <p id="dailyMeta">正在连接…</p>
+      <label id="dailyGhostConsentWrap" hidden><input id="dailyGhostConsent" type="checkbox"> 公开本次影子（持链接者可查看，可撤销；赛题结束后失效）</label>
+      <p id="dailyGhostState" role="status"></p>
       <button class="primary" id="dailyStart" hidden>开始挑战<svg viewBox="0 0 24 24"><path d="m5 5 7 7-7 7m7-14 7 7-7 7"/></svg></button>
       <button class="secondary" id="dailyShare" hidden>分享挑战<svg viewBox="0 0 24 24"><path d="M12 3v12m0-12-4 4m4-4 4 4M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>
       <div id="dailyShareState" role="status"></div>
       <p id="dailyTargetState" role="status"></p>
       <button class="secondary" id="dailyTargetShare" hidden>分享榜单目标</button>
+      <button class="secondary" id="dailyGhostManage" hidden>我的公开影子</button>
+      <div id="dailyGhostList"></div>
+      <button class="secondary" id="dailyGhostMore" hidden>查看更多影子</button>
       <textarea id="dailyShareText" readonly hidden aria-label="分享文本，可手动复制"></textarea>
       <button class="secondary" id="dailyRetry" hidden>重试提交（0）</button>
       <p id="dailyNote" role="status"></p>
@@ -2244,7 +2256,7 @@ function checkPasses(){
    rival.gap=gap;
  }
 }
-let trial=false,trialBest=null,trace=[],ghost=null;
+let trial=false,trialBest=null,trace=[],ghost=null,publicRaceGhost=null;
 const sampleStep=3;
 const yawOf=c=>clamp(c.dx*.009+c.steer*.052,-.21,.21)+(c.id?c.slide*.33:drift.angle*.41);
 // 按距离存储通过时刻、横向位置、转向和车身偏航。每条赛道只保留最快一圈。
@@ -2263,10 +2275,25 @@ function validTrial(value){
      (i?row[0]>a[i-1][0]:row[0]===0)&&abs(row[1])<=850&&abs(row[2])<=100&&abs(row[3])<=630)&&
    a[a.length-1][0]===Math.round(value.time*1000);
 }
+// 公开轨迹来自网络，先按当前赛道严格校验；不能修补采样或覆盖本机纪录。
+function validPublicGhost(samples,timeMs,length){
+ if(!Number.isSafeInteger(timeMs)||timeMs<1||timeMs>600000||
+    !Number.isSafeInteger(length)||length<=0||length%sampleStep!==0||
+    !Array.isArray(samples)||samples.length<2||samples.length>2048||samples.length!==length/sampleStep+1)return false;
+ for(let i=0;i<samples.length;i++){
+   const row=samples[i];
+   if(!Array.isArray(row)||row.length!==4||!row.every(Number.isSafeInteger)||
+      (i===0?row[0]!==0:row[0]<=samples[i-1][0])||row[0]>timeMs||
+      Math.abs(row[1])>850||Math.abs(row[2])>100||Math.abs(row[3])>630)return false;
+ }
+ return samples[samples.length-1][0]===timeMs&&JSON.stringify(samples).length<=65536;
+}
+// PUBLIC GHOST VALIDATION END
 // 影子只供绘制，不进入碰撞、尾流、加速带或排名计算。
 function sampleGhost(){
- if(!trial||!trialBest||elapsed>=trialBest.time||hero.finish)return null;
- const a=trialBest.samples,ms=elapsed*1000;
+ const source=publicRaceGhost||trialBest;
+ if(!trial||!source||elapsed>=source.time||hero.finish)return null;
+ const a=source.samples,ms=elapsed*1000;
  let i=0,j=a.length-1;
  while(j-i>1){
    const mid=(i+j)>>1;
@@ -2291,6 +2318,7 @@ function resetRace(timed=false,rule=TRIAL_RULE_V1,mode='race'){
  const chapterBay=course.id==='bay'&&((mode==='pursuit'&&chapterRun?.id==='bay-pursuit')||(mode==='checkpoint'&&chapterRun?.id==='bay-time'));
  if(mode==='pursuit'&&(timed||dailyRun||cup||(course.id!=='port'&&!chapterBay)))throw new Error('Invalid pursuit mode');
  if(mode==='checkpoint'&&(timed||dailyRun||cup||(course.id!=='port'&&!chapterBay)))throw new Error('Invalid checkpoint mode');
+ publicRaceGhost=null;
  elimination=mode==='elimination'?createElimination([0,1,2,3,4,5],L):null;
  descentSession=mode==='descent'?{mode,course:course.id,rule:'ordinary-current',participants:[0,1,2,3,4,5],distance:L,result:null}:null;
  pursuit=mode==='pursuit'?createPursuit(L):null;
@@ -6275,10 +6303,15 @@ window.OD={
     $('dailyMeta').textContent=[climates[climate]?.name,'单圈计时','取今日最快圈'].filter(Boolean).join(' · ');
     $('dailyPreview').hidden=false;
   },
-  startChallenge(mapCode,climate,id,callback){
+  canPlayPublicGhost(mapCode,sharedGhost){
+    return !!sharedGhost&&previewRoute?.code===mapCode&&validPublicGhost(sharedGhost.samples,sharedGhost.time_ms,previewRoute.points.length);
+  },
+  startChallenge(mapCode,climate,id,callback,sharedGhost=null){
     if(!isDailyRouteCode(mapCode)||phase!=='home'||previewRoute?.code!==mapCode)return false;
+    if(sharedGhost&&!this.canPlayPublicGhost(mapCode,sharedGhost))return false;
     selectRoute(previewRoute);
     start(true,{mapCode,climate:climates[climate]?climate:null,id,callback});
+    if(sharedGhost)publicRaceGhost={time:sharedGhost.time_ms/1000,samples:sharedGhost.samples};
     return true;
   },
   _afterChallenge(msg,id){
@@ -6353,6 +6386,19 @@ function friendTargetUrl(ch,ref){
  const base=shareUrlFor(ch);if(!base)return null;
  const u=new URL(base);u.searchParams.set('target',ref);return u.toString();
 }
+function rawPublicGhostParam(){try{return new URLSearchParams(location.search).get('ghost')}catch(e){return null}}
+function publicGhostFromUrl(){
+ try{const a=new URLSearchParams(location.search).getAll('ghost');return a.length===1&&/^[0-9a-f]{32}$/.test(a[0])?a[0]:null}catch(e){return null}
+}
+function publicGhostUrl(ref){
+ if(!/^[0-9a-f]{32}$/.test(ref))return null;
+ try{const old=new URL(location.href),u=new URL(old.origin+old.pathname),sharecode=old.searchParams.get('sharecode');if(sharecode!==null)u.searchParams.set('sharecode',sharecode);u.searchParams.set('ghost',ref);return u.toString()}catch(e){return null}
+}
+function validPublicGhostMetadata(data,ref,current){
+ return !!data&&data.valid===true&&data.ref===ref&&!!current&&data.challenge_id===current.id&&data.version===current.version&&
+  data.map_code===(current.map_code||current.mapCode)&&data.climate===current.climate&&Number.isSafeInteger(data.time_ms)&&data.time_ms>0&&data.time_ms<=600000&&
+  typeof data.expires_at==='string'&&Number.isFinite(Date.parse(data.expires_at))&&Array.isArray(data.samples);
+}
 function friendTargetSummary(target,best){
  let text='榜单目标 '+fmt(target.time_ms);
  if(Number.isFinite(best)&&best>0)text+=best<target.time_ms?' · 你的已提交最佳已超越目标':best===target.time_ms?' · 你的已提交最佳与目标持平':' · 你的已提交最佳尚未超越目标';
@@ -6391,7 +6437,7 @@ function playerKey(){
 }
 function alias(key){const a=['夜隼','弧光','烈风','铁壁','流星','霜刃','赤瞳','零号'];let h=0;for(let i=0;i<key.length;i++)h=(h*33^key.charCodeAt(i))>>>0;return a[h%a.length]+'·'+key.slice(-2).toUpperCase()}
 function uuid(){const c=window.crypto||crypto;if(c.randomUUID)return c.randomUUID();const b=new Uint8Array(16);c.getRandomValues(b);b[6]=(b[6]&15)|64;b[8]=(b[8]&63)|128;const h=Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20)}
-let cloud=null,ready=false,today=null,inited=false,visit=0,cloudSettled=false,shareAutoShown=false;
+let cloud=null,ready=false,today=null,inited=false,visit=0,cloudSettled=false,shareAutoShown=false,activePublicGhost=null;
 const submitting=new Set();
 const invalidEntry='本次成绩无法计入，请返回挑战榜重新参赛。';
 function note(msg){$('dailyNote').textContent=msg||''}
@@ -6400,8 +6446,11 @@ function fatalSubmitError(t){return/CHALLENGE_NOT_FOUND|PAST_GRACE|BEFORE_WINDOW
 function resultMessage(data){
   if(!data)return'成绩已提交。';
   if(data.status==='rejected')return'成绩异常，未计入排行榜。';
-  if(data.rank)return'提交成功 · 当前第 '+data.rank+' 名';
-  return'成绩已提交。';
+  let msg=data.rank?'提交成功 · 当前第 '+data.rank+' 名':'成绩已提交。';
+  if(data.ghost_state_unknown)msg+=' · 无法确认影子状态，请重新登录查看';
+  else if(data.ghost)msg+=' · 影子已公开，可在挑战榜管理';
+  else if(Object.prototype.hasOwnProperty.call(data,'ghost'))msg+=' · 影子未公开或已失效';
+  return msg;
 }
 // ---- 待提交队列：完赛即持久化完整记录（固定 submission_id），失败可恢复 ----
 function readQueue(){
@@ -6432,14 +6481,43 @@ async function callSubmit(rec,token){
     p_player_key:rec.player_key,p_time_ms:rec.time_ms,p_map_code:rec.map_code,p_samples:rec.samples
   });
 }
+// 会话只从现有账号模块的本机记录读取，不复制到待提交队列或分享链接。
+function publicGhostConsent(checked){
+  if(checked!==true)return null;
+  try{
+    const session=JSON.parse(localStorage.getItem('nightshift-account-session')||'null');
+    const profile=JSON.parse(localStorage.getItem('nightshift-account-profile')||'null');
+    return session&&typeof session.token==='string'&&session.token&&Number.isSafeInteger(profile?.account_no)?
+      {publish_ghost:true,consent_account_no:profile.account_no}:null;
+  }catch(e){return null}
+}
+function publicGhostSession(rec){
+  if(rec.publish_ghost!==true||!Number.isSafeInteger(rec.consent_account_no))return null;
+  try{
+    const session=JSON.parse(localStorage.getItem('nightshift-account-session')||'null');
+    const profile=JSON.parse(localStorage.getItem('nightshift-account-profile')||'null');
+    return session&&typeof session.token==='string'&&session.token&&profile?.account_no===rec.consent_account_no?session.token:null;
+  }catch(e){return null}
+}
 async function submitRecord(rec){
   // 资格规则：凭证是"先领再跑"的准入凭据，过期/无效/已消费都不允许用新凭证补交旧圈。
   // 因此这里只用原 submission_id + 原 token 提交：RPC 对同一 submission_id 幂等，
   // 已处理但响应丢失的请求会拿到首次结果；凭证类业务错误一律不可恢复，交给上层出队并提示重赛。
   // 网络层错误（无业务错误码）才保留队列重试。
+  const session=publicGhostSession(rec);
+  if(session){
+    const {data,error}=await cloud.database.rpc('submit_result_with_ghost',{
+      p_submission_id:rec.submission_id,p_token:rec.token,p_challenge_id:rec.challenge_id,
+      p_player_key:rec.player_key,p_time_ms:rec.time_ms,p_map_code:rec.map_code,p_samples:rec.samples,
+      p_publish_ghost:true,p_session_token:session,p_consent_account_no:rec.consent_account_no
+    });
+    if(!error)return data;
+    if(!/\b(?:AUTH_REQUIRED|CONSENT_ACCOUNT_MISMATCH)\b/.test(errText(error)))throw error;
+  }
   const {data,error}=await callSubmit(rec,rec.token);
   if(error)throw error;
-  return data;
+  // 首次响应可能丢失：旧接口成功不能证明之前的影子未创建。
+  return rec.publish_ghost===true?Object.assign({},data,{ghost_state_unknown:true}):data;
 }
 async function flushQueue(){
   if(!ready)return;
@@ -6507,7 +6585,7 @@ $('dailyClose').onclick=()=>$('daily').close();
 // 只触发一次；面板已开或不在首页时不打扰。forceCloudFail 用于云加载失败/超时时给出明确的"无法确认"。
 function autoOpenShared(cloudFail){
   if(shareAutoShown)return;
-  if(rawShareParam()===null&&rawTargetParam()===null)return;
+  if(rawShareParam()===null&&rawTargetParam()===null&&rawPublicGhostParam()===null)return;
   shareAutoShown=true;
   if($('daily').open||$('home').hidden)return;
   openDaily({auto:true,cloudFail:!!cloudFail});
@@ -6615,8 +6693,9 @@ async function openDaily(opts){
   if(!auto&&(!ready||$('home').hidden||$('daily').open))return;
   if(auto&&($('home').hidden||$('daily').open))return;
   const session=++visit;
-  today=null;myBestMs=null;incomingShare=sharedChallengeFromUrl();activeFriendTarget=null;preparedFriendTarget=null;
-  const requestedTarget=rawTargetParam()!==null,targetRef=friendTargetFromUrl();
+  today=null;myBestMs=null;incomingShare=sharedChallengeFromUrl();activeFriendTarget=null;preparedFriendTarget=null;activePublicGhost=null;
+  const requestedTarget=rawTargetParam()!==null,targetRef=friendTargetFromUrl(),requestedGhost=rawPublicGhostParam()!==null,ghostRef=publicGhostFromUrl();
+  $('dailyGhostConsent').checked=false;$('dailyGhostConsentWrap').hidden=!publicGhostConsent(true);$('dailyGhostManage').hidden=!publicGhostConsent(true);$('dailyGhostList').replaceChildren();$('dailyGhostMore').hidden=true;$('dailyGhostState').textContent='';
   $('dailyTargetShare').hidden=true;$('dailyTargetState').textContent='';
   // 链接带 share 参数但格式非法：不把它当成有效分享，也不拿当天赛题冒充原赛题。
   const badParam=auto&&rawShareParam()!==null&&!incomingShare;
@@ -6644,9 +6723,17 @@ async function openDaily(opts){
     window.OD.previewChallenge(data.map_code||data.mapCode,data.climate);
     today=data;
     if(keyVolatile)$('dailyMeta').textContent+='（本机存储不可用，刷新后身份可能变更）';
-    $('dailyStart').hidden=requestedTarget;
+    $('dailyStart').hidden=requestedTarget||requestedGhost;
     $('dailyShare').hidden=false;
-    if(requestedTarget){
+    if(requestedGhost){
+      if(!ghostRef||requestedTarget||rawShareParam()!==null){$('dailyGhostState').textContent='影子链接无效，无法进入该挑战。'}
+      else try{
+        const {data:ghost,error}=await cloud.database.rpc('get_public_ghost',{p_ref:ghostRef});
+        if(error)throw error;if(session!==visit||!$('daily').open||today!==data)return;
+        if(!validPublicGhostMetadata(ghost,ghostRef,data)||!window.OD.canPlayPublicGhost(data.map_code||data.mapCode,ghost))throw new Error('GHOST_UNAVAILABLE');
+        activePublicGhost=ghost;$('dailyGhostState').textContent='公开影子 '+fmt(ghost.time_ms)+' · 个人差距仍以本机最佳为准';$('dailyStart').hidden=false;
+      }catch(e){if(session!==visit||!$('daily').open)return;$('dailyGhostState').textContent='影子已失效或暂不可用，未切换其他赛题。'}
+    }else if(requestedTarget){
       if(!targetRef||badParam){$('dailyTargetState').textContent='榜单目标链接无效，无法进入该目标。'}
       else try{
         const target=await loadFriendTarget(targetRef);
@@ -6667,9 +6754,55 @@ async function openDaily(opts){
     console.warn(e);
   }
 }
+let ghostListRequest=0,ghostShareRequest=0,ghostNextOffset=null;
+async function loadMyPublicGhosts(offset=0){
+  const consent=publicGhostConsent(true),token=consent&&publicGhostSession(consent),session=visit,request=++ghostListRequest;
+  if(!token){$('dailyGhostState').textContent='请先登录后管理公开影子。';return}
+  if(offset===0){ghostShareRequest++;$('dailyShareText').hidden=true;$('dailyShareText').value=''}
+  $('dailyGhostState').textContent='正在读取我的公开影子…';$('dailyGhostMore').hidden=true;
+  try{
+    const {data,error}=await cloud.database.rpc('list_my_public_ghosts',{p_session_token:token,p_offset:offset});
+    if(session!==visit||request!==ghostListRequest||!$('daily').open||publicGhostSession(consent)!==token)return;
+    if(error||!data||data.valid!==true||!Array.isArray(data.items))throw error||new Error('GHOST_UNAVAILABLE');
+    if(offset===0)$('dailyGhostList').replaceChildren();
+    for(const item of data.items){
+      if(!item||!/^[0-9a-f]{32}$/.test(item.ref)||!Number.isSafeInteger(item.time_ms)||item.time_ms<=0)continue;
+      const row=document.createElement('div'),label=document.createElement('span'),share=document.createElement('button'),revoke=document.createElement('button');
+      label.textContent='影子 '+fmt(item.time_ms)+' ';share.textContent='分享';revoke.textContent='撤销';
+      share.onclick=async()=>{
+        const url=publicGhostUrl(item.ref),shareRequest=++ghostShareRequest;if(!url)return;
+        const live=()=>session===visit&&shareRequest===ghostShareRequest&&$('daily').open;
+        const text='超限环线 · 每日挑战影子\n'+url;
+        $('dailyShareText').hidden=true;$('dailyShareText').value='';
+        try{if(navigator.share){await navigator.share({title:'超限环线 · 每日挑战影子',text});return}}catch(e){if(e&&e.name==='AbortError')return}
+        if(!live())return;
+        try{if(!navigator.clipboard?.writeText)throw new Error('NO_CLIPBOARD');await navigator.clipboard.writeText(text);if(live())$('dailyGhostState').textContent='影子链接已复制。'}
+        catch(e){if(live()){const ta=$('dailyShareText');ta.value=text;ta.hidden=false;ta.focus();ta.select();$('dailyGhostState').textContent='请手动复制下方链接。'}}
+      };
+      revoke.onclick=async()=>{
+        if(!window.confirm('撤销后，其他玩家将无法再打开此影子。确定撤销？'))return;
+        const current=publicGhostSession(consent);if(current!==token){$('dailyGhostState').textContent='账号已变化，请重新打开影子管理。';return}
+        revoke.disabled=true;
+        try{
+          const {data:result,error:err}=await cloud.database.rpc('revoke_public_ghost',{p_ref:item.ref,p_session_token:current});
+          if(err||!result?.revoked)throw err||new Error('GHOST_UNAVAILABLE');
+          if(session===visit&&$('daily').open){ghostShareRequest++;$('dailyShareText').hidden=true;$('dailyShareText').value='';await loadMyPublicGhosts(0)}
+        }catch(e){if(session===visit&&$('daily').open)$('dailyGhostState').textContent='撤销失败，请稍后重试。'}
+        finally{revoke.disabled=false}
+      };
+      row.append(label,share,revoke);$('dailyGhostList').append(row);
+    }
+    ghostNextOffset=Number.isSafeInteger(data.next_offset)&&data.next_offset>offset?data.next_offset:null;
+    $('dailyGhostMore').hidden=ghostNextOffset===null;
+    $('dailyGhostState').textContent=$('dailyGhostList').children.length?'可分享或撤销已公开影子。':'当前没有有效的公开影子。';
+  }catch(e){if(session===visit&&request===ghostListRequest&&$('daily').open)$('dailyGhostState').textContent='影子管理暂不可用，请稍后重试。'}
+}
+$('dailyGhostManage').onclick=()=>loadMyPublicGhosts(0);
+$('dailyGhostMore').onclick=()=>{if(ghostNextOffset!==null)loadMyPublicGhosts(ghostNextOffset)};
 $('dailyStart').onclick=async()=>{
   if(!today||!window.OD||!$('daily').open||$('dailyStart').disabled)return;
   const session=visit;
+  const consent=publicGhostConsent($('dailyGhostConsent').checked===true);$('dailyGhostConsent').checked=false;
   $('dailyStart').disabled=true;note('正在领取参赛凭证…');
   try{
     const key=playerKey();
@@ -6679,8 +6812,8 @@ $('dailyStart').onclick=async()=>{
     if(session!==visit||!$('daily').open)return;
     if(error)throw error;
     if(!data||!data.token)throw new Error('NO_TOKEN');
-    const entry={submission_id:uuid(),player_key:key,token:data.token,challenge_id:today.id,rule_version:today.version};
-    if(window.OD.startChallenge(today.map_code||today.mapCode,today.climate,entry.submission_id,result=>onFinish(result,entry)))$('daily').close();
+    const entry={submission_id:uuid(),player_key:key,token:data.token,challenge_id:today.id,rule_version:today.version,...(consent||{})};
+    if(window.OD.startChallenge(today.map_code||today.mapCode,today.climate,entry.submission_id,result=>onFinish(result,entry),activePublicGhost))$('daily').close();
   }catch(e){
     if(session!==visit||!$('daily').open)return;
     note('领取凭证失败：'+(e&&e.message||'网络错误'));

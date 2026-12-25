@@ -1,0 +1,176 @@
+{
+  "at": "2026-12-24T22:20:00+08:00",
+  "scope": "公开影子首期预检：仅只读结构、权限、函数定义、聚合计数与数值范围；未读取或输出真实玩家轨迹、游客标识、会话或令牌；未执行云端写入、构建、提交、推送或部署",
+  "application": {
+    "appId": "wbapp_pq3cvTrWXlXG5n1SZoB8z1",
+    "database": "postgres-8ivzd4tg",
+    "currentRole": "cloudbase_postgres_postgres_8ivzd4tg",
+    "postgresVersion": "PostgreSQL 17.11 on x86_64-pc-linux-gnu",
+    "databaseSizeBytes": 12048051,
+    "maxConnections": "2048",
+    "statementTimeout": "0",
+    "idleInTransactionSessionTimeout": "0",
+    "extensions": ["plpgsql:1.0"],
+    "roleFlags": {
+      "currentUser": { "rolsuper": false, "rolbypassrls": true, "rolcreatedb": false, "rolcreaterole": false },
+      "anon": { "rolsuper": false, "rolbypassrls": false, "rolcreatedb": false, "rolcreaterole": false },
+      "authenticated": { "rolsuper": false, "rolbypassrls": false, "rolcreatedb": false, "rolcreaterole": false },
+      "service_role": { "rolsuper": false, "rolbypassrls": true, "rolcreatedb": false, "rolcreaterole": false }
+    },
+    "privileges": { "dbCreate": true, "schemaCreate": true }
+  },
+  "tables": {
+    "challenges": {
+      "columns": "id:bigint NOT NULL, challenge_date:date NOT NULL, version:integer NOT NULL, map_code:text NOT NULL, climate:text NOT NULL, difficulty:integer NOT NULL, start_at:timestamptz NOT NULL, end_at:timestamptz NOT NULL, created_at:timestamptz NOT NULL DEFAULT now()",
+      "constraints": ["challenges_pkey PRIMARY KEY (id)", "challenges_date_version_key UNIQUE (challenge_date, version)"],
+      "indexes": ["challenges_pkey", "challenges_date_version_key"],
+      "rls": true,
+      "policies": ["challenges_read_all SELECT to anon,authenticated USING (true)"],
+      "acl": "{anon=r,authenticated=arwdDxtm,service_role=arwdDxtm,owner=arwdDxtm}",
+      "sizeBytes": 49152
+    },
+    "entries": {
+      "columns": "id:bigint NOT NULL, challenge_id:bigint NOT NULL, player_key:text NOT NULL, token:text NOT NULL, issued_at:timestamptz NOT NULL DEFAULT now(), consumed_at:timestamptz",
+      "constraints": ["entries_pkey PRIMARY KEY (id)", "entries_token_key UNIQUE (token)", "entries_challenge_id_fkey FOREIGN KEY (challenge_id) REFERENCES challenges(id)"],
+      "indexes": ["entries_pkey", "entries_token_key", "entries_player (challenge_id, player_key)"],
+      "rls": true,
+      "policies": [],
+      "acl": "{anon=r,authenticated=arwdDxtm,service_role=arwdDxtm,owner=arwdDxtm}",
+      "note": "与仓库 001 不一致：云端 anon/authenticated 有表级 ACL，但 RLS 无策略故客户端直读/写被拒；不属本次变更",
+      "sizeBytes": 65536
+    },
+    "submissions": {
+      "columns": "id:bigint NOT NULL, challenge_id:bigint NOT NULL, player_key:text NOT NULL, submission_id:uuid NOT NULL, time_ms:integer NOT NULL, map_code:text NOT NULL, samples:jsonb NOT NULL, received_at:timestamptz NOT NULL DEFAULT now(), status:text NOT NULL DEFAULT 'accepted', reject_reason:text",
+      "constraints": ["submissions_pkey PRIMARY KEY (id)", "submissions_id_key UNIQUE (submission_id)", "submissions_challenge_id_fkey FOREIGN KEY (challenge_id) REFERENCES challenges(id)"],
+      "indexes": ["submissions_pkey", "submissions_id_key", "submissions_board (challenge_id, time_ms)"],
+      "rls": true,
+      "policies": [],
+      "acl": "{anon=r,authenticated=arwdDxtm,service_role=arwdDxtm,owner=arwdDxtm}",
+      "note": "与仓库 001 同上 ACL 差异；samples NOT NULL、status 默认 accepted；无明示 status CHECK、无 meta 长度/轨迹字段",
+      "sizeBytes": 245760
+    },
+    "daily_best": {
+      "columns": "id:bigint NOT NULL, challenge_id:bigint NOT NULL, player_key:text NOT NULL, time_ms:integer NOT NULL, source_submission_id:uuid, updated_at:timestamptz NOT NULL DEFAULT now()",
+      "constraints": ["daily_best_pkey PRIMARY KEY (id)", "daily_best_challenge_player_key UNIQUE (challenge_id, player_key)", "daily_best_challenge_id_fkey FOREIGN KEY (challenge_id) REFERENCES challenges(id)"],
+      "indexes": ["daily_best_pkey", "daily_best_challenge_player_key", "daily_best_board (challenge_id, time_ms, updated_at)"],
+      "rls": true,
+      "policies": ["daily_best_read_all SELECT to anon,authenticated USING (true)"],
+      "acl": "{anon=r,authenticated=arwdDxtm,service_role=arwdDxtm,owner=arwdDxtm}",
+      "note": "source_submission_id 可空、无 FK/唯一约束；RLS 公开 SELECT 使 player_key 属公开字段",
+      "sizeBytes": 65536
+    },
+    "game_account": {
+      "columns": "uid:uuid NOT NULL DEFAULT gen_random_uuid(), account_no:integer NOT NULL, username:text NOT NULL, access_salt:text NOT NULL, access_hash:text NOT NULL, recovery_salt:text NOT NULL, recovery_hash:text NOT NULL, recovery_version:integer NOT NULL DEFAULT 1, created_at:timestamptz NOT NULL DEFAULT now(), updated_at:timestamptz NOT NULL DEFAULT now()",
+      "rls": true,
+      "policies": [],
+      "acl": "{service_role=arwdDxtm,owner=arwdDxtm}",
+      "sizeBytes": 49152
+    },
+    "game_session": {
+      "columns": "token_hash:text NOT NULL, uid:uuid NOT NULL, issued_at:timestamptz NOT NULL DEFAULT now(), expires_at:timestamptz NOT NULL, revoked_at:timestamptz",
+      "rls": true,
+      "policies": [],
+      "acl": "{service_role=arwdDxtm,owner=arwdDxtm}",
+      "sizeBytes": 32768
+    }
+  },
+  "triggers": {
+    "challenges": 0,
+    "entries": 0,
+    "submissions": 0,
+    "daily_best": 0
+  },
+  "functions": {
+    "submit_result": {
+      "signature": "submit_result(p_submission_id uuid, p_token text, p_challenge_id bigint, p_player_key text, p_time_ms integer, p_map_code text, p_samples jsonb) RETURNS json",
+      "prosecdef": true,
+      "provolatile": "v",
+      "proconfig": ["search_path=public"],
+      "acl": "{anon=X,authenticated=X,service_role=X,owner=X}",
+      "owner": "cloudbase_postgres_postgres_8ivzd4tg",
+      "normalizedBodyLength": 5411,
+      "normalizedBodyMd5": "18c0be64df7b4cdf763dae3cdd84bbb7",
+      "repoBodyNormalizedMd5": "18c0be64df7b4cdf763dae3cdd84bbb7",
+      "definitionMatchesRepo002": true
+    },
+    "claim_entry": {
+      "signature": "claim_entry(p_challenge_id bigint, p_player_key text) RETURNS json",
+      "prosecdef": true,
+      "proconfig": ["search_path=public"],
+      "acl": "{anon=X,authenticated=X,service_role=X,owner=X}",
+      "normalizedBodyMd5": "095163fa33c3c397a5e4a6085ed1b8ac",
+      "repoBodyNormalizedMd5": "095163fa33c3c397a5e4a6085ed1b8ac",
+      "definitionMatchesRepo002": true
+    },
+    "current_challenge": {
+      "signature": "current_challenge() RETURNS json",
+      "prosecdef": true,
+      "proconfig": ["search_path=public"],
+      "acl": "{anon=X,authenticated=X,service_role=X,owner=X}",
+      "normalizedBodyMd5": "199e7458f174140765c5ab9f4062cead",
+      "repoBodyNormalizedMd5": "199e7458f174140765c5ab9f4062cead",
+      "definitionMatchesRepo003": true
+    },
+    "my_rank": {
+      "signature": "my_rank(p_challenge_id bigint, p_player_key text) RETURNS json",
+      "prosecdef": true,
+      "proconfig": ["search_path=public"],
+      "acl": "{anon=X,authenticated=X,service_role=X,owner=X}",
+      "normalizedBodyMd5": "51b4862af3f89704f836db73b517ee2b",
+      "repoBodyNormalizedMd5": "51b4862af3f89704f836db73b517ee2b",
+      "definitionMatchesRepo002": true
+    },
+    "resolve_session": {
+      "signature": "resolve_session(p_token text) RETURNS uuid",
+      "prosecdef": true,
+      "proconfig": ["search_path=public"],
+      "behavior": "p_token 长度<20 或找不到 token_hash/revoked_at 非空/expires_at<=now() 返回 null；否则返回 uid"
+    }
+  },
+  "aggregates": {
+    "submissions": { "total": 14, "accepted": 14, "nonAccepted": 0, "minTimeMs": 24791, "maxTimeMs": 31622 },
+    "daily_best": { "total": 8, "sourceNotNull": 8, "sourceNull": 0, "validSourceLinks": 8, "brokenSourceLinks": 0 },
+    "entries": { "total": 20, "consumed": 14, "unconsumed": 6 },
+    "activeChallenge": { "activeV1Count": 1, "activeId": 10, "activeMapCode": "R1-000LFVP", "activeClimate": "clear", "activeDailyBestRows": 0 },
+    "samplesStructureOnly": {
+      "totalAccepted": 14,
+      "arraySamples": 14,
+      "nonArraySamples": 0,
+      "minLength": 737,
+      "maxLength": 887,
+      "distinctLengths": 4,
+      "minJsonBytes": 15103,
+      "maxJsonBytes": 20443,
+      "over65536Bytes": 0,
+      "badShapeOrNonNumeric": 0,
+      "nonIntegerValues": 0,
+      "outOfClientBounds": 0,
+      "notStrictlyIncreasing": 0,
+      "firstTimeNotZero": 0,
+      "lastTimeNotEqualToTimeMs": 0,
+      "exactTrackLengthCheck": "未执行：challenges 无 track_len/sample_count 元数据，未读取样本内容判定 L"
+    }
+  },
+  "isolation": {
+    "localPostgresBinariesInstalled": "postgres/psql/pg_ctl/initdb not found; /tmp only has @embedded-postgres/darwin-x64 18.4.0-beta.17",
+    "embeddedPostgres17PackageAvailable": "@embedded-postgres/darwin-x64 17.10.0-beta.17 exists in npm registry (not installed in this read-only check; cloud is 17.11)",
+    "playwright": "1.66.0 installed globally; Chrome channel isolation pattern used by prior friend-target tests",
+    "cloudTouched": false,
+    "writesExecuted": 0
+  },
+  "platformDocs": {
+    "sourceDate": "2026-12-22",
+    "workBuddyDocs": [
+      "会员应用数/点数：体验版 10/15000、标准版 30/75000、高级版 50/150000、旗舰版与 VIP 99/450000；资源点按账号共享、周期刷新不累计；用量延迟约 1–3 小时；耗尽后所有开启云服务的应用暂停，数据保留 30 天；文件存储单文件 20MB",
+      "未给出数据库记录/RPC 请求体字节上限、本应用当前剩余资源点数值"
+    ],
+    "cloudBaseDocs": [
+      "数据库流量单次出包 16M、云函数同步请求/响应 6MB、存储对象上限等均有明确适用对象；PostgreSQL/PostgREST RPC 文档只说明 POST JSON Body，未给出 payload 上限，不能套用为应用上限"
+    ],
+    "backupAndCleanup": [
+      "仅 plpgsql 扩展；无 pg_cron、无已确认调度器/常驻 worker；90 天保留为设计值，未落地自动清理",
+      "MCP 工具面无 pg_dump/整库导出/官方备份恢复端点；管理页逐表 CSV 是逐表导出、非事务一致性整库备份（未实机核实）",
+      "应用层限流未落地；当前角色可建表/改表/创建 SECURITY DEFINER 函数与 RLS"
+    ]
+  }
+}

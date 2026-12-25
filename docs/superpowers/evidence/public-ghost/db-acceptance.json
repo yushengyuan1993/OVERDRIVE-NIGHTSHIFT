@@ -1,0 +1,430 @@
+{
+  "env": {
+    "pg": {
+      "v": "PostgreSQL 17.10 on x86_64-apple-darwin24.6.0, compiled by Apple clang version 17.0.0 (clang-1700.6.3.2), 64-bit",
+      "num": "170010"
+    },
+    "db": {
+      "db": "postgres",
+      "role": "postgres"
+    },
+    "pgDataDir": "/tmp/od-public-ghost-db-20261224",
+    "pgPort": 55617,
+    "migrationSha256": "fb70050ee6d8a1ae4f589d85d48057c8d46f59cae0d1011c70ec88661bc52b64",
+    "migrationBlocks": [
+      {
+        "block": 1,
+        "bytes": 739,
+        "sha256": "c73b1c5fdd500d3d54a8ca4087a2603e962035a7757f1270fc142ccf50783a86",
+        "ms": 6,
+        "kind": "DO"
+      },
+      {
+        "block": 2,
+        "bytes": 1173,
+        "sha256": "7ba1a1889dabe59c6d24ed0d7e57cee2cfc9491b340389b06a4d431f890c9148",
+        "ms": 1,
+        "kind": "DO"
+      },
+      {
+        "block": 3,
+        "bytes": 923,
+        "sha256": "484d23d55c1b2be18f9736daf6ffe80e7de020270b7453b352683c318717cf20",
+        "ms": 0,
+        "kind": "DO"
+      },
+      {
+        "block": 4,
+        "bytes": 1557,
+        "sha256": "4a2bff72fb47395d6d4fdf790dbed40e39d15395578d75d931d81c22b2bd32e6",
+        "ms": 1,
+        "kind": "DO"
+      },
+      {
+        "block": 5,
+        "bytes": 994,
+        "sha256": "274ef3e7a7c877622eac2008e75a5accfa2a3723cf0cbe0328f42a20166fbe0f",
+        "ms": 1,
+        "kind": "DO"
+      },
+      {
+        "block": 6,
+        "bytes": 1188,
+        "sha256": "34207c1b9283ead31094df1f9052c35db4a9b50e4aaf2db8edc3a3e9958bb8e6",
+        "ms": 1,
+        "kind": "DO"
+      },
+      {
+        "block": 7,
+        "bytes": 8413,
+        "sha256": "55a1b2efe27dc70948c8abc65f85f5c7b40768717c850f3221664e8719fba86d",
+        "ms": 2,
+        "kind": "DO"
+      }
+    ],
+    "table": {
+      "relrowsecurity": true,
+      "acl": "{postgres=arwdDxtm/postgres}",
+      "owner": "postgres",
+      "policies": 0,
+      "cons": "public_ghosts_ghost_ref_check:c,public_ghosts_time_ms_check:c,public_ghosts_version_check:c,public_ghosts_challenge_id_fkey:f,public_ghosts_owner_uid_fkey:f,public_ghosts_source_submission_id_fkey:f,public_ghosts_pkey:p,public_ghosts_source_submission_id_key:u",
+      "idx": "public_ghosts_pkey,public_ghosts_source_submission_id_key"
+    },
+    "functions": [
+      {
+        "proname": "get_public_ghost",
+        "args": "p_ref text",
+        "result": "json",
+        "prosecdef": true,
+        "provolatile": "s",
+        "proconfig": [
+          "search_path=pg_catalog, public"
+        ],
+        "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres}",
+        "owner": "postgres"
+      },
+      {
+        "proname": "list_my_public_ghosts",
+        "args": "p_session_token text, p_offset integer",
+        "result": "json",
+        "prosecdef": true,
+        "provolatile": "s",
+        "proconfig": [
+          "search_path=pg_catalog, public"
+        ],
+        "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres}",
+        "owner": "postgres"
+      },
+      {
+        "proname": "public_ghost_response",
+        "args": "sid uuid, uid uuid, st text, rnk integer",
+        "result": "json",
+        "prosecdef": true,
+        "provolatile": "s",
+        "proconfig": [
+          "search_path=pg_catalog, public"
+        ],
+        "acl": "{postgres=X/postgres}",
+        "owner": "postgres"
+      },
+      {
+        "proname": "revoke_public_ghost",
+        "args": "p_ref text, p_session_token text",
+        "result": "json",
+        "prosecdef": true,
+        "provolatile": "v",
+        "proconfig": [
+          "search_path=pg_catalog, public"
+        ],
+        "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres}",
+        "owner": "postgres"
+      },
+      {
+        "proname": "submit_result_with_ghost",
+        "args": "p_submission_id uuid, p_token text, p_challenge_id bigint, p_player_key text, p_time_ms integer, p_map_code text, p_samples jsonb, p_publish_ghost boolean, p_session_token text, p_consent_account_no integer",
+        "result": "json",
+        "prosecdef": true,
+        "provolatile": "v",
+        "proconfig": [
+          "search_path=pg_catalog, public"
+        ],
+        "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres}",
+        "owner": "postgres"
+      },
+      {
+        "proname": "valid_public_ghost_samples",
+        "args": "s jsonb, ms integer",
+        "result": "boolean",
+        "prosecdef": false,
+        "provolatile": "i",
+        "proconfig": [
+          "search_path=pg_catalog, public"
+        ],
+        "acl": "{postgres=X/postgres}",
+        "owner": "postgres"
+      }
+    ],
+    "accountNos": {
+      "A": 10000,
+      "B": 10001
+    },
+    "challengeId": 1,
+    "thirdRef": "0431e7c281a64dbc96b5d3351824ba12",
+    "passed": 45,
+    "total": 45,
+    "elapsedMs": 3920
+  },
+  "results": [
+    {
+      "item": "基线 001/003/002/006/007/008/009 在隔离库逐条执行",
+      "ok": true,
+      "detail": "[\"001_tables_and_rls.sql\",\"003_current_challenge.sql\",\"002_rpc_functions.sql\",\"006_game_account_cloud_save.sql\",\"007_account_admin.sql\",\"008_account_login_update.sql\",\"009_friend_targets.sql\"]",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "010 按平台单语句逐块执行（7 个 DO 块，逐条提交成功）",
+      "ok": true,
+      "detail": "[{\"block\":1,\"bytes\":739,\"sha256\":\"c73b1c5fdd500d3d54a8ca4087a2603e962035a7757f1270fc142ccf50783a86\",\"ms\":6,\"kind\":\"DO\"},{\"block\":2,\"bytes\":1173,\"sha256\":\"7ba1a1889dabe59c6d24ed0d7e57cee2cfc9491b340389b06a4d431f890c9148\",\"ms\":1,\"kind\":\"DO\"},{\"block\":3,\"bytes\":923,\"sha256\":\"484d23d55c1b2be18f9736daf6ffe80e7de020270b7453b352683c318717cf20\",\"ms\":0,\"kind\":\"DO\"},{\"block\":4,\"bytes\":1557,\"sha256\":\"4a2bff72fb47395d6d4fdf790dbed40e39d15395578d75d931d81c22b2bd32e6\",\"ms\":1,\"kind\":\"DO\"},{\"block\":5,\"bytes\":994,\"sha256\":\"274ef3e7a7c877622eac2008e75a5accfa2a3723cf0cbe0328f42a20166fbe0f\",\"ms\":1,\"kind\":\"DO\"},{\"block\":6,\"bytes\":1188,\"sha256\":\"34207c1b9283ead31094df1f9052c35db4a9b50e4aaf2db8edc3a3e9958bb8e6\",\"ms\":1,\"kind\":\"DO\"},{\"block\":7,\"bytes\":8413,\"sha256\":\"55a1b2efe27dc70948c8abc65f85f5c7b40768717c850f3221664e8719fba86d\",\"ms\":2,\"kind\":\"DO\"}]",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "表结构/约束：无轨迹副本，PK/唯一来源/FK/CHECK 完整",
+      "ok": true,
+      "detail": "{\"columns\":[\"ghost_ref\",\"source_submission_id\",\"owner_uid\",\"challenge_id\",\"version\",\"map_code\",\"climate\",\"time_ms\",\"expires_at\",\"revoked_at\",\"created_at\"],\"constraints\":\"public_ghosts_ghost_ref_check:c,public_ghosts_time_ms_check:c,public_ghosts_version_check:c,public_ghosts_challenge_id_fkey:f,public_ghosts_owner_uid_fkey:f,public_ghosts_source_submission_id_fkey:f,public_ghosts_pkey:p,public_ghosts_source_submission_id_key:u\",\"indexes\":\"public_ghosts_pkey,public_ghosts_source_submission_id_key\"}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "表权限：RLS 开启、0 策略、表 ACL 无 PUBLIC/anon/authenticated",
+      "ok": true,
+      "detail": "{\"rls\":true,\"policies\":0,\"acl\":\"{postgres=arwdDxtm/postgres}\",\"owner\":\"postgres\"}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "4 个客户端 RPC 均为 SECURITY DEFINER、固定 search_path、仅 anon/authenticated 可执行（无 PUBLIC）",
+      "ok": true,
+      "detail": "[{\"def\":true,\"cfg\":[\"search_path=pg_catalog, public\"],\"acl\":\"{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres}\"},{\"def\":true,\"cfg\":[\"search_path=pg_catalog, public\"],\"acl\":\"{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres}\"},{\"def\":true,\"cfg\":[\"search_path=pg_catalog, public\"],\"acl\":\"{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres}\"},{\"def\":true,\"cfg\":[\"search_path=pg_catalog, public\"],\"acl\":\"{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres}\"}]",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "2 个内部辅助函数不向 PUBLIC/anon/authenticated 暴露 EXECUTE",
+      "ok": true,
+      "detail": "[{\"acl\":\"{postgres=X/postgres}\"},{\"acl\":\"{postgres=X/postgres}\"}]",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "既有 submit_result 七参数签名/正文未变，旧接口保留",
+      "ok": true,
+      "detail": "{\"before\":{\"md5\":\"18c0be64df7b4cdf763dae3cdd84bbb7\",\"len\":6814},\"after\":{\"md5\":\"18c0be64df7b4cdf763dae3cdd84bbb7\",\"len\":6814}}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "真实账号 RPC：创建/登录/解析会话得到不同真实 uid",
+      "ok": true,
+      "detail": "{\"accountA\":10000,\"accountB\":10001,\"uidA\":\"800bfefa-b45f-419b-abcf-5fc0ccf9e4b1\",\"uidB\":\"bd66d831-3bd6-48ef-9d1d-700c16614653\"}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "未勾选同意（publish=false）拒绝且不写入成绩/影子",
+      "ok": true,
+      "detail": "{\"error\":\"CONSENT_REQUIRED\"}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "无效/不存在会话返回 AUTH_REQUIRED 且不写入",
+      "ok": true,
+      "detail": "{\"error\":\"AUTH_REQUIRED\"}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "账号切换/同意编号不一致返回 CONSENT_ACCOUNT_MISMATCH 且不写入",
+      "ok": true,
+      "detail": "{\"error\":\"CONSENT_ACCOUNT_MISMATCH\"}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "非法 player_key 被拒绝",
+      "ok": true,
+      "detail": "{\"error\":\"INVALID_PLAYER_KEY\"}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "无效参赛凭证被拒绝且无成绩/影子",
+      "ok": true,
+      "detail": "{\"error\":\"INVALID_TOKEN\"}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "首次新成绩+有效会话+明确同意：accepted/rank 且创建唯一公开影子",
+      "ok": true,
+      "detail": "{\"status\":\"accepted\",\"rank\":1,\"ghost\":{\"ref\":\"2deffb01684a4357b507ae79a51cc08e\",\"challenge_id\":1,\"version\":1,\"map_code\":\"R1-0000001\",\"climate\":\"clear\",\"time_ms\":200,\"expires_at\":\"2026-12-25T02:25:04.844975+08:00\"}}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "公开读取（anon）返回白名单字段与原样轨迹",
+      "ok": true,
+      "detail": "{\"valid\":true,\"ref\":\"2deffb01684a4357b507ae79a51cc08e\",\"challenge_id\":1,\"version\":1,\"map_code\":\"R1-0000001\",\"climate\":\"clear\",\"time_ms\":200,\"expires_at\":\"2026-12-25T02:25:04.844975+08:00\",\"samples\":[[0,0,0,0],[100,120,-35,250],[200,-80,20,-150]]}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "公开/提交响应与影子表不泄露账号 uid、会话、游客 key、access code、提交/凭证 ID、账号编号",
+      "ok": true,
+      "detail": "{\"leaked\":[]}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "影子行绑定首次提交、归属真实会话 uid、到期=c.end_at，原轨迹仅在 submissions 保存一份",
+      "ok": true,
+      "detail": "{\"row1\":{\"ghost_ref\":\"2deffb01684a4357b507ae79a51cc08e\",\"source_submission_id\":\"d7bb915b-ad68-4208-b074-136c0b720c91\",\"owner_uid\":\"800bfefa-b45f-419b-abcf-5fc0ccf9e4b1\",\"challenge_id\":\"1\",\"version\":1,\"map_code\":\"R1-0000001\",\"climate\":\"clear\",\"time_ms\":200,\"revoked_at\":null,\"has_samples\":0},\"best1\":{\"source_submission_id\":\"d7bb915b-ad68-4208-b074-136c0b720c91\",\"time_ms\":200}}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "响应丢失重试：返回同一状态/名次/影子引用，不采用重试轨迹也不重复建影子",
+      "ok": true,
+      "detail": "{\"status\":\"accepted\",\"rank\":1,\"ghost\":{\"ref\":\"2deffb01684a4357b507ae79a51cc08e\",\"challenge_id\":1,\"version\":1,\"map_code\":\"R1-0000001\",\"climate\":\"clear\",\"time_ms\":200,\"expires_at\":\"2026-12-25T02:25:04.844975+08:00\"}}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "其他账号重试同一提交不返回他人影子引用，且不新增影子",
+      "ok": true,
+      "detail": "{\"status\":\"accepted\",\"rank\":1,\"ghost\":null}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "旧接口对已公开提交仍保持原幂等返回与签名，不新增影子",
+      "ok": true,
+      "detail": "{\"status\":\"accepted\",\"rank\":1}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "旧客户端/历史成绩后调用新 RPC 不得补建公开影子",
+      "ok": true,
+      "detail": "{\"status\":\"accepted\",\"rank\":1,\"ghost\":null}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "严格轨迹校验：8 类服务端宽松可通过但回放不合规轨迹仍接受成绩且不公开影子",
+      "ok": true,
+      "detail": "{\"passed\":8,\"total\":8}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "既有规则 rejected 成绩不创建影子（rank=null）",
+      "ok": true,
+      "detail": "{\"status\":\"rejected\",\"rank\":null,\"ghost\":null}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "严格校验函数边界：整数边界/最大时长通过，负时间与 null 拒绝",
+      "ok": true,
+      "detail": "{\"maxok\":true,\"negtime\":false,\"nullrows\":false}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "跨账号撤销统一返回 GHOST_UNAVAILABLE，不改变影子",
+      "ok": true,
+      "detail": "{\"revoked\":false,\"reason\":\"GHOST_UNAVAILABLE\"}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "撤销需要有效会话（无效会话 AUTH_REQUIRED）",
+      "ok": true,
+      "detail": "{\"revoked\":false,\"reason\":\"AUTH_REQUIRED\"}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "本人撤销成功并设置 revoked_at（保留审计行不删除）",
+      "ok": true,
+      "detail": "{\"revA\":{\"revoked\":true,\"already_revoked\":false},\"revRow\":{\"revoked\":true}}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "重复撤销幂等（already_revoked=true）",
+      "ok": true,
+      "detail": "{\"revoked\":true,\"already_revoked\":true}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "撤销后公开读取立即失效（统一 GHOST_UNAVAILABLE）",
+      "ok": true,
+      "detail": "{\"valid\":false,\"reason\":\"GHOST_UNAVAILABLE\"}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "撤销后重试提交不重新公开（ghost=null，撤销终态）",
+      "ok": true,
+      "detail": "{\"status\":\"accepted\",\"rank\":1,\"ghost\":null}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "我的有效影子列表：仅返回本人未撤销/未过期项，字段白名单",
+      "ok": true,
+      "detail": "{\"valid\":true,\"items\":[{\"ref\":\"cfd85b91008e4372bc1fce7b129ebdce\",\"challenge_id\":1,\"version\":1,\"map_code\":\"R1-0000001\",\"climate\":\"clear\",\"time_ms\":200,\"expires_at\":\"2026-12-25T02:25:04.844975+08:00\"}],\"next_offset\":null}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "其他账号影子列表为空（看不到他人影子）",
+      "ok": true,
+      "detail": "{\"valid\":true,\"items\":[],\"next_offset\":null}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "列表接口无效会话 AUTH_REQUIRED、负偏移 INVALID_OFFSET",
+      "ok": true,
+      "detail": "{\"listBadSess\":{\"valid\":false,\"reason\":\"AUTH_REQUIRED\"},\"listNeg\":{\"valid\":false,\"reason\":\"INVALID_OFFSET\"}}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "撤销会话后（resolve_session=null）创建/撤销/列表均被拒绝且无新影子",
+      "ok": true,
+      "detail": "{\"revokeSess\":true,\"resolveAfter\":null,\"error\":\"AUTH_REQUIRED\",\"revAfterSess\":{\"revoked\":false,\"reason\":\"AUTH_REQUIRED\"},\"listAfterSess\":{\"valid\":false,\"reason\":\"AUTH_REQUIRED\"}}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "重新登录（新真实会话）后仍可查询并撤销本人影子",
+      "ok": true,
+      "detail": "{\"relogin\":\"OK\",\"listAgain\":{\"valid\":true,\"items\":[{\"ref\":\"cfd85b91008e4372bc1fce7b129ebdce\",\"challenge_id\":1,\"version\":1,\"map_code\":\"R1-0000001\",\"climate\":\"clear\",\"time_ms\":200,\"expires_at\":\"2026-12-25T02:25:04.844975+08:00\"}],\"next_offset\":null},\"revA2\":{\"revoked\":true,\"already_revoked\":false},\"listAgain2\":{\"valid\":true,\"items\":[],\"next_offset\":null}}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "过期会话 resolve_session=null 且撤销被拒",
+      "ok": true,
+      "detail": "{\"expResolve\":null,\"expRevoke\":{\"revoked\":false,\"reason\":\"AUTH_REQUIRED\"}}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "非法格式/不存在引用统一返回 {valid:false, reason:GHOST_UNAVAILABLE} 不泄露内部原因",
+      "ok": true,
+      "detail": "{\"count\":6}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "到期影子读取与列表均不可用",
+      "ok": true,
+      "detail": "{\"expGhost\":{\"valid\":false,\"reason\":\"GHOST_UNAVAILABLE\"},\"listRefs\":[]}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "赛题/地图/窗口不匹配时读取不可用，恢复匹配后重新有效",
+      "ok": true,
+      "detail": "{\"mapBad\":{\"valid\":false,\"reason\":\"GHOST_UNAVAILABLE\"},\"chalBad\":{\"valid\":false,\"reason\":\"GHOST_UNAVAILABLE\"},\"windowBad\":{\"valid\":false,\"reason\":\"GHOST_UNAVAILABLE\"},\"restored\":true}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "源提交被拒/时间不一致/尝试删除断链时不可用或被 FK 阻止",
+      "ok": true,
+      "detail": "{\"srcRej\":{\"valid\":false,\"reason\":\"GHOST_UNAVAILABLE\"},\"srcTime\":{\"valid\":false,\"reason\":\"GHOST_UNAVAILABLE\"},\"deleteSourceBlocked\":true}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "8 个独立连接并发同一新提交：全部成功、同一影子引用、仅 1 条成绩/影子",
+      "ok": true,
+      "detail": "{\"refs\":[\"bc0e9d6d1eea4743a361476d7b6354b8\"],\"counts\":{\"subs\":1,\"ghosts\":1}}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "旧/新接口并发竞争同一提交：均成功且最终影子数=新接口是否获胜（不事后补建）",
+      "ok": true,
+      "detail": "[{\"i\":0,\"sameToken\":true,\"newHadGhost\":false,\"ghosts\":0,\"ok\":true},{\"i\":1,\"sameToken\":true,\"newHadGhost\":false,\"ghosts\":0,\"ok\":true},{\"i\":2,\"sameToken\":true,\"newHadGhost\":false,\"ghosts\":0,\"ok\":true},{\"i\":3,\"sameToken\":true,\"newHadGhost\":false,\"ghosts\":0,\"ok\":true},{\"i\":4,\"sameToken\":false,\"newHadGhost\":true,\"ghosts\":1,\"ok\":true},{\"i\":5,\"sameToken\":false,\"newHadGhost\":true,\"ghosts\":1,\"ok\":true},{\"i\":6,\"sameToken\":false,\"newHadGhost\":true,\"ghosts\":1,\"ok\":true},{\"i\":7,\"sameToken\":false,\"newHadGhost\":true,\"ghosts\":1,\"ok\":true}]",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "anon/authenticated 直读直写影子表与内部函数均 42501，四个 RPC 可执行",
+      "ok": true,
+      "detail": "{\"tableDenied\":[true,true,true,true,true,true,true,true,true,true,true,true],\"eff\":{\"a1\":false,\"a2\":false,\"a3\":true,\"a4\":true,\"a5\":false,\"a6\":false}}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "回滚逐条执行：仅删除 010 新表/6 函数，旧表与既有数据逐字节不变，旧 RPC 保留",
+      "ok": true,
+      "detail": "{\"rollbackStatements\":7,\"gone\":{\"tbl\":true,\"f1\":true,\"f2\":true,\"f3\":true,\"f4\":true,\"f5\":true,\"f6\":true,\"oldsubmit\":true},\"tables\":[{\"t\":\"challenges\",\"n\":2,\"same\":true},{\"t\":\"submissions\",\"n\":22,\"same\":true},{\"t\":\"daily_best\",\"n\":2,\"same\":true},{\"t\":\"entries\",\"n\":28,\"same\":true},{\"t\":\"game_account\",\"n\":2,\"same\":true},{\"t\":\"game_session\",\"n\":4,\"same\":true},{\"t\":\"friend_targets\",\"n\":0,\"same\":true}],\"preRollbackSubs\":22,\"post\":22}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "回滚后可重新按块应用 010（结构恢复、新表为空）",
+      "ok": true,
+      "detail": "{\"tbl\":true,\"rows\":0}",
+      "evidence": "isolated PostgreSQL 17.10"
+    }
+  ],
+  "timestamp": "2026-12-24T15:25:06.921Z"
+}
