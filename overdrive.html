@@ -658,6 +658,11 @@ dialog:not(.award){max-width:calc(100cqw - 2 * max(6px,var(--left),var(--right))
 #dailyGhostList>div{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid #b2d4ff2c}
 #dailyGhostList>div>span{flex:1;min-width:100px}
 #dailyGhostList button{min-width:58px;min-height:44px}
+#weekendCupPanel{display:grid;gap:8px;padding:10px;border:1px solid #62edff35;border-radius:9px;background:#0b1526;color:#dcecff;font-size:13px;line-height:1.45}
+#weekendCupPanel[hidden]{display:none}
+#weekendCupPanel p{margin:0}
+#weekendCupStages,#weekendCupBoard{display:grid;gap:4px}
+#weekendCupBoard>div{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:5px}
 /* 账号与云存档面板 */
 #account button,#acConfirm button{margin:0;min-height:44px}
 #accountClose{flex:0 0 44px;width:44px;min-width:44px}
@@ -1030,6 +1035,12 @@ dialog:not(.award){max-width:calc(100cqw - 2 * max(6px,var(--left),var(--right))
       <p id="dailyGhostState" role="status"></p>
       <button class="primary" id="dailyStart" hidden>开始挑战<svg viewBox="0 0 24 24"><path d="m5 5 7 7-7 7m7-14 7 7-7 7"/></svg></button>
       <button class="secondary" id="dailyShare" hidden>分享挑战<svg viewBox="0 0 24 24"><path d="M12 3v12m0-12-4 4m4-4 4 4M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>
+      <button class="secondary" id="weekendCupButton" hidden aria-controls="weekendCupPanel" aria-expanded="false">周末三站杯</button>
+      <section id="weekendCupPanel" hidden aria-label="周末三站杯">
+        <strong id="weekendCupTitle"></strong><p id="weekendCupStatus" role="status"></p>
+        <div id="weekendCupStages"></div><div id="weekendCupMine"></div><div id="weekendCupBoard"></div>
+        <p>积分基于本设备游客成绩，换设备不自动合并；仅供娱乐比较。</p>
+      </section>
       <div id="dailyShareState" role="status"></div>
       <p id="dailyTargetState" role="status"></p>
       <button class="secondary" id="dailyTargetShare" hidden>分享榜单目标</button>
@@ -6696,6 +6707,7 @@ async function openDaily(opts){
   today=null;myBestMs=null;incomingShare=sharedChallengeFromUrl();activeFriendTarget=null;preparedFriendTarget=null;activePublicGhost=null;
   const requestedTarget=rawTargetParam()!==null,targetRef=friendTargetFromUrl(),requestedGhost=rawPublicGhostParam()!==null,ghostRef=publicGhostFromUrl();
   $('dailyGhostConsent').checked=false;$('dailyGhostConsentWrap').hidden=!publicGhostConsent(true);$('dailyGhostManage').hidden=!publicGhostConsent(true);$('dailyGhostList').replaceChildren();$('dailyGhostMore').hidden=true;$('dailyGhostState').textContent='';
+  $('weekendCupButton').hidden=!ready;$('weekendCupButton').setAttribute('aria-expanded','false');$('weekendCupPanel').hidden=true;
   $('dailyTargetShare').hidden=true;$('dailyTargetState').textContent='';
   // 链接带 share 参数但格式非法：不把它当成有效分享，也不拿当天赛题冒充原赛题。
   const badParam=auto&&rawShareParam()!==null&&!incomingShare;
@@ -6754,6 +6766,42 @@ async function openDaily(opts){
     console.warn(e);
   }
 }
+let weekendCupRequest=0;
+$('weekendCupButton').onclick=async()=>{
+  const panel=$('weekendCupPanel'),request=++weekendCupRequest,session=visit;
+  panel.hidden=!panel.hidden;$('weekendCupButton').setAttribute('aria-expanded',String(!panel.hidden));
+  if(panel.hidden)return;
+  $('weekendCupTitle').textContent='周末三站杯';$('weekendCupStatus').textContent='正在读取赛事…';
+  $('weekendCupStages').replaceChildren();$('weekendCupBoard').replaceChildren();$('weekendCupMine').textContent='';
+  try{
+    const {data,error}=await cloud.database.rpc('get_weekend_cup',{p_player_key:playerKey()});
+    if(session!==visit||request!==weekendCupRequest||!$('daily').open||panel.hidden)return;
+    if(error||!data||!/^\d{4}-\d{2}-\d{2}$/.test(data.week_start)||!Array.isArray(data.stages)||data.stages.length!==3||!Array.isArray(data.leaderboard)||data.leaderboard.length>10)throw error||new Error('INVALID_WEEKEND_CUP');
+    const cupStates={in_progress:'赛事进行中 · 积分暂定',grace:'等待最后一站补交 · 积分暂定',finished:'赛事已结束 · 结果按当前榜单汇总',incomplete:'赛事配置不完整 · 积分仅供参考'};
+    const stageStates={missing:'赛题未发布',invalid:'赛题配置异常',scheduled:'尚未开始',ongoing:'进行中',grace:'等待补交',complete:'已结束'};
+    if(!Object.prototype.hasOwnProperty.call(cupStates,data.status))throw new Error('INVALID_WEEKEND_CUP');
+    if(data.mine&&!Array.isArray(data.mine.results))throw new Error('INVALID_WEEKEND_CUP');
+    $('weekendCupTitle').textContent='周末三站杯 · '+data.week_start+' 起';$('weekendCupStatus').textContent=cupStates[data.status];
+    for(const stage of data.stages){
+      if(!stage||!Number.isSafeInteger(stage.stage)||stage.stage<1||stage.stage>3||!/^\d{4}-\d{2}-\d{2}$/.test(stage.date)||!Object.prototype.hasOwnProperty.call(stageStates,stage.status))throw new Error('INVALID_WEEKEND_CUP');
+      const own=data.mine?.results.find(r=>r&&r.stage===stage.stage);
+      if(own&&(!Number.isSafeInteger(own.points)||own.points<0||!Number.isSafeInteger(own.time_ms)||own.time_ms<=0))throw new Error('INVALID_WEEKEND_CUP');
+      const line=document.createElement('div');line.textContent='第 '+stage.stage+' 站 · '+stage.date+' · '+stageStates[stage.status]+(own?' · 本机 '+fmt(own.time_ms)+' / '+own.points+' 分':' · 本机暂无成绩');$('weekendCupStages').append(line);
+    }
+    for(const item of data.leaderboard){
+      if(!item||!Number.isSafeInteger(item.rank)||item.rank<1||!Number.isSafeInteger(item.points)||item.points<0||typeof item.tag!=='string'||!/^[0-9A-F]{8}$/.test(item.tag))throw new Error('INVALID_WEEKEND_CUP');
+      const row=document.createElement('div'),rank=document.createElement('span'),name=document.createElement('span'),points=document.createElement('span');
+      rank.textContent='#'+item.rank;name.textContent='车手 '+item.tag+(item.is_me?'（你）':'');points.textContent=item.points+' 分';row.append(rank,name,points);$('weekendCupBoard').append(row);
+    }
+    if(!data.leaderboard.length)$('weekendCupBoard').textContent='本届暂时没有成绩。';
+    const mine=data.mine;
+    $('weekendCupMine').textContent=mine&&Number.isSafeInteger(mine.rank)&&Number.isSafeInteger(mine.points)&&Number.isSafeInteger(mine.completed)?
+      '本机 #'+mine.rank+' · '+mine.points+' 分 · 已完成 '+mine.completed+'/3 站':'本机本届尚无成绩。';
+  }catch(e){
+    if(session!==visit||request!==weekendCupRequest||!$('daily').open||panel.hidden)return;
+    $('weekendCupStatus').textContent='赛事暂不可用，请稍后重试。';$('weekendCupStages').replaceChildren();$('weekendCupBoard').replaceChildren();$('weekendCupMine').textContent='';
+  }
+};
 let ghostListRequest=0,ghostShareRequest=0,ghostNextOffset=null;
 async function loadMyPublicGhosts(offset=0){
   const consent=publicGhostConsent(true),token=consent&&publicGhostSession(consent),session=visit,request=++ghostListRequest;

@@ -1,0 +1,502 @@
+{
+  "env": {
+    "pg": {
+      "v": "PostgreSQL 17.10 on x86_64-apple-darwin24.6.0, compiled by Apple clang version 17.0.0 (clang-1700.6.3.2), 64-bit",
+      "num": "170010"
+    },
+    "db": {
+      "db": "postgres",
+      "role": "postgres"
+    },
+    "pgDataDir": "/tmp/od-weekend-cup-db-20261225",
+    "pgPort": 55629,
+    "fixtures": {
+      "challenges": 18,
+      "dailyBest": 55
+    },
+    "baselineTables": {
+      "admin_allowlist": {
+        "n": 0,
+        "hash": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "admin_audit": {
+        "n": 0,
+        "hash": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "auth_attempt": {
+        "n": 0,
+        "hash": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "challenges": {
+        "n": 18,
+        "hash": "628998e44b58c51d5f42f455539de4c5"
+      },
+      "cloud_save": {
+        "n": 0,
+        "hash": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "cloud_save_history": {
+        "n": 0,
+        "hash": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "daily_best": {
+        "n": 55,
+        "hash": "aba883924cc91b9bcecb522e66097ad8"
+      },
+      "entries": {
+        "n": 0,
+        "hash": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "friend_targets": {
+        "n": 0,
+        "hash": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "game_account": {
+        "n": 1,
+        "hash": "72c66a016bca26da488124260af315de"
+      },
+      "game_session": {
+        "n": 1,
+        "hash": "3d15970da55677d9dedb9b78c50f28dd"
+      },
+      "public_ghosts": {
+        "n": 0,
+        "hash": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "submissions": {
+        "n": 0,
+        "hash": "d41d8cd98f00b204e9800998ecf8427e"
+      }
+    },
+    "baselineFunctionCount": 32,
+    "migrationSha256": "50fcf7e3e358d198dbd1a555d90430d1c017f10ee859dae7880fe962eef0c25f",
+    "migrationStatements": 2,
+    "migrationBlocks": [
+      {
+        "block": 1,
+        "bytes": 3397,
+        "sha256": "a86e18aaeb177ab403de512eda53c808a8f33cc37c531ace1b5db6bb3a033df2",
+        "ms": 2,
+        "kind": "DO",
+        "after": [
+          "weekend_cup_snapshot"
+        ]
+      },
+      {
+        "block": 2,
+        "bytes": 507,
+        "sha256": "8a6650cd8f61b3137674152e92b45fa13c33380763de6cdd42716837a2602072",
+        "ms": 1,
+        "kind": "DO",
+        "after": [
+          "get_weekend_cup",
+          "weekend_cup_snapshot"
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "proname": "get_weekend_cup",
+        "args": "p_player_key text",
+        "result": "jsonb",
+        "prosecdef": true,
+        "provolatile": "s",
+        "cfg": "{\"search_path=pg_catalog, public\"}",
+        "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres}",
+        "owner": "postgres",
+        "body_norm_md5": "d5cc2131ec8be604548391c5429f113b"
+      },
+      {
+        "proname": "weekend_cup_snapshot",
+        "args": "p_at timestamp with time zone, p_player_key text",
+        "result": "jsonb",
+        "prosecdef": false,
+        "provolatile": "s",
+        "cfg": "{\"search_path=pg_catalog, public\"}",
+        "acl": "{postgres=X/postgres}",
+        "owner": "postgres",
+        "body_norm_md5": "d6c69939b6d07781747f4f4ee9022828"
+      }
+    ],
+    "privileges": {
+      "anon_snap": false,
+      "auth_snap": false,
+      "other_snap": false,
+      "anon_cup": true,
+      "auth_cup": true,
+      "other_cup": false
+    },
+    "afterQueriesTables": {
+      "admin_allowlist": {
+        "n": 0,
+        "hash": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "admin_audit": {
+        "n": 0,
+        "hash": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "auth_attempt": {
+        "n": 0,
+        "hash": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "challenges": {
+        "n": 18,
+        "hash": "628998e44b58c51d5f42f455539de4c5"
+      },
+      "cloud_save": {
+        "n": 0,
+        "hash": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "cloud_save_history": {
+        "n": 0,
+        "hash": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "daily_best": {
+        "n": 55,
+        "hash": "aba883924cc91b9bcecb522e66097ad8"
+      },
+      "entries": {
+        "n": 0,
+        "hash": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "friend_targets": {
+        "n": 0,
+        "hash": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "game_account": {
+        "n": 1,
+        "hash": "72c66a016bca26da488124260af315de"
+      },
+      "game_session": {
+        "n": 1,
+        "hash": "3d15970da55677d9dedb9b78c50f28dd"
+      },
+      "public_ghosts": {
+        "n": 0,
+        "hash": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "submissions": {
+        "n": 0,
+        "hash": "d41d8cd98f00b204e9800998ecf8427e"
+      }
+    },
+    "rollbackSha256": "c452d4fe89eb25af856c17a18a6541193d898f5665fc9db88c86ace1575b7c82",
+    "rollbackStatements": [
+      {
+        "stmt": 1,
+        "bytes": 52,
+        "sha256": "1816728c8e7837b9d502950a46c0ecfd49a80a11665424a5af2aae82e48bb6df",
+        "ms": 1,
+        "remaining": [
+          "weekend_cup_snapshot"
+        ]
+      },
+      {
+        "stmt": 2,
+        "bytes": 69,
+        "sha256": "afc8316bfa38e1fee83d2ab6cf8b03f202253dac9ad03f8305e16e65d85af240",
+        "ms": 2,
+        "remaining": []
+      }
+    ],
+    "elapsedMs": 2673,
+    "passed": 49,
+    "total": 49
+  },
+  "results": [
+    {
+      "item": "第 1 块执行后：仅创建内部 snapshot，公开 RPC 尚未创建",
+      "ok": true,
+      "detail": "[\"weekend_cup_snapshot\"]",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "第 2 块执行后：公开 RPC 创建成功，两个函数齐全",
+      "ok": true,
+      "detail": "[\"get_weekend_cup\",\"weekend_cup_snapshot\"]",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "011 按平台单语句逐块执行（2 个原子 DO 块，逐条提交成功）",
+      "ok": true,
+      "detail": "[{\"block\":1,\"bytes\":3397,\"sha256\":\"a86e18aaeb177ab403de512eda53c808a8f33cc37c531ace1b5db6bb3a033df2\",\"ms\":2,\"kind\":\"DO\",\"after\":[\"weekend_cup_snapshot\"]},{\"block\":2,\"bytes\":507,\"sha256\":\"8a6650cd8f61b3137674152e92b45fa13c33380763de6cdd42716837a2602072\",\"ms\":1,\"kind\":\"DO\",\"after\":[\"get_weekend_cup\",\"weekend_cup_snapshot\"]}]",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "两函数均 owner=postgres、固定 search_path=pg_catalog,public、STABLE；正文规范化 MD5 与脚本原文一致",
+      "ok": true,
+      "detail": "{\"snapMd5\":\"d6c69939b6d07781747f4f4ee9022828\",\"actualSnap\":\"d6c69939b6d07781747f4f4ee9022828\",\"cupMd5\":\"d5cc2131ec8be604548391c5429f113b\",\"actualCup\":\"d5cc2131ec8be604548391c5429f113b\",\"cfg\":\"{\\\"search_path=pg_catalog, public\\\"}\"}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "内部 snapshot 非 SECURITY DEFINER；公开 RPC 为 SECURITY DEFINER",
+      "ok": true,
+      "detail": "{\"snapSecdef\":false,\"cupSecdef\":true}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "签名仅公开 RPC 接收游客 key（默认 NULL），内部函数才接收 timestamptz p_at",
+      "ok": true,
+      "detail": "{\"publicArgs\":\"p_player_key text\",\"internalArgs\":\"p_at timestamp with time zone, p_player_key text\",\"publicFull\":\"p_player_key text DEFAULT NULL::text\"}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "内部 snapshot 对 anon/authenticated/其他客户端角色均不可执行；公开 RPC 仅 anon/authenticated 可执行",
+      "ok": true,
+      "detail": "{\"anon_snap\":false,\"auth_snap\":false,\"other_snap\":false,\"anon_cup\":true,\"auth_cup\":true,\"other_cup\":false}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "内部函数 ACL 无 PUBLIC/anon/authenticated；公开函数 ACL 无 PUBLIC 默认执行且含 anon/authenticated",
+      "ok": true,
+      "detail": "{\"snapAcl\":\"{postgres=X/postgres}\",\"cupAcl\":\"{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres}\"}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "周四 23:59:59+08 仍展示上一届（2026-12-18 起），已结束且有本人成绩",
+      "ok": true,
+      "detail": "{\"week_start\":\"2026-12-18\",\"status\":\"finished\",\"mine\":{\"rank\":1,\"points\":20,\"results\":[{\"rank\":1,\"stage\":1,\"points\":10,\"time_ms\":30000},{\"rank\":1,\"stage\":2,\"points\":10,\"time_ms\":35000}],\"completed\":2,\"total_time_ms\":65000}}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "周五 00:00:00+08 切换到新一届（2026-12-25 起），第 1 站进行中、2/3 站尚未开始、榜单暂定",
+      "ok": true,
+      "detail": "{\"week_start\":\"2026-12-25\",\"status\":\"in_progress\",\"stages\":[\"ongoing\",\"scheduled\",\"scheduled\"],\"n\":7}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "第 1 站同毫秒并列第 1（1,1,3），第 2 站进行中；跨站积分相加正确（30 秒 10 分、31 秒 6 分等）",
+      "ok": true,
+      "detail": "{\"stages\":[\"grace\",\"ongoing\",\"scheduled\"],\"mine\":{\"rank\":2,\"points\":15,\"results\":[{\"rank\":1,\"stage\":1,\"points\":10,\"time_ms\":30000},{\"rank\":4,\"stage\":2,\"points\":5,\"time_ms\":38000}],\"completed\":2,\"total_time_ms\":68000}}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "第 1 站并列与积分：ALPHA/BETA 并列 10 分、GAMMA 第 3 得 6 分、第 4-6 得 5/4/3 分、第 7 得 1 分",
+      "ok": true,
+      "detail": "[{\"tag\":\"15BB0159\",\"points\":10,\"rank\":1,\"results\":[{\"rank\":1,\"stage\":1,\"points\":10,\"time_ms\":30000}]},{\"tag\":\"38C57879\",\"points\":10,\"rank\":1,\"results\":[{\"rank\":1,\"stage\":1,\"points\":10,\"time_ms\":30000}]},{\"tag\":\"C0AD4AB9\",\"points\":6,\"rank\":3,\"results\":[{\"rank\":3,\"stage\":1,\"points\":6,\"time_ms\":31000}]},{\"tag\":\"CA2CC8CA\",\"points\":5,\"rank\":4,\"results\":[{\"rank\":4,\"stage\":1,\"points\":5,\"time_ms\":40000}]},{\"tag\":\"E59CD631\",\"points\":4,\"rank\":5,\"results\":[{\"rank\":5,\"stage\":1,\"points\":4,\"time_ms\":41000}]},{\"tag\":\"26F524A0\",\"points\":3,\"rank\":6,\"results\":[{\"rank\":6,\"stage\":1,\"points\":3,\"time_ms\":42000}]},{\"tag\":\"BF1E86A5\",\"points\":1,\"rank\":7,\"results\":[{\"rank\":7,\"stage\":1,\"points\":1,\"time_ms\":43000}]}]",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "周日 23:59:59+08 第 3 站进行中、整体进行中",
+      "ok": true,
+      "detail": "{\"status\":\"in_progress\",\"stages\":[\"complete\",\"complete\",\"ongoing\"]}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "周一 00:00:00+08 第 3 站进入补交宽限、整体标记等待补交（积分暂定）",
+      "ok": true,
+      "detail": "{\"status\":\"grace\",\"stages\":[\"complete\",\"complete\",\"grace\"]}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "周一 00:10:00+08（恰好 600 秒）仍在宽限/等待补交，与既有 submit_result 边界一致",
+      "ok": true,
+      "detail": "{\"status\":\"grace\",\"stages\":[\"complete\",\"complete\",\"grace\"]}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "周一 00:10:00.000001+08 超过 600 秒：第 3 站结束、赛事已结束",
+      "ok": true,
+      "detail": "{\"status\":\"finished\",\"stages\":[\"complete\",\"complete\",\"complete\"]}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "三站积分与总时间：BETA 28 分第 1、GAMMA 24 分第 2、ALPHA 20 分第 3（竞赛排名 1..7）",
+      "ok": true,
+      "detail": "{\"rows\":[{\"rank\":1,\"tag\":\"38C57879\",\"points\":28,\"completed\":3,\"total\":116000},{\"rank\":2,\"tag\":\"C0AD4AB9\",\"points\":24,\"completed\":3,\"total\":117000},{\"rank\":3,\"tag\":\"15BB0159\",\"points\":20,\"completed\":3,\"total\":121000},{\"rank\":4,\"tag\":\"CA2CC8CA\",\"points\":17,\"completed\":3,\"total\":129000},{\"rank\":5,\"tag\":\"E59CD631\",\"points\":12,\"completed\":3,\"total\":134000},{\"rank\":6,\"tag\":\"26F524A0\",\"points\":9,\"completed\":3,\"total\":137000},{\"rank\":7,\"tag\":\"BF1E86A5\",\"points\":3,\"completed\":3,\"total\":140000}],\"mine\":{\"rank\":3,\"points\":20,\"results\":[{\"rank\":1,\"stage\":1,\"points\":10,\"time_ms\":30000},{\"rank\":4,\"stage\":2,\"points\":5,\"time_ms\":38000},{\"rank\":4,\"stage\":3,\"points\":5,\"time_ms\":53000}],\"completed\":3,\"total_time_ms\":121000}}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "UTC 2026-12-31 15:59:59（北京 12-31 23:59:59）仍属 2026-12-25 届",
+      "ok": true,
+      "detail": "{\"week_start\":\"2026-12-25\",\"status\":\"finished\"}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "UTC 2026-12-31 16:00（北京 2027-01-01 00:00）切换到 2027-01-01 届，第 1 站进行中",
+      "ok": true,
+      "detail": "{\"week_start\":\"2027-01-01\",\"stages\":[\"ongoing\",\"scheduled\",\"scheduled\"]}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "跨年周一 00:10:00+08 宽限、00:10:00.000001+08 结束；跨年后周归属仍为 2027-01-01 届",
+      "ok": true,
+      "detail": "{\"grace\":\"grace\",\"done\":\"finished\"}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "总分相同、完成站数多者靠前（COMP2 6 分/2 站/120000ms 排在 COMP1 6 分/1 站/30000ms 前）",
+      "ok": true,
+      "detail": "{\"comp2\":{\"rank\":7,\"points\":6,\"results\":[{\"rank\":6,\"stage\":1,\"points\":3,\"time_ms\":60000},{\"rank\":6,\"stage\":2,\"points\":3,\"time_ms\":60000}],\"completed\":2,\"total_time_ms\":120000},\"comp1\":{\"rank\":8,\"points\":6,\"results\":[{\"rank\":3,\"stage\":1,\"points\":6,\"time_ms\":30000}],\"completed\":1,\"total_time_ms\":30000}}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "总分与完成站数相同，总时间短者靠前（FAST1 80000ms 排 SLOW1 90000ms 前，均 1 分/1 站）",
+      "ok": true,
+      "detail": "{\"fast\":{\"rank\":14,\"points\":1,\"results\":[{\"rank\":7,\"stage\":1,\"points\":1,\"time_ms\":80000}],\"completed\":1,\"total_time_ms\":80000},\"slow\":{\"rank\":15,\"points\":1,\"results\":[{\"rank\":8,\"stage\":1,\"points\":1,\"time_ms\":90000}],\"completed\":1,\"total_time_ms\":90000}}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "三项均相同并列名次：A1/B1 并列第 1（下一名第 3）、EQ1/EQ2 并列第 3、B3 与 COMP1 并列第 8、A4/B4 并列第 10",
+      "ok": true,
+      "detail": "{\"A1\":1,\"A2\":5,\"COMP1\":8,\"A4\":10,\"A5\":12,\"COMP2\":7,\"FAST1\":14,\"SLOW1\":15,\"B1\":1,\"B2\":5,\"B3\":8,\"B4\":10,\"B5\":12,\"EQ1\":3,\"EQ2\":3}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "三站结果按站序排列且缺席站不生成结果（COMP2 两站、A1 一站、EQ1 一站）",
+      "ok": true,
+      "detail": "{\"comp2\":[{\"rank\":6,\"stage\":1,\"points\":3,\"time_ms\":60000},{\"rank\":6,\"stage\":2,\"points\":3,\"time_ms\":60000}],\"a1\":[{\"rank\":1,\"stage\":1,\"points\":10,\"time_ms\":10000}],\"eq1\":[{\"rank\":1,\"stage\":3,\"points\":10,\"time_ms\":30000}]}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "同一总分并列时前十仅返回 10 行且按 (名次, tag, key) 稳定排序；并列第 10 的另一行不额外突破 10 行上限",
+      "ok": true,
+      "detail": "[{\"rank\":1,\"tag\":\"01C9CC23\",\"points\":10,\"completed\":1,\"total\":10000},{\"rank\":1,\"tag\":\"6BB00CED\",\"points\":10,\"completed\":1,\"total\":10000},{\"rank\":3,\"tag\":\"6D5DCBEB\",\"points\":10,\"completed\":1,\"total\":30000},{\"rank\":3,\"tag\":\"96ED30CA\",\"points\":10,\"completed\":1,\"total\":30000},{\"rank\":5,\"tag\":\"BB0427A0\",\"points\":8,\"completed\":1,\"total\":20000},{\"rank\":5,\"tag\":\"D1A6B5DC\",\"points\":8,\"completed\":1,\"total\":20000},{\"rank\":7,\"tag\":\"D907A6D9\",\"points\":6,\"completed\":2,\"total\":120000},{\"rank\":8,\"tag\":\"1B432124\",\"points\":6,\"completed\":1,\"total\":30000},{\"rank\":8,\"tag\":\"92FB827D\",\"points\":6,\"completed\":1,\"total\":30000},{\"rank\":10,\"tag\":\"01191FB7\",\"points\":5,\"completed\":1,\"total\":40000}]",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "仅返回前 10 行；第 11 名本人仍可见名次 11、1 分、1 站与逐站明细",
+      "ok": true,
+      "detail": "{\"n\":10,\"mine\":{\"rank\":11,\"points\":1,\"results\":[{\"rank\":11,\"stage\":1,\"points\":1,\"time_ms\":110000}],\"completed\":1,\"total_time_ms\":110000}}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "第 12 名本人名次 12、1 分且不在前十行内",
+      "ok": true,
+      "detail": "{\"rank\":12,\"points\":1,\"results\":[{\"rank\":12,\"stage\":1,\"points\":1,\"time_ms\":120000}],\"completed\":1,\"total_time_ms\":120000}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "未参加玩家不虚构成绩：mine=null 且不出现在榜单",
+      "ok": true,
+      "detail": "{\"mine\":null}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "第 1 站第 1-6 名积分与第 7 名起 1 分：TOP 榜 points 10,8,6,5,4,3,1...",
+      "ok": true,
+      "detail": "[10,8,6,5,4,3,1,1,1,1]",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "窗口异常站标 invalid 且成绩被排除、仅 v2 站视为 missing、整体 incomplete",
+      "ok": true,
+      "detail": "{\"status\":\"incomplete\",\"stages\":[{\"date\":\"2027-01-22\",\"stage\":1,\"status\":\"complete\",\"climate\":\"clear\",\"map_code\":\"R1-0000001\",\"challenge_id\":13},{\"date\":\"2027-01-23\",\"stage\":2,\"status\":\"invalid\",\"climate\":\"clear\",\"map_code\":\"R1-0000001\",\"challenge_id\":14},{\"date\":\"2027-01-24\",\"stage\":3,\"status\":\"missing\",\"climate\":null,\"map_code\":null,\"challenge_id\":null}],\"board\":[\"FE35A1DC\"]}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "仅 v2 赛题上的成绩不参与积分也不虚构本人成绩",
+      "ok": true,
+      "detail": "{\"mine\":null,\"board\":1}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "整届无赛题：incomplete、三站均 missing、空榜、mine=null",
+      "ok": true,
+      "detail": "{\"status\":\"incomplete\",\"week_start\":\"2027-01-29\",\"stages\":[{\"date\":\"2027-01-29\",\"stage\":1,\"status\":\"missing\",\"climate\":null,\"map_code\":null,\"challenge_id\":null},{\"date\":\"2027-01-30\",\"stage\":2,\"status\":\"missing\",\"climate\":null,\"map_code\":null,\"challenge_id\":null},{\"date\":\"2027-01-31\",\"stage\":3,\"status\":\"missing\",\"climate\":null,\"map_code\":null,\"challenge_id\":null}]}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "三站配置有效但无任何成绩：finished、三站 complete、空榜、mine=null",
+      "ok": true,
+      "detail": "{\"status\":\"finished\",\"stages\":[\"complete\",\"complete\",\"complete\"]}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "空榜但第 3 站尚在进行：in_progress、空榜",
+      "ok": true,
+      "detail": "{\"status\":\"in_progress\",\"stages\":[\"complete\",\"complete\",\"ongoing\"]}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "公开 RPC 以服务端 now() 调用内部函数，与同一时刻快照结果一致",
+      "ok": true,
+      "detail": "{\"eq\":true}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "anon 与 authenticated 均可调用公开 RPC 且结果一致；当前窗口为 2026-12-25 届（服务端真实时钟）",
+      "ok": true,
+      "detail": "{\"week_start\":\"2026-12-25\",\"status\":\"in_progress\",\"stages\":[\"ongoing\",\"scheduled\",\"scheduled\"],\"mine\":{\"rank\":1,\"points\":10,\"results\":[{\"rank\":1,\"stage\":1,\"points\":10,\"time_ms\":30000}],\"completed\":1,\"total_time_ms\":30000}}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "不传 key / NULL / 非法 key（过短、过长、空白、注入、非 ASCII）均安全返回且 mine=null",
+      "ok": true,
+      "detail": "{\"noArgMine\":null,\"badCount\":6,\"sample\":[null,null,null,null,null,null],\"diffs\":[]}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "合法长度边界 key（16 / 64 字符，字母数字_-）正常查询且不报错",
+      "ok": true,
+      "detail": "{\"len16\":true,\"len64\":true}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "客户端角色直接调用内部时间函数全部被拒绝（42501），无法伪造赛事时间",
+      "ok": true,
+      "detail": "{\"anon\":\"42501\",\"auth\":\"42501\",\"other\":\"42501\"}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "公开 RPC 仅一个 text 参数，传入时间参数/命名时间参数均不存在（42883），不能指定赛事时间",
+      "ok": true,
+      "detail": "{\"extraArg\":\"42883\",\"namedTime\":\"42883\"}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "把时间字符串塞入 p_player_key 不会改变赛事窗口，仅作为未知 key",
+      "ok": true,
+      "detail": "{\"week_start\":\"2026-12-25\",\"mine\":null}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "所有查询后旧表数据逐字节不变（行数 + 内容哈希）",
+      "ok": true,
+      "detail": "{\"before\":{\"admin_allowlist\":{\"n\":0,\"hash\":\"d41d8cd98f00b204e9800998ecf8427e\"},\"admin_audit\":{\"n\":0,\"hash\":\"d41d8cd98f00b204e9800998ecf8427e\"},\"auth_attempt\":{\"n\":0,\"hash\":\"d41d8cd98f00b204e9800998ecf8427e\"},\"challenges\":{\"n\":18,\"hash\":\"628998e44b58c51d5f42f455539de4c5\"},\"cloud_save\":{\"n\":0,\"hash\":\"d41d8cd98f00b204e9800998ecf8427e\"},\"cloud_save_history\":{\"n\":0,\"hash\":\"d41d8cd98f00b204e9800998ecf8427e\"},\"daily_best\":{\"n\":55,\"hash\":\"aba883924cc91b9bcecb522e66097ad8\"},\"entries\":{\"n\":0,\"hash\":\"d41d8cd98f00b204e9800998ecf8427e\"},\"friend_targets\":{\"n\":0,\"hash\":\"d41d8cd98f00b204e9800998ecf8427e\"},\"game_account\":{\"n\":1,\"hash\":\"72c66a016bca26da488124260af315de\"},\"game_session\":{\"n\":1,\"hash\":\"3d15970da55677d9dedb9b78c50f28dd\"},\"public_ghosts\":{\"n\":0,\"hash\":\"d41d8cd98f00b204e9800998ecf8427e\"},\"submissions\":{\"n\":0,\"hash\":\"d41d8cd98f00b204e9800998ecf8427e\"}},\"after\":{\"admin_allowlist\":{\"n\":0,\"hash\":\"d41d8cd98f00b204e9800998ecf8427e\"},\"admin_audit\":{\"n\":0,\"hash\":\"d41d8cd98f00b204e9800998ecf8427e\"},\"auth_attempt\":{\"n\":0,\"hash\":\"d41d8cd98f00b204e9800998ecf8427e\"},\"challenges\":{\"n\":18,\"hash\":\"628998e44b58c51d5f42f455539de4c5\"},\"cloud_save\":{\"n\":0,\"hash\":\"d41d8cd98f00b204e9800998ecf8427e\"},\"cloud_save_history\":{\"n\":0,\"hash\":\"d41d8cd98f00b204e9800998ecf8427e\"},\"daily_best\":{\"n\":55,\"hash\":\"aba883924cc91b9bcecb522e66097ad8\"},\"entries\":{\"n\":0,\"hash\":\"d41d8cd98f00b204e9800998ecf8427e\"},\"friend_targets\":{\"n\":0,\"hash\":\"d41d8cd98f00b204e9800998ecf8427e\"},\"game_account\":{\"n\":1,\"hash\":\"72c66a016bca26da488124260af315de\"},\"game_session\":{\"n\":1,\"hash\":\"3d15970da55677d9dedb9b78c50f28dd\"},\"public_ghosts\":{\"n\":0,\"hash\":\"d41d8cd98f00b204e9800998ecf8427e\"},\"submissions\":{\"n\":0,\"hash\":\"d41d8cd98f00b204e9800998ecf8427e\"}}}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "旧表 ACL/RLS、策略、schema ACL、旧函数定义与 ACL、序列、触发器均未变（仅新增 2 个函数）",
+      "ok": true,
+      "detail": "{\"baselineFns\":32,\"afterFns\":34,\"triggers\":0}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "回滚第 1 条 DROP 后仅移除公开 RPC，内部 snapshot 仍在",
+      "ok": true,
+      "detail": "[\"weekend_cup_snapshot\"]",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "回滚第 2 条 DROP 后两函数均已移除",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "011 回滚按平台单语句逐条执行（2 条 DROP FUNCTION）",
+      "ok": true,
+      "detail": "[{\"stmt\":1,\"bytes\":52,\"sha256\":\"1816728c8e7837b9d502950a46c0ecfd49a80a11665424a5af2aae82e48bb6df\",\"ms\":1,\"remaining\":[\"weekend_cup_snapshot\"]},{\"stmt\":2,\"bytes\":69,\"sha256\":\"afc8316bfa38e1fee83d2ab6cf8b03f202253dac9ad03f8305e16e65d85af240\",\"ms\":2,\"remaining\":[]}]",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "回滚后旧表数据、ACL/RLS、策略、旧函数完整恢复且与 011 前逐字节一致",
+      "ok": true,
+      "detail": "{\"tablesEqual\":true,\"fns\":32}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "回滚后公开 RPC 调用失败（42883）",
+      "ok": true,
+      "detail": "{\"code\":\"42883\"}",
+      "evidence": "isolated PostgreSQL 17.10"
+    },
+    {
+      "item": "回滚后可重新逐块应用 011：函数恢复、查询可用且旧表数据/权限仍不变",
+      "ok": true,
+      "detail": "{\"week_start\":\"2026-12-25\",\"mine\":{\"rank\":1,\"points\":10,\"results\":[{\"rank\":1,\"stage\":1,\"points\":10,\"time_ms\":30000}],\"completed\":1,\"total_time_ms\":30000}}",
+      "evidence": "isolated PostgreSQL 17.10"
+    }
+  ]
+}
