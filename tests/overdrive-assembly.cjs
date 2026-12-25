@@ -16,7 +16,7 @@ const TOOL = path.join(ROOT, 'tools/assemble-overdrive.cjs');
 const SRC_DIR = path.join(ROOT, 'src/overdrive');
 const TEMPLATE = path.join(SRC_DIR, 'template.html');
 const ROOT_HTML = path.join(ROOT, 'overdrive.html');
-const EXPECTED_BASELINE_SHA256 = '6246824e6a715a161106c74059b548f98f3a6e339d121185961c505208664d31';
+const EXPECTED_BASELINE_SHA256 = '96ddd03db0210625be05e98be4788ea60b25e7fbd70d979c03f4a9a5276efd44';
 const NESTED = { token: '{{OVERDRIVE:maps.js}}', file: 'maps.js', host: 'game.js' };
 // 完整拆分总计划的固定、有序嵌套片段清单；顺序即原 game.js 闭包内的执行顺序。
 const FRAGMENTS = [

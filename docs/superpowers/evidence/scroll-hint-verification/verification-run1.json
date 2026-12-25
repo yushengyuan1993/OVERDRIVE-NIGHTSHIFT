@@ -1,0 +1,743 @@
+{
+  "env": {
+    "browser": "Playwright + 桌面 Chrome（channel=chrome, headless）；视口模拟，非实体手机实测",
+    "viewports": [
+      "竖屏375x667（触控模拟）",
+      "短屏320x568（触控模拟）",
+      "短屏360x560（触控模拟）",
+      "横屏667x375（触控模拟）",
+      "横屏776x402（触控模拟）",
+      "PC1280x800（桌面键盘/滚轮）"
+    ],
+    "sdk": "受控内存 SDK + 合成会话 10007，无真实云端/账号/线上写入",
+    "scroll": "触控视口使用 CDP 真实 touchStart/touchMove/touchEnd 滑动；PC 使用鼠标滚轮",
+    "rootSha256": "7b3b5f298baacc27d42dd95b946563bf00760c0ef419f0bb3e9dce1fa7d0a370"
+  },
+  "elapsedMs": 33236,
+  "passed": 83,
+  "total": 120,
+  "failed": 37,
+  "screenshots": [],
+  "results": [
+    {
+      "tag": "p375/未登录",
+      "name": "首页入口可见、无横向溢出",
+      "ok": false,
+      "detail": "{\"hidden\":[\"help\",\"sound\"],\"overflowX\":false,\"label\":\"账号\"}"
+    },
+    {
+      "tag": "p375/未登录",
+      "name": "驾驶指南：溢出提示与细滚动条样式一致",
+      "ok": true,
+      "detail": "{\"clientH\":415,\"scrollH\":415,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":133.984375,\"bottom\":549,\"left\":34.125,\"right\":340.875},\"lastBottom\":520.609375,\"hits\":{\"understood\":{\"hit\":true,\"w\":148.828125,\"h\":44,\"inViewport\":true},\"guideMix\":{\"hit\":true,\"w\":149.921875,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "p375/未登录",
+      "name": "驾驶指南：可滚动到最后，末段文字与底部按钮不被遮挡",
+      "ok": true,
+      "detail": "{\"scroll\":{\"top\":0,\"max\":0},\"end\":{\"clientH\":415,\"scrollH\":415,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":133.984375,\"bottom\":549,\"left\":34.125,\"right\":340.875},\"lastBottom\":520.609375,\"hits\":{\"understood\":{\"hit\":true,\"w\":148.828125,\"h\":44,\"inViewport\":true},\"guideMix\":{\"hit\":true,\"w\":149.921875,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}}"
+    },
+    {
+      "tag": "p375/未登录",
+      "name": "驾驶指南：准备好了按钮关闭弹窗",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "p375/未登录",
+      "name": "键盘 Escape 关闭驾驶指南",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "p375/未登录",
+      "name": "生涯章节列表：溢出提示与细滚动条样式一致",
+      "ok": false,
+      "detail": "{\"clientH\":374,\"scrollH\":494,\"scrollTop\":0,\"overflow\":120,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":233,\"bottom\":606.515625,\"left\":27.25,\"right\":347.75},\"lastBottom\":711,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "p375/未登录",
+      "name": "生涯章节列表：可滚动到最后，末项、提示文字与关闭按钮不被遮挡",
+      "ok": true,
+      "detail": "{\"scroll\":{\"top\":120,\"max\":120},\"end\":{\"clientH\":374,\"scrollH\":494,\"scrollTop\":120,\"overflow\":120,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":233,\"bottom\":606.515625,\"left\":27.25,\"right\":347.75},\"lastBottom\":591,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false},\"hintVisible\":true}"
+    },
+    {
+      "tag": "p375/未登录",
+      "name": "生涯档案（未溢出）：无滚动提示、两列网格正常",
+      "ok": false,
+      "detail": "{\"clientH\":253,\"scrollH\":253,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":1,\"hintText\":\"none\",\"rect\":{\"top\":286.5,\"bottom\":539.5,\"left\":27.25,\"right\":347.75},\"lastBottom\":539.5,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "p375/未登录",
+      "name": "键盘 Escape 关闭生涯",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "p375/未登录",
+      "name": "全组无页面脚本异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "tag": "p375/登录",
+      "name": "首页入口可见、无横向溢出",
+      "ok": false,
+      "detail": "{\"hidden\":[\"help\",\"sound\"],\"overflowX\":false,\"label\":\"已登录\"}"
+    },
+    {
+      "tag": "p375/登录",
+      "name": "驾驶指南：溢出提示与细滚动条样式一致",
+      "ok": true,
+      "detail": "{\"clientH\":415,\"scrollH\":415,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":133.984375,\"bottom\":549,\"left\":34.125,\"right\":340.875},\"lastBottom\":520.609375,\"hits\":{\"understood\":{\"hit\":true,\"w\":148.828125,\"h\":44,\"inViewport\":true},\"guideMix\":{\"hit\":true,\"w\":149.921875,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "p375/登录",
+      "name": "驾驶指南：可滚动到最后，末段文字与底部按钮不被遮挡",
+      "ok": true,
+      "detail": "{\"scroll\":{\"top\":0,\"max\":0},\"end\":{\"clientH\":415,\"scrollH\":415,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":133.984375,\"bottom\":549,\"left\":34.125,\"right\":340.875},\"lastBottom\":520.609375,\"hits\":{\"understood\":{\"hit\":true,\"w\":148.828125,\"h\":44,\"inViewport\":true},\"guideMix\":{\"hit\":true,\"w\":149.921875,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}}"
+    },
+    {
+      "tag": "p375/登录",
+      "name": "驾驶指南：准备好了按钮关闭弹窗",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "p375/登录",
+      "name": "键盘 Escape 关闭驾驶指南",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "p375/登录",
+      "name": "生涯章节列表：溢出提示与细滚动条样式一致",
+      "ok": true,
+      "detail": "{\"clientH\":374,\"scrollH\":494,\"scrollTop\":0,\"overflow\":120,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":1,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":233,\"bottom\":606.515625,\"left\":27.25,\"right\":347.75},\"lastBottom\":711,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "p375/登录",
+      "name": "生涯章节列表：可滚动到最后，末项、提示文字与关闭按钮不被遮挡",
+      "ok": true,
+      "detail": "{\"scroll\":{\"top\":120,\"max\":120},\"end\":{\"clientH\":374,\"scrollH\":494,\"scrollTop\":120,\"overflow\":120,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":233,\"bottom\":606.515625,\"left\":27.25,\"right\":347.75},\"lastBottom\":591,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false},\"hintVisible\":true}"
+    },
+    {
+      "tag": "p375/登录",
+      "name": "生涯档案（未溢出）：无滚动提示、两列网格正常",
+      "ok": false,
+      "detail": "{\"clientH\":253,\"scrollH\":253,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":1,\"hintText\":\"none\",\"rect\":{\"top\":286.5,\"bottom\":539.5,\"left\":27.25,\"right\":347.75},\"lastBottom\":539.5,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "p375/登录",
+      "name": "键盘 Escape 关闭生涯",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "p375/登录",
+      "name": "全组无页面脚本异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "tag": "s320/未登录",
+      "name": "首页入口可见、无横向溢出",
+      "ok": false,
+      "detail": "{\"hidden\":[\"help\",\"sound\"],\"overflowX\":false,\"label\":\"账号\"}"
+    },
+    {
+      "tag": "s320/未登录",
+      "name": "驾驶指南：溢出提示与细滚动条样式一致",
+      "ok": true,
+      "detail": "{\"clientH\":386,\"scrollH\":436,\"scrollTop\":0,\"overflow\":50,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":1,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":98.875,\"bottom\":485.109375,\"left\":32.203125,\"right\":287.796875},\"lastBottom\":506.21875,\"hits\":{\"understood\":{\"hit\":true,\"w\":123.25,\"h\":44,\"inViewport\":true},\"guideMix\":{\"hit\":true,\"w\":124.34375,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "s320/未登录",
+      "name": "驾驶指南：可滚动到最后，末段文字与底部按钮不被遮挡",
+      "ok": true,
+      "detail": "{\"scroll\":{\"top\":50,\"max\":50},\"end\":{\"clientH\":386,\"scrollH\":436,\"scrollTop\":50,\"overflow\":50,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":98.875,\"bottom\":485.109375,\"left\":32.203125,\"right\":287.796875},\"lastBottom\":456.21875,\"hits\":{\"understood\":{\"hit\":true,\"w\":123.25,\"h\":44,\"inViewport\":true},\"guideMix\":{\"hit\":true,\"w\":124.34375,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}}"
+    },
+    {
+      "tag": "s320/未登录",
+      "name": "驾驶指南：准备好了按钮关闭弹窗",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "s320/未登录",
+      "name": "键盘 Escape 关闭驾驶指南",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "s320/未登录",
+      "name": "生涯章节列表：溢出提示与细滚动条样式一致",
+      "ok": true,
+      "detail": "{\"clientH\":318,\"scrollH\":548,\"scrollTop\":0,\"overflow\":230,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":1,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":233,\"bottom\":551.078125,\"left\":25.59375,\"right\":294.390625},\"lastBottom\":765,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "s320/未登录",
+      "name": "生涯章节列表：可滚动到最后，末项、提示文字与关闭按钮不被遮挡",
+      "ok": false,
+      "detail": "{\"scroll\":{\"top\":230,\"max\":230},\"end\":{\"clientH\":318,\"scrollH\":548,\"scrollTop\":230,\"overflow\":230,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":233,\"bottom\":551.078125,\"left\":25.59375,\"right\":294.390625},\"lastBottom\":535,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false},\"hintVisible\":false}"
+    },
+    {
+      "tag": "s320/未登录",
+      "name": "生涯档案（未溢出）：无滚动提示、两列网格正常",
+      "ok": false,
+      "detail": "{\"clientH\":253,\"scrollH\":253,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":1,\"hintText\":\"none\",\"rect\":{\"top\":237,\"bottom\":490,\"left\":25.59375,\"right\":294.390625},\"lastBottom\":490,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "s320/未登录",
+      "name": "键盘 Escape 关闭生涯",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "s320/未登录",
+      "name": "全组无页面脚本异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "tag": "s320/登录",
+      "name": "首页入口可见、无横向溢出",
+      "ok": false,
+      "detail": "{\"hidden\":[\"help\",\"sound\"],\"overflowX\":false,\"label\":\"已登录\"}"
+    },
+    {
+      "tag": "s320/登录",
+      "name": "驾驶指南：溢出提示与细滚动条样式一致",
+      "ok": true,
+      "detail": "{\"clientH\":386,\"scrollH\":436,\"scrollTop\":0,\"overflow\":50,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":1,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":98.875,\"bottom\":485.109375,\"left\":32.203125,\"right\":287.796875},\"lastBottom\":506.21875,\"hits\":{\"understood\":{\"hit\":true,\"w\":123.25,\"h\":44,\"inViewport\":true},\"guideMix\":{\"hit\":true,\"w\":124.34375,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "s320/登录",
+      "name": "驾驶指南：可滚动到最后，末段文字与底部按钮不被遮挡",
+      "ok": true,
+      "detail": "{\"scroll\":{\"top\":50,\"max\":50},\"end\":{\"clientH\":386,\"scrollH\":436,\"scrollTop\":50,\"overflow\":50,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":98.875,\"bottom\":485.109375,\"left\":32.203125,\"right\":287.796875},\"lastBottom\":456.21875,\"hits\":{\"understood\":{\"hit\":true,\"w\":123.25,\"h\":44,\"inViewport\":true},\"guideMix\":{\"hit\":true,\"w\":124.34375,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}}"
+    },
+    {
+      "tag": "s320/登录",
+      "name": "驾驶指南：准备好了按钮关闭弹窗",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "s320/登录",
+      "name": "键盘 Escape 关闭驾驶指南",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "s320/登录",
+      "name": "生涯章节列表：溢出提示与细滚动条样式一致",
+      "ok": true,
+      "detail": "{\"clientH\":318,\"scrollH\":548,\"scrollTop\":0,\"overflow\":230,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":1,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":233,\"bottom\":551.078125,\"left\":25.59375,\"right\":294.390625},\"lastBottom\":765,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "s320/登录",
+      "name": "生涯章节列表：可滚动到最后，末项、提示文字与关闭按钮不被遮挡",
+      "ok": false,
+      "detail": "{\"scroll\":{\"top\":230,\"max\":230},\"end\":{\"clientH\":318,\"scrollH\":548,\"scrollTop\":230,\"overflow\":230,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":233,\"bottom\":551.078125,\"left\":25.59375,\"right\":294.390625},\"lastBottom\":535,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false},\"hintVisible\":false}"
+    },
+    {
+      "tag": "s320/登录",
+      "name": "生涯档案（未溢出）：无滚动提示、两列网格正常",
+      "ok": false,
+      "detail": "{\"clientH\":253,\"scrollH\":253,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":1,\"hintText\":\"none\",\"rect\":{\"top\":237,\"bottom\":490,\"left\":25.59375,\"right\":294.390625},\"lastBottom\":490,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "s320/登录",
+      "name": "键盘 Escape 关闭生涯",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "s320/登录",
+      "name": "全组无页面脚本异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "tag": "s360/未登录",
+      "name": "首页入口可见、无横向溢出",
+      "ok": false,
+      "detail": "{\"hidden\":[\"help\",\"sound\"],\"overflowX\":false,\"label\":\"账号\"}"
+    },
+    {
+      "tag": "s360/未登录",
+      "name": "驾驶指南：溢出提示与细滚动条样式一致",
+      "ok": true,
+      "detail": "{\"clientH\":379,\"scrollH\":415,\"scrollTop\":0,\"overflow\":36,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":1,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":98.59375,\"bottom\":477.390625,\"left\":33.59375,\"right\":326.390625},\"lastBottom\":485.21875,\"hits\":{\"understood\":{\"hit\":true,\"w\":141.859375,\"h\":44,\"inViewport\":true},\"guideMix\":{\"hit\":true,\"w\":142.9375,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "s360/未登录",
+      "name": "驾驶指南：可滚动到最后，末段文字与底部按钮不被遮挡",
+      "ok": true,
+      "detail": "{\"scroll\":{\"top\":36,\"max\":36},\"end\":{\"clientH\":379,\"scrollH\":415,\"scrollTop\":36,\"overflow\":36,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":98.59375,\"bottom\":477.390625,\"left\":33.59375,\"right\":326.390625},\"lastBottom\":449.21875,\"hits\":{\"understood\":{\"hit\":true,\"w\":141.859375,\"h\":44,\"inViewport\":true},\"guideMix\":{\"hit\":true,\"w\":142.9375,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}}"
+    },
+    {
+      "tag": "s360/未登录",
+      "name": "驾驶指南：准备好了按钮关闭弹窗",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "s360/未登录",
+      "name": "键盘 Escape 关闭驾驶指南",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "s360/未登录",
+      "name": "生涯章节列表：溢出提示与细滚动条样式一致",
+      "ok": false,
+      "detail": "{\"clientH\":314,\"scrollH\":530,\"scrollTop\":0,\"overflow\":216,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":233,\"bottom\":546.59375,\"left\":26.796875,\"right\":333.1875},\"lastBottom\":747,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "s360/未登录",
+      "name": "生涯章节列表：可滚动到最后，末项、提示文字与关闭按钮不被遮挡",
+      "ok": false,
+      "detail": "{\"scroll\":{\"top\":216,\"max\":216},\"end\":{\"clientH\":314,\"scrollH\":530,\"scrollTop\":216,\"overflow\":216,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":233,\"bottom\":546.59375,\"left\":26.796875,\"right\":333.1875},\"lastBottom\":531,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false},\"hintVisible\":false}"
+    },
+    {
+      "tag": "s360/未登录",
+      "name": "生涯档案（未溢出）：无滚动提示、两列网格正常",
+      "ok": false,
+      "detail": "{\"clientH\":253,\"scrollH\":253,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":1,\"hintText\":\"none\",\"rect\":{\"top\":233,\"bottom\":486,\"left\":26.796875,\"right\":333.1875},\"lastBottom\":486,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "s360/未登录",
+      "name": "键盘 Escape 关闭生涯",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "s360/未登录",
+      "name": "全组无页面脚本异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "tag": "s360/登录",
+      "name": "首页入口可见、无横向溢出",
+      "ok": false,
+      "detail": "{\"hidden\":[\"help\",\"sound\"],\"overflowX\":false,\"label\":\"已登录\"}"
+    },
+    {
+      "tag": "s360/登录",
+      "name": "驾驶指南：溢出提示与细滚动条样式一致",
+      "ok": true,
+      "detail": "{\"clientH\":379,\"scrollH\":415,\"scrollTop\":0,\"overflow\":36,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":1,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":98.59375,\"bottom\":477.390625,\"left\":33.59375,\"right\":326.390625},\"lastBottom\":485.21875,\"hits\":{\"understood\":{\"hit\":true,\"w\":141.859375,\"h\":44,\"inViewport\":true},\"guideMix\":{\"hit\":true,\"w\":142.9375,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "s360/登录",
+      "name": "驾驶指南：可滚动到最后，末段文字与底部按钮不被遮挡",
+      "ok": true,
+      "detail": "{\"scroll\":{\"top\":36,\"max\":36},\"end\":{\"clientH\":379,\"scrollH\":415,\"scrollTop\":36,\"overflow\":36,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":98.59375,\"bottom\":477.390625,\"left\":33.59375,\"right\":326.390625},\"lastBottom\":449.21875,\"hits\":{\"understood\":{\"hit\":true,\"w\":141.859375,\"h\":44,\"inViewport\":true},\"guideMix\":{\"hit\":true,\"w\":142.9375,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}}"
+    },
+    {
+      "tag": "s360/登录",
+      "name": "驾驶指南：准备好了按钮关闭弹窗",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "s360/登录",
+      "name": "键盘 Escape 关闭驾驶指南",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "s360/登录",
+      "name": "生涯章节列表：溢出提示与细滚动条样式一致",
+      "ok": true,
+      "detail": "{\"clientH\":314,\"scrollH\":530,\"scrollTop\":0,\"overflow\":216,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":1,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":233,\"bottom\":546.59375,\"left\":26.796875,\"right\":333.1875},\"lastBottom\":747,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "s360/登录",
+      "name": "生涯章节列表：可滚动到最后，末项、提示文字与关闭按钮不被遮挡",
+      "ok": false,
+      "detail": "{\"scroll\":{\"top\":216,\"max\":216},\"end\":{\"clientH\":314,\"scrollH\":530,\"scrollTop\":216,\"overflow\":216,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":233,\"bottom\":546.59375,\"left\":26.796875,\"right\":333.1875},\"lastBottom\":531,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false},\"hintVisible\":false}"
+    },
+    {
+      "tag": "s360/登录",
+      "name": "生涯档案（未溢出）：无滚动提示、两列网格正常",
+      "ok": false,
+      "detail": "{\"clientH\":253,\"scrollH\":253,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":1,\"hintText\":\"none\",\"rect\":{\"top\":233,\"bottom\":486,\"left\":26.796875,\"right\":333.1875},\"lastBottom\":486,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "s360/登录",
+      "name": "键盘 Escape 关闭生涯",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "s360/登录",
+      "name": "全组无页面脚本异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "tag": "l667/未登录",
+      "name": "首页入口可见、无横向溢出",
+      "ok": false,
+      "detail": "{\"hidden\":[\"help\",\"sound\"],\"overflowX\":false,\"label\":\"账号\"}"
+    },
+    {
+      "tag": "l667/未登录",
+      "name": "驾驶指南：溢出提示与细滚动条样式一致",
+      "ok": true,
+      "detail": "{\"clientH\":195,\"scrollH\":195,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":87.734375,\"bottom\":282.25,\"left\":40.34375,\"right\":626.640625},\"lastBottom\":256.859375,\"hits\":{\"understood\":{\"hit\":true,\"w\":288.625,\"h\":44,\"inViewport\":true},\"guideMix\":{\"hit\":true,\"w\":289.671875,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "l667/未登录",
+      "name": "驾驶指南：可滚动到最后，末段文字与底部按钮不被遮挡",
+      "ok": true,
+      "detail": "{\"scroll\":{\"top\":0,\"max\":0},\"end\":{\"clientH\":195,\"scrollH\":195,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":87.734375,\"bottom\":282.25,\"left\":40.34375,\"right\":626.640625},\"lastBottom\":256.859375,\"hits\":{\"understood\":{\"hit\":true,\"w\":288.625,\"h\":44,\"inViewport\":true},\"guideMix\":{\"hit\":true,\"w\":289.671875,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}}"
+    },
+    {
+      "tag": "l667/未登录",
+      "name": "驾驶指南：准备好了按钮关闭弹窗",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "l667/未登录",
+      "name": "键盘 Escape 关闭驾驶指南",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "l667/未登录",
+      "name": "生涯章节列表：溢出提示与细滚动条样式一致",
+      "ok": true,
+      "detail": "{\"clientH\":328,\"scrollH\":443,\"scrollTop\":0,\"overflow\":115,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":1,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":23.5,\"bottom\":351.5,\"left\":264.953125,\"right\":639},\"lastBottom\":450.5,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "l667/未登录",
+      "name": "生涯章节列表：可滚动到最后，末项、提示文字与关闭按钮不被遮挡",
+      "ok": true,
+      "detail": "{\"scroll\":{\"top\":115,\"max\":115},\"end\":{\"clientH\":328,\"scrollH\":443,\"scrollTop\":115,\"overflow\":115,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":23.5,\"bottom\":351.5,\"left\":264.953125,\"right\":639},\"lastBottom\":335.5,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false},\"hintVisible\":true}"
+    },
+    {
+      "tag": "l667/未登录",
+      "name": "生涯档案（未溢出）：无滚动提示、两列网格正常",
+      "ok": false,
+      "detail": "{\"clientH\":212,\"scrollH\":212,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":1,\"hintText\":\"none\",\"rect\":{\"top\":81.5,\"bottom\":293.5,\"left\":264.953125,\"right\":639},\"lastBottom\":293.5,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "l667/未登录",
+      "name": "键盘 Escape 关闭生涯",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "l667/未登录",
+      "name": "全组无页面脚本异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "tag": "l667/登录",
+      "name": "首页入口可见、无横向溢出",
+      "ok": false,
+      "detail": "{\"hidden\":[\"help\",\"sound\"],\"overflowX\":false,\"label\":\"已登录\"}"
+    },
+    {
+      "tag": "l667/登录",
+      "name": "驾驶指南：溢出提示与细滚动条样式一致",
+      "ok": true,
+      "detail": "{\"clientH\":195,\"scrollH\":195,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":87.734375,\"bottom\":282.25,\"left\":40.34375,\"right\":626.640625},\"lastBottom\":256.859375,\"hits\":{\"understood\":{\"hit\":true,\"w\":288.625,\"h\":44,\"inViewport\":true},\"guideMix\":{\"hit\":true,\"w\":289.671875,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "l667/登录",
+      "name": "驾驶指南：可滚动到最后，末段文字与底部按钮不被遮挡",
+      "ok": true,
+      "detail": "{\"scroll\":{\"top\":0,\"max\":0},\"end\":{\"clientH\":195,\"scrollH\":195,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":87.734375,\"bottom\":282.25,\"left\":40.34375,\"right\":626.640625},\"lastBottom\":256.859375,\"hits\":{\"understood\":{\"hit\":true,\"w\":288.625,\"h\":44,\"inViewport\":true},\"guideMix\":{\"hit\":true,\"w\":289.671875,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}}"
+    },
+    {
+      "tag": "l667/登录",
+      "name": "驾驶指南：准备好了按钮关闭弹窗",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "l667/登录",
+      "name": "键盘 Escape 关闭驾驶指南",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "l667/登录",
+      "name": "生涯章节列表：溢出提示与细滚动条样式一致",
+      "ok": false,
+      "detail": "{\"clientH\":328,\"scrollH\":443,\"scrollTop\":0,\"overflow\":115,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":23.5,\"bottom\":351.5,\"left\":264.953125,\"right\":639},\"lastBottom\":450.5,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "l667/登录",
+      "name": "生涯章节列表：可滚动到最后，末项、提示文字与关闭按钮不被遮挡",
+      "ok": true,
+      "detail": "{\"scroll\":{\"top\":115,\"max\":115},\"end\":{\"clientH\":328,\"scrollH\":443,\"scrollTop\":115,\"overflow\":115,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":23.5,\"bottom\":351.5,\"left\":264.953125,\"right\":639},\"lastBottom\":335.5,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false},\"hintVisible\":true}"
+    },
+    {
+      "tag": "l667/登录",
+      "name": "生涯档案（未溢出）：无滚动提示、两列网格正常",
+      "ok": false,
+      "detail": "{\"clientH\":212,\"scrollH\":212,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":1,\"hintText\":\"none\",\"rect\":{\"top\":81.5,\"bottom\":293.5,\"left\":264.953125,\"right\":639},\"lastBottom\":293.5,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "l667/登录",
+      "name": "键盘 Escape 关闭生涯",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "l667/登录",
+      "name": "全组无页面脚本异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "tag": "l776/未登录",
+      "name": "首页入口可见、无横向溢出",
+      "ok": false,
+      "detail": "{\"hidden\":[\"help\",\"sound\"],\"overflowX\":false,\"label\":\"账号\"}"
+    },
+    {
+      "tag": "l776/未登录",
+      "name": "驾驶指南：溢出提示与细滚动条样式一致",
+      "ok": true,
+      "detail": "{\"clientH\":195,\"scrollH\":195,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":101.234375,\"bottom\":295.75,\"left\":68,\"right\":708},\"lastBottom\":252.171875,\"hits\":{\"understood\":{\"hit\":true,\"w\":315.484375,\"h\":44,\"inViewport\":true},\"guideMix\":{\"hit\":true,\"w\":316.515625,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "l776/未登录",
+      "name": "驾驶指南：可滚动到最后，末段文字与底部按钮不被遮挡",
+      "ok": true,
+      "detail": "{\"scroll\":{\"top\":0,\"max\":0},\"end\":{\"clientH\":195,\"scrollH\":195,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":101.234375,\"bottom\":295.75,\"left\":68,\"right\":708},\"lastBottom\":252.171875,\"hits\":{\"understood\":{\"hit\":true,\"w\":315.484375,\"h\":44,\"inViewport\":true},\"guideMix\":{\"hit\":true,\"w\":316.515625,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}}"
+    },
+    {
+      "tag": "l776/未登录",
+      "name": "驾驶指南：准备好了按钮关闭弹窗",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "l776/未登录",
+      "name": "键盘 Escape 关闭驾驶指南",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "l776/未登录",
+      "name": "生涯章节列表：溢出提示与细滚动条样式一致",
+      "ok": false,
+      "detail": "{\"clientH\":355,\"scrollH\":418,\"scrollTop\":0,\"overflow\":63,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":23.5,\"bottom\":378.5,\"left\":304.1875,\"right\":748},\"lastBottom\":425,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "l776/未登录",
+      "name": "生涯章节列表：可滚动到最后，末项、提示文字与关闭按钮不被遮挡",
+      "ok": false,
+      "detail": "{\"scroll\":{\"top\":62,\"max\":63},\"end\":{\"clientH\":355,\"scrollH\":418,\"scrollTop\":62,\"overflow\":63,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":1,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":23.5,\"bottom\":378.5,\"left\":304.1875,\"right\":748},\"lastBottom\":363,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false},\"hintVisible\":true}"
+    },
+    {
+      "tag": "l776/未登录",
+      "name": "生涯档案（未溢出）：无滚动提示、两列网格正常",
+      "ok": false,
+      "detail": "{\"clientH\":212,\"scrollH\":212,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":1,\"hintText\":\"none\",\"rect\":{\"top\":95,\"bottom\":307,\"left\":304.1875,\"right\":748},\"lastBottom\":307,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "l776/未登录",
+      "name": "键盘 Escape 关闭生涯",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "l776/未登录",
+      "name": "全组无页面脚本异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "tag": "l776/登录",
+      "name": "首页入口可见、无横向溢出",
+      "ok": false,
+      "detail": "{\"hidden\":[\"help\",\"sound\"],\"overflowX\":false,\"label\":\"已登录\"}"
+    },
+    {
+      "tag": "l776/登录",
+      "name": "驾驶指南：溢出提示与细滚动条样式一致",
+      "ok": true,
+      "detail": "{\"clientH\":195,\"scrollH\":195,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":101.234375,\"bottom\":295.75,\"left\":68,\"right\":708},\"lastBottom\":252.171875,\"hits\":{\"understood\":{\"hit\":true,\"w\":315.484375,\"h\":44,\"inViewport\":true},\"guideMix\":{\"hit\":true,\"w\":316.515625,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "l776/登录",
+      "name": "驾驶指南：可滚动到最后，末段文字与底部按钮不被遮挡",
+      "ok": true,
+      "detail": "{\"scroll\":{\"top\":0,\"max\":0},\"end\":{\"clientH\":195,\"scrollH\":195,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":101.234375,\"bottom\":295.75,\"left\":68,\"right\":708},\"lastBottom\":252.171875,\"hits\":{\"understood\":{\"hit\":true,\"w\":315.484375,\"h\":44,\"inViewport\":true},\"guideMix\":{\"hit\":true,\"w\":316.515625,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}}"
+    },
+    {
+      "tag": "l776/登录",
+      "name": "驾驶指南：准备好了按钮关闭弹窗",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "l776/登录",
+      "name": "键盘 Escape 关闭驾驶指南",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "l776/登录",
+      "name": "生涯章节列表：溢出提示与细滚动条样式一致",
+      "ok": false,
+      "detail": "{\"clientH\":355,\"scrollH\":418,\"scrollTop\":0,\"overflow\":63,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":23.5,\"bottom\":378.5,\"left\":304.1875,\"right\":748},\"lastBottom\":425,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "l776/登录",
+      "name": "生涯章节列表：可滚动到最后，末项、提示文字与关闭按钮不被遮挡",
+      "ok": false,
+      "detail": "{\"scroll\":{\"top\":62,\"max\":63},\"end\":{\"clientH\":355,\"scrollH\":418,\"scrollTop\":62,\"overflow\":63,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":1,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":23.5,\"bottom\":378.5,\"left\":304.1875,\"right\":748},\"lastBottom\":363,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false},\"hintVisible\":true}"
+    },
+    {
+      "tag": "l776/登录",
+      "name": "生涯档案（未溢出）：无滚动提示、两列网格正常",
+      "ok": false,
+      "detail": "{\"clientH\":212,\"scrollH\":212,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":1,\"hintText\":\"none\",\"rect\":{\"top\":95,\"bottom\":307,\"left\":304.1875,\"right\":748},\"lastBottom\":307,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "l776/登录",
+      "name": "键盘 Escape 关闭生涯",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "l776/登录",
+      "name": "全组无页面脚本异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "tag": "pc/未登录",
+      "name": "首页入口可见、无横向溢出",
+      "ok": false,
+      "detail": "{\"hidden\":[\"help\",\"sound\"],\"overflowX\":false,\"label\":\"账号\"}"
+    },
+    {
+      "tag": "pc/未登录",
+      "name": "驾驶指南：溢出提示与细滚动条样式一致",
+      "ok": true,
+      "detail": "{\"clientH\":477,\"scrollH\":477,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":180.171875,\"bottom\":656.8125,\"left\":461.5,\"right\":818.5},\"lastBottom\":622.421875,\"hits\":{\"understood\":{\"hit\":true,\"w\":173.96875,\"h\":44,\"inViewport\":true},\"guideMix\":{\"hit\":true,\"w\":175.03125,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "pc/未登录",
+      "name": "驾驶指南：可滚动到最后，末段文字与底部按钮不被遮挡",
+      "ok": true,
+      "detail": "{\"scroll\":{\"top\":0,\"max\":0},\"end\":{\"clientH\":477,\"scrollH\":477,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":180.171875,\"bottom\":656.8125,\"left\":461.5,\"right\":818.5},\"lastBottom\":622.421875,\"hits\":{\"understood\":{\"hit\":true,\"w\":173.96875,\"h\":44,\"inViewport\":true},\"guideMix\":{\"hit\":true,\"w\":175.03125,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}}"
+    },
+    {
+      "tag": "pc/未登录",
+      "name": "驾驶指南：准备好了按钮关闭弹窗",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "pc/未登录",
+      "name": "键盘 Escape 关闭驾驶指南",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "pc/未登录",
+      "name": "生涯章节列表：溢出提示与细滚动条样式一致",
+      "ok": false,
+      "detail": "{\"clientH\":448,\"scrollH\":494,\"scrollTop\":0,\"overflow\":46,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":255.5,\"bottom\":703.5,\"left\":430.5,\"right\":849.5},\"lastBottom\":733.5,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "pc/未登录",
+      "name": "生涯章节列表：可滚动到最后，末项、提示文字与关闭按钮不被遮挡",
+      "ok": true,
+      "detail": "{\"scroll\":{\"top\":46,\"max\":46},\"end\":{\"clientH\":448,\"scrollH\":494,\"scrollTop\":46,\"overflow\":46,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":255.5,\"bottom\":703.5,\"left\":430.5,\"right\":849.5},\"lastBottom\":687.5,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false},\"hintVisible\":true}"
+    },
+    {
+      "tag": "pc/未登录",
+      "name": "生涯档案（未溢出）：无滚动提示、两列网格正常",
+      "ok": false,
+      "detail": "{\"clientH\":253,\"scrollH\":253,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":1,\"hintText\":\"none\",\"rect\":{\"top\":362.75,\"bottom\":615.75,\"left\":430.5,\"right\":849.5},\"lastBottom\":615.75,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "pc/未登录",
+      "name": "键盘 Escape 关闭生涯",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "pc/未登录",
+      "name": "全组无页面脚本异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "tag": "pc/登录",
+      "name": "首页入口可见、无横向溢出",
+      "ok": false,
+      "detail": "{\"hidden\":[\"help\",\"sound\"],\"overflowX\":false,\"label\":\"已登录\"}"
+    },
+    {
+      "tag": "pc/登录",
+      "name": "驾驶指南：溢出提示与细滚动条样式一致",
+      "ok": true,
+      "detail": "{\"clientH\":477,\"scrollH\":477,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":180.171875,\"bottom\":656.8125,\"left\":461.5,\"right\":818.5},\"lastBottom\":622.421875,\"hits\":{\"understood\":{\"hit\":true,\"w\":173.96875,\"h\":44,\"inViewport\":true},\"guideMix\":{\"hit\":true,\"w\":175.03125,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "pc/登录",
+      "name": "驾驶指南：可滚动到最后，末段文字与底部按钮不被遮挡",
+      "ok": true,
+      "detail": "{\"scroll\":{\"top\":0,\"max\":0},\"end\":{\"clientH\":477,\"scrollH\":477,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":180.171875,\"bottom\":656.8125,\"left\":461.5,\"right\":818.5},\"lastBottom\":622.421875,\"hits\":{\"understood\":{\"hit\":true,\"w\":173.96875,\"h\":44,\"inViewport\":true},\"guideMix\":{\"hit\":true,\"w\":175.03125,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}}"
+    },
+    {
+      "tag": "pc/登录",
+      "name": "驾驶指南：准备好了按钮关闭弹窗",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "pc/登录",
+      "name": "键盘 Escape 关闭驾驶指南",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "pc/登录",
+      "name": "生涯章节列表：溢出提示与细滚动条样式一致",
+      "ok": false,
+      "detail": "{\"clientH\":448,\"scrollH\":494,\"scrollTop\":0,\"overflow\":46,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":255.5,\"bottom\":703.5,\"left\":430.5,\"right\":849.5},\"lastBottom\":733.5,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "pc/登录",
+      "name": "生涯章节列表：可滚动到最后，末项、提示文字与关闭按钮不被遮挡",
+      "ok": true,
+      "detail": "{\"scroll\":{\"top\":46,\"max\":46},\"end\":{\"clientH\":448,\"scrollH\":494,\"scrollTop\":46,\"overflow\":46,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rect\":{\"top\":255.5,\"bottom\":703.5,\"left\":430.5,\"right\":849.5},\"lastBottom\":687.5,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false},\"hintVisible\":true}"
+    },
+    {
+      "tag": "pc/登录",
+      "name": "生涯档案（未溢出）：无滚动提示、两列网格正常",
+      "ok": false,
+      "detail": "{\"clientH\":253,\"scrollH\":253,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":1,\"hintText\":\"none\",\"rect\":{\"top\":362.75,\"bottom\":615.75,\"left\":430.5,\"right\":849.5},\"lastBottom\":615.75,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "pc/登录",
+      "name": "键盘 Escape 关闭生涯",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "pc/登录",
+      "name": "全组无页面脚本异常",
+      "ok": true,
+      "detail": "[]"
+    }
+  ]
+}

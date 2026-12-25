@@ -116,6 +116,19 @@ dialog button{width:100%;margin-top:10px;min-height:48px}
 #guide[open]{display:flex;flex-direction:column;max-height:93cqh;overflow:hidden}
 #guide #guideBody{min-height:0;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain}
 #guide #guideActions{flex-shrink:0;display:flex;gap:8px}
+/* 指南正文与生涯列表在短屏内独立滚动，用滚动条与底部渐隐提示还有未显示的内容。 */
+:is(#guideBody,#careerList){scrollbar-width:thin;scrollbar-color:#6da8c3 #0b1526}
+:is(#guideBody,#careerList)::-webkit-scrollbar{width:6px}
+:is(#guideBody,#careerList)::-webkit-scrollbar-track{background:#0b1526;border-radius:6px}
+:is(#guideBody,#careerList)::-webkit-scrollbar-thumb{background:#6da8c3;border-radius:6px}
+:is(#guideBody,#careerList:not(.summary))::after{
+  content:"↓ 向下滚动";display:block;position:sticky;bottom:0;grid-column:1/-1;
+  padding:18px 0 2px;margin-top:-18px;text-align:center;
+  font:700 12px/1.2 Arial,sans-serif;color:#8fd3f0;letter-spacing:.06em;
+  background:linear-gradient(transparent,#0b1526e8 55%);pointer-events:none;opacity:0;
+}
+/* 仅当还有超过 2px 未滚动内容时显示提示，避免触控 1px 取整误差导致到顶/到底仍提示。 */
+:is(#guideBody,#careerList:not(.summary)):not(.at-scroll-end)::after{opacity:1}
 @container (max-height:740px){
  #guide{padding:18px 20px}
  #guide h2{margin:0 0 12px;font-size:22px}
@@ -406,6 +419,10 @@ dialog button{width:100%;margin-top:10px;min-height:48px}
 #difficulty[data-level="2"] svg{color:#ffa25b}
 #raceNumber{color:var(--cyan)}
 #career{width:min(465px,94cqw);padding:20px 22px;max-height:calc(100cqh - 2 * max(10px,var(--top),var(--bottom)));background:linear-gradient(145deg,#162e48,#070f20 72%)}
+/* 短屏内生涯弹窗按列收缩列表，底部提示文字与关闭入口常驻可见。 */
+#career[open]{display:flex;flex-direction:column}
+#careerList{flex:0 1 auto;min-height:0}
+#careerHint{flex-shrink:0}
 #career button{min-height:44px;margin:0}
 .careerHead{display:flex;align-items:center;justify-content:space-between}
 .careerHead h2{margin:0;font-size:23px}

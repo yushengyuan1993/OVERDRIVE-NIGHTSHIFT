@@ -283,4 +283,16 @@ window.OD={
     $('dailyStatus').textContent=msg;
   }
 };
+// 指南正文与生涯列表的滚动提示：仅在还有未显示内容时显示底部渐隐提示，
+// 容差 2px 避免触控/分数像素取整导致已经到底仍提示。
+{
+ const syncScrollHint=el=>el.classList.toggle('at-scroll-end',el.scrollTop+el.clientHeight>=el.scrollHeight-2);
+ for(const el of [$('guideBody'),$('careerList')]){
+   el.addEventListener('scroll',()=>syncScrollHint(el),{passive:true});
+   syncScrollHint(el);
+ }
+ for(const entry of [['help','guideBody'],['careerButton','careerList'],['careerTabs','careerList']]){
+   $(entry[0]).addEventListener('click',()=>requestAnimationFrame(()=>syncScrollHint($(entry[1]))));
+ }
+}
 loadCourse(0);resetRace();resize();controls();requestAnimationFrame(loop);
