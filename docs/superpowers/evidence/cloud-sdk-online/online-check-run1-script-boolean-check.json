@@ -1,0 +1,207 @@
+{
+  "env": {
+    "liveUrl": "https://overdrive-nightshift-63026.app.workbuddy.host/?sharecode=QRQW5M6N5G",
+    "sourceSha256": "692ad1a5e5e925aafef283605b19d66a20a03ef802b693a52ccd16fc1a476607",
+    "artifactSha256": "5e944b760baf0cef0837d20a4d1ad262581a8c271e7a0e0b9e2cebb9d484a184",
+    "liveHtmlSha256": "5e944b760baf0cef0837d20a4d1ad262581a8c271e7a0e0b9e2cebb9d484a184",
+    "liveHttpStatus": 200,
+    "browser": "Playwright 1.66.0 + 桌面 Chrome 159.0.8154.113 headless (视口模拟，非实体手机)",
+    "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics, Unspecified Version)",
+    "viewports": [
+      "竖屏402x776(402x776,触控视口模拟)",
+      "横屏776x402(776x402,触控视口模拟)",
+      "PC1280x800(1280x800,桌面视口)"
+    ],
+    "account": 10007,
+    "sessionTokenHashes": [
+      "c700f1e2cf23a083b781491f3523b7832b3069f2f72d198b04ad19247182a50e",
+      "1c64aba1901d5fe141b766bdfc5fec19c6839fca9f8f198400cf7f45b9e0d06c",
+      "403d70c6bdea239ad035f44abd70256a673578ca3415bdb07dc2808b7d10c8b0"
+    ],
+    "notes": [
+      "桌面 Chrome 视口模拟，非实体手机；真实部署页面与真实云端 SDK/RPC/PostgreSQL。",
+      "只读为主：未点击上传/恢复/开始挑战/提交/分享，不生成或修改线上成绩、赛题、存档、密码、用户名。",
+      "登录态使用测试账号 10007 界面登录，验证后界面退出并撤销本次临时会话；未修改账号资料。",
+      "受控 SDK 延迟超过 10 秒并在线上安全复现未执行（不拦截/篡改线上脚本）；已在隔离浏览器验收覆盖。"
+    ],
+    "viewportBoots": [
+      {
+        "tag": "竖屏402x776/未登录",
+        "readyMs": 2155,
+        "sdkResourceMs": 774
+      },
+      {
+        "tag": "竖屏402x776/登录",
+        "readyMs": 1948,
+        "sdkResourceMs": 982
+      },
+      {
+        "tag": "横屏776x402/未登录",
+        "readyMs": 1832,
+        "sdkResourceMs": 841
+      },
+      {
+        "tag": "横屏776x402/登录",
+        "readyMs": 1652,
+        "sdkResourceMs": 796
+      },
+      {
+        "tag": "PC1280x800/未登录",
+        "readyMs": 1763,
+        "sdkResourceMs": 790
+      },
+      {
+        "tag": "PC1280x800/登录",
+        "readyMs": 1764,
+        "sdkResourceMs": 810
+      }
+    ]
+  },
+  "startedAt": "2026-12-25T02:57:39.495Z",
+  "elapsedSec": 32.1,
+  "total": 28,
+  "passed": 16,
+  "failed": 12,
+  "results": [
+    {
+      "item": "部署版本：线上页面 HTTP 200 且 HTML SHA-256 与本地构建产物一致",
+      "ok": true,
+      "detail": "{\"status\":200,\"artifact\":\"5e944b760baf0cef0837d20a4d1ad262581a8c271e7a0e0b9e2cebb9d484a184\",\"live\":\"5e944b760baf0cef0837d20a4d1ad262581a8c271e7a0e0b9e2cebb9d484a184\"}"
+    },
+    {
+      "item": "竖屏402x776/未登录 页面与云端 SDK 就绪：账号/每日入口可见，首页无横向溢出",
+      "ok": true,
+      "detail": "{\"readyMs\":2155,\"boot\":{\"sdk\":true,\"sdkResourceMs\":774,\"dailyHidden\":false,\"accountHidden\":false,\"label\":\"账号\"},\"hitA\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":44,\"h\":44,\"x\":57,\"y\":14,\"right\":101,\"bottom\":58,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountButton\"},\"hitD\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":44,\"h\":44,\"x\":8,\"y\":14,\"right\":52,\"bottom\":58,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyButton\"},\"home\":{\"homeVisible\":true,\"startVisible\":true,\"docOverflowX\":true},\"errors\":[]}"
+    },
+    {
+      "item": "竖屏402x776/未登录 未登录账号面板：状态「未登录」、无会话、布局正常且登录入口可点",
+      "ok": false,
+      "detail": "{\"acc\":{\"meta\":\"未登录 · 离线游玩不受影响\",\"label\":\"账号\",\"outHidden\":false,\"inHidden\":true,\"hasSession\":false},\"info\":{\"open\":true,\"left\":14,\"right\":388,\"top\":166,\"bottom\":610,\"inViewport\":true,\"scrollW\":372,\"clientW\":372,\"overflowX\":true,\"docOverflowX\":true},\"hitLogin\":{\"hidden\":false,\"display\":\"inline-flex\",\"visibility\":\"visible\",\"w\":316,\"h\":44,\"x\":43,\"y\":537,\"right\":359,\"bottom\":581,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogin\"}}"
+    },
+    {
+      "item": "竖屏402x776/未登录 每日挑战入口与面板正常：加载当前赛题、开始/分享/关闭可点、无横向溢出",
+      "ok": false,
+      "detail": "{\"daily\":{\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"listText\":\"今天还没有成绩，抢占榜首。\",\"rows\":0,\"consentHidden\":true,\"manageHidden\":true},\"info\":{\"open\":true,\"left\":12,\"right\":390,\"top\":149,\"bottom\":627,\"inViewport\":true,\"scrollW\":376,\"clientW\":376,\"overflowX\":true,\"docOverflowX\":true},\"hitStart\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":336,\"h\":44,\"x\":33,\"y\":346,\"right\":369,\"bottom\":390,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"hitShare\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":336,\"h\":44,\"x\":33,\"y\":398,\"right\":369,\"bottom\":442,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"},\"hitClose\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":44,\"h\":44,\"x\":325,\"y\":166,\"right\":369,\"bottom\":210,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"}}"
+    },
+    {
+      "item": "竖屏402x776/未登录 全程只读边界：无提交/领证/上传/恢复/改资料/目标/影子写入类 RPC",
+      "ok": true,
+      "detail": "{\"forbidden\":[],\"rpcCalls\":[\"current_challenge\",\"my_rank\"],\"errors\":[]}"
+    },
+    {
+      "item": "竖屏402x776/登录 页面与云端 SDK 就绪：账号/每日入口可见，首页无横向溢出",
+      "ok": true,
+      "detail": "{\"readyMs\":1948,\"boot\":{\"sdk\":true,\"sdkResourceMs\":982,\"dailyHidden\":false,\"accountHidden\":false,\"label\":\"账号\"},\"hitA\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":44,\"h\":44,\"x\":57,\"y\":14,\"right\":101,\"bottom\":58,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountButton\"},\"hitD\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":44,\"h\":44,\"x\":8,\"y\":14,\"right\":52,\"bottom\":58,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyButton\"},\"home\":{\"homeVisible\":true,\"startVisible\":true,\"docOverflowX\":true},\"errors\":[]}"
+    },
+    {
+      "item": "竖屏402x776/登录 测试账号 10007 真实登录成功：显示已登录，无密码/存档修改操作",
+      "ok": false,
+      "detail": "{\"acc\":{\"meta\":\"已登录 · 编号 10007 · bot\",\"label\":\"已登录\",\"note\":\"登录成功。\",\"inHidden\":false,\"outHidden\":true,\"myNo\":\"10007\",\"hasSession\":true},\"info\":{\"open\":true,\"left\":14,\"right\":388,\"top\":27,\"bottom\":749,\"inViewport\":true,\"scrollW\":372,\"clientW\":372,\"overflowX\":true,\"docOverflowX\":true},\"tokenHash\":\"c700f1e2cf23a083b781491f3523b7832b3069f2f72d198b04ad19247182a50e\"}"
+    },
+    {
+      "item": "竖屏402x776/登录 每日挑战入口与面板正常：加载当前赛题、开始/分享/关闭可点、无横向溢出",
+      "ok": false,
+      "detail": "{\"daily\":{\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"listText\":\"今天还没有成绩，抢占榜首。\",\"rows\":0,\"consentHidden\":false,\"manageHidden\":false},\"info\":{\"open\":true,\"left\":12,\"right\":390,\"top\":97,\"bottom\":679,\"inViewport\":true,\"scrollW\":376,\"clientW\":376,\"overflowX\":true,\"docOverflowX\":true},\"hitStart\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":336,\"h\":44,\"x\":33,\"y\":346,\"right\":369,\"bottom\":390,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"hitShare\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":336,\"h\":44,\"x\":33,\"y\":398,\"right\":369,\"bottom\":442,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"},\"hitClose\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":44,\"h\":44,\"x\":325,\"y\":114,\"right\":369,\"bottom\":158,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"}}"
+    },
+    {
+      "item": "竖屏402x776/登录 退出登录：恢复未登录并清除本地会话",
+      "ok": true,
+      "detail": "{\"meta\":\"未登录 · 离线游玩不受影响\",\"label\":\"账号\",\"note\":\"已退出登录。本机存档保持不变。\",\"outHidden\":false,\"hasSession\":false}"
+    },
+    {
+      "item": "竖屏402x776/登录 全程只读边界：无提交/领证/上传/恢复/改资料/目标/影子写入类 RPC",
+      "ok": true,
+      "detail": "{\"forbidden\":[],\"rpcCalls\":[\"account_login_identity\",\"save_download\",\"current_challenge\",\"my_rank\",\"session_revoke\"],\"errors\":[]}"
+    },
+    {
+      "item": "横屏776x402/未登录 页面与云端 SDK 就绪：账号/每日入口可见，首页无横向溢出",
+      "ok": true,
+      "detail": "{\"readyMs\":1832,\"boot\":{\"sdk\":true,\"sdkResourceMs\":841,\"dailyHidden\":false,\"accountHidden\":false,\"label\":\"账号\"},\"hitA\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":63,\"h\":44,\"x\":310,\"y\":6,\"right\":373,\"bottom\":50,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountLabel\"},\"hitD\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":97,\"h\":44,\"x\":206,\"y\":6,\"right\":303,\"bottom\":50,\"inViewport\":true,\"hit\":true,\"hitEl\":\"SPAN\"},\"home\":{\"homeVisible\":true,\"startVisible\":true,\"docOverflowX\":true},\"errors\":[]}"
+    },
+    {
+      "item": "横屏776x402/未登录 未登录账号面板：状态「未登录」、无会话、布局正常且登录入口可点",
+      "ok": false,
+      "detail": "{\"acc\":{\"meta\":\"未登录 · 离线游玩不受影响\",\"label\":\"账号\",\"outHidden\":false,\"inHidden\":true,\"hasSession\":false},\"info\":{\"open\":true,\"left\":181,\"right\":596,\"top\":14,\"bottom\":388,\"inViewport\":true,\"scrollW\":413,\"clientW\":413,\"overflowX\":true,\"docOverflowX\":true},\"hitLogin\":{\"hidden\":false,\"display\":\"inline-flex\",\"visibility\":\"visible\",\"w\":357,\"h\":44,\"x\":210,\"y\":313,\"right\":567,\"bottom\":357,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogin\"}}"
+    },
+    {
+      "item": "横屏776x402/未登录 每日挑战入口与面板正常：加载当前赛题、开始/分享/关闭可点、无横向溢出",
+      "ok": false,
+      "detail": "{\"daily\":{\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"listText\":\"今天还没有成绩，抢占榜首。\",\"rows\":0,\"consentHidden\":true,\"manageHidden\":true},\"info\":{\"open\":true,\"left\":19,\"right\":757,\"top\":14,\"bottom\":388,\"inViewport\":true,\"scrollW\":735,\"clientW\":735,\"overflowX\":true,\"docOverflowX\":true},\"hitStart\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":281,\"h\":44,\"x\":36,\"y\":201,\"right\":318,\"bottom\":245,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"hitShare\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":281,\"h\":44,\"x\":36,\"y\":253,\"right\":318,\"bottom\":297,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"},\"hitClose\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":44,\"h\":44,\"x\":696,\"y\":25,\"right\":740,\"bottom\":69,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"}}"
+    },
+    {
+      "item": "横屏776x402/未登录 全程只读边界：无提交/领证/上传/恢复/改资料/目标/影子写入类 RPC",
+      "ok": true,
+      "detail": "{\"forbidden\":[],\"rpcCalls\":[\"current_challenge\",\"my_rank\"],\"errors\":[]}"
+    },
+    {
+      "item": "横屏776x402/登录 页面与云端 SDK 就绪：账号/每日入口可见，首页无横向溢出",
+      "ok": true,
+      "detail": "{\"readyMs\":1652,\"boot\":{\"sdk\":true,\"sdkResourceMs\":796,\"dailyHidden\":false,\"accountHidden\":false,\"label\":\"账号\"},\"hitA\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":63,\"h\":44,\"x\":310,\"y\":6,\"right\":373,\"bottom\":50,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountLabel\"},\"hitD\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":97,\"h\":44,\"x\":206,\"y\":6,\"right\":303,\"bottom\":50,\"inViewport\":true,\"hit\":true,\"hitEl\":\"SPAN\"},\"home\":{\"homeVisible\":true,\"startVisible\":true,\"docOverflowX\":true},\"errors\":[]}"
+    },
+    {
+      "item": "横屏776x402/登录 测试账号 10007 真实登录成功：显示已登录，无密码/存档修改操作",
+      "ok": false,
+      "detail": "{\"acc\":{\"meta\":\"已登录 · 编号 10007 · bot\",\"label\":\"已登录\",\"note\":\"登录成功。\",\"inHidden\":false,\"outHidden\":true,\"myNo\":\"10007\",\"hasSession\":true},\"info\":{\"open\":true,\"left\":181,\"right\":596,\"top\":14,\"bottom\":388,\"inViewport\":true,\"scrollW\":413,\"clientW\":413,\"overflowX\":true,\"docOverflowX\":true},\"tokenHash\":\"1c64aba1901d5fe141b766bdfc5fec19c6839fca9f8f198400cf7f45b9e0d06c\"}"
+    },
+    {
+      "item": "横屏776x402/登录 每日挑战入口与面板正常：加载当前赛题、开始/分享/关闭可点、无横向溢出",
+      "ok": false,
+      "detail": "{\"daily\":{\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"listText\":\"今天还没有成绩，抢占榜首。\",\"rows\":0,\"consentHidden\":false,\"manageHidden\":false},\"info\":{\"open\":true,\"left\":19,\"right\":757,\"top\":14,\"bottom\":388,\"inViewport\":true,\"scrollW\":735,\"clientW\":735,\"overflowX\":true,\"docOverflowX\":true},\"hitStart\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":281,\"h\":44,\"x\":36,\"y\":253,\"right\":318,\"bottom\":297,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"hitShare\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":281,\"h\":44,\"x\":36,\"y\":305,\"right\":318,\"bottom\":349,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"},\"hitClose\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":44,\"h\":44,\"x\":696,\"y\":25,\"right\":740,\"bottom\":69,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"}}"
+    },
+    {
+      "item": "横屏776x402/登录 退出登录：恢复未登录并清除本地会话",
+      "ok": true,
+      "detail": "{\"meta\":\"未登录 · 离线游玩不受影响\",\"label\":\"账号\",\"note\":\"已退出登录。本机存档保持不变。\",\"outHidden\":false,\"hasSession\":false}"
+    },
+    {
+      "item": "横屏776x402/登录 全程只读边界：无提交/领证/上传/恢复/改资料/目标/影子写入类 RPC",
+      "ok": true,
+      "detail": "{\"forbidden\":[],\"rpcCalls\":[\"account_login_identity\",\"save_download\",\"current_challenge\",\"my_rank\",\"session_revoke\"],\"errors\":[]}"
+    },
+    {
+      "item": "PC1280x800/未登录 页面与云端 SDK 就绪：账号/每日入口可见，首页无横向溢出",
+      "ok": true,
+      "detail": "{\"readyMs\":1763,\"boot\":{\"sdk\":true,\"sdkResourceMs\":790,\"dailyHidden\":false,\"accountHidden\":false,\"label\":\"账号\"},\"hitA\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":71,\"h\":44,\"x\":769,\"y\":28,\"right\":840,\"bottom\":72,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountLabel\"},\"hitD\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":109,\"h\":44,\"x\":650,\"y\":28,\"right\":759,\"bottom\":72,\"inViewport\":true,\"hit\":true,\"hitEl\":\"SPAN\"},\"home\":{\"homeVisible\":true,\"startVisible\":true,\"docOverflowX\":true},\"errors\":[]}"
+    },
+    {
+      "item": "PC1280x800/未登录 未登录账号面板：状态「未登录」、无会话、布局正常且登录入口可点",
+      "ok": false,
+      "detail": "{\"acc\":{\"meta\":\"未登录 · 离线游玩不受影响\",\"label\":\"账号\",\"outHidden\":false,\"inHidden\":true,\"hasSession\":false},\"info\":{\"open\":true,\"left\":433,\"right\":848,\"top\":178,\"bottom\":622,\"inViewport\":true,\"scrollW\":413,\"clientW\":413,\"overflowX\":true,\"docOverflowX\":true},\"hitLogin\":{\"hidden\":false,\"display\":\"inline-flex\",\"visibility\":\"visible\",\"w\":357,\"h\":44,\"x\":462,\"y\":549,\"right\":819,\"bottom\":593,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogin\"}}"
+    },
+    {
+      "item": "PC1280x800/未登录 每日挑战入口与面板正常：加载当前赛题、开始/分享/关闭可点、无横向溢出",
+      "ok": false,
+      "detail": "{\"daily\":{\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"listText\":\"今天还没有成绩，抢占榜首。\",\"rows\":0,\"consentHidden\":true,\"manageHidden\":true},\"info\":{\"open\":true,\"left\":430,\"right\":850,\"top\":161,\"bottom\":639,\"inViewport\":true,\"scrollW\":418,\"clientW\":418,\"overflowX\":true,\"docOverflowX\":true},\"hitStart\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":378,\"h\":44,\"x\":451,\"y\":358,\"right\":829,\"bottom\":402,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"hitShare\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":378,\"h\":44,\"x\":451,\"y\":410,\"right\":829,\"bottom\":454,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"},\"hitClose\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":44,\"h\":44,\"x\":785,\"y\":178,\"right\":829,\"bottom\":222,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"}}"
+    },
+    {
+      "item": "PC1280x800/未登录 全程只读边界：无提交/领证/上传/恢复/改资料/目标/影子写入类 RPC",
+      "ok": true,
+      "detail": "{\"forbidden\":[],\"rpcCalls\":[\"current_challenge\",\"my_rank\"],\"errors\":[]}"
+    },
+    {
+      "item": "PC1280x800/登录 页面与云端 SDK 就绪：账号/每日入口可见，首页无横向溢出",
+      "ok": true,
+      "detail": "{\"readyMs\":1764,\"boot\":{\"sdk\":true,\"sdkResourceMs\":810,\"dailyHidden\":false,\"accountHidden\":false,\"label\":\"账号\"},\"hitA\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":71,\"h\":44,\"x\":769,\"y\":28,\"right\":840,\"bottom\":72,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountLabel\"},\"hitD\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":109,\"h\":44,\"x\":650,\"y\":28,\"right\":759,\"bottom\":72,\"inViewport\":true,\"hit\":true,\"hitEl\":\"SPAN\"},\"home\":{\"homeVisible\":true,\"startVisible\":true,\"docOverflowX\":true},\"errors\":[]}"
+    },
+    {
+      "item": "PC1280x800/登录 测试账号 10007 真实登录成功：显示已登录，无密码/存档修改操作",
+      "ok": false,
+      "detail": "{\"acc\":{\"meta\":\"已登录 · 编号 10007 · bot\",\"label\":\"已登录\",\"note\":\"登录成功。\",\"inHidden\":false,\"outHidden\":true,\"myNo\":\"10007\",\"hasSession\":true},\"info\":{\"open\":true,\"left\":433,\"right\":848,\"top\":28,\"bottom\":772,\"inViewport\":true,\"scrollW\":413,\"clientW\":413,\"overflowX\":true,\"docOverflowX\":true},\"tokenHash\":\"403d70c6bdea239ad035f44abd70256a673578ca3415bdb07dc2808b7d10c8b0\"}"
+    },
+    {
+      "item": "PC1280x800/登录 每日挑战入口与面板正常：加载当前赛题、开始/分享/关闭可点、无横向溢出",
+      "ok": false,
+      "detail": "{\"daily\":{\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"listText\":\"今天还没有成绩，抢占榜首。\",\"rows\":0,\"consentHidden\":false,\"manageHidden\":false},\"info\":{\"open\":true,\"left\":430,\"right\":850,\"top\":109,\"bottom\":691,\"inViewport\":true,\"scrollW\":418,\"clientW\":418,\"overflowX\":true,\"docOverflowX\":true},\"hitStart\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":378,\"h\":44,\"x\":451,\"y\":358,\"right\":829,\"bottom\":402,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"hitShare\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":378,\"h\":44,\"x\":451,\"y\":410,\"right\":829,\"bottom\":454,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"},\"hitClose\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":44,\"h\":44,\"x\":785,\"y\":126,\"right\":829,\"bottom\":170,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"}}"
+    },
+    {
+      "item": "PC1280x800/登录 退出登录：恢复未登录并清除本地会话",
+      "ok": true,
+      "detail": "{\"meta\":\"未登录 · 离线游玩不受影响\",\"label\":\"账号\",\"note\":\"已退出登录。本机存档保持不变。\",\"outHidden\":false,\"hasSession\":false}"
+    },
+    {
+      "item": "PC1280x800/登录 全程只读边界：无提交/领证/上传/恢复/改资料/目标/影子写入类 RPC",
+      "ok": true,
+      "detail": "{\"forbidden\":[],\"rpcCalls\":[\"account_login_identity\",\"save_download\",\"current_challenge\",\"my_rank\",\"session_revoke\"],\"errors\":[]}"
+    }
+  ]
+}
