@@ -1,6 +1,6 @@
 # 公开影子：客户端校验底座
 
-状态：**本地实现与隔离验收已通过（45/45 数据库 + 80/80 浏览器，见[验收记录](2026-12-24-public-ghost-verification.md)）；线上数据库迁移、构建/提交/推送/部署尚未执行，不可视为已发布**。依据[首期方案](../plans/2026-12-24-public-ghost-preflight.md)及[线上只读核对](2026-12-24-public-ghost-readonly-capability-check.md)。
+状态：**已提交推送、线上 PostgreSQL 17.11 逐块应用 010、构建部署，线上真实环境验证 64/64 通过；隔离验收 45/45 数据库 + 80/80 浏览器见[验收记录](2026-12-24-public-ghost-verification.md)，迁移/部署/线上结果与剩余边界见[发布记录](2026-12-25-public-ghost-release.md)**。依据[首期方案](../plans/2026-12-24-public-ghost-preflight.md)及[线上只读核对](2026-12-24-public-ghost-readonly-capability-check.md)。
 
 ## 已实现
 

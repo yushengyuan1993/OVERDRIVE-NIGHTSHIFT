@@ -1,0 +1,413 @@
+{
+  "env": {
+    "liveUrl": "https://overdrive-nightshift-63026.app.workbuddy.host/?sharecode=QRQW5M6N5G",
+    "browser": "Playwright 1.66.0 + Chrome 159.0.8154.113 headless (ANGLE/GPU)",
+    "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics, Unspecified Version)",
+    "viewports": [
+      "竖屏402x776(402x776,触控视口模拟)",
+      "横屏776x402(776x402,触控视口模拟)",
+      "PC1280x800(1280x800,桌面视口)"
+    ],
+    "account": 10007,
+    "challengeId": 11,
+    "mapCode": "R1-000LFVQ",
+    "sourceSha256": "53e02013c46a2a593e3d090b6cab70420594d4ea8e60eff299b9c3f1dca6e41a",
+    "notes": [
+      "真实部署页面与真实云端 SDK/RPC/PostgreSQL；桌面 Chrome 视口模拟，非实体手机。",
+      "剪贴板/系统分享面板以页面注入的 navigator.share 捕获器替代（仅记录页面传给系统分享的参数，不改产品逻辑）；系统原生分享 UI 未验证。",
+      "合成数据均使用 LIVEPG25_ 前缀并明确标识为测试数据，完成后精确清理。"
+    ],
+    "passed": 64,
+    "total": 64,
+    "failed": [],
+    "elapsedMs": 227473,
+    "elapsedSec": 227.5,
+    "finishedAt": "2026-12-25T00:58:39.646Z"
+  },
+  "artifacts": {
+    "playerKeys": [
+      "LIVEPG25_PORTRAIT_MAIN_01",
+      "LIVEPG25_PORTRAIT_REC_01",
+      "LIVEPG25_PORTRAIT_BAD_01",
+      "LIVEPG25_LANDSCAPE_MAIN_01",
+      "LIVEPG25_LANDSCAPE_REC_01",
+      "LIVEPG25_LANDSCAPE_BAD_01",
+      "LIVEPG25_PC_MAIN_01",
+      "LIVEPG25_PC_REC_01",
+      "LIVEPG25_PC_BAD_01",
+      "LIVEPG25_PC_OLD_01"
+    ],
+    "ghostRefs": [
+      "3730d6d65eae459dbfa4a7b83010a149",
+      "52a08767a45543c8bfd675ddc551bb6a",
+      "630825c4215249668105cbda807ce094"
+    ],
+    "targetRefs": [
+      "1951d5ea595f4e70a60d85374a4bfedb",
+      "1951d5ea595f4e70a60d85374a4bfedb",
+      "1951d5ea595f4e70a60d85374a4bfedb"
+    ],
+    "shareLinks": [
+      "https://overdrive-nightshift-63026.app.workbuddy.host/?sharecode=QRQW5M6N5G&ghost=3730d6d65eae459dbfa4a7b83010a149",
+      "https://overdrive-nightshift-63026.app.workbuddy.host/?sharecode=QRQW5M6N5G&share=11.1&target=1951d5ea595f4e70a60d85374a4bfedb",
+      "https://overdrive-nightshift-63026.app.workbuddy.host/?sharecode=QRQW5M6N5G&ghost=52a08767a45543c8bfd675ddc551bb6a",
+      "https://overdrive-nightshift-63026.app.workbuddy.host/?sharecode=QRQW5M6N5G&share=11.1&target=1951d5ea595f4e70a60d85374a4bfedb",
+      "https://overdrive-nightshift-63026.app.workbuddy.host/?sharecode=QRQW5M6N5G&ghost=630825c4215249668105cbda807ce094",
+      "https://overdrive-nightshift-63026.app.workbuddy.host/?sharecode=QRQW5M6N5G&share=11.1&target=1951d5ea595f4e70a60d85374a4bfedb"
+    ],
+    "tokenHashes": [
+      "5cb7d30f586736610bdaaaff353dae03e7e2aaa1419467115fb28d6f2c958ae8",
+      "60b0d0594ec680d2b3c139ca522fe1a94c9f7c2e9e083e160a450043be93cf1f",
+      "b8cb6b093fb4e3ccfef6b6ab98d4e5daa4ba546d4827a02859c1ea335007318d",
+      "f7447eab10aedfafc7c5daa730c6fd62762e62bdbff3ffbe582095176c363fe6",
+      "b2441e08b4b9a309cd3c1d0c2fc2885fae74789e9ac6070b4b7b9f87f5809409",
+      "7a8485e18f6c4991ec46eb70348b5a083be802b6abc57ba57b5597287798feb7"
+    ],
+    "screenshots": [
+      "docs/superpowers/evidence/public-ghost-online/shots/0-portrait-panel.png",
+      "docs/superpowers/evidence/public-ghost-online/shots/0-portrait-finish.png",
+      "docs/superpowers/evidence/public-ghost-online/shots/0-portrait-manage.png",
+      "docs/superpowers/evidence/public-ghost-online/shots/0-portrait-recipient-valid.png",
+      "docs/superpowers/evidence/public-ghost-online/shots/0-portrait-recipient-race.png",
+      "docs/superpowers/evidence/public-ghost-online/shots/0-portrait-revoked.png",
+      "docs/superpowers/evidence/public-ghost-online/shots/0-portrait-link-revoked.png",
+      "docs/superpowers/evidence/public-ghost-online/shots/1-landscape-panel.png",
+      "docs/superpowers/evidence/public-ghost-online/shots/1-landscape-finish.png",
+      "docs/superpowers/evidence/public-ghost-online/shots/1-landscape-manage.png",
+      "docs/superpowers/evidence/public-ghost-online/shots/1-landscape-recipient-valid.png",
+      "docs/superpowers/evidence/public-ghost-online/shots/1-landscape-recipient-race.png",
+      "docs/superpowers/evidence/public-ghost-online/shots/1-landscape-revoked.png",
+      "docs/superpowers/evidence/public-ghost-online/shots/1-landscape-link-revoked.png",
+      "docs/superpowers/evidence/public-ghost-online/shots/2-pc-panel.png",
+      "docs/superpowers/evidence/public-ghost-online/shots/2-pc-finish.png",
+      "docs/superpowers/evidence/public-ghost-online/shots/2-pc-manage.png",
+      "docs/superpowers/evidence/public-ghost-online/shots/2-pc-recipient-valid.png",
+      "docs/superpowers/evidence/public-ghost-online/shots/2-pc-recipient-race.png",
+      "docs/superpowers/evidence/public-ghost-online/shots/2-pc-revoked.png",
+      "docs/superpowers/evidence/public-ghost-online/shots/2-pc-link-revoked.png",
+      "docs/superpowers/evidence/public-ghost-online/shots/2-pc-old-unchecked.png"
+    ]
+  },
+  "results": [
+    {
+      "item": "竖屏402x776 登录测试账号 10007（真实登录界面，不读写存档/密码）",
+      "ok": true,
+      "detail": "{\"meta\":\"已登录 · 编号 10007 · bot\"}"
+    },
+    {
+      "item": "竖屏402x776 每日面板加载当前赛题 R1-000LFVQ，登录态显示公开勾选（默认关闭）与管理入口",
+      "ok": true,
+      "detail": "{\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"startHidden\":false,\"shareHidden\":false,\"consentHidden\":false,\"consentChecked\":false,\"manageHidden\":false}"
+    },
+    {
+      "item": "竖屏402x776 登录面板布局：勾选框/我的公开影子可滚动到达、命中可点击且无横向溢出",
+      "ok": true,
+      "detail": "{\"consentM\":{\"visible\":true,\"size\":[22,22],\"inViewport\":true,\"inDialogHoriz\":true,\"hit\":true,\"overflowX\":true},\"manageM\":{\"visible\":true,\"size\":[336,44],\"inViewport\":true,\"inDialogHoriz\":true,\"hit\":true,\"overflowX\":true},\"overflow\":{\"scrollWidth\":376,\"clientWidth\":376}}"
+    },
+    {
+      "item": "竖屏402x776 逐次勾选同意：完整单圈提交成功并创建公开影子（实时完成，未修改产品代码）",
+      "ok": true,
+      "detail": "{\"status\":\"提交成功 · 当前第 1 名 · 影子已公开，可在挑战榜管理\",\"elapsedSec\":40.9}"
+    },
+    {
+      "item": "竖屏402x776 返回挑战榜：本轮成绩出现在榜单，下一次开赛公开勾选恢复默认关闭",
+      "ok": true,
+      "detail": "{\"consentReset\":{\"checked\":false,\"hidden\":false},\"rows\":1}"
+    },
+    {
+      "item": "竖屏402x776 我的公开影子列表：布局可点击、分享/撤销按钮可用且无横向溢出",
+      "ok": true,
+      "detail": "{\"text\":\"影子 00:37.418 分享撤销\",\"btns\":[{\"text\":\"分享\",\"w\":335.875,\"h\":44,\"top\":518,\"inDialog\":true,\"clickable\":true,\"hit\":\"BUTTON\"},{\"text\":\"撤销\",\"w\":335.875,\"h\":44,\"top\":568,\"inDialog\":true,\"clickable\":true,\"hit\":\"BUTTON\"}],\"overflow\":true}"
+    },
+    {
+      "item": "竖屏402x776 影子分享：链接参数仅 sharecode+ghost，不含账号/密码/会话/游客 key",
+      "ok": true,
+      "detail": "{\"keys\":[\"ghost\",\"sharecode\"],\"ghostLen\":32,\"secretFound\":false,\"afterShare\":{\"hidden\":true,\"value\":\"\"}}"
+    },
+    {
+      "item": "竖屏402x776 旧「分享挑战」仍可用：仅生成 sharecode+share 链接并可分享",
+      "ok": true,
+      "detail": "{\"keys\":[\"share\",\"sharecode\"],\"share\":\"11.1\",\"state\":\"已通过系统分享发送。\"}"
+    },
+    {
+      "item": "竖屏402x776 好友目标仍可用：榜单目标可生成并分享 sharecode+share+target 链接",
+      "ok": true,
+      "detail": "{\"keys\":[\"share\",\"sharecode\",\"target\"],\"targetLen\":32,\"targetState\":\"#1流星·01（你）00:37.418目\"}"
+    },
+    {
+      "item": "竖屏402x776 未登录接收有效影子链接：显示公开影子与冻结时间、隐藏登录专属入口、不自动领证/开赛",
+      "ok": true,
+      "detail": "{\"state\":\"公开影子 00:37.418 · 个人差距仍以本机最佳为准\",\"openInfo\":{\"state\":\"公开影子 00:37.418 · 个人差距仍以本机最佳为准\",\"startHidden\":false,\"consentHidden\":true,\"manageHidden\":true,\"meta\":\"未登录 · 离线游玩不受影响\"},\"claimBefore\":0}"
+    },
+    {
+      "item": "竖屏402x776 接收者主动点击开始后真实领取凭证并进入比赛（携带影子回放）",
+      "ok": true,
+      "detail": "{\"racing\":{\"pauseHidden\":false,\"touchHidden\":false},\"claimAfter\":1}"
+    },
+    {
+      "item": "竖屏402x776 接收者流程无页面脚本错误",
+      "ok": true,
+      "detail": "{\"errors\":[]}"
+    },
+    {
+      "item": "竖屏402x776 退出登录撤销旧会话，重新登录获得新会话",
+      "ok": true,
+      "detail": "{\"outOk\":true,\"sessionCleared\":true,\"newSession\":true}"
+    },
+    {
+      "item": "竖屏402x776 重新登录后查询并撤销影子：列表清空",
+      "ok": true,
+      "detail": "{\"listBeforeRevoke\":\"影子 00:37.418 分享撤销\",\"revokeState\":\"当前没有有效的公开影子。\"}"
+    },
+    {
+      "item": "竖屏402x776 已撤销影子链接：明确不可用、隐藏开赛、不自动领证/开赛",
+      "ok": true,
+      "detail": "{\"revokedState\":\"影子已失效或暂不可用，未切换其他赛题。\",\"revokedUi\":{\"startHidden\":true,\"pauseHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\"},\"claimCalls\":0}"
+    },
+    {
+      "item": "竖屏402x776 无效格式影子链接：明确不可用、隐藏开赛",
+      "ok": true,
+      "detail": "{\"invalidState\":\"影子链接无效，无法进入该挑战。\",\"invalidStartHidden\":true}"
+    },
+    {
+      "item": "竖屏402x776 不存在影子引用：明确不可用、隐藏开赛",
+      "ok": true,
+      "detail": "{\"missState\":\"影子已失效或暂不可用，未切换其他赛题。\",\"missStartHidden\":true}"
+    },
+    {
+      "item": "竖屏402x776 旧分享链接自动打开当前赛题且不触发影子读取",
+      "ok": true,
+      "detail": "{\"oldOpen\":{\"state\":\"好友分享的每日挑战 #11 仍可参与，点「开始挑战」进入。\",\"startHidden\":false,\"ghostState\":\"\"},\"oldGhostDelta\":0,\"oldClaimDelta\":0}"
+    },
+    {
+      "item": "竖屏402x776 好友目标链接自动打开并显示榜单目标（不自动领证）",
+      "ok": true,
+      "detail": "{\"tOpen\":{\"state\":\"榜单目标 00:37.418 · 有效期至 2026/12/26 00:00（北京时间）\",\"startHidden\":false},\"tClaims\":0}"
+    },
+    {
+      "item": "竖屏402x776 未登录链接检查无页面脚本错误",
+      "ok": true,
+      "detail": "{\"errors\":[]}"
+    },
+    {
+      "item": "竖屏402x776 主流程无页面脚本错误",
+      "ok": true,
+      "detail": "{\"errors\":[]}"
+    },
+    {
+      "item": "横屏776x402 登录测试账号 10007（真实登录界面，不读写存档/密码）",
+      "ok": true,
+      "detail": "{\"meta\":\"已登录 · 编号 10007 · bot\"}"
+    },
+    {
+      "item": "横屏776x402 每日面板加载当前赛题 R1-000LFVQ，登录态显示公开勾选（默认关闭）与管理入口",
+      "ok": true,
+      "detail": "{\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"startHidden\":false,\"shareHidden\":false,\"consentHidden\":false,\"consentChecked\":false,\"manageHidden\":false}"
+    },
+    {
+      "item": "横屏776x402 登录面板布局：勾选框/我的公开影子可滚动到达、命中可点击且无横向溢出",
+      "ok": true,
+      "detail": "{\"consentM\":{\"visible\":true,\"size\":[22,22],\"inViewport\":true,\"inDialogHoriz\":true,\"hit\":true,\"overflowX\":true},\"manageM\":{\"visible\":true,\"size\":[281,44],\"inViewport\":true,\"inDialogHoriz\":true,\"hit\":true,\"overflowX\":true},\"overflow\":{\"scrollWidth\":735,\"clientWidth\":735}}"
+    },
+    {
+      "item": "横屏776x402 逐次勾选同意：完整单圈提交成功并创建公开影子（实时完成，未修改产品代码）",
+      "ok": true,
+      "detail": "{\"status\":\"提交成功 · 当前第 2 名 · 影子已公开，可在挑战榜管理\",\"elapsedSec\":41}"
+    },
+    {
+      "item": "横屏776x402 返回挑战榜：本轮成绩出现在榜单，下一次开赛公开勾选恢复默认关闭",
+      "ok": true,
+      "detail": "{\"consentReset\":{\"checked\":false,\"hidden\":false},\"rows\":2}"
+    },
+    {
+      "item": "横屏776x402 我的公开影子列表：布局可点击、分享/撤销按钮可用且无横向溢出",
+      "ok": true,
+      "detail": "{\"text\":\"影子 00:37.418 分享撤销\",\"btns\":[{\"text\":\"分享\",\"w\":281.265625,\"h\":44,\"top\":274,\"inDialog\":true,\"clickable\":true,\"hit\":\"BUTTON\"},{\"text\":\"撤销\",\"w\":281.265625,\"h\":44,\"top\":324,\"inDialog\":true,\"clickable\":true,\"hit\":\"BUTTON\"}],\"overflow\":true}"
+    },
+    {
+      "item": "横屏776x402 影子分享：链接参数仅 sharecode+ghost，不含账号/密码/会话/游客 key",
+      "ok": true,
+      "detail": "{\"keys\":[\"ghost\",\"sharecode\"],\"ghostLen\":32,\"secretFound\":false,\"afterShare\":{\"hidden\":true,\"value\":\"\"}}"
+    },
+    {
+      "item": "横屏776x402 旧「分享挑战」仍可用：仅生成 sharecode+share 链接并可分享",
+      "ok": true,
+      "detail": "{\"keys\":[\"share\",\"sharecode\"],\"share\":\"11.1\",\"state\":\"已通过系统分享发送。\"}"
+    },
+    {
+      "item": "横屏776x402 好友目标仍可用：榜单目标可生成并分享 sharecode+share+target 链接",
+      "ok": true,
+      "detail": "{\"keys\":[\"share\",\"sharecode\",\"target\"],\"targetLen\":32,\"targetState\":\"#1流星·0100:37.418目标#2\"}"
+    },
+    {
+      "item": "横屏776x402 未登录接收有效影子链接：显示公开影子与冻结时间、隐藏登录专属入口、不自动领证/开赛",
+      "ok": true,
+      "detail": "{\"state\":\"公开影子 00:37.418 · 个人差距仍以本机最佳为准\",\"openInfo\":{\"state\":\"公开影子 00:37.418 · 个人差距仍以本机最佳为准\",\"startHidden\":false,\"consentHidden\":true,\"manageHidden\":true,\"meta\":\"未登录 · 离线游玩不受影响\"},\"claimBefore\":0}"
+    },
+    {
+      "item": "横屏776x402 接收者主动点击开始后真实领取凭证并进入比赛（携带影子回放）",
+      "ok": true,
+      "detail": "{\"racing\":{\"pauseHidden\":false,\"touchHidden\":false},\"claimAfter\":1}"
+    },
+    {
+      "item": "横屏776x402 接收者流程无页面脚本错误",
+      "ok": true,
+      "detail": "{\"errors\":[]}"
+    },
+    {
+      "item": "横屏776x402 退出登录撤销旧会话，重新登录获得新会话",
+      "ok": true,
+      "detail": "{\"outOk\":true,\"sessionCleared\":true,\"newSession\":true}"
+    },
+    {
+      "item": "横屏776x402 重新登录后查询并撤销影子：列表清空",
+      "ok": true,
+      "detail": "{\"listBeforeRevoke\":\"影子 00:37.418 分享撤销\",\"revokeState\":\"当前没有有效的公开影子。\"}"
+    },
+    {
+      "item": "横屏776x402 已撤销影子链接：明确不可用、隐藏开赛、不自动领证/开赛",
+      "ok": true,
+      "detail": "{\"revokedState\":\"影子已失效或暂不可用，未切换其他赛题。\",\"revokedUi\":{\"startHidden\":true,\"pauseHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\"},\"claimCalls\":0}"
+    },
+    {
+      "item": "横屏776x402 无效格式影子链接：明确不可用、隐藏开赛",
+      "ok": true,
+      "detail": "{\"invalidState\":\"影子链接无效，无法进入该挑战。\",\"invalidStartHidden\":true}"
+    },
+    {
+      "item": "横屏776x402 不存在影子引用：明确不可用、隐藏开赛",
+      "ok": true,
+      "detail": "{\"missState\":\"影子已失效或暂不可用，未切换其他赛题。\",\"missStartHidden\":true}"
+    },
+    {
+      "item": "横屏776x402 旧分享链接自动打开当前赛题且不触发影子读取",
+      "ok": true,
+      "detail": "{\"oldOpen\":{\"state\":\"好友分享的每日挑战 #11 仍可参与，点「开始挑战」进入。\",\"startHidden\":false,\"ghostState\":\"\"},\"oldGhostDelta\":0,\"oldClaimDelta\":0}"
+    },
+    {
+      "item": "横屏776x402 好友目标链接自动打开并显示榜单目标（不自动领证）",
+      "ok": true,
+      "detail": "{\"tOpen\":{\"state\":\"榜单目标 00:37.418 · 有效期至 2026/12/26 00:00（北京时间）\",\"startHidden\":false},\"tClaims\":0}"
+    },
+    {
+      "item": "横屏776x402 未登录链接检查无页面脚本错误",
+      "ok": true,
+      "detail": "{\"errors\":[]}"
+    },
+    {
+      "item": "横屏776x402 主流程无页面脚本错误",
+      "ok": true,
+      "detail": "{\"errors\":[]}"
+    },
+    {
+      "item": "PC1280x800 登录测试账号 10007（真实登录界面，不读写存档/密码）",
+      "ok": true,
+      "detail": "{\"meta\":\"已登录 · 编号 10007 · bot\"}"
+    },
+    {
+      "item": "PC1280x800 每日面板加载当前赛题 R1-000LFVQ，登录态显示公开勾选（默认关闭）与管理入口",
+      "ok": true,
+      "detail": "{\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"startHidden\":false,\"shareHidden\":false,\"consentHidden\":false,\"consentChecked\":false,\"manageHidden\":false}"
+    },
+    {
+      "item": "PC1280x800 登录面板布局：勾选框/我的公开影子可滚动到达、命中可点击且无横向溢出",
+      "ok": true,
+      "detail": "{\"consentM\":{\"visible\":true,\"size\":[22,22],\"inViewport\":true,\"inDialogHoriz\":true,\"hit\":true,\"overflowX\":true},\"manageM\":{\"visible\":true,\"size\":[378,44],\"inViewport\":true,\"inDialogHoriz\":true,\"hit\":true,\"overflowX\":true},\"overflow\":{\"scrollWidth\":418,\"clientWidth\":418}}"
+    },
+    {
+      "item": "PC1280x800 逐次勾选同意：完整单圈提交成功并创建公开影子（实时完成，未修改产品代码）",
+      "ok": true,
+      "detail": "{\"status\":\"提交成功 · 当前第 3 名 · 影子已公开，可在挑战榜管理\",\"elapsedSec\":40.9}"
+    },
+    {
+      "item": "PC1280x800 返回挑战榜：本轮成绩出现在榜单，下一次开赛公开勾选恢复默认关闭",
+      "ok": true,
+      "detail": "{\"consentReset\":{\"checked\":false,\"hidden\":false},\"rows\":3}"
+    },
+    {
+      "item": "PC1280x800 我的公开影子列表：布局可点击、分享/撤销按钮可用且无横向溢出",
+      "ok": true,
+      "detail": "{\"text\":\"影子 00:37.418 分享撤销\",\"btns\":[{\"text\":\"分享\",\"w\":378,\"h\":44,\"top\":519,\"inDialog\":true,\"clickable\":true,\"hit\":\"BUTTON\"},{\"text\":\"撤销\",\"w\":378,\"h\":44,\"top\":569,\"inDialog\":true,\"clickable\":true,\"hit\":\"BUTTON\"}],\"overflow\":true}"
+    },
+    {
+      "item": "PC1280x800 影子分享：链接参数仅 sharecode+ghost，不含账号/密码/会话/游客 key",
+      "ok": true,
+      "detail": "{\"keys\":[\"ghost\",\"sharecode\"],\"ghostLen\":32,\"secretFound\":false,\"afterShare\":{\"hidden\":true,\"value\":\"\"}}"
+    },
+    {
+      "item": "PC1280x800 旧「分享挑战」仍可用：仅生成 sharecode+share 链接并可分享",
+      "ok": true,
+      "detail": "{\"keys\":[\"share\",\"sharecode\"],\"share\":\"11.1\",\"state\":\"已通过系统分享发送。\"}"
+    },
+    {
+      "item": "PC1280x800 好友目标仍可用：榜单目标可生成并分享 sharecode+share+target 链接",
+      "ok": true,
+      "detail": "{\"keys\":[\"share\",\"sharecode\",\"target\"],\"targetLen\":32,\"targetState\":\"#1流星·0100:37.418目标#2\"}"
+    },
+    {
+      "item": "PC1280x800 未登录接收有效影子链接：显示公开影子与冻结时间、隐藏登录专属入口、不自动领证/开赛",
+      "ok": true,
+      "detail": "{\"state\":\"公开影子 00:37.418 · 个人差距仍以本机最佳为准\",\"openInfo\":{\"state\":\"公开影子 00:37.418 · 个人差距仍以本机最佳为准\",\"startHidden\":false,\"consentHidden\":true,\"manageHidden\":true,\"meta\":\"未登录 · 离线游玩不受影响\"},\"claimBefore\":0}"
+    },
+    {
+      "item": "PC1280x800 接收者主动点击开始后真实领取凭证并进入比赛（携带影子回放）",
+      "ok": true,
+      "detail": "{\"racing\":{\"pauseHidden\":false,\"touchHidden\":true},\"claimAfter\":1}"
+    },
+    {
+      "item": "PC1280x800 接收者流程无页面脚本错误",
+      "ok": true,
+      "detail": "{\"errors\":[]}"
+    },
+    {
+      "item": "PC1280x800 退出登录撤销旧会话，重新登录获得新会话",
+      "ok": true,
+      "detail": "{\"outOk\":true,\"sessionCleared\":true,\"newSession\":true}"
+    },
+    {
+      "item": "PC1280x800 重新登录后查询并撤销影子：列表清空",
+      "ok": true,
+      "detail": "{\"listBeforeRevoke\":\"影子 00:37.418 分享撤销\",\"revokeState\":\"当前没有有效的公开影子。\"}"
+    },
+    {
+      "item": "PC1280x800 已撤销影子链接：明确不可用、隐藏开赛、不自动领证/开赛",
+      "ok": true,
+      "detail": "{\"revokedState\":\"影子已失效或暂不可用，未切换其他赛题。\",\"revokedUi\":{\"startHidden\":true,\"pauseHidden\":true,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\"},\"claimCalls\":0}"
+    },
+    {
+      "item": "PC1280x800 无效格式影子链接：明确不可用、隐藏开赛",
+      "ok": true,
+      "detail": "{\"invalidState\":\"影子链接无效，无法进入该挑战。\",\"invalidStartHidden\":true}"
+    },
+    {
+      "item": "PC1280x800 不存在影子引用：明确不可用、隐藏开赛",
+      "ok": true,
+      "detail": "{\"missState\":\"影子已失效或暂不可用，未切换其他赛题。\",\"missStartHidden\":true}"
+    },
+    {
+      "item": "PC1280x800 旧分享链接自动打开当前赛题且不触发影子读取",
+      "ok": true,
+      "detail": "{\"oldOpen\":{\"state\":\"好友分享的每日挑战 #11 仍可参与，点「开始挑战」进入。\",\"startHidden\":false,\"ghostState\":\"\"},\"oldGhostDelta\":0,\"oldClaimDelta\":0}"
+    },
+    {
+      "item": "PC1280x800 好友目标链接自动打开并显示榜单目标（不自动领证）",
+      "ok": true,
+      "detail": "{\"tOpen\":{\"state\":\"榜单目标 00:37.418 · 有效期至 2026/12/26 00:00（北京时间）\",\"startHidden\":false},\"tClaims\":0}"
+    },
+    {
+      "item": "PC1280x800 未登录链接检查无页面脚本错误",
+      "ok": true,
+      "detail": "{\"errors\":[]}"
+    },
+    {
+      "item": "PC1280x800 旧每日挑战（登录但未勾选公开）：走旧提交路径成功，未提示影子已公开",
+      "ok": true,
+      "detail": "{\"unchecked\":{\"checked\":false,\"hidden\":false,\"meta\":\"已登录 · 编号 10007 · bot\"},\"status\":\"提交成功 · 当前第 4 名\",\"elapsedSec\":40.9}"
+    },
+    {
+      "item": "PC1280x800 主流程无页面脚本错误",
+      "ok": true,
+      "detail": "{\"errors\":[]}"
+    }
+  ]
+}
