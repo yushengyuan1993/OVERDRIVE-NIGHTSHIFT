@@ -358,6 +358,11 @@ async function uiLogout(s) {
             { seen, wrapped, first, gLayout, gHits });
 
           async function chooseNew(code, idx, name) {
+            if (await page.evaluate(() => document.getElementById('garage').hidden)) {
+              await clickSafe(page, vp, '#garageButton');
+              await page.waitForFunction(() => !document.getElementById('garage').hidden, null, { timeout: 8000 });
+              await page.waitForTimeout(120);
+            }
             for (let i = 0; i < 8; i++) {
               const cur = await page.evaluate(() => document.getElementById('modelCode').textContent.trim());
               if (cur === code) break;
