@@ -1,0 +1,664 @@
+{
+  "environment": {
+    "browser": "Playwright + 桌面 Chrome (channel=chrome, headless)，模拟视口，非实体手机",
+    "url": "https://game.invalid/?sharecode=QRQW5M6N5G（隔离页面，非线上部署页）",
+    "source": "overdrive.html（本地当前源码）",
+    "mock": "页面路由拦截插入受控内存 SDK；无真实网络、无真实云端/数据库访问",
+    "testAccount": "合成账号 10007 / 密码 H6FBx8 仅由受控 SDK 校验，未登录或修改真实账号",
+    "viewports": [
+      "竖屏402x776（触控模拟）",
+      "横屏776x402（触控模拟）",
+      "PC1280x800（桌面）"
+    ],
+    "chromeVersion": "159.0.8154.113"
+  },
+  "startedAt": "2026-12-25T02:19:04.907Z",
+  "durationMs": 75633,
+  "total": 107,
+  "passed": 107,
+  "failed": 0,
+  "results": [
+    {
+      "section": "A 正常加载 · 三视口 × 登录/未登录",
+      "item": "竖屏402x776/未登录 正常加载：账号/每日入口可见，两模块各初始化一次",
+      "ok": true,
+      "detail": "{\"creates\":2,\"dHidden\":false,\"aHidden\":false,\"sdk\":true}"
+    },
+    {
+      "section": "A 正常加载 · 三视口 × 登录/未登录",
+      "item": "竖屏402x776/未登录 正常加载：重复 load 事件不重复初始化",
+      "ok": true,
+      "detail": "{\"creates\":2}"
+    },
+    {
+      "section": "A 正常加载 · 三视口 × 登录/未登录",
+      "item": "竖屏402x776/未登录 未登录账号面板：状态正确、入口可点、无横向溢出",
+      "ok": true,
+      "detail": "{\"acc\":{\"open\":true,\"meta\":\"未登录 · 离线游玩不受影响\",\"outHidden\":false,\"inHidden\":true,\"label\":\"账号\",\"session\":null},\"hit\":{\"hidden\":false,\"display\":\"inline-flex\",\"visibility\":\"visible\",\"w\":316,\"h\":44,\"x\":43,\"y\":537,\"right\":359,\"bottom\":581,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogin\",\"scrollW\":316,\"clientW\":316},\"ov\":{\"vw\":402,\"vh\":776,\"docScrollW\":402,\"bodyScrollW\":402,\"docOverflow\":false,\"dialogs\":[{\"id\":\"account\",\"left\":14,\"right\":388,\"top\":166,\"bottom\":610,\"w\":374,\"h\":445,\"inViewport\":true,\"scrollW\":372,\"clientW\":372,\"scrollH\":443,\"clientH\":443}]}}"
+    },
+    {
+      "section": "A 正常加载 · 三视口 × 登录/未登录",
+      "item": "竖屏402x776/未登录 每日挑战面板：赛题加载、开始/分享可用、可滚动点击、无溢出",
+      "ok": true,
+      "detail": "{\"daily\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"list\":\"今天还没有成绩，抢占榜首。\",\"consentHidden\":true,\"manageHidden\":true,\"rpcs\":[\"current_challenge\",\"my_rank\"],\"rest\":[\"daily_best\"]},\"startHit\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":336,\"h\":44,\"x\":33,\"y\":346,\"right\":369,\"bottom\":390,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\",\"scrollW\":336,\"clientW\":336},\"shareHit\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":336,\"h\":44,\"x\":33,\"y\":398,\"right\":369,\"bottom\":442,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\",\"scrollW\":334,\"clientW\":334},\"dov\":{\"vw\":402,\"vh\":776,\"docScrollW\":402,\"bodyScrollW\":402,\"docOverflow\":false,\"dialogs\":[{\"id\":\"daily\",\"left\":12,\"right\":390,\"top\":149,\"bottom\":627,\"w\":378,\"h\":478,\"inViewport\":true,\"scrollW\":376,\"clientW\":376,\"scrollH\":476,\"clientH\":476}]}}"
+    },
+    {
+      "section": "A 正常加载 · 三视口 × 登录/未登录",
+      "item": "竖屏402x776/未登录 既有分享入口：仅分享公开标识，无账号/游客/令牌信息",
+      "ok": true,
+      "detail": "{\"share\":{\"text\":\"超限环线 · 每日挑战 #11\\n赛题 R1-000LFVQ · 小雨 · 单圈计时 · 取今日最快圈\\n打开挑战：https://game.invalid/?sharecode=QRQW5M6N5G&share=11.1\",\"state\":\"分享文本已复制，可发送给朋友。\",\"textHidden\":true},\"keys\":[\"share\",\"sharecode\"],\"urlText\":\"https://game.invalid/?sharecode=QRQW5M6N5G&share=11.1\"}"
+    },
+    {
+      "section": "A 正常加载 · 三视口 × 登录/未登录",
+      "item": "竖屏402x776/未登录 首页布局与入口可用性",
+      "ok": true,
+      "detail": "{\"home\":{\"homeVisible\":true,\"startVisible\":true,\"active\":false,\"label\":\"账号\"},\"hitD\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":44,\"h\":44,\"x\":8,\"y\":14,\"right\":52,\"bottom\":58,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyButton\",\"scrollW\":42,\"clientW\":42},\"hitA\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":44,\"h\":44,\"x\":57,\"y\":14,\"right\":101,\"bottom\":58,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountButton\",\"scrollW\":42,\"clientW\":42},\"hov\":{\"vw\":402,\"vh\":776,\"docScrollW\":402,\"bodyScrollW\":402,\"docOverflow\":false,\"dialogs\":[]},\"errors\":[]}"
+    },
+    {
+      "section": "A 正常加载 · 三视口 × 登录/未登录",
+      "item": "竖屏402x776/登录 正常加载：账号/每日入口可见，两模块各初始化一次",
+      "ok": true,
+      "detail": "{\"creates\":2,\"dHidden\":false,\"aHidden\":false,\"sdk\":true}"
+    },
+    {
+      "section": "A 正常加载 · 三视口 × 登录/未登录",
+      "item": "竖屏402x776/登录 正常加载：重复 load 事件不重复初始化",
+      "ok": true,
+      "detail": "{\"creates\":2}"
+    },
+    {
+      "section": "A 正常加载 · 三视口 × 登录/未登录",
+      "item": "竖屏402x776/登录 合成账号 10007 登录：凭据由受控 SDK 校验，登录态与资料正确",
+      "ok": true,
+      "detail": "{\"acc\":{\"open\":true,\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"label\":\"已登录\",\"inHidden\":false,\"outHidden\":true,\"myNo\":\"10007\",\"myName\":\"verify_10007\",\"note\":\"登录成功。\",\"sessionToken\":\"SYNTH-TOKEN-10007\",\"profile\":{\"account_no\":10007,\"username\":\"verify_10007\"},\"loginCalls\":[{\"name\":\"account_login_identity\",\"params\":{\"p_login_type\":\"ACCOUNT_NO\",\"p_identifier\":\"10007\",\"p_access_code\":\"H6FBx8\"},\"at\":1432.4000000953674}]},\"loginHit\":{\"hidden\":false,\"display\":\"inline-flex\",\"visibility\":\"visible\",\"w\":316,\"h\":44,\"x\":43,\"y\":537,\"right\":359,\"bottom\":581,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogin\",\"scrollW\":316,\"clientW\":316},\"ov\":{\"vw\":402,\"vh\":776,\"docScrollW\":402,\"bodyScrollW\":402,\"docOverflow\":false,\"dialogs\":[{\"id\":\"account\",\"left\":14,\"right\":388,\"top\":27,\"bottom\":749,\"w\":374,\"h\":722,\"inViewport\":true,\"scrollW\":372,\"clientW\":372,\"scrollH\":720,\"clientH\":720}]}}"
+    },
+    {
+      "section": "A 正常加载 · 三视口 × 登录/未登录",
+      "item": "竖屏402x776/登录 登录后账号面板布局与横向溢出",
+      "ok": true,
+      "detail": "{\"vw\":402,\"vh\":776,\"docScrollW\":402,\"bodyScrollW\":402,\"docOverflow\":false,\"dialogs\":[{\"id\":\"account\",\"left\":14,\"right\":388,\"top\":27,\"bottom\":749,\"w\":374,\"h\":722,\"inViewport\":true,\"scrollW\":372,\"clientW\":372,\"scrollH\":720,\"clientH\":720}]}"
+    },
+    {
+      "section": "A 正常加载 · 三视口 × 登录/未登录",
+      "item": "竖屏402x776/登录 每日挑战面板：赛题加载、开始/分享可用、可滚动点击、无溢出",
+      "ok": true,
+      "detail": "{\"daily\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"list\":\"今天还没有成绩，抢占榜首。\",\"consentHidden\":false,\"manageHidden\":false,\"rpcs\":[\"account_login_identity\",\"save_download\",\"current_challenge\",\"my_rank\"],\"rest\":[\"daily_best\"]},\"startHit\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":336,\"h\":44,\"x\":33,\"y\":346,\"right\":369,\"bottom\":390,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\",\"scrollW\":336,\"clientW\":336},\"shareHit\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":336,\"h\":44,\"x\":33,\"y\":398,\"right\":369,\"bottom\":442,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\",\"scrollW\":334,\"clientW\":334},\"dov\":{\"vw\":402,\"vh\":776,\"docScrollW\":402,\"bodyScrollW\":402,\"docOverflow\":false,\"dialogs\":[{\"id\":\"daily\",\"left\":12,\"right\":390,\"top\":97,\"bottom\":679,\"w\":378,\"h\":582,\"inViewport\":true,\"scrollW\":376,\"clientW\":376,\"scrollH\":580,\"clientH\":580}]}}"
+    },
+    {
+      "section": "A 正常加载 · 三视口 × 登录/未登录",
+      "item": "竖屏402x776/登录 既有分享入口：仅分享公开标识，无账号/游客/令牌信息",
+      "ok": true,
+      "detail": "{\"share\":{\"text\":\"超限环线 · 每日挑战 #11\\n赛题 R1-000LFVQ · 小雨 · 单圈计时 · 取今日最快圈\\n打开挑战：https://game.invalid/?sharecode=QRQW5M6N5G&share=11.1\",\"state\":\"分享文本已复制，可发送给朋友。\",\"textHidden\":true},\"keys\":[\"share\",\"sharecode\"],\"urlText\":\"https://game.invalid/?sharecode=QRQW5M6N5G&share=11.1\"}"
+    },
+    {
+      "section": "A 正常加载 · 三视口 × 登录/未登录",
+      "item": "竖屏402x776/登录 首页布局与入口可用性",
+      "ok": true,
+      "detail": "{\"home\":{\"homeVisible\":true,\"startVisible\":true,\"active\":false,\"label\":\"已登录\"},\"hitD\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":44,\"h\":44,\"x\":8,\"y\":14,\"right\":52,\"bottom\":58,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyButton\",\"scrollW\":42,\"clientW\":42},\"hitA\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":44,\"h\":44,\"x\":57,\"y\":14,\"right\":101,\"bottom\":58,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountButton\",\"scrollW\":42,\"clientW\":42},\"hov\":{\"vw\":402,\"vh\":776,\"docScrollW\":402,\"bodyScrollW\":402,\"docOverflow\":false,\"dialogs\":[]},\"errors\":[]}"
+    },
+    {
+      "section": "A 正常加载 · 三视口 × 登录/未登录",
+      "item": "横屏776x402/未登录 正常加载：账号/每日入口可见，两模块各初始化一次",
+      "ok": true,
+      "detail": "{\"creates\":2,\"dHidden\":false,\"aHidden\":false,\"sdk\":true}"
+    },
+    {
+      "section": "A 正常加载 · 三视口 × 登录/未登录",
+      "item": "横屏776x402/未登录 正常加载：重复 load 事件不重复初始化",
+      "ok": true,
+      "detail": "{\"creates\":2}"
+    },
+    {
+      "section": "A 正常加载 · 三视口 × 登录/未登录",
+      "item": "横屏776x402/未登录 未登录账号面板：状态正确、入口可点、无横向溢出",
+      "ok": true,
+      "detail": "{\"acc\":{\"open\":true,\"meta\":\"未登录 · 离线游玩不受影响\",\"outHidden\":false,\"inHidden\":true,\"label\":\"账号\",\"session\":null},\"hit\":{\"hidden\":false,\"display\":\"inline-flex\",\"visibility\":\"visible\",\"w\":357,\"h\":44,\"x\":210,\"y\":313,\"right\":567,\"bottom\":357,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogin\",\"scrollW\":357,\"clientW\":357},\"ov\":{\"vw\":776,\"vh\":402,\"docScrollW\":776,\"bodyScrollW\":776,\"docOverflow\":false,\"dialogs\":[{\"id\":\"account\",\"left\":181,\"right\":596,\"top\":14,\"bottom\":388,\"w\":415,\"h\":374,\"inViewport\":true,\"scrollW\":413,\"clientW\":413,\"scrollH\":372,\"clientH\":372}]}}"
+    },
+    {
+      "section": "A 正常加载 · 三视口 × 登录/未登录",
+      "item": "横屏776x402/未登录 每日挑战面板：赛题加载、开始/分享可用、可滚动点击、无溢出",
+      "ok": true,
+      "detail": "{\"daily\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"list\":\"今天还没有成绩，抢占榜首。\",\"consentHidden\":true,\"manageHidden\":true,\"rpcs\":[\"current_challenge\",\"my_rank\"],\"rest\":[\"daily_best\"]},\"startHit\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":281,\"h\":44,\"x\":36,\"y\":201,\"right\":318,\"bottom\":245,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\",\"scrollW\":281,\"clientW\":281},\"shareHit\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":281,\"h\":44,\"x\":36,\"y\":253,\"right\":318,\"bottom\":297,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\",\"scrollW\":279,\"clientW\":279},\"dov\":{\"vw\":776,\"vh\":402,\"docScrollW\":776,\"bodyScrollW\":776,\"docOverflow\":false,\"dialogs\":[{\"id\":\"daily\",\"left\":19,\"right\":757,\"top\":14,\"bottom\":388,\"w\":737,\"h\":374,\"inViewport\":true,\"scrollW\":735,\"clientW\":735,\"scrollH\":372,\"clientH\":372}]}}"
+    },
+    {
+      "section": "A 正常加载 · 三视口 × 登录/未登录",
+      "item": "横屏776x402/未登录 既有分享入口：仅分享公开标识，无账号/游客/令牌信息",
+      "ok": true,
+      "detail": "{\"share\":{\"text\":\"超限环线 · 每日挑战 #11\\n赛题 R1-000LFVQ · 小雨 · 单圈计时 · 取今日最快圈\\n打开挑战：https://game.invalid/?sharecode=QRQW5M6N5G&share=11.1\",\"state\":\"分享文本已复制，可发送给朋友。\",\"textHidden\":true},\"keys\":[\"share\",\"sharecode\"],\"urlText\":\"https://game.invalid/?sharecode=QRQW5M6N5G&share=11.1\"}"
+    },
+    {
+      "section": "A 正常加载 · 三视口 × 登录/未登录",
+      "item": "横屏776x402/未登录 首页布局与入口可用性",
+      "ok": true,
+      "detail": "{\"home\":{\"homeVisible\":true,\"startVisible\":true,\"active\":false,\"label\":\"账号\"},\"hitD\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":97,\"h\":44,\"x\":206,\"y\":6,\"right\":303,\"bottom\":50,\"inViewport\":true,\"hit\":true,\"hitEl\":\"SPAN\",\"scrollW\":95,\"clientW\":95},\"hitA\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":63,\"h\":44,\"x\":310,\"y\":6,\"right\":373,\"bottom\":50,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountLabel\",\"scrollW\":61,\"clientW\":61},\"hov\":{\"vw\":776,\"vh\":402,\"docScrollW\":776,\"bodyScrollW\":776,\"docOverflow\":false,\"dialogs\":[]},\"errors\":[]}"
+    },
+    {
+      "section": "A 正常加载 · 三视口 × 登录/未登录",
+      "item": "横屏776x402/登录 正常加载：账号/每日入口可见，两模块各初始化一次",
+      "ok": true,
+      "detail": "{\"creates\":2,\"dHidden\":false,\"aHidden\":false,\"sdk\":true}"
+    },
+    {
+      "section": "A 正常加载 · 三视口 × 登录/未登录",
+      "item": "横屏776x402/登录 正常加载：重复 load 事件不重复初始化",
+      "ok": true,
+      "detail": "{\"creates\":2}"
+    },
+    {
+      "section": "A 正常加载 · 三视口 × 登录/未登录",
+      "item": "横屏776x402/登录 合成账号 10007 登录：凭据由受控 SDK 校验，登录态与资料正确",
+      "ok": true,
+      "detail": "{\"acc\":{\"open\":true,\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"label\":\"已登录\",\"inHidden\":false,\"outHidden\":true,\"myNo\":\"10007\",\"myName\":\"verify_10007\",\"note\":\"登录成功。\",\"sessionToken\":\"SYNTH-TOKEN-10007\",\"profile\":{\"account_no\":10007,\"username\":\"verify_10007\"},\"loginCalls\":[{\"name\":\"account_login_identity\",\"params\":{\"p_login_type\":\"ACCOUNT_NO\",\"p_identifier\":\"10007\",\"p_access_code\":\"H6FBx8\"},\"at\":1344.8000001907349}]},\"loginHit\":{\"hidden\":false,\"display\":\"inline-flex\",\"visibility\":\"visible\",\"w\":357,\"h\":44,\"x\":210,\"y\":313,\"right\":567,\"bottom\":357,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogin\",\"scrollW\":357,\"clientW\":357},\"ov\":{\"vw\":776,\"vh\":402,\"docScrollW\":776,\"bodyScrollW\":776,\"docOverflow\":false,\"dialogs\":[{\"id\":\"account\",\"left\":181,\"right\":596,\"top\":14,\"bottom\":388,\"w\":415,\"h\":374,\"inViewport\":true,\"scrollW\":413,\"clientW\":413,\"scrollH\":372,\"clientH\":372}]}}"
+    },
+    {
+      "section": "A 正常加载 · 三视口 × 登录/未登录",
+      "item": "横屏776x402/登录 登录后账号面板布局与横向溢出",
+      "ok": true,
+      "detail": "{\"vw\":776,\"vh\":402,\"docScrollW\":776,\"bodyScrollW\":776,\"docOverflow\":false,\"dialogs\":[{\"id\":\"account\",\"left\":181,\"right\":596,\"top\":14,\"bottom\":388,\"w\":415,\"h\":374,\"inViewport\":true,\"scrollW\":413,\"clientW\":413,\"scrollH\":372,\"clientH\":372}]}"
+    },
+    {
+      "section": "A 正常加载 · 三视口 × 登录/未登录",
+      "item": "横屏776x402/登录 每日挑战面板：赛题加载、开始/分享可用、可滚动点击、无溢出",
+      "ok": true,
+      "detail": "{\"daily\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"list\":\"今天还没有成绩，抢占榜首。\",\"consentHidden\":false,\"manageHidden\":false,\"rpcs\":[\"account_login_identity\",\"save_download\",\"current_challenge\",\"my_rank\"],\"rest\":[\"daily_best\"]},\"startHit\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":281,\"h\":44,\"x\":36,\"y\":253,\"right\":318,\"bottom\":297,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\",\"scrollW\":281,\"clientW\":281},\"shareHit\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":281,\"h\":44,\"x\":36,\"y\":305,\"right\":318,\"bottom\":349,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\",\"scrollW\":279,\"clientW\":279},\"dov\":{\"vw\":776,\"vh\":402,\"docScrollW\":776,\"bodyScrollW\":776,\"docOverflow\":false,\"dialogs\":[{\"id\":\"daily\",\"left\":19,\"right\":757,\"top\":14,\"bottom\":388,\"w\":737,\"h\":374,\"inViewport\":true,\"scrollW\":735,\"clientW\":735,\"scrollH\":372,\"clientH\":372}]}}"
+    },
+    {
+      "section": "A 正常加载 · 三视口 × 登录/未登录",
+      "item": "横屏776x402/登录 既有分享入口：仅分享公开标识，无账号/游客/令牌信息",
+      "ok": true,
+      "detail": "{\"share\":{\"text\":\"超限环线 · 每日挑战 #11\\n赛题 R1-000LFVQ · 小雨 · 单圈计时 · 取今日最快圈\\n打开挑战：https://game.invalid/?sharecode=QRQW5M6N5G&share=11.1\",\"state\":\"分享文本已复制，可发送给朋友。\",\"textHidden\":true},\"keys\":[\"share\",\"sharecode\"],\"urlText\":\"https://game.invalid/?sharecode=QRQW5M6N5G&share=11.1\"}"
+    },
+    {
+      "section": "A 正常加载 · 三视口 × 登录/未登录",
+      "item": "横屏776x402/登录 首页布局与入口可用性",
+      "ok": true,
+      "detail": "{\"home\":{\"homeVisible\":true,\"startVisible\":true,\"active\":false,\"label\":\"已登录\"},\"hitD\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":97,\"h\":44,\"x\":194,\"y\":6,\"right\":291,\"bottom\":50,\"inViewport\":true,\"hit\":true,\"hitEl\":\"SPAN\",\"scrollW\":95,\"clientW\":95},\"hitA\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":75,\"h\":44,\"x\":298,\"y\":6,\"right\":373,\"bottom\":50,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountLabel\",\"scrollW\":73,\"clientW\":73},\"hov\":{\"vw\":776,\"vh\":402,\"docScrollW\":776,\"bodyScrollW\":776,\"docOverflow\":false,\"dialogs\":[]},\"errors\":[]}"
+    },
+    {
+      "section": "A 正常加载 · 三视口 × 登录/未登录",
+      "item": "PC1280x800/未登录 正常加载：账号/每日入口可见，两模块各初始化一次",
+      "ok": true,
+      "detail": "{\"creates\":2,\"dHidden\":false,\"aHidden\":false,\"sdk\":true}"
+    },
+    {
+      "section": "A 正常加载 · 三视口 × 登录/未登录",
+      "item": "PC1280x800/未登录 正常加载：重复 load 事件不重复初始化",
+      "ok": true,
+      "detail": "{\"creates\":2}"
+    },
+    {
+      "section": "A 正常加载 · 三视口 × 登录/未登录",
+      "item": "PC1280x800/未登录 未登录账号面板：状态正确、入口可点、无横向溢出",
+      "ok": true,
+      "detail": "{\"acc\":{\"open\":true,\"meta\":\"未登录 · 离线游玩不受影响\",\"outHidden\":false,\"inHidden\":true,\"label\":\"账号\",\"session\":null},\"hit\":{\"hidden\":false,\"display\":\"inline-flex\",\"visibility\":\"visible\",\"w\":357,\"h\":44,\"x\":462,\"y\":549,\"right\":819,\"bottom\":593,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogin\",\"scrollW\":357,\"clientW\":357},\"ov\":{\"vw\":1280,\"vh\":800,\"docScrollW\":1280,\"bodyScrollW\":1280,\"docOverflow\":false,\"dialogs\":[{\"id\":\"account\",\"left\":433,\"right\":848,\"top\":178,\"bottom\":622,\"w\":415,\"h\":445,\"inViewport\":true,\"scrollW\":413,\"clientW\":413,\"scrollH\":443,\"clientH\":443}]}}"
+    },
+    {
+      "section": "A 正常加载 · 三视口 × 登录/未登录",
+      "item": "PC1280x800/未登录 每日挑战面板：赛题加载、开始/分享可用、可滚动点击、无溢出",
+      "ok": true,
+      "detail": "{\"daily\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"list\":\"今天还没有成绩，抢占榜首。\",\"consentHidden\":true,\"manageHidden\":true,\"rpcs\":[\"current_challenge\",\"my_rank\"],\"rest\":[\"daily_best\"]},\"startHit\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":378,\"h\":44,\"x\":451,\"y\":358,\"right\":829,\"bottom\":402,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\",\"scrollW\":378,\"clientW\":378},\"shareHit\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":378,\"h\":44,\"x\":451,\"y\":410,\"right\":829,\"bottom\":454,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\",\"scrollW\":376,\"clientW\":376},\"dov\":{\"vw\":1280,\"vh\":800,\"docScrollW\":1280,\"bodyScrollW\":1280,\"docOverflow\":false,\"dialogs\":[{\"id\":\"daily\",\"left\":430,\"right\":850,\"top\":161,\"bottom\":639,\"w\":420,\"h\":478,\"inViewport\":true,\"scrollW\":418,\"clientW\":418,\"scrollH\":476,\"clientH\":476}]}}"
+    },
+    {
+      "section": "A 正常加载 · 三视口 × 登录/未登录",
+      "item": "PC1280x800/未登录 既有分享入口：仅分享公开标识，无账号/游客/令牌信息",
+      "ok": true,
+      "detail": "{\"share\":{\"text\":\"超限环线 · 每日挑战 #11\\n赛题 R1-000LFVQ · 小雨 · 单圈计时 · 取今日最快圈\\n打开挑战：https://game.invalid/?sharecode=QRQW5M6N5G&share=11.1\",\"state\":\"分享文本已复制，可发送给朋友。\",\"textHidden\":true},\"keys\":[\"share\",\"sharecode\"],\"urlText\":\"https://game.invalid/?sharecode=QRQW5M6N5G&share=11.1\"}"
+    },
+    {
+      "section": "A 正常加载 · 三视口 × 登录/未登录",
+      "item": "PC1280x800/未登录 首页布局与入口可用性",
+      "ok": true,
+      "detail": "{\"home\":{\"homeVisible\":true,\"startVisible\":true,\"active\":false,\"label\":\"账号\"},\"hitD\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":109,\"h\":44,\"x\":650,\"y\":28,\"right\":759,\"bottom\":72,\"inViewport\":true,\"hit\":true,\"hitEl\":\"SPAN\",\"scrollW\":107,\"clientW\":107},\"hitA\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":71,\"h\":44,\"x\":769,\"y\":28,\"right\":840,\"bottom\":72,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountLabel\",\"scrollW\":69,\"clientW\":69},\"hov\":{\"vw\":1280,\"vh\":800,\"docScrollW\":1280,\"bodyScrollW\":1280,\"docOverflow\":false,\"dialogs\":[]},\"errors\":[]}"
+    },
+    {
+      "section": "A 正常加载 · 三视口 × 登录/未登录",
+      "item": "PC1280x800/登录 正常加载：账号/每日入口可见，两模块各初始化一次",
+      "ok": true,
+      "detail": "{\"creates\":2,\"dHidden\":false,\"aHidden\":false,\"sdk\":true}"
+    },
+    {
+      "section": "A 正常加载 · 三视口 × 登录/未登录",
+      "item": "PC1280x800/登录 正常加载：重复 load 事件不重复初始化",
+      "ok": true,
+      "detail": "{\"creates\":2}"
+    },
+    {
+      "section": "A 正常加载 · 三视口 × 登录/未登录",
+      "item": "PC1280x800/登录 合成账号 10007 登录：凭据由受控 SDK 校验，登录态与资料正确",
+      "ok": true,
+      "detail": "{\"acc\":{\"open\":true,\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"label\":\"已登录\",\"inHidden\":false,\"outHidden\":true,\"myNo\":\"10007\",\"myName\":\"verify_10007\",\"note\":\"登录成功。\",\"sessionToken\":\"SYNTH-TOKEN-10007\",\"profile\":{\"account_no\":10007,\"username\":\"verify_10007\"},\"loginCalls\":[{\"name\":\"account_login_identity\",\"params\":{\"p_login_type\":\"ACCOUNT_NO\",\"p_identifier\":\"10007\",\"p_access_code\":\"H6FBx8\"},\"at\":1709.7999997138977}]},\"loginHit\":{\"hidden\":false,\"display\":\"inline-flex\",\"visibility\":\"visible\",\"w\":357,\"h\":44,\"x\":462,\"y\":549,\"right\":819,\"bottom\":593,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogin\",\"scrollW\":357,\"clientW\":357},\"ov\":{\"vw\":1280,\"vh\":800,\"docScrollW\":1280,\"bodyScrollW\":1280,\"docOverflow\":false,\"dialogs\":[{\"id\":\"account\",\"left\":433,\"right\":848,\"top\":28,\"bottom\":772,\"w\":415,\"h\":744,\"inViewport\":true,\"scrollW\":413,\"clientW\":413,\"scrollH\":742,\"clientH\":742}]}}"
+    },
+    {
+      "section": "A 正常加载 · 三视口 × 登录/未登录",
+      "item": "PC1280x800/登录 登录后账号面板布局与横向溢出",
+      "ok": true,
+      "detail": "{\"vw\":1280,\"vh\":800,\"docScrollW\":1280,\"bodyScrollW\":1280,\"docOverflow\":false,\"dialogs\":[{\"id\":\"account\",\"left\":433,\"right\":848,\"top\":28,\"bottom\":772,\"w\":415,\"h\":744,\"inViewport\":true,\"scrollW\":413,\"clientW\":413,\"scrollH\":742,\"clientH\":742}]}"
+    },
+    {
+      "section": "A 正常加载 · 三视口 × 登录/未登录",
+      "item": "PC1280x800/登录 每日挑战面板：赛题加载、开始/分享可用、可滚动点击、无溢出",
+      "ok": true,
+      "detail": "{\"daily\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"list\":\"今天还没有成绩，抢占榜首。\",\"consentHidden\":false,\"manageHidden\":false,\"rpcs\":[\"account_login_identity\",\"save_download\",\"current_challenge\",\"my_rank\"],\"rest\":[\"daily_best\"]},\"startHit\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":378,\"h\":44,\"x\":451,\"y\":358,\"right\":829,\"bottom\":402,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\",\"scrollW\":378,\"clientW\":378},\"shareHit\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":378,\"h\":44,\"x\":451,\"y\":410,\"right\":829,\"bottom\":454,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\",\"scrollW\":376,\"clientW\":376},\"dov\":{\"vw\":1280,\"vh\":800,\"docScrollW\":1280,\"bodyScrollW\":1280,\"docOverflow\":false,\"dialogs\":[{\"id\":\"daily\",\"left\":430,\"right\":850,\"top\":109,\"bottom\":691,\"w\":420,\"h\":582,\"inViewport\":true,\"scrollW\":418,\"clientW\":418,\"scrollH\":580,\"clientH\":580}]}}"
+    },
+    {
+      "section": "A 正常加载 · 三视口 × 登录/未登录",
+      "item": "PC1280x800/登录 既有分享入口：仅分享公开标识，无账号/游客/令牌信息",
+      "ok": true,
+      "detail": "{\"share\":{\"text\":\"超限环线 · 每日挑战 #11\\n赛题 R1-000LFVQ · 小雨 · 单圈计时 · 取今日最快圈\\n打开挑战：https://game.invalid/?sharecode=QRQW5M6N5G&share=11.1\",\"state\":\"分享文本已复制，可发送给朋友。\",\"textHidden\":true},\"keys\":[\"share\",\"sharecode\"],\"urlText\":\"https://game.invalid/?sharecode=QRQW5M6N5G&share=11.1\"}"
+    },
+    {
+      "section": "A 正常加载 · 三视口 × 登录/未登录",
+      "item": "PC1280x800/登录 首页布局与入口可用性",
+      "ok": true,
+      "detail": "{\"home\":{\"homeVisible\":true,\"startVisible\":true,\"active\":false,\"label\":\"已登录\"},\"hitD\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":109,\"h\":44,\"x\":637,\"y\":28,\"right\":746,\"bottom\":72,\"inViewport\":true,\"hit\":true,\"hitEl\":\"SPAN\",\"scrollW\":107,\"clientW\":107},\"hitA\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":84,\"h\":44,\"x\":756,\"y\":28,\"right\":840,\"bottom\":72,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountLabel\",\"scrollW\":82,\"clientW\":82},\"hov\":{\"vw\":1280,\"vh\":800,\"docScrollW\":1280,\"bodyScrollW\":1280,\"docOverflow\":false,\"dialogs\":[]},\"errors\":[]}"
+    },
+    {
+      "section": "B SDK 超过 10 秒后加载恢复",
+      "item": "竖屏402x776/未登录 10.6 秒时：SDK 未到达，两入口保持隐藏且未初始化，离线首页可用",
+      "ok": true,
+      "detail": "{\"mid\":{\"dHidden\":true,\"aHidden\":true,\"creates\":0,\"sdk\":false,\"startVisible\":true,\"elapsed\":10576},\"sdkRequests\":1}"
+    },
+    {
+      "section": "B SDK 超过 10 秒后加载恢复",
+      "item": "横屏776x402/未登录 10.6 秒时：SDK 未到达，两入口保持隐藏且未初始化，离线首页可用",
+      "ok": true,
+      "detail": "{\"mid\":{\"dHidden\":true,\"aHidden\":true,\"creates\":0,\"sdk\":false,\"startVisible\":true,\"elapsed\":10535},\"sdkRequests\":1}"
+    },
+    {
+      "section": "B SDK 超过 10 秒后加载恢复",
+      "item": "竖屏402x776/登录 10.6 秒时：SDK 未到达，两入口保持隐藏且未初始化，离线首页可用",
+      "ok": true,
+      "detail": "{\"mid\":{\"dHidden\":true,\"aHidden\":true,\"creates\":0,\"sdk\":false,\"startVisible\":true,\"elapsed\":10563},\"sdkRequests\":1}"
+    },
+    {
+      "section": "B SDK 超过 10 秒后加载恢复",
+      "item": "横屏776x402/登录 10.6 秒时：SDK 未到达，两入口保持隐藏且未初始化，离线首页可用",
+      "ok": true,
+      "detail": "{\"mid\":{\"dHidden\":true,\"aHidden\":true,\"creates\":0,\"sdk\":false,\"startVisible\":true,\"elapsed\":10521},\"sdkRequests\":1}"
+    },
+    {
+      "section": "B SDK 超过 10 秒后加载恢复",
+      "item": "PC1280x800/未登录 10.6 秒时：SDK 未到达，两入口保持隐藏且未初始化，离线首页可用",
+      "ok": true,
+      "detail": "{\"mid\":{\"dHidden\":true,\"aHidden\":true,\"creates\":0,\"sdk\":false,\"startVisible\":true,\"elapsed\":10502},\"sdkRequests\":1}"
+    },
+    {
+      "section": "B SDK 超过 10 秒后加载恢复",
+      "item": "PC1280x800/登录 10.6 秒时：SDK 未到达，两入口保持隐藏且未初始化，离线首页可用",
+      "ok": true,
+      "detail": "{\"mid\":{\"dHidden\":true,\"aHidden\":true,\"creates\":0,\"sdk\":false,\"startVisible\":true,\"elapsed\":10470},\"sdkRequests\":1}"
+    },
+    {
+      "section": "B SDK 超过 10 秒后加载恢复",
+      "item": "竖屏402x776/未登录 迟到加载后两入口恢复，实际脚本加载耗时 > 10 秒，两模块各初始化一次",
+      "ok": true,
+      "detail": "{\"post\":{\"creates\":2,\"dHidden\":false,\"aHidden\":false,\"label\":\"账号\",\"meta\":\"未登录 · 离线游玩不受影响\",\"scriptAt\":12975.5,\"dcl\":962,\"session\":null,\"profile\":null,\"sdk\":true},\"scriptMinusDcl\":12013.5,\"sdkRequests\":1}"
+    },
+    {
+      "section": "B SDK 超过 10 秒后加载恢复",
+      "item": "竖屏402x776/未登录 迟到恢复后重复 load 事件不重复初始化",
+      "ok": true,
+      "detail": "{\"afterExtra\":{\"creates\":2,\"rpcs\":[]},\"sdkRequests\":1}"
+    },
+    {
+      "section": "B SDK 超过 10 秒后加载恢复",
+      "item": "竖屏402x776/登录 迟到加载后两入口恢复，实际脚本加载耗时 > 10 秒，两模块各初始化一次",
+      "ok": true,
+      "detail": "{\"post\":{\"creates\":2,\"dHidden\":false,\"aHidden\":false,\"label\":\"已登录\",\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"scriptAt\":13886.300000190735,\"dcl\":1820.5,\"session\":\"{\\\"token\\\":\\\"SYNTH-TOKEN-10007\\\",\\\"expires_at\\\":\\\"2030-01-01T00:00:00.000Z\\\"}\",\"profile\":\"{\\\"account_no\\\":10007,\\\"username\\\":\\\"verify_10007\\\"}\",\"sdk\":true},\"scriptMinusDcl\":12065.800000190735,\"sdkRequests\":1}"
+    },
+    {
+      "section": "B SDK 超过 10 秒后加载恢复",
+      "item": "竖屏402x776/未登录 迟到恢复后账号面板为未登录",
+      "ok": true,
+      "detail": "{\"meta\":\"未登录 · 离线游玩不受影响\",\"label\":\"账号\",\"inHidden\":true,\"outHidden\":false,\"myNo\":\"—\",\"session\":null,\"profile\":null}"
+    },
+    {
+      "section": "B SDK 超过 10 秒后加载恢复",
+      "item": "竖屏402x776/未登录 迟到恢复后每日挑战入口可用并加载当前赛题",
+      "ok": true,
+      "detail": "{\"daily\":{\"code\":\"R1-000LFVQ · 2.60 km\",\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"startHidden\":false,\"shareHidden\":false,\"list\":\"今天还没有成绩，抢占榜首。\",\"creates\":2},\"errors\":[]}"
+    },
+    {
+      "section": "B SDK 超过 10 秒后加载恢复",
+      "item": "竖屏402x776/登录 迟到恢复后重复 load 事件不重复初始化",
+      "ok": true,
+      "detail": "{\"afterExtra\":{\"creates\":2,\"rpcs\":[\"resolve_session\"]},\"sdkRequests\":1}"
+    },
+    {
+      "section": "B SDK 超过 10 秒后加载恢复",
+      "item": "PC1280x800/登录 迟到加载后两入口恢复，实际脚本加载耗时 > 10 秒，两模块各初始化一次",
+      "ok": true,
+      "detail": "{\"post\":{\"creates\":2,\"dHidden\":false,\"aHidden\":false,\"label\":\"已登录\",\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"scriptAt\":14354.800000190735,\"dcl\":2129.5999999046326,\"session\":\"{\\\"token\\\":\\\"SYNTH-TOKEN-10007\\\",\\\"expires_at\\\":\\\"2030-01-01T00:00:00.000Z\\\"}\",\"profile\":\"{\\\"account_no\\\":10007,\\\"username\\\":\\\"verify_10007\\\"}\",\"sdk\":true},\"scriptMinusDcl\":12225.200000286102,\"sdkRequests\":1}"
+    },
+    {
+      "section": "B SDK 超过 10 秒后加载恢复",
+      "item": "横屏776x402/登录 迟到加载后两入口恢复，实际脚本加载耗时 > 10 秒，两模块各初始化一次",
+      "ok": true,
+      "detail": "{\"post\":{\"creates\":2,\"dHidden\":false,\"aHidden\":false,\"label\":\"已登录\",\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"scriptAt\":14416.099999904633,\"dcl\":2206.5999999046326,\"session\":\"{\\\"token\\\":\\\"SYNTH-TOKEN-10007\\\",\\\"expires_at\\\":\\\"2030-01-01T00:00:00.000Z\\\"}\",\"profile\":\"{\\\"account_no\\\":10007,\\\"username\\\":\\\"verify_10007\\\"}\",\"sdk\":true},\"scriptMinusDcl\":12209.5,\"sdkRequests\":1}"
+    },
+    {
+      "section": "B SDK 超过 10 秒后加载恢复",
+      "item": "竖屏402x776/登录 迟到恢复后账号面板为已登录，原会话/资料保留",
+      "ok": true,
+      "detail": "{\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"label\":\"已登录\",\"inHidden\":false,\"outHidden\":true,\"myNo\":\"10007\",\"session\":\"{\\\"token\\\":\\\"SYNTH-TOKEN-10007\\\",\\\"expires_at\\\":\\\"2030-01-01T00:00:00.000Z\\\"}\",\"profile\":\"{\\\"account_no\\\":10007,\\\"username\\\":\\\"verify_10007\\\"}\"}"
+    },
+    {
+      "section": "B SDK 超过 10 秒后加载恢复",
+      "item": "PC1280x800/未登录 迟到加载后两入口恢复，实际脚本加载耗时 > 10 秒，两模块各初始化一次",
+      "ok": true,
+      "detail": "{\"post\":{\"creates\":2,\"dHidden\":false,\"aHidden\":false,\"label\":\"账号\",\"meta\":\"未登录 · 离线游玩不受影响\",\"scriptAt\":14393,\"dcl\":2181.9000000953674,\"session\":null,\"profile\":null,\"sdk\":true},\"scriptMinusDcl\":12211.099999904633,\"sdkRequests\":1}"
+    },
+    {
+      "section": "B SDK 超过 10 秒后加载恢复",
+      "item": "横屏776x402/未登录 迟到加载后两入口恢复，实际脚本加载耗时 > 10 秒，两模块各初始化一次",
+      "ok": true,
+      "detail": "{\"post\":{\"creates\":2,\"dHidden\":false,\"aHidden\":false,\"label\":\"账号\",\"meta\":\"未登录 · 离线游玩不受影响\",\"scriptAt\":14461.200000286102,\"dcl\":2261.300000190735,\"session\":null,\"profile\":null,\"sdk\":true},\"scriptMinusDcl\":12199.900000095367,\"sdkRequests\":1}"
+    },
+    {
+      "section": "B SDK 超过 10 秒后加载恢复",
+      "item": "竖屏402x776/登录 迟到恢复后每日挑战入口可用并加载当前赛题",
+      "ok": true,
+      "detail": "{\"daily\":{\"code\":\"R1-000LFVQ · 2.60 km\",\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"startHidden\":false,\"shareHidden\":false,\"list\":\"今天还没有成绩，抢占榜首。\",\"creates\":2},\"errors\":[]}"
+    },
+    {
+      "section": "B SDK 超过 10 秒后加载恢复",
+      "item": "PC1280x800/登录 迟到恢复后重复 load 事件不重复初始化",
+      "ok": true,
+      "detail": "{\"afterExtra\":{\"creates\":2,\"rpcs\":[\"resolve_session\"]},\"sdkRequests\":1}"
+    },
+    {
+      "section": "B SDK 超过 10 秒后加载恢复",
+      "item": "横屏776x402/登录 迟到恢复后重复 load 事件不重复初始化",
+      "ok": true,
+      "detail": "{\"afterExtra\":{\"creates\":2,\"rpcs\":[\"resolve_session\"]},\"sdkRequests\":1}"
+    },
+    {
+      "section": "B SDK 超过 10 秒后加载恢复",
+      "item": "PC1280x800/未登录 迟到恢复后重复 load 事件不重复初始化",
+      "ok": true,
+      "detail": "{\"afterExtra\":{\"creates\":2,\"rpcs\":[]},\"sdkRequests\":1}"
+    },
+    {
+      "section": "B SDK 超过 10 秒后加载恢复",
+      "item": "横屏776x402/未登录 迟到恢复后重复 load 事件不重复初始化",
+      "ok": true,
+      "detail": "{\"afterExtra\":{\"creates\":2,\"rpcs\":[]},\"sdkRequests\":1}"
+    },
+    {
+      "section": "B SDK 超过 10 秒后加载恢复",
+      "item": "横屏776x402/登录 迟到恢复后账号面板为已登录，原会话/资料保留",
+      "ok": true,
+      "detail": "{\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"label\":\"已登录\",\"inHidden\":false,\"outHidden\":true,\"myNo\":\"10007\",\"session\":\"{\\\"token\\\":\\\"SYNTH-TOKEN-10007\\\",\\\"expires_at\\\":\\\"2030-01-01T00:00:00.000Z\\\"}\",\"profile\":\"{\\\"account_no\\\":10007,\\\"username\\\":\\\"verify_10007\\\"}\"}"
+    },
+    {
+      "section": "B SDK 超过 10 秒后加载恢复",
+      "item": "PC1280x800/登录 迟到恢复后账号面板为已登录，原会话/资料保留",
+      "ok": true,
+      "detail": "{\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"label\":\"已登录\",\"inHidden\":false,\"outHidden\":true,\"myNo\":\"10007\",\"session\":\"{\\\"token\\\":\\\"SYNTH-TOKEN-10007\\\",\\\"expires_at\\\":\\\"2030-01-01T00:00:00.000Z\\\"}\",\"profile\":\"{\\\"account_no\\\":10007,\\\"username\\\":\\\"verify_10007\\\"}\"}"
+    },
+    {
+      "section": "B SDK 超过 10 秒后加载恢复",
+      "item": "横屏776x402/未登录 迟到恢复后账号面板为未登录",
+      "ok": true,
+      "detail": "{\"meta\":\"未登录 · 离线游玩不受影响\",\"label\":\"账号\",\"inHidden\":true,\"outHidden\":false,\"myNo\":\"—\",\"session\":null,\"profile\":null}"
+    },
+    {
+      "section": "B SDK 超过 10 秒后加载恢复",
+      "item": "PC1280x800/未登录 迟到恢复后账号面板为未登录",
+      "ok": true,
+      "detail": "{\"meta\":\"未登录 · 离线游玩不受影响\",\"label\":\"账号\",\"inHidden\":true,\"outHidden\":false,\"myNo\":\"—\",\"session\":null,\"profile\":null}"
+    },
+    {
+      "section": "B SDK 超过 10 秒后加载恢复",
+      "item": "横屏776x402/登录 迟到恢复后每日挑战入口可用并加载当前赛题",
+      "ok": true,
+      "detail": "{\"daily\":{\"code\":\"R1-000LFVQ · 2.60 km\",\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"startHidden\":false,\"shareHidden\":false,\"list\":\"今天还没有成绩，抢占榜首。\",\"creates\":2},\"errors\":[]}"
+    },
+    {
+      "section": "B SDK 超过 10 秒后加载恢复",
+      "item": "PC1280x800/登录 迟到恢复后每日挑战入口可用并加载当前赛题",
+      "ok": true,
+      "detail": "{\"daily\":{\"code\":\"R1-000LFVQ · 2.60 km\",\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"startHidden\":false,\"shareHidden\":false,\"list\":\"今天还没有成绩，抢占榜首。\",\"creates\":2},\"errors\":[]}"
+    },
+    {
+      "section": "B SDK 超过 10 秒后加载恢复",
+      "item": "PC1280x800/未登录 迟到恢复后每日挑战入口可用并加载当前赛题",
+      "ok": true,
+      "detail": "{\"daily\":{\"code\":\"R1-000LFVQ · 2.60 km\",\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"startHidden\":false,\"shareHidden\":false,\"list\":\"今天还没有成绩，抢占榜首。\",\"creates\":2},\"errors\":[]}"
+    },
+    {
+      "section": "B SDK 超过 10 秒后加载恢复",
+      "item": "横屏776x402/未登录 迟到恢复后每日挑战入口可用并加载当前赛题",
+      "ok": true,
+      "detail": "{\"daily\":{\"code\":\"R1-000LFVQ · 2.60 km\",\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"startHidden\":false,\"shareHidden\":false,\"list\":\"今天还没有成绩，抢占榜首。\",\"creates\":2},\"errors\":[]}"
+    },
+    {
+      "section": "C SDK 明确加载失败 · 离线游玩与刷新重试",
+      "item": "横屏776x402 脚本明确失败后：无重试、两入口隐藏、离线首页可用",
+      "ok": true,
+      "detail": "{\"fail\":{\"dHidden\":true,\"aHidden\":true,\"dVisible\":false,\"aVisible\":false,\"creates\":0,\"sdk\":false,\"startVisible\":true,\"homeVisible\":true},\"sdkRequests\":1,\"consoleLogs\":[\"error: Failed to load resource: net::ERR_FAILED\",\"info: cloud sdk unavailable; offline play only\",\"info: cloud sdk timeout or unavailable; offline play only\",\"info: cloud sdk unavailable; account features disabled\"]}"
+    },
+    {
+      "section": "C SDK 明确加载失败 · 离线游玩与刷新重试",
+      "item": "PC1280x800 脚本明确失败后：无重试、两入口隐藏、离线首页可用",
+      "ok": true,
+      "detail": "{\"fail\":{\"dHidden\":true,\"aHidden\":true,\"dVisible\":false,\"aVisible\":false,\"creates\":0,\"sdk\":false,\"startVisible\":true,\"homeVisible\":true},\"sdkRequests\":1,\"consoleLogs\":[\"error: Failed to load resource: net::ERR_FAILED\",\"info: cloud sdk unavailable; offline play only\",\"info: cloud sdk timeout or unavailable; offline play only\",\"info: cloud sdk unavailable; account features disabled\"]}"
+    },
+    {
+      "section": "C SDK 明确加载失败 · 离线游玩与刷新重试",
+      "item": "竖屏402x776 脚本明确失败后：无重试、两入口隐藏、离线首页可用",
+      "ok": true,
+      "detail": "{\"fail\":{\"dHidden\":true,\"aHidden\":true,\"dVisible\":false,\"aVisible\":false,\"creates\":0,\"sdk\":false,\"startVisible\":true,\"homeVisible\":true},\"sdkRequests\":1,\"consoleLogs\":[\"error: Failed to load resource: net::ERR_FAILED\",\"info: cloud sdk unavailable; offline play only\",\"info: cloud sdk timeout or unavailable; offline play only\",\"info: cloud sdk unavailable; account features disabled\"]}"
+    },
+    {
+      "section": "C SDK 明确加载失败 · 离线游玩与刷新重试",
+      "item": "横屏776x402 SDK 失败时离线游玩仍可开始比赛且无脚本错误",
+      "ok": true,
+      "detail": "{\"play\":{\"active\":true,\"homeHidden\":true,\"pauseVisible\":true,\"creates\":0},\"errors\":[]}"
+    },
+    {
+      "section": "C SDK 明确加载失败 · 离线游玩与刷新重试",
+      "item": "PC1280x800 SDK 失败时离线游玩仍可开始比赛且无脚本错误",
+      "ok": true,
+      "detail": "{\"play\":{\"active\":true,\"homeHidden\":true,\"pauseVisible\":true,\"creates\":0},\"errors\":[]}"
+    },
+    {
+      "section": "C SDK 明确加载失败 · 离线游玩与刷新重试",
+      "item": "竖屏402x776 SDK 失败时离线游玩仍可开始比赛且无脚本错误",
+      "ok": true,
+      "detail": "{\"play\":{\"active\":true,\"homeHidden\":true,\"pauseVisible\":true,\"creates\":0},\"errors\":[]}"
+    },
+    {
+      "section": "C SDK 明确加载失败 · 离线游玩与刷新重试",
+      "item": "PC1280x800 脚本失败后刷新重试：入口恢复、两模块各初始化一次（共两次脚本请求）",
+      "ok": true,
+      "detail": "{\"retried\":{\"dHidden\":false,\"aHidden\":false,\"creates\":2,\"sdk\":true,\"homeVisible\":true,\"retryBtnVisible\":false},\"sdkRequests\":2,\"errors\":[]}"
+    },
+    {
+      "section": "C SDK 明确加载失败 · 离线游玩与刷新重试",
+      "item": "横屏776x402 脚本失败后刷新重试：入口恢复、两模块各初始化一次（共两次脚本请求）",
+      "ok": true,
+      "detail": "{\"retried\":{\"dHidden\":false,\"aHidden\":false,\"creates\":2,\"sdk\":true,\"homeVisible\":true,\"retryBtnVisible\":false},\"sdkRequests\":2,\"errors\":[]}"
+    },
+    {
+      "section": "C SDK 明确加载失败 · 离线游玩与刷新重试",
+      "item": "竖屏402x776 脚本失败后刷新重试：入口恢复、两模块各初始化一次（共两次脚本请求）",
+      "ok": true,
+      "detail": "{\"retried\":{\"dHidden\":false,\"aHidden\":false,\"creates\":2,\"sdk\":true,\"homeVisible\":true,\"retryBtnVisible\":false},\"sdkRequests\":2,\"errors\":[]}"
+    },
+    {
+      "section": "C SDK 明确加载失败 · 离线游玩与刷新重试",
+      "item": "PC1280x800 刷新重试后账号面板可用",
+      "ok": true,
+      "detail": "{\"accMeta\":\"未登录 · 离线游玩不受影响\"}"
+    },
+    {
+      "section": "C SDK 明确加载失败 · 离线游玩与刷新重试",
+      "item": "横屏776x402 刷新重试后账号面板可用",
+      "ok": true,
+      "detail": "{\"accMeta\":\"未登录 · 离线游玩不受影响\"}"
+    },
+    {
+      "section": "C SDK 明确加载失败 · 离线游玩与刷新重试",
+      "item": "竖屏402x776 刷新重试后账号面板可用",
+      "ok": true,
+      "detail": "{\"accMeta\":\"未登录 · 离线游玩不受影响\"}"
+    },
+    {
+      "section": "C SDK 明确加载失败 · 离线游玩与刷新重试",
+      "item": "PC1280x800 刷新重试后每日挑战可用",
+      "ok": true,
+      "detail": "{\"daily\":{\"code\":\"R1-000LFVQ · 2.60 km\",\"startHidden\":false},\"errors\":[]}"
+    },
+    {
+      "section": "C SDK 明确加载失败 · 离线游玩与刷新重试",
+      "item": "横屏776x402 刷新重试后每日挑战可用",
+      "ok": true,
+      "detail": "{\"daily\":{\"code\":\"R1-000LFVQ · 2.60 km\",\"startHidden\":false},\"errors\":[]}"
+    },
+    {
+      "section": "C SDK 明确加载失败 · 离线游玩与刷新重试",
+      "item": "竖屏402x776 刷新重试后每日挑战可用",
+      "ok": true,
+      "detail": "{\"daily\":{\"code\":\"R1-000LFVQ · 2.60 km\",\"startHidden\":false},\"errors\":[]}"
+    },
+    {
+      "section": "D 分享弹窗超时边界",
+      "item": "分享链接 + SDK 超过 8 秒未达：弹窗自动打开并显示超时/无法确认错误",
+      "ok": true,
+      "detail": "{\"openedAt\":8365,\"early\":{\"open\":true,\"state\":\"暂时无法确认好友分享的每日挑战 #11：云服务未加载完成，可稍后重试或离线游玩。\",\"stateClass\":\"isError\",\"meta\":\"云服务暂不可用，今日挑战未加载\",\"startHidden\":true,\"shareHidden\":true,\"dHidden\":true,\"aHidden\":true,\"creates\":0,\"rpcs\":[]}}"
+    },
+    {
+      "section": "D 分享弹窗超时边界",
+      "item": "SDK 迟到恢复后：入口恢复但已打开的分享弹窗不自动刷新（保留超时错误）",
+      "ok": true,
+      "detail": "{\"creates\":2,\"dHidden\":false,\"aHidden\":false,\"open\":true,\"state\":\"暂时无法确认好友分享的每日挑战 #11：云服务未加载完成，可稍后重试或离线游玩。\",\"meta\":\"云服务暂不可用，今日挑战未加载\",\"startHidden\":true,\"label\":\"账号\",\"rpcs\":[]}"
+    },
+    {
+      "section": "D 分享弹窗超时边界",
+      "item": "分享超时弹窗关闭后重新打开：正常核对分享并恢复可参与",
+      "ok": true,
+      "detail": "{\"reopened\":{\"open\":true,\"state\":\"好友分享的每日挑战 #11 仍可参与，点「开始挑战」进入。\",\"stateClass\":\"isShare\",\"code\":\"R1-000LFVQ · 2.60 km\",\"startHidden\":false,\"shareHidden\":false,\"creates\":2,\"rpcs\":[\"current_challenge\",\"my_rank\"]},\"errors\":[]}"
+    },
+    {
+      "section": "E 会话验证 · 网络失败与恢复",
+      "item": "竖屏402x776 会话验证网络失败：保留本地登录/资料/存档并标记待验证",
+      "ok": true,
+      "detail": "{\"label\":\"待验证\",\"meta\":\"已保存登录 · 待验证 · 编号 10007 · verify_10007\",\"session\":\"{\\\"token\\\":\\\"SYNTH-TOKEN-10007\\\",\\\"expires_at\\\":\\\"2030-01-01T00:00:00.000Z\\\"}\",\"profile\":\"{\\\"account_no\\\":10007,\\\"username\\\":\\\"verify_10007\\\"}\",\"save\":\"{\\\"xp\\\":500,\\\"races\\\":3,\\\"wins\\\":1,\\\"credits\\\":100,\\\"owned\\\":[]}\",\"resolveCalls\":1}"
+    },
+    {
+      "section": "E 会话验证 · 网络失败与恢复",
+      "item": "竖屏402x776 待验证账号面板：明确显示待验证、可点检查且无溢出",
+      "ok": true,
+      "detail": "{\"openState\":{\"open\":true,\"meta\":\"已保存登录 · 待验证 · 编号 10007 · verify_10007\",\"note\":\"暂时无法验证登录状态，请联网后重试。\",\"outHidden\":true,\"inHidden\":false,\"myNo\":\"10007\",\"myName\":\"verify_10007\"},\"syncHit\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":316,\"h\":44,\"x\":43,\"y\":638,\"right\":359,\"bottom\":682,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRefreshSync\",\"scrollW\":314,\"clientW\":314},\"ov\":{\"vw\":402,\"vh\":776,\"docScrollW\":402,\"bodyScrollW\":402,\"docOverflow\":false,\"dialogs\":[{\"id\":\"account\",\"left\":14,\"right\":388,\"top\":27,\"bottom\":749,\"w\":374,\"h\":722,\"inViewport\":true,\"scrollW\":372,\"clientW\":372,\"scrollH\":720,\"clientH\":720}]}}"
+    },
+    {
+      "section": "E 会话验证 · 网络失败与恢复",
+      "item": "竖屏402x776 联网恢复后重新验证成功：恢复已登录且会话/资料/存档保留",
+      "ok": true,
+      "detail": "{\"recovered\":{\"label\":\"已登录\",\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"note\":\"登录状态已验证。\",\"session\":\"{\\\"token\\\":\\\"SYNTH-TOKEN-10007\\\",\\\"expires_at\\\":\\\"2030-01-01T00:00:00.000Z\\\"}\",\"profile\":\"{\\\"account_no\\\":10007,\\\"username\\\":\\\"verify_10007\\\"}\",\"save\":\"{\\\"xp\\\":500,\\\"races\\\":3,\\\"wins\\\":1,\\\"credits\\\":100,\\\"owned\\\":[]}\",\"resolveCalls\":2},\"errors\":[]}"
+    },
+    {
+      "section": "E 会话验证 · 网络失败与恢复",
+      "item": "横屏776x402 会话验证网络失败：保留本地登录/资料/存档并标记待验证",
+      "ok": true,
+      "detail": "{\"label\":\"待验证\",\"meta\":\"已保存登录 · 待验证 · 编号 10007 · verify_10007\",\"session\":\"{\\\"token\\\":\\\"SYNTH-TOKEN-10007\\\",\\\"expires_at\\\":\\\"2030-01-01T00:00:00.000Z\\\"}\",\"profile\":\"{\\\"account_no\\\":10007,\\\"username\\\":\\\"verify_10007\\\"}\",\"save\":\"{\\\"xp\\\":500,\\\"races\\\":3,\\\"wins\\\":1,\\\"credits\\\":100,\\\"owned\\\":[]}\",\"resolveCalls\":1}"
+    },
+    {
+      "section": "E 会话验证 · 网络失败与恢复",
+      "item": "横屏776x402 待验证账号面板：明确显示待验证、可点检查且无溢出",
+      "ok": true,
+      "detail": "{\"openState\":{\"open\":true,\"meta\":\"已保存登录 · 待验证 · 编号 10007 · verify_10007\",\"note\":\"暂时无法验证登录状态，请联网后重试。\",\"outHidden\":true,\"inHidden\":false,\"myNo\":\"10007\",\"myName\":\"verify_10007\"},\"syncHit\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":357,\"h\":44,\"x\":210,\"y\":201,\"right\":567,\"bottom\":245,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRefreshSync\",\"scrollW\":355,\"clientW\":355},\"ov\":{\"vw\":776,\"vh\":402,\"docScrollW\":776,\"bodyScrollW\":776,\"docOverflow\":false,\"dialogs\":[{\"id\":\"account\",\"left\":181,\"right\":596,\"top\":14,\"bottom\":388,\"w\":415,\"h\":374,\"inViewport\":true,\"scrollW\":413,\"clientW\":413,\"scrollH\":372,\"clientH\":372}]}}"
+    },
+    {
+      "section": "E 会话验证 · 网络失败与恢复",
+      "item": "横屏776x402 联网恢复后重新验证成功：恢复已登录且会话/资料/存档保留",
+      "ok": true,
+      "detail": "{\"recovered\":{\"label\":\"已登录\",\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"note\":\"登录状态已验证。\",\"session\":\"{\\\"token\\\":\\\"SYNTH-TOKEN-10007\\\",\\\"expires_at\\\":\\\"2030-01-01T00:00:00.000Z\\\"}\",\"profile\":\"{\\\"account_no\\\":10007,\\\"username\\\":\\\"verify_10007\\\"}\",\"save\":\"{\\\"xp\\\":500,\\\"races\\\":3,\\\"wins\\\":1,\\\"credits\\\":100,\\\"owned\\\":[]}\",\"resolveCalls\":2},\"errors\":[]}"
+    },
+    {
+      "section": "E 会话验证 · 网络失败与恢复",
+      "item": "PC1280x800 会话验证网络失败：保留本地登录/资料/存档并标记待验证",
+      "ok": true,
+      "detail": "{\"label\":\"待验证\",\"meta\":\"已保存登录 · 待验证 · 编号 10007 · verify_10007\",\"session\":\"{\\\"token\\\":\\\"SYNTH-TOKEN-10007\\\",\\\"expires_at\\\":\\\"2030-01-01T00:00:00.000Z\\\"}\",\"profile\":\"{\\\"account_no\\\":10007,\\\"username\\\":\\\"verify_10007\\\"}\",\"save\":\"{\\\"xp\\\":500,\\\"races\\\":3,\\\"wins\\\":1,\\\"credits\\\":100,\\\"owned\\\":[]}\",\"resolveCalls\":1}"
+    },
+    {
+      "section": "E 会话验证 · 网络失败与恢复",
+      "item": "PC1280x800 待验证账号面板：明确显示待验证、可点检查且无溢出",
+      "ok": true,
+      "detail": "{\"openState\":{\"open\":true,\"meta\":\"已保存登录 · 待验证 · 编号 10007 · verify_10007\",\"note\":\"暂时无法验证登录状态，请联网后重试。\",\"outHidden\":true,\"inHidden\":false,\"myNo\":\"10007\",\"myName\":\"verify_10007\"},\"syncHit\":{\"hidden\":false,\"display\":\"flex\",\"visibility\":\"visible\",\"w\":357,\"h\":44,\"x\":462,\"y\":614,\"right\":819,\"bottom\":658,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRefreshSync\",\"scrollW\":355,\"clientW\":355},\"ov\":{\"vw\":1280,\"vh\":800,\"docScrollW\":1280,\"bodyScrollW\":1280,\"docOverflow\":false,\"dialogs\":[{\"id\":\"account\",\"left\":433,\"right\":848,\"top\":28,\"bottom\":772,\"w\":415,\"h\":744,\"inViewport\":true,\"scrollW\":413,\"clientW\":413,\"scrollH\":742,\"clientH\":742}]}}"
+    },
+    {
+      "section": "E 会话验证 · 网络失败与恢复",
+      "item": "PC1280x800 联网恢复后重新验证成功：恢复已登录且会话/资料/存档保留",
+      "ok": true,
+      "detail": "{\"recovered\":{\"label\":\"已登录\",\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"note\":\"登录状态已验证。\",\"session\":\"{\\\"token\\\":\\\"SYNTH-TOKEN-10007\\\",\\\"expires_at\\\":\\\"2030-01-01T00:00:00.000Z\\\"}\",\"profile\":\"{\\\"account_no\\\":10007,\\\"username\\\":\\\"verify_10007\\\"}\",\"save\":\"{\\\"xp\\\":500,\\\"races\\\":3,\\\"wins\\\":1,\\\"credits\\\":100,\\\"owned\\\":[]}\",\"resolveCalls\":2},\"errors\":[]}"
+    },
+    {
+      "section": "F 会话验证 · 异常响应与恢复",
+      "item": "异常响应(malformed)：不误清本地会话/资料，显示待验证",
+      "ok": true,
+      "detail": "{\"label\":\"待验证\",\"meta\":\"已保存登录 · 待验证 · 编号 10007 · verify_10007\",\"note\":\"暂时无法验证登录状态，请联网后重试。\",\"session\":\"{\\\"token\\\":\\\"SYNTH-TOKEN-10007\\\",\\\"expires_at\\\":\\\"2030-01-01T00:00:00.000Z\\\"}\",\"profile\":\"{\\\"account_no\\\":10007,\\\"username\\\":\\\"verify_10007\\\"}\"}"
+    },
+    {
+      "section": "F 会话验证 · 异常响应与恢复",
+      "item": "异常响应(malformed)后联网恢复：重新验证成功",
+      "ok": true,
+      "detail": "{\"recovered\":{\"label\":\"已登录\",\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"note\":\"登录状态已验证。\",\"session\":\"{\\\"token\\\":\\\"SYNTH-TOKEN-10007\\\",\\\"expires_at\\\":\\\"2030-01-01T00:00:00.000Z\\\"}\",\"resolveCalls\":2},\"errors\":[]}"
+    },
+    {
+      "section": "F 会话验证 · 异常响应与恢复",
+      "item": "异常响应(malformed-object)：不误清本地会话/资料，显示待验证",
+      "ok": true,
+      "detail": "{\"label\":\"待验证\",\"meta\":\"已保存登录 · 待验证 · 编号 10007 · verify_10007\",\"note\":\"暂时无法验证登录状态，请联网后重试。\",\"session\":\"{\\\"token\\\":\\\"SYNTH-TOKEN-10007\\\",\\\"expires_at\\\":\\\"2030-01-01T00:00:00.000Z\\\"}\",\"profile\":\"{\\\"account_no\\\":10007,\\\"username\\\":\\\"verify_10007\\\"}\"}"
+    },
+    {
+      "section": "F 会话验证 · 异常响应与恢复",
+      "item": "异常响应(malformed-object)后联网恢复：重新验证成功",
+      "ok": true,
+      "detail": "{\"recovered\":{\"label\":\"已登录\",\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"note\":\"登录状态已验证。\",\"session\":\"{\\\"token\\\":\\\"SYNTH-TOKEN-10007\\\",\\\"expires_at\\\":\\\"2030-01-01T00:00:00.000Z\\\"}\",\"resolveCalls\":2},\"errors\":[]}"
+    },
+    {
+      "section": "G 会话验证 · 服务端明确失效",
+      "item": "明确失效(resolve_session=null)：清除本地登录/资料并回未登录",
+      "ok": true,
+      "detail": "{\"label\":\"账号\",\"meta\":\"未登录 · 离线游玩不受影响\",\"session\":null,\"profile\":null,\"resolveCalls\":1}"
+    },
+    {
+      "section": "G 会话验证 · 服务端明确失效",
+      "item": "明确失效后账号面板：登录已过期提示、切回未登录表单",
+      "ok": true,
+      "detail": "{\"panel\":{\"meta\":\"未登录 · 离线游玩不受影响\",\"note\":\"登录已过期，请重新登录。\",\"outHidden\":false,\"inHidden\":true},\"errors\":[]}"
+    },
+    {
+      "section": "H 会话验证 · 旧请求返回不影响新会话",
+      "item": "旧会话校验请求挂起中（旧 token）",
+      "ok": true,
+      "detail": "{\"pending\":1,\"resolveCalls\":[\"OLD-TOKEN-10007\"],\"session\":\"{\\\"token\\\":\\\"OLD-TOKEN-10007\\\",\\\"expires_at\\\":\\\"2030-01-01T00:00:00.000Z\\\"}\"}"
+    },
+    {
+      "section": "H 会话验证 · 旧请求返回不影响新会话",
+      "item": "挂起期间打开面板显示待验证",
+      "ok": true,
+      "detail": "{\"meta\":\"已保存登录 · 待验证 · 编号 10007 · verify_10007\",\"label\":\"待验证\",\"inHidden\":false}"
+    },
+    {
+      "section": "H 会话验证 · 旧请求返回不影响新会话",
+      "item": "退出登录清本地会话并显示未登录表单",
+      "ok": true,
+      "detail": "{\"label\":\"账号\",\"meta\":\"未登录 · 离线游玩不受影响\",\"note\":\"已退出登录。本机存档保持不变。\",\"outHidden\":false}"
+    },
+    {
+      "section": "H 会话验证 · 旧请求返回不影响新会话",
+      "item": "切换为新会话（10007 合成登录成功）",
+      "ok": true,
+      "detail": "{\"label\":\"已登录\",\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"note\":\"登录成功。\",\"session\":\"{\\\"token\\\":\\\"SYNTH-TOKEN-10007\\\",\\\"expires_at\\\":\\\"2030-01-01T00:00:00.000Z\\\"}\",\"profile\":\"{\\\"account_no\\\":10007,\\\"username\\\":\\\"verify_10007\\\"}\",\"pending\":1}"
+    },
+    {
+      "section": "H 会话验证 · 旧请求返回不影响新会话",
+      "item": "旧请求迟到返回 null 不影响新会话与登录态",
+      "ok": true,
+      "detail": "{\"afterOld\":{\"label\":\"已登录\",\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"note\":\"登录成功。\",\"session\":\"{\\\"token\\\":\\\"SYNTH-TOKEN-10007\\\",\\\"expires_at\\\":\\\"2030-01-01T00:00:00.000Z\\\"}\",\"profile\":\"{\\\"account_no\\\":10007,\\\"username\\\":\\\"verify_10007\\\"}\",\"pending\":0,\"resolveCalls\":[\"OLD-TOKEN-10007\"],\"loginCalls\":1},\"errors\":[]}"
+    }
+  ]
+}

@@ -6950,7 +6950,7 @@ const LS_META='nightshift-save-meta-v1', LS_BACKUP='nightshift-save-backup-v1';
 // 元信息/备份虽是 nightshift- 前缀，但属于设备本地状态，不得被快照收集或覆盖。
 const NON_SAVE_KEYS=[LS_SESSION,LS_PROFILE,'nightshift-daily-player','nightshift-daily-queue-v1',LS_META,LS_BACKUP];
 const isNoSave=k=>NON_SAVE_KEYS.indexOf(k)>=0;
-let cloud=null, ready=false, session=null, profile=null;
+let cloud=null, ready=false, session=null, profile=null,sessionCheckUnavailable=false,sessionCheckSeq=0;
 
 function note(msg){const n=$('accountNote');if(n)n.textContent=msg||''}
 function errText(e){return String((e&&e.message)||e||'')}
@@ -6959,10 +6959,11 @@ function loadSession(){
   session=readJSON(LS_SESSION,null);
   profile=readJSON(LS_PROFILE,null);
   if(session&&(!session.token||typeof session.token!=='string'))session=null;
+  sessionCheckUnavailable=!!session;
 }
-function saveSession(obj){session=obj;try{localStorage.setItem(LS_SESSION,JSON.stringify(obj))}catch(e){}}
+function saveSession(obj){session=obj;sessionCheckUnavailable=false;sessionCheckSeq++;try{localStorage.setItem(LS_SESSION,JSON.stringify(obj))}catch(e){}}
 function saveProfile(obj){profile=obj;try{localStorage.setItem(LS_PROFILE,JSON.stringify(obj))}catch(e){}}
-function clearSession(){session=null;profile=null;try{localStorage.removeItem(LS_SESSION);localStorage.removeItem(LS_PROFILE)}catch(e){}}
+function clearSession(){session=null;profile=null;sessionCheckUnavailable=false;sessionCheckSeq++;try{localStorage.removeItem(LS_SESSION);localStorage.removeItem(LS_PROFILE)}catch(e){}}
 // 只取存档类键，排除账号会话/每日身份与队列/元信息/备份（这些是身份与待提交状态或设备本地状态）。
 // 逐键读取并记录失败键：任何读取失败都标记为不完整，禁止据此上传（避免不完整快照覆盖云端）。
 function collectSave(){
@@ -7244,9 +7245,9 @@ function render(){
   $('accountLoggedOut').hidden=logged;
   $('accountLoggedIn').hidden=!logged;
   $('accountMeta').textContent=logged
-    ? '已登录 · 编号 '+(profile&&profile.account_no||'—')+' · '+((profile&&profile.username)||'—')
+    ? (sessionCheckUnavailable?'已保存登录 · 待验证':'已登录')+' · 编号 '+(profile&&profile.account_no||'—')+' · '+((profile&&profile.username)||'—')
     : '未登录 · 离线游玩不受影响';
-  $('accountLabel').textContent=logged?'已登录':'账号';
+  $('accountLabel').textContent=logged?(sessionCheckUnavailable?'待验证':'已登录'):'账号';
   if(profile){$('acMyNo').textContent=profile.account_no||'—';$('acMyName').textContent=profile.username||'—';$('acNewName').value=profile.username||''}
 }
 async function rpc(name,params){
@@ -7458,23 +7459,38 @@ function bind(){
   // 首次打开面板时自动检查；联网恢复后提示（不自动覆盖）。
   $('accountButton').onclick=()=>{render();acTab('Login');$('account').showModal();if(session)refreshSync()};
   window.addEventListener('online',()=>{
-    if(session){note('网络已恢复，可打开账号面板检查并同步云存档。')}
+    if(session){if(sessionCheckUnavailable)checkSession();else note('网络已恢复，可打开账号面板检查并同步云存档。')}
   });
 }
 async function checkSession(){
   if(!session){render();return}
+  const token=session.token,seq=++sessionCheckSeq;
   try{
-    const uid=await rpc('resolve_session',{p_token:session.token});
-    if(!uid){clearSession();note('登录已过期，请重新登录。')}
-  }catch(e){clearSession()}
+    const uid=await rpc('resolve_session',{p_token:token});
+    if(seq!==sessionCheckSeq||session?.token!==token)return;
+    if(uid===null){clearSession();note('登录已过期，请重新登录。')}
+    else if(typeof uid==='string'&&uid){const wasPending=sessionCheckUnavailable;sessionCheckUnavailable=false;if(wasPending)note('登录状态已验证。')}
+    else throw new Error('SESSION_CHECK_UNAVAILABLE');
+  }catch(e){
+    if(seq!==sessionCheckSeq||session?.token!==token)return;
+    sessionCheckUnavailable=true;note('暂时无法验证登录状态，请联网后重试。');
+  }
   render();
 }
 function waitForSdk(done){
   const started=Date.now();
+  let finished=false,timer=null;
+  const onReady=()=>{
+    if(finished||!window.WorkBuddyCloud||!window.WorkBuddyCloud.createWorkBuddyCloud)return false;
+    finished=true;if(timer!==null)clearTimeout(timer);done();return true;
+  };
+  // 每日模块负责插入 SDK；即使轮询超时，也要接收该脚本最终成功加载的事件。
+  const sdkScript=typeof document.querySelector==='function'?document.querySelector('script[src="'+SDK_SRC+'"]'):null;
+  if(sdkScript)sdkScript.addEventListener('load',onReady,{once:true});
   const tick=()=>{
-    if(window.WorkBuddyCloud&&window.WorkBuddyCloud.createWorkBuddyCloud){done();return}
+    if(onReady())return;
     if(Date.now()-started>10000){console.info('cloud sdk unavailable; account features disabled');return}
-    setTimeout(tick,150);
+    timer=setTimeout(tick,150);
   };
   tick();
 }
