@@ -1,0 +1,1139 @@
+{
+  "summary": {
+    "generatedAt": "2026-12-25T05:08:28.850Z",
+    "total": 125,
+    "byCategory": {
+      "browser(Playwright)": 45,
+      "node(静态/抽取/隔离逻辑)": 75,
+      "deploy-builder": 1,
+      "online-check(不纳入本轮，未授权线上/未运行)": 4
+    }
+  },
+  "files": [
+    {
+      "file": "a0a1-browser-verify.cjs",
+      "refs": 2,
+      "category": "browser(Playwright)",
+      "readsLocal": false,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "a0a1-final-acceptance.cjs",
+      "refs": 1,
+      "category": "browser(Playwright)",
+      "readsLocal": false,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "a0a1-supplement.cjs",
+      "refs": 3,
+      "category": "browser(Playwright)",
+      "readsLocal": false,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "a2-browser-verify.cjs",
+      "refs": 1,
+      "category": "browser(Playwright)",
+      "readsLocal": false,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "a3-browser-verify.cjs",
+      "refs": 1,
+      "category": "browser(Playwright)",
+      "readsLocal": false,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "a4-browser-verify.cjs",
+      "refs": 1,
+      "category": "browser(Playwright)",
+      "readsLocal": false,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "a4-progressive-browser-verify.cjs",
+      "refs": 1,
+      "category": "browser(Playwright)",
+      "readsLocal": false,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "a4-steering-contrast-browser.cjs",
+      "refs": 2,
+      "category": "browser(Playwright)",
+      "readsLocal": true,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "a5-cloud-rule-isolation.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "a5-handling-baseline.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "a5-restore-undo-browser.cjs",
+      "refs": 1,
+      "category": "browser(Playwright)",
+      "readsLocal": false,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "a5-restore-undo.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "a5-rule-isolation-browser.cjs",
+      "refs": 1,
+      "category": "browser(Playwright)",
+      "readsLocal": false,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "a5-rule-isolation.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "a5-trial-entry-browser.cjs",
+      "refs": 1,
+      "category": "browser(Playwright)",
+      "readsLocal": false,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "a5-trial-entry.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "a5-trial-result.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "a5-v2-physics-browser.cjs",
+      "refs": 1,
+      "category": "browser(Playwright)",
+      "readsLocal": false,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "a5-v2-physics.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "account-ui.cjs",
+      "refs": 2,
+      "category": "browser(Playwright)",
+      "readsLocal": true,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "b1-elimination-browser.cjs",
+      "refs": 1,
+      "category": "browser(Playwright)",
+      "readsLocal": false,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "b2-drift.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "b2-entry.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "b2-landmark-geometry.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "b2-map.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "b2-mesh.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "b2-mist-descent-browser.cjs",
+      "refs": 1,
+      "category": "browser(Playwright)",
+      "readsLocal": false,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "b2-open-track.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "b2-race.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "b2-route-boundaries.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "b2-season-compat.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "b3-checkpoint-browser.cjs",
+      "refs": 1,
+      "category": "browser(Playwright)",
+      "readsLocal": false,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "b3-checkpoint-compat.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "b3-checkpoint-continuous.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "b3-checkpoint-core.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "b3-checkpoint-engine.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "b3-checkpoint-entry.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "b3-checkpoint-update.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "b3-pursuit-browser.cjs",
+      "refs": 1,
+      "category": "browser(Playwright)",
+      "readsLocal": false,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "b3-pursuit-compat.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "b3-pursuit-continuous.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "b3-pursuit-core.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "b3-pursuit-engine.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "b3-pursuit-entry.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "b3-pursuit-update.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "build-deploy.cjs",
+      "refs": 4,
+      "category": "deploy-builder",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": true
+    },
+    {
+      "file": "c-career-browser.cjs",
+      "refs": 1,
+      "category": "browser(Playwright)",
+      "readsLocal": false,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "c-chapter-continuous.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "c-chapter-engine.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "c-chapter-flow.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "c-chapter-objectives.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "c-chapter-progress.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "c-chapter-storage.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "cloud-save-live-verify.cjs",
+      "refs": 1,
+      "category": "browser(Playwright)",
+      "readsLocal": true,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "cloud-save-ux.cjs",
+      "refs": 1,
+      "category": "browser(Playwright)",
+      "readsLocal": true,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "cloud-sdk-integration.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": true,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "cloud-sdk-late-load-browser.cjs",
+      "refs": 2,
+      "category": "browser(Playwright)",
+      "readsLocal": true,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "cloud-sdk-late-load-online-check.cjs",
+      "refs": 1,
+      "category": "online-check(不纳入本轮，未授权线上/未运行)",
+      "readsLocal": true,
+      "playwright": true,
+      "online": true,
+      "deploy": true
+    },
+    {
+      "file": "cloud-sdk-late-load.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": true,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "d1-bay-lighthouse-browser.cjs",
+      "refs": 3,
+      "category": "browser(Playwright)",
+      "readsLocal": false,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "d1-bay-lighthouse.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "d1-r1-baseline.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "d1-r1-mesh-baseline.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "d10-browser.cjs",
+      "refs": 3,
+      "category": "browser(Playwright)",
+      "readsLocal": false,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "d10-fix-browser.cjs",
+      "refs": 3,
+      "category": "browser(Playwright)",
+      "readsLocal": false,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "d10-scenic-events.cjs",
+      "refs": 2,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "d10-scenic-occlusion.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": true,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "d2-bay-tunnel.cjs",
+      "refs": 2,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "d2-e1-browser.cjs",
+      "refs": 3,
+      "category": "browser(Playwright)",
+      "readsLocal": false,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "d3-d4-browser.cjs",
+      "refs": 4,
+      "category": "browser(Playwright)",
+      "readsLocal": false,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "d3-d4-scene.cjs",
+      "refs": 2,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "d5-d6-browser.cjs",
+      "refs": 4,
+      "category": "browser(Playwright)",
+      "readsLocal": false,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "d5-d6-orbit-rift.cjs",
+      "refs": 2,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "d7-d8-browser.cjs",
+      "refs": 4,
+      "category": "browser(Playwright)",
+      "readsLocal": false,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "d7-d8-port-rift.cjs",
+      "refs": 2,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "d9-r2-book.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "d9-r2-browser.cjs",
+      "refs": 3,
+      "category": "browser(Playwright)",
+      "readsLocal": false,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "d9-r2-cloud.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "d9-r2-core.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "d9-r2-daily.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "d9-r2-fallback.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "d9-r2-play.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "daily-challenge.cjs",
+      "refs": 2,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": true,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "daily-page.cjs",
+      "refs": 1,
+      "category": "browser(Playwright)",
+      "readsLocal": true,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "daily-share-autoopen.cjs",
+      "refs": 1,
+      "category": "browser(Playwright)",
+      "readsLocal": true,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "daily-share.cjs",
+      "refs": 1,
+      "category": "browser(Playwright)",
+      "readsLocal": true,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "device-verification.cjs",
+      "refs": 1,
+      "category": "online-check(不纳入本轮，未授权线上/未运行)",
+      "readsLocal": true,
+      "playwright": true,
+      "online": true,
+      "deploy": false
+    },
+    {
+      "file": "drift-link.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "e1-trial-recap.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "elimination-compat.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "elimination-core.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "elimination-engine.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "elimination-entry.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "friend-target-browser.cjs",
+      "refs": 1,
+      "category": "browser(Playwright)",
+      "readsLocal": true,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "friend-target-flow.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": true,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "friend-target.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": true,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "light-brake.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": true,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "logged-in-ui.cjs",
+      "refs": 2,
+      "category": "browser(Playwright)",
+      "readsLocal": true,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "neutral-steering.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "nonrace-layout-diagnose.cjs",
+      "refs": 1,
+      "category": "browser(Playwright)",
+      "readsLocal": true,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "nonrace-layout-repro.cjs",
+      "refs": 1,
+      "category": "browser(Playwright)",
+      "readsLocal": true,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "nonrace-layout.cjs",
+      "refs": 1,
+      "category": "browser(Playwright)",
+      "readsLocal": true,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "nonrace-visual-validate.cjs",
+      "refs": 1,
+      "category": "browser(Playwright)",
+      "readsLocal": true,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "overdrive-assembly.cjs",
+      "refs": 7,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": true,
+      "playwright": false,
+      "online": false,
+      "deploy": true
+    },
+    {
+      "file": "perfect-exit.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": true,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "portrait-zoom-button.cjs",
+      "refs": 1,
+      "category": "browser(Playwright)",
+      "readsLocal": true,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "progressive-steering.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "public-ghost-browser.cjs",
+      "refs": 1,
+      "category": "browser(Playwright)",
+      "readsLocal": true,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "public-ghost-flow.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "public-ghost-links.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "public-ghost-online-check.cjs",
+      "refs": 1,
+      "category": "online-check(不纳入本轮，未授权线上/未运行)",
+      "readsLocal": true,
+      "playwright": true,
+      "online": true,
+      "deploy": false
+    },
+    {
+      "file": "public-ghost-replay.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "public-ghost-start.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "public-ghost-submit.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "public-ghost-validation.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "renewal-sql-20261225.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "steering-contrast.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "steering.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": true,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "text-selection-guard.cjs",
+      "refs": 1,
+      "category": "browser(Playwright)",
+      "readsLocal": true,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "top-menu-bar.cjs",
+      "refs": 1,
+      "category": "browser(Playwright)",
+      "readsLocal": true,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "username-toolbar.cjs",
+      "refs": 1,
+      "category": "browser(Playwright)",
+      "readsLocal": true,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "wechat-longpress.cjs",
+      "refs": 1,
+      "category": "browser(Playwright)",
+      "readsLocal": true,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "weekend-cup-browser.cjs",
+      "refs": 1,
+      "category": "browser(Playwright)",
+      "readsLocal": true,
+      "playwright": true,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "weekend-cup-flow.cjs",
+      "refs": 1,
+      "category": "node(静态/抽取/隔离逻辑)",
+      "readsLocal": false,
+      "playwright": false,
+      "online": false,
+      "deploy": false
+    },
+    {
+      "file": "weekend-cup-online-check.cjs",
+      "refs": 1,
+      "category": "online-check(不纳入本轮，未授权线上/未运行)",
+      "readsLocal": true,
+      "playwright": true,
+      "online": true,
+      "deploy": true
+    }
+  ]
+}

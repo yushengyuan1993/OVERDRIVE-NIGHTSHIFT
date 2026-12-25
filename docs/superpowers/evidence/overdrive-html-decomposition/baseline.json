@@ -1,0 +1,77 @@
+{
+  "recordedAt": "2026-12-25T05:06:33.028Z",
+  "gitStatus": [
+    "M AGENTS.md",
+    " M docs/superpowers/README.md",
+    "?? docs/superpowers/plans/2026-12-25-overdrive-html-decomposition.md"
+  ],
+  "gitHead": "34d1df5 chore: renew daily challenges through 2027-01-24 with verification record",
+  "overdriveHtml": {
+    "bytes": 409611,
+    "sha256": "692ad1a5e5e925aafef283605b19d66a20a03ef802b693a52ccd16fc1a476607",
+    "lines": 7511,
+    "crlf": false,
+    "endsWithNewline": true
+  },
+  "order": [
+    "style",
+    "script",
+    "script",
+    "script"
+  ],
+  "blockCount": 4,
+  "blocks": [
+    {
+      "index": 0,
+      "tag": "style",
+      "tagText": "<style>",
+      "tagStart": 718,
+      "bodyStart": 725,
+      "bodyLength": 54220,
+      "bodySha256": "dcbddc86c71e7871c00a921da4513d3cd67082fe7605d8e2026d610c7659711e",
+      "closeEnd": 53539
+    },
+    {
+      "index": 1,
+      "tag": "script",
+      "tagText": "<script>",
+      "tagStart": 76625,
+      "bodyStart": 76633,
+      "bodyLength": 257821,
+      "bodySha256": "571101d7e78a7f8e6629bcbccfb7f5a4277775db3c80d1af5b961b7dcbebf7d6",
+      "closeEnd": 318329
+    },
+    {
+      "index": 2,
+      "tag": "script",
+      "tagText": "<script>",
+      "tagStart": 318330,
+      "bodyStart": 318338,
+      "bodyLength": 38847,
+      "bodySha256": "4ccf8420a4a433ef2edf008355b0d5740fd0e12d374a45b68bb4d4ca6ced29f1",
+      "closeEnd": 352329
+    },
+    {
+      "index": 3,
+      "tag": "script",
+      "tagText": "<script>",
+      "tagStart": 352330,
+      "bodyStart": 352338,
+      "bodyLength": 31949,
+      "bodySha256": "a7787dc41334824ce4ba059b2db1e7709fcbfba9127c651970240a5ebd486f23",
+      "closeEnd": 378705
+    }
+  ],
+  "placeholderPlan": {
+    "template": "src/overdrive/template.html",
+    "sources": [
+      "game.css",
+      "game.js",
+      "daily.js",
+      "account.js"
+    ]
+  },
+  "worktreePreserved": {
+    "AGENTS_sha256": "a473297e874f56a585e0e812f17e6f04097a285d42799c42dcaa1a6b72bfc329"
+  }
+}

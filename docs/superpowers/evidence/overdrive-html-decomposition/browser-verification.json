@@ -1,0 +1,1159 @@
+{
+  "environment": {
+    "browser": "Playwright + 桌面 Chrome（channel=chrome, headless），视口模拟，非实体手机",
+    "viewports": [
+      "竖屏402x776（触控模拟）",
+      "横屏776x402（触控模拟）",
+      "PC1280x800（桌面）"
+    ],
+    "baseline": "/tmp/overdrive-decomposition-baseline/overdrive.html",
+    "generated": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/overdrive.html",
+    "mock": "页面路由拦截 + 受控内存 SDK；HTTP 资源均在本机桩内完成，无真实云端/账号/线上访问",
+    "testAccount": "合成账号 10007 / H6FBx8 仅由受控 SDK 校验；不读写真实账号存档、密码或资料",
+    "notes": "",
+    "entries": [
+      {
+        "key": "baseline",
+        "path": "/tmp/overdrive-decomposition-baseline/overdrive.html",
+        "bytes": 409611,
+        "sha256": "692ad1a5e5e925aafef283605b19d66a20a03ef802b693a52ccd16fc1a476607"
+      },
+      {
+        "key": "generated",
+        "path": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/overdrive.html",
+        "bytes": 409611,
+        "sha256": "692ad1a5e5e925aafef283605b19d66a20a03ef802b693a52ccd16fc1a476607"
+      }
+    ],
+    "chromeVersion": "159.0.8154.113"
+  },
+  "startedAt": "2026-12-25T05:14:07.928Z",
+  "durationMs": 134300,
+  "total": 187,
+  "passed": 187,
+  "failed": 0,
+  "results": [
+    {
+      "section": "0 入口一致性",
+      "item": "原基线副本与重组入口逐字节一致",
+      "ok": true,
+      "detail": "{\"baseline\":\"692ad1a5e5e925aafef283605b19d66a20a03ef802b693a52ccd16fc1a476607\",\"generated\":\"692ad1a5e5e925aafef283605b19d66a20a03ef802b693a52ccd16fc1a476607\"}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/竖屏402x776/未登录 启动：入口就绪、两模块各初始化一次、首页可交互无溢出",
+      "ok": true,
+      "detail": "{\"boot\":{\"label\":\"账号\",\"meta\":\"未登录 · 离线游玩不受影响\",\"dHidden\":false,\"aHidden\":false,\"creates\":2,\"rpcs\":[],\"hasSession\":false,\"token\":null,\"profileNo\":null,\"profileName\":null,\"homeHidden\":false,\"startHidden\":false,\"weekendButtonHidden\":true},\"hitStart\":{\"hidden\":false,\"display\":\"flex\",\"w\":188,\"h\":54,\"inViewport\":true,\"hit\":true},\"hitDaily\":{\"hidden\":false,\"display\":\"flex\",\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true},\"hitAccount\":{\"hidden\":false,\"display\":\"flex\",\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true},\"bootOv\":{\"vw\":402,\"vh\":776,\"docOverflow\":false,\"dialogs\":[]}}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/竖屏402x776/未登录 菜单/车库：更多工具展开收起、车库进入与返回首页",
+      "ok": true,
+      "detail": "{\"before\":\"false\",\"openState\":{\"expanded\":\"true\",\"cls\":true,\"panelVisible\":true,\"items\":5},\"closedState\":{\"expanded\":\"false\",\"cls\":false},\"garageOpen\":{\"phase\":\"garage\",\"garageHidden\":false,\"homeHidden\":true},\"garageClosed\":{\"phase\":\"home\",\"garageHidden\":true,\"homeHidden\":false},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/竖屏402x776/未登录 每日挑战面板（未登录）：赛题加载、开始/分享可用无溢出",
+      "ok": true,
+      "detail": "{\"d\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"list\":\"今天还没有成绩，抢占榜首。\",\"consentHidden\":true,\"manageHidden\":true,\"rpcs\":[\"current_challenge\",\"my_rank\"],\"rest\":[\"daily_best\"]},\"startHit\":{\"hidden\":false,\"hit\":true},\"shareHit\":{\"hidden\":false,\"hit\":true},\"ovOk\":true,\"ov\":{\"vw\":402,\"vh\":776,\"docOverflow\":false,\"dialogs\":[{\"id\":\"daily\",\"left\":12,\"right\":390,\"top\":149,\"bottom\":627,\"inViewport\":true,\"scrollW\":376,\"clientW\":376}]},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/竖屏402x776/未登录 账号面板（未登录）：登录表单可用、状态正确",
+      "ok": true,
+      "detail": "{\"a\":{\"open\":true,\"meta\":\"未登录 · 离线游玩不受影响\",\"label\":\"账号\",\"inHidden\":true,\"outHidden\":false,\"myNo\":\"—\",\"myName\":\"—\",\"hasSession\":false,\"token\":null,\"profileNo\":null,\"profileName\":null},\"ovOk\":true,\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/竖屏402x776/未登录 普通开赛/暂停/返回首页",
+      "ok": true,
+      "detail": "{\"started\":{\"phase\":\"count\",\"homeHidden\":true,\"pauseHidden\":false,\"active\":true,\"trial\":false},\"paused\":{\"panelOpen\":true,\"resumeHidden\":false,\"resumeText\":\"继续比赛\",\"exitHidden\":false},\"exited\":{\"phase\":\"home\",\"panelOpen\":false,\"homeHidden\":false,\"pauseHidden\":true,\"active\":false},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/竖屏402x776/未登录 单圈计时入口/暂停/返回首页",
+      "ok": true,
+      "detail": "{\"started\":{\"phase\":\"count\",\"trial\":true,\"homeHidden\":true,\"pauseHidden\":false},\"paused\":{\"panelOpen\":true,\"exitHidden\":false},\"exited\":{\"phase\":\"home\",\"homeHidden\":false},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/竖屏402x776/未登录 合成账号登录：凭据由受控 SDK 校验、登录态与资料正确",
+      "ok": true,
+      "detail": "{\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"label\":\"已登录\",\"inHidden\":false,\"outHidden\":true,\"myNo\":\"10007\",\"myName\":\"verify_10007\",\"token\":\"SYNTH-TOKEN-10007\",\"profileNo\":10007,\"profileName\":\"verify_10007\",\"loginCalls\":1,\"loginParams\":{\"p_login_type\":\"ACCOUNT_NO\",\"p_identifier\":\"10007\",\"p_access_code\":\"H6FBx8\"},\"hit\":true,\"ovOk\":true,\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/竖屏402x776/未登录 登录后每日挑战面板：登录态入口可用",
+      "ok": true,
+      "detail": "{\"d\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"list\":\"今天还没有成绩，抢占榜首。\",\"consentHidden\":false,\"manageHidden\":false,\"rpcs\":[\"current_challenge\",\"my_rank\",\"account_login_identity\",\"save_download\",\"current_challenge\",\"my_rank\"],\"rest\":[\"daily_best\",\"daily_best\"]},\"startHit\":{\"hidden\":false,\"hit\":true},\"shareHit\":{\"hidden\":false,\"hit\":true},\"ovOk\":true,\"ov\":{\"vw\":402,\"vh\":776,\"docOverflow\":false,\"dialogs\":[{\"id\":\"daily\",\"left\":12,\"right\":390,\"top\":97,\"bottom\":679,\"inViewport\":true,\"scrollW\":376,\"clientW\":376}]},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/竖屏402x776/未登录 登录后账号面板：资料/会话正确",
+      "ok": true,
+      "detail": "{\"a\":{\"open\":true,\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"label\":\"已登录\",\"inHidden\":false,\"outHidden\":true,\"myNo\":\"10007\",\"myName\":\"verify_10007\",\"hasSession\":true,\"token\":\"SYNTH-TOKEN-10007\",\"profileNo\":10007,\"profileName\":\"verify_10007\"},\"ovOk\":true,\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/竖屏402x776/未登录 退出登录：会话清除并撤销、返回未登录",
+      "ok": true,
+      "detail": "{\"label\":\"账号\",\"session\":null,\"revokes\":1,\"lastToken\":\"SYNTH-TOKEN-10007\",\"outHidden\":false,\"inHidden\":true,\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/竖屏402x776/未登录 全流程无脚本异常",
+      "ok": true,
+      "detail": "{\"pageErrors\":[]}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/竖屏402x776/未登录 启动：入口就绪、两模块各初始化一次、首页可交互无溢出",
+      "ok": true,
+      "detail": "{\"boot\":{\"label\":\"账号\",\"meta\":\"未登录 · 离线游玩不受影响\",\"dHidden\":false,\"aHidden\":false,\"creates\":2,\"rpcs\":[],\"hasSession\":false,\"token\":null,\"profileNo\":null,\"profileName\":null,\"homeHidden\":false,\"startHidden\":false,\"weekendButtonHidden\":true},\"hitStart\":{\"hidden\":false,\"display\":\"flex\",\"w\":188,\"h\":54,\"inViewport\":true,\"hit\":true},\"hitDaily\":{\"hidden\":false,\"display\":\"flex\",\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true},\"hitAccount\":{\"hidden\":false,\"display\":\"flex\",\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true},\"bootOv\":{\"vw\":402,\"vh\":776,\"docOverflow\":false,\"dialogs\":[]}}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/竖屏402x776/未登录 菜单/车库：更多工具展开收起、车库进入与返回首页",
+      "ok": true,
+      "detail": "{\"before\":\"false\",\"openState\":{\"expanded\":\"true\",\"cls\":true,\"panelVisible\":true,\"items\":5},\"closedState\":{\"expanded\":\"false\",\"cls\":false},\"garageOpen\":{\"phase\":\"garage\",\"garageHidden\":false,\"homeHidden\":true},\"garageClosed\":{\"phase\":\"home\",\"garageHidden\":true,\"homeHidden\":false},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/竖屏402x776/未登录 每日挑战面板（未登录）：赛题加载、开始/分享可用无溢出",
+      "ok": true,
+      "detail": "{\"d\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"list\":\"今天还没有成绩，抢占榜首。\",\"consentHidden\":true,\"manageHidden\":true,\"rpcs\":[\"current_challenge\",\"my_rank\"],\"rest\":[\"daily_best\"]},\"startHit\":{\"hidden\":false,\"hit\":true},\"shareHit\":{\"hidden\":false,\"hit\":true},\"ovOk\":true,\"ov\":{\"vw\":402,\"vh\":776,\"docOverflow\":false,\"dialogs\":[{\"id\":\"daily\",\"left\":12,\"right\":390,\"top\":149,\"bottom\":627,\"inViewport\":true,\"scrollW\":376,\"clientW\":376}]},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/竖屏402x776/未登录 账号面板（未登录）：登录表单可用、状态正确",
+      "ok": true,
+      "detail": "{\"a\":{\"open\":true,\"meta\":\"未登录 · 离线游玩不受影响\",\"label\":\"账号\",\"inHidden\":true,\"outHidden\":false,\"myNo\":\"—\",\"myName\":\"—\",\"hasSession\":false,\"token\":null,\"profileNo\":null,\"profileName\":null},\"ovOk\":true,\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/竖屏402x776/未登录 普通开赛/暂停/返回首页",
+      "ok": true,
+      "detail": "{\"started\":{\"phase\":\"count\",\"homeHidden\":true,\"pauseHidden\":false,\"active\":true,\"trial\":false},\"paused\":{\"panelOpen\":true,\"resumeHidden\":false,\"resumeText\":\"继续比赛\",\"exitHidden\":false},\"exited\":{\"phase\":\"home\",\"panelOpen\":false,\"homeHidden\":false,\"pauseHidden\":true,\"active\":false},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/竖屏402x776/未登录 单圈计时入口/暂停/返回首页",
+      "ok": true,
+      "detail": "{\"started\":{\"phase\":\"count\",\"trial\":true,\"homeHidden\":true,\"pauseHidden\":false},\"paused\":{\"panelOpen\":true,\"exitHidden\":false},\"exited\":{\"phase\":\"home\",\"homeHidden\":false},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/竖屏402x776/未登录 合成账号登录：凭据由受控 SDK 校验、登录态与资料正确",
+      "ok": true,
+      "detail": "{\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"label\":\"已登录\",\"inHidden\":false,\"outHidden\":true,\"myNo\":\"10007\",\"myName\":\"verify_10007\",\"token\":\"SYNTH-TOKEN-10007\",\"profileNo\":10007,\"profileName\":\"verify_10007\",\"loginCalls\":1,\"loginParams\":{\"p_login_type\":\"ACCOUNT_NO\",\"p_identifier\":\"10007\",\"p_access_code\":\"H6FBx8\"},\"hit\":true,\"ovOk\":true,\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/竖屏402x776/未登录 登录后每日挑战面板：登录态入口可用",
+      "ok": true,
+      "detail": "{\"d\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"list\":\"今天还没有成绩，抢占榜首。\",\"consentHidden\":false,\"manageHidden\":false,\"rpcs\":[\"current_challenge\",\"my_rank\",\"account_login_identity\",\"save_download\",\"current_challenge\",\"my_rank\"],\"rest\":[\"daily_best\",\"daily_best\"]},\"startHit\":{\"hidden\":false,\"hit\":true},\"shareHit\":{\"hidden\":false,\"hit\":true},\"ovOk\":true,\"ov\":{\"vw\":402,\"vh\":776,\"docOverflow\":false,\"dialogs\":[{\"id\":\"daily\",\"left\":12,\"right\":390,\"top\":97,\"bottom\":679,\"inViewport\":true,\"scrollW\":376,\"clientW\":376}]},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/竖屏402x776/未登录 登录后账号面板：资料/会话正确",
+      "ok": true,
+      "detail": "{\"a\":{\"open\":true,\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"label\":\"已登录\",\"inHidden\":false,\"outHidden\":true,\"myNo\":\"10007\",\"myName\":\"verify_10007\",\"hasSession\":true,\"token\":\"SYNTH-TOKEN-10007\",\"profileNo\":10007,\"profileName\":\"verify_10007\"},\"ovOk\":true,\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/竖屏402x776/未登录 退出登录：会话清除并撤销、返回未登录",
+      "ok": true,
+      "detail": "{\"label\":\"账号\",\"session\":null,\"revokes\":1,\"lastToken\":\"SYNTH-TOKEN-10007\",\"outHidden\":false,\"inHidden\":true,\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/竖屏402x776/未登录 全流程无脚本异常",
+      "ok": true,
+      "detail": "{\"pageErrors\":[]}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "竖屏402x776/未登录 原基线与重组入口行为快照一致",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/竖屏402x776/登录 启动：入口就绪、两模块各初始化一次、首页可交互无溢出",
+      "ok": true,
+      "detail": "{\"boot\":{\"label\":\"已登录\",\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"dHidden\":false,\"aHidden\":false,\"creates\":2,\"rpcs\":[\"resolve_session\"],\"hasSession\":true,\"token\":\"SYNTH-TOKEN-10007\",\"profileNo\":10007,\"profileName\":\"verify_10007\",\"homeHidden\":false,\"startHidden\":false,\"weekendButtonHidden\":true},\"hitStart\":{\"hidden\":false,\"display\":\"flex\",\"w\":188,\"h\":54,\"inViewport\":true,\"hit\":true},\"hitDaily\":{\"hidden\":false,\"display\":\"flex\",\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true},\"hitAccount\":{\"hidden\":false,\"display\":\"flex\",\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true},\"bootOv\":{\"vw\":402,\"vh\":776,\"docOverflow\":false,\"dialogs\":[]}}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/竖屏402x776/登录 菜单/车库：更多工具展开收起、车库进入与返回首页",
+      "ok": true,
+      "detail": "{\"before\":\"false\",\"openState\":{\"expanded\":\"true\",\"cls\":true,\"panelVisible\":true,\"items\":5},\"closedState\":{\"expanded\":\"false\",\"cls\":false},\"garageOpen\":{\"phase\":\"garage\",\"garageHidden\":false,\"homeHidden\":true},\"garageClosed\":{\"phase\":\"home\",\"garageHidden\":true,\"homeHidden\":false},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/竖屏402x776/登录 每日挑战面板（登录态）：赛题加载、勾选/管理入口、可点无溢出",
+      "ok": true,
+      "detail": "{\"d\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"list\":\"今天还没有成绩，抢占榜首。\",\"consentHidden\":false,\"manageHidden\":false,\"rpcs\":[\"resolve_session\",\"current_challenge\",\"my_rank\"],\"rest\":[\"daily_best\"]},\"startHit\":{\"hidden\":false,\"hit\":true},\"shareHit\":{\"hidden\":false,\"hit\":true},\"ovOk\":true,\"ov\":{\"vw\":402,\"vh\":776,\"docOverflow\":false,\"dialogs\":[{\"id\":\"daily\",\"left\":12,\"right\":390,\"top\":97,\"bottom\":679,\"inViewport\":true,\"scrollW\":376,\"clientW\":376}]},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/竖屏402x776/登录 账号面板（登录态）：资料/会话/布局正确",
+      "ok": true,
+      "detail": "{\"a\":{\"open\":true,\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"label\":\"已登录\",\"inHidden\":false,\"outHidden\":true,\"myNo\":\"10007\",\"myName\":\"verify_10007\",\"hasSession\":true,\"token\":\"SYNTH-TOKEN-10007\",\"profileNo\":10007,\"profileName\":\"verify_10007\"},\"ovOk\":true,\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/竖屏402x776/登录 普通开赛/暂停/返回首页",
+      "ok": true,
+      "detail": "{\"started\":{\"phase\":\"count\",\"homeHidden\":true,\"pauseHidden\":false,\"active\":true,\"trial\":false},\"paused\":{\"panelOpen\":true,\"resumeHidden\":false,\"resumeText\":\"继续比赛\",\"exitHidden\":false},\"exited\":{\"phase\":\"home\",\"panelOpen\":false,\"homeHidden\":false,\"pauseHidden\":true,\"active\":false},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/竖屏402x776/登录 单圈计时入口/暂停/返回首页",
+      "ok": true,
+      "detail": "{\"started\":{\"phase\":\"count\",\"trial\":true,\"homeHidden\":true,\"pauseHidden\":false},\"paused\":{\"panelOpen\":true,\"exitHidden\":false},\"exited\":{\"phase\":\"home\",\"homeHidden\":false},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/竖屏402x776/登录 退出登录：会话清除并撤销、返回未登录",
+      "ok": true,
+      "detail": "{\"label\":\"账号\",\"session\":null,\"revokes\":1,\"lastToken\":\"SYNTH-TOKEN-10007\",\"outHidden\":false,\"inHidden\":true,\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/竖屏402x776/登录 退出后每日挑战面板（未登录）：入口恢复未登录态",
+      "ok": true,
+      "detail": "{\"d\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"list\":\"今天还没有成绩，抢占榜首。\",\"consentHidden\":true,\"manageHidden\":true,\"rpcs\":[\"resolve_session\",\"current_challenge\",\"my_rank\",\"save_download\",\"save_download\",\"session_revoke\",\"current_challenge\",\"my_rank\"],\"rest\":[\"daily_best\",\"daily_best\"]},\"startHit\":{\"hidden\":false,\"hit\":true},\"shareHit\":{\"hidden\":false,\"hit\":true},\"ovOk\":true,\"ov\":{\"vw\":402,\"vh\":776,\"docOverflow\":false,\"dialogs\":[{\"id\":\"daily\",\"left\":12,\"right\":390,\"top\":149,\"bottom\":627,\"inViewport\":true,\"scrollW\":376,\"clientW\":376}]},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/竖屏402x776/登录 退出后账号面板（未登录）：状态恢复",
+      "ok": true,
+      "detail": "{\"a\":{\"open\":true,\"meta\":\"未登录 · 离线游玩不受影响\",\"label\":\"账号\",\"inHidden\":true,\"outHidden\":false,\"myNo\":\"10007\",\"myName\":\"verify_10007\",\"hasSession\":false,\"token\":null,\"profileNo\":null,\"profileName\":null},\"ovOk\":true,\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/竖屏402x776/登录 全流程无脚本异常",
+      "ok": true,
+      "detail": "{\"pageErrors\":[]}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/竖屏402x776/登录 启动：入口就绪、两模块各初始化一次、首页可交互无溢出",
+      "ok": true,
+      "detail": "{\"boot\":{\"label\":\"已登录\",\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"dHidden\":false,\"aHidden\":false,\"creates\":2,\"rpcs\":[\"resolve_session\"],\"hasSession\":true,\"token\":\"SYNTH-TOKEN-10007\",\"profileNo\":10007,\"profileName\":\"verify_10007\",\"homeHidden\":false,\"startHidden\":false,\"weekendButtonHidden\":true},\"hitStart\":{\"hidden\":false,\"display\":\"flex\",\"w\":188,\"h\":54,\"inViewport\":true,\"hit\":true},\"hitDaily\":{\"hidden\":false,\"display\":\"flex\",\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true},\"hitAccount\":{\"hidden\":false,\"display\":\"flex\",\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true},\"bootOv\":{\"vw\":402,\"vh\":776,\"docOverflow\":false,\"dialogs\":[]}}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/竖屏402x776/登录 菜单/车库：更多工具展开收起、车库进入与返回首页",
+      "ok": true,
+      "detail": "{\"before\":\"false\",\"openState\":{\"expanded\":\"true\",\"cls\":true,\"panelVisible\":true,\"items\":5},\"closedState\":{\"expanded\":\"false\",\"cls\":false},\"garageOpen\":{\"phase\":\"garage\",\"garageHidden\":false,\"homeHidden\":true},\"garageClosed\":{\"phase\":\"home\",\"garageHidden\":true,\"homeHidden\":false},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/竖屏402x776/登录 每日挑战面板（登录态）：赛题加载、勾选/管理入口、可点无溢出",
+      "ok": true,
+      "detail": "{\"d\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"list\":\"今天还没有成绩，抢占榜首。\",\"consentHidden\":false,\"manageHidden\":false,\"rpcs\":[\"resolve_session\",\"current_challenge\",\"my_rank\"],\"rest\":[\"daily_best\"]},\"startHit\":{\"hidden\":false,\"hit\":true},\"shareHit\":{\"hidden\":false,\"hit\":true},\"ovOk\":true,\"ov\":{\"vw\":402,\"vh\":776,\"docOverflow\":false,\"dialogs\":[{\"id\":\"daily\",\"left\":12,\"right\":390,\"top\":97,\"bottom\":679,\"inViewport\":true,\"scrollW\":376,\"clientW\":376}]},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/竖屏402x776/登录 账号面板（登录态）：资料/会话/布局正确",
+      "ok": true,
+      "detail": "{\"a\":{\"open\":true,\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"label\":\"已登录\",\"inHidden\":false,\"outHidden\":true,\"myNo\":\"10007\",\"myName\":\"verify_10007\",\"hasSession\":true,\"token\":\"SYNTH-TOKEN-10007\",\"profileNo\":10007,\"profileName\":\"verify_10007\"},\"ovOk\":true,\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/竖屏402x776/登录 普通开赛/暂停/返回首页",
+      "ok": true,
+      "detail": "{\"started\":{\"phase\":\"count\",\"homeHidden\":true,\"pauseHidden\":false,\"active\":true,\"trial\":false},\"paused\":{\"panelOpen\":true,\"resumeHidden\":false,\"resumeText\":\"继续比赛\",\"exitHidden\":false},\"exited\":{\"phase\":\"home\",\"panelOpen\":false,\"homeHidden\":false,\"pauseHidden\":true,\"active\":false},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/竖屏402x776/登录 单圈计时入口/暂停/返回首页",
+      "ok": true,
+      "detail": "{\"started\":{\"phase\":\"count\",\"trial\":true,\"homeHidden\":true,\"pauseHidden\":false},\"paused\":{\"panelOpen\":true,\"exitHidden\":false},\"exited\":{\"phase\":\"home\",\"homeHidden\":false},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/竖屏402x776/登录 退出登录：会话清除并撤销、返回未登录",
+      "ok": true,
+      "detail": "{\"label\":\"账号\",\"session\":null,\"revokes\":1,\"lastToken\":\"SYNTH-TOKEN-10007\",\"outHidden\":false,\"inHidden\":true,\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/竖屏402x776/登录 退出后每日挑战面板（未登录）：入口恢复未登录态",
+      "ok": true,
+      "detail": "{\"d\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"list\":\"今天还没有成绩，抢占榜首。\",\"consentHidden\":true,\"manageHidden\":true,\"rpcs\":[\"resolve_session\",\"current_challenge\",\"my_rank\",\"save_download\",\"save_download\",\"session_revoke\",\"current_challenge\",\"my_rank\"],\"rest\":[\"daily_best\",\"daily_best\"]},\"startHit\":{\"hidden\":false,\"hit\":true},\"shareHit\":{\"hidden\":false,\"hit\":true},\"ovOk\":true,\"ov\":{\"vw\":402,\"vh\":776,\"docOverflow\":false,\"dialogs\":[{\"id\":\"daily\",\"left\":12,\"right\":390,\"top\":149,\"bottom\":627,\"inViewport\":true,\"scrollW\":376,\"clientW\":376}]},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/竖屏402x776/登录 退出后账号面板（未登录）：状态恢复",
+      "ok": true,
+      "detail": "{\"a\":{\"open\":true,\"meta\":\"未登录 · 离线游玩不受影响\",\"label\":\"账号\",\"inHidden\":true,\"outHidden\":false,\"myNo\":\"10007\",\"myName\":\"verify_10007\",\"hasSession\":false,\"token\":null,\"profileNo\":null,\"profileName\":null},\"ovOk\":true,\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/竖屏402x776/登录 全流程无脚本异常",
+      "ok": true,
+      "detail": "{\"pageErrors\":[]}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "竖屏402x776/登录 原基线与重组入口行为快照一致",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/横屏776x402/未登录 启动：入口就绪、两模块各初始化一次、首页可交互无溢出",
+      "ok": true,
+      "detail": "{\"boot\":{\"label\":\"账号\",\"meta\":\"未登录 · 离线游玩不受影响\",\"dHidden\":false,\"aHidden\":false,\"creates\":2,\"rpcs\":[],\"hasSession\":false,\"token\":null,\"profileNo\":null,\"profileName\":null,\"homeHidden\":false,\"startHidden\":false,\"weekendButtonHidden\":true},\"hitStart\":{\"hidden\":false,\"display\":\"flex\",\"w\":171,\"h\":46,\"inViewport\":true,\"hit\":true},\"hitDaily\":{\"hidden\":false,\"display\":\"flex\",\"w\":97,\"h\":44,\"inViewport\":true,\"hit\":true},\"hitAccount\":{\"hidden\":false,\"display\":\"flex\",\"w\":63,\"h\":44,\"inViewport\":true,\"hit\":true},\"bootOv\":{\"vw\":776,\"vh\":402,\"docOverflow\":false,\"dialogs\":[]}}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/横屏776x402/未登录 菜单/车库：更多工具展开收起、车库进入与返回首页",
+      "ok": true,
+      "detail": "{\"before\":\"false\",\"openState\":{\"expanded\":\"true\",\"cls\":true,\"panelVisible\":true,\"items\":5},\"closedState\":{\"expanded\":\"false\",\"cls\":false},\"garageOpen\":{\"phase\":\"garage\",\"garageHidden\":false,\"homeHidden\":true},\"garageClosed\":{\"phase\":\"home\",\"garageHidden\":true,\"homeHidden\":false},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/横屏776x402/未登录 每日挑战面板（未登录）：赛题加载、开始/分享可用无溢出",
+      "ok": true,
+      "detail": "{\"d\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"list\":\"今天还没有成绩，抢占榜首。\",\"consentHidden\":true,\"manageHidden\":true,\"rpcs\":[\"current_challenge\",\"my_rank\"],\"rest\":[\"daily_best\"]},\"startHit\":{\"hidden\":false,\"hit\":true},\"shareHit\":{\"hidden\":false,\"hit\":true},\"ovOk\":true,\"ov\":{\"vw\":776,\"vh\":402,\"docOverflow\":false,\"dialogs\":[{\"id\":\"daily\",\"left\":19,\"right\":757,\"top\":14,\"bottom\":388,\"inViewport\":true,\"scrollW\":735,\"clientW\":735}]},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/横屏776x402/未登录 账号面板（未登录）：登录表单可用、状态正确",
+      "ok": true,
+      "detail": "{\"a\":{\"open\":true,\"meta\":\"未登录 · 离线游玩不受影响\",\"label\":\"账号\",\"inHidden\":true,\"outHidden\":false,\"myNo\":\"—\",\"myName\":\"—\",\"hasSession\":false,\"token\":null,\"profileNo\":null,\"profileName\":null},\"ovOk\":true,\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/横屏776x402/未登录 普通开赛/暂停/返回首页",
+      "ok": true,
+      "detail": "{\"started\":{\"phase\":\"count\",\"homeHidden\":true,\"pauseHidden\":false,\"active\":true,\"trial\":false},\"paused\":{\"panelOpen\":true,\"resumeHidden\":false,\"resumeText\":\"继续比赛\",\"exitHidden\":false},\"exited\":{\"phase\":\"home\",\"panelOpen\":false,\"homeHidden\":false,\"pauseHidden\":true,\"active\":false},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/横屏776x402/未登录 单圈计时入口/暂停/返回首页",
+      "ok": true,
+      "detail": "{\"started\":{\"phase\":\"count\",\"trial\":true,\"homeHidden\":true,\"pauseHidden\":false},\"paused\":{\"panelOpen\":true,\"exitHidden\":false},\"exited\":{\"phase\":\"home\",\"homeHidden\":false},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/横屏776x402/未登录 合成账号登录：凭据由受控 SDK 校验、登录态与资料正确",
+      "ok": true,
+      "detail": "{\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"label\":\"已登录\",\"inHidden\":false,\"outHidden\":true,\"myNo\":\"10007\",\"myName\":\"verify_10007\",\"token\":\"SYNTH-TOKEN-10007\",\"profileNo\":10007,\"profileName\":\"verify_10007\",\"loginCalls\":1,\"loginParams\":{\"p_login_type\":\"ACCOUNT_NO\",\"p_identifier\":\"10007\",\"p_access_code\":\"H6FBx8\"},\"hit\":true,\"ovOk\":true,\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/横屏776x402/未登录 登录后每日挑战面板：登录态入口可用",
+      "ok": true,
+      "detail": "{\"d\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"list\":\"今天还没有成绩，抢占榜首。\",\"consentHidden\":false,\"manageHidden\":false,\"rpcs\":[\"current_challenge\",\"my_rank\",\"account_login_identity\",\"save_download\",\"current_challenge\",\"my_rank\"],\"rest\":[\"daily_best\",\"daily_best\"]},\"startHit\":{\"hidden\":false,\"hit\":true},\"shareHit\":{\"hidden\":false,\"hit\":true},\"ovOk\":true,\"ov\":{\"vw\":776,\"vh\":402,\"docOverflow\":false,\"dialogs\":[{\"id\":\"daily\",\"left\":19,\"right\":757,\"top\":14,\"bottom\":388,\"inViewport\":true,\"scrollW\":735,\"clientW\":735}]},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/横屏776x402/未登录 登录后账号面板：资料/会话正确",
+      "ok": true,
+      "detail": "{\"a\":{\"open\":true,\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"label\":\"已登录\",\"inHidden\":false,\"outHidden\":true,\"myNo\":\"10007\",\"myName\":\"verify_10007\",\"hasSession\":true,\"token\":\"SYNTH-TOKEN-10007\",\"profileNo\":10007,\"profileName\":\"verify_10007\"},\"ovOk\":true,\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/横屏776x402/未登录 退出登录：会话清除并撤销、返回未登录",
+      "ok": true,
+      "detail": "{\"label\":\"账号\",\"session\":null,\"revokes\":1,\"lastToken\":\"SYNTH-TOKEN-10007\",\"outHidden\":false,\"inHidden\":true,\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/横屏776x402/未登录 全流程无脚本异常",
+      "ok": true,
+      "detail": "{\"pageErrors\":[]}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/横屏776x402/未登录 启动：入口就绪、两模块各初始化一次、首页可交互无溢出",
+      "ok": true,
+      "detail": "{\"boot\":{\"label\":\"账号\",\"meta\":\"未登录 · 离线游玩不受影响\",\"dHidden\":false,\"aHidden\":false,\"creates\":2,\"rpcs\":[],\"hasSession\":false,\"token\":null,\"profileNo\":null,\"profileName\":null,\"homeHidden\":false,\"startHidden\":false,\"weekendButtonHidden\":true},\"hitStart\":{\"hidden\":false,\"display\":\"flex\",\"w\":171,\"h\":46,\"inViewport\":true,\"hit\":true},\"hitDaily\":{\"hidden\":false,\"display\":\"flex\",\"w\":97,\"h\":44,\"inViewport\":true,\"hit\":true},\"hitAccount\":{\"hidden\":false,\"display\":\"flex\",\"w\":63,\"h\":44,\"inViewport\":true,\"hit\":true},\"bootOv\":{\"vw\":776,\"vh\":402,\"docOverflow\":false,\"dialogs\":[]}}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/横屏776x402/未登录 菜单/车库：更多工具展开收起、车库进入与返回首页",
+      "ok": true,
+      "detail": "{\"before\":\"false\",\"openState\":{\"expanded\":\"true\",\"cls\":true,\"panelVisible\":true,\"items\":5},\"closedState\":{\"expanded\":\"false\",\"cls\":false},\"garageOpen\":{\"phase\":\"garage\",\"garageHidden\":false,\"homeHidden\":true},\"garageClosed\":{\"phase\":\"home\",\"garageHidden\":true,\"homeHidden\":false},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/横屏776x402/未登录 每日挑战面板（未登录）：赛题加载、开始/分享可用无溢出",
+      "ok": true,
+      "detail": "{\"d\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"list\":\"今天还没有成绩，抢占榜首。\",\"consentHidden\":true,\"manageHidden\":true,\"rpcs\":[\"current_challenge\",\"my_rank\"],\"rest\":[\"daily_best\"]},\"startHit\":{\"hidden\":false,\"hit\":true},\"shareHit\":{\"hidden\":false,\"hit\":true},\"ovOk\":true,\"ov\":{\"vw\":776,\"vh\":402,\"docOverflow\":false,\"dialogs\":[{\"id\":\"daily\",\"left\":19,\"right\":757,\"top\":14,\"bottom\":388,\"inViewport\":true,\"scrollW\":735,\"clientW\":735}]},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/横屏776x402/未登录 账号面板（未登录）：登录表单可用、状态正确",
+      "ok": true,
+      "detail": "{\"a\":{\"open\":true,\"meta\":\"未登录 · 离线游玩不受影响\",\"label\":\"账号\",\"inHidden\":true,\"outHidden\":false,\"myNo\":\"—\",\"myName\":\"—\",\"hasSession\":false,\"token\":null,\"profileNo\":null,\"profileName\":null},\"ovOk\":true,\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/横屏776x402/未登录 普通开赛/暂停/返回首页",
+      "ok": true,
+      "detail": "{\"started\":{\"phase\":\"count\",\"homeHidden\":true,\"pauseHidden\":false,\"active\":true,\"trial\":false},\"paused\":{\"panelOpen\":true,\"resumeHidden\":false,\"resumeText\":\"继续比赛\",\"exitHidden\":false},\"exited\":{\"phase\":\"home\",\"panelOpen\":false,\"homeHidden\":false,\"pauseHidden\":true,\"active\":false},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/横屏776x402/未登录 单圈计时入口/暂停/返回首页",
+      "ok": true,
+      "detail": "{\"started\":{\"phase\":\"count\",\"trial\":true,\"homeHidden\":true,\"pauseHidden\":false},\"paused\":{\"panelOpen\":true,\"exitHidden\":false},\"exited\":{\"phase\":\"home\",\"homeHidden\":false},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/横屏776x402/未登录 合成账号登录：凭据由受控 SDK 校验、登录态与资料正确",
+      "ok": true,
+      "detail": "{\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"label\":\"已登录\",\"inHidden\":false,\"outHidden\":true,\"myNo\":\"10007\",\"myName\":\"verify_10007\",\"token\":\"SYNTH-TOKEN-10007\",\"profileNo\":10007,\"profileName\":\"verify_10007\",\"loginCalls\":1,\"loginParams\":{\"p_login_type\":\"ACCOUNT_NO\",\"p_identifier\":\"10007\",\"p_access_code\":\"H6FBx8\"},\"hit\":true,\"ovOk\":true,\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/横屏776x402/未登录 登录后每日挑战面板：登录态入口可用",
+      "ok": true,
+      "detail": "{\"d\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"list\":\"今天还没有成绩，抢占榜首。\",\"consentHidden\":false,\"manageHidden\":false,\"rpcs\":[\"current_challenge\",\"my_rank\",\"account_login_identity\",\"save_download\",\"current_challenge\",\"my_rank\"],\"rest\":[\"daily_best\",\"daily_best\"]},\"startHit\":{\"hidden\":false,\"hit\":true},\"shareHit\":{\"hidden\":false,\"hit\":true},\"ovOk\":true,\"ov\":{\"vw\":776,\"vh\":402,\"docOverflow\":false,\"dialogs\":[{\"id\":\"daily\",\"left\":19,\"right\":757,\"top\":14,\"bottom\":388,\"inViewport\":true,\"scrollW\":735,\"clientW\":735}]},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/横屏776x402/未登录 登录后账号面板：资料/会话正确",
+      "ok": true,
+      "detail": "{\"a\":{\"open\":true,\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"label\":\"已登录\",\"inHidden\":false,\"outHidden\":true,\"myNo\":\"10007\",\"myName\":\"verify_10007\",\"hasSession\":true,\"token\":\"SYNTH-TOKEN-10007\",\"profileNo\":10007,\"profileName\":\"verify_10007\"},\"ovOk\":true,\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/横屏776x402/未登录 退出登录：会话清除并撤销、返回未登录",
+      "ok": true,
+      "detail": "{\"label\":\"账号\",\"session\":null,\"revokes\":1,\"lastToken\":\"SYNTH-TOKEN-10007\",\"outHidden\":false,\"inHidden\":true,\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/横屏776x402/未登录 全流程无脚本异常",
+      "ok": true,
+      "detail": "{\"pageErrors\":[]}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "横屏776x402/未登录 原基线与重组入口行为快照一致",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/横屏776x402/登录 启动：入口就绪、两模块各初始化一次、首页可交互无溢出",
+      "ok": true,
+      "detail": "{\"boot\":{\"label\":\"已登录\",\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"dHidden\":false,\"aHidden\":false,\"creates\":2,\"rpcs\":[\"resolve_session\"],\"hasSession\":true,\"token\":\"SYNTH-TOKEN-10007\",\"profileNo\":10007,\"profileName\":\"verify_10007\",\"homeHidden\":false,\"startHidden\":false,\"weekendButtonHidden\":true},\"hitStart\":{\"hidden\":false,\"display\":\"flex\",\"w\":171,\"h\":46,\"inViewport\":true,\"hit\":true},\"hitDaily\":{\"hidden\":false,\"display\":\"flex\",\"w\":97,\"h\":44,\"inViewport\":true,\"hit\":true},\"hitAccount\":{\"hidden\":false,\"display\":\"flex\",\"w\":75,\"h\":44,\"inViewport\":true,\"hit\":true},\"bootOv\":{\"vw\":776,\"vh\":402,\"docOverflow\":false,\"dialogs\":[]}}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/横屏776x402/登录 菜单/车库：更多工具展开收起、车库进入与返回首页",
+      "ok": true,
+      "detail": "{\"before\":\"false\",\"openState\":{\"expanded\":\"true\",\"cls\":true,\"panelVisible\":true,\"items\":5},\"closedState\":{\"expanded\":\"false\",\"cls\":false},\"garageOpen\":{\"phase\":\"garage\",\"garageHidden\":false,\"homeHidden\":true},\"garageClosed\":{\"phase\":\"home\",\"garageHidden\":true,\"homeHidden\":false},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/横屏776x402/登录 每日挑战面板（登录态）：赛题加载、勾选/管理入口、可点无溢出",
+      "ok": true,
+      "detail": "{\"d\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"list\":\"今天还没有成绩，抢占榜首。\",\"consentHidden\":false,\"manageHidden\":false,\"rpcs\":[\"resolve_session\",\"current_challenge\",\"my_rank\"],\"rest\":[\"daily_best\"]},\"startHit\":{\"hidden\":false,\"hit\":true},\"shareHit\":{\"hidden\":false,\"hit\":true},\"ovOk\":true,\"ov\":{\"vw\":776,\"vh\":402,\"docOverflow\":false,\"dialogs\":[{\"id\":\"daily\",\"left\":19,\"right\":757,\"top\":14,\"bottom\":388,\"inViewport\":true,\"scrollW\":735,\"clientW\":735}]},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/横屏776x402/登录 账号面板（登录态）：资料/会话/布局正确",
+      "ok": true,
+      "detail": "{\"a\":{\"open\":true,\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"label\":\"已登录\",\"inHidden\":false,\"outHidden\":true,\"myNo\":\"10007\",\"myName\":\"verify_10007\",\"hasSession\":true,\"token\":\"SYNTH-TOKEN-10007\",\"profileNo\":10007,\"profileName\":\"verify_10007\"},\"ovOk\":true,\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/横屏776x402/登录 普通开赛/暂停/返回首页",
+      "ok": true,
+      "detail": "{\"started\":{\"phase\":\"count\",\"homeHidden\":true,\"pauseHidden\":false,\"active\":true,\"trial\":false},\"paused\":{\"panelOpen\":true,\"resumeHidden\":false,\"resumeText\":\"继续比赛\",\"exitHidden\":false},\"exited\":{\"phase\":\"home\",\"panelOpen\":false,\"homeHidden\":false,\"pauseHidden\":true,\"active\":false},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/横屏776x402/登录 单圈计时入口/暂停/返回首页",
+      "ok": true,
+      "detail": "{\"started\":{\"phase\":\"count\",\"trial\":true,\"homeHidden\":true,\"pauseHidden\":false},\"paused\":{\"panelOpen\":true,\"exitHidden\":false},\"exited\":{\"phase\":\"home\",\"homeHidden\":false},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/横屏776x402/登录 退出登录：会话清除并撤销、返回未登录",
+      "ok": true,
+      "detail": "{\"label\":\"账号\",\"session\":null,\"revokes\":1,\"lastToken\":\"SYNTH-TOKEN-10007\",\"outHidden\":false,\"inHidden\":true,\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/横屏776x402/登录 退出后每日挑战面板（未登录）：入口恢复未登录态",
+      "ok": true,
+      "detail": "{\"d\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"list\":\"今天还没有成绩，抢占榜首。\",\"consentHidden\":true,\"manageHidden\":true,\"rpcs\":[\"resolve_session\",\"current_challenge\",\"my_rank\",\"save_download\",\"save_download\",\"session_revoke\",\"current_challenge\",\"my_rank\"],\"rest\":[\"daily_best\",\"daily_best\"]},\"startHit\":{\"hidden\":false,\"hit\":true},\"shareHit\":{\"hidden\":false,\"hit\":true},\"ovOk\":true,\"ov\":{\"vw\":776,\"vh\":402,\"docOverflow\":false,\"dialogs\":[{\"id\":\"daily\",\"left\":19,\"right\":757,\"top\":14,\"bottom\":388,\"inViewport\":true,\"scrollW\":735,\"clientW\":735}]},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/横屏776x402/登录 退出后账号面板（未登录）：状态恢复",
+      "ok": true,
+      "detail": "{\"a\":{\"open\":true,\"meta\":\"未登录 · 离线游玩不受影响\",\"label\":\"账号\",\"inHidden\":true,\"outHidden\":false,\"myNo\":\"10007\",\"myName\":\"verify_10007\",\"hasSession\":false,\"token\":null,\"profileNo\":null,\"profileName\":null},\"ovOk\":true,\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/横屏776x402/登录 全流程无脚本异常",
+      "ok": true,
+      "detail": "{\"pageErrors\":[]}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/横屏776x402/登录 启动：入口就绪、两模块各初始化一次、首页可交互无溢出",
+      "ok": true,
+      "detail": "{\"boot\":{\"label\":\"已登录\",\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"dHidden\":false,\"aHidden\":false,\"creates\":2,\"rpcs\":[\"resolve_session\"],\"hasSession\":true,\"token\":\"SYNTH-TOKEN-10007\",\"profileNo\":10007,\"profileName\":\"verify_10007\",\"homeHidden\":false,\"startHidden\":false,\"weekendButtonHidden\":true},\"hitStart\":{\"hidden\":false,\"display\":\"flex\",\"w\":171,\"h\":46,\"inViewport\":true,\"hit\":true},\"hitDaily\":{\"hidden\":false,\"display\":\"flex\",\"w\":97,\"h\":44,\"inViewport\":true,\"hit\":true},\"hitAccount\":{\"hidden\":false,\"display\":\"flex\",\"w\":75,\"h\":44,\"inViewport\":true,\"hit\":true},\"bootOv\":{\"vw\":776,\"vh\":402,\"docOverflow\":false,\"dialogs\":[]}}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/横屏776x402/登录 菜单/车库：更多工具展开收起、车库进入与返回首页",
+      "ok": true,
+      "detail": "{\"before\":\"false\",\"openState\":{\"expanded\":\"true\",\"cls\":true,\"panelVisible\":true,\"items\":5},\"closedState\":{\"expanded\":\"false\",\"cls\":false},\"garageOpen\":{\"phase\":\"garage\",\"garageHidden\":false,\"homeHidden\":true},\"garageClosed\":{\"phase\":\"home\",\"garageHidden\":true,\"homeHidden\":false},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/横屏776x402/登录 每日挑战面板（登录态）：赛题加载、勾选/管理入口、可点无溢出",
+      "ok": true,
+      "detail": "{\"d\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"list\":\"今天还没有成绩，抢占榜首。\",\"consentHidden\":false,\"manageHidden\":false,\"rpcs\":[\"resolve_session\",\"current_challenge\",\"my_rank\"],\"rest\":[\"daily_best\"]},\"startHit\":{\"hidden\":false,\"hit\":true},\"shareHit\":{\"hidden\":false,\"hit\":true},\"ovOk\":true,\"ov\":{\"vw\":776,\"vh\":402,\"docOverflow\":false,\"dialogs\":[{\"id\":\"daily\",\"left\":19,\"right\":757,\"top\":14,\"bottom\":388,\"inViewport\":true,\"scrollW\":735,\"clientW\":735}]},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/横屏776x402/登录 账号面板（登录态）：资料/会话/布局正确",
+      "ok": true,
+      "detail": "{\"a\":{\"open\":true,\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"label\":\"已登录\",\"inHidden\":false,\"outHidden\":true,\"myNo\":\"10007\",\"myName\":\"verify_10007\",\"hasSession\":true,\"token\":\"SYNTH-TOKEN-10007\",\"profileNo\":10007,\"profileName\":\"verify_10007\"},\"ovOk\":true,\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/横屏776x402/登录 普通开赛/暂停/返回首页",
+      "ok": true,
+      "detail": "{\"started\":{\"phase\":\"count\",\"homeHidden\":true,\"pauseHidden\":false,\"active\":true,\"trial\":false},\"paused\":{\"panelOpen\":true,\"resumeHidden\":false,\"resumeText\":\"继续比赛\",\"exitHidden\":false},\"exited\":{\"phase\":\"home\",\"panelOpen\":false,\"homeHidden\":false,\"pauseHidden\":true,\"active\":false},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/横屏776x402/登录 单圈计时入口/暂停/返回首页",
+      "ok": true,
+      "detail": "{\"started\":{\"phase\":\"count\",\"trial\":true,\"homeHidden\":true,\"pauseHidden\":false},\"paused\":{\"panelOpen\":true,\"exitHidden\":false},\"exited\":{\"phase\":\"home\",\"homeHidden\":false},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/横屏776x402/登录 退出登录：会话清除并撤销、返回未登录",
+      "ok": true,
+      "detail": "{\"label\":\"账号\",\"session\":null,\"revokes\":1,\"lastToken\":\"SYNTH-TOKEN-10007\",\"outHidden\":false,\"inHidden\":true,\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/横屏776x402/登录 退出后每日挑战面板（未登录）：入口恢复未登录态",
+      "ok": true,
+      "detail": "{\"d\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"list\":\"今天还没有成绩，抢占榜首。\",\"consentHidden\":true,\"manageHidden\":true,\"rpcs\":[\"resolve_session\",\"current_challenge\",\"my_rank\",\"save_download\",\"save_download\",\"session_revoke\",\"current_challenge\",\"my_rank\"],\"rest\":[\"daily_best\",\"daily_best\"]},\"startHit\":{\"hidden\":false,\"hit\":true},\"shareHit\":{\"hidden\":false,\"hit\":true},\"ovOk\":true,\"ov\":{\"vw\":776,\"vh\":402,\"docOverflow\":false,\"dialogs\":[{\"id\":\"daily\",\"left\":19,\"right\":757,\"top\":14,\"bottom\":388,\"inViewport\":true,\"scrollW\":735,\"clientW\":735}]},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/横屏776x402/登录 退出后账号面板（未登录）：状态恢复",
+      "ok": true,
+      "detail": "{\"a\":{\"open\":true,\"meta\":\"未登录 · 离线游玩不受影响\",\"label\":\"账号\",\"inHidden\":true,\"outHidden\":false,\"myNo\":\"10007\",\"myName\":\"verify_10007\",\"hasSession\":false,\"token\":null,\"profileNo\":null,\"profileName\":null},\"ovOk\":true,\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/横屏776x402/登录 全流程无脚本异常",
+      "ok": true,
+      "detail": "{\"pageErrors\":[]}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "横屏776x402/登录 原基线与重组入口行为快照一致",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/PC1280x800/未登录 启动：入口就绪、两模块各初始化一次、首页可交互无溢出",
+      "ok": true,
+      "detail": "{\"boot\":{\"label\":\"账号\",\"meta\":\"未登录 · 离线游玩不受影响\",\"dHidden\":false,\"aHidden\":false,\"creates\":2,\"rpcs\":[],\"hasSession\":false,\"token\":null,\"profileNo\":null,\"profileName\":null,\"homeHidden\":false,\"startHidden\":false,\"weekendButtonHidden\":true},\"hitStart\":{\"hidden\":false,\"display\":\"flex\",\"w\":196,\"h\":62,\"inViewport\":true,\"hit\":true},\"hitDaily\":{\"hidden\":false,\"display\":\"flex\",\"w\":109,\"h\":44,\"inViewport\":true,\"hit\":true},\"hitAccount\":{\"hidden\":false,\"display\":\"flex\",\"w\":71,\"h\":44,\"inViewport\":true,\"hit\":true},\"bootOv\":{\"vw\":1280,\"vh\":800,\"docOverflow\":false,\"dialogs\":[]}}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/PC1280x800/未登录 菜单/车库：更多工具展开收起、车库进入与返回首页",
+      "ok": true,
+      "detail": "{\"before\":\"false\",\"openState\":{\"expanded\":\"true\",\"cls\":true,\"panelVisible\":true,\"items\":5},\"closedState\":{\"expanded\":\"false\",\"cls\":false},\"garageOpen\":{\"phase\":\"garage\",\"garageHidden\":false,\"homeHidden\":true},\"garageClosed\":{\"phase\":\"home\",\"garageHidden\":true,\"homeHidden\":false},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/PC1280x800/未登录 每日挑战面板（未登录）：赛题加载、开始/分享可用无溢出",
+      "ok": true,
+      "detail": "{\"d\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"list\":\"今天还没有成绩，抢占榜首。\",\"consentHidden\":true,\"manageHidden\":true,\"rpcs\":[\"current_challenge\",\"my_rank\"],\"rest\":[\"daily_best\"]},\"startHit\":{\"hidden\":false,\"hit\":true},\"shareHit\":{\"hidden\":false,\"hit\":true},\"ovOk\":true,\"ov\":{\"vw\":1280,\"vh\":800,\"docOverflow\":false,\"dialogs\":[{\"id\":\"daily\",\"left\":430,\"right\":850,\"top\":161,\"bottom\":639,\"inViewport\":true,\"scrollW\":418,\"clientW\":418}]},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/PC1280x800/未登录 账号面板（未登录）：登录表单可用、状态正确",
+      "ok": true,
+      "detail": "{\"a\":{\"open\":true,\"meta\":\"未登录 · 离线游玩不受影响\",\"label\":\"账号\",\"inHidden\":true,\"outHidden\":false,\"myNo\":\"—\",\"myName\":\"—\",\"hasSession\":false,\"token\":null,\"profileNo\":null,\"profileName\":null},\"ovOk\":true,\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/PC1280x800/未登录 普通开赛/暂停/返回首页",
+      "ok": true,
+      "detail": "{\"started\":{\"phase\":\"count\",\"homeHidden\":true,\"pauseHidden\":false,\"active\":true,\"trial\":false},\"paused\":{\"panelOpen\":true,\"resumeHidden\":false,\"resumeText\":\"继续比赛\",\"exitHidden\":false},\"exited\":{\"phase\":\"home\",\"panelOpen\":false,\"homeHidden\":false,\"pauseHidden\":true,\"active\":false},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/PC1280x800/未登录 单圈计时入口/暂停/返回首页",
+      "ok": true,
+      "detail": "{\"started\":{\"phase\":\"count\",\"trial\":true,\"homeHidden\":true,\"pauseHidden\":false},\"paused\":{\"panelOpen\":true,\"exitHidden\":false},\"exited\":{\"phase\":\"home\",\"homeHidden\":false},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/PC1280x800/未登录 合成账号登录：凭据由受控 SDK 校验、登录态与资料正确",
+      "ok": true,
+      "detail": "{\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"label\":\"已登录\",\"inHidden\":false,\"outHidden\":true,\"myNo\":\"10007\",\"myName\":\"verify_10007\",\"token\":\"SYNTH-TOKEN-10007\",\"profileNo\":10007,\"profileName\":\"verify_10007\",\"loginCalls\":1,\"loginParams\":{\"p_login_type\":\"ACCOUNT_NO\",\"p_identifier\":\"10007\",\"p_access_code\":\"H6FBx8\"},\"hit\":true,\"ovOk\":true,\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/PC1280x800/未登录 登录后每日挑战面板：登录态入口可用",
+      "ok": true,
+      "detail": "{\"d\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"list\":\"今天还没有成绩，抢占榜首。\",\"consentHidden\":false,\"manageHidden\":false,\"rpcs\":[\"current_challenge\",\"my_rank\",\"account_login_identity\",\"save_download\",\"current_challenge\",\"my_rank\"],\"rest\":[\"daily_best\",\"daily_best\"]},\"startHit\":{\"hidden\":false,\"hit\":true},\"shareHit\":{\"hidden\":false,\"hit\":true},\"ovOk\":true,\"ov\":{\"vw\":1280,\"vh\":800,\"docOverflow\":false,\"dialogs\":[{\"id\":\"daily\",\"left\":430,\"right\":850,\"top\":109,\"bottom\":691,\"inViewport\":true,\"scrollW\":418,\"clientW\":418}]},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/PC1280x800/未登录 登录后账号面板：资料/会话正确",
+      "ok": true,
+      "detail": "{\"a\":{\"open\":true,\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"label\":\"已登录\",\"inHidden\":false,\"outHidden\":true,\"myNo\":\"10007\",\"myName\":\"verify_10007\",\"hasSession\":true,\"token\":\"SYNTH-TOKEN-10007\",\"profileNo\":10007,\"profileName\":\"verify_10007\"},\"ovOk\":true,\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/PC1280x800/未登录 退出登录：会话清除并撤销、返回未登录",
+      "ok": true,
+      "detail": "{\"label\":\"账号\",\"session\":null,\"revokes\":1,\"lastToken\":\"SYNTH-TOKEN-10007\",\"outHidden\":false,\"inHidden\":true,\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/PC1280x800/未登录 全流程无脚本异常",
+      "ok": true,
+      "detail": "{\"pageErrors\":[]}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/PC1280x800/未登录 启动：入口就绪、两模块各初始化一次、首页可交互无溢出",
+      "ok": true,
+      "detail": "{\"boot\":{\"label\":\"账号\",\"meta\":\"未登录 · 离线游玩不受影响\",\"dHidden\":false,\"aHidden\":false,\"creates\":2,\"rpcs\":[],\"hasSession\":false,\"token\":null,\"profileNo\":null,\"profileName\":null,\"homeHidden\":false,\"startHidden\":false,\"weekendButtonHidden\":true},\"hitStart\":{\"hidden\":false,\"display\":\"flex\",\"w\":196,\"h\":62,\"inViewport\":true,\"hit\":true},\"hitDaily\":{\"hidden\":false,\"display\":\"flex\",\"w\":109,\"h\":44,\"inViewport\":true,\"hit\":true},\"hitAccount\":{\"hidden\":false,\"display\":\"flex\",\"w\":71,\"h\":44,\"inViewport\":true,\"hit\":true},\"bootOv\":{\"vw\":1280,\"vh\":800,\"docOverflow\":false,\"dialogs\":[]}}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/PC1280x800/未登录 菜单/车库：更多工具展开收起、车库进入与返回首页",
+      "ok": true,
+      "detail": "{\"before\":\"false\",\"openState\":{\"expanded\":\"true\",\"cls\":true,\"panelVisible\":true,\"items\":5},\"closedState\":{\"expanded\":\"false\",\"cls\":false},\"garageOpen\":{\"phase\":\"garage\",\"garageHidden\":false,\"homeHidden\":true},\"garageClosed\":{\"phase\":\"home\",\"garageHidden\":true,\"homeHidden\":false},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/PC1280x800/未登录 每日挑战面板（未登录）：赛题加载、开始/分享可用无溢出",
+      "ok": true,
+      "detail": "{\"d\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"list\":\"今天还没有成绩，抢占榜首。\",\"consentHidden\":true,\"manageHidden\":true,\"rpcs\":[\"current_challenge\",\"my_rank\"],\"rest\":[\"daily_best\"]},\"startHit\":{\"hidden\":false,\"hit\":true},\"shareHit\":{\"hidden\":false,\"hit\":true},\"ovOk\":true,\"ov\":{\"vw\":1280,\"vh\":800,\"docOverflow\":false,\"dialogs\":[{\"id\":\"daily\",\"left\":430,\"right\":850,\"top\":161,\"bottom\":639,\"inViewport\":true,\"scrollW\":418,\"clientW\":418}]},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/PC1280x800/未登录 账号面板（未登录）：登录表单可用、状态正确",
+      "ok": true,
+      "detail": "{\"a\":{\"open\":true,\"meta\":\"未登录 · 离线游玩不受影响\",\"label\":\"账号\",\"inHidden\":true,\"outHidden\":false,\"myNo\":\"—\",\"myName\":\"—\",\"hasSession\":false,\"token\":null,\"profileNo\":null,\"profileName\":null},\"ovOk\":true,\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/PC1280x800/未登录 普通开赛/暂停/返回首页",
+      "ok": true,
+      "detail": "{\"started\":{\"phase\":\"count\",\"homeHidden\":true,\"pauseHidden\":false,\"active\":true,\"trial\":false},\"paused\":{\"panelOpen\":true,\"resumeHidden\":false,\"resumeText\":\"继续比赛\",\"exitHidden\":false},\"exited\":{\"phase\":\"home\",\"panelOpen\":false,\"homeHidden\":false,\"pauseHidden\":true,\"active\":false},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/PC1280x800/未登录 单圈计时入口/暂停/返回首页",
+      "ok": true,
+      "detail": "{\"started\":{\"phase\":\"count\",\"trial\":true,\"homeHidden\":true,\"pauseHidden\":false},\"paused\":{\"panelOpen\":true,\"exitHidden\":false},\"exited\":{\"phase\":\"home\",\"homeHidden\":false},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/PC1280x800/未登录 合成账号登录：凭据由受控 SDK 校验、登录态与资料正确",
+      "ok": true,
+      "detail": "{\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"label\":\"已登录\",\"inHidden\":false,\"outHidden\":true,\"myNo\":\"10007\",\"myName\":\"verify_10007\",\"token\":\"SYNTH-TOKEN-10007\",\"profileNo\":10007,\"profileName\":\"verify_10007\",\"loginCalls\":1,\"loginParams\":{\"p_login_type\":\"ACCOUNT_NO\",\"p_identifier\":\"10007\",\"p_access_code\":\"H6FBx8\"},\"hit\":true,\"ovOk\":true,\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/PC1280x800/未登录 登录后每日挑战面板：登录态入口可用",
+      "ok": true,
+      "detail": "{\"d\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"list\":\"今天还没有成绩，抢占榜首。\",\"consentHidden\":false,\"manageHidden\":false,\"rpcs\":[\"current_challenge\",\"my_rank\",\"account_login_identity\",\"save_download\",\"current_challenge\",\"my_rank\"],\"rest\":[\"daily_best\",\"daily_best\"]},\"startHit\":{\"hidden\":false,\"hit\":true},\"shareHit\":{\"hidden\":false,\"hit\":true},\"ovOk\":true,\"ov\":{\"vw\":1280,\"vh\":800,\"docOverflow\":false,\"dialogs\":[{\"id\":\"daily\",\"left\":430,\"right\":850,\"top\":109,\"bottom\":691,\"inViewport\":true,\"scrollW\":418,\"clientW\":418}]},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/PC1280x800/未登录 登录后账号面板：资料/会话正确",
+      "ok": true,
+      "detail": "{\"a\":{\"open\":true,\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"label\":\"已登录\",\"inHidden\":false,\"outHidden\":true,\"myNo\":\"10007\",\"myName\":\"verify_10007\",\"hasSession\":true,\"token\":\"SYNTH-TOKEN-10007\",\"profileNo\":10007,\"profileName\":\"verify_10007\"},\"ovOk\":true,\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/PC1280x800/未登录 退出登录：会话清除并撤销、返回未登录",
+      "ok": true,
+      "detail": "{\"label\":\"账号\",\"session\":null,\"revokes\":1,\"lastToken\":\"SYNTH-TOKEN-10007\",\"outHidden\":false,\"inHidden\":true,\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/PC1280x800/未登录 全流程无脚本异常",
+      "ok": true,
+      "detail": "{\"pageErrors\":[]}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "PC1280x800/未登录 原基线与重组入口行为快照一致",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/PC1280x800/登录 启动：入口就绪、两模块各初始化一次、首页可交互无溢出",
+      "ok": true,
+      "detail": "{\"boot\":{\"label\":\"已登录\",\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"dHidden\":false,\"aHidden\":false,\"creates\":2,\"rpcs\":[\"resolve_session\"],\"hasSession\":true,\"token\":\"SYNTH-TOKEN-10007\",\"profileNo\":10007,\"profileName\":\"verify_10007\",\"homeHidden\":false,\"startHidden\":false,\"weekendButtonHidden\":true},\"hitStart\":{\"hidden\":false,\"display\":\"flex\",\"w\":196,\"h\":62,\"inViewport\":true,\"hit\":true},\"hitDaily\":{\"hidden\":false,\"display\":\"flex\",\"w\":109,\"h\":44,\"inViewport\":true,\"hit\":true},\"hitAccount\":{\"hidden\":false,\"display\":\"flex\",\"w\":84,\"h\":44,\"inViewport\":true,\"hit\":true},\"bootOv\":{\"vw\":1280,\"vh\":800,\"docOverflow\":false,\"dialogs\":[]}}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/PC1280x800/登录 菜单/车库：更多工具展开收起、车库进入与返回首页",
+      "ok": true,
+      "detail": "{\"before\":\"false\",\"openState\":{\"expanded\":\"true\",\"cls\":true,\"panelVisible\":true,\"items\":5},\"closedState\":{\"expanded\":\"false\",\"cls\":false},\"garageOpen\":{\"phase\":\"garage\",\"garageHidden\":false,\"homeHidden\":true},\"garageClosed\":{\"phase\":\"home\",\"garageHidden\":true,\"homeHidden\":false},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/PC1280x800/登录 每日挑战面板（登录态）：赛题加载、勾选/管理入口、可点无溢出",
+      "ok": true,
+      "detail": "{\"d\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"list\":\"今天还没有成绩，抢占榜首。\",\"consentHidden\":false,\"manageHidden\":false,\"rpcs\":[\"resolve_session\",\"current_challenge\",\"my_rank\"],\"rest\":[\"daily_best\"]},\"startHit\":{\"hidden\":false,\"hit\":true},\"shareHit\":{\"hidden\":false,\"hit\":true},\"ovOk\":true,\"ov\":{\"vw\":1280,\"vh\":800,\"docOverflow\":false,\"dialogs\":[{\"id\":\"daily\",\"left\":430,\"right\":850,\"top\":109,\"bottom\":691,\"inViewport\":true,\"scrollW\":418,\"clientW\":418}]},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/PC1280x800/登录 账号面板（登录态）：资料/会话/布局正确",
+      "ok": true,
+      "detail": "{\"a\":{\"open\":true,\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"label\":\"已登录\",\"inHidden\":false,\"outHidden\":true,\"myNo\":\"10007\",\"myName\":\"verify_10007\",\"hasSession\":true,\"token\":\"SYNTH-TOKEN-10007\",\"profileNo\":10007,\"profileName\":\"verify_10007\"},\"ovOk\":true,\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/PC1280x800/登录 普通开赛/暂停/返回首页",
+      "ok": true,
+      "detail": "{\"started\":{\"phase\":\"count\",\"homeHidden\":true,\"pauseHidden\":false,\"active\":true,\"trial\":false},\"paused\":{\"panelOpen\":true,\"resumeHidden\":false,\"resumeText\":\"继续比赛\",\"exitHidden\":false},\"exited\":{\"phase\":\"home\",\"panelOpen\":false,\"homeHidden\":false,\"pauseHidden\":true,\"active\":false},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/PC1280x800/登录 单圈计时入口/暂停/返回首页",
+      "ok": true,
+      "detail": "{\"started\":{\"phase\":\"count\",\"trial\":true,\"homeHidden\":true,\"pauseHidden\":false},\"paused\":{\"panelOpen\":true,\"exitHidden\":false},\"exited\":{\"phase\":\"home\",\"homeHidden\":false},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/PC1280x800/登录 退出登录：会话清除并撤销、返回未登录",
+      "ok": true,
+      "detail": "{\"label\":\"账号\",\"session\":null,\"revokes\":1,\"lastToken\":\"SYNTH-TOKEN-10007\",\"outHidden\":false,\"inHidden\":true,\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/PC1280x800/登录 退出后每日挑战面板（未登录）：入口恢复未登录态",
+      "ok": true,
+      "detail": "{\"d\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"list\":\"今天还没有成绩，抢占榜首。\",\"consentHidden\":true,\"manageHidden\":true,\"rpcs\":[\"resolve_session\",\"current_challenge\",\"my_rank\",\"save_download\",\"save_download\",\"session_revoke\",\"current_challenge\",\"my_rank\"],\"rest\":[\"daily_best\",\"daily_best\"]},\"startHit\":{\"hidden\":false,\"hit\":true},\"shareHit\":{\"hidden\":false,\"hit\":true},\"ovOk\":true,\"ov\":{\"vw\":1280,\"vh\":800,\"docOverflow\":false,\"dialogs\":[{\"id\":\"daily\",\"left\":430,\"right\":850,\"top\":161,\"bottom\":639,\"inViewport\":true,\"scrollW\":418,\"clientW\":418}]},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/PC1280x800/登录 退出后账号面板（未登录）：状态恢复",
+      "ok": true,
+      "detail": "{\"a\":{\"open\":true,\"meta\":\"未登录 · 离线游玩不受影响\",\"label\":\"账号\",\"inHidden\":true,\"outHidden\":false,\"myNo\":\"10007\",\"myName\":\"verify_10007\",\"hasSession\":false,\"token\":null,\"profileNo\":null,\"profileName\":null},\"ovOk\":true,\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "原基线/PC1280x800/登录 全流程无脚本异常",
+      "ok": true,
+      "detail": "{\"pageErrors\":[]}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/PC1280x800/登录 启动：入口就绪、两模块各初始化一次、首页可交互无溢出",
+      "ok": true,
+      "detail": "{\"boot\":{\"label\":\"已登录\",\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"dHidden\":false,\"aHidden\":false,\"creates\":2,\"rpcs\":[\"resolve_session\"],\"hasSession\":true,\"token\":\"SYNTH-TOKEN-10007\",\"profileNo\":10007,\"profileName\":\"verify_10007\",\"homeHidden\":false,\"startHidden\":false,\"weekendButtonHidden\":true},\"hitStart\":{\"hidden\":false,\"display\":\"flex\",\"w\":196,\"h\":62,\"inViewport\":true,\"hit\":true},\"hitDaily\":{\"hidden\":false,\"display\":\"flex\",\"w\":109,\"h\":44,\"inViewport\":true,\"hit\":true},\"hitAccount\":{\"hidden\":false,\"display\":\"flex\",\"w\":84,\"h\":44,\"inViewport\":true,\"hit\":true},\"bootOv\":{\"vw\":1280,\"vh\":800,\"docOverflow\":false,\"dialogs\":[]}}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/PC1280x800/登录 菜单/车库：更多工具展开收起、车库进入与返回首页",
+      "ok": true,
+      "detail": "{\"before\":\"false\",\"openState\":{\"expanded\":\"true\",\"cls\":true,\"panelVisible\":true,\"items\":5},\"closedState\":{\"expanded\":\"false\",\"cls\":false},\"garageOpen\":{\"phase\":\"garage\",\"garageHidden\":false,\"homeHidden\":true},\"garageClosed\":{\"phase\":\"home\",\"garageHidden\":true,\"homeHidden\":false},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/PC1280x800/登录 每日挑战面板（登录态）：赛题加载、勾选/管理入口、可点无溢出",
+      "ok": true,
+      "detail": "{\"d\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"list\":\"今天还没有成绩，抢占榜首。\",\"consentHidden\":false,\"manageHidden\":false,\"rpcs\":[\"resolve_session\",\"current_challenge\",\"my_rank\"],\"rest\":[\"daily_best\"]},\"startHit\":{\"hidden\":false,\"hit\":true},\"shareHit\":{\"hidden\":false,\"hit\":true},\"ovOk\":true,\"ov\":{\"vw\":1280,\"vh\":800,\"docOverflow\":false,\"dialogs\":[{\"id\":\"daily\",\"left\":430,\"right\":850,\"top\":109,\"bottom\":691,\"inViewport\":true,\"scrollW\":418,\"clientW\":418}]},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/PC1280x800/登录 账号面板（登录态）：资料/会话/布局正确",
+      "ok": true,
+      "detail": "{\"a\":{\"open\":true,\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"label\":\"已登录\",\"inHidden\":false,\"outHidden\":true,\"myNo\":\"10007\",\"myName\":\"verify_10007\",\"hasSession\":true,\"token\":\"SYNTH-TOKEN-10007\",\"profileNo\":10007,\"profileName\":\"verify_10007\"},\"ovOk\":true,\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/PC1280x800/登录 普通开赛/暂停/返回首页",
+      "ok": true,
+      "detail": "{\"started\":{\"phase\":\"count\",\"homeHidden\":true,\"pauseHidden\":false,\"active\":true,\"trial\":false},\"paused\":{\"panelOpen\":true,\"resumeHidden\":false,\"resumeText\":\"继续比赛\",\"exitHidden\":false},\"exited\":{\"phase\":\"home\",\"panelOpen\":false,\"homeHidden\":false,\"pauseHidden\":true,\"active\":false},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/PC1280x800/登录 单圈计时入口/暂停/返回首页",
+      "ok": true,
+      "detail": "{\"started\":{\"phase\":\"count\",\"trial\":true,\"homeHidden\":true,\"pauseHidden\":false},\"paused\":{\"panelOpen\":true,\"exitHidden\":false},\"exited\":{\"phase\":\"home\",\"homeHidden\":false},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/PC1280x800/登录 退出登录：会话清除并撤销、返回未登录",
+      "ok": true,
+      "detail": "{\"label\":\"账号\",\"session\":null,\"revokes\":1,\"lastToken\":\"SYNTH-TOKEN-10007\",\"outHidden\":false,\"inHidden\":true,\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/PC1280x800/登录 退出后每日挑战面板（未登录）：入口恢复未登录态",
+      "ok": true,
+      "detail": "{\"d\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"list\":\"今天还没有成绩，抢占榜首。\",\"consentHidden\":true,\"manageHidden\":true,\"rpcs\":[\"resolve_session\",\"current_challenge\",\"my_rank\",\"save_download\",\"save_download\",\"session_revoke\",\"current_challenge\",\"my_rank\"],\"rest\":[\"daily_best\",\"daily_best\"]},\"startHit\":{\"hidden\":false,\"hit\":true},\"shareHit\":{\"hidden\":false,\"hit\":true},\"ovOk\":true,\"ov\":{\"vw\":1280,\"vh\":800,\"docOverflow\":false,\"dialogs\":[{\"id\":\"daily\",\"left\":430,\"right\":850,\"top\":161,\"bottom\":639,\"inViewport\":true,\"scrollW\":418,\"clientW\":418}]},\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/PC1280x800/登录 退出后账号面板（未登录）：状态恢复",
+      "ok": true,
+      "detail": "{\"a\":{\"open\":true,\"meta\":\"未登录 · 离线游玩不受影响\",\"label\":\"账号\",\"inHidden\":true,\"outHidden\":false,\"myNo\":\"10007\",\"myName\":\"verify_10007\",\"hasSession\":false,\"token\":null,\"profileNo\":null,\"profileName\":null},\"ovOk\":true,\"passed\":true}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "重组入口/PC1280x800/登录 全流程无脚本异常",
+      "ok": true,
+      "detail": "{\"pageErrors\":[]}"
+    },
+    {
+      "section": "A 主矩阵（原基线 vs 重组入口）",
+      "item": "PC1280x800/登录 原基线与重组入口行为快照一致",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "section": "B HTTP 断网普通赛",
+      "item": "原基线/竖屏402x776 页面就绪后断网仍可进入普通比赛并暂停退出",
+      "ok": true,
+      "detail": "{\"started\":{\"phase\":\"count\",\"offline\":true,\"homeHidden\":true,\"pauseHidden\":false,\"active\":true},\"back\":{\"phase\":\"home\",\"homeHidden\":false},\"errors\":[]}"
+    },
+    {
+      "section": "B HTTP 断网普通赛",
+      "item": "重组入口/竖屏402x776 页面就绪后断网仍可进入普通比赛并暂停退出",
+      "ok": true,
+      "detail": "{\"started\":{\"phase\":\"count\",\"offline\":true,\"homeHidden\":true,\"pauseHidden\":false,\"active\":true},\"back\":{\"phase\":\"home\",\"homeHidden\":false},\"errors\":[]}"
+    },
+    {
+      "section": "B HTTP 断网普通赛",
+      "item": "竖屏402x776 原基线与重组入口断网普通赛快照一致",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "section": "B HTTP 断网普通赛",
+      "item": "原基线/横屏776x402 页面就绪后断网仍可进入普通比赛并暂停退出",
+      "ok": true,
+      "detail": "{\"started\":{\"phase\":\"count\",\"offline\":true,\"homeHidden\":true,\"pauseHidden\":false,\"active\":true},\"back\":{\"phase\":\"home\",\"homeHidden\":false},\"errors\":[]}"
+    },
+    {
+      "section": "B HTTP 断网普通赛",
+      "item": "重组入口/横屏776x402 页面就绪后断网仍可进入普通比赛并暂停退出",
+      "ok": true,
+      "detail": "{\"started\":{\"phase\":\"count\",\"offline\":true,\"homeHidden\":true,\"pauseHidden\":false,\"active\":true},\"back\":{\"phase\":\"home\",\"homeHidden\":false},\"errors\":[]}"
+    },
+    {
+      "section": "B HTTP 断网普通赛",
+      "item": "横屏776x402 原基线与重组入口断网普通赛快照一致",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "section": "B HTTP 断网普通赛",
+      "item": "原基线/PC1280x800 页面就绪后断网仍可进入普通比赛并暂停退出",
+      "ok": true,
+      "detail": "{\"started\":{\"phase\":\"count\",\"offline\":true,\"homeHidden\":true,\"pauseHidden\":false,\"active\":true},\"back\":{\"phase\":\"home\",\"homeHidden\":false},\"errors\":[]}"
+    },
+    {
+      "section": "B HTTP 断网普通赛",
+      "item": "重组入口/PC1280x800 页面就绪后断网仍可进入普通比赛并暂停退出",
+      "ok": true,
+      "detail": "{\"started\":{\"phase\":\"count\",\"offline\":true,\"homeHidden\":true,\"pauseHidden\":false,\"active\":true},\"back\":{\"phase\":\"home\",\"homeHidden\":false},\"errors\":[]}"
+    },
+    {
+      "section": "B HTTP 断网普通赛",
+      "item": "PC1280x800 原基线与重组入口断网普通赛快照一致",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "section": "C file:// 本地离线入口",
+      "item": "原基线/竖屏402x776 直接以 file:// 打开：离线普通赛可开赛/暂停/退出，无外链样式或脚本标签",
+      "ok": true,
+      "detail": "{\"boot\":{\"protocol\":\"file:\",\"homeHidden\":false,\"startHidden\":false,\"dailyHidden\":true,\"accountHidden\":true,\"externalTags\":1,\"hasStartGame\":true},\"hitStart\":{\"hidden\":false,\"display\":\"flex\",\"w\":188,\"h\":54,\"inViewport\":true,\"hit\":true},\"started\":{\"homeHidden\":true,\"pauseHidden\":false,\"active\":true},\"paused\":{\"panelOpen\":true,\"exitHidden\":false},\"exited\":{\"homeHidden\":false,\"pauseHidden\":true},\"errors\":[],\"abortedCount\":1}"
+    },
+    {
+      "section": "C file:// 本地离线入口",
+      "item": "重组入口/竖屏402x776 直接以 file:// 打开：离线普通赛可开赛/暂停/退出，无外链样式或脚本标签",
+      "ok": true,
+      "detail": "{\"boot\":{\"protocol\":\"file:\",\"homeHidden\":false,\"startHidden\":false,\"dailyHidden\":true,\"accountHidden\":true,\"externalTags\":1,\"hasStartGame\":true},\"hitStart\":{\"hidden\":false,\"display\":\"flex\",\"w\":188,\"h\":54,\"inViewport\":true,\"hit\":true},\"started\":{\"homeHidden\":true,\"pauseHidden\":false,\"active\":true},\"paused\":{\"panelOpen\":true,\"exitHidden\":false},\"exited\":{\"homeHidden\":false,\"pauseHidden\":true},\"errors\":[],\"abortedCount\":1}"
+    },
+    {
+      "section": "C file:// 本地离线入口",
+      "item": "竖屏402x776 原基线与重组入口 file:// 快照一致",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "section": "C file:// 本地离线入口",
+      "item": "原基线/横屏776x402 直接以 file:// 打开：离线普通赛可开赛/暂停/退出，无外链样式或脚本标签",
+      "ok": true,
+      "detail": "{\"boot\":{\"protocol\":\"file:\",\"homeHidden\":false,\"startHidden\":false,\"dailyHidden\":true,\"accountHidden\":true,\"externalTags\":1,\"hasStartGame\":true},\"hitStart\":{\"hidden\":false,\"display\":\"flex\",\"w\":171,\"h\":46,\"inViewport\":true,\"hit\":true},\"started\":{\"homeHidden\":true,\"pauseHidden\":false,\"active\":true},\"paused\":{\"panelOpen\":true,\"exitHidden\":false},\"exited\":{\"homeHidden\":false,\"pauseHidden\":true},\"errors\":[],\"abortedCount\":1}"
+    },
+    {
+      "section": "C file:// 本地离线入口",
+      "item": "重组入口/横屏776x402 直接以 file:// 打开：离线普通赛可开赛/暂停/退出，无外链样式或脚本标签",
+      "ok": true,
+      "detail": "{\"boot\":{\"protocol\":\"file:\",\"homeHidden\":false,\"startHidden\":false,\"dailyHidden\":true,\"accountHidden\":true,\"externalTags\":1,\"hasStartGame\":true},\"hitStart\":{\"hidden\":false,\"display\":\"flex\",\"w\":171,\"h\":46,\"inViewport\":true,\"hit\":true},\"started\":{\"homeHidden\":true,\"pauseHidden\":false,\"active\":true},\"paused\":{\"panelOpen\":true,\"exitHidden\":false},\"exited\":{\"homeHidden\":false,\"pauseHidden\":true},\"errors\":[],\"abortedCount\":1}"
+    },
+    {
+      "section": "C file:// 本地离线入口",
+      "item": "横屏776x402 原基线与重组入口 file:// 快照一致",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "section": "C file:// 本地离线入口",
+      "item": "原基线/PC1280x800 直接以 file:// 打开：离线普通赛可开赛/暂停/退出，无外链样式或脚本标签",
+      "ok": true,
+      "detail": "{\"boot\":{\"protocol\":\"file:\",\"homeHidden\":false,\"startHidden\":false,\"dailyHidden\":true,\"accountHidden\":true,\"externalTags\":1,\"hasStartGame\":true},\"hitStart\":{\"hidden\":false,\"display\":\"flex\",\"w\":196,\"h\":62,\"inViewport\":true,\"hit\":true},\"started\":{\"homeHidden\":true,\"pauseHidden\":false,\"active\":true},\"paused\":{\"panelOpen\":true,\"exitHidden\":false},\"exited\":{\"homeHidden\":false,\"pauseHidden\":true},\"errors\":[],\"abortedCount\":1}"
+    },
+    {
+      "section": "C file:// 本地离线入口",
+      "item": "重组入口/PC1280x800 直接以 file:// 打开：离线普通赛可开赛/暂停/退出，无外链样式或脚本标签",
+      "ok": true,
+      "detail": "{\"boot\":{\"protocol\":\"file:\",\"homeHidden\":false,\"startHidden\":false,\"dailyHidden\":true,\"accountHidden\":true,\"externalTags\":1,\"hasStartGame\":true},\"hitStart\":{\"hidden\":false,\"display\":\"flex\",\"w\":196,\"h\":62,\"inViewport\":true,\"hit\":true},\"started\":{\"homeHidden\":true,\"pauseHidden\":false,\"active\":true},\"paused\":{\"panelOpen\":true,\"exitHidden\":false},\"exited\":{\"homeHidden\":false,\"pauseHidden\":true},\"errors\":[],\"abortedCount\":1}"
+    },
+    {
+      "section": "C file:// 本地离线入口",
+      "item": "PC1280x800 原基线与重组入口 file:// 快照一致",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "section": "D SDK 超过 10 秒延迟加载",
+      "item": "原基线/竖屏402x776 10.6 秒仍隐藏且未初始化；迟到加载后两入口恢复、各初始化一次、重复 load 不重复初始化，每日面板可用",
+      "ok": true,
+      "detail": "{\"mid\":{\"dHidden\":true,\"aHidden\":true,\"creates\":0,\"sdk\":false,\"startVisible\":true},\"post\":{\"creates\":2,\"dHidden\":false,\"aHidden\":false,\"label\":\"账号\",\"scriptAt\":13151.700000286102,\"dcl\":1101.8000001907349},\"scriptMinusDcl\":12049.900000095367,\"afterExtra\":{\"creates\":2},\"sdkRequests\":1,\"dailyPassed\":true,\"errors\":[]}"
+    },
+    {
+      "section": "D SDK 超过 10 秒延迟加载",
+      "item": "原基线/横屏776x402 10.6 秒仍隐藏且未初始化；迟到加载后两入口恢复、各初始化一次、重复 load 不重复初始化，每日面板可用",
+      "ok": true,
+      "detail": "{\"mid\":{\"dHidden\":true,\"aHidden\":true,\"creates\":0,\"sdk\":false,\"startVisible\":true},\"post\":{\"creates\":2,\"dHidden\":false,\"aHidden\":false,\"label\":\"账号\",\"scriptAt\":14335.599999904633,\"dcl\":2330.300000190735},\"scriptMinusDcl\":12005.299999713898,\"afterExtra\":{\"creates\":2},\"sdkRequests\":1,\"dailyPassed\":true,\"errors\":[]}"
+    },
+    {
+      "section": "D SDK 超过 10 秒延迟加载",
+      "item": "重组入口/竖屏402x776 10.6 秒仍隐藏且未初始化；迟到加载后两入口恢复、各初始化一次、重复 load 不重复初始化，每日面板可用",
+      "ok": true,
+      "detail": "{\"mid\":{\"dHidden\":true,\"aHidden\":true,\"creates\":0,\"sdk\":false,\"startVisible\":true},\"post\":{\"creates\":2,\"dHidden\":false,\"aHidden\":false,\"label\":\"账号\",\"scriptAt\":14600.699999809265,\"dcl\":2483.9000000953674},\"scriptMinusDcl\":12116.799999713898,\"afterExtra\":{\"creates\":2},\"sdkRequests\":1,\"dailyPassed\":true,\"errors\":[]}"
+    },
+    {
+      "section": "D SDK 超过 10 秒延迟加载",
+      "item": "重组入口/横屏776x402 10.6 秒仍隐藏且未初始化；迟到加载后两入口恢复、各初始化一次、重复 load 不重复初始化，每日面板可用",
+      "ok": true,
+      "detail": "{\"mid\":{\"dHidden\":true,\"aHidden\":true,\"creates\":0,\"sdk\":false,\"startVisible\":true},\"post\":{\"creates\":2,\"dHidden\":false,\"aHidden\":false,\"label\":\"账号\",\"scriptAt\":14562.900000095367,\"dcl\":2447.300000190735},\"scriptMinusDcl\":12115.599999904633,\"afterExtra\":{\"creates\":2},\"sdkRequests\":1,\"dailyPassed\":true,\"errors\":[]}"
+    },
+    {
+      "section": "D SDK 超过 10 秒延迟加载",
+      "item": "原基线/PC1280x800 10.6 秒仍隐藏且未初始化；迟到加载后两入口恢复、各初始化一次、重复 load 不重复初始化，每日面板可用",
+      "ok": true,
+      "detail": "{\"mid\":{\"dHidden\":true,\"aHidden\":true,\"creates\":0,\"sdk\":false,\"startVisible\":true},\"post\":{\"creates\":2,\"dHidden\":false,\"aHidden\":false,\"label\":\"账号\",\"scriptAt\":14606.89999961853,\"dcl\":2499.699999809265},\"scriptMinusDcl\":12107.199999809265,\"afterExtra\":{\"creates\":2},\"sdkRequests\":1,\"dailyPassed\":true,\"errors\":[]}"
+    },
+    {
+      "section": "D SDK 超过 10 秒延迟加载",
+      "item": "重组入口/PC1280x800 10.6 秒仍隐藏且未初始化；迟到加载后两入口恢复、各初始化一次、重复 load 不重复初始化，每日面板可用",
+      "ok": true,
+      "detail": "{\"mid\":{\"dHidden\":true,\"aHidden\":true,\"creates\":0,\"sdk\":false,\"startVisible\":true},\"post\":{\"creates\":2,\"dHidden\":false,\"aHidden\":false,\"label\":\"账号\",\"scriptAt\":14551.5,\"dcl\":2436.5},\"scriptMinusDcl\":12115,\"afterExtra\":{\"creates\":2},\"sdkRequests\":1,\"dailyPassed\":true,\"errors\":[]}"
+    },
+    {
+      "section": "D SDK 超过 10 秒延迟加载",
+      "item": "竖屏402x776 原基线与重组入口延迟加载结果一致（除耗时数值外）",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "section": "D SDK 超过 10 秒延迟加载",
+      "item": "横屏776x402 原基线与重组入口延迟加载结果一致（除耗时数值外）",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "section": "D SDK 超过 10 秒延迟加载",
+      "item": "PC1280x800 原基线与重组入口延迟加载结果一致（除耗时数值外）",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "section": "E SDK 明确加载失败与刷新恢复",
+      "item": "原基线/竖屏402x776 明确失败后入口隐藏、离线可开赛、不自动重试；刷新后恢复且两模块各初始化一次",
+      "ok": true,
+      "detail": "{\"mid\":{\"dHidden\":true,\"aHidden\":true,\"creates\":0,\"sdk\":false,\"startVisible\":true},\"failRequests\":1,\"racePassed\":true,\"post\":{\"dHidden\":false,\"aHidden\":false,\"creates\":2,\"label\":\"账号\",\"sdk\":true},\"totalRequests\":2,\"dailyPassed\":true,\"errors\":[]}"
+    },
+    {
+      "section": "E SDK 明确加载失败与刷新恢复",
+      "item": "重组入口/PC1280x800 明确失败后入口隐藏、离线可开赛、不自动重试；刷新后恢复且两模块各初始化一次",
+      "ok": true,
+      "detail": "{\"mid\":{\"dHidden\":true,\"aHidden\":true,\"creates\":0,\"sdk\":false,\"startVisible\":true},\"failRequests\":1,\"racePassed\":true,\"post\":{\"dHidden\":false,\"aHidden\":false,\"creates\":2,\"label\":\"账号\",\"sdk\":true},\"totalRequests\":2,\"dailyPassed\":true,\"errors\":[]}"
+    },
+    {
+      "section": "E SDK 明确加载失败与刷新恢复",
+      "item": "重组入口/横屏776x402 明确失败后入口隐藏、离线可开赛、不自动重试；刷新后恢复且两模块各初始化一次",
+      "ok": true,
+      "detail": "{\"mid\":{\"dHidden\":true,\"aHidden\":true,\"creates\":0,\"sdk\":false,\"startVisible\":true},\"failRequests\":1,\"racePassed\":true,\"post\":{\"dHidden\":false,\"aHidden\":false,\"creates\":2,\"label\":\"账号\",\"sdk\":true},\"totalRequests\":2,\"dailyPassed\":true,\"errors\":[]}"
+    },
+    {
+      "section": "E SDK 明确加载失败与刷新恢复",
+      "item": "原基线/PC1280x800 明确失败后入口隐藏、离线可开赛、不自动重试；刷新后恢复且两模块各初始化一次",
+      "ok": true,
+      "detail": "{\"mid\":{\"dHidden\":true,\"aHidden\":true,\"creates\":0,\"sdk\":false,\"startVisible\":true},\"failRequests\":1,\"racePassed\":true,\"post\":{\"dHidden\":false,\"aHidden\":false,\"creates\":2,\"label\":\"账号\",\"sdk\":true},\"totalRequests\":2,\"dailyPassed\":true,\"errors\":[]}"
+    },
+    {
+      "section": "E SDK 明确加载失败与刷新恢复",
+      "item": "重组入口/竖屏402x776 明确失败后入口隐藏、离线可开赛、不自动重试；刷新后恢复且两模块各初始化一次",
+      "ok": true,
+      "detail": "{\"mid\":{\"dHidden\":true,\"aHidden\":true,\"creates\":0,\"sdk\":false,\"startVisible\":true},\"failRequests\":1,\"racePassed\":true,\"post\":{\"dHidden\":false,\"aHidden\":false,\"creates\":2,\"label\":\"账号\",\"sdk\":true},\"totalRequests\":2,\"dailyPassed\":true,\"errors\":[]}"
+    },
+    {
+      "section": "E SDK 明确加载失败与刷新恢复",
+      "item": "原基线/横屏776x402 明确失败后入口隐藏、离线可开赛、不自动重试；刷新后恢复且两模块各初始化一次",
+      "ok": true,
+      "detail": "{\"mid\":{\"dHidden\":true,\"aHidden\":true,\"creates\":0,\"sdk\":false,\"startVisible\":true},\"failRequests\":1,\"racePassed\":true,\"post\":{\"dHidden\":false,\"aHidden\":false,\"creates\":2,\"label\":\"账号\",\"sdk\":true},\"totalRequests\":2,\"dailyPassed\":true,\"errors\":[]}"
+    },
+    {
+      "section": "E SDK 明确加载失败与刷新恢复",
+      "item": "竖屏402x776 原基线与重组入口加载失败/刷新恢复结果一致",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "section": "E SDK 明确加载失败与刷新恢复",
+      "item": "横屏776x402 原基线与重组入口加载失败/刷新恢复结果一致",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "section": "E SDK 明确加载失败与刷新恢复",
+      "item": "PC1280x800 原基线与重组入口加载失败/刷新恢复结果一致",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "section": "F 旧分享链接",
+      "item": "原基线/竖屏402x776 直接打开旧分享链接：自动展示并核对为仍可参与、不自称开赛/提交、可关闭返回首页",
+      "ok": true,
+      "detail": "{\"state\":{\"open\":true,\"shareState\":\"好友分享的每日挑战 #11 仍可参与，点「开始挑战」进入。\",\"startHidden\":false,\"rpcs\":[\"current_challenge\",\"my_rank\"],\"ov\":{\"inViewport\":true}},\"home\":{\"startVisible\":true,\"homeHidden\":false},\"errors\":[]}"
+    },
+    {
+      "section": "F 旧分享链接",
+      "item": "重组入口/竖屏402x776 直接打开旧分享链接：自动展示并核对为仍可参与、不自称开赛/提交、可关闭返回首页",
+      "ok": true,
+      "detail": "{\"state\":{\"open\":true,\"shareState\":\"好友分享的每日挑战 #11 仍可参与，点「开始挑战」进入。\",\"startHidden\":false,\"rpcs\":[\"current_challenge\",\"my_rank\"],\"ov\":{\"inViewport\":true}},\"home\":{\"startVisible\":true,\"homeHidden\":false},\"errors\":[]}"
+    },
+    {
+      "section": "F 旧分享链接",
+      "item": "竖屏402x776 原基线与重组入口旧分享链接快照一致",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "section": "F 旧分享链接",
+      "item": "原基线/横屏776x402 直接打开旧分享链接：自动展示并核对为仍可参与、不自称开赛/提交、可关闭返回首页",
+      "ok": true,
+      "detail": "{\"state\":{\"open\":true,\"shareState\":\"好友分享的每日挑战 #11 仍可参与，点「开始挑战」进入。\",\"startHidden\":false,\"rpcs\":[\"current_challenge\",\"my_rank\"],\"ov\":{\"inViewport\":true}},\"home\":{\"startVisible\":true,\"homeHidden\":false},\"errors\":[]}"
+    },
+    {
+      "section": "F 旧分享链接",
+      "item": "重组入口/横屏776x402 直接打开旧分享链接：自动展示并核对为仍可参与、不自称开赛/提交、可关闭返回首页",
+      "ok": true,
+      "detail": "{\"state\":{\"open\":true,\"shareState\":\"好友分享的每日挑战 #11 仍可参与，点「开始挑战」进入。\",\"startHidden\":false,\"rpcs\":[\"current_challenge\",\"my_rank\"],\"ov\":{\"inViewport\":true}},\"home\":{\"startVisible\":true,\"homeHidden\":false},\"errors\":[]}"
+    },
+    {
+      "section": "F 旧分享链接",
+      "item": "横屏776x402 原基线与重组入口旧分享链接快照一致",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "section": "F 旧分享链接",
+      "item": "原基线/PC1280x800 直接打开旧分享链接：自动展示并核对为仍可参与、不自称开赛/提交、可关闭返回首页",
+      "ok": true,
+      "detail": "{\"state\":{\"open\":true,\"shareState\":\"好友分享的每日挑战 #11 仍可参与，点「开始挑战」进入。\",\"startHidden\":false,\"rpcs\":[\"current_challenge\",\"my_rank\"],\"ov\":{\"inViewport\":true}},\"home\":{\"startVisible\":true,\"homeHidden\":false},\"errors\":[]}"
+    },
+    {
+      "section": "F 旧分享链接",
+      "item": "重组入口/PC1280x800 直接打开旧分享链接：自动展示并核对为仍可参与、不自称开赛/提交、可关闭返回首页",
+      "ok": true,
+      "detail": "{\"state\":{\"open\":true,\"shareState\":\"好友分享的每日挑战 #11 仍可参与，点「开始挑战」进入。\",\"startHidden\":false,\"rpcs\":[\"current_challenge\",\"my_rank\"],\"ov\":{\"inViewport\":true}},\"home\":{\"startVisible\":true,\"homeHidden\":false},\"errors\":[]}"
+    },
+    {
+      "section": "F 旧分享链接",
+      "item": "PC1280x800 原基线与重组入口旧分享链接快照一致",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "section": "G 模拟旧档",
+      "item": "原基线/竖屏402x776 旧版生涯存档字段启动后保持原样、可正常开赛/暂停退出",
+      "ok": true,
+      "detail": "{\"boot\":{\"stored\":{\"nightshift-career-v1\":\"{\\\"xp\\\":5000,\\\"credits\\\":12345,\\\"races\\\":40,\\\"wins\\\":15,\\\"owned\\\":[\\\"no77\\\"]}\"},\"unchanged\":true,\"startHidden\":false,\"levelChip\":\"LV.11\",\"label\":\"账号\"},\"racePassed\":true,\"unchangedAfterRace\":true,\"errors\":[]}"
+    },
+    {
+      "section": "G 模拟旧档",
+      "item": "重组入口/竖屏402x776 旧版生涯存档字段启动后保持原样、可正常开赛/暂停退出",
+      "ok": true,
+      "detail": "{\"boot\":{\"stored\":{\"nightshift-career-v1\":\"{\\\"xp\\\":5000,\\\"credits\\\":12345,\\\"races\\\":40,\\\"wins\\\":15,\\\"owned\\\":[\\\"no77\\\"]}\"},\"unchanged\":true,\"startHidden\":false,\"levelChip\":\"LV.11\",\"label\":\"账号\"},\"racePassed\":true,\"unchangedAfterRace\":true,\"errors\":[]}"
+    },
+    {
+      "section": "G 模拟旧档",
+      "item": "竖屏402x776 原基线与重组入口模拟旧档快照一致",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "section": "G 模拟旧档",
+      "item": "原基线/横屏776x402 旧版生涯存档字段启动后保持原样、可正常开赛/暂停退出",
+      "ok": true,
+      "detail": "{\"boot\":{\"stored\":{\"nightshift-career-v1\":\"{\\\"xp\\\":5000,\\\"credits\\\":12345,\\\"races\\\":40,\\\"wins\\\":15,\\\"owned\\\":[\\\"no77\\\"]}\"},\"unchanged\":true,\"startHidden\":false,\"levelChip\":\"LV.11\",\"label\":\"账号\"},\"racePassed\":true,\"unchangedAfterRace\":true,\"errors\":[]}"
+    },
+    {
+      "section": "G 模拟旧档",
+      "item": "重组入口/横屏776x402 旧版生涯存档字段启动后保持原样、可正常开赛/暂停退出",
+      "ok": true,
+      "detail": "{\"boot\":{\"stored\":{\"nightshift-career-v1\":\"{\\\"xp\\\":5000,\\\"credits\\\":12345,\\\"races\\\":40,\\\"wins\\\":15,\\\"owned\\\":[\\\"no77\\\"]}\"},\"unchanged\":true,\"startHidden\":false,\"levelChip\":\"LV.11\",\"label\":\"账号\"},\"racePassed\":true,\"unchangedAfterRace\":true,\"errors\":[]}"
+    },
+    {
+      "section": "G 模拟旧档",
+      "item": "横屏776x402 原基线与重组入口模拟旧档快照一致",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "section": "G 模拟旧档",
+      "item": "原基线/PC1280x800 旧版生涯存档字段启动后保持原样、可正常开赛/暂停退出",
+      "ok": true,
+      "detail": "{\"boot\":{\"stored\":{\"nightshift-career-v1\":\"{\\\"xp\\\":5000,\\\"credits\\\":12345,\\\"races\\\":40,\\\"wins\\\":15,\\\"owned\\\":[\\\"no77\\\"]}\"},\"unchanged\":true,\"startHidden\":false,\"levelChip\":\"LV.11\",\"label\":\"账号\"},\"racePassed\":true,\"unchangedAfterRace\":true,\"errors\":[]}"
+    },
+    {
+      "section": "G 模拟旧档",
+      "item": "重组入口/PC1280x800 旧版生涯存档字段启动后保持原样、可正常开赛/暂停退出",
+      "ok": true,
+      "detail": "{\"boot\":{\"stored\":{\"nightshift-career-v1\":\"{\\\"xp\\\":5000,\\\"credits\\\":12345,\\\"races\\\":40,\\\"wins\\\":15,\\\"owned\\\":[\\\"no77\\\"]}\"},\"unchanged\":true,\"startHidden\":false,\"levelChip\":\"LV.11\",\"label\":\"账号\"},\"racePassed\":true,\"unchangedAfterRace\":true,\"errors\":[]}"
+    },
+    {
+      "section": "G 模拟旧档",
+      "item": "PC1280x800 原基线与重组入口模拟旧档快照一致",
+      "ok": true,
+      "detail": "[]"
+    }
+  ]
+}
