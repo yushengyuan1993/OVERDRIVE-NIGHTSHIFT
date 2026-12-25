@@ -1,0 +1,39 @@
+{
+  "at": "2026-12-25T12:30:37.617Z",
+  "env": {
+    "node": "v22.23.4",
+    "terser": "5.51.4",
+    "csso": "5.0.5"
+  },
+  "rollbackPreviousDeploy": {
+    "bytes": 304253,
+    "sha256": "49921df958e67525931e69ba0751579cdb52f07431c6f20fd9b05e979e24b125"
+  },
+  "source": {
+    "bytes": 425460,
+    "gzip": 148906,
+    "sha256": "a66d2249a8d380a7f82c63654a1c3404a4f120d3f396b33717ff0317c0ff40d4",
+    "blocks": {
+      "style": 61562,
+      "gameJs": 265831,
+      "dailyJs": 38847,
+      "accountJs": 31949
+    }
+  },
+  "deploy": {
+    "bytes": 309404,
+    "gzip": 113047,
+    "sha256": "a2a32d1536d22eb5c6600b57032f702511387385c84f705c057058e20a53eb66",
+    "blocks": {
+      "style": 57111,
+      "gameJs": 181437,
+      "dailyJs": 26157,
+      "accountJs": 20392
+    }
+  },
+  "reduction": {
+    "bytes": 116056,
+    "percent": 27.3,
+    "gzipBytes": 35859
+  }
+}

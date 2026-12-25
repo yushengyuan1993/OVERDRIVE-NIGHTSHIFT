@@ -1,0 +1,186 @@
+{
+  "passed": 10,
+  "total": 10,
+  "failed": 0,
+  "elapsedMs": 92615,
+  "method": "desktop Chrome headless + SwiftShader WebGL2 viewport simulation; frame work = performance.now around rAF game loop callback (update+GL commands) during live race; non-physical phone GPU; software rendering",
+  "perf": {
+    "p375/流岚/port": {
+      "viewport": {
+        "width": 375,
+        "height": 667
+      },
+      "model": 6,
+      "mapChoice": "port",
+      "switchMs": 0,
+      "frames": {
+        "n": 6,
+        "median": 16.600000000000364,
+        "p95": 450.10000000000036,
+        "max": 450.10000000000036,
+        "workN": 6,
+        "workMedian": 1,
+        "workP95": 5.7,
+        "workMax": 5.7
+      },
+      "shaders": 14,
+      "programs": 7,
+      "contextLost": 0,
+      "errors": [
+        0
+      ]
+    },
+    "l667/远航/port": {
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "model": 7,
+      "mapChoice": "port",
+      "switchMs": 0,
+      "frames": {
+        "n": 6,
+        "median": 400,
+        "p95": 2066.6000000000004,
+        "max": 2066.6000000000004,
+        "workN": 6,
+        "workMedian": 2.5,
+        "workP95": 3.8,
+        "workMax": 3.8
+      },
+      "shaders": 14,
+      "programs": 7,
+      "contextLost": 0,
+      "errors": [
+        0
+      ]
+    },
+    "pc/流岚/port": {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "model": 6,
+      "mapChoice": "port",
+      "switchMs": 0,
+      "frames": {
+        "n": 4,
+        "median": 16.600000000002183,
+        "p95": 399.9999999999982,
+        "max": 399.9999999999982,
+        "workN": 4,
+        "workMedian": 1.2,
+        "workP95": 7.3,
+        "workMax": 7.3
+      },
+      "shaders": 14,
+      "programs": 7,
+      "contextLost": 0,
+      "errors": [
+        0
+      ]
+    },
+    "p375/流岚/shanghai-dawn": {
+      "viewport": {
+        "width": 375,
+        "height": 667
+      },
+      "model": 6,
+      "mapChoice": "shanghai-dawn",
+      "switchMs": 334,
+      "frames": {
+        "n": 6,
+        "median": 16.600000000000364,
+        "p95": 750,
+        "max": 750,
+        "workN": 6,
+        "workMedian": 1,
+        "workP95": 6.3,
+        "workMax": 6.3
+      },
+      "shaders": 14,
+      "programs": 7,
+      "contextLost": 0,
+      "errors": [
+        0
+      ]
+    },
+    "p375/远航/mist-descent": {
+      "viewport": {
+        "width": 375,
+        "height": 667
+      },
+      "model": 7,
+      "mapChoice": "mist-descent",
+      "switchMs": 1044,
+      "frames": {
+        "n": 6,
+        "median": 16.600000000000364,
+        "p95": 350,
+        "max": 350,
+        "workN": 6,
+        "workMedian": 1.2,
+        "workP95": 6.7,
+        "workMax": 6.7
+      },
+      "shaders": 14,
+      "programs": 7,
+      "contextLost": 0,
+      "errors": [
+        0
+      ]
+    }
+  },
+  "results": [
+    {
+      "name": "性能 p375/流岚/port 实际渲染工作耗时已采集",
+      "ok": true,
+      "detail": "{\"workN\":6,\"workMedian\":1,\"workP95\":5.7,\"switchMs\":0,\"shaders\":14,\"programs\":7,\"lost\":0}"
+    },
+    {
+      "name": "性能 p375/流岚/port 无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "性能 l667/远航/port 实际渲染工作耗时已采集",
+      "ok": true,
+      "detail": "{\"workN\":6,\"workMedian\":2.5,\"workP95\":3.8,\"switchMs\":0,\"shaders\":14,\"programs\":7,\"lost\":0}"
+    },
+    {
+      "name": "性能 l667/远航/port 无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "性能 pc/流岚/port 实际渲染工作耗时已采集",
+      "ok": true,
+      "detail": "{\"workN\":4,\"workMedian\":1.2,\"workP95\":7.3,\"switchMs\":0,\"shaders\":14,\"programs\":7,\"lost\":0}"
+    },
+    {
+      "name": "性能 pc/流岚/port 无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "性能 p375/流岚/shanghai-dawn 实际渲染工作耗时已采集",
+      "ok": true,
+      "detail": "{\"workN\":6,\"workMedian\":1,\"workP95\":6.3,\"switchMs\":334,\"shaders\":14,\"programs\":7,\"lost\":0}"
+    },
+    {
+      "name": "性能 p375/流岚/shanghai-dawn 无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "性能 p375/远航/mist-descent 实际渲染工作耗时已采集",
+      "ok": true,
+      "detail": "{\"workN\":6,\"workMedian\":1.2,\"workP95\":6.7,\"switchMs\":1044,\"shaders\":14,\"programs\":7,\"lost\":0}"
+    },
+    {
+      "name": "性能 p375/远航/mist-descent 无页面异常",
+      "ok": true,
+      "detail": "[]"
+    }
+  ]
+}

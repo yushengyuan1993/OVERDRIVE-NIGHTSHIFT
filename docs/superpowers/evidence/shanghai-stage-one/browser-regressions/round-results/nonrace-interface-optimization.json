@@ -1,0 +1,1784 @@
+{
+  "at": "2026-12-25T10:43:49.955Z",
+  "env": {
+    "node": "v22.23.4",
+    "browser": "Playwright 1.66.0 + 桌面 Chrome 159.0.8154.113 headless（视口模拟，非实体手机）",
+    "html": {
+      "path": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/overdrive.html",
+      "bytes": 422554,
+      "sha256": "2074e49aae13d3bbb056ce6be890765b328379acd56366c5ae4fb94eb83192ae"
+    },
+    "viewports": [
+      "竖屏375x667(375x667,触控模拟)",
+      "竖屏390x844(390x844,触控模拟)",
+      "短屏360x560(360x560,触控模拟)",
+      "窄屏320x568(320x568,触控模拟)",
+      "横屏667x375(667x375,触控模拟)",
+      "横屏844x390(844x390,触控模拟)",
+      "PC1280x800(1280x800,PC)"
+    ],
+    "states": "登录/未登录（本地合成会话与存档）；模拟 SDK；每日错误状态；地图册空列表；file:// 断网三视口",
+    "noRealCloud": true
+  },
+  "total": 351,
+  "passed": 351,
+  "failed": 0,
+  "elapsedSec": 158.3,
+  "results": [
+    {
+      "item": "竖屏375x667/未登录 首页：全部入口可命中、44px 目标、无裁切/重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"homeState\":{\"label\":\"账号\",\"dailyHidden\":false,\"accountHidden\":false,\"steps\":6,\"course\":\"夜港高架\",\"docOverflowX\":false},\"bad\":[]}"
+    },
+    {
+      "item": "竖屏375x667/未登录 车库 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏375x667/未登录 车库：返回/缩放/切车/涂装/选择车辆均可达，长内容可滚动",
+      "ok": true,
+      "detail": "{\"garageHits\":{\"leaveGarage\":{\"w\":86,\"h\":44,\"top\":4,\"bottom\":48,\"inViewport\":true,\"hit\":true,\"hitEl\":\"leaveGarage\"},\"zoomOut\":{\"w\":44,\"h\":44,\"top\":219,\"bottom\":263,\"inViewport\":true,\"hit\":true,\"hitEl\":\"zoomOut\"},\"resetView\":{\"w\":44,\"h\":44,\"top\":219,\"bottom\":263,\"inViewport\":true,\"hit\":true,\"hitEl\":\"resetView\"},\"zoomIn\":{\"w\":44,\"h\":44,\"top\":219,\"bottom\":263,\"inViewport\":true,\"hit\":true,\"hitEl\":\"zoomIn\"},\"prevCar\":{\"w\":44,\"h\":44,\"top\":294,\"bottom\":338,\"inViewport\":true,\"hit\":true,\"hitEl\":\"prevCar\"},\"nextCar\":{\"w\":44,\"h\":44,\"top\":294,\"bottom\":338,\"inViewport\":true,\"hit\":true,\"hitEl\":\"nextCar\"},\"useCar\":{\"w\":325,\"h\":44,\"top\":602,\"bottom\":646,\"inViewport\":true,\"hit\":true,\"hitEl\":\"useCar\"}},\"swatchState\":{\"pressed\":\"2?\",\"paint\":\"冰川白\",\"swatches\":8}}"
+    },
+    {
+      "item": "竖屏375x667/未登录 更多赛制 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏375x667/未登录 更多赛制：四组卡片名称/说明/按钮就近分组，入口均可达",
+      "ok": true,
+      "detail": "{\"modes\":{\"cards\":[{\"heading\":\"末位淘汰赛\",\"text\":\"夜港高架 · 约 2–3 分钟每圈淘汰最后一位车手，坚持到最后获胜。出局后可以重试。\",\"btn\":\"eliminationStart\",\"btnInCard\":true},{\"heading\":\"单程穿越\",\"text\":\"雾岭森林 · 4.63 km · 约 1 分钟从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。\",\"btn\":\"descentStart\",\"btnInCard\":true},{\"heading\":\"追击赛\",\"text\":\"夜港高架 · 约 20–35 秒对手领先 80 米出发，先到终点获胜；失败或平局后可以重试。\",\"btn\":\"pursuitStart\",\"btnInCard\":true},{\"heading\":\"检查点续时\",\"text\":\"夜港高架 · 约 25–35 秒初始 9 秒，每过一个检查点增加 7 秒，在时间耗尽前到达终点；失败后可以重试。\",\"btn\":\"checkpointStart\",\"btnInCard\":true}],\"overflowY\":true,\"sh\":963,\"ch\":618,\"close\":44},\"startReach\":{\"eliminationStart\":{\"w\":281,\"h\":46,\"top\":207,\"bottom\":253,\"inViewport\":true,\"hit\":true,\"hitEl\":\"eliminationStart\"},\"descentStart\":{\"w\":281,\"h\":46,\"top\":552,\"bottom\":598,\"inViewport\":true,\"hit\":true,\"hitEl\":\"descentStart\"},\"pursuitStart\":{\"w\":281,\"h\":46,\"top\":385,\"bottom\":431,\"inViewport\":true,\"hit\":true,\"hitEl\":\"pursuitStart\"},\"checkpointStart\":{\"w\":281,\"h\":46,\"top\":563,\"bottom\":609,\"inViewport\":true,\"hit\":true,\"hitEl\":\"checkpointStart\"}},\"closeHit\":{\"w\":44,\"h\":44,\"top\":44,\"bottom\":88,\"inViewport\":true,\"hit\":true,\"hitEl\":\"modesClose\"},\"shortLand\":false}"
+    },
+    {
+      "item": "竖屏375x667/未登录 键盘操作：Enter 打开赛制、Tab 显示可见焦点环、Esc 关闭并返回原入口焦点",
+      "ok": true,
+      "detail": "{\"focusInfo\":{\"id\":\"eliminationStart\",\"outline\":\"solid\",\"width\":\"3px\"},\"restored\":\"moreModes\"}"
+    },
+    {
+      "item": "竖屏375x667/未登录 生涯面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏375x667/未登录 生涯：四标签切换有效、章节长列表可滚动到末行按钮、关闭可达",
+      "ok": true,
+      "detail": "{\"careerTabs\":[{\"pressed\":true,\"listText\":\"53 场竞速完赛18 胜 · 34%竞速胜率186.40 k\",\"scrollable\":false,\"overflowX\":false},{\"pressed\":true,\"listText\":\"初登领奖台首次赢得竞速赛✓ 达成漂移大师累计完美漂移 50 \",\"scrollable\":true,\"overflowX\":false},{\"pressed\":true,\"listText\":\"77车号 77车身编号已解锁日冕金推进尾焰250 CR星芒金\",\"scrollable\":false,\"overflowX\":false},{\"pressed\":true,\"listText\":\"夜港高架冲上领奖台  未通关竞速前三 · 二星：连漂 ×2 \",\"scrollable\":true,\"overflowX\":false}],\"lastChapterHit\":{\"hit\":true,\"w\":78,\"h\":44,\"text\":\"未解锁\"},\"careerClose\":{\"w\":44,\"h\":44,\"top\":23,\"bottom\":67,\"inViewport\":true,\"hit\":true,\"hitEl\":\"careerClose\"}}"
+    },
+    {
+      "item": "竖屏375x667/未登录 驾驶说明 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏375x667/未登录 驾驶说明：正文可滚动、底部按钮可达",
+      "ok": true,
+      "detail": "{\"guideHits\":{\"understood\":{\"w\":149,\"h\":44,\"top\":549,\"bottom\":593,\"inViewport\":true,\"hit\":true,\"hitEl\":\"understood\"},\"guideMix\":{\"w\":150,\"h\":44,\"top\":549,\"bottom\":593,\"inViewport\":true,\"hit\":true,\"hitEl\":\"guideMix\"}},\"guideBody\":{\"over\":false,\"text\":356,\"oy\":\"auto\"}}"
+    },
+    {
+      "item": "竖屏375x667/未登录 声音设置 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏375x667/未登录 声音设置：滑块/恢复/静音/关闭可达均满足 44px",
+      "ok": true,
+      "detail": "{\"mixCount\":5,\"mixHits\":{\"mixClose\":{\"w\":44,\"h\":44,\"top\":170,\"bottom\":214,\"inViewport\":true,\"hit\":true,\"hitEl\":\"mixClose\"},\"mixReset\":{\"w\":150,\"h\":44,\"top\":454,\"bottom\":498,\"inViewport\":true,\"hit\":true,\"hitEl\":\"mixReset\"},\"mixMute\":{\"w\":150,\"h\":44,\"top\":454,\"bottom\":498,\"inViewport\":true,\"hit\":true,\"hitEl\":\"mixMute\"}}}"
+    },
+    {
+      "item": "竖屏375x667/未登录 地图册 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏375x667/未登录 地图册：关闭按钮风格一致、最近列表可滚动、输入可见焦点",
+      "ok": true,
+      "detail": "{\"routesInfo\":{\"closeIcon\":true,\"radius\":\"50%\",\"w\":44,\"h\":44,\"saved\":6,\"recent\":4,\"inputH\":44},\"inputFocus\":{\"focused\":true,\"outline\":\"solid 2px\",\"border\":\"rgb(102, 250, 255)\"},\"lastRecentHit\":{\"hit\":true,\"w\":152,\"h\":46},\"routesClose\":{\"w\":44,\"h\":44,\"top\":29,\"bottom\":73,\"inViewport\":true,\"hit\":true,\"hitEl\":\"routesClose\"}}"
+    },
+    {
+      "item": "竖屏375x667/未登录 锦标赛 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏375x667/未登录 锦标赛：积分表无横向溢出、返回/开赛按钮可达",
+      "ok": true,
+      "detail": "{\"seriesInfo\":{\"rows\":6,\"tableOverflowX\":false,\"dlgOverflowX\":false},\"seriesHits\":{\"cupQuit\":{\"w\":110,\"h\":44,\"top\":491,\"bottom\":535,\"inViewport\":true,\"hit\":true,\"hitEl\":\"cupQuit\"},\"cupRace\":{\"w\":204,\"h\":44,\"top\":491,\"bottom\":535,\"inViewport\":true,\"hit\":true,\"hitEl\":\"cupRace\"}}}"
+    },
+    {
+      "item": "竖屏375x667/未登录 每日挑战 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏375x667/未登录 每日挑战：当前赛题/空榜状态清晰、主操作层级明确、按钮可达",
+      "ok": true,
+      "detail": "{\"dailyInfo\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"startFont\":\"16px\",\"shareFont\":\"14px\",\"weekendFont\":\"14px\",\"manageFont\":\"14px\",\"consentHidden\":true,\"consentWrapH\":0,\"consentAppearance\":\"none\",\"consentW\":0,\"consentH\":0,\"emptyText\":true,\"listOverflow\":false},\"dailyHits\":{\"dailyClose\":{\"w\":44,\"h\":44,\"top\":112,\"bottom\":156,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"},\"dailyStart\":{\"w\":311,\"h\":44,\"top\":291,\"bottom\":335,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"dailyShare\":{\"w\":311,\"h\":44,\"top\":343,\"bottom\":387,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"}},\"consentToggle\":{\"manageHidden\":true,\"weekend\":{\"w\":311,\"h\":44,\"top\":395,\"bottom\":439,\"inViewport\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"}}}"
+    },
+    {
+      "item": "竖屏375x667/未登录 账号面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏375x667/未登录 账号未登录：登录/创建/恢复码三标签可切换，输入与关闭可达",
+      "ok": true,
+      "detail": "{\"tabs\":[{\"tab\":\"acTabLogin\",\"pane\":true,\"btn\":{\"w\":311,\"h\":44,\"top\":473,\"bottom\":517,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogin\"}},{\"tab\":\"acTabCreate\",\"pane\":true,\"btn\":{\"w\":311,\"h\":44,\"top\":407,\"bottom\":451,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acCreate\"}},{\"tab\":\"acTabRecover\",\"pane\":true,\"btn\":{\"w\":311,\"h\":44,\"top\":460,\"bottom\":504,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRecover\"}}],\"hitLogin\":{\"w\":311,\"h\":44,\"top\":363,\"bottom\":407,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acIdentity\"},\"hitClose\":{\"w\":44,\"h\":44,\"top\":154,\"bottom\":198,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"}}"
+    },
+    {
+      "item": "竖屏375x667/未登录 确认弹窗 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏375x667/未登录 确认弹窗：确认/取消均可达",
+      "ok": true,
+      "detail": "{\"ok\":{\"w\":291,\"h\":44,\"top\":329,\"bottom\":373,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acConfirmOk\"},\"cancel\":{\"w\":291,\"h\":44,\"top\":381,\"bottom\":425,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acConfirmCancel\"}}"
+    },
+    {
+      "item": "竖屏375x667/未登录 暂停面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏375x667/未登录 暂停面板：继续/重赛/返回首页可达",
+      "ok": true,
+      "detail": "{\"resume\":{\"w\":307,\"h\":44,\"top\":318,\"bottom\":362,\"inViewport\":true,\"hit\":true,\"hitEl\":\"resume\"},\"again\":{\"w\":307,\"h\":44,\"top\":422,\"bottom\":466,\"inViewport\":true,\"hit\":true,\"hitEl\":\"again\"},\"exit\":{\"w\":307,\"h\":44,\"top\":474,\"bottom\":518,\"inViewport\":true,\"hit\":true,\"hitEl\":\"exit\"}}"
+    },
+    {
+      "item": "竖屏375x667/未登录 全程无写类 RPC 与脚本错误",
+      "ok": true,
+      "detail": "{\"forbidden\":[],\"rpcs\":[\"current_challenge\",\"my_rank\"],\"errors\":[]}"
+    },
+    {
+      "item": "竖屏375x667/登录 首页：全部入口可命中、44px 目标、无裁切/重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"homeState\":{\"label\":\"已登录\",\"dailyHidden\":false,\"accountHidden\":false,\"steps\":6,\"course\":\"夜港高架\",\"docOverflowX\":false},\"bad\":[]}"
+    },
+    {
+      "item": "竖屏375x667/登录 车库 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏375x667/登录 车库：返回/缩放/切车/涂装/选择车辆均可达，长内容可滚动",
+      "ok": true,
+      "detail": "{\"garageHits\":{\"leaveGarage\":{\"w\":86,\"h\":44,\"top\":4,\"bottom\":48,\"inViewport\":true,\"hit\":true,\"hitEl\":\"leaveGarage\"},\"zoomOut\":{\"w\":44,\"h\":44,\"top\":219,\"bottom\":263,\"inViewport\":true,\"hit\":true,\"hitEl\":\"zoomOut\"},\"resetView\":{\"w\":44,\"h\":44,\"top\":219,\"bottom\":263,\"inViewport\":true,\"hit\":true,\"hitEl\":\"resetView\"},\"zoomIn\":{\"w\":44,\"h\":44,\"top\":219,\"bottom\":263,\"inViewport\":true,\"hit\":true,\"hitEl\":\"zoomIn\"},\"prevCar\":{\"w\":44,\"h\":44,\"top\":294,\"bottom\":338,\"inViewport\":true,\"hit\":true,\"hitEl\":\"prevCar\"},\"nextCar\":{\"w\":44,\"h\":44,\"top\":294,\"bottom\":338,\"inViewport\":true,\"hit\":true,\"hitEl\":\"nextCar\"},\"useCar\":{\"w\":325,\"h\":44,\"top\":602,\"bottom\":646,\"inViewport\":true,\"hit\":true,\"hitEl\":\"useCar\"}},\"swatchState\":{\"pressed\":\"2?\",\"paint\":\"冰川白\",\"swatches\":8}}"
+    },
+    {
+      "item": "竖屏375x667/登录 更多赛制 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏375x667/登录 更多赛制：四组卡片名称/说明/按钮就近分组，入口均可达",
+      "ok": true,
+      "detail": "{\"modes\":{\"cards\":[{\"heading\":\"末位淘汰赛\",\"text\":\"夜港高架 · 约 2–3 分钟每圈淘汰最后一位车手，坚持到最后获胜。出局后可以重试。\",\"btn\":\"eliminationStart\",\"btnInCard\":true},{\"heading\":\"单程穿越\",\"text\":\"雾岭森林 · 4.63 km · 约 1 分钟从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。\",\"btn\":\"descentStart\",\"btnInCard\":true},{\"heading\":\"追击赛\",\"text\":\"夜港高架 · 约 20–35 秒对手领先 80 米出发，先到终点获胜；失败或平局后可以重试。\",\"btn\":\"pursuitStart\",\"btnInCard\":true},{\"heading\":\"检查点续时\",\"text\":\"夜港高架 · 约 25–35 秒初始 9 秒，每过一个检查点增加 7 秒，在时间耗尽前到达终点；失败后可以重试。\",\"btn\":\"checkpointStart\",\"btnInCard\":true}],\"overflowY\":true,\"sh\":963,\"ch\":618,\"close\":44},\"startReach\":{\"eliminationStart\":{\"w\":281,\"h\":46,\"top\":207,\"bottom\":253,\"inViewport\":true,\"hit\":true,\"hitEl\":\"eliminationStart\"},\"descentStart\":{\"w\":281,\"h\":46,\"top\":552,\"bottom\":598,\"inViewport\":true,\"hit\":true,\"hitEl\":\"descentStart\"},\"pursuitStart\":{\"w\":281,\"h\":46,\"top\":385,\"bottom\":431,\"inViewport\":true,\"hit\":true,\"hitEl\":\"pursuitStart\"},\"checkpointStart\":{\"w\":281,\"h\":46,\"top\":563,\"bottom\":609,\"inViewport\":true,\"hit\":true,\"hitEl\":\"checkpointStart\"}},\"closeHit\":{\"w\":44,\"h\":44,\"top\":44,\"bottom\":88,\"inViewport\":true,\"hit\":true,\"hitEl\":\"modesClose\"},\"shortLand\":false}"
+    },
+    {
+      "item": "竖屏375x667/登录 生涯面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏375x667/登录 生涯：四标签切换有效、章节长列表可滚动到末行按钮、关闭可达",
+      "ok": true,
+      "detail": "{\"careerTabs\":[{\"pressed\":true,\"listText\":\"53 场竞速完赛18 胜 · 34%竞速胜率186.40 k\",\"scrollable\":false,\"overflowX\":false},{\"pressed\":true,\"listText\":\"初登领奖台首次赢得竞速赛✓ 达成漂移大师累计完美漂移 50 \",\"scrollable\":true,\"overflowX\":false},{\"pressed\":true,\"listText\":\"77车号 77车身编号已解锁日冕金推进尾焰250 CR星芒金\",\"scrollable\":false,\"overflowX\":false},{\"pressed\":true,\"listText\":\"夜港高架冲上领奖台  未通关竞速前三 · 二星：连漂 ×2 \",\"scrollable\":true,\"overflowX\":false}],\"lastChapterHit\":{\"hit\":true,\"w\":78,\"h\":44,\"text\":\"未解锁\"},\"careerClose\":{\"w\":44,\"h\":44,\"top\":23,\"bottom\":67,\"inViewport\":true,\"hit\":true,\"hitEl\":\"careerClose\"}}"
+    },
+    {
+      "item": "竖屏375x667/登录 驾驶说明 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏375x667/登录 驾驶说明：正文可滚动、底部按钮可达",
+      "ok": true,
+      "detail": "{\"guideHits\":{\"understood\":{\"w\":149,\"h\":44,\"top\":549,\"bottom\":593,\"inViewport\":true,\"hit\":true,\"hitEl\":\"understood\"},\"guideMix\":{\"w\":150,\"h\":44,\"top\":549,\"bottom\":593,\"inViewport\":true,\"hit\":true,\"hitEl\":\"guideMix\"}},\"guideBody\":{\"over\":false,\"text\":356,\"oy\":\"auto\"}}"
+    },
+    {
+      "item": "竖屏375x667/登录 声音设置 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏375x667/登录 声音设置：滑块/恢复/静音/关闭可达均满足 44px",
+      "ok": true,
+      "detail": "{\"mixCount\":5,\"mixHits\":{\"mixClose\":{\"w\":44,\"h\":44,\"top\":170,\"bottom\":214,\"inViewport\":true,\"hit\":true,\"hitEl\":\"mixClose\"},\"mixReset\":{\"w\":150,\"h\":44,\"top\":454,\"bottom\":498,\"inViewport\":true,\"hit\":true,\"hitEl\":\"mixReset\"},\"mixMute\":{\"w\":150,\"h\":44,\"top\":454,\"bottom\":498,\"inViewport\":true,\"hit\":true,\"hitEl\":\"mixMute\"}}}"
+    },
+    {
+      "item": "竖屏375x667/登录 地图册 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏375x667/登录 地图册：关闭按钮风格一致、最近列表可滚动、输入可见焦点",
+      "ok": true,
+      "detail": "{\"routesInfo\":{\"closeIcon\":true,\"radius\":\"50%\",\"w\":44,\"h\":44,\"saved\":6,\"recent\":4,\"inputH\":44},\"inputFocus\":{\"focused\":true,\"outline\":\"solid 2px\",\"border\":\"rgb(102, 250, 255)\"},\"lastRecentHit\":{\"hit\":true,\"w\":152,\"h\":46},\"routesClose\":{\"w\":44,\"h\":44,\"top\":29,\"bottom\":73,\"inViewport\":true,\"hit\":true,\"hitEl\":\"routesClose\"}}"
+    },
+    {
+      "item": "竖屏375x667/登录 锦标赛 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏375x667/登录 锦标赛：积分表无横向溢出、返回/开赛按钮可达",
+      "ok": true,
+      "detail": "{\"seriesInfo\":{\"rows\":6,\"tableOverflowX\":false,\"dlgOverflowX\":false},\"seriesHits\":{\"cupQuit\":{\"w\":110,\"h\":44,\"top\":491,\"bottom\":535,\"inViewport\":true,\"hit\":true,\"hitEl\":\"cupQuit\"},\"cupRace\":{\"w\":204,\"h\":44,\"top\":491,\"bottom\":535,\"inViewport\":true,\"hit\":true,\"hitEl\":\"cupRace\"}}}"
+    },
+    {
+      "item": "竖屏375x667/登录 每日挑战 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏375x667/登录 每日挑战：当前赛题/空榜状态清晰、主操作层级明确、按钮可达",
+      "ok": true,
+      "detail": "{\"dailyInfo\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"startFont\":\"16px\",\"shareFont\":\"14px\",\"weekendFont\":\"14px\",\"manageFont\":\"14px\",\"consentHidden\":false,\"consentWrapH\":44,\"consentAppearance\":\"none\",\"consentW\":24,\"consentH\":24,\"emptyText\":true,\"listOverflow\":false},\"dailyHits\":{\"dailyClose\":{\"w\":44,\"h\":44,\"top\":60,\"bottom\":104,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"},\"dailyStart\":{\"w\":311,\"h\":44,\"top\":291,\"bottom\":335,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"dailyShare\":{\"w\":311,\"h\":44,\"top\":343,\"bottom\":387,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"}},\"consentToggle\":{\"after\":true,\"after2\":false,\"manage\":{\"w\":311,\"h\":44,\"top\":447,\"bottom\":491,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyGhostManage\"},\"weekend\":{\"w\":311,\"h\":44,\"top\":395,\"bottom\":439,\"inViewport\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"}}}"
+    },
+    {
+      "item": "竖屏375x667/登录 每日挑战：公开影子勾选框样式一致、标签可点、管理/周末杯可达",
+      "ok": true,
+      "detail": "{\"dailyInfo\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"startFont\":\"16px\",\"shareFont\":\"14px\",\"weekendFont\":\"14px\",\"manageFont\":\"14px\",\"consentHidden\":false,\"consentWrapH\":44,\"consentAppearance\":\"none\",\"consentW\":24,\"consentH\":24,\"emptyText\":true,\"listOverflow\":false},\"consentToggle\":{\"after\":true,\"after2\":false,\"manage\":{\"w\":311,\"h\":44,\"top\":447,\"bottom\":491,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyGhostManage\"},\"weekend\":{\"w\":311,\"h\":44,\"top\":395,\"bottom\":439,\"inViewport\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"}}}"
+    },
+    {
+      "item": "竖屏375x667/登录 账号面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏375x667/登录 账号登录态：长用户名/同步摘要清晰换行、单列/横屏双列自适应、底部操作与关闭可达",
+      "ok": true,
+      "detail": "{\"acc\":{\"meta\":\"已登录 · 编号 10007 · LongDriverName16\",\"myNo\":\"10007\",\"myName\":\"LongDriverName16\",\"cards\":[{\"left\":32,\"right\":343,\"top\":346,\"bottom\":463,\"w\":311,\"h\":117},{\"left\":32,\"right\":343,\"top\":471,\"bottom\":549,\"w\":311,\"h\":78}],\"pairW\":311,\"pairH\":203,\"localClip\":false,\"cloudClip\":false,\"localLineH\":\"19.5px\",\"localFont\":\"13px\",\"actionsScroll\":true,\"actionsSh\":707,\"actionsCh\":542,\"dialogW\":353,\"dialogH\":620,\"inputW\":206,\"overflowX\":false},\"shortLand\":false,\"twoCol\":false,\"layoutOk\":true,\"bottomHits\":{\"acUpload\":{\"w\":151,\"h\":44,\"top\":430,\"bottom\":474,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acUpload\"},\"acRestore\":{\"w\":151,\"h\":44,\"top\":430,\"bottom\":474,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRestore\"},\"acRefreshSync\":{\"w\":151,\"h\":44,\"top\":481,\"bottom\":525,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRefreshSync\"},\"acExport\":{\"w\":151,\"h\":44,\"top\":481,\"bottom\":525,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acExport\"},\"acLogout\":{\"w\":311,\"h\":44,\"top\":533,\"bottom\":577,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogout\"}},\"closeHit\":{\"w\":44,\"h\":44,\"top\":42,\"bottom\":86,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"},\"closeAfterScroll\":{\"w\":44,\"h\":44,\"top\":42,\"bottom\":86,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"}}"
+    },
+    {
+      "item": "竖屏375x667/登录 确认弹窗 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏375x667/登录 确认弹窗：确认/取消均可达",
+      "ok": true,
+      "detail": "{\"ok\":{\"w\":291,\"h\":44,\"top\":329,\"bottom\":373,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acConfirmOk\"},\"cancel\":{\"w\":291,\"h\":44,\"top\":381,\"bottom\":425,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acConfirmCancel\"}}"
+    },
+    {
+      "item": "竖屏375x667/登录 暂停面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏375x667/登录 暂停面板：继续/重赛/返回首页可达",
+      "ok": true,
+      "detail": "{\"resume\":{\"w\":307,\"h\":44,\"top\":318,\"bottom\":362,\"inViewport\":true,\"hit\":true,\"hitEl\":\"resume\"},\"again\":{\"w\":307,\"h\":44,\"top\":422,\"bottom\":466,\"inViewport\":true,\"hit\":true,\"hitEl\":\"again\"},\"exit\":{\"w\":307,\"h\":44,\"top\":474,\"bottom\":518,\"inViewport\":true,\"hit\":true,\"hitEl\":\"exit\"}}"
+    },
+    {
+      "item": "竖屏375x667/登录 全程无写类 RPC 与脚本错误",
+      "ok": true,
+      "detail": "{\"forbidden\":[],\"rpcs\":[\"resolve_session\",\"current_challenge\",\"my_rank\",\"save_download\"],\"errors\":[]}"
+    },
+    {
+      "item": "竖屏390x844/未登录 首页：全部入口可命中、44px 目标、无裁切/重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"homeState\":{\"label\":\"账号\",\"dailyHidden\":false,\"accountHidden\":false,\"steps\":6,\"course\":\"夜港高架\",\"docOverflowX\":false},\"bad\":[]}"
+    },
+    {
+      "item": "竖屏390x844/未登录 车库 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏390x844/未登录 车库：返回/缩放/切车/涂装/选择车辆均可达，长内容可滚动",
+      "ok": true,
+      "detail": "{\"garageHits\":{\"leaveGarage\":{\"w\":86,\"h\":44,\"top\":8,\"bottom\":52,\"inViewport\":true,\"hit\":true,\"hitEl\":\"leaveGarage\"},\"zoomOut\":{\"w\":44,\"h\":44,\"top\":323,\"bottom\":367,\"inViewport\":true,\"hit\":true,\"hitEl\":\"zoomOut\"},\"resetView\":{\"w\":44,\"h\":44,\"top\":323,\"bottom\":367,\"inViewport\":true,\"hit\":true,\"hitEl\":\"resetView\"},\"zoomIn\":{\"w\":44,\"h\":44,\"top\":323,\"bottom\":367,\"inViewport\":true,\"hit\":true,\"hitEl\":\"zoomIn\"},\"prevCar\":{\"w\":44,\"h\":44,\"top\":414,\"bottom\":458,\"inViewport\":true,\"hit\":true,\"hitEl\":\"prevCar\"},\"nextCar\":{\"w\":44,\"h\":44,\"top\":414,\"bottom\":458,\"inViewport\":true,\"hit\":true,\"hitEl\":\"nextCar\"},\"useCar\":{\"w\":334,\"h\":48,\"top\":770,\"bottom\":818,\"inViewport\":true,\"hit\":true,\"hitEl\":\"useCar\"}},\"swatchState\":{\"pressed\":\"2?\",\"paint\":\"冰川白\",\"swatches\":8}}"
+    },
+    {
+      "item": "竖屏390x844/未登录 更多赛制 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏390x844/未登录 更多赛制：四组卡片名称/说明/按钮就近分组，入口均可达",
+      "ok": true,
+      "detail": "{\"modes\":{\"cards\":[{\"heading\":\"末位淘汰赛\",\"text\":\"夜港高架 · 约 2–3 分钟每圈淘汰最后一位车手，坚持到最后获胜。出局后可以重试。\",\"btn\":\"eliminationStart\",\"btnInCard\":true},{\"heading\":\"单程穿越\",\"text\":\"雾岭森林 · 4.63 km · 约 1 分钟从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。\",\"btn\":\"descentStart\",\"btnInCard\":true},{\"heading\":\"追击赛\",\"text\":\"夜港高架 · 约 20–35 秒对手领先 80 米出发，先到终点获胜；失败或平局后可以重试。\",\"btn\":\"pursuitStart\",\"btnInCard\":true},{\"heading\":\"检查点续时\",\"text\":\"夜港高架 · 约 25–35 秒初始 9 秒，每过一个检查点增加 7 秒，在时间耗尽前到达终点；失败后可以重试。\",\"btn\":\"checkpointStart\",\"btnInCard\":true}],\"overflowY\":true,\"sh\":963,\"ch\":783,\"close\":44},\"startReach\":{\"eliminationStart\":{\"w\":295,\"h\":46,\"top\":214,\"bottom\":260,\"inViewport\":true,\"hit\":true,\"hitEl\":\"eliminationStart\"},\"descentStart\":{\"w\":295,\"h\":46,\"top\":559,\"bottom\":605,\"inViewport\":true,\"hit\":true,\"hitEl\":\"descentStart\"},\"pursuitStart\":{\"w\":295,\"h\":46,\"top\":737,\"bottom\":783,\"inViewport\":true,\"hit\":true,\"hitEl\":\"pursuitStart\"},\"checkpointStart\":{\"w\":295,\"h\":46,\"top\":735,\"bottom\":781,\"inViewport\":true,\"hit\":true,\"hitEl\":\"checkpointStart\"}},\"closeHit\":{\"w\":44,\"h\":44,\"top\":51,\"bottom\":95,\"inViewport\":true,\"hit\":true,\"hitEl\":\"modesClose\"},\"shortLand\":false}"
+    },
+    {
+      "item": "竖屏390x844/未登录 生涯面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏390x844/未登录 生涯：四标签切换有效、章节长列表可滚动到末行按钮、关闭可达",
+      "ok": true,
+      "detail": "{\"careerTabs\":[{\"pressed\":true,\"listText\":\"53 场竞速完赛18 胜 · 34%竞速胜率186.40 k\",\"scrollable\":false,\"overflowX\":false},{\"pressed\":true,\"listText\":\"初登领奖台首次赢得竞速赛✓ 达成漂移大师累计完美漂移 50 \",\"scrollable\":false,\"overflowX\":false},{\"pressed\":true,\"listText\":\"77车号 77车身编号已解锁日冕金推进尾焰250 CR星芒金\",\"scrollable\":false,\"overflowX\":false},{\"pressed\":true,\"listText\":\"夜港高架冲上领奖台  未通关竞速前三 · 二星：连漂 ×2 \",\"scrollable\":true,\"overflowX\":false}],\"lastChapterHit\":{\"hit\":true,\"w\":78,\"h\":44,\"text\":\"未解锁\"},\"careerClose\":{\"w\":44,\"h\":44,\"top\":55,\"bottom\":99,\"inViewport\":true,\"hit\":true,\"hitEl\":\"careerClose\"}}"
+    },
+    {
+      "item": "竖屏390x844/未登录 驾驶说明 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏390x844/未登录 驾驶说明：正文可滚动、底部按钮可达",
+      "ok": true,
+      "detail": "{\"guideHits\":{\"understood\":{\"w\":148,\"h\":44,\"top\":691,\"bottom\":735,\"inViewport\":true,\"hit\":true,\"hitEl\":\"understood\"},\"guideMix\":{\"w\":149,\"h\":44,\"top\":691,\"bottom\":735,\"inViewport\":true,\"hit\":true,\"hitEl\":\"guideMix\"}},\"guideBody\":{\"over\":false,\"text\":356,\"oy\":\"auto\"}}"
+    },
+    {
+      "item": "竖屏390x844/未登录 声音设置 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏390x844/未登录 声音设置：滑块/恢复/静音/关闭可达均满足 44px",
+      "ok": true,
+      "detail": "{\"mixCount\":5,\"mixHits\":{\"mixClose\":{\"w\":44,\"h\":44,\"top\":258,\"bottom\":302,\"inViewport\":true,\"hit\":true,\"hitEl\":\"mixClose\"},\"mixReset\":{\"w\":157,\"h\":44,\"top\":542,\"bottom\":586,\"inViewport\":true,\"hit\":true,\"hitEl\":\"mixReset\"},\"mixMute\":{\"w\":157,\"h\":44,\"top\":542,\"bottom\":586,\"inViewport\":true,\"hit\":true,\"hitEl\":\"mixMute\"}}}"
+    },
+    {
+      "item": "竖屏390x844/未登录 地图册 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏390x844/未登录 地图册：关闭按钮风格一致、最近列表可滚动、输入可见焦点",
+      "ok": true,
+      "detail": "{\"routesInfo\":{\"closeIcon\":true,\"radius\":\"50%\",\"w\":44,\"h\":44,\"saved\":6,\"recent\":4,\"inputH\":44},\"inputFocus\":{\"focused\":true,\"outline\":\"solid 2px\",\"border\":\"rgb(102, 250, 255)\"},\"lastRecentHit\":{\"hit\":true,\"w\":159,\"h\":46},\"routesClose\":{\"w\":44,\"h\":44,\"top\":79,\"bottom\":123,\"inViewport\":true,\"hit\":true,\"hitEl\":\"routesClose\"}}"
+    },
+    {
+      "item": "竖屏390x844/未登录 锦标赛 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏390x844/未登录 锦标赛：积分表无横向溢出、返回/开赛按钮可达",
+      "ok": true,
+      "detail": "{\"seriesInfo\":{\"rows\":6,\"tableOverflowX\":false,\"dlgOverflowX\":false},\"seriesHits\":{\"cupQuit\":{\"w\":115,\"h\":44,\"top\":580,\"bottom\":624,\"inViewport\":true,\"hit\":true,\"hitEl\":\"cupQuit\"},\"cupRace\":{\"w\":214,\"h\":44,\"top\":580,\"bottom\":624,\"inViewport\":true,\"hit\":true,\"hitEl\":\"cupRace\"}}}"
+    },
+    {
+      "item": "竖屏390x844/未登录 每日挑战 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏390x844/未登录 每日挑战：当前赛题/空榜状态清晰、主操作层级明确、按钮可达",
+      "ok": true,
+      "detail": "{\"dailyInfo\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"startFont\":\"16px\",\"shareFont\":\"14px\",\"weekendFont\":\"14px\",\"manageFont\":\"14px\",\"consentHidden\":true,\"consentWrapH\":0,\"consentAppearance\":\"none\",\"consentW\":0,\"consentH\":0,\"emptyText\":true,\"listOverflow\":false},\"dailyHits\":{\"dailyClose\":{\"w\":44,\"h\":44,\"top\":200,\"bottom\":244,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"},\"dailyStart\":{\"w\":325,\"h\":44,\"top\":380,\"bottom\":424,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"dailyShare\":{\"w\":325,\"h\":44,\"top\":432,\"bottom\":476,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"}},\"consentToggle\":{\"manageHidden\":true,\"weekend\":{\"w\":325,\"h\":44,\"top\":484,\"bottom\":528,\"inViewport\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"}}}"
+    },
+    {
+      "item": "竖屏390x844/未登录 账号面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏390x844/未登录 账号未登录：登录/创建/恢复码三标签可切换，输入与关闭可达",
+      "ok": true,
+      "detail": "{\"tabs\":[{\"tab\":\"acTabLogin\",\"pane\":true,\"btn\":{\"w\":325,\"h\":44,\"top\":562,\"bottom\":606,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogin\"}},{\"tab\":\"acTabCreate\",\"pane\":true,\"btn\":{\"w\":325,\"h\":44,\"top\":496,\"bottom\":540,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acCreate\"}},{\"tab\":\"acTabRecover\",\"pane\":true,\"btn\":{\"w\":325,\"h\":44,\"top\":549,\"bottom\":593,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRecover\"}}],\"hitLogin\":{\"w\":325,\"h\":44,\"top\":452,\"bottom\":496,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acIdentity\"},\"hitClose\":{\"w\":44,\"h\":44,\"top\":242,\"bottom\":286,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"}}"
+    },
+    {
+      "item": "竖屏390x844/未登录 确认弹窗 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏390x844/未登录 确认弹窗：确认/取消均可达",
+      "ok": true,
+      "detail": "{\"ok\":{\"w\":305,\"h\":44,\"top\":418,\"bottom\":462,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acConfirmOk\"},\"cancel\":{\"w\":305,\"h\":44,\"top\":470,\"bottom\":514,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acConfirmCancel\"}}"
+    },
+    {
+      "item": "竖屏390x844/未登录 暂停面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏390x844/未登录 暂停面板：继续/重赛/返回首页可达",
+      "ok": true,
+      "detail": "{\"resume\":{\"w\":305,\"h\":56,\"top\":413,\"bottom\":469,\"inViewport\":true,\"hit\":true,\"hitEl\":\"resume\"},\"again\":{\"w\":305,\"h\":56,\"top\":537,\"bottom\":593,\"inViewport\":true,\"hit\":true,\"hitEl\":\"again\"},\"exit\":{\"w\":305,\"h\":56,\"top\":603,\"bottom\":659,\"inViewport\":true,\"hit\":true,\"hitEl\":\"exit\"}}"
+    },
+    {
+      "item": "竖屏390x844/未登录 全程无写类 RPC 与脚本错误",
+      "ok": true,
+      "detail": "{\"forbidden\":[],\"rpcs\":[\"current_challenge\",\"my_rank\"],\"errors\":[]}"
+    },
+    {
+      "item": "竖屏390x844/登录 首页：全部入口可命中、44px 目标、无裁切/重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"homeState\":{\"label\":\"已登录\",\"dailyHidden\":false,\"accountHidden\":false,\"steps\":6,\"course\":\"夜港高架\",\"docOverflowX\":false},\"bad\":[]}"
+    },
+    {
+      "item": "竖屏390x844/登录 车库 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏390x844/登录 车库：返回/缩放/切车/涂装/选择车辆均可达，长内容可滚动",
+      "ok": true,
+      "detail": "{\"garageHits\":{\"leaveGarage\":{\"w\":86,\"h\":44,\"top\":8,\"bottom\":52,\"inViewport\":true,\"hit\":true,\"hitEl\":\"leaveGarage\"},\"zoomOut\":{\"w\":44,\"h\":44,\"top\":323,\"bottom\":367,\"inViewport\":true,\"hit\":true,\"hitEl\":\"zoomOut\"},\"resetView\":{\"w\":44,\"h\":44,\"top\":323,\"bottom\":367,\"inViewport\":true,\"hit\":true,\"hitEl\":\"resetView\"},\"zoomIn\":{\"w\":44,\"h\":44,\"top\":323,\"bottom\":367,\"inViewport\":true,\"hit\":true,\"hitEl\":\"zoomIn\"},\"prevCar\":{\"w\":44,\"h\":44,\"top\":414,\"bottom\":458,\"inViewport\":true,\"hit\":true,\"hitEl\":\"prevCar\"},\"nextCar\":{\"w\":44,\"h\":44,\"top\":414,\"bottom\":458,\"inViewport\":true,\"hit\":true,\"hitEl\":\"nextCar\"},\"useCar\":{\"w\":334,\"h\":48,\"top\":770,\"bottom\":818,\"inViewport\":true,\"hit\":true,\"hitEl\":\"useCar\"}},\"swatchState\":{\"pressed\":\"2?\",\"paint\":\"冰川白\",\"swatches\":8}}"
+    },
+    {
+      "item": "竖屏390x844/登录 更多赛制 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏390x844/登录 更多赛制：四组卡片名称/说明/按钮就近分组，入口均可达",
+      "ok": true,
+      "detail": "{\"modes\":{\"cards\":[{\"heading\":\"末位淘汰赛\",\"text\":\"夜港高架 · 约 2–3 分钟每圈淘汰最后一位车手，坚持到最后获胜。出局后可以重试。\",\"btn\":\"eliminationStart\",\"btnInCard\":true},{\"heading\":\"单程穿越\",\"text\":\"雾岭森林 · 4.63 km · 约 1 分钟从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。\",\"btn\":\"descentStart\",\"btnInCard\":true},{\"heading\":\"追击赛\",\"text\":\"夜港高架 · 约 20–35 秒对手领先 80 米出发，先到终点获胜；失败或平局后可以重试。\",\"btn\":\"pursuitStart\",\"btnInCard\":true},{\"heading\":\"检查点续时\",\"text\":\"夜港高架 · 约 25–35 秒初始 9 秒，每过一个检查点增加 7 秒，在时间耗尽前到达终点；失败后可以重试。\",\"btn\":\"checkpointStart\",\"btnInCard\":true}],\"overflowY\":true,\"sh\":963,\"ch\":783,\"close\":44},\"startReach\":{\"eliminationStart\":{\"w\":295,\"h\":46,\"top\":214,\"bottom\":260,\"inViewport\":true,\"hit\":true,\"hitEl\":\"eliminationStart\"},\"descentStart\":{\"w\":295,\"h\":46,\"top\":559,\"bottom\":605,\"inViewport\":true,\"hit\":true,\"hitEl\":\"descentStart\"},\"pursuitStart\":{\"w\":295,\"h\":46,\"top\":737,\"bottom\":783,\"inViewport\":true,\"hit\":true,\"hitEl\":\"pursuitStart\"},\"checkpointStart\":{\"w\":295,\"h\":46,\"top\":735,\"bottom\":781,\"inViewport\":true,\"hit\":true,\"hitEl\":\"checkpointStart\"}},\"closeHit\":{\"w\":44,\"h\":44,\"top\":51,\"bottom\":95,\"inViewport\":true,\"hit\":true,\"hitEl\":\"modesClose\"},\"shortLand\":false}"
+    },
+    {
+      "item": "竖屏390x844/登录 生涯面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏390x844/登录 生涯：四标签切换有效、章节长列表可滚动到末行按钮、关闭可达",
+      "ok": true,
+      "detail": "{\"careerTabs\":[{\"pressed\":true,\"listText\":\"53 场竞速完赛18 胜 · 34%竞速胜率186.40 k\",\"scrollable\":false,\"overflowX\":false},{\"pressed\":true,\"listText\":\"初登领奖台首次赢得竞速赛✓ 达成漂移大师累计完美漂移 50 \",\"scrollable\":false,\"overflowX\":false},{\"pressed\":true,\"listText\":\"77车号 77车身编号已解锁日冕金推进尾焰250 CR星芒金\",\"scrollable\":false,\"overflowX\":false},{\"pressed\":true,\"listText\":\"夜港高架冲上领奖台  未通关竞速前三 · 二星：连漂 ×2 \",\"scrollable\":true,\"overflowX\":false}],\"lastChapterHit\":{\"hit\":true,\"w\":78,\"h\":44,\"text\":\"未解锁\"},\"careerClose\":{\"w\":44,\"h\":44,\"top\":55,\"bottom\":99,\"inViewport\":true,\"hit\":true,\"hitEl\":\"careerClose\"}}"
+    },
+    {
+      "item": "竖屏390x844/登录 驾驶说明 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏390x844/登录 驾驶说明：正文可滚动、底部按钮可达",
+      "ok": true,
+      "detail": "{\"guideHits\":{\"understood\":{\"w\":148,\"h\":44,\"top\":691,\"bottom\":735,\"inViewport\":true,\"hit\":true,\"hitEl\":\"understood\"},\"guideMix\":{\"w\":149,\"h\":44,\"top\":691,\"bottom\":735,\"inViewport\":true,\"hit\":true,\"hitEl\":\"guideMix\"}},\"guideBody\":{\"over\":false,\"text\":356,\"oy\":\"auto\"}}"
+    },
+    {
+      "item": "竖屏390x844/登录 声音设置 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏390x844/登录 声音设置：滑块/恢复/静音/关闭可达均满足 44px",
+      "ok": true,
+      "detail": "{\"mixCount\":5,\"mixHits\":{\"mixClose\":{\"w\":44,\"h\":44,\"top\":258,\"bottom\":302,\"inViewport\":true,\"hit\":true,\"hitEl\":\"mixClose\"},\"mixReset\":{\"w\":157,\"h\":44,\"top\":542,\"bottom\":586,\"inViewport\":true,\"hit\":true,\"hitEl\":\"mixReset\"},\"mixMute\":{\"w\":157,\"h\":44,\"top\":542,\"bottom\":586,\"inViewport\":true,\"hit\":true,\"hitEl\":\"mixMute\"}}}"
+    },
+    {
+      "item": "竖屏390x844/登录 地图册 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏390x844/登录 地图册：关闭按钮风格一致、最近列表可滚动、输入可见焦点",
+      "ok": true,
+      "detail": "{\"routesInfo\":{\"closeIcon\":true,\"radius\":\"50%\",\"w\":44,\"h\":44,\"saved\":6,\"recent\":4,\"inputH\":44},\"inputFocus\":{\"focused\":true,\"outline\":\"solid 2px\",\"border\":\"rgb(102, 250, 255)\"},\"lastRecentHit\":{\"hit\":true,\"w\":159,\"h\":46},\"routesClose\":{\"w\":44,\"h\":44,\"top\":79,\"bottom\":123,\"inViewport\":true,\"hit\":true,\"hitEl\":\"routesClose\"}}"
+    },
+    {
+      "item": "竖屏390x844/登录 锦标赛 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏390x844/登录 锦标赛：积分表无横向溢出、返回/开赛按钮可达",
+      "ok": true,
+      "detail": "{\"seriesInfo\":{\"rows\":6,\"tableOverflowX\":false,\"dlgOverflowX\":false},\"seriesHits\":{\"cupQuit\":{\"w\":115,\"h\":44,\"top\":580,\"bottom\":624,\"inViewport\":true,\"hit\":true,\"hitEl\":\"cupQuit\"},\"cupRace\":{\"w\":214,\"h\":44,\"top\":580,\"bottom\":624,\"inViewport\":true,\"hit\":true,\"hitEl\":\"cupRace\"}}}"
+    },
+    {
+      "item": "竖屏390x844/登录 每日挑战 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏390x844/登录 每日挑战：当前赛题/空榜状态清晰、主操作层级明确、按钮可达",
+      "ok": true,
+      "detail": "{\"dailyInfo\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"startFont\":\"16px\",\"shareFont\":\"14px\",\"weekendFont\":\"14px\",\"manageFont\":\"14px\",\"consentHidden\":false,\"consentWrapH\":44,\"consentAppearance\":\"none\",\"consentW\":24,\"consentH\":24,\"emptyText\":true,\"listOverflow\":false},\"dailyHits\":{\"dailyClose\":{\"w\":44,\"h\":44,\"top\":148,\"bottom\":192,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"},\"dailyStart\":{\"w\":325,\"h\":44,\"top\":380,\"bottom\":424,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"dailyShare\":{\"w\":325,\"h\":44,\"top\":432,\"bottom\":476,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"}},\"consentToggle\":{\"after\":true,\"after2\":false,\"manage\":{\"w\":325,\"h\":44,\"top\":536,\"bottom\":580,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyGhostManage\"},\"weekend\":{\"w\":325,\"h\":44,\"top\":484,\"bottom\":528,\"inViewport\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"}}}"
+    },
+    {
+      "item": "竖屏390x844/登录 每日挑战：公开影子勾选框样式一致、标签可点、管理/周末杯可达",
+      "ok": true,
+      "detail": "{\"dailyInfo\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"startFont\":\"16px\",\"shareFont\":\"14px\",\"weekendFont\":\"14px\",\"manageFont\":\"14px\",\"consentHidden\":false,\"consentWrapH\":44,\"consentAppearance\":\"none\",\"consentW\":24,\"consentH\":24,\"emptyText\":true,\"listOverflow\":false},\"consentToggle\":{\"after\":true,\"after2\":false,\"manage\":{\"w\":325,\"h\":44,\"top\":536,\"bottom\":580,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyGhostManage\"},\"weekend\":{\"w\":325,\"h\":44,\"top\":484,\"bottom\":528,\"inViewport\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"}}}"
+    },
+    {
+      "item": "竖屏390x844/登录 账号面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏390x844/登录 账号登录态：长用户名/同步摘要清晰换行、单列/横屏双列自适应、底部操作与关闭可达",
+      "ok": true,
+      "detail": "{\"acc\":{\"meta\":\"已登录 · 编号 10007 · LongDriverName16\",\"myNo\":\"10007\",\"myName\":\"LongDriverName16\",\"cards\":[{\"left\":33,\"right\":357,\"top\":353,\"bottom\":470,\"w\":325,\"h\":117},{\"left\":33,\"right\":357,\"top\":478,\"bottom\":556,\"w\":325,\"h\":78}],\"pairW\":325,\"pairH\":203,\"localClip\":false,\"cloudClip\":false,\"localLineH\":\"19.5px\",\"localFont\":\"13px\",\"actionsScroll\":false,\"actionsSh\":707,\"actionsCh\":707,\"dialogW\":367,\"dialogH\":785,\"inputW\":220,\"overflowX\":false},\"shortLand\":false,\"twoCol\":false,\"layoutOk\":true,\"bottomHits\":{\"acUpload\":{\"w\":158,\"h\":44,\"top\":602,\"bottom\":646,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acUpload\"},\"acRestore\":{\"w\":158,\"h\":44,\"top\":602,\"bottom\":646,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRestore\"},\"acRefreshSync\":{\"w\":158,\"h\":44,\"top\":653,\"bottom\":697,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRefreshSync\"},\"acExport\":{\"w\":158,\"h\":44,\"top\":653,\"bottom\":697,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acExport\"},\"acLogout\":{\"w\":325,\"h\":44,\"top\":705,\"bottom\":749,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogout\"}},\"closeHit\":{\"w\":44,\"h\":44,\"top\":49,\"bottom\":93,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"},\"closeAfterScroll\":{\"w\":44,\"h\":44,\"top\":49,\"bottom\":93,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"}}"
+    },
+    {
+      "item": "竖屏390x844/登录 确认弹窗 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏390x844/登录 确认弹窗：确认/取消均可达",
+      "ok": true,
+      "detail": "{\"ok\":{\"w\":305,\"h\":44,\"top\":418,\"bottom\":462,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acConfirmOk\"},\"cancel\":{\"w\":305,\"h\":44,\"top\":470,\"bottom\":514,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acConfirmCancel\"}}"
+    },
+    {
+      "item": "竖屏390x844/登录 暂停面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏390x844/登录 暂停面板：继续/重赛/返回首页可达",
+      "ok": true,
+      "detail": "{\"resume\":{\"w\":305,\"h\":56,\"top\":413,\"bottom\":469,\"inViewport\":true,\"hit\":true,\"hitEl\":\"resume\"},\"again\":{\"w\":305,\"h\":56,\"top\":537,\"bottom\":593,\"inViewport\":true,\"hit\":true,\"hitEl\":\"again\"},\"exit\":{\"w\":305,\"h\":56,\"top\":603,\"bottom\":659,\"inViewport\":true,\"hit\":true,\"hitEl\":\"exit\"}}"
+    },
+    {
+      "item": "竖屏390x844/登录 全程无写类 RPC 与脚本错误",
+      "ok": true,
+      "detail": "{\"forbidden\":[],\"rpcs\":[\"resolve_session\",\"current_challenge\",\"my_rank\",\"save_download\"],\"errors\":[]}"
+    },
+    {
+      "item": "短屏360x560/未登录 首页：全部入口可命中、44px 目标、无裁切/重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"homeState\":{\"label\":\"账号\",\"dailyHidden\":false,\"accountHidden\":false,\"steps\":6,\"course\":\"夜港高架\",\"docOverflowX\":false},\"bad\":[]}"
+    },
+    {
+      "item": "短屏360x560/未登录 车库 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "短屏360x560/未登录 车库：返回/缩放/切车/涂装/选择车辆均可达，长内容可滚动",
+      "ok": true,
+      "detail": "{\"garageHits\":{\"leaveGarage\":{\"w\":86,\"h\":44,\"top\":4,\"bottom\":48,\"inViewport\":true,\"hit\":true,\"hitEl\":\"leaveGarage\"},\"zoomOut\":{\"w\":44,\"h\":44,\"top\":112,\"bottom\":156,\"inViewport\":true,\"hit\":true,\"hitEl\":\"zoomOut\"},\"resetView\":{\"w\":44,\"h\":44,\"top\":112,\"bottom\":156,\"inViewport\":true,\"hit\":true,\"hitEl\":\"resetView\"},\"zoomIn\":{\"w\":44,\"h\":44,\"top\":112,\"bottom\":156,\"inViewport\":true,\"hit\":true,\"hitEl\":\"zoomIn\"},\"prevCar\":{\"w\":44,\"h\":44,\"top\":187,\"bottom\":231,\"inViewport\":true,\"hit\":true,\"hitEl\":\"prevCar\"},\"nextCar\":{\"w\":44,\"h\":44,\"top\":187,\"bottom\":231,\"inViewport\":true,\"hit\":true,\"hitEl\":\"nextCar\"},\"useCar\":{\"w\":310,\"h\":44,\"top\":495,\"bottom\":539,\"inViewport\":true,\"hit\":true,\"hitEl\":\"useCar\"}},\"swatchState\":{\"pressed\":\"2?\",\"paint\":\"冰川白\",\"swatches\":8}}"
+    },
+    {
+      "item": "短屏360x560/未登录 更多赛制 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "短屏360x560/未登录 更多赛制：四组卡片名称/说明/按钮就近分组，入口均可达",
+      "ok": true,
+      "detail": "{\"modes\":{\"cards\":[{\"heading\":\"末位淘汰赛\",\"text\":\"夜港高架 · 约 2–3 分钟每圈淘汰最后一位车手，坚持到最后获胜。出局后可以重试。\",\"btn\":\"eliminationStart\",\"btnInCard\":true},{\"heading\":\"单程穿越\",\"text\":\"雾岭森林 · 4.63 km · 约 1 分钟从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。\",\"btn\":\"descentStart\",\"btnInCard\":true},{\"heading\":\"追击赛\",\"text\":\"夜港高架 · 约 20–35 秒对手领先 80 米出发，先到终点获胜；失败或平局后可以重试。\",\"btn\":\"pursuitStart\",\"btnInCard\":true},{\"heading\":\"检查点续时\",\"text\":\"夜港高架 · 约 25–35 秒初始 9 秒，每过一个检查点增加 7 秒，在时间耗尽前到达终点；失败后可以重试。\",\"btn\":\"checkpointStart\",\"btnInCard\":true}],\"overflowY\":true,\"sh\":766,\"ch\":519,\"close\":44},\"startReach\":{\"eliminationStart\":{\"w\":288,\"h\":44,\"top\":166,\"bottom\":210,\"inViewport\":true,\"hit\":true,\"hitEl\":\"eliminationStart\"},\"descentStart\":{\"w\":288,\"h\":44,\"top\":436,\"bottom\":480,\"inViewport\":true,\"hit\":true,\"hitEl\":\"descentStart\"},\"pursuitStart\":{\"w\":288,\"h\":44,\"top\":332,\"bottom\":376,\"inViewport\":true,\"hit\":true,\"hitEl\":\"pursuitStart\"},\"checkpointStart\":{\"w\":288,\"h\":44,\"top\":474,\"bottom\":518,\"inViewport\":true,\"hit\":true,\"hitEl\":\"checkpointStart\"}},\"closeHit\":{\"w\":44,\"h\":44,\"top\":33,\"bottom\":77,\"inViewport\":true,\"hit\":true,\"hitEl\":\"modesClose\"},\"shortLand\":false}"
+    },
+    {
+      "item": "短屏360x560/未登录 生涯面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "短屏360x560/未登录 生涯：四标签切换有效、章节长列表可滚动到末行按钮、关闭可达",
+      "ok": true,
+      "detail": "{\"careerTabs\":[{\"pressed\":true,\"listText\":\"53 场竞速完赛18 胜 · 34%竞速胜率186.40 k\",\"scrollable\":false,\"overflowX\":false},{\"pressed\":true,\"listText\":\"初登领奖台首次赢得竞速赛✓ 达成漂移大师累计完美漂移 50 \",\"scrollable\":true,\"overflowX\":false},{\"pressed\":true,\"listText\":\"77车号 77车身编号已解锁日冕金推进尾焰250 CR星芒金\",\"scrollable\":false,\"overflowX\":false},{\"pressed\":true,\"listText\":\"夜港高架冲上领奖台  未通关竞速前三 · 二星：连漂 ×2 \",\"scrollable\":true,\"overflowX\":false}],\"lastChapterHit\":{\"hit\":true,\"w\":78,\"h\":44,\"text\":\"未解锁\"},\"careerClose\":{\"w\":44,\"h\":44,\"top\":23,\"bottom\":67,\"inViewport\":true,\"hit\":true,\"hitEl\":\"careerClose\"}}"
+    },
+    {
+      "item": "短屏360x560/未登录 驾驶说明 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "短屏360x560/未登录 驾驶说明：正文可滚动、底部按钮可达",
+      "ok": true,
+      "detail": "{\"guideHits\":{\"understood\":{\"w\":142,\"h\":44,\"top\":477,\"bottom\":521,\"inViewport\":true,\"hit\":true,\"hitEl\":\"understood\"},\"guideMix\":{\"w\":143,\"h\":44,\"top\":477,\"bottom\":521,\"inViewport\":true,\"hit\":true,\"hitEl\":\"guideMix\"}},\"guideBody\":{\"over\":true,\"text\":356,\"oy\":\"auto\"}}"
+    },
+    {
+      "item": "短屏360x560/未登录 声音设置 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "短屏360x560/未登录 声音设置：滑块/恢复/静音/关闭可达均满足 44px",
+      "ok": true,
+      "detail": "{\"mixCount\":5,\"mixHits\":{\"mixClose\":{\"w\":44,\"h\":44,\"top\":116,\"bottom\":160,\"inViewport\":true,\"hit\":true,\"hitEl\":\"mixClose\"},\"mixReset\":{\"w\":143,\"h\":44,\"top\":400,\"bottom\":444,\"inViewport\":true,\"hit\":true,\"hitEl\":\"mixReset\"},\"mixMute\":{\"w\":143,\"h\":44,\"top\":400,\"bottom\":444,\"inViewport\":true,\"hit\":true,\"hitEl\":\"mixMute\"}}}"
+    },
+    {
+      "item": "短屏360x560/未登录 地图册 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "短屏360x560/未登录 地图册：关闭按钮风格一致、最近列表可滚动、输入可见焦点",
+      "ok": true,
+      "detail": "{\"routesInfo\":{\"closeIcon\":true,\"radius\":\"50%\",\"w\":44,\"h\":44,\"saved\":6,\"recent\":4,\"inputH\":44},\"inputFocus\":{\"focused\":true,\"outline\":\"solid 2px\",\"border\":\"rgb(102, 250, 255)\"},\"lastRecentHit\":{\"hit\":true,\"w\":153,\"h\":45},\"routesClose\":{\"w\":44,\"h\":44,\"top\":21,\"bottom\":65,\"inViewport\":true,\"hit\":true,\"hitEl\":\"routesClose\"}}"
+    },
+    {
+      "item": "短屏360x560/未登录 锦标赛 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "短屏360x560/未登录 锦标赛：积分表无横向溢出、返回/开赛按钮可达",
+      "ok": true,
+      "detail": "{\"seriesInfo\":{\"rows\":6,\"tableOverflowX\":false,\"dlgOverflowX\":false},\"seriesHits\":{\"cupQuit\":{\"w\":105,\"h\":44,\"top\":438,\"bottom\":482,\"inViewport\":true,\"hit\":true,\"hitEl\":\"cupQuit\"},\"cupRace\":{\"w\":195,\"h\":44,\"top\":438,\"bottom\":482,\"inViewport\":true,\"hit\":true,\"hitEl\":\"cupRace\"}}}"
+    },
+    {
+      "item": "短屏360x560/未登录 每日挑战 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "短屏360x560/未登录 每日挑战：当前赛题/空榜状态清晰、主操作层级明确、按钮可达",
+      "ok": true,
+      "detail": "{\"dailyInfo\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"startFont\":\"16px\",\"shareFont\":\"14px\",\"weekendFont\":\"14px\",\"manageFont\":\"14px\",\"consentHidden\":true,\"consentWrapH\":0,\"consentAppearance\":\"none\",\"consentW\":0,\"consentH\":0,\"emptyText\":true,\"listOverflow\":false},\"dailyHits\":{\"dailyClose\":{\"w\":44,\"h\":44,\"top\":58,\"bottom\":102,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"},\"dailyStart\":{\"w\":296,\"h\":44,\"top\":238,\"bottom\":282,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"dailyShare\":{\"w\":296,\"h\":44,\"top\":290,\"bottom\":334,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"}},\"consentToggle\":{\"manageHidden\":true,\"weekend\":{\"w\":296,\"h\":44,\"top\":342,\"bottom\":386,\"inViewport\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"}}}"
+    },
+    {
+      "item": "短屏360x560/未登录 账号面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "短屏360x560/未登录 账号未登录：登录/创建/恢复码三标签可切换，输入与关闭可达",
+      "ok": true,
+      "detail": "{\"tabs\":[{\"tab\":\"acTabLogin\",\"pane\":true,\"btn\":{\"w\":296,\"h\":44,\"top\":420,\"bottom\":464,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogin\"}},{\"tab\":\"acTabCreate\",\"pane\":true,\"btn\":{\"w\":296,\"h\":44,\"top\":354,\"bottom\":398,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acCreate\"}},{\"tab\":\"acTabRecover\",\"pane\":true,\"btn\":{\"w\":296,\"h\":44,\"top\":407,\"bottom\":451,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRecover\"}}],\"hitLogin\":{\"w\":296,\"h\":44,\"top\":310,\"bottom\":354,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acIdentity\"},\"hitClose\":{\"w\":44,\"h\":44,\"top\":100,\"bottom\":144,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"}}"
+    },
+    {
+      "item": "短屏360x560/未登录 确认弹窗 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "短屏360x560/未登录 确认弹窗：确认/取消均可达",
+      "ok": true,
+      "detail": "{\"ok\":{\"w\":277,\"h\":44,\"top\":276,\"bottom\":320,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acConfirmOk\"},\"cancel\":{\"w\":277,\"h\":44,\"top\":328,\"bottom\":372,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acConfirmCancel\"}}"
+    },
+    {
+      "item": "短屏360x560/未登录 暂停面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "短屏360x560/未登录 暂停面板：继续/重赛/返回首页可达",
+      "ok": true,
+      "detail": "{\"resume\":{\"w\":293,\"h\":44,\"top\":265,\"bottom\":309,\"inViewport\":true,\"hit\":true,\"hitEl\":\"resume\"},\"again\":{\"w\":293,\"h\":44,\"top\":369,\"bottom\":413,\"inViewport\":true,\"hit\":true,\"hitEl\":\"again\"},\"exit\":{\"w\":293,\"h\":44,\"top\":421,\"bottom\":465,\"inViewport\":true,\"hit\":true,\"hitEl\":\"exit\"}}"
+    },
+    {
+      "item": "短屏360x560/未登录 全程无写类 RPC 与脚本错误",
+      "ok": true,
+      "detail": "{\"forbidden\":[],\"rpcs\":[\"current_challenge\",\"my_rank\"],\"errors\":[]}"
+    },
+    {
+      "item": "短屏360x560/登录 首页：全部入口可命中、44px 目标、无裁切/重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"homeState\":{\"label\":\"已登录\",\"dailyHidden\":false,\"accountHidden\":false,\"steps\":6,\"course\":\"夜港高架\",\"docOverflowX\":false},\"bad\":[]}"
+    },
+    {
+      "item": "短屏360x560/登录 车库 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "短屏360x560/登录 车库：返回/缩放/切车/涂装/选择车辆均可达，长内容可滚动",
+      "ok": true,
+      "detail": "{\"garageHits\":{\"leaveGarage\":{\"w\":86,\"h\":44,\"top\":4,\"bottom\":48,\"inViewport\":true,\"hit\":true,\"hitEl\":\"leaveGarage\"},\"zoomOut\":{\"w\":44,\"h\":44,\"top\":112,\"bottom\":156,\"inViewport\":true,\"hit\":true,\"hitEl\":\"zoomOut\"},\"resetView\":{\"w\":44,\"h\":44,\"top\":112,\"bottom\":156,\"inViewport\":true,\"hit\":true,\"hitEl\":\"resetView\"},\"zoomIn\":{\"w\":44,\"h\":44,\"top\":112,\"bottom\":156,\"inViewport\":true,\"hit\":true,\"hitEl\":\"zoomIn\"},\"prevCar\":{\"w\":44,\"h\":44,\"top\":187,\"bottom\":231,\"inViewport\":true,\"hit\":true,\"hitEl\":\"prevCar\"},\"nextCar\":{\"w\":44,\"h\":44,\"top\":187,\"bottom\":231,\"inViewport\":true,\"hit\":true,\"hitEl\":\"nextCar\"},\"useCar\":{\"w\":310,\"h\":44,\"top\":495,\"bottom\":539,\"inViewport\":true,\"hit\":true,\"hitEl\":\"useCar\"}},\"swatchState\":{\"pressed\":\"2?\",\"paint\":\"冰川白\",\"swatches\":8}}"
+    },
+    {
+      "item": "短屏360x560/登录 更多赛制 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "短屏360x560/登录 更多赛制：四组卡片名称/说明/按钮就近分组，入口均可达",
+      "ok": true,
+      "detail": "{\"modes\":{\"cards\":[{\"heading\":\"末位淘汰赛\",\"text\":\"夜港高架 · 约 2–3 分钟每圈淘汰最后一位车手，坚持到最后获胜。出局后可以重试。\",\"btn\":\"eliminationStart\",\"btnInCard\":true},{\"heading\":\"单程穿越\",\"text\":\"雾岭森林 · 4.63 km · 约 1 分钟从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。\",\"btn\":\"descentStart\",\"btnInCard\":true},{\"heading\":\"追击赛\",\"text\":\"夜港高架 · 约 20–35 秒对手领先 80 米出发，先到终点获胜；失败或平局后可以重试。\",\"btn\":\"pursuitStart\",\"btnInCard\":true},{\"heading\":\"检查点续时\",\"text\":\"夜港高架 · 约 25–35 秒初始 9 秒，每过一个检查点增加 7 秒，在时间耗尽前到达终点；失败后可以重试。\",\"btn\":\"checkpointStart\",\"btnInCard\":true}],\"overflowY\":true,\"sh\":766,\"ch\":519,\"close\":44},\"startReach\":{\"eliminationStart\":{\"w\":288,\"h\":44,\"top\":166,\"bottom\":210,\"inViewport\":true,\"hit\":true,\"hitEl\":\"eliminationStart\"},\"descentStart\":{\"w\":288,\"h\":44,\"top\":436,\"bottom\":480,\"inViewport\":true,\"hit\":true,\"hitEl\":\"descentStart\"},\"pursuitStart\":{\"w\":288,\"h\":44,\"top\":332,\"bottom\":376,\"inViewport\":true,\"hit\":true,\"hitEl\":\"pursuitStart\"},\"checkpointStart\":{\"w\":288,\"h\":44,\"top\":474,\"bottom\":518,\"inViewport\":true,\"hit\":true,\"hitEl\":\"checkpointStart\"}},\"closeHit\":{\"w\":44,\"h\":44,\"top\":33,\"bottom\":77,\"inViewport\":true,\"hit\":true,\"hitEl\":\"modesClose\"},\"shortLand\":false}"
+    },
+    {
+      "item": "短屏360x560/登录 生涯面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "短屏360x560/登录 生涯：四标签切换有效、章节长列表可滚动到末行按钮、关闭可达",
+      "ok": true,
+      "detail": "{\"careerTabs\":[{\"pressed\":true,\"listText\":\"53 场竞速完赛18 胜 · 34%竞速胜率186.40 k\",\"scrollable\":false,\"overflowX\":false},{\"pressed\":true,\"listText\":\"初登领奖台首次赢得竞速赛✓ 达成漂移大师累计完美漂移 50 \",\"scrollable\":true,\"overflowX\":false},{\"pressed\":true,\"listText\":\"77车号 77车身编号已解锁日冕金推进尾焰250 CR星芒金\",\"scrollable\":false,\"overflowX\":false},{\"pressed\":true,\"listText\":\"夜港高架冲上领奖台  未通关竞速前三 · 二星：连漂 ×2 \",\"scrollable\":true,\"overflowX\":false}],\"lastChapterHit\":{\"hit\":true,\"w\":78,\"h\":44,\"text\":\"未解锁\"},\"careerClose\":{\"w\":44,\"h\":44,\"top\":23,\"bottom\":67,\"inViewport\":true,\"hit\":true,\"hitEl\":\"careerClose\"}}"
+    },
+    {
+      "item": "短屏360x560/登录 驾驶说明 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "短屏360x560/登录 驾驶说明：正文可滚动、底部按钮可达",
+      "ok": true,
+      "detail": "{\"guideHits\":{\"understood\":{\"w\":142,\"h\":44,\"top\":477,\"bottom\":521,\"inViewport\":true,\"hit\":true,\"hitEl\":\"understood\"},\"guideMix\":{\"w\":143,\"h\":44,\"top\":477,\"bottom\":521,\"inViewport\":true,\"hit\":true,\"hitEl\":\"guideMix\"}},\"guideBody\":{\"over\":true,\"text\":356,\"oy\":\"auto\"}}"
+    },
+    {
+      "item": "短屏360x560/登录 声音设置 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "短屏360x560/登录 声音设置：滑块/恢复/静音/关闭可达均满足 44px",
+      "ok": true,
+      "detail": "{\"mixCount\":5,\"mixHits\":{\"mixClose\":{\"w\":44,\"h\":44,\"top\":116,\"bottom\":160,\"inViewport\":true,\"hit\":true,\"hitEl\":\"mixClose\"},\"mixReset\":{\"w\":143,\"h\":44,\"top\":400,\"bottom\":444,\"inViewport\":true,\"hit\":true,\"hitEl\":\"mixReset\"},\"mixMute\":{\"w\":143,\"h\":44,\"top\":400,\"bottom\":444,\"inViewport\":true,\"hit\":true,\"hitEl\":\"mixMute\"}}}"
+    },
+    {
+      "item": "短屏360x560/登录 地图册 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "短屏360x560/登录 地图册：关闭按钮风格一致、最近列表可滚动、输入可见焦点",
+      "ok": true,
+      "detail": "{\"routesInfo\":{\"closeIcon\":true,\"radius\":\"50%\",\"w\":44,\"h\":44,\"saved\":6,\"recent\":4,\"inputH\":44},\"inputFocus\":{\"focused\":true,\"outline\":\"solid 2px\",\"border\":\"rgb(102, 250, 255)\"},\"lastRecentHit\":{\"hit\":true,\"w\":153,\"h\":45},\"routesClose\":{\"w\":44,\"h\":44,\"top\":21,\"bottom\":65,\"inViewport\":true,\"hit\":true,\"hitEl\":\"routesClose\"}}"
+    },
+    {
+      "item": "短屏360x560/登录 锦标赛 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "短屏360x560/登录 锦标赛：积分表无横向溢出、返回/开赛按钮可达",
+      "ok": true,
+      "detail": "{\"seriesInfo\":{\"rows\":6,\"tableOverflowX\":false,\"dlgOverflowX\":false},\"seriesHits\":{\"cupQuit\":{\"w\":105,\"h\":44,\"top\":438,\"bottom\":482,\"inViewport\":true,\"hit\":true,\"hitEl\":\"cupQuit\"},\"cupRace\":{\"w\":195,\"h\":44,\"top\":438,\"bottom\":482,\"inViewport\":true,\"hit\":true,\"hitEl\":\"cupRace\"}}}"
+    },
+    {
+      "item": "短屏360x560/登录 每日挑战 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "短屏360x560/登录 每日挑战：当前赛题/空榜状态清晰、主操作层级明确、按钮可达",
+      "ok": true,
+      "detail": "{\"dailyInfo\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"startFont\":\"16px\",\"shareFont\":\"14px\",\"weekendFont\":\"14px\",\"manageFont\":\"14px\",\"consentHidden\":false,\"consentWrapH\":44,\"consentAppearance\":\"none\",\"consentW\":24,\"consentH\":24,\"emptyText\":true,\"listOverflow\":false},\"dailyHits\":{\"dailyClose\":{\"w\":44,\"h\":44,\"top\":37,\"bottom\":81,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"},\"dailyStart\":{\"w\":296,\"h\":44,\"top\":268,\"bottom\":312,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"dailyShare\":{\"w\":296,\"h\":44,\"top\":320,\"bottom\":364,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"}},\"consentToggle\":{\"after\":true,\"after2\":false,\"manage\":{\"w\":296,\"h\":44,\"top\":424,\"bottom\":468,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyGhostManage\"},\"weekend\":{\"w\":296,\"h\":44,\"top\":372,\"bottom\":416,\"inViewport\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"}}}"
+    },
+    {
+      "item": "短屏360x560/登录 每日挑战：公开影子勾选框样式一致、标签可点、管理/周末杯可达",
+      "ok": true,
+      "detail": "{\"dailyInfo\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"startFont\":\"16px\",\"shareFont\":\"14px\",\"weekendFont\":\"14px\",\"manageFont\":\"14px\",\"consentHidden\":false,\"consentWrapH\":44,\"consentAppearance\":\"none\",\"consentW\":24,\"consentH\":24,\"emptyText\":true,\"listOverflow\":false},\"consentToggle\":{\"after\":true,\"after2\":false,\"manage\":{\"w\":296,\"h\":44,\"top\":424,\"bottom\":468,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyGhostManage\"},\"weekend\":{\"w\":296,\"h\":44,\"top\":372,\"bottom\":416,\"inViewport\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"}}}"
+    },
+    {
+      "item": "短屏360x560/登录 账号面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "短屏360x560/登录 账号登录态：长用户名/同步摘要清晰换行、单列/横屏双列自适应、底部操作与关闭可达",
+      "ok": true,
+      "detail": "{\"acc\":{\"meta\":\"已登录 · 编号 10007 · LongDriverName16\",\"myNo\":\"10007\",\"myName\":\"LongDriverName16\",\"cards\":[{\"left\":32,\"right\":328,\"top\":343,\"bottom\":460,\"w\":296,\"h\":117},{\"left\":32,\"right\":328,\"top\":468,\"bottom\":546,\"w\":296,\"h\":78}],\"pairW\":296,\"pairH\":203,\"localClip\":false,\"cloudClip\":false,\"localLineH\":\"19.5px\",\"localFont\":\"13px\",\"actionsScroll\":true,\"actionsSh\":707,\"actionsCh\":443,\"dialogW\":338,\"dialogH\":521,\"inputW\":191,\"overflowX\":false},\"shortLand\":false,\"twoCol\":false,\"layoutOk\":true,\"bottomHits\":{\"acUpload\":{\"w\":144,\"h\":44,\"top\":328,\"bottom\":372,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acUpload\"},\"acRestore\":{\"w\":144,\"h\":44,\"top\":328,\"bottom\":372,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRestore\"},\"acRefreshSync\":{\"w\":144,\"h\":44,\"top\":379,\"bottom\":423,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRefreshSync\"},\"acExport\":{\"w\":144,\"h\":44,\"top\":379,\"bottom\":423,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acExport\"},\"acLogout\":{\"w\":296,\"h\":44,\"top\":431,\"bottom\":475,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogout\"}},\"closeHit\":{\"w\":44,\"h\":44,\"top\":39,\"bottom\":83,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"},\"closeAfterScroll\":{\"w\":44,\"h\":44,\"top\":39,\"bottom\":83,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"}}"
+    },
+    {
+      "item": "短屏360x560/登录 确认弹窗 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "短屏360x560/登录 确认弹窗：确认/取消均可达",
+      "ok": true,
+      "detail": "{\"ok\":{\"w\":277,\"h\":44,\"top\":276,\"bottom\":320,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acConfirmOk\"},\"cancel\":{\"w\":277,\"h\":44,\"top\":328,\"bottom\":372,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acConfirmCancel\"}}"
+    },
+    {
+      "item": "短屏360x560/登录 暂停面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "短屏360x560/登录 暂停面板：继续/重赛/返回首页可达",
+      "ok": true,
+      "detail": "{\"resume\":{\"w\":293,\"h\":44,\"top\":265,\"bottom\":309,\"inViewport\":true,\"hit\":true,\"hitEl\":\"resume\"},\"again\":{\"w\":293,\"h\":44,\"top\":369,\"bottom\":413,\"inViewport\":true,\"hit\":true,\"hitEl\":\"again\"},\"exit\":{\"w\":293,\"h\":44,\"top\":421,\"bottom\":465,\"inViewport\":true,\"hit\":true,\"hitEl\":\"exit\"}}"
+    },
+    {
+      "item": "短屏360x560/登录 全程无写类 RPC 与脚本错误",
+      "ok": true,
+      "detail": "{\"forbidden\":[],\"rpcs\":[\"resolve_session\",\"current_challenge\",\"my_rank\",\"save_download\"],\"errors\":[]}"
+    },
+    {
+      "item": "窄屏320x568/未登录 首页：全部入口可命中、44px 目标、无裁切/重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"homeState\":{\"label\":\"账号\",\"dailyHidden\":false,\"accountHidden\":false,\"steps\":6,\"course\":\"夜港高架\",\"docOverflowX\":false},\"bad\":[]}"
+    },
+    {
+      "item": "窄屏320x568/未登录 车库 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "窄屏320x568/未登录 车库：返回/缩放/切车/涂装/选择车辆均可达，长内容可滚动",
+      "ok": true,
+      "detail": "{\"garageHits\":{\"leaveGarage\":{\"w\":86,\"h\":44,\"top\":4,\"bottom\":48,\"inViewport\":true,\"hit\":true,\"hitEl\":\"leaveGarage\"},\"zoomOut\":{\"w\":44,\"h\":44,\"top\":120,\"bottom\":164,\"inViewport\":true,\"hit\":true,\"hitEl\":\"zoomOut\"},\"resetView\":{\"w\":44,\"h\":44,\"top\":120,\"bottom\":164,\"inViewport\":true,\"hit\":true,\"hitEl\":\"resetView\"},\"zoomIn\":{\"w\":44,\"h\":44,\"top\":120,\"bottom\":164,\"inViewport\":true,\"hit\":true,\"hitEl\":\"zoomIn\"},\"prevCar\":{\"w\":44,\"h\":44,\"top\":195,\"bottom\":239,\"inViewport\":true,\"hit\":true,\"hitEl\":\"prevCar\"},\"nextCar\":{\"w\":44,\"h\":44,\"top\":195,\"bottom\":239,\"inViewport\":true,\"hit\":true,\"hitEl\":\"nextCar\"},\"useCar\":{\"w\":270,\"h\":44,\"top\":503,\"bottom\":547,\"inViewport\":true,\"hit\":true,\"hitEl\":\"useCar\"}},\"swatchState\":{\"pressed\":\"2?\",\"paint\":\"冰川白\",\"swatches\":8}}"
+    },
+    {
+      "item": "窄屏320x568/未登录 更多赛制 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "窄屏320x568/未登录 更多赛制：四组卡片名称/说明/按钮就近分组，入口均可达",
+      "ok": true,
+      "detail": "{\"modes\":{\"cards\":[{\"heading\":\"末位淘汰赛\",\"text\":\"夜港高架 · 约 2–3 分钟每圈淘汰最后一位车手，坚持到最后获胜。出局后可以重试。\",\"btn\":\"eliminationStart\",\"btnInCard\":true},{\"heading\":\"单程穿越\",\"text\":\"雾岭森林 · 4.63 km · 约 1 分钟从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。\",\"btn\":\"descentStart\",\"btnInCard\":true},{\"heading\":\"追击赛\",\"text\":\"夜港高架 · 约 20–35 秒对手领先 80 米出发，先到终点获胜；失败或平局后可以重试。\",\"btn\":\"pursuitStart\",\"btnInCard\":true},{\"heading\":\"检查点续时\",\"text\":\"夜港高架 · 约 25–35 秒初始 9 秒，每过一个检查点增加 7 秒，在时间耗尽前到达终点；失败后可以重试。\",\"btn\":\"checkpointStart\",\"btnInCard\":true}],\"overflowY\":true,\"sh\":766,\"ch\":526,\"close\":44},\"startReach\":{\"eliminationStart\":{\"w\":251,\"h\":44,\"top\":166,\"bottom\":210,\"inViewport\":true,\"hit\":true,\"hitEl\":\"eliminationStart\"},\"descentStart\":{\"w\":251,\"h\":44,\"top\":437,\"bottom\":481,\"inViewport\":true,\"hit\":true,\"hitEl\":\"descentStart\"},\"pursuitStart\":{\"w\":251,\"h\":44,\"top\":339,\"bottom\":383,\"inViewport\":true,\"hit\":true,\"hitEl\":\"pursuitStart\"},\"checkpointStart\":{\"w\":251,\"h\":44,\"top\":482,\"bottom\":526,\"inViewport\":true,\"hit\":true,\"hitEl\":\"checkpointStart\"}},\"closeHit\":{\"w\":44,\"h\":44,\"top\":33,\"bottom\":77,\"inViewport\":true,\"hit\":true,\"hitEl\":\"modesClose\"},\"shortLand\":false}"
+    },
+    {
+      "item": "窄屏320x568/未登录 生涯面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "窄屏320x568/未登录 生涯：四标签切换有效、章节长列表可滚动到末行按钮、关闭可达",
+      "ok": true,
+      "detail": "{\"careerTabs\":[{\"pressed\":true,\"listText\":\"53 场竞速完赛18 胜 · 34%竞速胜率186.40 k\",\"scrollable\":false,\"overflowX\":false},{\"pressed\":true,\"listText\":\"初登领奖台首次赢得竞速赛✓ 达成漂移大师累计完美漂移 50 \",\"scrollable\":true,\"overflowX\":false},{\"pressed\":true,\"listText\":\"77车号 77车身编号已解锁日冕金推进尾焰250 CR星芒金\",\"scrollable\":false,\"overflowX\":false},{\"pressed\":true,\"listText\":\"夜港高架冲上领奖台  未通关竞速前三 · 二星：连漂 ×2 \",\"scrollable\":true,\"overflowX\":false}],\"lastChapterHit\":{\"hit\":true,\"w\":78,\"h\":44,\"text\":\"未解锁\"},\"careerClose\":{\"w\":44,\"h\":44,\"top\":23,\"bottom\":67,\"inViewport\":true,\"hit\":true,\"hitEl\":\"careerClose\"}}"
+    },
+    {
+      "item": "窄屏320x568/未登录 驾驶说明 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "窄屏320x568/未登录 驾驶说明：正文可滚动、底部按钮可达",
+      "ok": true,
+      "detail": "{\"guideHits\":{\"understood\":{\"w\":123,\"h\":44,\"top\":485,\"bottom\":529,\"inViewport\":true,\"hit\":true,\"hitEl\":\"understood\"},\"guideMix\":{\"w\":124,\"h\":44,\"top\":485,\"bottom\":529,\"inViewport\":true,\"hit\":true,\"hitEl\":\"guideMix\"}},\"guideBody\":{\"over\":true,\"text\":356,\"oy\":\"auto\"}}"
+    },
+    {
+      "item": "窄屏320x568/未登录 声音设置 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "窄屏320x568/未登录 声音设置：滑块/恢复/静音/关闭可达均满足 44px",
+      "ok": true,
+      "detail": "{\"mixCount\":5,\"mixHits\":{\"mixClose\":{\"w\":44,\"h\":44,\"top\":120,\"bottom\":164,\"inViewport\":true,\"hit\":true,\"hitEl\":\"mixClose\"},\"mixReset\":{\"w\":124,\"h\":44,\"top\":404,\"bottom\":448,\"inViewport\":true,\"hit\":true,\"hitEl\":\"mixReset\"},\"mixMute\":{\"w\":124,\"h\":44,\"top\":404,\"bottom\":448,\"inViewport\":true,\"hit\":true,\"hitEl\":\"mixMute\"}}}"
+    },
+    {
+      "item": "窄屏320x568/未登录 地图册 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "窄屏320x568/未登录 地图册：关闭按钮风格一致、最近列表可滚动、输入可见焦点",
+      "ok": true,
+      "detail": "{\"routesInfo\":{\"closeIcon\":true,\"radius\":\"50%\",\"w\":44,\"h\":44,\"saved\":6,\"recent\":4,\"inputH\":44},\"inputFocus\":{\"focused\":true,\"outline\":\"solid 2px\",\"border\":\"rgb(102, 250, 255)\"},\"lastRecentHit\":{\"hit\":true,\"w\":134,\"h\":45},\"routesClose\":{\"w\":44,\"h\":44,\"top\":21,\"bottom\":65,\"inViewport\":true,\"hit\":true,\"hitEl\":\"routesClose\"}}"
+    },
+    {
+      "item": "窄屏320x568/未登录 锦标赛 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "窄屏320x568/未登录 锦标赛：积分表无横向溢出、返回/开赛按钮可达",
+      "ok": true,
+      "detail": "{\"seriesInfo\":{\"rows\":6,\"tableOverflowX\":false,\"dlgOverflowX\":false},\"seriesHits\":{\"cupQuit\":{\"w\":93,\"h\":44,\"top\":442,\"bottom\":486,\"inViewport\":true,\"hit\":true,\"hitEl\":\"cupQuit\"},\"cupRace\":{\"w\":170,\"h\":44,\"top\":442,\"bottom\":486,\"inViewport\":true,\"hit\":true,\"hitEl\":\"cupRace\"}}}"
+    },
+    {
+      "item": "窄屏320x568/未登录 每日挑战 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "窄屏320x568/未登录 每日挑战：当前赛题/空榜状态清晰、主操作层级明确、按钮可达",
+      "ok": true,
+      "detail": "{\"dailyInfo\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"startFont\":\"16px\",\"shareFont\":\"14px\",\"weekendFont\":\"14px\",\"manageFont\":\"14px\",\"consentHidden\":true,\"consentWrapH\":0,\"consentAppearance\":\"none\",\"consentW\":0,\"consentH\":0,\"emptyText\":true,\"listOverflow\":false},\"dailyHits\":{\"dailyClose\":{\"w\":44,\"h\":44,\"top\":62,\"bottom\":106,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"},\"dailyStart\":{\"w\":259,\"h\":44,\"top\":242,\"bottom\":286,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"dailyShare\":{\"w\":259,\"h\":44,\"top\":294,\"bottom\":338,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"}},\"consentToggle\":{\"manageHidden\":true,\"weekend\":{\"w\":259,\"h\":44,\"top\":346,\"bottom\":390,\"inViewport\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"}}}"
+    },
+    {
+      "item": "窄屏320x568/未登录 账号面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "窄屏320x568/未登录 账号未登录：登录/创建/恢复码三标签可切换，输入与关闭可达",
+      "ok": true,
+      "detail": "{\"tabs\":[{\"tab\":\"acTabLogin\",\"pane\":true,\"btn\":{\"w\":259,\"h\":44,\"top\":424,\"bottom\":468,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogin\"}},{\"tab\":\"acTabCreate\",\"pane\":true,\"btn\":{\"w\":259,\"h\":44,\"top\":358,\"bottom\":402,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acCreate\"}},{\"tab\":\"acTabRecover\",\"pane\":true,\"btn\":{\"w\":259,\"h\":44,\"top\":411,\"bottom\":455,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRecover\"}}],\"hitLogin\":{\"w\":259,\"h\":44,\"top\":314,\"bottom\":358,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acIdentity\"},\"hitClose\":{\"w\":44,\"h\":44,\"top\":104,\"bottom\":148,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"}}"
+    },
+    {
+      "item": "窄屏320x568/未登录 确认弹窗 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "窄屏320x568/未登录 确认弹窗：确认/取消均可达",
+      "ok": true,
+      "detail": "{\"ok\":{\"w\":240,\"h\":44,\"top\":280,\"bottom\":324,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acConfirmOk\"},\"cancel\":{\"w\":240,\"h\":44,\"top\":332,\"bottom\":376,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acConfirmCancel\"}}"
+    },
+    {
+      "item": "窄屏320x568/未登录 暂停面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "窄屏320x568/未登录 暂停面板：继续/重赛/返回首页可达",
+      "ok": true,
+      "detail": "{\"resume\":{\"w\":256,\"h\":44,\"top\":269,\"bottom\":313,\"inViewport\":true,\"hit\":true,\"hitEl\":\"resume\"},\"again\":{\"w\":256,\"h\":44,\"top\":373,\"bottom\":417,\"inViewport\":true,\"hit\":true,\"hitEl\":\"again\"},\"exit\":{\"w\":256,\"h\":44,\"top\":425,\"bottom\":469,\"inViewport\":true,\"hit\":true,\"hitEl\":\"exit\"}}"
+    },
+    {
+      "item": "窄屏320x568/未登录 全程无写类 RPC 与脚本错误",
+      "ok": true,
+      "detail": "{\"forbidden\":[],\"rpcs\":[\"current_challenge\",\"my_rank\"],\"errors\":[]}"
+    },
+    {
+      "item": "窄屏320x568/登录 首页：全部入口可命中、44px 目标、无裁切/重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"homeState\":{\"label\":\"已登录\",\"dailyHidden\":false,\"accountHidden\":false,\"steps\":6,\"course\":\"夜港高架\",\"docOverflowX\":false},\"bad\":[]}"
+    },
+    {
+      "item": "窄屏320x568/登录 车库 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "窄屏320x568/登录 车库：返回/缩放/切车/涂装/选择车辆均可达，长内容可滚动",
+      "ok": true,
+      "detail": "{\"garageHits\":{\"leaveGarage\":{\"w\":86,\"h\":44,\"top\":4,\"bottom\":48,\"inViewport\":true,\"hit\":true,\"hitEl\":\"leaveGarage\"},\"zoomOut\":{\"w\":44,\"h\":44,\"top\":120,\"bottom\":164,\"inViewport\":true,\"hit\":true,\"hitEl\":\"zoomOut\"},\"resetView\":{\"w\":44,\"h\":44,\"top\":120,\"bottom\":164,\"inViewport\":true,\"hit\":true,\"hitEl\":\"resetView\"},\"zoomIn\":{\"w\":44,\"h\":44,\"top\":120,\"bottom\":164,\"inViewport\":true,\"hit\":true,\"hitEl\":\"zoomIn\"},\"prevCar\":{\"w\":44,\"h\":44,\"top\":195,\"bottom\":239,\"inViewport\":true,\"hit\":true,\"hitEl\":\"prevCar\"},\"nextCar\":{\"w\":44,\"h\":44,\"top\":195,\"bottom\":239,\"inViewport\":true,\"hit\":true,\"hitEl\":\"nextCar\"},\"useCar\":{\"w\":270,\"h\":44,\"top\":503,\"bottom\":547,\"inViewport\":true,\"hit\":true,\"hitEl\":\"useCar\"}},\"swatchState\":{\"pressed\":\"2?\",\"paint\":\"冰川白\",\"swatches\":8}}"
+    },
+    {
+      "item": "窄屏320x568/登录 更多赛制 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "窄屏320x568/登录 更多赛制：四组卡片名称/说明/按钮就近分组，入口均可达",
+      "ok": true,
+      "detail": "{\"modes\":{\"cards\":[{\"heading\":\"末位淘汰赛\",\"text\":\"夜港高架 · 约 2–3 分钟每圈淘汰最后一位车手，坚持到最后获胜。出局后可以重试。\",\"btn\":\"eliminationStart\",\"btnInCard\":true},{\"heading\":\"单程穿越\",\"text\":\"雾岭森林 · 4.63 km · 约 1 分钟从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。\",\"btn\":\"descentStart\",\"btnInCard\":true},{\"heading\":\"追击赛\",\"text\":\"夜港高架 · 约 20–35 秒对手领先 80 米出发，先到终点获胜；失败或平局后可以重试。\",\"btn\":\"pursuitStart\",\"btnInCard\":true},{\"heading\":\"检查点续时\",\"text\":\"夜港高架 · 约 25–35 秒初始 9 秒，每过一个检查点增加 7 秒，在时间耗尽前到达终点；失败后可以重试。\",\"btn\":\"checkpointStart\",\"btnInCard\":true}],\"overflowY\":true,\"sh\":766,\"ch\":526,\"close\":44},\"startReach\":{\"eliminationStart\":{\"w\":251,\"h\":44,\"top\":166,\"bottom\":210,\"inViewport\":true,\"hit\":true,\"hitEl\":\"eliminationStart\"},\"descentStart\":{\"w\":251,\"h\":44,\"top\":437,\"bottom\":481,\"inViewport\":true,\"hit\":true,\"hitEl\":\"descentStart\"},\"pursuitStart\":{\"w\":251,\"h\":44,\"top\":339,\"bottom\":383,\"inViewport\":true,\"hit\":true,\"hitEl\":\"pursuitStart\"},\"checkpointStart\":{\"w\":251,\"h\":44,\"top\":482,\"bottom\":526,\"inViewport\":true,\"hit\":true,\"hitEl\":\"checkpointStart\"}},\"closeHit\":{\"w\":44,\"h\":44,\"top\":33,\"bottom\":77,\"inViewport\":true,\"hit\":true,\"hitEl\":\"modesClose\"},\"shortLand\":false}"
+    },
+    {
+      "item": "窄屏320x568/登录 生涯面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "窄屏320x568/登录 生涯：四标签切换有效、章节长列表可滚动到末行按钮、关闭可达",
+      "ok": true,
+      "detail": "{\"careerTabs\":[{\"pressed\":true,\"listText\":\"53 场竞速完赛18 胜 · 34%竞速胜率186.40 k\",\"scrollable\":false,\"overflowX\":false},{\"pressed\":true,\"listText\":\"初登领奖台首次赢得竞速赛✓ 达成漂移大师累计完美漂移 50 \",\"scrollable\":true,\"overflowX\":false},{\"pressed\":true,\"listText\":\"77车号 77车身编号已解锁日冕金推进尾焰250 CR星芒金\",\"scrollable\":false,\"overflowX\":false},{\"pressed\":true,\"listText\":\"夜港高架冲上领奖台  未通关竞速前三 · 二星：连漂 ×2 \",\"scrollable\":true,\"overflowX\":false}],\"lastChapterHit\":{\"hit\":true,\"w\":78,\"h\":44,\"text\":\"未解锁\"},\"careerClose\":{\"w\":44,\"h\":44,\"top\":23,\"bottom\":67,\"inViewport\":true,\"hit\":true,\"hitEl\":\"careerClose\"}}"
+    },
+    {
+      "item": "窄屏320x568/登录 驾驶说明 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "窄屏320x568/登录 驾驶说明：正文可滚动、底部按钮可达",
+      "ok": true,
+      "detail": "{\"guideHits\":{\"understood\":{\"w\":123,\"h\":44,\"top\":485,\"bottom\":529,\"inViewport\":true,\"hit\":true,\"hitEl\":\"understood\"},\"guideMix\":{\"w\":124,\"h\":44,\"top\":485,\"bottom\":529,\"inViewport\":true,\"hit\":true,\"hitEl\":\"guideMix\"}},\"guideBody\":{\"over\":true,\"text\":356,\"oy\":\"auto\"}}"
+    },
+    {
+      "item": "窄屏320x568/登录 声音设置 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "窄屏320x568/登录 声音设置：滑块/恢复/静音/关闭可达均满足 44px",
+      "ok": true,
+      "detail": "{\"mixCount\":5,\"mixHits\":{\"mixClose\":{\"w\":44,\"h\":44,\"top\":120,\"bottom\":164,\"inViewport\":true,\"hit\":true,\"hitEl\":\"mixClose\"},\"mixReset\":{\"w\":124,\"h\":44,\"top\":404,\"bottom\":448,\"inViewport\":true,\"hit\":true,\"hitEl\":\"mixReset\"},\"mixMute\":{\"w\":124,\"h\":44,\"top\":404,\"bottom\":448,\"inViewport\":true,\"hit\":true,\"hitEl\":\"mixMute\"}}}"
+    },
+    {
+      "item": "窄屏320x568/登录 地图册 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "窄屏320x568/登录 地图册：关闭按钮风格一致、最近列表可滚动、输入可见焦点",
+      "ok": true,
+      "detail": "{\"routesInfo\":{\"closeIcon\":true,\"radius\":\"50%\",\"w\":44,\"h\":44,\"saved\":6,\"recent\":4,\"inputH\":44},\"inputFocus\":{\"focused\":true,\"outline\":\"solid 2px\",\"border\":\"rgb(102, 250, 255)\"},\"lastRecentHit\":{\"hit\":true,\"w\":134,\"h\":45},\"routesClose\":{\"w\":44,\"h\":44,\"top\":21,\"bottom\":65,\"inViewport\":true,\"hit\":true,\"hitEl\":\"routesClose\"}}"
+    },
+    {
+      "item": "窄屏320x568/登录 锦标赛 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "窄屏320x568/登录 锦标赛：积分表无横向溢出、返回/开赛按钮可达",
+      "ok": true,
+      "detail": "{\"seriesInfo\":{\"rows\":6,\"tableOverflowX\":false,\"dlgOverflowX\":false},\"seriesHits\":{\"cupQuit\":{\"w\":93,\"h\":44,\"top\":442,\"bottom\":486,\"inViewport\":true,\"hit\":true,\"hitEl\":\"cupQuit\"},\"cupRace\":{\"w\":170,\"h\":44,\"top\":442,\"bottom\":486,\"inViewport\":true,\"hit\":true,\"hitEl\":\"cupRace\"}}}"
+    },
+    {
+      "item": "窄屏320x568/登录 每日挑战 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "窄屏320x568/登录 每日挑战：当前赛题/空榜状态清晰、主操作层级明确、按钮可达",
+      "ok": true,
+      "detail": "{\"dailyInfo\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"startFont\":\"16px\",\"shareFont\":\"14px\",\"weekendFont\":\"14px\",\"manageFont\":\"14px\",\"consentHidden\":false,\"consentWrapH\":44,\"consentAppearance\":\"none\",\"consentW\":24,\"consentH\":24,\"emptyText\":true,\"listOverflow\":false},\"dailyHits\":{\"dailyClose\":{\"w\":44,\"h\":44,\"top\":37,\"bottom\":81,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"},\"dailyStart\":{\"w\":259,\"h\":44,\"top\":268,\"bottom\":312,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"dailyShare\":{\"w\":259,\"h\":44,\"top\":320,\"bottom\":364,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"}},\"consentToggle\":{\"after\":true,\"after2\":false,\"manage\":{\"w\":259,\"h\":44,\"top\":424,\"bottom\":468,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyGhostManage\"},\"weekend\":{\"w\":259,\"h\":44,\"top\":372,\"bottom\":416,\"inViewport\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"}}}"
+    },
+    {
+      "item": "窄屏320x568/登录 每日挑战：公开影子勾选框样式一致、标签可点、管理/周末杯可达",
+      "ok": true,
+      "detail": "{\"dailyInfo\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"startFont\":\"16px\",\"shareFont\":\"14px\",\"weekendFont\":\"14px\",\"manageFont\":\"14px\",\"consentHidden\":false,\"consentWrapH\":44,\"consentAppearance\":\"none\",\"consentW\":24,\"consentH\":24,\"emptyText\":true,\"listOverflow\":false},\"consentToggle\":{\"after\":true,\"after2\":false,\"manage\":{\"w\":259,\"h\":44,\"top\":424,\"bottom\":468,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyGhostManage\"},\"weekend\":{\"w\":259,\"h\":44,\"top\":372,\"bottom\":416,\"inViewport\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"}}}"
+    },
+    {
+      "item": "窄屏320x568/登录 账号面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "窄屏320x568/登录 账号登录态：长用户名/同步摘要清晰换行、单列/横屏双列自适应、底部操作与关闭可达",
+      "ok": true,
+      "detail": "{\"acc\":{\"meta\":\"已登录 · 编号 10007 · LongDriverName16\",\"myNo\":\"10007\",\"myName\":\"LongDriverName16\",\"cards\":[{\"left\":31,\"right\":289,\"top\":343,\"bottom\":460,\"w\":259,\"h\":117},{\"left\":31,\"right\":289,\"top\":468,\"bottom\":546,\"w\":259,\"h\":78}],\"pairW\":259,\"pairH\":203,\"localClip\":false,\"cloudClip\":false,\"localLineH\":\"19.5px\",\"localFont\":\"13px\",\"actionsScroll\":true,\"actionsSh\":829,\"actionsCh\":450,\"dialogW\":301,\"dialogH\":528,\"inputW\":154,\"overflowX\":false},\"shortLand\":false,\"twoCol\":false,\"layoutOk\":true,\"bottomHits\":{\"acUpload\":{\"w\":259,\"h\":44,\"top\":231,\"bottom\":275,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acUpload\"},\"acRestore\":{\"w\":259,\"h\":44,\"top\":283,\"bottom\":327,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRestore\"},\"acRefreshSync\":{\"w\":259,\"h\":44,\"top\":334,\"bottom\":378,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRefreshSync\"},\"acExport\":{\"w\":259,\"h\":44,\"top\":386,\"bottom\":430,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acExport\"},\"acLogout\":{\"w\":259,\"h\":44,\"top\":438,\"bottom\":482,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogout\"}},\"closeHit\":{\"w\":44,\"h\":44,\"top\":39,\"bottom\":83,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"},\"closeAfterScroll\":{\"w\":44,\"h\":44,\"top\":39,\"bottom\":83,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"}}"
+    },
+    {
+      "item": "窄屏320x568/登录 确认弹窗 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "窄屏320x568/登录 确认弹窗：确认/取消均可达",
+      "ok": true,
+      "detail": "{\"ok\":{\"w\":240,\"h\":44,\"top\":280,\"bottom\":324,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acConfirmOk\"},\"cancel\":{\"w\":240,\"h\":44,\"top\":332,\"bottom\":376,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acConfirmCancel\"}}"
+    },
+    {
+      "item": "窄屏320x568/登录 暂停面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "窄屏320x568/登录 暂停面板：继续/重赛/返回首页可达",
+      "ok": true,
+      "detail": "{\"resume\":{\"w\":256,\"h\":44,\"top\":269,\"bottom\":313,\"inViewport\":true,\"hit\":true,\"hitEl\":\"resume\"},\"again\":{\"w\":256,\"h\":44,\"top\":373,\"bottom\":417,\"inViewport\":true,\"hit\":true,\"hitEl\":\"again\"},\"exit\":{\"w\":256,\"h\":44,\"top\":425,\"bottom\":469,\"inViewport\":true,\"hit\":true,\"hitEl\":\"exit\"}}"
+    },
+    {
+      "item": "窄屏320x568/登录 全程无写类 RPC 与脚本错误",
+      "ok": true,
+      "detail": "{\"forbidden\":[],\"rpcs\":[\"resolve_session\",\"current_challenge\",\"my_rank\",\"save_download\"],\"errors\":[]}"
+    },
+    {
+      "item": "横屏667x375/未登录 首页：全部入口可命中、44px 目标、无裁切/重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"homeState\":{\"label\":\"账号\",\"dailyHidden\":false,\"accountHidden\":false,\"steps\":6,\"course\":\"夜港高架\",\"docOverflowX\":false},\"bad\":[]}"
+    },
+    {
+      "item": "横屏667x375/未登录 车库 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏667x375/未登录 车库：返回/缩放/切车/涂装/选择车辆均可达，长内容可滚动",
+      "ok": true,
+      "detail": "{\"garageHits\":{\"leaveGarage\":{\"w\":86,\"h\":44,\"top\":4,\"bottom\":48,\"inViewport\":true,\"hit\":true,\"hitEl\":\"leaveGarage\"},\"zoomOut\":{\"w\":44,\"h\":44,\"top\":326,\"bottom\":370,\"inViewport\":true,\"hit\":true,\"hitEl\":\"zoomOut\"},\"resetView\":{\"w\":44,\"h\":44,\"top\":326,\"bottom\":370,\"inViewport\":true,\"hit\":true,\"hitEl\":\"resetView\"},\"zoomIn\":{\"w\":44,\"h\":44,\"top\":326,\"bottom\":370,\"inViewport\":true,\"hit\":true,\"hitEl\":\"zoomIn\"},\"prevCar\":{\"w\":44,\"h\":44,\"top\":19,\"bottom\":63,\"inViewport\":true,\"hit\":true,\"hitEl\":\"prevCar\"},\"nextCar\":{\"w\":44,\"h\":44,\"top\":19,\"bottom\":63,\"inViewport\":true,\"hit\":true,\"hitEl\":\"nextCar\"},\"useCar\":{\"w\":249,\"h\":44,\"top\":327,\"bottom\":371,\"inViewport\":true,\"hit\":true,\"hitEl\":\"useCar\"}},\"swatchState\":{\"pressed\":\"2?\",\"paint\":\"冰川白\",\"swatches\":8}}"
+    },
+    {
+      "item": "横屏667x375/未登录 更多赛制 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏667x375/未登录 更多赛制：四组卡片名称/说明/按钮就近分组，入口均可达",
+      "ok": true,
+      "detail": "{\"modes\":{\"cards\":[{\"heading\":\"末位淘汰赛\",\"text\":\"夜港高架 · 约 2–3 分钟每圈淘汰最后一位车手，坚持到最后获胜。出局后可以重试。\",\"btn\":\"eliminationStart\",\"btnInCard\":true},{\"heading\":\"单程穿越\",\"text\":\"雾岭森林 · 4.63 km · 约 1 分钟从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。\",\"btn\":\"descentStart\",\"btnInCard\":true},{\"heading\":\"追击赛\",\"text\":\"夜港高架 · 约 20–35 秒对手领先 80 米出发，先到终点获胜；失败或平局后可以重试。\",\"btn\":\"pursuitStart\",\"btnInCard\":true},{\"heading\":\"检查点续时\",\"text\":\"夜港高架 · 约 25–35 秒初始 9 秒，每过一个检查点增加 7 秒，在时间耗尽前到达终点；失败后可以重试。\",\"btn\":\"checkpointStart\",\"btnInCard\":true}],\"overflowY\":false,\"sh\":344,\"ch\":344,\"close\":44},\"startReach\":{\"eliminationStart\":{\"w\":278,\"h\":44,\"top\":167,\"bottom\":211,\"inViewport\":true,\"hit\":true,\"hitEl\":\"eliminationStart\"},\"descentStart\":{\"w\":278,\"h\":44,\"top\":183,\"bottom\":227,\"inViewport\":true,\"hit\":true,\"hitEl\":\"descentStart\"},\"pursuitStart\":{\"w\":278,\"h\":44,\"top\":305,\"bottom\":349,\"inViewport\":true,\"hit\":true,\"hitEl\":\"pursuitStart\"},\"checkpointStart\":{\"w\":278,\"h\":44,\"top\":305,\"bottom\":349,\"inViewport\":true,\"hit\":true,\"hitEl\":\"checkpointStart\"}},\"closeHit\":{\"w\":44,\"h\":44,\"top\":20,\"bottom\":64,\"inViewport\":true,\"hit\":true,\"hitEl\":\"modesClose\"},\"shortLand\":true}"
+    },
+    {
+      "item": "横屏667x375/未登录 生涯面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏667x375/未登录 生涯：四标签切换有效、章节长列表可滚动到末行按钮、关闭可达",
+      "ok": true,
+      "detail": "{\"careerTabs\":[{\"pressed\":true,\"listText\":\"53 场竞速完赛18 胜 · 34%竞速胜率186.40 k\",\"scrollable\":false,\"overflowX\":false},{\"pressed\":true,\"listText\":\"初登领奖台首次赢得竞速赛✓ 达成漂移大师累计完美漂移 50 \",\"scrollable\":true,\"overflowX\":false},{\"pressed\":true,\"listText\":\"77车号 77车身编号已解锁日冕金推进尾焰250 CR星芒金\",\"scrollable\":false,\"overflowX\":false},{\"pressed\":true,\"listText\":\"夜港高架冲上领奖台  未通关竞速前三 · 二星：连漂 ×2 \",\"scrollable\":true,\"overflowX\":false}],\"lastChapterHit\":{\"hit\":true,\"w\":78,\"h\":44,\"text\":\"未解锁\"},\"careerClose\":{\"w\":44,\"h\":44,\"top\":24,\"bottom\":68,\"inViewport\":true,\"hit\":true,\"hitEl\":\"careerClose\"}}"
+    },
+    {
+      "item": "横屏667x375/未登录 驾驶说明 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏667x375/未登录 驾驶说明：正文可滚动、底部按钮可达",
+      "ok": true,
+      "detail": "{\"guideHits\":{\"understood\":{\"w\":289,\"h\":44,\"top\":282,\"bottom\":326,\"inViewport\":true,\"hit\":true,\"hitEl\":\"understood\"},\"guideMix\":{\"w\":290,\"h\":44,\"top\":282,\"bottom\":326,\"inViewport\":true,\"hit\":true,\"hitEl\":\"guideMix\"}},\"guideBody\":{\"over\":false,\"text\":356,\"oy\":\"auto\"}}"
+    },
+    {
+      "item": "横屏667x375/未登录 声音设置 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏667x375/未登录 声音设置：滑块/恢复/静音/关闭可达均满足 44px",
+      "ok": true,
+      "detail": "{\"mixCount\":5,\"mixHits\":{\"mixClose\":{\"w\":44,\"h\":44,\"top\":72,\"bottom\":116,\"inViewport\":true,\"hit\":true,\"hitEl\":\"mixClose\"},\"mixReset\":{\"w\":293,\"h\":44,\"top\":260,\"bottom\":304,\"inViewport\":true,\"hit\":true,\"hitEl\":\"mixReset\"},\"mixMute\":{\"w\":293,\"h\":44,\"top\":260,\"bottom\":304,\"inViewport\":true,\"hit\":true,\"hitEl\":\"mixMute\"}}}"
+    },
+    {
+      "item": "横屏667x375/未登录 地图册 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏667x375/未登录 地图册：关闭按钮风格一致、最近列表可滚动、输入可见焦点",
+      "ok": true,
+      "detail": "{\"routesInfo\":{\"closeIcon\":true,\"radius\":\"50%\",\"w\":44,\"h\":44,\"saved\":6,\"recent\":4,\"inputH\":46},\"inputFocus\":{\"focused\":true,\"outline\":\"solid 2px\",\"border\":\"rgb(102, 250, 255)\"},\"lastRecentHit\":{\"hit\":true,\"w\":148,\"h\":45},\"routesClose\":{\"w\":44,\"h\":44,\"top\":24,\"bottom\":68,\"inViewport\":true,\"hit\":true,\"hitEl\":\"routesClose\"}}"
+    },
+    {
+      "item": "横屏667x375/未登录 锦标赛 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏667x375/未登录 锦标赛：积分表无横向溢出、返回/开赛按钮可达",
+      "ok": true,
+      "detail": "{\"seriesInfo\":{\"rows\":6,\"tableOverflowX\":false,\"dlgOverflowX\":false},\"seriesHits\":{\"cupQuit\":{\"w\":100,\"h\":44,\"top\":252,\"bottom\":296,\"inViewport\":true,\"hit\":true,\"hitEl\":\"cupQuit\"},\"cupRace\":{\"w\":184,\"h\":44,\"top\":252,\"bottom\":296,\"inViewport\":true,\"hit\":true,\"hitEl\":\"cupRace\"}}}"
+    },
+    {
+      "item": "横屏667x375/未登录 每日挑战 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏667x375/未登录 每日挑战：当前赛题/空榜状态清晰、主操作层级明确、按钮可达",
+      "ok": true,
+      "detail": "{\"dailyInfo\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"startFont\":\"16px\",\"shareFont\":\"14px\",\"weekendFont\":\"14px\",\"manageFont\":\"14px\",\"consentHidden\":true,\"consentWrapH\":0,\"consentAppearance\":\"none\",\"consentW\":0,\"consentH\":0,\"emptyText\":true,\"listOverflow\":false},\"dailyHits\":{\"dailyClose\":{\"w\":44,\"h\":44,\"top\":24,\"bottom\":68,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"},\"dailyStart\":{\"w\":240,\"h\":44,\"top\":173,\"bottom\":217,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"dailyShare\":{\"w\":240,\"h\":44,\"top\":225,\"bottom\":269,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"}},\"consentToggle\":{\"manageHidden\":true,\"weekend\":{\"w\":240,\"h\":44,\"top\":277,\"bottom\":321,\"inViewport\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"}}}"
+    },
+    {
+      "item": "横屏667x375/未登录 账号面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏667x375/未登录 账号未登录：登录/创建/恢复码三标签可切换，输入与关闭可达",
+      "ok": true,
+      "detail": "{\"tabs\":[{\"tab\":\"acTabLogin\",\"pane\":true,\"btn\":{\"w\":418,\"h\":44,\"top\":301,\"bottom\":345,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogin\"}},{\"tab\":\"acTabCreate\",\"pane\":true,\"btn\":{\"w\":418,\"h\":44,\"top\":261,\"bottom\":305,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acCreate\"}},{\"tab\":\"acTabRecover\",\"pane\":true,\"btn\":{\"w\":418,\"h\":44,\"top\":303,\"bottom\":347,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRecover\"}}],\"hitLogin\":{\"w\":418,\"h\":44,\"top\":219,\"bottom\":263,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acIdentity\"},\"hitClose\":{\"w\":44,\"h\":44,\"top\":32,\"bottom\":76,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"}}"
+    },
+    {
+      "item": "横屏667x375/未登录 确认弹窗 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏667x375/未登录 确认弹窗：确认/取消均可达",
+      "ok": true,
+      "detail": "{\"ok\":{\"w\":357,\"h\":44,\"top\":179,\"bottom\":223,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acConfirmOk\"},\"cancel\":{\"w\":357,\"h\":44,\"top\":231,\"bottom\":275,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acConfirmCancel\"}}"
+    },
+    {
+      "item": "横屏667x375/未登录 暂停面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏667x375/未登录 暂停面板：继续/重赛/返回首页可达",
+      "ok": true,
+      "detail": "{\"resume\":{\"w\":222,\"h\":44,\"top\":88,\"bottom\":132,\"inViewport\":true,\"hit\":true,\"hitEl\":\"resume\"},\"again\":{\"w\":222,\"h\":44,\"top\":192,\"bottom\":236,\"inViewport\":true,\"hit\":true,\"hitEl\":\"again\"},\"exit\":{\"w\":222,\"h\":44,\"top\":244,\"bottom\":288,\"inViewport\":true,\"hit\":true,\"hitEl\":\"exit\"}}"
+    },
+    {
+      "item": "横屏667x375/未登录 全程无写类 RPC 与脚本错误",
+      "ok": true,
+      "detail": "{\"forbidden\":[],\"rpcs\":[\"current_challenge\",\"my_rank\"],\"errors\":[]}"
+    },
+    {
+      "item": "横屏667x375/登录 首页：全部入口可命中、44px 目标、无裁切/重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"homeState\":{\"label\":\"已登录\",\"dailyHidden\":false,\"accountHidden\":false,\"steps\":6,\"course\":\"夜港高架\",\"docOverflowX\":false},\"bad\":[]}"
+    },
+    {
+      "item": "横屏667x375/登录 车库 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏667x375/登录 车库：返回/缩放/切车/涂装/选择车辆均可达，长内容可滚动",
+      "ok": true,
+      "detail": "{\"garageHits\":{\"leaveGarage\":{\"w\":86,\"h\":44,\"top\":4,\"bottom\":48,\"inViewport\":true,\"hit\":true,\"hitEl\":\"leaveGarage\"},\"zoomOut\":{\"w\":44,\"h\":44,\"top\":326,\"bottom\":370,\"inViewport\":true,\"hit\":true,\"hitEl\":\"zoomOut\"},\"resetView\":{\"w\":44,\"h\":44,\"top\":326,\"bottom\":370,\"inViewport\":true,\"hit\":true,\"hitEl\":\"resetView\"},\"zoomIn\":{\"w\":44,\"h\":44,\"top\":326,\"bottom\":370,\"inViewport\":true,\"hit\":true,\"hitEl\":\"zoomIn\"},\"prevCar\":{\"w\":44,\"h\":44,\"top\":19,\"bottom\":63,\"inViewport\":true,\"hit\":true,\"hitEl\":\"prevCar\"},\"nextCar\":{\"w\":44,\"h\":44,\"top\":19,\"bottom\":63,\"inViewport\":true,\"hit\":true,\"hitEl\":\"nextCar\"},\"useCar\":{\"w\":249,\"h\":44,\"top\":327,\"bottom\":371,\"inViewport\":true,\"hit\":true,\"hitEl\":\"useCar\"}},\"swatchState\":{\"pressed\":\"2?\",\"paint\":\"冰川白\",\"swatches\":8}}"
+    },
+    {
+      "item": "横屏667x375/登录 更多赛制 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏667x375/登录 更多赛制：四组卡片名称/说明/按钮就近分组，入口均可达",
+      "ok": true,
+      "detail": "{\"modes\":{\"cards\":[{\"heading\":\"末位淘汰赛\",\"text\":\"夜港高架 · 约 2–3 分钟每圈淘汰最后一位车手，坚持到最后获胜。出局后可以重试。\",\"btn\":\"eliminationStart\",\"btnInCard\":true},{\"heading\":\"单程穿越\",\"text\":\"雾岭森林 · 4.63 km · 约 1 分钟从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。\",\"btn\":\"descentStart\",\"btnInCard\":true},{\"heading\":\"追击赛\",\"text\":\"夜港高架 · 约 20–35 秒对手领先 80 米出发，先到终点获胜；失败或平局后可以重试。\",\"btn\":\"pursuitStart\",\"btnInCard\":true},{\"heading\":\"检查点续时\",\"text\":\"夜港高架 · 约 25–35 秒初始 9 秒，每过一个检查点增加 7 秒，在时间耗尽前到达终点；失败后可以重试。\",\"btn\":\"checkpointStart\",\"btnInCard\":true}],\"overflowY\":false,\"sh\":344,\"ch\":344,\"close\":44},\"startReach\":{\"eliminationStart\":{\"w\":278,\"h\":44,\"top\":167,\"bottom\":211,\"inViewport\":true,\"hit\":true,\"hitEl\":\"eliminationStart\"},\"descentStart\":{\"w\":278,\"h\":44,\"top\":183,\"bottom\":227,\"inViewport\":true,\"hit\":true,\"hitEl\":\"descentStart\"},\"pursuitStart\":{\"w\":278,\"h\":44,\"top\":305,\"bottom\":349,\"inViewport\":true,\"hit\":true,\"hitEl\":\"pursuitStart\"},\"checkpointStart\":{\"w\":278,\"h\":44,\"top\":305,\"bottom\":349,\"inViewport\":true,\"hit\":true,\"hitEl\":\"checkpointStart\"}},\"closeHit\":{\"w\":44,\"h\":44,\"top\":20,\"bottom\":64,\"inViewport\":true,\"hit\":true,\"hitEl\":\"modesClose\"},\"shortLand\":true}"
+    },
+    {
+      "item": "横屏667x375/登录 生涯面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏667x375/登录 生涯：四标签切换有效、章节长列表可滚动到末行按钮、关闭可达",
+      "ok": true,
+      "detail": "{\"careerTabs\":[{\"pressed\":true,\"listText\":\"53 场竞速完赛18 胜 · 34%竞速胜率186.40 k\",\"scrollable\":false,\"overflowX\":false},{\"pressed\":true,\"listText\":\"初登领奖台首次赢得竞速赛✓ 达成漂移大师累计完美漂移 50 \",\"scrollable\":true,\"overflowX\":false},{\"pressed\":true,\"listText\":\"77车号 77车身编号已解锁日冕金推进尾焰250 CR星芒金\",\"scrollable\":false,\"overflowX\":false},{\"pressed\":true,\"listText\":\"夜港高架冲上领奖台  未通关竞速前三 · 二星：连漂 ×2 \",\"scrollable\":true,\"overflowX\":false}],\"lastChapterHit\":{\"hit\":true,\"w\":78,\"h\":44,\"text\":\"未解锁\"},\"careerClose\":{\"w\":44,\"h\":44,\"top\":24,\"bottom\":68,\"inViewport\":true,\"hit\":true,\"hitEl\":\"careerClose\"}}"
+    },
+    {
+      "item": "横屏667x375/登录 驾驶说明 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏667x375/登录 驾驶说明：正文可滚动、底部按钮可达",
+      "ok": true,
+      "detail": "{\"guideHits\":{\"understood\":{\"w\":289,\"h\":44,\"top\":282,\"bottom\":326,\"inViewport\":true,\"hit\":true,\"hitEl\":\"understood\"},\"guideMix\":{\"w\":290,\"h\":44,\"top\":282,\"bottom\":326,\"inViewport\":true,\"hit\":true,\"hitEl\":\"guideMix\"}},\"guideBody\":{\"over\":false,\"text\":356,\"oy\":\"auto\"}}"
+    },
+    {
+      "item": "横屏667x375/登录 声音设置 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏667x375/登录 声音设置：滑块/恢复/静音/关闭可达均满足 44px",
+      "ok": true,
+      "detail": "{\"mixCount\":5,\"mixHits\":{\"mixClose\":{\"w\":44,\"h\":44,\"top\":72,\"bottom\":116,\"inViewport\":true,\"hit\":true,\"hitEl\":\"mixClose\"},\"mixReset\":{\"w\":293,\"h\":44,\"top\":260,\"bottom\":304,\"inViewport\":true,\"hit\":true,\"hitEl\":\"mixReset\"},\"mixMute\":{\"w\":293,\"h\":44,\"top\":260,\"bottom\":304,\"inViewport\":true,\"hit\":true,\"hitEl\":\"mixMute\"}}}"
+    },
+    {
+      "item": "横屏667x375/登录 地图册 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏667x375/登录 地图册：关闭按钮风格一致、最近列表可滚动、输入可见焦点",
+      "ok": true,
+      "detail": "{\"routesInfo\":{\"closeIcon\":true,\"radius\":\"50%\",\"w\":44,\"h\":44,\"saved\":6,\"recent\":4,\"inputH\":46},\"inputFocus\":{\"focused\":true,\"outline\":\"solid 2px\",\"border\":\"rgb(102, 250, 255)\"},\"lastRecentHit\":{\"hit\":true,\"w\":148,\"h\":45},\"routesClose\":{\"w\":44,\"h\":44,\"top\":24,\"bottom\":68,\"inViewport\":true,\"hit\":true,\"hitEl\":\"routesClose\"}}"
+    },
+    {
+      "item": "横屏667x375/登录 锦标赛 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏667x375/登录 锦标赛：积分表无横向溢出、返回/开赛按钮可达",
+      "ok": true,
+      "detail": "{\"seriesInfo\":{\"rows\":6,\"tableOverflowX\":false,\"dlgOverflowX\":false},\"seriesHits\":{\"cupQuit\":{\"w\":100,\"h\":44,\"top\":252,\"bottom\":296,\"inViewport\":true,\"hit\":true,\"hitEl\":\"cupQuit\"},\"cupRace\":{\"w\":184,\"h\":44,\"top\":252,\"bottom\":296,\"inViewport\":true,\"hit\":true,\"hitEl\":\"cupRace\"}}}"
+    },
+    {
+      "item": "横屏667x375/登录 每日挑战 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏667x375/登录 每日挑战：当前赛题/空榜状态清晰、主操作层级明确、按钮可达",
+      "ok": true,
+      "detail": "{\"dailyInfo\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"startFont\":\"16px\",\"shareFont\":\"14px\",\"weekendFont\":\"14px\",\"manageFont\":\"14px\",\"consentHidden\":false,\"consentWrapH\":44,\"consentAppearance\":\"none\",\"consentW\":24,\"consentH\":24,\"emptyText\":true,\"listOverflow\":false},\"dailyHits\":{\"dailyClose\":{\"w\":44,\"h\":44,\"top\":24,\"bottom\":68,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"},\"dailyStart\":{\"w\":240,\"h\":44,\"top\":225,\"bottom\":269,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"dailyShare\":{\"w\":240,\"h\":44,\"top\":277,\"bottom\":321,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"}},\"consentToggle\":{\"after\":true,\"after2\":false,\"manage\":{\"w\":240,\"h\":44,\"top\":305,\"bottom\":349,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyGhostManage\"},\"weekend\":{\"w\":240,\"h\":44,\"top\":253,\"bottom\":297,\"inViewport\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"}}}"
+    },
+    {
+      "item": "横屏667x375/登录 每日挑战：公开影子勾选框样式一致、标签可点、管理/周末杯可达",
+      "ok": true,
+      "detail": "{\"dailyInfo\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"startFont\":\"16px\",\"shareFont\":\"14px\",\"weekendFont\":\"14px\",\"manageFont\":\"14px\",\"consentHidden\":false,\"consentWrapH\":44,\"consentAppearance\":\"none\",\"consentW\":24,\"consentH\":24,\"emptyText\":true,\"listOverflow\":false},\"consentToggle\":{\"after\":true,\"after2\":false,\"manage\":{\"w\":240,\"h\":44,\"top\":305,\"bottom\":349,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyGhostManage\"},\"weekend\":{\"w\":240,\"h\":44,\"top\":253,\"bottom\":297,\"inViewport\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"}}}"
+    },
+    {
+      "item": "横屏667x375/登录 账号面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏667x375/登录 账号登录态：长用户名/同步摘要清晰换行、单列/横屏双列自适应、底部操作与关闭可达",
+      "ok": true,
+      "detail": "{\"acc\":{\"meta\":\"已登录 · 编号 10007 · LongDriverName16\",\"myNo\":\"10007\",\"myName\":\"LongDriverName16\",\"cards\":[{\"left\":283,\"right\":454,\"top\":144,\"bottom\":294,\"w\":171,\"h\":150},{\"left\":459,\"right\":630,\"top\":144,\"bottom\":294,\"w\":171,\"h\":150}],\"pairW\":347,\"pairH\":150,\"localClip\":false,\"cloudClip\":false,\"localLineH\":\"19.5px\",\"localFont\":\"13px\",\"actionsScroll\":true,\"actionsSh\":400,\"actionsCh\":273,\"dialogW\":627,\"dialogH\":349,\"inputW\":127,\"overflowX\":false},\"shortLand\":true,\"twoCol\":true,\"layoutOk\":true,\"bottomHits\":{\"acUpload\":{\"w\":171,\"h\":44,\"top\":206,\"bottom\":250,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acUpload\"},\"acRestore\":{\"w\":171,\"h\":44,\"top\":206,\"bottom\":250,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRestore\"},\"acRefreshSync\":{\"w\":171,\"h\":44,\"top\":255,\"bottom\":299,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRefreshSync\"},\"acExport\":{\"w\":171,\"h\":44,\"top\":255,\"bottom\":299,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acExport\"},\"acLogout\":{\"w\":232,\"h\":44,\"top\":255,\"bottom\":299,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogout\"}},\"closeHit\":{\"w\":44,\"h\":44,\"top\":30,\"bottom\":74,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"},\"closeAfterScroll\":{\"w\":44,\"h\":44,\"top\":30,\"bottom\":74,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"}}"
+    },
+    {
+      "item": "横屏667x375/登录 确认弹窗 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏667x375/登录 确认弹窗：确认/取消均可达",
+      "ok": true,
+      "detail": "{\"ok\":{\"w\":357,\"h\":44,\"top\":179,\"bottom\":223,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acConfirmOk\"},\"cancel\":{\"w\":357,\"h\":44,\"top\":231,\"bottom\":275,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acConfirmCancel\"}}"
+    },
+    {
+      "item": "横屏667x375/登录 暂停面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏667x375/登录 暂停面板：继续/重赛/返回首页可达",
+      "ok": true,
+      "detail": "{\"resume\":{\"w\":222,\"h\":44,\"top\":88,\"bottom\":132,\"inViewport\":true,\"hit\":true,\"hitEl\":\"resume\"},\"again\":{\"w\":222,\"h\":44,\"top\":192,\"bottom\":236,\"inViewport\":true,\"hit\":true,\"hitEl\":\"again\"},\"exit\":{\"w\":222,\"h\":44,\"top\":244,\"bottom\":288,\"inViewport\":true,\"hit\":true,\"hitEl\":\"exit\"}}"
+    },
+    {
+      "item": "横屏667x375/登录 全程无写类 RPC 与脚本错误",
+      "ok": true,
+      "detail": "{\"forbidden\":[],\"rpcs\":[\"resolve_session\",\"current_challenge\",\"my_rank\",\"save_download\"],\"errors\":[]}"
+    },
+    {
+      "item": "横屏844x390/未登录 首页：全部入口可命中、44px 目标、无裁切/重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"homeState\":{\"label\":\"账号\",\"dailyHidden\":false,\"accountHidden\":false,\"steps\":6,\"course\":\"夜港高架\",\"docOverflowX\":false},\"bad\":[]}"
+    },
+    {
+      "item": "横屏844x390/未登录 车库 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏844x390/未登录 车库：返回/缩放/切车/涂装/选择车辆均可达，长内容可滚动",
+      "ok": true,
+      "detail": "{\"garageHits\":{\"leaveGarage\":{\"w\":86,\"h\":44,\"top\":4,\"bottom\":48,\"inViewport\":true,\"hit\":true,\"hitEl\":\"leaveGarage\"},\"zoomOut\":{\"w\":44,\"h\":44,\"top\":341,\"bottom\":385,\"inViewport\":true,\"hit\":true,\"hitEl\":\"zoomOut\"},\"resetView\":{\"w\":44,\"h\":44,\"top\":341,\"bottom\":385,\"inViewport\":true,\"hit\":true,\"hitEl\":\"resetView\"},\"zoomIn\":{\"w\":44,\"h\":44,\"top\":341,\"bottom\":385,\"inViewport\":true,\"hit\":true,\"hitEl\":\"zoomIn\"},\"prevCar\":{\"w\":44,\"h\":44,\"top\":21,\"bottom\":65,\"inViewport\":true,\"hit\":true,\"hitEl\":\"prevCar\"},\"nextCar\":{\"w\":44,\"h\":44,\"top\":21,\"bottom\":65,\"inViewport\":true,\"hit\":true,\"hitEl\":\"nextCar\"},\"useCar\":{\"w\":309,\"h\":44,\"top\":329,\"bottom\":373,\"inViewport\":true,\"hit\":true,\"hitEl\":\"useCar\"}},\"swatchState\":{\"pressed\":\"2?\",\"paint\":\"冰川白\",\"swatches\":8}}"
+    },
+    {
+      "item": "横屏844x390/未登录 更多赛制 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏844x390/未登录 更多赛制：四组卡片名称/说明/按钮就近分组，入口均可达",
+      "ok": true,
+      "detail": "{\"modes\":{\"cards\":[{\"heading\":\"末位淘汰赛\",\"text\":\"夜港高架 · 约 2–3 分钟每圈淘汰最后一位车手，坚持到最后获胜。出局后可以重试。\",\"btn\":\"eliminationStart\",\"btnInCard\":true},{\"heading\":\"单程穿越\",\"text\":\"雾岭森林 · 4.63 km · 约 1 分钟从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。\",\"btn\":\"descentStart\",\"btnInCard\":true},{\"heading\":\"追击赛\",\"text\":\"夜港高架 · 约 20–35 秒对手领先 80 米出发，先到终点获胜；失败或平局后可以重试。\",\"btn\":\"pursuitStart\",\"btnInCard\":true},{\"heading\":\"检查点续时\",\"text\":\"夜港高架 · 约 25–35 秒初始 9 秒，每过一个检查点增加 7 秒，在时间耗尽前到达终点；失败后可以重试。\",\"btn\":\"checkpointStart\",\"btnInCard\":true}],\"overflowY\":false,\"sh\":330,\"ch\":330,\"close\":44},\"startReach\":{\"eliminationStart\":{\"w\":345,\"h\":44,\"top\":168,\"bottom\":212,\"inViewport\":true,\"hit\":true,\"hitEl\":\"eliminationStart\"},\"descentStart\":{\"w\":345,\"h\":44,\"top\":183,\"bottom\":227,\"inViewport\":true,\"hit\":true,\"hitEl\":\"descentStart\"},\"pursuitStart\":{\"w\":345,\"h\":44,\"top\":301,\"bottom\":345,\"inViewport\":true,\"hit\":true,\"hitEl\":\"pursuitStart\"},\"checkpointStart\":{\"w\":345,\"h\":44,\"top\":306,\"bottom\":350,\"inViewport\":true,\"hit\":true,\"hitEl\":\"checkpointStart\"}},\"closeHit\":{\"w\":44,\"h\":44,\"top\":34,\"bottom\":78,\"inViewport\":true,\"hit\":true,\"hitEl\":\"modesClose\"},\"shortLand\":true}"
+    },
+    {
+      "item": "横屏844x390/未登录 生涯面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏844x390/未登录 生涯：四标签切换有效、章节长列表可滚动到末行按钮、关闭可达",
+      "ok": true,
+      "detail": "{\"careerTabs\":[{\"pressed\":true,\"listText\":\"53 场竞速完赛18 胜 · 34%竞速胜率186.40 k\",\"scrollable\":false,\"overflowX\":false},{\"pressed\":true,\"listText\":\"初登领奖台首次赢得竞速赛✓ 达成漂移大师累计完美漂移 50 \",\"scrollable\":false,\"overflowX\":false},{\"pressed\":true,\"listText\":\"77车号 77车身编号已解锁日冕金推进尾焰250 CR星芒金\",\"scrollable\":false,\"overflowX\":false},{\"pressed\":true,\"listText\":\"夜港高架冲上领奖台  未通关竞速前三 · 二星：连漂 ×2 \",\"scrollable\":true,\"overflowX\":false}],\"lastChapterHit\":{\"hit\":true,\"w\":78,\"h\":44,\"text\":\"未解锁\"},\"careerClose\":{\"w\":44,\"h\":44,\"top\":24,\"bottom\":68,\"inViewport\":true,\"hit\":true,\"hitEl\":\"careerClose\"}}"
+    },
+    {
+      "item": "横屏844x390/未登录 驾驶说明 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏844x390/未登录 驾驶说明：正文可滚动、底部按钮可达",
+      "ok": true,
+      "detail": "{\"guideHits\":{\"understood\":{\"w\":315,\"h\":44,\"top\":290,\"bottom\":334,\"inViewport\":true,\"hit\":true,\"hitEl\":\"understood\"},\"guideMix\":{\"w\":317,\"h\":44,\"top\":290,\"bottom\":334,\"inViewport\":true,\"hit\":true,\"hitEl\":\"guideMix\"}},\"guideBody\":{\"over\":false,\"text\":356,\"oy\":\"auto\"}}"
+    },
+    {
+      "item": "横屏844x390/未登录 声音设置 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏844x390/未登录 声音设置：滑块/恢复/静音/关闭可达均满足 44px",
+      "ok": true,
+      "detail": "{\"mixCount\":5,\"mixHits\":{\"mixClose\":{\"w\":44,\"h\":44,\"top\":79,\"bottom\":123,\"inViewport\":true,\"hit\":true,\"hitEl\":\"mixClose\"},\"mixReset\":{\"w\":293,\"h\":44,\"top\":267,\"bottom\":311,\"inViewport\":true,\"hit\":true,\"hitEl\":\"mixReset\"},\"mixMute\":{\"w\":293,\"h\":44,\"top\":267,\"bottom\":311,\"inViewport\":true,\"hit\":true,\"hitEl\":\"mixMute\"}}}"
+    },
+    {
+      "item": "横屏844x390/未登录 地图册 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏844x390/未登录 地图册：关闭按钮风格一致、最近列表可滚动、输入可见焦点",
+      "ok": true,
+      "detail": "{\"routesInfo\":{\"closeIcon\":true,\"radius\":\"50%\",\"w\":44,\"h\":44,\"saved\":6,\"recent\":4,\"inputH\":48},\"inputFocus\":{\"focused\":true,\"outline\":\"solid 2px\",\"border\":\"rgb(102, 250, 255)\"},\"lastRecentHit\":{\"hit\":true,\"w\":171,\"h\":45},\"routesClose\":{\"w\":44,\"h\":44,\"top\":24,\"bottom\":68,\"inViewport\":true,\"hit\":true,\"hitEl\":\"routesClose\"}}"
+    },
+    {
+      "item": "横屏844x390/未登录 锦标赛 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏844x390/未登录 锦标赛：积分表无横向溢出、返回/开赛按钮可达",
+      "ok": true,
+      "detail": "{\"seriesInfo\":{\"rows\":6,\"tableOverflowX\":false,\"dlgOverflowX\":false},\"seriesHits\":{\"cupQuit\":{\"w\":114,\"h\":44,\"top\":259,\"bottom\":303,\"inViewport\":true,\"hit\":true,\"hitEl\":\"cupQuit\"},\"cupRace\":{\"w\":211,\"h\":44,\"top\":259,\"bottom\":303,\"inViewport\":true,\"hit\":true,\"hitEl\":\"cupRace\"}}}"
+    },
+    {
+      "item": "横屏844x390/未登录 每日挑战 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏844x390/未登录 每日挑战：当前赛题/空榜状态清晰、主操作层级明确、按钮可达",
+      "ok": true,
+      "detail": "{\"dailyInfo\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"startFont\":\"16px\",\"shareFont\":\"14px\",\"weekendFont\":\"14px\",\"manageFont\":\"14px\",\"consentHidden\":true,\"consentWrapH\":0,\"consentAppearance\":\"none\",\"consentW\":0,\"consentH\":0,\"emptyText\":true,\"listOverflow\":false},\"dailyHits\":{\"dailyClose\":{\"w\":44,\"h\":44,\"top\":25,\"bottom\":69,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"},\"dailyStart\":{\"w\":282,\"h\":44,\"top\":175,\"bottom\":219,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"dailyShare\":{\"w\":282,\"h\":44,\"top\":227,\"bottom\":271,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"}},\"consentToggle\":{\"manageHidden\":true,\"weekend\":{\"w\":282,\"h\":44,\"top\":279,\"bottom\":323,\"inViewport\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"}}}"
+    },
+    {
+      "item": "横屏844x390/未登录 账号面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏844x390/未登录 账号未登录：登录/创建/恢复码三标签可切换，输入与关闭可达",
+      "ok": true,
+      "detail": "{\"tabs\":[{\"tab\":\"acTabLogin\",\"pane\":true,\"btn\":{\"w\":418,\"h\":44,\"top\":317,\"bottom\":361,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogin\"}},{\"tab\":\"acTabCreate\",\"pane\":true,\"btn\":{\"w\":418,\"h\":44,\"top\":269,\"bottom\":313,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acCreate\"}},{\"tab\":\"acTabRecover\",\"pane\":true,\"btn\":{\"w\":418,\"h\":44,\"top\":317,\"bottom\":361,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRecover\"}}],\"hitLogin\":{\"w\":418,\"h\":44,\"top\":233,\"bottom\":277,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acIdentity\"},\"hitClose\":{\"w\":44,\"h\":44,\"top\":33,\"bottom\":77,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"}}"
+    },
+    {
+      "item": "横屏844x390/未登录 确认弹窗 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏844x390/未登录 确认弹窗：确认/取消均可达",
+      "ok": true,
+      "detail": "{\"ok\":{\"w\":357,\"h\":44,\"top\":186,\"bottom\":230,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acConfirmOk\"},\"cancel\":{\"w\":357,\"h\":44,\"top\":238,\"bottom\":282,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acConfirmCancel\"}}"
+    },
+    {
+      "item": "横屏844x390/未登录 暂停面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏844x390/未登录 暂停面板：继续/重赛/返回首页可达",
+      "ok": true,
+      "detail": "{\"resume\":{\"w\":227,\"h\":44,\"top\":95,\"bottom\":139,\"inViewport\":true,\"hit\":true,\"hitEl\":\"resume\"},\"again\":{\"w\":227,\"h\":44,\"top\":199,\"bottom\":243,\"inViewport\":true,\"hit\":true,\"hitEl\":\"again\"},\"exit\":{\"w\":227,\"h\":44,\"top\":251,\"bottom\":295,\"inViewport\":true,\"hit\":true,\"hitEl\":\"exit\"}}"
+    },
+    {
+      "item": "横屏844x390/未登录 全程无写类 RPC 与脚本错误",
+      "ok": true,
+      "detail": "{\"forbidden\":[],\"rpcs\":[\"current_challenge\",\"my_rank\"],\"errors\":[]}"
+    },
+    {
+      "item": "横屏844x390/登录 首页：全部入口可命中、44px 目标、无裁切/重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"homeState\":{\"label\":\"已登录\",\"dailyHidden\":false,\"accountHidden\":false,\"steps\":6,\"course\":\"夜港高架\",\"docOverflowX\":false},\"bad\":[]}"
+    },
+    {
+      "item": "横屏844x390/登录 车库 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏844x390/登录 车库：返回/缩放/切车/涂装/选择车辆均可达，长内容可滚动",
+      "ok": true,
+      "detail": "{\"garageHits\":{\"leaveGarage\":{\"w\":86,\"h\":44,\"top\":4,\"bottom\":48,\"inViewport\":true,\"hit\":true,\"hitEl\":\"leaveGarage\"},\"zoomOut\":{\"w\":44,\"h\":44,\"top\":341,\"bottom\":385,\"inViewport\":true,\"hit\":true,\"hitEl\":\"zoomOut\"},\"resetView\":{\"w\":44,\"h\":44,\"top\":341,\"bottom\":385,\"inViewport\":true,\"hit\":true,\"hitEl\":\"resetView\"},\"zoomIn\":{\"w\":44,\"h\":44,\"top\":341,\"bottom\":385,\"inViewport\":true,\"hit\":true,\"hitEl\":\"zoomIn\"},\"prevCar\":{\"w\":44,\"h\":44,\"top\":21,\"bottom\":65,\"inViewport\":true,\"hit\":true,\"hitEl\":\"prevCar\"},\"nextCar\":{\"w\":44,\"h\":44,\"top\":21,\"bottom\":65,\"inViewport\":true,\"hit\":true,\"hitEl\":\"nextCar\"},\"useCar\":{\"w\":309,\"h\":44,\"top\":329,\"bottom\":373,\"inViewport\":true,\"hit\":true,\"hitEl\":\"useCar\"}},\"swatchState\":{\"pressed\":\"2?\",\"paint\":\"冰川白\",\"swatches\":8}}"
+    },
+    {
+      "item": "横屏844x390/登录 更多赛制 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏844x390/登录 更多赛制：四组卡片名称/说明/按钮就近分组，入口均可达",
+      "ok": true,
+      "detail": "{\"modes\":{\"cards\":[{\"heading\":\"末位淘汰赛\",\"text\":\"夜港高架 · 约 2–3 分钟每圈淘汰最后一位车手，坚持到最后获胜。出局后可以重试。\",\"btn\":\"eliminationStart\",\"btnInCard\":true},{\"heading\":\"单程穿越\",\"text\":\"雾岭森林 · 4.63 km · 约 1 分钟从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。\",\"btn\":\"descentStart\",\"btnInCard\":true},{\"heading\":\"追击赛\",\"text\":\"夜港高架 · 约 20–35 秒对手领先 80 米出发，先到终点获胜；失败或平局后可以重试。\",\"btn\":\"pursuitStart\",\"btnInCard\":true},{\"heading\":\"检查点续时\",\"text\":\"夜港高架 · 约 25–35 秒初始 9 秒，每过一个检查点增加 7 秒，在时间耗尽前到达终点；失败后可以重试。\",\"btn\":\"checkpointStart\",\"btnInCard\":true}],\"overflowY\":false,\"sh\":330,\"ch\":330,\"close\":44},\"startReach\":{\"eliminationStart\":{\"w\":345,\"h\":44,\"top\":168,\"bottom\":212,\"inViewport\":true,\"hit\":true,\"hitEl\":\"eliminationStart\"},\"descentStart\":{\"w\":345,\"h\":44,\"top\":183,\"bottom\":227,\"inViewport\":true,\"hit\":true,\"hitEl\":\"descentStart\"},\"pursuitStart\":{\"w\":345,\"h\":44,\"top\":301,\"bottom\":345,\"inViewport\":true,\"hit\":true,\"hitEl\":\"pursuitStart\"},\"checkpointStart\":{\"w\":345,\"h\":44,\"top\":306,\"bottom\":350,\"inViewport\":true,\"hit\":true,\"hitEl\":\"checkpointStart\"}},\"closeHit\":{\"w\":44,\"h\":44,\"top\":34,\"bottom\":78,\"inViewport\":true,\"hit\":true,\"hitEl\":\"modesClose\"},\"shortLand\":true}"
+    },
+    {
+      "item": "横屏844x390/登录 生涯面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏844x390/登录 生涯：四标签切换有效、章节长列表可滚动到末行按钮、关闭可达",
+      "ok": true,
+      "detail": "{\"careerTabs\":[{\"pressed\":true,\"listText\":\"53 场竞速完赛18 胜 · 34%竞速胜率186.40 k\",\"scrollable\":false,\"overflowX\":false},{\"pressed\":true,\"listText\":\"初登领奖台首次赢得竞速赛✓ 达成漂移大师累计完美漂移 50 \",\"scrollable\":false,\"overflowX\":false},{\"pressed\":true,\"listText\":\"77车号 77车身编号已解锁日冕金推进尾焰250 CR星芒金\",\"scrollable\":false,\"overflowX\":false},{\"pressed\":true,\"listText\":\"夜港高架冲上领奖台  未通关竞速前三 · 二星：连漂 ×2 \",\"scrollable\":true,\"overflowX\":false}],\"lastChapterHit\":{\"hit\":true,\"w\":78,\"h\":44,\"text\":\"未解锁\"},\"careerClose\":{\"w\":44,\"h\":44,\"top\":24,\"bottom\":68,\"inViewport\":true,\"hit\":true,\"hitEl\":\"careerClose\"}}"
+    },
+    {
+      "item": "横屏844x390/登录 驾驶说明 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏844x390/登录 驾驶说明：正文可滚动、底部按钮可达",
+      "ok": true,
+      "detail": "{\"guideHits\":{\"understood\":{\"w\":315,\"h\":44,\"top\":290,\"bottom\":334,\"inViewport\":true,\"hit\":true,\"hitEl\":\"understood\"},\"guideMix\":{\"w\":317,\"h\":44,\"top\":290,\"bottom\":334,\"inViewport\":true,\"hit\":true,\"hitEl\":\"guideMix\"}},\"guideBody\":{\"over\":false,\"text\":356,\"oy\":\"auto\"}}"
+    },
+    {
+      "item": "横屏844x390/登录 声音设置 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏844x390/登录 声音设置：滑块/恢复/静音/关闭可达均满足 44px",
+      "ok": true,
+      "detail": "{\"mixCount\":5,\"mixHits\":{\"mixClose\":{\"w\":44,\"h\":44,\"top\":79,\"bottom\":123,\"inViewport\":true,\"hit\":true,\"hitEl\":\"mixClose\"},\"mixReset\":{\"w\":293,\"h\":44,\"top\":267,\"bottom\":311,\"inViewport\":true,\"hit\":true,\"hitEl\":\"mixReset\"},\"mixMute\":{\"w\":293,\"h\":44,\"top\":267,\"bottom\":311,\"inViewport\":true,\"hit\":true,\"hitEl\":\"mixMute\"}}}"
+    },
+    {
+      "item": "横屏844x390/登录 地图册 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏844x390/登录 地图册：关闭按钮风格一致、最近列表可滚动、输入可见焦点",
+      "ok": true,
+      "detail": "{\"routesInfo\":{\"closeIcon\":true,\"radius\":\"50%\",\"w\":44,\"h\":44,\"saved\":6,\"recent\":4,\"inputH\":48},\"inputFocus\":{\"focused\":true,\"outline\":\"solid 2px\",\"border\":\"rgb(102, 250, 255)\"},\"lastRecentHit\":{\"hit\":true,\"w\":171,\"h\":45},\"routesClose\":{\"w\":44,\"h\":44,\"top\":24,\"bottom\":68,\"inViewport\":true,\"hit\":true,\"hitEl\":\"routesClose\"}}"
+    },
+    {
+      "item": "横屏844x390/登录 锦标赛 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏844x390/登录 锦标赛：积分表无横向溢出、返回/开赛按钮可达",
+      "ok": true,
+      "detail": "{\"seriesInfo\":{\"rows\":6,\"tableOverflowX\":false,\"dlgOverflowX\":false},\"seriesHits\":{\"cupQuit\":{\"w\":114,\"h\":44,\"top\":259,\"bottom\":303,\"inViewport\":true,\"hit\":true,\"hitEl\":\"cupQuit\"},\"cupRace\":{\"w\":211,\"h\":44,\"top\":259,\"bottom\":303,\"inViewport\":true,\"hit\":true,\"hitEl\":\"cupRace\"}}}"
+    },
+    {
+      "item": "横屏844x390/登录 每日挑战 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏844x390/登录 每日挑战：当前赛题/空榜状态清晰、主操作层级明确、按钮可达",
+      "ok": true,
+      "detail": "{\"dailyInfo\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"startFont\":\"16px\",\"shareFont\":\"14px\",\"weekendFont\":\"14px\",\"manageFont\":\"14px\",\"consentHidden\":false,\"consentWrapH\":44,\"consentAppearance\":\"none\",\"consentW\":24,\"consentH\":24,\"emptyText\":true,\"listOverflow\":false},\"dailyHits\":{\"dailyClose\":{\"w\":44,\"h\":44,\"top\":25,\"bottom\":69,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"},\"dailyStart\":{\"w\":282,\"h\":44,\"top\":227,\"bottom\":271,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"dailyShare\":{\"w\":282,\"h\":44,\"top\":279,\"bottom\":323,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"}},\"consentToggle\":{\"after\":true,\"after2\":false,\"manage\":{\"w\":282,\"h\":44,\"top\":320,\"bottom\":364,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyGhostManage\"},\"weekend\":{\"w\":282,\"h\":44,\"top\":268,\"bottom\":312,\"inViewport\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"}}}"
+    },
+    {
+      "item": "横屏844x390/登录 每日挑战：公开影子勾选框样式一致、标签可点、管理/周末杯可达",
+      "ok": true,
+      "detail": "{\"dailyInfo\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"startFont\":\"16px\",\"shareFont\":\"14px\",\"weekendFont\":\"14px\",\"manageFont\":\"14px\",\"consentHidden\":false,\"consentWrapH\":44,\"consentAppearance\":\"none\",\"consentW\":24,\"consentH\":24,\"emptyText\":true,\"listOverflow\":false},\"consentToggle\":{\"after\":true,\"after2\":false,\"manage\":{\"w\":282,\"h\":44,\"top\":320,\"bottom\":364,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyGhostManage\"},\"weekend\":{\"w\":282,\"h\":44,\"top\":268,\"bottom\":312,\"inViewport\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"}}}"
+    },
+    {
+      "item": "横屏844x390/登录 账号面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏844x390/登录 账号登录态：长用户名/同步摘要清晰换行、单列/横屏双列自适应、底部操作与关闭可达",
+      "ok": true,
+      "detail": "{\"acc\":{\"meta\":\"已登录 · 编号 10007 · LongDriverName16\",\"myNo\":\"10007\",\"myName\":\"LongDriverName16\",\"cards\":[{\"left\":362,\"right\":561,\"top\":145,\"bottom\":275,\"w\":199,\"h\":131},{\"left\":566,\"right\":765,\"top\":145,\"bottom\":275,\"w\":199,\"h\":131}],\"pairW\":403,\"pairH\":131,\"localClip\":false,\"cloudClip\":false,\"localLineH\":\"19.5px\",\"localFont\":\"13px\",\"actionsScroll\":true,\"actionsSh\":381,\"actionsCh\":287,\"dialogW\":720,\"dialogH\":363,\"inputW\":164,\"overflowX\":false},\"shortLand\":true,\"twoCol\":true,\"layoutOk\":true,\"bottomHits\":{\"acUpload\":{\"w\":199,\"h\":44,\"top\":220,\"bottom\":264,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acUpload\"},\"acRestore\":{\"w\":199,\"h\":44,\"top\":220,\"bottom\":264,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRestore\"},\"acRefreshSync\":{\"w\":199,\"h\":44,\"top\":269,\"bottom\":313,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRefreshSync\"},\"acExport\":{\"w\":199,\"h\":44,\"top\":269,\"bottom\":313,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acExport\"},\"acLogout\":{\"w\":269,\"h\":44,\"top\":269,\"bottom\":313,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogout\"}},\"closeHit\":{\"w\":44,\"h\":44,\"top\":31,\"bottom\":75,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"},\"closeAfterScroll\":{\"w\":44,\"h\":44,\"top\":31,\"bottom\":75,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"}}"
+    },
+    {
+      "item": "横屏844x390/登录 确认弹窗 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏844x390/登录 确认弹窗：确认/取消均可达",
+      "ok": true,
+      "detail": "{\"ok\":{\"w\":357,\"h\":44,\"top\":186,\"bottom\":230,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acConfirmOk\"},\"cancel\":{\"w\":357,\"h\":44,\"top\":238,\"bottom\":282,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acConfirmCancel\"}}"
+    },
+    {
+      "item": "横屏844x390/登录 暂停面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏844x390/登录 暂停面板：继续/重赛/返回首页可达",
+      "ok": true,
+      "detail": "{\"resume\":{\"w\":227,\"h\":44,\"top\":95,\"bottom\":139,\"inViewport\":true,\"hit\":true,\"hitEl\":\"resume\"},\"again\":{\"w\":227,\"h\":44,\"top\":199,\"bottom\":243,\"inViewport\":true,\"hit\":true,\"hitEl\":\"again\"},\"exit\":{\"w\":227,\"h\":44,\"top\":251,\"bottom\":295,\"inViewport\":true,\"hit\":true,\"hitEl\":\"exit\"}}"
+    },
+    {
+      "item": "横屏844x390/登录 全程无写类 RPC 与脚本错误",
+      "ok": true,
+      "detail": "{\"forbidden\":[],\"rpcs\":[\"resolve_session\",\"current_challenge\",\"my_rank\",\"save_download\"],\"errors\":[]}"
+    },
+    {
+      "item": "PC1280x800/未登录 首页：全部入口可命中、44px 目标、无裁切/重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"homeState\":{\"label\":\"账号\",\"dailyHidden\":false,\"accountHidden\":false,\"steps\":6,\"course\":\"夜港高架\",\"docOverflowX\":false},\"bad\":[]}"
+    },
+    {
+      "item": "PC1280x800/未登录 车库 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "PC1280x800/未登录 车库：返回/缩放/切车/涂装/选择车辆均可达，长内容可滚动",
+      "ok": true,
+      "detail": "{\"garageHits\":{\"leaveGarage\":{\"w\":86,\"h\":44,\"top\":32,\"bottom\":76,\"inViewport\":true,\"hit\":true,\"hitEl\":\"leaveGarage\"},\"zoomOut\":{\"w\":44,\"h\":44,\"top\":716,\"bottom\":760,\"inViewport\":true,\"hit\":true,\"hitEl\":\"zoomOut\"},\"resetView\":{\"w\":44,\"h\":44,\"top\":716,\"bottom\":760,\"inViewport\":true,\"hit\":true,\"hitEl\":\"resetView\"},\"zoomIn\":{\"w\":44,\"h\":44,\"top\":716,\"bottom\":760,\"inViewport\":true,\"hit\":true,\"hitEl\":\"zoomIn\"},\"prevCar\":{\"w\":44,\"h\":44,\"top\":208,\"bottom\":252,\"inViewport\":true,\"hit\":true,\"hitEl\":\"prevCar\"},\"nextCar\":{\"w\":44,\"h\":44,\"top\":208,\"bottom\":252,\"inViewport\":true,\"hit\":true,\"hitEl\":\"nextCar\"},\"useCar\":{\"w\":344,\"h\":48,\"top\":564,\"bottom\":612,\"inViewport\":true,\"hit\":true,\"hitEl\":\"useCar\"}},\"swatchState\":{\"pressed\":\"2?\",\"paint\":\"冰川白\",\"swatches\":8}}"
+    },
+    {
+      "item": "PC1280x800/未登录 更多赛制 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "PC1280x800/未登录 更多赛制：四组卡片名称/说明/按钮就近分组，入口均可达",
+      "ok": true,
+      "detail": "{\"modes\":{\"cards\":[{\"heading\":\"末位淘汰赛\",\"text\":\"夜港高架 · 约 2–3 分钟每圈淘汰最后一位车手，坚持到最后获胜。出局后可以重试。\",\"btn\":\"eliminationStart\",\"btnInCard\":true},{\"heading\":\"单程穿越\",\"text\":\"雾岭森林 · 4.63 km · 约 1 分钟从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。\",\"btn\":\"descentStart\",\"btnInCard\":true},{\"heading\":\"追击赛\",\"text\":\"夜港高架 · 约 20–35 秒对手领先 80 米出发，先到终点获胜；失败或平局后可以重试。\",\"btn\":\"pursuitStart\",\"btnInCard\":true},{\"heading\":\"检查点续时\",\"text\":\"夜港高架 · 约 25–35 秒初始 9 秒，每过一个检查点增加 7 秒，在时间耗尽前到达终点；失败后可以重试。\",\"btn\":\"checkpointStart\",\"btnInCard\":true}],\"overflowY\":true,\"sh\":903,\"ch\":742,\"close\":44},\"startReach\":{\"eliminationStart\":{\"w\":388,\"h\":46,\"top\":192,\"bottom\":238,\"inViewport\":true,\"hit\":true,\"hitEl\":\"eliminationStart\"},\"descentStart\":{\"w\":388,\"h\":46,\"top\":517,\"bottom\":563,\"inViewport\":true,\"hit\":true,\"hitEl\":\"descentStart\"},\"pursuitStart\":{\"w\":388,\"h\":46,\"top\":675,\"bottom\":721,\"inViewport\":true,\"hit\":true,\"hitEl\":\"pursuitStart\"},\"checkpointStart\":{\"w\":388,\"h\":46,\"top\":692,\"bottom\":738,\"inViewport\":true,\"hit\":true,\"hitEl\":\"checkpointStart\"}},\"closeHit\":{\"w\":44,\"h\":44,\"top\":49,\"bottom\":93,\"inViewport\":true,\"hit\":true,\"hitEl\":\"modesClose\"},\"shortLand\":false}"
+    },
+    {
+      "item": "PC1280x800/未登录 生涯面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "PC1280x800/未登录 生涯：四标签切换有效、章节长列表可滚动到末行按钮、关闭可达",
+      "ok": true,
+      "detail": "{\"careerTabs\":[{\"pressed\":true,\"listText\":\"53 场竞速完赛18 胜 · 34%竞速胜率186.40 k\",\"scrollable\":false,\"overflowX\":false},{\"pressed\":true,\"listText\":\"初登领奖台首次赢得竞速赛✓ 达成漂移大师累计完美漂移 50 \",\"scrollable\":false,\"overflowX\":false},{\"pressed\":true,\"listText\":\"77车号 77车身编号已解锁日冕金推进尾焰250 CR星芒金\",\"scrollable\":false,\"overflowX\":false},{\"pressed\":true,\"listText\":\"夜港高架冲上领奖台  未通关竞速前三 · 二星：连漂 ×2 \",\"scrollable\":true,\"overflowX\":false}],\"lastChapterHit\":{\"hit\":true,\"w\":78,\"h\":44,\"text\":\"未解锁\"},\"careerClose\":{\"w\":44,\"h\":44,\"top\":46,\"bottom\":90,\"inViewport\":true,\"hit\":true,\"hitEl\":\"careerClose\"}}"
+    },
+    {
+      "item": "PC1280x800/未登录 驾驶说明 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "PC1280x800/未登录 驾驶说明：正文可滚动、底部按钮可达",
+      "ok": true,
+      "detail": "{\"guideHits\":{\"understood\":{\"w\":174,\"h\":44,\"top\":657,\"bottom\":701,\"inViewport\":true,\"hit\":true,\"hitEl\":\"understood\"},\"guideMix\":{\"w\":175,\"h\":44,\"top\":657,\"bottom\":701,\"inViewport\":true,\"hit\":true,\"hitEl\":\"guideMix\"}},\"guideBody\":{\"over\":false,\"text\":356,\"oy\":\"auto\"}}"
+    },
+    {
+      "item": "PC1280x800/未登录 声音设置 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "PC1280x800/未登录 声音设置：滑块/恢复/静音/关闭可达均满足 44px",
+      "ok": true,
+      "detail": "{\"mixCount\":5,\"mixHits\":{\"mixClose\":{\"w\":44,\"h\":44,\"top\":236,\"bottom\":280,\"inViewport\":true,\"hit\":true,\"hitEl\":\"mixClose\"},\"mixReset\":{\"w\":199,\"h\":44,\"top\":520,\"bottom\":564,\"inViewport\":true,\"hit\":true,\"hitEl\":\"mixReset\"},\"mixMute\":{\"w\":199,\"h\":44,\"top\":520,\"bottom\":564,\"inViewport\":true,\"hit\":true,\"hitEl\":\"mixMute\"}}}"
+    },
+    {
+      "item": "PC1280x800/未登录 地图册 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "PC1280x800/未登录 地图册：关闭按钮风格一致、最近列表可滚动、输入可见焦点",
+      "ok": true,
+      "detail": "{\"routesInfo\":{\"closeIcon\":true,\"radius\":\"50%\",\"w\":44,\"h\":44,\"saved\":6,\"recent\":4,\"inputH\":44},\"inputFocus\":{\"focused\":true,\"outline\":\"solid 2px\",\"border\":\"rgb(102, 250, 255)\"},\"lastRecentHit\":{\"hit\":true,\"w\":200,\"h\":46},\"routesClose\":{\"w\":44,\"h\":44,\"top\":57,\"bottom\":101,\"inViewport\":true,\"hit\":true,\"hitEl\":\"routesClose\"}}"
+    },
+    {
+      "item": "PC1280x800/未登录 锦标赛 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "PC1280x800/未登录 锦标赛：积分表无横向溢出、返回/开赛按钮可达",
+      "ok": true,
+      "detail": "{\"seriesInfo\":{\"rows\":6,\"tableOverflowX\":false,\"dlgOverflowX\":false},\"seriesHits\":{\"cupQuit\":{\"w\":141,\"h\":46,\"top\":593,\"bottom\":639,\"inViewport\":true,\"hit\":true,\"hitEl\":\"cupQuit\"},\"cupRace\":{\"w\":265,\"h\":46,\"top\":593,\"bottom\":639,\"inViewport\":true,\"hit\":true,\"hitEl\":\"cupRace\"}}}"
+    },
+    {
+      "item": "PC1280x800/未登录 每日挑战 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "PC1280x800/未登录 每日挑战：当前赛题/空榜状态清晰、主操作层级明确、按钮可达",
+      "ok": true,
+      "detail": "{\"dailyInfo\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"startFont\":\"16px\",\"shareFont\":\"14px\",\"weekendFont\":\"14px\",\"manageFont\":\"14px\",\"consentHidden\":true,\"consentWrapH\":0,\"consentAppearance\":\"none\",\"consentW\":0,\"consentH\":0,\"emptyText\":true,\"listOverflow\":false},\"dailyHits\":{\"dailyClose\":{\"w\":44,\"h\":44,\"top\":178,\"bottom\":222,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"},\"dailyStart\":{\"w\":378,\"h\":44,\"top\":358,\"bottom\":402,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"dailyShare\":{\"w\":378,\"h\":44,\"top\":410,\"bottom\":454,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"}},\"consentToggle\":{\"manageHidden\":true,\"weekend\":{\"w\":378,\"h\":44,\"top\":462,\"bottom\":506,\"inViewport\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"}}}"
+    },
+    {
+      "item": "PC1280x800/未登录 账号面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "PC1280x800/未登录 账号未登录：登录/创建/恢复码三标签可切换，输入与关闭可达",
+      "ok": true,
+      "detail": "{\"tabs\":[{\"tab\":\"acTabLogin\",\"pane\":true,\"btn\":{\"w\":418,\"h\":44,\"top\":540,\"bottom\":584,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogin\"}},{\"tab\":\"acTabCreate\",\"pane\":true,\"btn\":{\"w\":418,\"h\":44,\"top\":474,\"bottom\":518,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acCreate\"}},{\"tab\":\"acTabRecover\",\"pane\":true,\"btn\":{\"w\":418,\"h\":44,\"top\":527,\"bottom\":571,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRecover\"}}],\"hitLogin\":{\"w\":418,\"h\":44,\"top\":430,\"bottom\":474,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acIdentity\"},\"hitClose\":{\"w\":44,\"h\":44,\"top\":220,\"bottom\":264,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"}}"
+    },
+    {
+      "item": "PC1280x800/未登录 确认弹窗 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "PC1280x800/未登录 确认弹窗：确认/取消均可达",
+      "ok": true,
+      "detail": "{\"ok\":{\"w\":357,\"h\":44,\"top\":396,\"bottom\":440,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acConfirmOk\"},\"cancel\":{\"w\":357,\"h\":44,\"top\":448,\"bottom\":492,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acConfirmCancel\"}}"
+    },
+    {
+      "item": "PC1280x800/未登录 暂停面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "PC1280x800/未登录 暂停面板：继续/重赛/返回首页可达",
+      "ok": true,
+      "detail": "{\"resume\":{\"w\":357,\"h\":56,\"top\":391,\"bottom\":447,\"inViewport\":true,\"hit\":true,\"hitEl\":\"resume\"},\"again\":{\"w\":357,\"h\":56,\"top\":515,\"bottom\":571,\"inViewport\":true,\"hit\":true,\"hitEl\":\"again\"},\"exit\":{\"w\":357,\"h\":56,\"top\":581,\"bottom\":637,\"inViewport\":true,\"hit\":true,\"hitEl\":\"exit\"}}"
+    },
+    {
+      "item": "PC1280x800/未登录 全程无写类 RPC 与脚本错误",
+      "ok": true,
+      "detail": "{\"forbidden\":[],\"rpcs\":[\"current_challenge\",\"my_rank\"],\"errors\":[]}"
+    },
+    {
+      "item": "PC1280x800/登录 首页：全部入口可命中、44px 目标、无裁切/重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"homeState\":{\"label\":\"已登录\",\"dailyHidden\":false,\"accountHidden\":false,\"steps\":6,\"course\":\"夜港高架\",\"docOverflowX\":false},\"bad\":[]}"
+    },
+    {
+      "item": "PC1280x800/登录 车库 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "PC1280x800/登录 车库：返回/缩放/切车/涂装/选择车辆均可达，长内容可滚动",
+      "ok": true,
+      "detail": "{\"garageHits\":{\"leaveGarage\":{\"w\":86,\"h\":44,\"top\":32,\"bottom\":76,\"inViewport\":true,\"hit\":true,\"hitEl\":\"leaveGarage\"},\"zoomOut\":{\"w\":44,\"h\":44,\"top\":716,\"bottom\":760,\"inViewport\":true,\"hit\":true,\"hitEl\":\"zoomOut\"},\"resetView\":{\"w\":44,\"h\":44,\"top\":716,\"bottom\":760,\"inViewport\":true,\"hit\":true,\"hitEl\":\"resetView\"},\"zoomIn\":{\"w\":44,\"h\":44,\"top\":716,\"bottom\":760,\"inViewport\":true,\"hit\":true,\"hitEl\":\"zoomIn\"},\"prevCar\":{\"w\":44,\"h\":44,\"top\":208,\"bottom\":252,\"inViewport\":true,\"hit\":true,\"hitEl\":\"prevCar\"},\"nextCar\":{\"w\":44,\"h\":44,\"top\":208,\"bottom\":252,\"inViewport\":true,\"hit\":true,\"hitEl\":\"nextCar\"},\"useCar\":{\"w\":344,\"h\":48,\"top\":564,\"bottom\":612,\"inViewport\":true,\"hit\":true,\"hitEl\":\"useCar\"}},\"swatchState\":{\"pressed\":\"2?\",\"paint\":\"冰川白\",\"swatches\":8}}"
+    },
+    {
+      "item": "PC1280x800/登录 更多赛制 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "PC1280x800/登录 更多赛制：四组卡片名称/说明/按钮就近分组，入口均可达",
+      "ok": true,
+      "detail": "{\"modes\":{\"cards\":[{\"heading\":\"末位淘汰赛\",\"text\":\"夜港高架 · 约 2–3 分钟每圈淘汰最后一位车手，坚持到最后获胜。出局后可以重试。\",\"btn\":\"eliminationStart\",\"btnInCard\":true},{\"heading\":\"单程穿越\",\"text\":\"雾岭森林 · 4.63 km · 约 1 分钟从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。\",\"btn\":\"descentStart\",\"btnInCard\":true},{\"heading\":\"追击赛\",\"text\":\"夜港高架 · 约 20–35 秒对手领先 80 米出发，先到终点获胜；失败或平局后可以重试。\",\"btn\":\"pursuitStart\",\"btnInCard\":true},{\"heading\":\"检查点续时\",\"text\":\"夜港高架 · 约 25–35 秒初始 9 秒，每过一个检查点增加 7 秒，在时间耗尽前到达终点；失败后可以重试。\",\"btn\":\"checkpointStart\",\"btnInCard\":true}],\"overflowY\":true,\"sh\":903,\"ch\":742,\"close\":44},\"startReach\":{\"eliminationStart\":{\"w\":388,\"h\":46,\"top\":192,\"bottom\":238,\"inViewport\":true,\"hit\":true,\"hitEl\":\"eliminationStart\"},\"descentStart\":{\"w\":388,\"h\":46,\"top\":517,\"bottom\":563,\"inViewport\":true,\"hit\":true,\"hitEl\":\"descentStart\"},\"pursuitStart\":{\"w\":388,\"h\":46,\"top\":675,\"bottom\":721,\"inViewport\":true,\"hit\":true,\"hitEl\":\"pursuitStart\"},\"checkpointStart\":{\"w\":388,\"h\":46,\"top\":692,\"bottom\":738,\"inViewport\":true,\"hit\":true,\"hitEl\":\"checkpointStart\"}},\"closeHit\":{\"w\":44,\"h\":44,\"top\":49,\"bottom\":93,\"inViewport\":true,\"hit\":true,\"hitEl\":\"modesClose\"},\"shortLand\":false}"
+    },
+    {
+      "item": "PC1280x800/登录 生涯面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "PC1280x800/登录 生涯：四标签切换有效、章节长列表可滚动到末行按钮、关闭可达",
+      "ok": true,
+      "detail": "{\"careerTabs\":[{\"pressed\":true,\"listText\":\"53 场竞速完赛18 胜 · 34%竞速胜率186.40 k\",\"scrollable\":false,\"overflowX\":false},{\"pressed\":true,\"listText\":\"初登领奖台首次赢得竞速赛✓ 达成漂移大师累计完美漂移 50 \",\"scrollable\":false,\"overflowX\":false},{\"pressed\":true,\"listText\":\"77车号 77车身编号已解锁日冕金推进尾焰250 CR星芒金\",\"scrollable\":false,\"overflowX\":false},{\"pressed\":true,\"listText\":\"夜港高架冲上领奖台  未通关竞速前三 · 二星：连漂 ×2 \",\"scrollable\":true,\"overflowX\":false}],\"lastChapterHit\":{\"hit\":true,\"w\":78,\"h\":44,\"text\":\"未解锁\"},\"careerClose\":{\"w\":44,\"h\":44,\"top\":46,\"bottom\":90,\"inViewport\":true,\"hit\":true,\"hitEl\":\"careerClose\"}}"
+    },
+    {
+      "item": "PC1280x800/登录 驾驶说明 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "PC1280x800/登录 驾驶说明：正文可滚动、底部按钮可达",
+      "ok": true,
+      "detail": "{\"guideHits\":{\"understood\":{\"w\":174,\"h\":44,\"top\":657,\"bottom\":701,\"inViewport\":true,\"hit\":true,\"hitEl\":\"understood\"},\"guideMix\":{\"w\":175,\"h\":44,\"top\":657,\"bottom\":701,\"inViewport\":true,\"hit\":true,\"hitEl\":\"guideMix\"}},\"guideBody\":{\"over\":false,\"text\":356,\"oy\":\"auto\"}}"
+    },
+    {
+      "item": "PC1280x800/登录 声音设置 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "PC1280x800/登录 声音设置：滑块/恢复/静音/关闭可达均满足 44px",
+      "ok": true,
+      "detail": "{\"mixCount\":5,\"mixHits\":{\"mixClose\":{\"w\":44,\"h\":44,\"top\":236,\"bottom\":280,\"inViewport\":true,\"hit\":true,\"hitEl\":\"mixClose\"},\"mixReset\":{\"w\":199,\"h\":44,\"top\":520,\"bottom\":564,\"inViewport\":true,\"hit\":true,\"hitEl\":\"mixReset\"},\"mixMute\":{\"w\":199,\"h\":44,\"top\":520,\"bottom\":564,\"inViewport\":true,\"hit\":true,\"hitEl\":\"mixMute\"}}}"
+    },
+    {
+      "item": "PC1280x800/登录 地图册 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "PC1280x800/登录 地图册：关闭按钮风格一致、最近列表可滚动、输入可见焦点",
+      "ok": true,
+      "detail": "{\"routesInfo\":{\"closeIcon\":true,\"radius\":\"50%\",\"w\":44,\"h\":44,\"saved\":6,\"recent\":4,\"inputH\":44},\"inputFocus\":{\"focused\":true,\"outline\":\"solid 2px\",\"border\":\"rgb(102, 250, 255)\"},\"lastRecentHit\":{\"hit\":true,\"w\":200,\"h\":46},\"routesClose\":{\"w\":44,\"h\":44,\"top\":57,\"bottom\":101,\"inViewport\":true,\"hit\":true,\"hitEl\":\"routesClose\"}}"
+    },
+    {
+      "item": "PC1280x800/登录 锦标赛 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "PC1280x800/登录 锦标赛：积分表无横向溢出、返回/开赛按钮可达",
+      "ok": true,
+      "detail": "{\"seriesInfo\":{\"rows\":6,\"tableOverflowX\":false,\"dlgOverflowX\":false},\"seriesHits\":{\"cupQuit\":{\"w\":141,\"h\":46,\"top\":593,\"bottom\":639,\"inViewport\":true,\"hit\":true,\"hitEl\":\"cupQuit\"},\"cupRace\":{\"w\":265,\"h\":46,\"top\":593,\"bottom\":639,\"inViewport\":true,\"hit\":true,\"hitEl\":\"cupRace\"}}}"
+    },
+    {
+      "item": "PC1280x800/登录 每日挑战 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "PC1280x800/登录 每日挑战：当前赛题/空榜状态清晰、主操作层级明确、按钮可达",
+      "ok": true,
+      "detail": "{\"dailyInfo\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"startFont\":\"16px\",\"shareFont\":\"14px\",\"weekendFont\":\"14px\",\"manageFont\":\"14px\",\"consentHidden\":false,\"consentWrapH\":44,\"consentAppearance\":\"none\",\"consentW\":24,\"consentH\":24,\"emptyText\":true,\"listOverflow\":false},\"dailyHits\":{\"dailyClose\":{\"w\":44,\"h\":44,\"top\":126,\"bottom\":170,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"},\"dailyStart\":{\"w\":378,\"h\":44,\"top\":358,\"bottom\":402,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"dailyShare\":{\"w\":378,\"h\":44,\"top\":410,\"bottom\":454,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"}},\"consentToggle\":{\"after\":true,\"after2\":false,\"manage\":{\"w\":378,\"h\":44,\"top\":514,\"bottom\":558,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyGhostManage\"},\"weekend\":{\"w\":378,\"h\":44,\"top\":462,\"bottom\":506,\"inViewport\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"}}}"
+    },
+    {
+      "item": "PC1280x800/登录 每日挑战：公开影子勾选框样式一致、标签可点、管理/周末杯可达",
+      "ok": true,
+      "detail": "{\"dailyInfo\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"startFont\":\"16px\",\"shareFont\":\"14px\",\"weekendFont\":\"14px\",\"manageFont\":\"14px\",\"consentHidden\":false,\"consentWrapH\":44,\"consentAppearance\":\"none\",\"consentW\":24,\"consentH\":24,\"emptyText\":true,\"listOverflow\":false},\"consentToggle\":{\"after\":true,\"after2\":false,\"manage\":{\"w\":378,\"h\":44,\"top\":514,\"bottom\":558,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyGhostManage\"},\"weekend\":{\"w\":378,\"h\":44,\"top\":462,\"bottom\":506,\"inViewport\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"}}}"
+    },
+    {
+      "item": "PC1280x800/登录 账号面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "PC1280x800/登录 账号登录态：长用户名/同步摘要清晰换行、单列/横屏双列自适应、底部操作与关闭可达",
+      "ok": true,
+      "detail": "{\"acc\":{\"meta\":\"已登录 · 编号 10007 · LongDriverName16\",\"myNo\":\"10007\",\"myName\":\"LongDriverName16\",\"cards\":[{\"left\":431,\"right\":849,\"top\":329,\"bottom\":427,\"w\":418,\"h\":98},{\"left\":431,\"right\":849,\"top\":435,\"bottom\":513,\"w\":418,\"h\":78}],\"pairW\":418,\"pairH\":184,\"localClip\":false,\"cloudClip\":false,\"localLineH\":\"19.5px\",\"localFont\":\"13px\",\"actionsScroll\":false,\"actionsSh\":665,\"actionsCh\":665,\"dialogW\":460,\"dialogH\":743,\"inputW\":313,\"overflowX\":false},\"shortLand\":false,\"twoCol\":false,\"layoutOk\":true,\"bottomHits\":{\"acUpload\":{\"w\":205,\"h\":44,\"top\":559,\"bottom\":603,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acUpload\"},\"acRestore\":{\"w\":205,\"h\":44,\"top\":559,\"bottom\":603,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRestore\"},\"acRefreshSync\":{\"w\":205,\"h\":44,\"top\":610,\"bottom\":654,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRefreshSync\"},\"acExport\":{\"w\":205,\"h\":44,\"top\":610,\"bottom\":654,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acExport\"},\"acLogout\":{\"w\":418,\"h\":44,\"top\":662,\"bottom\":706,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogout\"}},\"closeHit\":{\"w\":44,\"h\":44,\"top\":48,\"bottom\":92,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"},\"closeAfterScroll\":{\"w\":44,\"h\":44,\"top\":48,\"bottom\":92,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"}}"
+    },
+    {
+      "item": "PC1280x800/登录 确认弹窗 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "PC1280x800/登录 确认弹窗：确认/取消均可达",
+      "ok": true,
+      "detail": "{\"ok\":{\"w\":357,\"h\":44,\"top\":396,\"bottom\":440,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acConfirmOk\"},\"cancel\":{\"w\":357,\"h\":44,\"top\":448,\"bottom\":492,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acConfirmCancel\"}}"
+    },
+    {
+      "item": "PC1280x800/登录 暂停面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "PC1280x800/登录 暂停面板：继续/重赛/返回首页可达",
+      "ok": true,
+      "detail": "{\"resume\":{\"w\":357,\"h\":56,\"top\":391,\"bottom\":447,\"inViewport\":true,\"hit\":true,\"hitEl\":\"resume\"},\"again\":{\"w\":357,\"h\":56,\"top\":515,\"bottom\":571,\"inViewport\":true,\"hit\":true,\"hitEl\":\"again\"},\"exit\":{\"w\":357,\"h\":56,\"top\":581,\"bottom\":637,\"inViewport\":true,\"hit\":true,\"hitEl\":\"exit\"}}"
+    },
+    {
+      "item": "PC1280x800/登录 全程无写类 RPC 与脚本错误",
+      "ok": true,
+      "detail": "{\"forbidden\":[],\"rpcs\":[\"resolve_session\",\"current_challenge\",\"my_rank\",\"save_download\"],\"errors\":[]}"
+    },
+    {
+      "item": "竖屏375x667/错误状态 每日挑战：错误提示清晰可见、关闭可达、无溢出/裁切",
+      "ok": true,
+      "detail": "{\"info\":{\"meta\":\"今日挑战暂不可用\",\"close\":{\"w\":44,\"h\":44}},\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"closeHit\":{\"w\":44,\"h\":44,\"top\":197,\"bottom\":241,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"}}"
+    },
+    {
+      "item": "横屏667x375/错误状态 每日挑战：错误提示清晰可见、关闭可达、无溢出/裁切",
+      "ok": true,
+      "detail": "{\"info\":{\"meta\":\"今日挑战暂不可用\",\"close\":{\"w\":44,\"h\":44}},\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"closeHit\":{\"w\":44,\"h\":44,\"top\":24,\"bottom\":68,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"}}"
+    },
+    {
+      "item": "PC1280x800/错误状态 每日挑战：错误提示清晰可见、关闭可达、无溢出/裁切",
+      "ok": true,
+      "detail": "{\"info\":{\"meta\":\"今日挑战暂不可用\",\"close\":{\"w\":44,\"h\":44}},\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"closeHit\":{\"w\":44,\"h\":44,\"top\":264,\"bottom\":308,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"}}"
+    },
+    {
+      "item": "竖屏375x667/空列表 地图册：无收藏提示可见、关闭可达、无裁切/溢出",
+      "ok": true,
+      "detail": "{\"empty\":{\"saved\":\"还没有收藏\",\"recentHidden\":true,\"text\":\"无限赛道× STAGE 01夜港高架沥青 · 防滑板 · 7 弯2.03 km × 6 圈 · 入门 ☆ 收藏复制地图码生成随机赛道 R2 风格高速技术山地 载入 随机生成新路线，或用朋友的地图码挑战同一条赛道。 我的收藏 · 0 / 12\"},\"close\":{\"w\":44,\"h\":44,\"top\":124,\"bottom\":168,\"inViewport\":true,\"hit\":true,\"hitEl\":\"routesClose\"},\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"errors\":[]}"
+    },
+    {
+      "item": "竖屏375x667 file:// 断网：普通赛与雾岭下行可启动/暂停/退出，离线入口完整",
+      "ok": true,
+      "detail": "{\"boot\":{\"accountHidden\":true,\"dailyHidden\":true,\"stylesheetLinks\":0,\"runtimeScripts\":[\"https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@0.1.4/lib/index.global.js\"],\"overflowX\":false},\"preview\":{\"details\":\"雾岭森林 · 4.63 km · 约 1 分钟\",\"pathLen\":7697},\"errors\":[]}"
+    },
+    {
+      "item": "横屏667x375 file:// 断网：普通赛与雾岭下行可启动/暂停/退出，离线入口完整",
+      "ok": true,
+      "detail": "{\"boot\":{\"accountHidden\":true,\"dailyHidden\":true,\"stylesheetLinks\":0,\"runtimeScripts\":[\"https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@0.1.4/lib/index.global.js\"],\"overflowX\":false},\"preview\":{\"details\":\"雾岭森林 · 4.63 km · 约 1 分钟\",\"pathLen\":7697},\"errors\":[]}"
+    },
+    {
+      "item": "PC1280x800 file:// 断网：普通赛与雾岭下行可启动/暂停/退出，离线入口完整",
+      "ok": true,
+      "detail": "{\"boot\":{\"accountHidden\":true,\"dailyHidden\":true,\"stylesheetLinks\":0,\"runtimeScripts\":[\"https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@0.1.4/lib/index.global.js\"],\"overflowX\":false},\"preview\":{\"details\":\"雾岭森林 · 4.63 km · 约 1 分钟\",\"pathLen\":7697},\"errors\":[]}"
+    }
+  ]
+}

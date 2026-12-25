@@ -7,7 +7,8 @@ const synth=(()=>{
   const engines=[
     [44,2.018,'triangle','sawtooth',.38],[56,2.97,'sawtooth','triangle',.49],
     [49,1.51,'triangle','square',.22],[32,1.025,'sawtooth','sawtooth',.35],
-    [62,2.52,'sine','triangle',.64],[38,3.98,'triangle','sine',.58]
+    [62,2.52,'sine','triangle',.64],[38,3.98,'triangle','sine',.58],
+    [53,2.36,'triangle','sine',.42],[40,1.74,'triangle','sawtooth',.32]
   ];
   function gain(out,value=1){
     const g=ctx.createGain();g.gain.value=value;g.connect(out);return g;
@@ -148,15 +149,16 @@ const synth=(()=>{
       pan.connect(tap);tap.connect(filter(echo,'lowpass',delay<.1?1800:950));
     }
     rush.buffer=noise;rush.loop=true;rush.connect(wind);
-    const rain=gain(channels.world,0),gust=gain(channels.world,0),road=gain(channels.world,0);
+    const rain=gain(channels.world,0),gust=gain(channels.world,0),road=gain(channels.world,0),river=gain(channels.world,0);
     rush.connect(filter(rain,'highpass',2800));
     rush.connect(filter(gust,'bandpass',270,.6));
+    rush.connect(filter(river,'bandpass',480,.45));
     const bed=filter(road,'bandpass',520);
     rush.connect(bed);
     const other=ctx.createOscillator(),side=ctx.createStereoPanner(),near=gain(bus,0);
     other.type='triangle';other.connect(side);side.connect(near);
     for(const src of [core,rotor,rush,other])play(src,ctx.currentTime);
-    rig={pan,level,air,body,wind,core,rotor,rain,gust,base,ratio,echo,road,bed,other,near,side};
+    rig={pan,level,air,body,wind,core,rotor,rain,gust,base,ratio,echo,road,bed,other,near,side,river};
   }
   // 主路和分段的中心频率、共振、底噪强度。频率和音量共用车底的路面过渡权重。
   const beds=[
@@ -169,6 +171,13 @@ const synth=(()=>{
     set(rig.bed.frequency,mix(lo,hi,section)*(.64+.53*s+slide*.23));
     set(rig.bed.Q,mix(q1,q2,section));
     set(rig.road.gain,amount*s*(1+.5*slide)*(1-weather.rain*.46));
+    // 江风只在上海前段缓入缓出；隧道回声沿用 shelterAt 的连续包络。
+    const shanghai=course.id==='shanghai-dawn',progress=hero.d/L;
+    set(rig.river.gain,shanghai?clamp((.39-progress)/.08)*.065*(.45+s):0);
+    const bridgeSeam=shanghai&&progress>.67?floor(hero.d/22):undefined;
+    if(bridgeSeam!==undefined&&rig.bridgeSeam!==undefined&&bridgeSeam!==rig.bridgeSeam&&s>.24)
+      note(channels.world,ctx.currentTime,'sine',145,75,.065,.035*s);
+    rig.bridgeSeam=bridgeSeam;
     const seam=floor(hero.d/(deck===1?12:7));
     if(seam!==rig.seam&&rig.seam!==undefined&&s>.24){
       if(deck===1)note(channels.world,ctx.currentTime,'sine',175,73,.078,.052*s);

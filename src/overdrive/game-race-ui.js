@@ -413,19 +413,31 @@ $('advance').onclick=()=>{
 };
 $('start').onclick=()=>start();$('trial').onclick=()=>start(true);
 let forestPreviewReady=false;
+let descentChoice=null;
+function showDescentPreview(){
+ descentChoice=descentChoice||forestCourse;
+ const points=makeOpenTrack(descentChoice.knots),outline=mapRoute(points,true),end=outline[outline.length-1];
+ drawRoute($('forestPreview'),$('forestOrigin'),outline,true);
+ $('forestFinish').setAttribute('cx',end[0]*100);$('forestFinish').setAttribute('cy',end[1]*100);
+ $('descentDetails').textContent=(descentChoice===forestCourse?'雾岭森林':descentChoice.name)+' · '+((points.length-1)/1000).toFixed(2)+' km · 约 1 分钟';
+ $('descentDescription').textContent=descentChoice.id==='shanghai-dawn'?'沿江穿过隧道，驶上大桥迎接晨光。':'从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。';
+ $('descentStart').textContent='开始'+descentChoice.name;
+ $('forestPreview').parentElement.setAttribute('aria-label',descentChoice.name+'单程路线预览，青色为起点，橙色为终点');
+}
+$('descentSelect').onchange=()=>{
+ descentChoice=getCourseById($('descentSelect').value)||forestCourse;
+ showDescentPreview();
+};
 $('moreModes').onclick=()=>{
  if(phase!=='home')return;
  if(!forestPreviewReady){
-   const points=makeOpenTrack(forestCourse.knots),outline=mapRoute(points,true),end=outline[outline.length-1];
-   drawRoute($('forestPreview'),$('forestOrigin'),outline,true);
-   $('forestFinish').setAttribute('cx',end[0]*100);$('forestFinish').setAttribute('cy',end[1]*100);
-   $('descentDetails').textContent='雾岭森林 · '+((points.length-1)/1000).toFixed(2)+' km · 约 1 分钟';forestPreviewReady=true;
+   showDescentPreview();forestPreviewReady=true;
  }
  $('modes').showModal();
 };
 $('modesClose').onclick=()=>$('modes').close();
 $('eliminationStart').onclick=()=>{if(phase!=='home')return;$('modes').close();loadCourse(0);start(false,null,TRIAL_RULE_V1,'elimination')};
-$('descentStart').onclick=()=>{if(phase!=='home')return;descentReturn={index:courseIndex,generated:course.code?course:null};$('modes').close();loadCourse(0,forestCourse);start(false,null,TRIAL_RULE_V1,'descent')};
+$('descentStart').onclick=()=>{if(phase!=='home')return;descentReturn={index:courseIndex,generated:course.code?course:null};$('modes').close();loadCourse(0,descentChoice||forestCourse);start(false,null,TRIAL_RULE_V1,'descent')};
 $('pursuitStart').onclick=()=>{if(phase!=='home')return;const old=course,climate=old.code?selections.get(old.id):undefined;descentReturn={index:courseIndex,generated:old.code?old:null};$('modes').close();loadCourse(0);if(old.code&&climate!==undefined)selections.set(old.id,climate);start(false,null,TRIAL_RULE_V1,'pursuit')};
 $('checkpointStart').onclick=()=>{if(phase!=='home')return;const old=course,climate=old.code?selections.get(old.id):undefined;descentReturn={index:courseIndex,generated:old.code?old:null};$('modes').close();loadCourse(0);if(old.code&&climate!==undefined)selections.set(old.id,climate);start(false,null,TRIAL_RULE_V1,'checkpoint')};
 $('legacyTrial').onclick=()=>{if(phase==='home')start(true,null,TRIAL_RULE_V1)};

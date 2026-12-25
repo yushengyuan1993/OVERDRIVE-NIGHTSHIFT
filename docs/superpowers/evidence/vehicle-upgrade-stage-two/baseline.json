@@ -1,0 +1,98 @@
+{
+  "at": "2026-12-25T11:34:40.521Z",
+  "gitHead": "e04a6af3e8180805a25a70297a775cb98a5bbb40",
+  "gitStatus": [
+    "M docs/superpowers/README.md",
+    " M overdrive.html",
+    " M src/overdrive/game-audio.js",
+    " M src/overdrive/game-career-garage.js",
+    " M src/overdrive/game-race-ui.js",
+    " M src/overdrive/game-render-engine.js",
+    " M src/overdrive/game-render-scene.js",
+    " M src/overdrive/game-simulation.js",
+    " M src/overdrive/game-vehicles.js",
+    " M src/overdrive/game-world.js",
+    " M src/overdrive/game.css",
+    " M src/overdrive/maps.js",
+    " M src/overdrive/template.html",
+    " M tests/map-catalog.cjs",
+    " M tests/overdrive-assembly.cjs",
+    "?? docs/superpowers/discussions/2026-12-25-overdrive-world-tour.md",
+    "?? docs/superpowers/discussions/2026-12-25-shanghai-dawn-stage-one-browser-acceptance.md",
+    "?? docs/superpowers/discussions/2026-12-25-shanghai-dawn-stage-one-implementation.md",
+    "?? docs/superpowers/discussions/2026-12-25-vehicle-upgrade-stage-two-implementation.md",
+    "?? docs/superpowers/evidence/shanghai-stage-one/",
+    "?? docs/superpowers/plans/2026-12-25-shanghai-dawn-stage-one.md",
+    "?? docs/superpowers/plans/2026-12-25-vehicle-upgrade-stage-two.md",
+    "?? idea.md",
+    "?? tests/shanghai-audio.cjs",
+    "?? tests/shanghai-browser-harness.cjs",
+    "?? tests/shanghai-dawn.cjs",
+    "?? tests/shanghai-entry.cjs",
+    "?? tests/shanghai-mesh.cjs",
+    "?? tests/shanghai-stage-one-acceptance.cjs",
+    "?? tests/shanghai-stage-one-drive.cjs",
+    "?? tests/vehicle-stage-two-mesh.cjs",
+    "?? tests/vehicle-stage-two.cjs"
+  ],
+  "browser": null,
+  "files": {
+    "overdrive.html": {
+      "bytes": 424695,
+      "sha256": "6ff9f9f8c63e1b2ec41a381120247cadf442dec8f34db6bb5da9b7419dede82c"
+    },
+    "src/overdrive/game-vehicles.js": {
+      "bytes": 13841,
+      "sha256": "26b57be416fc2577ecb31f96c6f9b2541382a6fed829006651cee7f9a4c5d52c"
+    },
+    "src/overdrive/game-render-engine.js": {
+      "bytes": 34253,
+      "sha256": "cbe1031eb77638c5c0ff26342390a71e30b9afea96f9d44ec998b0f9ee7b8850"
+    },
+    "src/overdrive/game-render-scene.js": {
+      "bytes": 13644,
+      "sha256": "e2e3fb8c53242a89dc350da5045728d065022150e4712e750b9241f9cb587e06"
+    },
+    "src/overdrive/game-audio.js": {
+      "bytes": 13807,
+      "sha256": "a7a837398d8db79c23bda55a6373212787e545338fa0c2aa9d100c4eea5a5bed"
+    },
+    "src/overdrive/game-simulation.js": {
+      "bytes": 28040,
+      "sha256": "6ed69aa13a29185944e15f2320d05cf153a6220e5a4876b71952f09eb00dba94"
+    },
+    "src/overdrive/game-career-garage.js": {
+      "bytes": 18533,
+      "sha256": "c8c2c5c623ca30146b4fcee2a2321101fc4f025fb2c8a345c673e1f1d7fdeb49"
+    },
+    "src/overdrive/game-race-ui.js": {
+      "bytes": 25620,
+      "sha256": "6d70529481da9937264bb366833f445088aa870c5fdc2aaae0c19428901d8983"
+    },
+    "src/overdrive/game-world.js": {
+      "bytes": 33702,
+      "sha256": "f29f5abe72433f2b7116c7937e1b9c304e5fe634a2d076383d6aa3197b43805c"
+    },
+    "src/overdrive/game.css": {
+      "bytes": 61561,
+      "sha256": "268dd26173a91c6d381e463e1915e7e622aaafbb2455b639aaabf27fb509d69d"
+    },
+    "src/overdrive/maps.js": {
+      "bytes": 5504,
+      "sha256": "dea5c6221b28cc0e184fbb7535d448963f117efea14fc34b112ed9c920494154"
+    },
+    "src/overdrive/template.html": {
+      "bytes": 27368,
+      "sha256": "5aac702cb65a7947c26b106873a445eb3fa36b23f68ef6fbace388ac52cebf56"
+    },
+    "AGENTS.md": {
+      "bytes": 1793,
+      "sha256": "a473297e874f56a585e0e812f17e6f04097a285d42799c42dcaa1a6b72bfc329"
+    },
+    ".deploy-overdrive/index.html": {
+      "bytes": 304253,
+      "sha256": "49921df958e67525931e69ba0751579cdb52f07431c6f20fd9b05e979e24b125"
+    }
+  },
+  "check": "overdrive.html 与源码一致（424695 bytes，sha256 6ff9f9f8c63e1b2ec41a381120247cadf442dec8f34db6bb5da9b7419dede82c）"
+}

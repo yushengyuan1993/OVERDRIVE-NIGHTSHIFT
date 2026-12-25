@@ -1,0 +1,156 @@
+{
+  "passed": 15,
+  "total": 15,
+  "failed": 0,
+  "elapsedMs": 161723,
+  "method": "desktop Chrome headless + SwiftShader WebGL2 viewport simulation 375x667 (not physical phone); real keyboard events steering/nitro; full rendering; natural full single-lap run; test probes only observed, no physics/score override",
+  "natural": [
+    {
+      "tag": "L07-loginout-resume",
+      "model": 6,
+      "loggedIn": false,
+      "finish": 62.35724708005924,
+      "gameTime": 62.35724708005924,
+      "wallMs": 76687,
+      "switchMs": 665,
+      "frames": {
+        "n": 331,
+        "median": 200,
+        "p95": 416.6000000000022,
+        "max": 1183.4000000000015,
+        "workN": 331,
+        "workMedian": 1,
+        "workP95": 1.8,
+        "workMax": 1193.7
+      },
+      "impacts": 4,
+      "padHits": 0,
+      "steerOps": 66,
+      "maxAbsX": 3.419292433551425,
+      "snaps": {
+        "start": 129.38790666308645,
+        "mid": 2408.8850424069005,
+        "late": 4301.167766366744
+      },
+      "pauseMode": "resume",
+      "pausedDone": true
+    },
+    {
+      "tag": "V08-login-restart",
+      "model": 7,
+      "loggedIn": true,
+      "finish": 55.723700513225474,
+      "gameTime": 55.723700513225474,
+      "wallMs": 69721,
+      "switchMs": 806,
+      "frames": {
+        "n": 339,
+        "median": 200,
+        "p95": 300.10000000000036,
+        "max": 850,
+        "workN": 339,
+        "workMedian": 1.1,
+        "workP95": 1.9,
+        "workMax": 846.3
+      },
+      "impacts": 2,
+      "padHits": 0,
+      "steerOps": 65,
+      "maxAbsX": 8.411133607251363,
+      "snaps": {
+        "start": 128.3618553416265,
+        "mid": 2413.0742777837754,
+        "late": 4314.6935459090855
+      },
+      "pauseMode": "restart",
+      "restartedDone": true
+    }
+  ],
+  "results": [
+    {
+      "name": "L07-loginout-resume 自然驾驶中暂停面板",
+      "ok": true,
+      "detail": "{\"phase\":\"paused\",\"cap\":\"比赛已暂停\",\"d\":213.4741037107775}"
+    },
+    {
+      "name": "L07-loginout-resume 自然驾驶继续比赛保持里程",
+      "ok": true,
+      "detail": "{\"before\":213.4741037107775,\"after\":213.4741037107775}"
+    },
+    {
+      "name": "L07-loginout-resume 完整自然驾驶抵达终点",
+      "ok": true,
+      "detail": "{\"finish\":{\"finish\":62.35724708005924,\"d\":4791.0835871893,\"hero\":{\"model\":6,\"setupRole\":\"轻量\"},\"impacts\":4},\"wallMs\":76687,\"switchMs\":665,\"snaps\":{\"start\":129.38790666308645,\"mid\":2408.8850424069005,\"late\":4301.167766366744}}"
+    },
+    {
+      "name": "L07-loginout-resume 自然驾驶使用新车属性且无 WebGL 错误",
+      "ok": true,
+      "detail": "{\"hero\":{\"model\":6,\"setupRole\":\"轻量\"},\"gl\":{\"shaders\":14,\"programs\":7,\"lost\":0}}"
+    },
+    {
+      "name": "L07-loginout-resume 完赛结算显示完成与距离",
+      "ok": true,
+      "detail": "{\"open\":true,\"result\":\"完成 · 第 6 名\",\"caption\":\"上海 · 浦江破晓 · 单程穿越\",\"stats\":\"本局用时01:02.357行驶距离4.79 km说明本局不计生涯奖励\",\"again\":\"再试一次\",\"exit\":true}"
+    },
+    {
+      "name": "L07-loginout-resume 完赛后再试保持上海与新车",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"course\":\"shanghai-dawn\",\"hero\":{\"model\":6,\"setupRole\":\"轻量\"}}"
+    },
+    {
+      "name": "L07-loginout-resume 返回首页恢复原地图/天气并保持新车",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"port\",\"weather\":\"clear\"},\"back\":{\"course\":\"port\",\"weather\":\"clear\",\"selected\":6}}"
+    },
+    {
+      "name": "L07-loginout-resume 自然驾驶无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "V08-login-restart 自然驾驶暂停后重开重置里程/时间",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"elapsed\":0,\"d\":0,\"hero\":{\"model\":7,\"setupRole\":\"巡航\"}}"
+    },
+    {
+      "name": "V08-login-restart 完整自然驾驶抵达终点",
+      "ok": true,
+      "detail": "{\"finish\":{\"finish\":55.723700513225474,\"d\":4791.104634675137,\"hero\":{\"model\":7,\"setupRole\":\"巡航\"},\"impacts\":2},\"wallMs\":69721,\"switchMs\":806,\"snaps\":{\"start\":128.3618553416265,\"mid\":2413.0742777837754,\"late\":4314.6935459090855}}"
+    },
+    {
+      "name": "V08-login-restart 自然驾驶使用新车属性且无 WebGL 错误",
+      "ok": true,
+      "detail": "{\"hero\":{\"model\":7,\"setupRole\":\"巡航\"},\"gl\":{\"shaders\":14,\"programs\":7,\"lost\":0}}"
+    },
+    {
+      "name": "V08-login-restart 完赛结算显示完成与距离",
+      "ok": true,
+      "detail": "{\"open\":true,\"result\":\"完成 · 第 5 名\",\"caption\":\"上海 · 浦江破晓 · 单程穿越\",\"stats\":\"本局用时00:55.724行驶距离4.79 km说明本局不计生涯奖励\",\"again\":\"再试一次\",\"exit\":true}"
+    },
+    {
+      "name": "V08-login-restart 完赛后再试保持上海与新车",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"course\":\"shanghai-dawn\",\"hero\":{\"model\":7,\"setupRole\":\"巡航\"}}"
+    },
+    {
+      "name": "V08-login-restart 返回首页恢复原地图/天气并保持新车",
+      "ok": true,
+      "detail": "{\"before\":{\"course\":\"port\",\"weather\":\"clear\"},\"back\":{\"course\":\"port\",\"weather\":\"clear\",\"selected\":7}}"
+    },
+    {
+      "name": "V08-login-restart 自然驾驶无页面异常",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "screenshots": [
+    "shots/natural-L07-loginout-resume-start.png",
+    "shots/natural-L07-loginout-resume-bridge.png",
+    "shots/natural-L07-loginout-resume-late.png",
+    "shots/natural-L07-loginout-resume-finish.png",
+    "shots/natural-V08-login-restart-start.png",
+    "shots/natural-V08-login-restart-bridge.png",
+    "shots/natural-V08-login-restart-late.png",
+    "shots/natural-V08-login-restart-finish.png"
+  ]
+}

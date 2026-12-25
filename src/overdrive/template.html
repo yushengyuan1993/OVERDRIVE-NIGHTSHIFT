@@ -152,8 +152,10 @@
       <button id="eliminationStart" class="primary">开始淘汰赛</button>
     </section>
     <section class="modeCard modeCardForest">
-      <h3>雾岭下行</h3>
-      <p><span id="descentDetails">雾岭森林 · 约 1 分钟</span><br>从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。</p>
+      <h3>单程穿越</h3>
+      <label for="descentSelect">选择路线</label>
+      <select id="descentSelect" aria-label="选择单程路线"><option value="mist-descent">雾岭下行</option><option value="shanghai-dawn">上海 · 浦江破晓</option></select>
+      <p><span id="descentDetails">雾岭森林 · 约 1 分钟</span><br><span id="descentDescription">从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。</span></p>
       <svg viewBox="0 0 100 100" role="img" aria-label="雾岭下行单程路线预览，青色为起点，橙色为终点"><path id="forestPreview" fill="none" stroke="#66faff" stroke-width="2"/><circle id="forestOrigin" r="2.5" fill="#66faff"/><circle id="forestFinish" r="2.5" fill="#ffb95a"/></svg>
       <button id="descentStart" class="secondary">开始雾岭下行</button>
     </section>

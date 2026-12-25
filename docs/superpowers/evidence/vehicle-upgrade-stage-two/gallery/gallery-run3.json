@@ -1,0 +1,1571 @@
+{
+  "passed": 250,
+  "total": 251,
+  "failed": 1,
+  "elapsedMs": 178904,
+  "method": "desktop Chrome headless + SwiftShader WebGL2 viewport simulation (not physical phone); synthetic local storage & in-memory SDK; real UI clicks/keys; screenshots via Playwright",
+  "diffs": {
+    "A01-front": {
+      "w": 351,
+      "h": 172,
+      "changed": 67,
+      "ratio": 0.0011,
+      "box": [
+        141,
+        84,
+        154,
+        92
+      ]
+    },
+    "A01-side": {
+      "w": 351,
+      "h": 172,
+      "changed": 214,
+      "ratio": 0.0035,
+      "box": [
+        155,
+        90,
+        191,
+        99
+      ]
+    },
+    "A01-rear": {
+      "w": 351,
+      "h": 172,
+      "changed": 161,
+      "ratio": 0.0027,
+      "box": [
+        140,
+        76,
+        211,
+        91
+      ]
+    },
+    "S02-front": {
+      "w": 351,
+      "h": 172,
+      "changed": 80,
+      "ratio": 0.0013,
+      "box": [
+        146,
+        80,
+        250,
+        161
+      ]
+    },
+    "S02-side": {
+      "w": 351,
+      "h": 172,
+      "changed": 57,
+      "ratio": 0.0009,
+      "box": [
+        151,
+        83,
+        208,
+        88
+      ]
+    },
+    "S02-rear": {
+      "w": 351,
+      "h": 172,
+      "changed": 120,
+      "ratio": 0.002,
+      "box": [
+        150,
+        62,
+        202,
+        90
+      ]
+    },
+    "D03-front": {
+      "w": 351,
+      "h": 172,
+      "changed": 171,
+      "ratio": 0.0028,
+      "box": [
+        139,
+        80,
+        252,
+        103
+      ]
+    },
+    "D03-side": {
+      "w": 351,
+      "h": 172,
+      "changed": 362,
+      "ratio": 0.006,
+      "box": [
+        152,
+        83,
+        212,
+        99
+      ]
+    },
+    "D03-rear": {
+      "w": 351,
+      "h": 172,
+      "changed": 398,
+      "ratio": 0.0066,
+      "box": [
+        140,
+        63,
+        211,
+        93
+      ]
+    },
+    "N04-front": {
+      "w": 351,
+      "h": 172,
+      "changed": 866,
+      "ratio": 0.0143,
+      "box": [
+        95,
+        65,
+        275,
+        171
+      ]
+    },
+    "N04-side": {
+      "w": 351,
+      "h": 172,
+      "changed": 1108,
+      "ratio": 0.0184,
+      "box": [
+        88,
+        53,
+        267,
+        163
+      ]
+    },
+    "N04-rear": {
+      "w": 351,
+      "h": 172,
+      "changed": 426,
+      "ratio": 0.0071,
+      "box": [
+        98,
+        52,
+        247,
+        119
+      ]
+    },
+    "X05-front": {
+      "w": 351,
+      "h": 172,
+      "changed": 288,
+      "ratio": 0.0048,
+      "box": [
+        139,
+        81,
+        267,
+        127
+      ]
+    },
+    "X05-side": {
+      "w": 351,
+      "h": 172,
+      "changed": 553,
+      "ratio": 0.0092,
+      "box": [
+        151,
+        83,
+        263,
+        105
+      ]
+    },
+    "X05-rear": {
+      "w": 351,
+      "h": 172,
+      "changed": 431,
+      "ratio": 0.0071,
+      "box": [
+        140,
+        68,
+        211,
+        93
+      ]
+    },
+    "Z06-front": {
+      "w": 351,
+      "h": 172,
+      "changed": 196,
+      "ratio": 0.0032,
+      "box": [
+        145,
+        79,
+        265,
+        155
+      ]
+    },
+    "Z06-side": {
+      "w": 351,
+      "h": 172,
+      "changed": 143,
+      "ratio": 0.0024,
+      "box": [
+        150,
+        68,
+        263,
+        104
+      ]
+    },
+    "Z06-rear": {
+      "w": 351,
+      "h": 172,
+      "changed": 326,
+      "ratio": 0.0054,
+      "box": [
+        144,
+        62,
+        210,
+        93
+      ]
+    }
+  },
+  "baselineShots": [
+    "baseline-head/head-A01-front.png",
+    "baseline-head/head-A01-side.png",
+    "baseline-head/head-A01-rear.png",
+    "baseline-head/head-S02-front.png",
+    "baseline-head/head-S02-side.png",
+    "baseline-head/head-S02-rear.png",
+    "baseline-head/head-D03-front.png",
+    "baseline-head/head-D03-side.png",
+    "baseline-head/head-D03-rear.png",
+    "baseline-head/head-N04-front.png",
+    "baseline-head/head-N04-side.png",
+    "baseline-head/head-N04-rear.png",
+    "baseline-head/head-X05-front.png",
+    "baseline-head/head-X05-side.png",
+    "baseline-head/head-X05-rear.png",
+    "baseline-head/head-Z06-front.png",
+    "baseline-head/head-Z06-side.png",
+    "baseline-head/head-Z06-rear.png"
+  ],
+  "results": [
+    {
+      "name": "p375/未登录 初始页与八款车型数据",
+      "ok": true,
+      "detail": "{\"fleet\":[{\"code\":\"A01\",\"name\":\"白昼\",\"style\":\"双涡轮 · 分体尾翼\",\"jets\":2},{\"code\":\"S02\",\"name\":\"赤焰\",\"style\":\"单核涡轮 · 三角翼\",\"jets\":1},{\"code\":\"D03\",\"name\":\"幻影\",\"style\":\"宽体双舱 · 桥式尾翼\",\"jets\":2},{\"code\":\"N04\",\"name\":\"雷霆\",\"style\":\"四联推进器 · 重型装甲\",\"jets\":4},{\"code\":\"X05\",\"name\":\"极光\",\"style\":\"水滴座舱 · 弧形光翼\",\"jets\":2},{\"code\":\"Z06\",\"name\":\"奇点\",\"style\":\"悬浮环翼 · 环形能量核\",\"jets\":1},{\"code\":\"L07\",\"name\":\"流岚\",\"style\":\"轻量双翼 · 快速出弯\",\"jets\":2},{\"code\":\"V08\",\"name\":\"远航\",\"style\":\"宽体长翼 · 高速巡航\",\"jets\":2}],\"numbers\":[0,1,2,3,4,5,8,9]}"
+    },
+    {
+      "name": "p375/未登录 WebGL 着色器与程序编译/链接成功",
+      "ok": true,
+      "detail": "{\"shaders\":14,\"shaderFail\":[],\"programs\":7,\"progFail\":[],\"errors\":[0],\"lost\":0}"
+    },
+    {
+      "name": "p375/未登录 登录/未登录账号入口状态",
+      "ok": true,
+      "detail": "账号"
+    },
+    {
+      "name": "p375/未登录 首页车库入口可见可点",
+      "ok": true,
+      "detail": "{\"hit\":true,\"w\":44,\"h\":44,\"inView\":true}"
+    },
+    {
+      "name": "p375/未登录 进入车库",
+      "ok": true,
+      "detail": "{\"model\":0,\"pair\":[0,0],\"number\":0,\"options\":[0],\"ids\":[0,1,2,3,4,5,8,9],\"yaw\":0.68,\"pitch\":0.34,\"zoom\":1,\"mode\":0}"
+    },
+    {
+      "name": "p375/未登录 车库无横向溢出",
+      "ok": true,
+      "detail": "{\"docOverflowX\":false,\"garageOverflowX\":false}"
+    },
+    {
+      "name": "p375/未登录 车库主要操作按钮命中且 ≥44px",
+      "ok": true,
+      "detail": "{\"#leaveGarage\":{\"hit\":true,\"w\":86,\"h\":44,\"inView\":true},\"#prevCar\":{\"hit\":true,\"w\":44,\"h\":44,\"inView\":true},\"#nextCar\":{\"hit\":true,\"w\":44,\"h\":44,\"inView\":true},\"#useCar\":{\"hit\":true,\"w\":325,\"h\":44,\"inView\":true},\"#zoomOut\":{\"hit\":true,\"w\":44,\"h\":44,\"inView\":true},\"#zoomIn\":{\"hit\":true,\"w\":44,\"h\":44,\"inView\":true},\"#resetView\":{\"hit\":true,\"w\":44,\"h\":44,\"inView\":true}}"
+    },
+    {
+      "name": "p375/未登录 车漆/尾焰色块共 8+7 且可见色块 ≥44px",
+      "ok": true,
+      "detail": "{\"total\":15,\"visible\":13,\"small\":[]}"
+    },
+    {
+      "name": "p375/未登录 A01 白昼 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"A01\",\"name\":\"白昼\",\"style\":\"均衡型 · 稳定易上手\",\"ratings\":[[\"极速\",85,\"85%\"],[\"加速\",85,\"85%\"],[\"操控\",85,\"85%\"],[\"漂移\",85,\"85%\"]],\"steps\":[true,false,false,false,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 01 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"A01\",\"name\":\"白昼\",\"style\":\"双涡轮 · 分体尾翼\",\"jets\":2},\"setup\":{\"role\":\"均衡\",\"trait\":\"稳定易上手\",\"ratings\":[85,85,85,85],\"speed\":0,\"accel\":1,\"turn\":1,\"slide\":1,\"armor\":1,\"energy\":1}}"
+    },
+    {
+      "name": "p375/未登录 A01 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":0,\"decal\":\"01\",\"options\":[0],\"dom\":{\"code\":\"A01\",\"name\":\"白昼\",\"style\":\"均衡型 · 稳定易上手\",\"ratings\":[[\"极速\",85,\"85%\"],[\"加速\",85,\"85%\"],[\"操控\",85,\"85%\"],[\"漂移\",85,\"85%\"]],\"steps\":[true,false,false,false,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 01 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "p375/未登录 A01 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[0],\"expected\":0}"
+    },
+    {
+      "name": "p375/未登录 第 2 辆切车",
+      "ok": true,
+      "detail": "{\"from\":0,\"switchMs\":36}"
+    },
+    {
+      "name": "p375/未登录 S02 赤焰 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"S02\",\"name\":\"赤焰\",\"style\":\"极速型 · 直道极速高\",\"ratings\":[[\"极速\",99,\"99%\"],[\"加速\",88,\"88%\"],[\"操控\",74,\"74%\"],[\"漂移\",79,\"79%\"]],\"steps\":[false,true,false,false,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 02 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"S02\",\"name\":\"赤焰\",\"style\":\"单核涡轮 · 三角翼\",\"jets\":1},\"setup\":{\"role\":\"极速\",\"trait\":\"直道极速高\",\"ratings\":[99,88,74,79],\"speed\":2.94,\"accel\":1.045,\"turn\":0.835,\"slide\":0.892,\"armor\":1,\"energy\":1}}"
+    },
+    {
+      "name": "p375/未登录 S02 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":1,\"decal\":\"02\",\"options\":[1],\"dom\":{\"code\":\"S02\",\"name\":\"赤焰\",\"style\":\"极速型 · 直道极速高\",\"ratings\":[[\"极速\",99,\"99%\"],[\"加速\",88,\"88%\"],[\"操控\",74,\"74%\"],[\"漂移\",79,\"79%\"]],\"steps\":[false,true,false,false,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 02 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "p375/未登录 S02 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[1],\"expected\":1}"
+    },
+    {
+      "name": "p375/未登录 第 3 辆切车",
+      "ok": true,
+      "detail": "{\"from\":1,\"switchMs\":55}"
+    },
+    {
+      "name": "p375/未登录 D03 幻影 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"D03\",\"name\":\"幻影\",\"style\":\"漂移型 · 漂移升档快\",\"ratings\":[[\"极速\",82,\"82%\"],[\"加速\",85,\"85%\"],[\"操控\",90,\"90%\"],[\"漂移\",99,\"99%\"]],\"steps\":[false,false,true,false,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 03 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"D03\",\"name\":\"幻影\",\"style\":\"宽体双舱 · 桥式尾翼\",\"jets\":2},\"setup\":{\"role\":\"漂移\",\"trait\":\"漂移升档快\",\"ratings\":[82,85,90,99],\"speed\":-0.63,\"accel\":1,\"turn\":1.075,\"slide\":1.252,\"armor\":1,\"energy\":1}}"
+    },
+    {
+      "name": "p375/未登录 D03 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":2,\"decal\":\"03\",\"options\":[2],\"dom\":{\"code\":\"D03\",\"name\":\"幻影\",\"style\":\"漂移型 · 漂移升档快\",\"ratings\":[[\"极速\",82,\"82%\"],[\"加速\",85,\"85%\"],[\"操控\",90,\"90%\"],[\"漂移\",99,\"99%\"]],\"steps\":[false,false,true,false,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 03 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "p375/未登录 D03 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[2],\"expected\":2}"
+    },
+    {
+      "name": "p375/未登录 第 4 辆切车",
+      "ok": true,
+      "detail": "{\"from\":2,\"switchMs\":173}"
+    },
+    {
+      "name": "p375/未登录 N04 雷霆 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"N04\",\"name\":\"雷霆\",\"style\":\"重装型 · 碰撞损速少\",\"ratings\":[[\"极速\",92,\"92%\"],[\"加速\",80,\"80%\"],[\"操控\",78,\"78%\"],[\"漂移\",76,\"76%\"]],\"steps\":[false,false,false,true,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 04 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"N04\",\"name\":\"雷霆\",\"style\":\"四联推进器 · 重型装甲\",\"jets\":4},\"setup\":{\"role\":\"重装\",\"trait\":\"碰撞损速少\",\"ratings\":[92,80,78,76],\"speed\":1.47,\"accel\":0.925,\"turn\":0.895,\"slide\":0.8380000000000001,\"armor\":0.46,\"energy\":1}}"
+    },
+    {
+      "name": "p375/未登录 N04 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":3,\"decal\":\"04\",\"options\":[3],\"dom\":{\"code\":\"N04\",\"name\":\"雷霆\",\"style\":\"重装型 · 碰撞损速少\",\"ratings\":[[\"极速\",92,\"92%\"],[\"加速\",80,\"80%\"],[\"操控\",78,\"78%\"],[\"漂移\",76,\"76%\"]],\"steps\":[false,false,false,true,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 04 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "p375/未登录 N04 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[3],\"expected\":3}"
+    },
+    {
+      "name": "p375/未登录 第 5 辆切车",
+      "ok": true,
+      "detail": "{\"from\":3,\"switchMs\":37}"
+    },
+    {
+      "name": "p375/未登录 X05 极光 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"X05\",\"name\":\"极光\",\"style\":\"灵活型 · 转向更灵敏\",\"ratings\":[[\"极速\",83,\"83%\"],[\"加速\",90,\"90%\"],[\"操控\",99,\"99%\"],[\"漂移\",88,\"88%\"]],\"steps\":[false,false,false,false,true,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 05 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"X05\",\"name\":\"极光\",\"style\":\"水滴座舱 · 弧形光翼\",\"jets\":2},\"setup\":{\"role\":\"灵活\",\"trait\":\"转向更灵敏\",\"ratings\":[83,90,99,88],\"speed\":-0.42,\"accel\":1.075,\"turn\":1.21,\"slide\":1.054,\"armor\":1,\"energy\":1}}"
+    },
+    {
+      "name": "p375/未登录 X05 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":4,\"decal\":\"05\",\"options\":[4],\"dom\":{\"code\":\"X05\",\"name\":\"极光\",\"style\":\"灵活型 · 转向更灵敏\",\"ratings\":[[\"极速\",83,\"83%\"],[\"加速\",90,\"90%\"],[\"操控\",99,\"99%\"],[\"漂移\",88,\"88%\"]],\"steps\":[false,false,false,false,true,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 05 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "p375/未登录 X05 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[4],\"expected\":4}"
+    },
+    {
+      "name": "p375/未登录 第 6 辆切车",
+      "ok": true,
+      "detail": "{\"from\":4,\"switchMs\":37}"
+    },
+    {
+      "name": "p375/未登录 Z06 奇点 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"Z06\",\"name\":\"奇点\",\"style\":\"超频型 · 超频蓄能快\",\"ratings\":[[\"极速\",95,\"95%\"],[\"加速\",96,\"96%\"],[\"操控\",77,\"77%\"],[\"漂移\",82,\"82%\"]],\"steps\":[false,false,false,false,false,true,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 06 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"Z06\",\"name\":\"奇点\",\"style\":\"悬浮环翼 · 环形能量核\",\"jets\":1},\"setup\":{\"role\":\"超频\",\"trait\":\"超频蓄能快\",\"ratings\":[95,96,77,82],\"speed\":2.1,\"accel\":1.165,\"turn\":0.88,\"slide\":0.946,\"armor\":1,\"energy\":1.18}}"
+    },
+    {
+      "name": "p375/未登录 Z06 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":5,\"decal\":\"06\",\"options\":[5],\"dom\":{\"code\":\"Z06\",\"name\":\"奇点\",\"style\":\"超频型 · 超频蓄能快\",\"ratings\":[[\"极速\",95,\"95%\"],[\"加速\",96,\"96%\"],[\"操控\",77,\"77%\"],[\"漂移\",82,\"82%\"]],\"steps\":[false,false,false,false,false,true,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 06 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "p375/未登录 Z06 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[5],\"expected\":5}"
+    },
+    {
+      "name": "p375/未登录 第 7 辆切车",
+      "ok": true,
+      "detail": "{\"from\":5,\"switchMs\":157}"
+    },
+    {
+      "name": "p375/未登录 L07 流岚 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"L07\",\"name\":\"流岚\",\"style\":\"轻量型 · 加速灵敏、极速适中\",\"ratings\":[[\"极速\",80,\"80%\"],[\"加速\",99,\"99%\"],[\"操控\",94,\"94%\"],[\"漂移\",88,\"88%\"]],\"steps\":[false,false,false,false,false,false,true,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 07 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"L07\",\"name\":\"流岚\",\"style\":\"轻量双翼 · 快速出弯\",\"jets\":2},\"setup\":{\"role\":\"轻量\",\"trait\":\"加速灵敏、极速适中\",\"ratings\":[80,99,94,88],\"speed\":-1.05,\"accel\":1.21,\"turn\":1.135,\"slide\":1.054,\"armor\":1,\"energy\":1}}"
+    },
+    {
+      "name": "p375/未登录 L07 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":8,\"decal\":\"07\",\"options\":[8],\"dom\":{\"code\":\"L07\",\"name\":\"流岚\",\"style\":\"轻量型 · 加速灵敏、极速适中\",\"ratings\":[[\"极速\",80,\"80%\"],[\"加速\",99,\"99%\"],[\"操控\",94,\"94%\"],[\"漂移\",88,\"88%\"]],\"steps\":[false,false,false,false,false,false,true,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 07 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "p375/未登录 L07 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[8],\"expected\":8}"
+    },
+    {
+      "name": "p375/未登录 第 8 辆切车",
+      "ok": true,
+      "detail": "{\"from\":6,\"switchMs\":52}"
+    },
+    {
+      "name": "p375/未登录 V08 远航 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"V08\",\"name\":\"远航\",\"style\":\"巡航型 · 高速稳定、加速较缓\",\"ratings\":[[\"极速\",97,\"97%\"],[\"加速\",78,\"78%\"],[\"操控\",88,\"88%\"],[\"漂移\",80,\"80%\"]],\"steps\":[false,false,false,false,false,false,false,true],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 08 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"V08\",\"name\":\"远航\",\"style\":\"宽体长翼 · 高速巡航\",\"jets\":2},\"setup\":{\"role\":\"巡航\",\"trait\":\"高速稳定、加速较缓\",\"ratings\":[97,78,88,80],\"speed\":2.52,\"accel\":0.895,\"turn\":1.045,\"slide\":0.91,\"armor\":1,\"energy\":1}}"
+    },
+    {
+      "name": "p375/未登录 V08 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":9,\"decal\":\"08\",\"options\":[9],\"dom\":{\"code\":\"V08\",\"name\":\"远航\",\"style\":\"巡航型 · 高速稳定、加速较缓\",\"ratings\":[[\"极速\",97,\"97%\"],[\"加速\",78,\"78%\"],[\"操控\",88,\"88%\"],[\"漂移\",80,\"80%\"]],\"steps\":[false,false,false,false,false,false,false,true],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 08 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "p375/未登录 V08 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[9],\"expected\":9}"
+    },
+    {
+      "name": "p375 流岚自定义车漆/尾焰选中",
+      "ok": true,
+      "detail": "{\"model\":6,\"pair\":[3,2],\"number\":8,\"options\":[8],\"ids\":[0,1,2,3,4,5,8,9],\"yaw\":0.68,\"pitch\":0.34,\"zoom\":1,\"mode\":0}"
+    },
+    {
+      "name": "p375 远航自定义车漆/尾焰选中",
+      "ok": true,
+      "detail": "{\"model\":7,\"pair\":[5,4],\"number\":9,\"options\":[9],\"ids\":[0,1,2,3,4,5,8,9],\"yaw\":0.68,\"pitch\":0.34,\"zoom\":1,\"mode\":0}"
+    },
+    {
+      "name": "p375/未登录 返回首页且状态正常",
+      "ok": true,
+      "detail": "{\"after\":\"home\",\"errors\":[]}"
+    },
+    {
+      "name": "p375/未登录 全程无 WebGL 错误/上下文丢失",
+      "ok": true,
+      "detail": "{\"errors\":[0],\"lost\":0}"
+    },
+    {
+      "name": "p375/登录 初始页与八款车型数据",
+      "ok": true,
+      "detail": "{\"fleet\":[{\"code\":\"A01\",\"name\":\"白昼\",\"style\":\"双涡轮 · 分体尾翼\",\"jets\":2},{\"code\":\"S02\",\"name\":\"赤焰\",\"style\":\"单核涡轮 · 三角翼\",\"jets\":1},{\"code\":\"D03\",\"name\":\"幻影\",\"style\":\"宽体双舱 · 桥式尾翼\",\"jets\":2},{\"code\":\"N04\",\"name\":\"雷霆\",\"style\":\"四联推进器 · 重型装甲\",\"jets\":4},{\"code\":\"X05\",\"name\":\"极光\",\"style\":\"水滴座舱 · 弧形光翼\",\"jets\":2},{\"code\":\"Z06\",\"name\":\"奇点\",\"style\":\"悬浮环翼 · 环形能量核\",\"jets\":1},{\"code\":\"L07\",\"name\":\"流岚\",\"style\":\"轻量双翼 · 快速出弯\",\"jets\":2},{\"code\":\"V08\",\"name\":\"远航\",\"style\":\"宽体长翼 · 高速巡航\",\"jets\":2}],\"numbers\":[0,1,2,3,4,5,8,9]}"
+    },
+    {
+      "name": "p375/登录 WebGL 着色器与程序编译/链接成功",
+      "ok": true,
+      "detail": "{\"shaders\":14,\"shaderFail\":[],\"programs\":7,\"progFail\":[],\"errors\":[0],\"lost\":0}"
+    },
+    {
+      "name": "p375/登录 登录/未登录账号入口状态",
+      "ok": true,
+      "detail": "已登录"
+    },
+    {
+      "name": "p375/登录 首页车库入口可见可点",
+      "ok": true,
+      "detail": "{\"hit\":true,\"w\":44,\"h\":44,\"inView\":true}"
+    },
+    {
+      "name": "p375/登录 进入车库",
+      "ok": true,
+      "detail": "{\"model\":0,\"pair\":[0,0],\"number\":0,\"options\":[0],\"ids\":[0,1,2,3,4,5,8,9],\"yaw\":0.68,\"pitch\":0.34,\"zoom\":1,\"mode\":0}"
+    },
+    {
+      "name": "p375/登录 车库无横向溢出",
+      "ok": true,
+      "detail": "{\"docOverflowX\":false,\"garageOverflowX\":false}"
+    },
+    {
+      "name": "p375/登录 车库主要操作按钮命中且 ≥44px",
+      "ok": true,
+      "detail": "{\"#leaveGarage\":{\"hit\":true,\"w\":86,\"h\":44,\"inView\":true},\"#prevCar\":{\"hit\":true,\"w\":44,\"h\":44,\"inView\":true},\"#nextCar\":{\"hit\":true,\"w\":44,\"h\":44,\"inView\":true},\"#useCar\":{\"hit\":true,\"w\":325,\"h\":44,\"inView\":true},\"#zoomOut\":{\"hit\":true,\"w\":44,\"h\":44,\"inView\":true},\"#zoomIn\":{\"hit\":true,\"w\":44,\"h\":44,\"inView\":true},\"#resetView\":{\"hit\":true,\"w\":44,\"h\":44,\"inView\":true}}"
+    },
+    {
+      "name": "p375/登录 车漆/尾焰色块共 8+7 且可见色块 ≥44px",
+      "ok": true,
+      "detail": "{\"total\":15,\"visible\":13,\"small\":[]}"
+    },
+    {
+      "name": "p375/登录 A01 白昼 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"A01\",\"name\":\"白昼\",\"style\":\"均衡型 · 稳定易上手\",\"ratings\":[[\"极速\",85,\"85%\"],[\"加速\",85,\"85%\"],[\"操控\",85,\"85%\"],[\"漂移\",85,\"85%\"]],\"steps\":[true,false,false,false,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 01 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"A01\",\"name\":\"白昼\",\"style\":\"双涡轮 · 分体尾翼\",\"jets\":2},\"setup\":{\"role\":\"均衡\",\"trait\":\"稳定易上手\",\"ratings\":[85,85,85,85],\"speed\":0,\"accel\":1,\"turn\":1,\"slide\":1,\"armor\":1,\"energy\":1}}"
+    },
+    {
+      "name": "p375/登录 A01 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":0,\"decal\":\"01\",\"options\":[0],\"dom\":{\"code\":\"A01\",\"name\":\"白昼\",\"style\":\"均衡型 · 稳定易上手\",\"ratings\":[[\"极速\",85,\"85%\"],[\"加速\",85,\"85%\"],[\"操控\",85,\"85%\"],[\"漂移\",85,\"85%\"]],\"steps\":[true,false,false,false,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 01 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "p375/登录 A01 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[0],\"expected\":0}"
+    },
+    {
+      "name": "p375/登录 第 2 辆切车",
+      "ok": true,
+      "detail": "{\"from\":0,\"switchMs\":52}"
+    },
+    {
+      "name": "p375/登录 S02 赤焰 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"S02\",\"name\":\"赤焰\",\"style\":\"极速型 · 直道极速高\",\"ratings\":[[\"极速\",99,\"99%\"],[\"加速\",88,\"88%\"],[\"操控\",74,\"74%\"],[\"漂移\",79,\"79%\"]],\"steps\":[false,true,false,false,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 02 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"S02\",\"name\":\"赤焰\",\"style\":\"单核涡轮 · 三角翼\",\"jets\":1},\"setup\":{\"role\":\"极速\",\"trait\":\"直道极速高\",\"ratings\":[99,88,74,79],\"speed\":2.94,\"accel\":1.045,\"turn\":0.835,\"slide\":0.892,\"armor\":1,\"energy\":1}}"
+    },
+    {
+      "name": "p375/登录 S02 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":1,\"decal\":\"02\",\"options\":[1],\"dom\":{\"code\":\"S02\",\"name\":\"赤焰\",\"style\":\"极速型 · 直道极速高\",\"ratings\":[[\"极速\",99,\"99%\"],[\"加速\",88,\"88%\"],[\"操控\",74,\"74%\"],[\"漂移\",79,\"79%\"]],\"steps\":[false,true,false,false,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 02 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "p375/登录 S02 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[1],\"expected\":1}"
+    },
+    {
+      "name": "p375/登录 第 3 辆切车",
+      "ok": true,
+      "detail": "{\"from\":1,\"switchMs\":111}"
+    },
+    {
+      "name": "p375/登录 D03 幻影 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"D03\",\"name\":\"幻影\",\"style\":\"漂移型 · 漂移升档快\",\"ratings\":[[\"极速\",82,\"82%\"],[\"加速\",85,\"85%\"],[\"操控\",90,\"90%\"],[\"漂移\",99,\"99%\"]],\"steps\":[false,false,true,false,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 03 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"D03\",\"name\":\"幻影\",\"style\":\"宽体双舱 · 桥式尾翼\",\"jets\":2},\"setup\":{\"role\":\"漂移\",\"trait\":\"漂移升档快\",\"ratings\":[82,85,90,99],\"speed\":-0.63,\"accel\":1,\"turn\":1.075,\"slide\":1.252,\"armor\":1,\"energy\":1}}"
+    },
+    {
+      "name": "p375/登录 D03 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":2,\"decal\":\"03\",\"options\":[2],\"dom\":{\"code\":\"D03\",\"name\":\"幻影\",\"style\":\"漂移型 · 漂移升档快\",\"ratings\":[[\"极速\",82,\"82%\"],[\"加速\",85,\"85%\"],[\"操控\",90,\"90%\"],[\"漂移\",99,\"99%\"]],\"steps\":[false,false,true,false,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 03 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "p375/登录 D03 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[2],\"expected\":2}"
+    },
+    {
+      "name": "p375/登录 第 4 辆切车",
+      "ok": true,
+      "detail": "{\"from\":2,\"switchMs\":46}"
+    },
+    {
+      "name": "p375/登录 N04 雷霆 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"N04\",\"name\":\"雷霆\",\"style\":\"重装型 · 碰撞损速少\",\"ratings\":[[\"极速\",92,\"92%\"],[\"加速\",80,\"80%\"],[\"操控\",78,\"78%\"],[\"漂移\",76,\"76%\"]],\"steps\":[false,false,false,true,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 04 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"N04\",\"name\":\"雷霆\",\"style\":\"四联推进器 · 重型装甲\",\"jets\":4},\"setup\":{\"role\":\"重装\",\"trait\":\"碰撞损速少\",\"ratings\":[92,80,78,76],\"speed\":1.47,\"accel\":0.925,\"turn\":0.895,\"slide\":0.8380000000000001,\"armor\":0.46,\"energy\":1}}"
+    },
+    {
+      "name": "p375/登录 N04 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":3,\"decal\":\"04\",\"options\":[3],\"dom\":{\"code\":\"N04\",\"name\":\"雷霆\",\"style\":\"重装型 · 碰撞损速少\",\"ratings\":[[\"极速\",92,\"92%\"],[\"加速\",80,\"80%\"],[\"操控\",78,\"78%\"],[\"漂移\",76,\"76%\"]],\"steps\":[false,false,false,true,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 04 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "p375/登录 N04 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[3],\"expected\":3}"
+    },
+    {
+      "name": "p375/登录 第 5 辆切车",
+      "ok": true,
+      "detail": "{\"from\":3,\"switchMs\":39}"
+    },
+    {
+      "name": "p375/登录 X05 极光 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"X05\",\"name\":\"极光\",\"style\":\"灵活型 · 转向更灵敏\",\"ratings\":[[\"极速\",83,\"83%\"],[\"加速\",90,\"90%\"],[\"操控\",99,\"99%\"],[\"漂移\",88,\"88%\"]],\"steps\":[false,false,false,false,true,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 05 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"X05\",\"name\":\"极光\",\"style\":\"水滴座舱 · 弧形光翼\",\"jets\":2},\"setup\":{\"role\":\"灵活\",\"trait\":\"转向更灵敏\",\"ratings\":[83,90,99,88],\"speed\":-0.42,\"accel\":1.075,\"turn\":1.21,\"slide\":1.054,\"armor\":1,\"energy\":1}}"
+    },
+    {
+      "name": "p375/登录 X05 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":4,\"decal\":\"05\",\"options\":[4],\"dom\":{\"code\":\"X05\",\"name\":\"极光\",\"style\":\"灵活型 · 转向更灵敏\",\"ratings\":[[\"极速\",83,\"83%\"],[\"加速\",90,\"90%\"],[\"操控\",99,\"99%\"],[\"漂移\",88,\"88%\"]],\"steps\":[false,false,false,false,true,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 05 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "p375/登录 X05 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[4],\"expected\":4}"
+    },
+    {
+      "name": "p375/登录 第 6 辆切车",
+      "ok": true,
+      "detail": "{\"from\":4,\"switchMs\":45}"
+    },
+    {
+      "name": "p375/登录 Z06 奇点 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"Z06\",\"name\":\"奇点\",\"style\":\"超频型 · 超频蓄能快\",\"ratings\":[[\"极速\",95,\"95%\"],[\"加速\",96,\"96%\"],[\"操控\",77,\"77%\"],[\"漂移\",82,\"82%\"]],\"steps\":[false,false,false,false,false,true,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 06 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"Z06\",\"name\":\"奇点\",\"style\":\"悬浮环翼 · 环形能量核\",\"jets\":1},\"setup\":{\"role\":\"超频\",\"trait\":\"超频蓄能快\",\"ratings\":[95,96,77,82],\"speed\":2.1,\"accel\":1.165,\"turn\":0.88,\"slide\":0.946,\"armor\":1,\"energy\":1.18}}"
+    },
+    {
+      "name": "p375/登录 Z06 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":5,\"decal\":\"06\",\"options\":[5],\"dom\":{\"code\":\"Z06\",\"name\":\"奇点\",\"style\":\"超频型 · 超频蓄能快\",\"ratings\":[[\"极速\",95,\"95%\"],[\"加速\",96,\"96%\"],[\"操控\",77,\"77%\"],[\"漂移\",82,\"82%\"]],\"steps\":[false,false,false,false,false,true,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 06 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "p375/登录 Z06 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[5],\"expected\":5}"
+    },
+    {
+      "name": "p375/登录 第 7 辆切车",
+      "ok": true,
+      "detail": "{\"from\":5,\"switchMs\":43}"
+    },
+    {
+      "name": "p375/登录 L07 流岚 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"L07\",\"name\":\"流岚\",\"style\":\"轻量型 · 加速灵敏、极速适中\",\"ratings\":[[\"极速\",80,\"80%\"],[\"加速\",99,\"99%\"],[\"操控\",94,\"94%\"],[\"漂移\",88,\"88%\"]],\"steps\":[false,false,false,false,false,false,true,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 07 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"L07\",\"name\":\"流岚\",\"style\":\"轻量双翼 · 快速出弯\",\"jets\":2},\"setup\":{\"role\":\"轻量\",\"trait\":\"加速灵敏、极速适中\",\"ratings\":[80,99,94,88],\"speed\":-1.05,\"accel\":1.21,\"turn\":1.135,\"slide\":1.054,\"armor\":1,\"energy\":1}}"
+    },
+    {
+      "name": "p375/登录 L07 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":8,\"decal\":\"07\",\"options\":[8],\"dom\":{\"code\":\"L07\",\"name\":\"流岚\",\"style\":\"轻量型 · 加速灵敏、极速适中\",\"ratings\":[[\"极速\",80,\"80%\"],[\"加速\",99,\"99%\"],[\"操控\",94,\"94%\"],[\"漂移\",88,\"88%\"]],\"steps\":[false,false,false,false,false,false,true,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 07 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "p375/登录 L07 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[8],\"expected\":8}"
+    },
+    {
+      "name": "p375/登录 第 8 辆切车",
+      "ok": true,
+      "detail": "{\"from\":6,\"switchMs\":56}"
+    },
+    {
+      "name": "p375/登录 V08 远航 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"V08\",\"name\":\"远航\",\"style\":\"巡航型 · 高速稳定、加速较缓\",\"ratings\":[[\"极速\",97,\"97%\"],[\"加速\",78,\"78%\"],[\"操控\",88,\"88%\"],[\"漂移\",80,\"80%\"]],\"steps\":[false,false,false,false,false,false,false,true],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 08 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"V08\",\"name\":\"远航\",\"style\":\"宽体长翼 · 高速巡航\",\"jets\":2},\"setup\":{\"role\":\"巡航\",\"trait\":\"高速稳定、加速较缓\",\"ratings\":[97,78,88,80],\"speed\":2.52,\"accel\":0.895,\"turn\":1.045,\"slide\":0.91,\"armor\":1,\"energy\":1}}"
+    },
+    {
+      "name": "p375/登录 V08 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":9,\"decal\":\"08\",\"options\":[9],\"dom\":{\"code\":\"V08\",\"name\":\"远航\",\"style\":\"巡航型 · 高速稳定、加速较缓\",\"ratings\":[[\"极速\",97,\"97%\"],[\"加速\",78,\"78%\"],[\"操控\",88,\"88%\"],[\"漂移\",80,\"80%\"]],\"steps\":[false,false,false,false,false,false,false,true],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 08 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "p375/登录 V08 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[9],\"expected\":9}"
+    },
+    {
+      "name": "p375/登录 返回首页且状态正常",
+      "ok": true,
+      "detail": "{\"after\":\"home\",\"errors\":[]}"
+    },
+    {
+      "name": "p375/登录 全程无 WebGL 错误/上下文丢失",
+      "ok": true,
+      "detail": "{\"errors\":[0],\"lost\":0}"
+    },
+    {
+      "name": "l667/未登录 初始页与八款车型数据",
+      "ok": true,
+      "detail": "{\"fleet\":[{\"code\":\"A01\",\"name\":\"白昼\",\"style\":\"双涡轮 · 分体尾翼\",\"jets\":2},{\"code\":\"S02\",\"name\":\"赤焰\",\"style\":\"单核涡轮 · 三角翼\",\"jets\":1},{\"code\":\"D03\",\"name\":\"幻影\",\"style\":\"宽体双舱 · 桥式尾翼\",\"jets\":2},{\"code\":\"N04\",\"name\":\"雷霆\",\"style\":\"四联推进器 · 重型装甲\",\"jets\":4},{\"code\":\"X05\",\"name\":\"极光\",\"style\":\"水滴座舱 · 弧形光翼\",\"jets\":2},{\"code\":\"Z06\",\"name\":\"奇点\",\"style\":\"悬浮环翼 · 环形能量核\",\"jets\":1},{\"code\":\"L07\",\"name\":\"流岚\",\"style\":\"轻量双翼 · 快速出弯\",\"jets\":2},{\"code\":\"V08\",\"name\":\"远航\",\"style\":\"宽体长翼 · 高速巡航\",\"jets\":2}],\"numbers\":[0,1,2,3,4,5,8,9]}"
+    },
+    {
+      "name": "l667/未登录 WebGL 着色器与程序编译/链接成功",
+      "ok": true,
+      "detail": "{\"shaders\":14,\"shaderFail\":[],\"programs\":7,\"progFail\":[],\"errors\":[0],\"lost\":0}"
+    },
+    {
+      "name": "l667/未登录 登录/未登录账号入口状态",
+      "ok": true,
+      "detail": "账号"
+    },
+    {
+      "name": "l667/未登录 首页车库入口可见可点",
+      "ok": true,
+      "detail": "{\"hit\":true,\"w\":74,\"h\":44,\"inView\":true}"
+    },
+    {
+      "name": "l667/未登录 进入车库",
+      "ok": true,
+      "detail": "{\"model\":0,\"pair\":[0,0],\"number\":0,\"options\":[0],\"ids\":[0,1,2,3,4,5,8,9],\"yaw\":0.68,\"pitch\":0.34,\"zoom\":1,\"mode\":0}"
+    },
+    {
+      "name": "l667/未登录 车库无横向溢出",
+      "ok": true,
+      "detail": "{\"docOverflowX\":false,\"garageOverflowX\":false}"
+    },
+    {
+      "name": "l667/未登录 车库主要操作按钮命中且 ≥44px",
+      "ok": true,
+      "detail": "{\"#leaveGarage\":{\"hit\":true,\"w\":86,\"h\":44,\"inView\":true},\"#prevCar\":{\"hit\":true,\"w\":44,\"h\":44,\"inView\":true},\"#nextCar\":{\"hit\":true,\"w\":44,\"h\":44,\"inView\":true},\"#useCar\":{\"hit\":true,\"w\":249,\"h\":44,\"inView\":true},\"#zoomOut\":{\"hit\":true,\"w\":44,\"h\":44,\"inView\":true},\"#zoomIn\":{\"hit\":true,\"w\":44,\"h\":44,\"inView\":true},\"#resetView\":{\"hit\":true,\"w\":44,\"h\":44,\"inView\":true}}"
+    },
+    {
+      "name": "l667/未登录 车漆/尾焰色块共 8+7 且可见色块 ≥44px",
+      "ok": true,
+      "detail": "{\"total\":15,\"visible\":13,\"small\":[]}"
+    },
+    {
+      "name": "l667/未登录 A01 白昼 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"A01\",\"name\":\"白昼\",\"style\":\"均衡型 · 稳定易上手\",\"ratings\":[[\"极速\",85,\"85%\"],[\"加速\",85,\"85%\"],[\"操控\",85,\"85%\"],[\"漂移\",85,\"85%\"]],\"steps\":[true,false,false,false,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 01 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"A01\",\"name\":\"白昼\",\"style\":\"双涡轮 · 分体尾翼\",\"jets\":2},\"setup\":{\"role\":\"均衡\",\"trait\":\"稳定易上手\",\"ratings\":[85,85,85,85],\"speed\":0,\"accel\":1,\"turn\":1,\"slide\":1,\"armor\":1,\"energy\":1}}"
+    },
+    {
+      "name": "l667/未登录 A01 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":0,\"decal\":\"01\",\"options\":[0],\"dom\":{\"code\":\"A01\",\"name\":\"白昼\",\"style\":\"均衡型 · 稳定易上手\",\"ratings\":[[\"极速\",85,\"85%\"],[\"加速\",85,\"85%\"],[\"操控\",85,\"85%\"],[\"漂移\",85,\"85%\"]],\"steps\":[true,false,false,false,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 01 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "l667/未登录 A01 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[0],\"expected\":0}"
+    },
+    {
+      "name": "l667/未登录 第 2 辆切车",
+      "ok": true,
+      "detail": "{\"from\":0,\"switchMs\":131}"
+    },
+    {
+      "name": "l667/未登录 S02 赤焰 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"S02\",\"name\":\"赤焰\",\"style\":\"极速型 · 直道极速高\",\"ratings\":[[\"极速\",99,\"99%\"],[\"加速\",88,\"88%\"],[\"操控\",74,\"74%\"],[\"漂移\",79,\"79%\"]],\"steps\":[false,true,false,false,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 02 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"S02\",\"name\":\"赤焰\",\"style\":\"单核涡轮 · 三角翼\",\"jets\":1},\"setup\":{\"role\":\"极速\",\"trait\":\"直道极速高\",\"ratings\":[99,88,74,79],\"speed\":2.94,\"accel\":1.045,\"turn\":0.835,\"slide\":0.892,\"armor\":1,\"energy\":1}}"
+    },
+    {
+      "name": "l667/未登录 S02 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":1,\"decal\":\"02\",\"options\":[1],\"dom\":{\"code\":\"S02\",\"name\":\"赤焰\",\"style\":\"极速型 · 直道极速高\",\"ratings\":[[\"极速\",99,\"99%\"],[\"加速\",88,\"88%\"],[\"操控\",74,\"74%\"],[\"漂移\",79,\"79%\"]],\"steps\":[false,true,false,false,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 02 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "l667/未登录 S02 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[1],\"expected\":1}"
+    },
+    {
+      "name": "l667/未登录 第 3 辆切车",
+      "ok": true,
+      "detail": "{\"from\":1,\"switchMs\":97}"
+    },
+    {
+      "name": "l667/未登录 D03 幻影 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"D03\",\"name\":\"幻影\",\"style\":\"漂移型 · 漂移升档快\",\"ratings\":[[\"极速\",82,\"82%\"],[\"加速\",85,\"85%\"],[\"操控\",90,\"90%\"],[\"漂移\",99,\"99%\"]],\"steps\":[false,false,true,false,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 03 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"D03\",\"name\":\"幻影\",\"style\":\"宽体双舱 · 桥式尾翼\",\"jets\":2},\"setup\":{\"role\":\"漂移\",\"trait\":\"漂移升档快\",\"ratings\":[82,85,90,99],\"speed\":-0.63,\"accel\":1,\"turn\":1.075,\"slide\":1.252,\"armor\":1,\"energy\":1}}"
+    },
+    {
+      "name": "l667/未登录 D03 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":2,\"decal\":\"03\",\"options\":[2],\"dom\":{\"code\":\"D03\",\"name\":\"幻影\",\"style\":\"漂移型 · 漂移升档快\",\"ratings\":[[\"极速\",82,\"82%\"],[\"加速\",85,\"85%\"],[\"操控\",90,\"90%\"],[\"漂移\",99,\"99%\"]],\"steps\":[false,false,true,false,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 03 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "l667/未登录 D03 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[2],\"expected\":2}"
+    },
+    {
+      "name": "l667/未登录 第 4 辆切车",
+      "ok": true,
+      "detail": "{\"from\":2,\"switchMs\":49}"
+    },
+    {
+      "name": "l667/未登录 N04 雷霆 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"N04\",\"name\":\"雷霆\",\"style\":\"重装型 · 碰撞损速少\",\"ratings\":[[\"极速\",92,\"92%\"],[\"加速\",80,\"80%\"],[\"操控\",78,\"78%\"],[\"漂移\",76,\"76%\"]],\"steps\":[false,false,false,true,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 04 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"N04\",\"name\":\"雷霆\",\"style\":\"四联推进器 · 重型装甲\",\"jets\":4},\"setup\":{\"role\":\"重装\",\"trait\":\"碰撞损速少\",\"ratings\":[92,80,78,76],\"speed\":1.47,\"accel\":0.925,\"turn\":0.895,\"slide\":0.8380000000000001,\"armor\":0.46,\"energy\":1}}"
+    },
+    {
+      "name": "l667/未登录 N04 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":3,\"decal\":\"04\",\"options\":[3],\"dom\":{\"code\":\"N04\",\"name\":\"雷霆\",\"style\":\"重装型 · 碰撞损速少\",\"ratings\":[[\"极速\",92,\"92%\"],[\"加速\",80,\"80%\"],[\"操控\",78,\"78%\"],[\"漂移\",76,\"76%\"]],\"steps\":[false,false,false,true,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 04 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "l667/未登录 N04 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[3],\"expected\":3}"
+    },
+    {
+      "name": "l667/未登录 第 5 辆切车",
+      "ok": true,
+      "detail": "{\"from\":3,\"switchMs\":48}"
+    },
+    {
+      "name": "l667/未登录 X05 极光 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"X05\",\"name\":\"极光\",\"style\":\"灵活型 · 转向更灵敏\",\"ratings\":[[\"极速\",83,\"83%\"],[\"加速\",90,\"90%\"],[\"操控\",99,\"99%\"],[\"漂移\",88,\"88%\"]],\"steps\":[false,false,false,false,true,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 05 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"X05\",\"name\":\"极光\",\"style\":\"水滴座舱 · 弧形光翼\",\"jets\":2},\"setup\":{\"role\":\"灵活\",\"trait\":\"转向更灵敏\",\"ratings\":[83,90,99,88],\"speed\":-0.42,\"accel\":1.075,\"turn\":1.21,\"slide\":1.054,\"armor\":1,\"energy\":1}}"
+    },
+    {
+      "name": "l667/未登录 X05 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":4,\"decal\":\"05\",\"options\":[4],\"dom\":{\"code\":\"X05\",\"name\":\"极光\",\"style\":\"灵活型 · 转向更灵敏\",\"ratings\":[[\"极速\",83,\"83%\"],[\"加速\",90,\"90%\"],[\"操控\",99,\"99%\"],[\"漂移\",88,\"88%\"]],\"steps\":[false,false,false,false,true,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 05 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "l667/未登录 X05 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[4],\"expected\":4}"
+    },
+    {
+      "name": "l667/未登录 第 6 辆切车",
+      "ok": true,
+      "detail": "{\"from\":4,\"switchMs\":49}"
+    },
+    {
+      "name": "l667/未登录 Z06 奇点 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"Z06\",\"name\":\"奇点\",\"style\":\"超频型 · 超频蓄能快\",\"ratings\":[[\"极速\",95,\"95%\"],[\"加速\",96,\"96%\"],[\"操控\",77,\"77%\"],[\"漂移\",82,\"82%\"]],\"steps\":[false,false,false,false,false,true,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 06 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"Z06\",\"name\":\"奇点\",\"style\":\"悬浮环翼 · 环形能量核\",\"jets\":1},\"setup\":{\"role\":\"超频\",\"trait\":\"超频蓄能快\",\"ratings\":[95,96,77,82],\"speed\":2.1,\"accel\":1.165,\"turn\":0.88,\"slide\":0.946,\"armor\":1,\"energy\":1.18}}"
+    },
+    {
+      "name": "l667/未登录 Z06 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":5,\"decal\":\"06\",\"options\":[5],\"dom\":{\"code\":\"Z06\",\"name\":\"奇点\",\"style\":\"超频型 · 超频蓄能快\",\"ratings\":[[\"极速\",95,\"95%\"],[\"加速\",96,\"96%\"],[\"操控\",77,\"77%\"],[\"漂移\",82,\"82%\"]],\"steps\":[false,false,false,false,false,true,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 06 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "l667/未登录 Z06 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[5],\"expected\":5}"
+    },
+    {
+      "name": "l667/未登录 第 7 辆切车",
+      "ok": true,
+      "detail": "{\"from\":5,\"switchMs\":49}"
+    },
+    {
+      "name": "l667/未登录 L07 流岚 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"L07\",\"name\":\"流岚\",\"style\":\"轻量型 · 加速灵敏、极速适中\",\"ratings\":[[\"极速\",80,\"80%\"],[\"加速\",99,\"99%\"],[\"操控\",94,\"94%\"],[\"漂移\",88,\"88%\"]],\"steps\":[false,false,false,false,false,false,true,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 07 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"L07\",\"name\":\"流岚\",\"style\":\"轻量双翼 · 快速出弯\",\"jets\":2},\"setup\":{\"role\":\"轻量\",\"trait\":\"加速灵敏、极速适中\",\"ratings\":[80,99,94,88],\"speed\":-1.05,\"accel\":1.21,\"turn\":1.135,\"slide\":1.054,\"armor\":1,\"energy\":1}}"
+    },
+    {
+      "name": "l667/未登录 L07 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":8,\"decal\":\"07\",\"options\":[8],\"dom\":{\"code\":\"L07\",\"name\":\"流岚\",\"style\":\"轻量型 · 加速灵敏、极速适中\",\"ratings\":[[\"极速\",80,\"80%\"],[\"加速\",99,\"99%\"],[\"操控\",94,\"94%\"],[\"漂移\",88,\"88%\"]],\"steps\":[false,false,false,false,false,false,true,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 07 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "l667/未登录 L07 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[8],\"expected\":8}"
+    },
+    {
+      "name": "l667/未登录 第 8 辆切车",
+      "ok": true,
+      "detail": "{\"from\":6,\"switchMs\":432}"
+    },
+    {
+      "name": "l667/未登录 V08 远航 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"V08\",\"name\":\"远航\",\"style\":\"巡航型 · 高速稳定、加速较缓\",\"ratings\":[[\"极速\",97,\"97%\"],[\"加速\",78,\"78%\"],[\"操控\",88,\"88%\"],[\"漂移\",80,\"80%\"]],\"steps\":[false,false,false,false,false,false,false,true],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 08 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"V08\",\"name\":\"远航\",\"style\":\"宽体长翼 · 高速巡航\",\"jets\":2},\"setup\":{\"role\":\"巡航\",\"trait\":\"高速稳定、加速较缓\",\"ratings\":[97,78,88,80],\"speed\":2.52,\"accel\":0.895,\"turn\":1.045,\"slide\":0.91,\"armor\":1,\"energy\":1}}"
+    },
+    {
+      "name": "l667/未登录 V08 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":9,\"decal\":\"08\",\"options\":[9],\"dom\":{\"code\":\"V08\",\"name\":\"远航\",\"style\":\"巡航型 · 高速稳定、加速较缓\",\"ratings\":[[\"极速\",97,\"97%\"],[\"加速\",78,\"78%\"],[\"操控\",88,\"88%\"],[\"漂移\",80,\"80%\"]],\"steps\":[false,false,false,false,false,false,false,true],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 08 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "l667/未登录 V08 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[9],\"expected\":9}"
+    },
+    {
+      "name": "l667/未登录 返回首页且状态正常",
+      "ok": true,
+      "detail": "{\"after\":\"home\",\"errors\":[]}"
+    },
+    {
+      "name": "l667/未登录 全程无 WebGL 错误/上下文丢失",
+      "ok": true,
+      "detail": "{\"errors\":[0],\"lost\":0}"
+    },
+    {
+      "name": "l667/登录 初始页与八款车型数据",
+      "ok": true,
+      "detail": "{\"fleet\":[{\"code\":\"A01\",\"name\":\"白昼\",\"style\":\"双涡轮 · 分体尾翼\",\"jets\":2},{\"code\":\"S02\",\"name\":\"赤焰\",\"style\":\"单核涡轮 · 三角翼\",\"jets\":1},{\"code\":\"D03\",\"name\":\"幻影\",\"style\":\"宽体双舱 · 桥式尾翼\",\"jets\":2},{\"code\":\"N04\",\"name\":\"雷霆\",\"style\":\"四联推进器 · 重型装甲\",\"jets\":4},{\"code\":\"X05\",\"name\":\"极光\",\"style\":\"水滴座舱 · 弧形光翼\",\"jets\":2},{\"code\":\"Z06\",\"name\":\"奇点\",\"style\":\"悬浮环翼 · 环形能量核\",\"jets\":1},{\"code\":\"L07\",\"name\":\"流岚\",\"style\":\"轻量双翼 · 快速出弯\",\"jets\":2},{\"code\":\"V08\",\"name\":\"远航\",\"style\":\"宽体长翼 · 高速巡航\",\"jets\":2}],\"numbers\":[0,1,2,3,4,5,8,9]}"
+    },
+    {
+      "name": "l667/登录 WebGL 着色器与程序编译/链接成功",
+      "ok": true,
+      "detail": "{\"shaders\":14,\"shaderFail\":[],\"programs\":7,\"progFail\":[],\"errors\":[0],\"lost\":0}"
+    },
+    {
+      "name": "l667/登录 登录/未登录账号入口状态",
+      "ok": true,
+      "detail": "已登录"
+    },
+    {
+      "name": "l667/登录 首页车库入口可见可点",
+      "ok": true,
+      "detail": "{\"hit\":true,\"w\":74,\"h\":44,\"inView\":true}"
+    },
+    {
+      "name": "l667/登录 进入车库",
+      "ok": true,
+      "detail": "{\"model\":0,\"pair\":[0,0],\"number\":0,\"options\":[0],\"ids\":[0,1,2,3,4,5,8,9],\"yaw\":0.68,\"pitch\":0.34,\"zoom\":1,\"mode\":0}"
+    },
+    {
+      "name": "l667/登录 车库无横向溢出",
+      "ok": true,
+      "detail": "{\"docOverflowX\":false,\"garageOverflowX\":false}"
+    },
+    {
+      "name": "l667/登录 车库主要操作按钮命中且 ≥44px",
+      "ok": true,
+      "detail": "{\"#leaveGarage\":{\"hit\":true,\"w\":86,\"h\":44,\"inView\":true},\"#prevCar\":{\"hit\":true,\"w\":44,\"h\":44,\"inView\":true},\"#nextCar\":{\"hit\":true,\"w\":44,\"h\":44,\"inView\":true},\"#useCar\":{\"hit\":true,\"w\":249,\"h\":44,\"inView\":true},\"#zoomOut\":{\"hit\":true,\"w\":44,\"h\":44,\"inView\":true},\"#zoomIn\":{\"hit\":true,\"w\":44,\"h\":44,\"inView\":true},\"#resetView\":{\"hit\":true,\"w\":44,\"h\":44,\"inView\":true}}"
+    },
+    {
+      "name": "l667/登录 车漆/尾焰色块共 8+7 且可见色块 ≥44px",
+      "ok": true,
+      "detail": "{\"total\":15,\"visible\":13,\"small\":[]}"
+    },
+    {
+      "name": "l667/登录 A01 白昼 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"A01\",\"name\":\"白昼\",\"style\":\"均衡型 · 稳定易上手\",\"ratings\":[[\"极速\",85,\"85%\"],[\"加速\",85,\"85%\"],[\"操控\",85,\"85%\"],[\"漂移\",85,\"85%\"]],\"steps\":[true,false,false,false,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 01 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"A01\",\"name\":\"白昼\",\"style\":\"双涡轮 · 分体尾翼\",\"jets\":2},\"setup\":{\"role\":\"均衡\",\"trait\":\"稳定易上手\",\"ratings\":[85,85,85,85],\"speed\":0,\"accel\":1,\"turn\":1,\"slide\":1,\"armor\":1,\"energy\":1}}"
+    },
+    {
+      "name": "l667/登录 A01 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":0,\"decal\":\"01\",\"options\":[0],\"dom\":{\"code\":\"A01\",\"name\":\"白昼\",\"style\":\"均衡型 · 稳定易上手\",\"ratings\":[[\"极速\",85,\"85%\"],[\"加速\",85,\"85%\"],[\"操控\",85,\"85%\"],[\"漂移\",85,\"85%\"]],\"steps\":[true,false,false,false,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 01 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "l667/登录 A01 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[0],\"expected\":0}"
+    },
+    {
+      "name": "l667/登录 第 2 辆切车",
+      "ok": true,
+      "detail": "{\"from\":0,\"switchMs\":40}"
+    },
+    {
+      "name": "l667/登录 S02 赤焰 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"S02\",\"name\":\"赤焰\",\"style\":\"极速型 · 直道极速高\",\"ratings\":[[\"极速\",99,\"99%\"],[\"加速\",88,\"88%\"],[\"操控\",74,\"74%\"],[\"漂移\",79,\"79%\"]],\"steps\":[false,true,false,false,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 02 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"S02\",\"name\":\"赤焰\",\"style\":\"单核涡轮 · 三角翼\",\"jets\":1},\"setup\":{\"role\":\"极速\",\"trait\":\"直道极速高\",\"ratings\":[99,88,74,79],\"speed\":2.94,\"accel\":1.045,\"turn\":0.835,\"slide\":0.892,\"armor\":1,\"energy\":1}}"
+    },
+    {
+      "name": "l667/登录 S02 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":1,\"decal\":\"02\",\"options\":[1],\"dom\":{\"code\":\"S02\",\"name\":\"赤焰\",\"style\":\"极速型 · 直道极速高\",\"ratings\":[[\"极速\",99,\"99%\"],[\"加速\",88,\"88%\"],[\"操控\",74,\"74%\"],[\"漂移\",79,\"79%\"]],\"steps\":[false,true,false,false,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 02 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "l667/登录 S02 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[1],\"expected\":1}"
+    },
+    {
+      "name": "l667/登录 第 3 辆切车",
+      "ok": true,
+      "detail": "{\"from\":1,\"switchMs\":107}"
+    },
+    {
+      "name": "l667/登录 D03 幻影 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"D03\",\"name\":\"幻影\",\"style\":\"漂移型 · 漂移升档快\",\"ratings\":[[\"极速\",82,\"82%\"],[\"加速\",85,\"85%\"],[\"操控\",90,\"90%\"],[\"漂移\",99,\"99%\"]],\"steps\":[false,false,true,false,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 03 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"D03\",\"name\":\"幻影\",\"style\":\"宽体双舱 · 桥式尾翼\",\"jets\":2},\"setup\":{\"role\":\"漂移\",\"trait\":\"漂移升档快\",\"ratings\":[82,85,90,99],\"speed\":-0.63,\"accel\":1,\"turn\":1.075,\"slide\":1.252,\"armor\":1,\"energy\":1}}"
+    },
+    {
+      "name": "l667/登录 D03 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":2,\"decal\":\"03\",\"options\":[2],\"dom\":{\"code\":\"D03\",\"name\":\"幻影\",\"style\":\"漂移型 · 漂移升档快\",\"ratings\":[[\"极速\",82,\"82%\"],[\"加速\",85,\"85%\"],[\"操控\",90,\"90%\"],[\"漂移\",99,\"99%\"]],\"steps\":[false,false,true,false,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 03 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "l667/登录 D03 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[2],\"expected\":2}"
+    },
+    {
+      "name": "l667/登录 第 4 辆切车",
+      "ok": true,
+      "detail": "{\"from\":2,\"switchMs\":34}"
+    },
+    {
+      "name": "l667/登录 N04 雷霆 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"N04\",\"name\":\"雷霆\",\"style\":\"重装型 · 碰撞损速少\",\"ratings\":[[\"极速\",92,\"92%\"],[\"加速\",80,\"80%\"],[\"操控\",78,\"78%\"],[\"漂移\",76,\"76%\"]],\"steps\":[false,false,false,true,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 04 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"N04\",\"name\":\"雷霆\",\"style\":\"四联推进器 · 重型装甲\",\"jets\":4},\"setup\":{\"role\":\"重装\",\"trait\":\"碰撞损速少\",\"ratings\":[92,80,78,76],\"speed\":1.47,\"accel\":0.925,\"turn\":0.895,\"slide\":0.8380000000000001,\"armor\":0.46,\"energy\":1}}"
+    },
+    {
+      "name": "l667/登录 N04 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":3,\"decal\":\"04\",\"options\":[3],\"dom\":{\"code\":\"N04\",\"name\":\"雷霆\",\"style\":\"重装型 · 碰撞损速少\",\"ratings\":[[\"极速\",92,\"92%\"],[\"加速\",80,\"80%\"],[\"操控\",78,\"78%\"],[\"漂移\",76,\"76%\"]],\"steps\":[false,false,false,true,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 04 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "l667/登录 N04 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[3],\"expected\":3}"
+    },
+    {
+      "name": "l667/登录 第 5 辆切车",
+      "ok": true,
+      "detail": "{\"from\":3,\"switchMs\":45}"
+    },
+    {
+      "name": "l667/登录 X05 极光 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"X05\",\"name\":\"极光\",\"style\":\"灵活型 · 转向更灵敏\",\"ratings\":[[\"极速\",83,\"83%\"],[\"加速\",90,\"90%\"],[\"操控\",99,\"99%\"],[\"漂移\",88,\"88%\"]],\"steps\":[false,false,false,false,true,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 05 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"X05\",\"name\":\"极光\",\"style\":\"水滴座舱 · 弧形光翼\",\"jets\":2},\"setup\":{\"role\":\"灵活\",\"trait\":\"转向更灵敏\",\"ratings\":[83,90,99,88],\"speed\":-0.42,\"accel\":1.075,\"turn\":1.21,\"slide\":1.054,\"armor\":1,\"energy\":1}}"
+    },
+    {
+      "name": "l667/登录 X05 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":4,\"decal\":\"05\",\"options\":[4],\"dom\":{\"code\":\"X05\",\"name\":\"极光\",\"style\":\"灵活型 · 转向更灵敏\",\"ratings\":[[\"极速\",83,\"83%\"],[\"加速\",90,\"90%\"],[\"操控\",99,\"99%\"],[\"漂移\",88,\"88%\"]],\"steps\":[false,false,false,false,true,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 05 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "l667/登录 X05 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[4],\"expected\":4}"
+    },
+    {
+      "name": "l667/登录 第 6 辆切车",
+      "ok": true,
+      "detail": "{\"from\":4,\"switchMs\":41}"
+    },
+    {
+      "name": "l667/登录 Z06 奇点 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"Z06\",\"name\":\"奇点\",\"style\":\"超频型 · 超频蓄能快\",\"ratings\":[[\"极速\",95,\"95%\"],[\"加速\",96,\"96%\"],[\"操控\",77,\"77%\"],[\"漂移\",82,\"82%\"]],\"steps\":[false,false,false,false,false,true,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 06 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"Z06\",\"name\":\"奇点\",\"style\":\"悬浮环翼 · 环形能量核\",\"jets\":1},\"setup\":{\"role\":\"超频\",\"trait\":\"超频蓄能快\",\"ratings\":[95,96,77,82],\"speed\":2.1,\"accel\":1.165,\"turn\":0.88,\"slide\":0.946,\"armor\":1,\"energy\":1.18}}"
+    },
+    {
+      "name": "l667/登录 Z06 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":5,\"decal\":\"06\",\"options\":[5],\"dom\":{\"code\":\"Z06\",\"name\":\"奇点\",\"style\":\"超频型 · 超频蓄能快\",\"ratings\":[[\"极速\",95,\"95%\"],[\"加速\",96,\"96%\"],[\"操控\",77,\"77%\"],[\"漂移\",82,\"82%\"]],\"steps\":[false,false,false,false,false,true,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 06 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "l667/登录 Z06 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[5],\"expected\":5}"
+    },
+    {
+      "name": "l667/登录 第 7 辆切车",
+      "ok": true,
+      "detail": "{\"from\":5,\"switchMs\":36}"
+    },
+    {
+      "name": "l667/登录 L07 流岚 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"L07\",\"name\":\"流岚\",\"style\":\"轻量型 · 加速灵敏、极速适中\",\"ratings\":[[\"极速\",80,\"80%\"],[\"加速\",99,\"99%\"],[\"操控\",94,\"94%\"],[\"漂移\",88,\"88%\"]],\"steps\":[false,false,false,false,false,false,true,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 07 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"L07\",\"name\":\"流岚\",\"style\":\"轻量双翼 · 快速出弯\",\"jets\":2},\"setup\":{\"role\":\"轻量\",\"trait\":\"加速灵敏、极速适中\",\"ratings\":[80,99,94,88],\"speed\":-1.05,\"accel\":1.21,\"turn\":1.135,\"slide\":1.054,\"armor\":1,\"energy\":1}}"
+    },
+    {
+      "name": "l667/登录 L07 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":8,\"decal\":\"07\",\"options\":[8],\"dom\":{\"code\":\"L07\",\"name\":\"流岚\",\"style\":\"轻量型 · 加速灵敏、极速适中\",\"ratings\":[[\"极速\",80,\"80%\"],[\"加速\",99,\"99%\"],[\"操控\",94,\"94%\"],[\"漂移\",88,\"88%\"]],\"steps\":[false,false,false,false,false,false,true,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 07 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "l667/登录 L07 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[8],\"expected\":8}"
+    },
+    {
+      "name": "l667/登录 第 8 辆切车",
+      "ok": true,
+      "detail": "{\"from\":6,\"switchMs\":37}"
+    },
+    {
+      "name": "l667/登录 V08 远航 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"V08\",\"name\":\"远航\",\"style\":\"巡航型 · 高速稳定、加速较缓\",\"ratings\":[[\"极速\",97,\"97%\"],[\"加速\",78,\"78%\"],[\"操控\",88,\"88%\"],[\"漂移\",80,\"80%\"]],\"steps\":[false,false,false,false,false,false,false,true],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 08 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"V08\",\"name\":\"远航\",\"style\":\"宽体长翼 · 高速巡航\",\"jets\":2},\"setup\":{\"role\":\"巡航\",\"trait\":\"高速稳定、加速较缓\",\"ratings\":[97,78,88,80],\"speed\":2.52,\"accel\":0.895,\"turn\":1.045,\"slide\":0.91,\"armor\":1,\"energy\":1}}"
+    },
+    {
+      "name": "l667/登录 V08 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":9,\"decal\":\"08\",\"options\":[9],\"dom\":{\"code\":\"V08\",\"name\":\"远航\",\"style\":\"巡航型 · 高速稳定、加速较缓\",\"ratings\":[[\"极速\",97,\"97%\"],[\"加速\",78,\"78%\"],[\"操控\",88,\"88%\"],[\"漂移\",80,\"80%\"]],\"steps\":[false,false,false,false,false,false,false,true],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 08 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "l667/登录 V08 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[9],\"expected\":9}"
+    },
+    {
+      "name": "l667/登录 返回首页且状态正常",
+      "ok": true,
+      "detail": "{\"after\":\"home\",\"errors\":[]}"
+    },
+    {
+      "name": "l667/登录 全程无 WebGL 错误/上下文丢失",
+      "ok": true,
+      "detail": "{\"errors\":[0],\"lost\":0}"
+    },
+    {
+      "name": "pc/未登录 初始页与八款车型数据",
+      "ok": true,
+      "detail": "{\"fleet\":[{\"code\":\"A01\",\"name\":\"白昼\",\"style\":\"双涡轮 · 分体尾翼\",\"jets\":2},{\"code\":\"S02\",\"name\":\"赤焰\",\"style\":\"单核涡轮 · 三角翼\",\"jets\":1},{\"code\":\"D03\",\"name\":\"幻影\",\"style\":\"宽体双舱 · 桥式尾翼\",\"jets\":2},{\"code\":\"N04\",\"name\":\"雷霆\",\"style\":\"四联推进器 · 重型装甲\",\"jets\":4},{\"code\":\"X05\",\"name\":\"极光\",\"style\":\"水滴座舱 · 弧形光翼\",\"jets\":2},{\"code\":\"Z06\",\"name\":\"奇点\",\"style\":\"悬浮环翼 · 环形能量核\",\"jets\":1},{\"code\":\"L07\",\"name\":\"流岚\",\"style\":\"轻量双翼 · 快速出弯\",\"jets\":2},{\"code\":\"V08\",\"name\":\"远航\",\"style\":\"宽体长翼 · 高速巡航\",\"jets\":2}],\"numbers\":[0,1,2,3,4,5,8,9]}"
+    },
+    {
+      "name": "pc/未登录 WebGL 着色器与程序编译/链接成功",
+      "ok": true,
+      "detail": "{\"shaders\":14,\"shaderFail\":[],\"programs\":7,\"progFail\":[],\"errors\":[0],\"lost\":0}"
+    },
+    {
+      "name": "pc/未登录 登录/未登录账号入口状态",
+      "ok": true,
+      "detail": "账号"
+    },
+    {
+      "name": "pc/未登录 首页车库入口可见可点",
+      "ok": true,
+      "detail": "{\"hit\":true,\"w\":84,\"h\":44,\"inView\":true}"
+    },
+    {
+      "name": "pc/未登录 进入车库",
+      "ok": true,
+      "detail": "{\"model\":0,\"pair\":[0,0],\"number\":0,\"options\":[0],\"ids\":[0,1,2,3,4,5,8,9],\"yaw\":0.68,\"pitch\":0.34,\"zoom\":1,\"mode\":0}"
+    },
+    {
+      "name": "pc/未登录 车库无横向溢出",
+      "ok": true,
+      "detail": "{\"docOverflowX\":false,\"garageOverflowX\":false}"
+    },
+    {
+      "name": "pc/未登录 车库主要操作按钮命中且 ≥44px",
+      "ok": true,
+      "detail": "{\"#leaveGarage\":{\"hit\":true,\"w\":86,\"h\":44,\"inView\":true},\"#prevCar\":{\"hit\":true,\"w\":44,\"h\":44,\"inView\":true},\"#nextCar\":{\"hit\":true,\"w\":44,\"h\":44,\"inView\":true},\"#useCar\":{\"hit\":true,\"w\":344,\"h\":48,\"inView\":true},\"#zoomOut\":{\"hit\":true,\"w\":44,\"h\":44,\"inView\":true},\"#zoomIn\":{\"hit\":true,\"w\":44,\"h\":44,\"inView\":true},\"#resetView\":{\"hit\":true,\"w\":44,\"h\":44,\"inView\":true}}"
+    },
+    {
+      "name": "pc/未登录 车漆/尾焰色块共 8+7 且可见色块 ≥44px",
+      "ok": true,
+      "detail": "{\"total\":15,\"visible\":13,\"small\":[]}"
+    },
+    {
+      "name": "pc/未登录 A01 白昼 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"A01\",\"name\":\"白昼\",\"style\":\"均衡型 · 稳定易上手\",\"ratings\":[[\"极速\",85,\"85%\"],[\"加速\",85,\"85%\"],[\"操控\",85,\"85%\"],[\"漂移\",85,\"85%\"]],\"steps\":[true,false,false,false,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 01 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"A01\",\"name\":\"白昼\",\"style\":\"双涡轮 · 分体尾翼\",\"jets\":2},\"setup\":{\"role\":\"均衡\",\"trait\":\"稳定易上手\",\"ratings\":[85,85,85,85],\"speed\":0,\"accel\":1,\"turn\":1,\"slide\":1,\"armor\":1,\"energy\":1}}"
+    },
+    {
+      "name": "pc/未登录 A01 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":0,\"decal\":\"01\",\"options\":[0],\"dom\":{\"code\":\"A01\",\"name\":\"白昼\",\"style\":\"均衡型 · 稳定易上手\",\"ratings\":[[\"极速\",85,\"85%\"],[\"加速\",85,\"85%\"],[\"操控\",85,\"85%\"],[\"漂移\",85,\"85%\"]],\"steps\":[true,false,false,false,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 01 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "pc/未登录 A01 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[0],\"expected\":0}"
+    },
+    {
+      "name": "pc/未登录 第 2 辆切车",
+      "ok": true,
+      "detail": "{\"from\":0,\"switchMs\":52}"
+    },
+    {
+      "name": "pc/未登录 S02 赤焰 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"S02\",\"name\":\"赤焰\",\"style\":\"极速型 · 直道极速高\",\"ratings\":[[\"极速\",99,\"99%\"],[\"加速\",88,\"88%\"],[\"操控\",74,\"74%\"],[\"漂移\",79,\"79%\"]],\"steps\":[false,true,false,false,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 02 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"S02\",\"name\":\"赤焰\",\"style\":\"单核涡轮 · 三角翼\",\"jets\":1},\"setup\":{\"role\":\"极速\",\"trait\":\"直道极速高\",\"ratings\":[99,88,74,79],\"speed\":2.94,\"accel\":1.045,\"turn\":0.835,\"slide\":0.892,\"armor\":1,\"energy\":1}}"
+    },
+    {
+      "name": "pc/未登录 S02 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":1,\"decal\":\"02\",\"options\":[1],\"dom\":{\"code\":\"S02\",\"name\":\"赤焰\",\"style\":\"极速型 · 直道极速高\",\"ratings\":[[\"极速\",99,\"99%\"],[\"加速\",88,\"88%\"],[\"操控\",74,\"74%\"],[\"漂移\",79,\"79%\"]],\"steps\":[false,true,false,false,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 02 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "pc/未登录 S02 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[1],\"expected\":1}"
+    },
+    {
+      "name": "pc/未登录 第 3 辆切车",
+      "ok": true,
+      "detail": "{\"from\":1,\"switchMs\":44}"
+    },
+    {
+      "name": "pc/未登录 D03 幻影 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"D03\",\"name\":\"幻影\",\"style\":\"漂移型 · 漂移升档快\",\"ratings\":[[\"极速\",82,\"82%\"],[\"加速\",85,\"85%\"],[\"操控\",90,\"90%\"],[\"漂移\",99,\"99%\"]],\"steps\":[false,false,true,false,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 03 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"D03\",\"name\":\"幻影\",\"style\":\"宽体双舱 · 桥式尾翼\",\"jets\":2},\"setup\":{\"role\":\"漂移\",\"trait\":\"漂移升档快\",\"ratings\":[82,85,90,99],\"speed\":-0.63,\"accel\":1,\"turn\":1.075,\"slide\":1.252,\"armor\":1,\"energy\":1}}"
+    },
+    {
+      "name": "pc/未登录 D03 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":2,\"decal\":\"03\",\"options\":[2],\"dom\":{\"code\":\"D03\",\"name\":\"幻影\",\"style\":\"漂移型 · 漂移升档快\",\"ratings\":[[\"极速\",82,\"82%\"],[\"加速\",85,\"85%\"],[\"操控\",90,\"90%\"],[\"漂移\",99,\"99%\"]],\"steps\":[false,false,true,false,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 03 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "pc/未登录 D03 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[2],\"expected\":2}"
+    },
+    {
+      "name": "pc/未登录 第 4 辆切车",
+      "ok": true,
+      "detail": "{\"from\":2,\"switchMs\":45}"
+    },
+    {
+      "name": "pc/未登录 N04 雷霆 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"N04\",\"name\":\"雷霆\",\"style\":\"重装型 · 碰撞损速少\",\"ratings\":[[\"极速\",92,\"92%\"],[\"加速\",80,\"80%\"],[\"操控\",78,\"78%\"],[\"漂移\",76,\"76%\"]],\"steps\":[false,false,false,true,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 04 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"N04\",\"name\":\"雷霆\",\"style\":\"四联推进器 · 重型装甲\",\"jets\":4},\"setup\":{\"role\":\"重装\",\"trait\":\"碰撞损速少\",\"ratings\":[92,80,78,76],\"speed\":1.47,\"accel\":0.925,\"turn\":0.895,\"slide\":0.8380000000000001,\"armor\":0.46,\"energy\":1}}"
+    },
+    {
+      "name": "pc/未登录 N04 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":3,\"decal\":\"04\",\"options\":[3],\"dom\":{\"code\":\"N04\",\"name\":\"雷霆\",\"style\":\"重装型 · 碰撞损速少\",\"ratings\":[[\"极速\",92,\"92%\"],[\"加速\",80,\"80%\"],[\"操控\",78,\"78%\"],[\"漂移\",76,\"76%\"]],\"steps\":[false,false,false,true,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 04 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "pc/未登录 N04 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[3],\"expected\":3}"
+    },
+    {
+      "name": "pc/未登录 第 5 辆切车",
+      "ok": true,
+      "detail": "{\"from\":3,\"switchMs\":40}"
+    },
+    {
+      "name": "pc/未登录 X05 极光 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"X05\",\"name\":\"极光\",\"style\":\"灵活型 · 转向更灵敏\",\"ratings\":[[\"极速\",83,\"83%\"],[\"加速\",90,\"90%\"],[\"操控\",99,\"99%\"],[\"漂移\",88,\"88%\"]],\"steps\":[false,false,false,false,true,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 05 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"X05\",\"name\":\"极光\",\"style\":\"水滴座舱 · 弧形光翼\",\"jets\":2},\"setup\":{\"role\":\"灵活\",\"trait\":\"转向更灵敏\",\"ratings\":[83,90,99,88],\"speed\":-0.42,\"accel\":1.075,\"turn\":1.21,\"slide\":1.054,\"armor\":1,\"energy\":1}}"
+    },
+    {
+      "name": "pc/未登录 X05 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":4,\"decal\":\"05\",\"options\":[4],\"dom\":{\"code\":\"X05\",\"name\":\"极光\",\"style\":\"灵活型 · 转向更灵敏\",\"ratings\":[[\"极速\",83,\"83%\"],[\"加速\",90,\"90%\"],[\"操控\",99,\"99%\"],[\"漂移\",88,\"88%\"]],\"steps\":[false,false,false,false,true,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 05 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "pc/未登录 X05 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[4],\"expected\":4}"
+    },
+    {
+      "name": "pc/未登录 第 6 辆切车",
+      "ok": true,
+      "detail": "{\"from\":4,\"switchMs\":39}"
+    },
+    {
+      "name": "pc/未登录 Z06 奇点 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"Z06\",\"name\":\"奇点\",\"style\":\"超频型 · 超频蓄能快\",\"ratings\":[[\"极速\",95,\"95%\"],[\"加速\",96,\"96%\"],[\"操控\",77,\"77%\"],[\"漂移\",82,\"82%\"]],\"steps\":[false,false,false,false,false,true,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 06 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"Z06\",\"name\":\"奇点\",\"style\":\"悬浮环翼 · 环形能量核\",\"jets\":1},\"setup\":{\"role\":\"超频\",\"trait\":\"超频蓄能快\",\"ratings\":[95,96,77,82],\"speed\":2.1,\"accel\":1.165,\"turn\":0.88,\"slide\":0.946,\"armor\":1,\"energy\":1.18}}"
+    },
+    {
+      "name": "pc/未登录 Z06 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":5,\"decal\":\"06\",\"options\":[5],\"dom\":{\"code\":\"Z06\",\"name\":\"奇点\",\"style\":\"超频型 · 超频蓄能快\",\"ratings\":[[\"极速\",95,\"95%\"],[\"加速\",96,\"96%\"],[\"操控\",77,\"77%\"],[\"漂移\",82,\"82%\"]],\"steps\":[false,false,false,false,false,true,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 06 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "pc/未登录 Z06 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[5],\"expected\":5}"
+    },
+    {
+      "name": "pc/未登录 第 7 辆切车",
+      "ok": true,
+      "detail": "{\"from\":5,\"switchMs\":38}"
+    },
+    {
+      "name": "pc/未登录 L07 流岚 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"L07\",\"name\":\"流岚\",\"style\":\"轻量型 · 加速灵敏、极速适中\",\"ratings\":[[\"极速\",80,\"80%\"],[\"加速\",99,\"99%\"],[\"操控\",94,\"94%\"],[\"漂移\",88,\"88%\"]],\"steps\":[false,false,false,false,false,false,true,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 07 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"L07\",\"name\":\"流岚\",\"style\":\"轻量双翼 · 快速出弯\",\"jets\":2},\"setup\":{\"role\":\"轻量\",\"trait\":\"加速灵敏、极速适中\",\"ratings\":[80,99,94,88],\"speed\":-1.05,\"accel\":1.21,\"turn\":1.135,\"slide\":1.054,\"armor\":1,\"energy\":1}}"
+    },
+    {
+      "name": "pc/未登录 L07 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":8,\"decal\":\"07\",\"options\":[8],\"dom\":{\"code\":\"L07\",\"name\":\"流岚\",\"style\":\"轻量型 · 加速灵敏、极速适中\",\"ratings\":[[\"极速\",80,\"80%\"],[\"加速\",99,\"99%\"],[\"操控\",94,\"94%\"],[\"漂移\",88,\"88%\"]],\"steps\":[false,false,false,false,false,false,true,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 07 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "pc/未登录 L07 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[8],\"expected\":8}"
+    },
+    {
+      "name": "pc/未登录 第 8 辆切车",
+      "ok": true,
+      "detail": "{\"from\":6,\"switchMs\":32}"
+    },
+    {
+      "name": "pc/未登录 V08 远航 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"V08\",\"name\":\"远航\",\"style\":\"巡航型 · 高速稳定、加速较缓\",\"ratings\":[[\"极速\",97,\"97%\"],[\"加速\",78,\"78%\"],[\"操控\",88,\"88%\"],[\"漂移\",80,\"80%\"]],\"steps\":[false,false,false,false,false,false,false,true],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 08 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"V08\",\"name\":\"远航\",\"style\":\"宽体长翼 · 高速巡航\",\"jets\":2},\"setup\":{\"role\":\"巡航\",\"trait\":\"高速稳定、加速较缓\",\"ratings\":[97,78,88,80],\"speed\":2.52,\"accel\":0.895,\"turn\":1.045,\"slide\":0.91,\"armor\":1,\"energy\":1}}"
+    },
+    {
+      "name": "pc/未登录 V08 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":9,\"decal\":\"08\",\"options\":[9],\"dom\":{\"code\":\"V08\",\"name\":\"远航\",\"style\":\"巡航型 · 高速稳定、加速较缓\",\"ratings\":[[\"极速\",97,\"97%\"],[\"加速\",78,\"78%\"],[\"操控\",88,\"88%\"],[\"漂移\",80,\"80%\"]],\"steps\":[false,false,false,false,false,false,false,true],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 08 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "pc/未登录 V08 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[9],\"expected\":9}"
+    },
+    {
+      "name": "pc/未登录 返回首页且状态正常",
+      "ok": true,
+      "detail": "{\"after\":\"home\",\"errors\":[]}"
+    },
+    {
+      "name": "pc/未登录 全程无 WebGL 错误/上下文丢失",
+      "ok": true,
+      "detail": "{\"errors\":[0],\"lost\":0}"
+    },
+    {
+      "name": "pc/登录 初始页与八款车型数据",
+      "ok": true,
+      "detail": "{\"fleet\":[{\"code\":\"A01\",\"name\":\"白昼\",\"style\":\"双涡轮 · 分体尾翼\",\"jets\":2},{\"code\":\"S02\",\"name\":\"赤焰\",\"style\":\"单核涡轮 · 三角翼\",\"jets\":1},{\"code\":\"D03\",\"name\":\"幻影\",\"style\":\"宽体双舱 · 桥式尾翼\",\"jets\":2},{\"code\":\"N04\",\"name\":\"雷霆\",\"style\":\"四联推进器 · 重型装甲\",\"jets\":4},{\"code\":\"X05\",\"name\":\"极光\",\"style\":\"水滴座舱 · 弧形光翼\",\"jets\":2},{\"code\":\"Z06\",\"name\":\"奇点\",\"style\":\"悬浮环翼 · 环形能量核\",\"jets\":1},{\"code\":\"L07\",\"name\":\"流岚\",\"style\":\"轻量双翼 · 快速出弯\",\"jets\":2},{\"code\":\"V08\",\"name\":\"远航\",\"style\":\"宽体长翼 · 高速巡航\",\"jets\":2}],\"numbers\":[0,1,2,3,4,5,8,9]}"
+    },
+    {
+      "name": "pc/登录 WebGL 着色器与程序编译/链接成功",
+      "ok": true,
+      "detail": "{\"shaders\":14,\"shaderFail\":[],\"programs\":7,\"progFail\":[],\"errors\":[0],\"lost\":0}"
+    },
+    {
+      "name": "pc/登录 登录/未登录账号入口状态",
+      "ok": true,
+      "detail": "已登录"
+    },
+    {
+      "name": "pc/登录 首页车库入口可见可点",
+      "ok": true,
+      "detail": "{\"hit\":true,\"w\":84,\"h\":44,\"inView\":true}"
+    },
+    {
+      "name": "pc/登录 进入车库",
+      "ok": true,
+      "detail": "{\"model\":0,\"pair\":[0,0],\"number\":0,\"options\":[0],\"ids\":[0,1,2,3,4,5,8,9],\"yaw\":0.68,\"pitch\":0.34,\"zoom\":1,\"mode\":0}"
+    },
+    {
+      "name": "pc/登录 车库无横向溢出",
+      "ok": true,
+      "detail": "{\"docOverflowX\":false,\"garageOverflowX\":false}"
+    },
+    {
+      "name": "pc/登录 车库主要操作按钮命中且 ≥44px",
+      "ok": true,
+      "detail": "{\"#leaveGarage\":{\"hit\":true,\"w\":86,\"h\":44,\"inView\":true},\"#prevCar\":{\"hit\":true,\"w\":44,\"h\":44,\"inView\":true},\"#nextCar\":{\"hit\":true,\"w\":44,\"h\":44,\"inView\":true},\"#useCar\":{\"hit\":true,\"w\":344,\"h\":48,\"inView\":true},\"#zoomOut\":{\"hit\":true,\"w\":44,\"h\":44,\"inView\":true},\"#zoomIn\":{\"hit\":true,\"w\":44,\"h\":44,\"inView\":true},\"#resetView\":{\"hit\":true,\"w\":44,\"h\":44,\"inView\":true}}"
+    },
+    {
+      "name": "pc/登录 车漆/尾焰色块共 8+7 且可见色块 ≥44px",
+      "ok": true,
+      "detail": "{\"total\":15,\"visible\":13,\"small\":[]}"
+    },
+    {
+      "name": "pc/登录 A01 白昼 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"A01\",\"name\":\"白昼\",\"style\":\"均衡型 · 稳定易上手\",\"ratings\":[[\"极速\",85,\"85%\"],[\"加速\",85,\"85%\"],[\"操控\",85,\"85%\"],[\"漂移\",85,\"85%\"]],\"steps\":[true,false,false,false,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 01 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"A01\",\"name\":\"白昼\",\"style\":\"双涡轮 · 分体尾翼\",\"jets\":2},\"setup\":{\"role\":\"均衡\",\"trait\":\"稳定易上手\",\"ratings\":[85,85,85,85],\"speed\":0,\"accel\":1,\"turn\":1,\"slide\":1,\"armor\":1,\"energy\":1}}"
+    },
+    {
+      "name": "pc/登录 A01 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":0,\"decal\":\"01\",\"options\":[0],\"dom\":{\"code\":\"A01\",\"name\":\"白昼\",\"style\":\"均衡型 · 稳定易上手\",\"ratings\":[[\"极速\",85,\"85%\"],[\"加速\",85,\"85%\"],[\"操控\",85,\"85%\"],[\"漂移\",85,\"85%\"]],\"steps\":[true,false,false,false,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 01 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "pc/登录 A01 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[0],\"expected\":0}"
+    },
+    {
+      "name": "pc/登录 第 2 辆切车",
+      "ok": true,
+      "detail": "{\"from\":0,\"switchMs\":64}"
+    },
+    {
+      "name": "pc/登录 S02 赤焰 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"S02\",\"name\":\"赤焰\",\"style\":\"极速型 · 直道极速高\",\"ratings\":[[\"极速\",99,\"99%\"],[\"加速\",88,\"88%\"],[\"操控\",74,\"74%\"],[\"漂移\",79,\"79%\"]],\"steps\":[false,true,false,false,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 02 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"S02\",\"name\":\"赤焰\",\"style\":\"单核涡轮 · 三角翼\",\"jets\":1},\"setup\":{\"role\":\"极速\",\"trait\":\"直道极速高\",\"ratings\":[99,88,74,79],\"speed\":2.94,\"accel\":1.045,\"turn\":0.835,\"slide\":0.892,\"armor\":1,\"energy\":1}}"
+    },
+    {
+      "name": "pc/登录 S02 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":1,\"decal\":\"02\",\"options\":[1],\"dom\":{\"code\":\"S02\",\"name\":\"赤焰\",\"style\":\"极速型 · 直道极速高\",\"ratings\":[[\"极速\",99,\"99%\"],[\"加速\",88,\"88%\"],[\"操控\",74,\"74%\"],[\"漂移\",79,\"79%\"]],\"steps\":[false,true,false,false,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 02 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "pc/登录 S02 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[1],\"expected\":1}"
+    },
+    {
+      "name": "pc/登录 第 3 辆切车",
+      "ok": true,
+      "detail": "{\"from\":1,\"switchMs\":157}"
+    },
+    {
+      "name": "pc/登录 D03 幻影 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"D03\",\"name\":\"幻影\",\"style\":\"漂移型 · 漂移升档快\",\"ratings\":[[\"极速\",82,\"82%\"],[\"加速\",85,\"85%\"],[\"操控\",90,\"90%\"],[\"漂移\",99,\"99%\"]],\"steps\":[false,false,true,false,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 03 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"D03\",\"name\":\"幻影\",\"style\":\"宽体双舱 · 桥式尾翼\",\"jets\":2},\"setup\":{\"role\":\"漂移\",\"trait\":\"漂移升档快\",\"ratings\":[82,85,90,99],\"speed\":-0.63,\"accel\":1,\"turn\":1.075,\"slide\":1.252,\"armor\":1,\"energy\":1}}"
+    },
+    {
+      "name": "pc/登录 D03 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":2,\"decal\":\"03\",\"options\":[2],\"dom\":{\"code\":\"D03\",\"name\":\"幻影\",\"style\":\"漂移型 · 漂移升档快\",\"ratings\":[[\"极速\",82,\"82%\"],[\"加速\",85,\"85%\"],[\"操控\",90,\"90%\"],[\"漂移\",99,\"99%\"]],\"steps\":[false,false,true,false,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 03 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "pc/登录 D03 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[2],\"expected\":2}"
+    },
+    {
+      "name": "pc/登录 第 4 辆切车",
+      "ok": true,
+      "detail": "{\"from\":2,\"switchMs\":91}"
+    },
+    {
+      "name": "pc/登录 N04 雷霆 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"N04\",\"name\":\"雷霆\",\"style\":\"重装型 · 碰撞损速少\",\"ratings\":[[\"极速\",92,\"92%\"],[\"加速\",80,\"80%\"],[\"操控\",78,\"78%\"],[\"漂移\",76,\"76%\"]],\"steps\":[false,false,false,true,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 04 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"N04\",\"name\":\"雷霆\",\"style\":\"四联推进器 · 重型装甲\",\"jets\":4},\"setup\":{\"role\":\"重装\",\"trait\":\"碰撞损速少\",\"ratings\":[92,80,78,76],\"speed\":1.47,\"accel\":0.925,\"turn\":0.895,\"slide\":0.8380000000000001,\"armor\":0.46,\"energy\":1}}"
+    },
+    {
+      "name": "pc/登录 N04 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":3,\"decal\":\"04\",\"options\":[3],\"dom\":{\"code\":\"N04\",\"name\":\"雷霆\",\"style\":\"重装型 · 碰撞损速少\",\"ratings\":[[\"极速\",92,\"92%\"],[\"加速\",80,\"80%\"],[\"操控\",78,\"78%\"],[\"漂移\",76,\"76%\"]],\"steps\":[false,false,false,true,false,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 04 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "pc/登录 N04 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[3],\"expected\":3}"
+    },
+    {
+      "name": "pc/登录 第 5 辆切车",
+      "ok": true,
+      "detail": "{\"from\":3,\"switchMs\":37}"
+    },
+    {
+      "name": "pc/登录 X05 极光 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"X05\",\"name\":\"极光\",\"style\":\"灵活型 · 转向更灵敏\",\"ratings\":[[\"极速\",83,\"83%\"],[\"加速\",90,\"90%\"],[\"操控\",99,\"99%\"],[\"漂移\",88,\"88%\"]],\"steps\":[false,false,false,false,true,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 05 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"X05\",\"name\":\"极光\",\"style\":\"水滴座舱 · 弧形光翼\",\"jets\":2},\"setup\":{\"role\":\"灵活\",\"trait\":\"转向更灵敏\",\"ratings\":[83,90,99,88],\"speed\":-0.42,\"accel\":1.075,\"turn\":1.21,\"slide\":1.054,\"armor\":1,\"energy\":1}}"
+    },
+    {
+      "name": "pc/登录 X05 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":4,\"decal\":\"05\",\"options\":[4],\"dom\":{\"code\":\"X05\",\"name\":\"极光\",\"style\":\"灵活型 · 转向更灵敏\",\"ratings\":[[\"极速\",83,\"83%\"],[\"加速\",90,\"90%\"],[\"操控\",99,\"99%\"],[\"漂移\",88,\"88%\"]],\"steps\":[false,false,false,false,true,false,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 05 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "pc/登录 X05 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[4],\"expected\":4}"
+    },
+    {
+      "name": "pc/登录 第 6 辆切车",
+      "ok": true,
+      "detail": "{\"from\":4,\"switchMs\":41}"
+    },
+    {
+      "name": "pc/登录 Z06 奇点 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"Z06\",\"name\":\"奇点\",\"style\":\"超频型 · 超频蓄能快\",\"ratings\":[[\"极速\",95,\"95%\"],[\"加速\",96,\"96%\"],[\"操控\",77,\"77%\"],[\"漂移\",82,\"82%\"]],\"steps\":[false,false,false,false,false,true,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 06 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"Z06\",\"name\":\"奇点\",\"style\":\"悬浮环翼 · 环形能量核\",\"jets\":1},\"setup\":{\"role\":\"超频\",\"trait\":\"超频蓄能快\",\"ratings\":[95,96,77,82],\"speed\":2.1,\"accel\":1.165,\"turn\":0.88,\"slide\":0.946,\"armor\":1,\"energy\":1.18}}"
+    },
+    {
+      "name": "pc/登录 Z06 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":5,\"decal\":\"06\",\"options\":[5],\"dom\":{\"code\":\"Z06\",\"name\":\"奇点\",\"style\":\"超频型 · 超频蓄能快\",\"ratings\":[[\"极速\",95,\"95%\"],[\"加速\",96,\"96%\"],[\"操控\",77,\"77%\"],[\"漂移\",82,\"82%\"]],\"steps\":[false,false,false,false,false,true,false,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 06 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "pc/登录 Z06 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[5],\"expected\":5}"
+    },
+    {
+      "name": "pc/登录 第 7 辆切车",
+      "ok": true,
+      "detail": "{\"from\":5,\"switchMs\":57}"
+    },
+    {
+      "name": "pc/登录 L07 流岚 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"L07\",\"name\":\"流岚\",\"style\":\"轻量型 · 加速灵敏、极速适中\",\"ratings\":[[\"极速\",80,\"80%\"],[\"加速\",99,\"99%\"],[\"操控\",94,\"94%\"],[\"漂移\",88,\"88%\"]],\"steps\":[false,false,false,false,false,false,true,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 07 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"L07\",\"name\":\"流岚\",\"style\":\"轻量双翼 · 快速出弯\",\"jets\":2},\"setup\":{\"role\":\"轻量\",\"trait\":\"加速灵敏、极速适中\",\"ratings\":[80,99,94,88],\"speed\":-1.05,\"accel\":1.21,\"turn\":1.135,\"slide\":1.054,\"armor\":1,\"energy\":1}}"
+    },
+    {
+      "name": "pc/登录 L07 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":8,\"decal\":\"07\",\"options\":[8],\"dom\":{\"code\":\"L07\",\"name\":\"流岚\",\"style\":\"轻量型 · 加速灵敏、极速适中\",\"ratings\":[[\"极速\",80,\"80%\"],[\"加速\",99,\"99%\"],[\"操控\",94,\"94%\"],[\"漂移\",88,\"88%\"]],\"steps\":[false,false,false,false,false,false,true,false],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 07 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "pc/登录 L07 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[8],\"expected\":8}"
+    },
+    {
+      "name": "pc/登录 第 8 辆切车",
+      "ok": true,
+      "detail": "{\"from\":6,\"switchMs\":61}"
+    },
+    {
+      "name": "pc/登录 V08 远航 信息/评分/当前指示",
+      "ok": true,
+      "detail": "{\"dom\":{\"code\":\"V08\",\"name\":\"远航\",\"style\":\"巡航型 · 高速稳定、加速较缓\",\"ratings\":[[\"极速\",97,\"97%\"],[\"加速\",78,\"78%\"],[\"操控\",88,\"88%\"],[\"漂移\",80,\"80%\"]],\"steps\":[false,false,false,false,false,false,false,true],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 08 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]},\"spec\":{\"code\":\"V08\",\"name\":\"远航\",\"style\":\"宽体长翼 · 高速巡航\",\"jets\":2},\"setup\":{\"role\":\"巡航\",\"trait\":\"高速稳定、加速较缓\",\"ratings\":[97,78,88,80],\"speed\":2.52,\"accel\":0.895,\"turn\":1.045,\"slide\":0.91,\"armor\":1,\"energy\":1}}"
+    },
+    {
+      "name": "pc/登录 V08 默认车号与色块状态",
+      "ok": true,
+      "detail": "{\"number\":9,\"decal\":\"08\",\"options\":[9],\"dom\":{\"code\":\"V08\",\"name\":\"远航\",\"style\":\"巡航型 · 高速稳定、加速较缓\",\"ratings\":[[\"极速\",97,\"97%\"],[\"加速\",78,\"78%\"],[\"操控\",88,\"88%\"],[\"漂移\",80,\"80%\"]],\"steps\":[false,false,false,false,false,false,false,true],\"raceNumberHidden\":true,\"raceNumberText\":\"车号 08 ⇄\",\"paintPressed\":0,\"flamePressed\":0,\"paintHidden\":[false,false,false,false,false,false,false,true],\"flameHidden\":[false,false,false,false,false,false,true]}}"
+    },
+    {
+      "name": "pc/登录 V08 渲染使用正确车号纹理行",
+      "ok": true,
+      "detail": "{\"rows\":[9],\"expected\":9}"
+    },
+    {
+      "name": "pc/登录 返回首页且状态正常",
+      "ok": true,
+      "detail": "{\"after\":\"home\",\"errors\":[]}"
+    },
+    {
+      "name": "pc/登录 全程无 WebGL 错误/上下文丢失",
+      "ok": true,
+      "detail": "{\"errors\":[0],\"lost\":0}"
+    },
+    {
+      "name": "HEAD 旧版基线车库六车截图完成且无页面异常",
+      "ok": true,
+      "detail": "{\"shots\":18}"
+    },
+    {
+      "name": "旧六车与 HEAD 基线对照存在可见细节变化",
+      "ok": true,
+      "detail": "{\"A01-front\":{\"w\":351,\"h\":172,\"changed\":67,\"ratio\":0.0011,\"box\":[141,84,154,92]},\"A01-side\":{\"w\":351,\"h\":172,\"changed\":214,\"ratio\":0.0035,\"box\":[155,90,191,99]},\"A01-rear\":{\"w\":351,\"h\":172,\"changed\":161,\"ratio\":0.0027,\"box\":[140,76,211,91]},\"S02-front\":{\"w\":351,\"h\":172,\"changed\":80,\"ratio\":0.0013,\"box\":[146,80,250,161]},\"S02-side\":{\"w\":351,\"h\":172,\"changed\":57,\"ratio\":0.0009,\"box\":[151,83,208,88]},\"S02-rear\":{\"w\":351,\"h\":172,\"changed\":120,\"ratio\":0.002,\"box\":[150,62,202,90]},\"D03-front\":{\"w\":351,\"h\":172,\"changed\":171,\"ratio\":0.0028,\"box\":[139,80,252,103]},\"D03-side\":{\"w\":351,\"h\":172,\"changed\":362,\"ratio\":0.006,\"box\":[152,83,212,99]},\"D03-rear\":{\"w\":351,\"h\":172,\"changed\":398,\"ratio\":0.0066,\"box\":[140,63,211,93]},\"N04-front\":{\"w\":351,\"h\":172,\"changed\":866,\"ratio\":0.0143,\"box\":[95,65,275,171]},\"N04-side\":{\"w\":351,\"h\":172,\"changed\":1108,\"ratio\":0.0184,\"box\":[88,53,267,163]},\"N04-rear\":{\"w\":351,\"h\":172,\"changed\":426,\"ratio\":0.0071,\"box\":[98,52,247,119]},\"X05-front\":{\"w\":351,\"h\":172,\"changed\":288,\"ratio\":0.0048,\"box\":[139,81,267,127]},\"X05-side\":{\"w\":351,\"h\":172,\"changed\":553,\"ratio\":0.0092,\"box\":[151,83,263,105]},\"X05-rear\":{\"w\":351,\"h\":172,\"changed\":431,\"ratio\":0.0071,\"box\":[140,68,211,93]},\"Z06-front\":{\"w\":351,\"h\":172,\"changed\":196,\"ratio\":0.0032,\"box\":[145,79,265,155]},\"Z06-side\":{\"w\":351,\"h\":172,\"changed\":143,\"ratio\":0.0024,\"box\":[150,68,263,104]},\"Z06-rear\":{\"w\":351,\"h\":172,\"changed\":326,\"ratio\":0.0054,\"box\":[144,62,210,93]}}"
+    },
+    {
+      "name": "旧六车变化区域保持在画面内未整体溢出",
+      "ok": false,
+      "detail": "{\"A01-front\":{\"w\":351,\"h\":172,\"changed\":67,\"ratio\":0.0011,\"box\":[141,84,154,92]},\"A01-side\":{\"w\":351,\"h\":172,\"changed\":214,\"ratio\":0.0035,\"box\":[155,90,191,99]},\"A01-rear\":{\"w\":351,\"h\":172,\"changed\":161,\"ratio\":0.0027,\"box\":[140,76,211,91]},\"S02-front\":{\"w\":351,\"h\":172,\"changed\":80,\"ratio\":0.0013,\"box\":[146,80,250,161]},\"S02-side\":{\"w\":351,\"h\":172,\"changed\":57,\"ratio\":0.0009,\"box\":[151,83,208,88]},\"S02-rear\":{\"w\":351,\"h\":172,\"changed\":120,\"ratio\":0.002,\"box\":[150,62,202,90]},\"D03-front\":{\"w\":351,\"h\":172,\"changed\":171,\"ratio\":0.0028,\"box\":[139,80,252,103]},\"D03-side\":{\"w\":351,\"h\":172,\"changed\":362,\"ratio\":0.006,\"box\":[152,83,212,99]},\"D03-rear\":{\"w\":351,\"h\":172,\"changed\":398,\"ratio\":0.0066,\"box\":[140,63,211,93]},\"N04-front\":{\"w\":351,\"h\":172,\"changed\":866,\"ratio\":0.0143,\"box\":[95,65,275,171]},\"N04-side\":{\"w\":351,\"h\":172,\"changed\":1108,\"ratio\":0.0184,\"box\":[88,53,267,163]},\"N04-rear\":{\"w\":351,\"h\":172,\"changed\":426,\"ratio\":0.0071,\"box\":[98,52,247,119]},\"X05-front\":{\"w\":351,\"h\":172,\"changed\":288,\"ratio\":0.0048,\"box\":[139,81,267,127]},\"X05-side\":{\"w\":351,\"h\":172,\"changed\":553,\"ratio\":0.0092,\"box\":[151,83,263,105]},\"X05-rear\":{\"w\":351,\"h\":172,\"changed\":431,\"ratio\":0.0071,\"box\":[140,68,211,93]},\"Z06-front\":{\"w\":351,\"h\":172,\"changed\":196,\"ratio\":0.0032,\"box\":[145,79,265,155]},\"Z06-side\":{\"w\":351,\"h\":172,\"changed\":143,\"ratio\":0.0024,\"box\":[150,68,263,104]},\"Z06-rear\":{\"w\":351,\"h\":172,\"changed\":326,\"ratio\":0.0054,\"box\":[144,62,210,93]}}"
+    }
+  ],
+  "screenshots": [
+    "shots/g-A01-front.png",
+    "shots/g-A01-side.png",
+    "shots/g-A01-rear.png",
+    "shots/g-A01-rear-nitro.png",
+    "shots/g-A01-top.png",
+    "shots/g-S02-front.png",
+    "shots/g-S02-side.png",
+    "shots/g-S02-rear.png",
+    "shots/g-S02-rear-nitro.png",
+    "shots/g-S02-top.png",
+    "shots/g-D03-front.png",
+    "shots/g-D03-side.png",
+    "shots/g-D03-rear.png",
+    "shots/g-D03-rear-nitro.png",
+    "shots/g-D03-top.png",
+    "shots/g-N04-front.png",
+    "shots/g-N04-side.png",
+    "shots/g-N04-rear.png",
+    "shots/g-N04-rear-nitro.png",
+    "shots/g-N04-top.png",
+    "shots/g-X05-front.png",
+    "shots/g-X05-side.png",
+    "shots/g-X05-rear.png",
+    "shots/g-X05-rear-nitro.png",
+    "shots/g-X05-top.png",
+    "shots/g-Z06-front.png",
+    "shots/g-Z06-side.png",
+    "shots/g-Z06-rear.png",
+    "shots/g-Z06-rear-nitro.png",
+    "shots/g-Z06-top.png",
+    "shots/g-L07-front.png",
+    "shots/g-L07-side.png",
+    "shots/g-L07-rear.png",
+    "shots/g-L07-rear-nitro.png",
+    "shots/g-L07-top.png",
+    "shots/g-V08-front.png",
+    "shots/g-V08-side.png",
+    "shots/g-V08-rear.png",
+    "shots/g-V08-rear-nitro.png",
+    "shots/g-V08-top.png",
+    "shots/g-L07-custom-color.png",
+    "shots/g-V08-custom-color.png",
+    "shots/g-V08-zoomout.png",
+    "shots/l-A01-front.png",
+    "shots/l-A01-rear.png",
+    "shots/l-S02-front.png",
+    "shots/l-S02-rear.png",
+    "shots/l-D03-front.png",
+    "shots/l-D03-rear.png",
+    "shots/l-N04-front.png",
+    "shots/l-N04-rear.png",
+    "shots/l-X05-front.png",
+    "shots/l-X05-rear.png",
+    "shots/l-Z06-front.png",
+    "shots/l-Z06-rear.png",
+    "shots/l-L07-front.png",
+    "shots/l-L07-rear.png",
+    "shots/l-V08-front.png",
+    "shots/l-V08-rear.png",
+    "shots/pc-A01-front.png",
+    "shots/pc-S02-front.png",
+    "shots/pc-D03-front.png",
+    "shots/pc-N04-front.png",
+    "shots/pc-X05-front.png",
+    "shots/pc-Z06-front.png",
+    "shots/pc-L07-front.png",
+    "shots/pc-V08-front.png"
+  ]
+}

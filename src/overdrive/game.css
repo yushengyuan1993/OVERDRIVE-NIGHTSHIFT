@@ -435,16 +435,31 @@ dialog button{width:100%;margin-top:10px;min-height:48px}
 #modes .modeCard:first-of-type{border-color:#d3ff3745;background:linear-gradient(135deg,#1d302b9c,#081222c2)}
 #modes .modeCard h3{margin:0;font-size:16px;line-height:1.35}
 #modes .modeCard p{margin:0;font-size:13px;line-height:1.55;color:#c8d9eb}
+#modes .modeCard select{min-height:44px;max-width:100%;padding:6px 10px;color:#e8f6ff;background:#0b192d;border:1px solid #65829e;border-radius:8px;font:inherit}
 #modes .modeCard svg{display:block;width:100%;height:78px;margin:0;padding:2px 0;border-radius:7px;background:#04102180;border:1px solid #62edff24}
 #modes .modeCard button{margin-top:1px;min-height:46px;font-size:16px}
+@container (max-height:600px) and (max-aspect-ratio:1/1){
+ #modes{padding:12px 14px}
+ #modes .modeCard{gap:4px;margin-top:7px;padding:7px 9px 8px}
+ #modes .modeCard h3{font-size:14px}
+ #modes .modeCard p{font-size:11.5px;line-height:1.35}
+ #modes .modeCard svg{height:48px}
+ #modes .modeCard select,#modes .modeCard button{min-height:44px}
+ #modes .modeCard button{font-size:14px}
+}
 @container (max-height:560px) and (min-aspect-ratio:1/1){
- #modes[open]{display:grid;width:min(760px,94cqw);padding:8px 14px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 10px;align-content:start}
+ #modes[open]{display:grid;width:min(760px,94cqw);padding:4px 12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3px 8px;align-content:start}
  #modes .careerHead{grid-column:1/-1;margin:0}
- #modes .modeCard{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto;gap:3px 8px;margin:0;padding:6px 10px 7px;align-items:start}
- #modes .modeCard h3{grid-column:1;font-size:14px}
- #modes .modeCard p{grid-column:1;font-size:12px;line-height:1.4}
- #modes .modeCard svg{grid-column:2;grid-row:1/3;width:56px;height:56px;padding:0;align-self:center;background:none;border:0}
+ #modes .modeCard{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto;gap:2px 6px;margin:0;padding:4px 8px 5px;align-items:start}
+ #modes .modeCard h3{grid-column:1;font-size:13px}
+ #modes .modeCard p{grid-column:1;font-size:11px;line-height:1.28}
+ #modes .modeCard label{display:none}
+ #modes .modeCardForest{grid-template-rows:auto auto auto auto}
+ #modes .modeCardForest select{grid-column:1;grid-row:3;min-height:44px;font-size:12px;padding:2px 8px}
+ #modes .modeCardForest p{grid-row:2}
+ #modes .modeCard svg{grid-column:2;grid-row:1/3;width:48px;height:48px;padding:0;align-self:center;background:none;border:0}
  #modes .modeCard button{grid-column:1/-1;min-height:44px;font-size:14px;padding:0 6px}
+ #modes .modeCardForest button{grid-row:4}
 }
 
 .licence{margin:12px 0 15px;border:1px solid #78e9f869;border-radius:10px;overflow:hidden;background:linear-gradient(125deg,#133556,#172056a8),repeating-linear-gradient(120deg,transparent 0 9px,#61d9ff19 9px 13px)}

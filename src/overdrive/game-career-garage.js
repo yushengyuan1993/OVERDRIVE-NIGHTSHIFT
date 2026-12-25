@@ -92,7 +92,7 @@ function chapterStars(id,m){
 }
 // C CHAPTER RULES END
 const owned=id=>career.owned.includes(id);
-const availableNumber=(model,value)=>value===model||catalog.some(o=>o.number!==undefined&&o.number===value&&owned(o.id));
+const availableNumber=(model,value)=>value===modelNumber(model)||catalog.some(o=>o.number!==undefined&&o.number===value&&owned(o.id));
 const driverLevel=()=>1+floor(career.xp/500);
 function milestones(){
  return [

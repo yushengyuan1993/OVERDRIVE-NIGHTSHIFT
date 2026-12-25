@@ -2,7 +2,8 @@
 const colors=[
  ['#e9f5fc','#f62c43','#31eeff'],['#f22332','#261e2d','#ff872e'],
  ['#7140e8','#d6bbff','#fa56ff'],['#ffaa25','#273046','#35bfff'],
- ['#27d7c4','#d2fcfa','#53ffcf'],['#26283b','#e5ad51','#ffc75c']
+ ['#27d7c4','#d2fcfa','#53ffcf'],['#26283b','#e5ad51','#ffc75c'],
+ ['#c8f7f0','#247f8e','#8bfff0'],['#1f467a','#f6c883','#6fcaff']
 ];
 // 车库展示与竞速物理共用一组评分。计时赛锁定白昼的基准参数，保留原有影子。
 let selected=0;
@@ -14,7 +15,9 @@ const setups=[
  ['漂移','漂移升档快',82,85,90,99],
  ['重装','碰撞损速少',92,80,78,76],
  ['灵活','转向更灵敏',83,90,99,88],
- ['超频','超频蓄能快',95,96,77,82]
+ ['超频','超频蓄能快',95,96,77,82],
+ ['轻量','加速灵敏、极速适中',80,99,94,88],
+ ['巡航','高速稳定、加速较缓',97,78,88,80]
 ].map(([role,trait,v,a,h,d])=>({
  role,trait,ratings:[v,a,h,d],speed:(v-85)*.21,accel:1+(a-85)*.015,
  turn:1+(h-85)*.015,slide:1+(d-85)*.018,
@@ -196,7 +199,7 @@ function resetRace(timed=false,rule=TRIAL_RULE_V1,mode='race'){
  if(chapterRun)chapterRun.linkDone=false;
  trial=timed;LAPS=elimination?5:trial||course.open||pursuit||checkpointRun||chapterRun?1:raceLaps();
  trace=trial?[[0,0,0,0]]:[];ghost=null;tapDir=tapLeft=0;
- cars=(trial||checkpointRun?colors.slice(0,1):pursuit?colors.slice(0,2):colors).map((_,i)=>({id:i,d:[0,8,13,19,26,31][i],x:[0,-4.5,4,0,-4,4][i],
+ cars=(trial||checkpointRun?colors.slice(0,1):pursuit?colors.slice(0,2):colors.slice(0,drivers.length)).map((_,i)=>({id:i,d:[0,8,13,19,26,31][i],x:[0,-4.5,4,0,-4,4][i],
    v:0,dx:0,steer:0,power:0,cool:0,push:0,pad:-999,finish:0,boost:false,aim:0,slide:0,exitBoost:0}));
  if(pursuit)cars[1].d=chapterRun?.id==='bay-pursuit'?25:80;
  for(const c of cars)c.setup=setups[trial?0:modelOf(c)];

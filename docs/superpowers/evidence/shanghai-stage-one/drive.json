@@ -1,0 +1,481 @@
+{
+  "passed": 56,
+  "total": 56,
+  "failed": 0,
+  "elapsedMs": 26574,
+  "method": "desktop Chrome headless + SwiftShader WebGL2; real keyboard events; perf/natural from full-render run (310.8 s); line comparison pauses the rAF loop and uses real keyboard events + game update/simulate at 0.05 s fixed step with WebGL draw skipped",
+  "perf": {
+    "p375": {
+      "switchMs": 87,
+      "frames": {
+        "n": 6,
+        "median": 416.60000000000036,
+        "p95": 483.2999999999993,
+        "max": 483.2999999999993,
+        "glErrors": [
+          0
+        ],
+        "contextLost": 0
+      }
+    },
+    "l667": {
+      "switchMs": 114,
+      "frames": {
+        "n": 5,
+        "median": 416.7999999999993,
+        "p95": 566.7000000000007,
+        "max": 566.7000000000007,
+        "glErrors": [
+          0
+        ],
+        "contextLost": 0
+      }
+    },
+    "pc": {
+      "switchMs": 187,
+      "frames": {
+        "n": 3,
+        "median": 683.2000000000007,
+        "p95": 716.6999999999989,
+        "max": 716.6999999999989,
+        "glErrors": [
+          0
+        ],
+        "contextLost": 0
+      }
+    },
+    "p375-login": {
+      "switchMs": 121,
+      "frames": {
+        "n": 8,
+        "median": 316.60000000000036,
+        "p95": 333.1999999999998,
+        "max": 333.1999999999998,
+        "glErrors": [
+          0
+        ],
+        "contextLost": 0
+      }
+    },
+    "mist-descent-p375": {
+      "n": 12,
+      "median": 216.69999999999982,
+      "p95": 633.3000000000011,
+      "max": 633.3000000000011,
+      "glErrors": [
+        0
+      ],
+      "contextLost": 0
+    }
+  },
+  "natural": {
+    "shanghai": {
+      "finish": 61.55242095304079,
+      "wallMs": 69991,
+      "switchMs": 124,
+      "frames": {
+        "n": 319,
+        "median": 200,
+        "p95": 316.59999999999854,
+        "max": 1499.9000000000005,
+        "glErrors": [
+          0
+        ],
+        "contextLost": 0
+      },
+      "impacts": 0,
+      "padHits": 3,
+      "steerOps": 97,
+      "maxAbsX": 4.308008602510899
+    },
+    "mist": {
+      "finish": 55.5513252988603,
+      "wallMs": 67918,
+      "switchMs": 121,
+      "frames": {
+        "n": 282,
+        "median": 216.60000000000582,
+        "p95": 366.59999999999854,
+        "max": 1366.6000000000004,
+        "glErrors": [
+          0
+        ],
+        "contextLost": 0
+      },
+      "impacts": 11,
+      "padHits": 6,
+      "steerOps": 337,
+      "maxAbsX": 8.39366886940944
+    }
+  },
+  "lines": [
+    {
+      "speed": 55,
+      "line": "inner",
+      "targetX": 5,
+      "t2500": 2.6999999999999904,
+      "v2500": 131.37358352468073,
+      "t3400": 11.449999999999935,
+      "v3400": 78.02206627670627,
+      "finish": 29.87251255457437,
+      "endV": 78.00000009856058,
+      "padHits": 1,
+      "impacts": 0,
+      "steerOps": 6,
+      "midPadHits": 0
+    },
+    {
+      "speed": 55,
+      "line": "outer",
+      "targetX": -5,
+      "t2500": 2.79999999999999,
+      "v2500": 132.15482433014722,
+      "t3400": 11.349999999999941,
+      "v3400": 78.08533390875537,
+      "finish": 29.750992088017366,
+      "endV": 78.00000009731242,
+      "padHits": 3,
+      "impacts": 0,
+      "steerOps": 12,
+      "midPadHits": 2
+    },
+    {
+      "speed": 80,
+      "line": "inner",
+      "targetX": 5,
+      "t2500": 2.499999999999991,
+      "v2500": 131.80515798150424,
+      "t3400": 11.099999999999955,
+      "v3400": 78.03779240145643,
+      "finish": 29.540199783595888,
+      "endV": 78.00000009856063,
+      "padHits": 1,
+      "impacts": 0,
+      "steerOps": 6,
+      "midPadHits": 0
+    },
+    {
+      "speed": 80,
+      "line": "outer",
+      "targetX": -5,
+      "t2500": 2.5999999999999908,
+      "v2500": 132.8201878390098,
+      "t3400": 11.049999999999958,
+      "v3400": 78.10086360932064,
+      "finish": 29.469353768054237,
+      "endV": 78.00000009856093,
+      "padHits": 3,
+      "impacts": 0,
+      "steerOps": 12,
+      "midPadHits": 2
+    }
+  ],
+  "results": [
+    {
+      "name": "画面/性能 p375 WebGL 无错误且无上下文丢失",
+      "ok": true,
+      "detail": "{\"switchMs\":87,\"frames\":{\"n\":6,\"median\":416.60000000000036,\"p95\":483.2999999999993,\"max\":483.2999999999993,\"glErrors\":[0],\"contextLost\":0}}"
+    },
+    {
+      "name": "画面 p375 riverside（滨江起点与对岸轮廓）渲染正常",
+      "ok": true,
+      "detail": "{\"err\":0,\"lost\":false,\"w\":375,\"h\":667}"
+    },
+    {
+      "name": "画面 p375 tunnel-entry（隧道入口）渲染正常",
+      "ok": true,
+      "detail": "{\"err\":0,\"lost\":false,\"w\":375,\"h\":667}"
+    },
+    {
+      "name": "画面 p375 tunnel-inside（隧道内）渲染正常",
+      "ok": true,
+      "detail": "{\"err\":0,\"lost\":false,\"w\":375,\"h\":667}"
+    },
+    {
+      "name": "画面 p375 curve-pad（隧道出口长弯与外侧加速带）渲染正常",
+      "ok": true,
+      "detail": "{\"err\":0,\"lost\":false,\"w\":297,\"h\":527}"
+    },
+    {
+      "name": "画面 p375 bridge-tower（桥塔与拉索）渲染正常",
+      "ok": true,
+      "detail": "{\"err\":0,\"lost\":false,\"w\":235,\"h\":417}"
+    },
+    {
+      "name": "画面 p375 finish（终点前）渲染正常",
+      "ok": true,
+      "detail": "{\"err\":0,\"lost\":false,\"w\":235,\"h\":417}"
+    },
+    {
+      "name": "画面 p375 after-finish（终点后延伸段）渲染正常",
+      "ok": true,
+      "detail": "{\"err\":0,\"lost\":false,\"w\":207,\"h\":367}"
+    },
+    {
+      "name": "画面 p375 车头视角与反射/后视镜渲染",
+      "ok": true,
+      "detail": "{\"err\":0,\"lost\":false,\"pressed\":\"true\"}"
+    },
+    {
+      "name": "画面/性能 p375 无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "画面/性能 l667 WebGL 无错误且无上下文丢失",
+      "ok": true,
+      "detail": "{\"switchMs\":114,\"frames\":{\"n\":5,\"median\":416.7999999999993,\"p95\":566.7000000000007,\"max\":566.7000000000007,\"glErrors\":[0],\"contextLost\":0}}"
+    },
+    {
+      "name": "画面 l667 riverside（滨江起点与对岸轮廓）渲染正常",
+      "ok": true,
+      "detail": "{\"err\":0,\"lost\":false,\"w\":527,\"h\":297}"
+    },
+    {
+      "name": "画面 l667 tunnel-entry（隧道入口）渲染正常",
+      "ok": true,
+      "detail": "{\"err\":0,\"lost\":false,\"w\":527,\"h\":297}"
+    },
+    {
+      "name": "画面 l667 tunnel-inside（隧道内）渲染正常",
+      "ok": true,
+      "detail": "{\"err\":0,\"lost\":false,\"w\":527,\"h\":297}"
+    },
+    {
+      "name": "画面 l667 curve-pad（隧道出口长弯与外侧加速带）渲染正常",
+      "ok": true,
+      "detail": "{\"err\":0,\"lost\":false,\"w\":527,\"h\":297}"
+    },
+    {
+      "name": "画面 l667 bridge-tower（桥塔与拉索）渲染正常",
+      "ok": true,
+      "detail": "{\"err\":0,\"lost\":false,\"w\":527,\"h\":297}"
+    },
+    {
+      "name": "画面 l667 finish（终点前）渲染正常",
+      "ok": true,
+      "detail": "{\"err\":0,\"lost\":false,\"w\":527,\"h\":297}"
+    },
+    {
+      "name": "画面 l667 after-finish（终点后延伸段）渲染正常",
+      "ok": true,
+      "detail": "{\"err\":0,\"lost\":false,\"w\":527,\"h\":297}"
+    },
+    {
+      "name": "画面 l667 车头视角与反射/后视镜渲染",
+      "ok": true,
+      "detail": "{\"err\":0,\"lost\":false,\"pressed\":\"true\"}"
+    },
+    {
+      "name": "画面/性能 l667 无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "画面/性能 pc WebGL 无错误且无上下文丢失",
+      "ok": true,
+      "detail": "{\"switchMs\":187,\"frames\":{\"n\":3,\"median\":683.2000000000007,\"p95\":716.6999999999989,\"max\":716.6999999999989,\"glErrors\":[0],\"contextLost\":0}}"
+    },
+    {
+      "name": "画面 pc riverside（滨江起点与对岸轮廓）渲染正常",
+      "ok": true,
+      "detail": "{\"err\":0,\"lost\":false,\"w\":1280,\"h\":800}"
+    },
+    {
+      "name": "画面 pc tunnel-entry（隧道入口）渲染正常",
+      "ok": true,
+      "detail": "{\"err\":0,\"lost\":false,\"w\":1280,\"h\":800}"
+    },
+    {
+      "name": "画面 pc tunnel-inside（隧道内）渲染正常",
+      "ok": true,
+      "detail": "{\"err\":0,\"lost\":false,\"w\":1280,\"h\":800}"
+    },
+    {
+      "name": "画面 pc curve-pad（隧道出口长弯与外侧加速带）渲染正常",
+      "ok": true,
+      "detail": "{\"err\":0,\"lost\":false,\"w\":1012,\"h\":632}"
+    },
+    {
+      "name": "画面 pc bridge-tower（桥塔与拉索）渲染正常",
+      "ok": true,
+      "detail": "{\"err\":0,\"lost\":false,\"w\":1012,\"h\":632}"
+    },
+    {
+      "name": "画面 pc finish（终点前）渲染正常",
+      "ok": true,
+      "detail": "{\"err\":0,\"lost\":false,\"w\":1012,\"h\":632}"
+    },
+    {
+      "name": "画面 pc after-finish（终点后延伸段）渲染正常",
+      "ok": true,
+      "detail": "{\"err\":0,\"lost\":false,\"w\":1012,\"h\":632}"
+    },
+    {
+      "name": "画面 pc 车头视角与反射/后视镜渲染",
+      "ok": true,
+      "detail": "{\"err\":0,\"lost\":false,\"pressed\":\"true\"}"
+    },
+    {
+      "name": "画面/性能 pc 无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "画面/性能 p375-login WebGL 无错误且无上下文丢失",
+      "ok": true,
+      "detail": "{\"switchMs\":121,\"frames\":{\"n\":8,\"median\":316.60000000000036,\"p95\":333.1999999999998,\"max\":333.1999999999998,\"glErrors\":[0],\"contextLost\":0}}"
+    },
+    {
+      "name": "画面 p375-login riverside（滨江起点与对岸轮廓）渲染正常",
+      "ok": true,
+      "detail": "{\"err\":0,\"lost\":false,\"w\":375,\"h\":667}"
+    },
+    {
+      "name": "画面 p375-login tunnel-entry（隧道入口）渲染正常",
+      "ok": true,
+      "detail": "{\"err\":0,\"lost\":false,\"w\":375,\"h\":667}"
+    },
+    {
+      "name": "画面 p375-login tunnel-inside（隧道内）渲染正常",
+      "ok": true,
+      "detail": "{\"err\":0,\"lost\":false,\"w\":375,\"h\":667}"
+    },
+    {
+      "name": "画面 p375-login curve-pad（隧道出口长弯与外侧加速带）渲染正常",
+      "ok": true,
+      "detail": "{\"err\":0,\"lost\":false,\"w\":375,\"h\":667}"
+    },
+    {
+      "name": "画面 p375-login bridge-tower（桥塔与拉索）渲染正常",
+      "ok": true,
+      "detail": "{\"err\":0,\"lost\":false,\"w\":375,\"h\":667}"
+    },
+    {
+      "name": "画面 p375-login finish（终点前）渲染正常",
+      "ok": true,
+      "detail": "{\"err\":0,\"lost\":false,\"w\":297,\"h\":527}"
+    },
+    {
+      "name": "画面 p375-login after-finish（终点后延伸段）渲染正常",
+      "ok": true,
+      "detail": "{\"err\":0,\"lost\":false,\"w\":297,\"h\":527}"
+    },
+    {
+      "name": "画面 p375-login 车头视角与反射/后视镜渲染",
+      "ok": true,
+      "detail": "{\"err\":0,\"lost\":false,\"pressed\":\"true\"}"
+    },
+    {
+      "name": "画面/性能 p375-login 无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "自然完赛/shanghai-dawn 自然驾驶抵达终点",
+      "ok": true,
+      "detail": "{\"p\":{\"phase\":\"finish\",\"elapsed\":61.55833333333048,\"d\":4791.461165663179,\"x\":0.38561552670464827,\"v\":78.00000009856193,\"finish\":61.55242095304079,\"L\":4791,\"weather\":\"clear\",\"weatherName\":\"auto\",\"course\":\"shanghai-dawn\",\"impacts\":0,\"pad\":3690.6485232103532,\"padHits\":0,\"energy\":0.5426833333333454,\"boostLeft\":0,\"aheadK\":0,\"shelter\":0,\"cars\":6,\"scale3D\":0.55,\"timeLeft\":-0.12350000000000005,\"trial\":false,\"cup\":false,\"descentReturn\":{\"index\":0,\"generated\":null},\"padList\":[[420,0],[1080,-4],[1750,4],[2410,-5],[2950,-5],[3060,0],[3690,0],[4150,-4]],\"bendCount\":1},\"wallMs\":69991,\"switchMs\":124}"
+    },
+    {
+      "name": "自然完赛/shanghai-dawn 实际比赛时长与 WebGL 无错误",
+      "ok": true,
+      "detail": "{\"finish\":61.55242095304079,\"frames\":{\"n\":319,\"median\":200,\"p95\":316.59999999999854,\"max\":1499.9000000000005,\"glErrors\":[0],\"contextLost\":0}}"
+    },
+    {
+      "name": "自然完赛/shanghai-dawn 完赛结算与再试/返回入口",
+      "ok": true,
+      "detail": "{\"open\":true,\"result\":\"完成 · 第 6 名\",\"caption\":\"上海 · 浦江破晓 · 单程穿越\",\"again\":true,\"exit\":true}"
+    },
+    {
+      "name": "自然完赛/shanghai-dawn 再试保持同一路线与天气",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"elapsed\":0,\"d\":0,\"x\":0,\"v\":0,\"finish\":0,\"L\":4791,\"weather\":\"clear\",\"weatherName\":\"auto\",\"course\":\"shanghai-dawn\",\"impacts\":0,\"pad\":-999,\"padHits\":0,\"energy\":0,\"boostLeft\":0,\"aheadK\":-0.00007698774195114248,\"shelter\":0,\"cars\":6,\"scale3D\":0.55,\"timeLeft\":3,\"trial\":false,\"cup\":false,\"descentReturn\":{\"index\":0,\"generated\":null},\"padList\":[[420,0],[1080,-4],[1750,4],[2410,-5],[2950,-5],[3060,0],[3690,0],[4150,-4]],\"bendCount\":1}"
+    },
+    {
+      "name": "自然完赛/shanghai-dawn 返回首页且无页面异常",
+      "ok": true,
+      "detail": "{\"errors\":[]}"
+    },
+    {
+      "name": "自然完赛/mist-descent 自然驾驶抵达终点",
+      "ok": true,
+      "detail": "{\"p\":{\"phase\":\"finish\",\"elapsed\":55.55833333333082,\"d\":4629.548425060279,\"x\":-0.46326583712683667,\"v\":78.25661568677509,\"finish\":55.5513252988603,\"L\":4629,\"weather\":\"clear\",\"weatherName\":\"auto\",\"course\":\"mist-descent\",\"impacts\":11,\"pad\":4315.528468581564,\"padHits\":0,\"energy\":0.1212665632303238,\"boostLeft\":0,\"aheadK\":0,\"shelter\":0,\"cars\":6,\"scale3D\":0.55,\"timeLeft\":-0.037300000381469856,\"trial\":false,\"cup\":false,\"descentReturn\":{\"index\":0,\"generated\":null},\"padList\":[[72,-4],[458,4],[844,0],[1229,-4],[1615,4],[2001,0],[2387,-4],[2772,4],[3158,0],[3544,-4],[3930,4],[4315,0]],\"bendCount\":12},\"wallMs\":67918,\"switchMs\":121}"
+    },
+    {
+      "name": "自然完赛/mist-descent 实际比赛时长与 WebGL 无错误",
+      "ok": true,
+      "detail": "{\"finish\":55.5513252988603,\"frames\":{\"n\":282,\"median\":216.60000000000582,\"p95\":366.59999999999854,\"max\":1366.6000000000004,\"glErrors\":[0],\"contextLost\":0}}"
+    },
+    {
+      "name": "自然完赛/mist-descent 完赛结算与再试/返回入口",
+      "ok": true,
+      "detail": "{\"open\":true,\"result\":\"完成 · 第 5 名\",\"caption\":\"雾岭下行 · 单程穿越\",\"again\":true,\"exit\":true}"
+    },
+    {
+      "name": "自然完赛/mist-descent 再试保持同一路线与天气",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"elapsed\":0,\"d\":0,\"x\":0,\"v\":0,\"finish\":0,\"L\":4629,\"weather\":\"clear\",\"weatherName\":\"auto\",\"course\":\"mist-descent\",\"impacts\":0,\"pad\":-999,\"padHits\":0,\"energy\":0,\"boostLeft\":0,\"aheadK\":0.0003977379469960259,\"shelter\":0,\"cars\":6,\"scale3D\":0.55,\"timeLeft\":3,\"trial\":false,\"cup\":false,\"descentReturn\":{\"index\":0,\"generated\":null},\"padList\":[[72,-4],[458,4],[844,0],[1229,-4],[1615,4],[2001,0],[2387,-4],[2772,4],[3158,0],[3544,-4],[3930,4],[4315,0]],\"bendCount\":12}"
+    },
+    {
+      "name": "自然完赛/mist-descent 返回首页且无页面异常",
+      "ok": true,
+      "detail": "{\"errors\":[]}"
+    },
+    {
+      "name": "内外线实驾 55 m/s inner 完成同起终点对比",
+      "ok": true,
+      "detail": "{\"speed\":55,\"line\":\"inner\",\"targetX\":5,\"t2500\":2.6999999999999904,\"v2500\":131.37358352468073,\"t3400\":11.449999999999935,\"v3400\":78.02206627670627,\"finish\":29.87251255457437,\"endV\":78.00000009856058,\"padHits\":1,\"impacts\":0,\"steerOps\":6,\"midPadHits\":0}"
+    },
+    {
+      "name": "内外线实驾 55 m/s outer 完成同起终点对比",
+      "ok": true,
+      "detail": "{\"speed\":55,\"line\":\"outer\",\"targetX\":-5,\"t2500\":2.79999999999999,\"v2500\":132.15482433014722,\"t3400\":11.349999999999941,\"v3400\":78.08533390875537,\"finish\":29.750992088017366,\"endV\":78.00000009731242,\"padHits\":3,\"impacts\":0,\"steerOps\":12,\"midPadHits\":2}"
+    },
+    {
+      "name": "内外线实驾 55 m/s 弯后与时间/速度取舍",
+      "ok": true,
+      "detail": "{\"inner\":{\"speed\":55,\"line\":\"inner\",\"targetX\":5,\"t2500\":2.6999999999999904,\"v2500\":131.37358352468073,\"t3400\":11.449999999999935,\"v3400\":78.02206627670627,\"finish\":29.87251255457437,\"endV\":78.00000009856058,\"padHits\":1,\"impacts\":0,\"steerOps\":6,\"midPadHits\":0},\"outer\":{\"speed\":55,\"line\":\"outer\",\"targetX\":-5,\"t2500\":2.79999999999999,\"v2500\":132.15482433014722,\"t3400\":11.349999999999941,\"v3400\":78.08533390875537,\"finish\":29.750992088017366,\"endV\":78.00000009731242,\"padHits\":3,\"impacts\":0,\"steerOps\":12,\"midPadHits\":2}}"
+    },
+    {
+      "name": "内外线实驾 80 m/s inner 完成同起终点对比",
+      "ok": true,
+      "detail": "{\"speed\":80,\"line\":\"inner\",\"targetX\":5,\"t2500\":2.499999999999991,\"v2500\":131.80515798150424,\"t3400\":11.099999999999955,\"v3400\":78.03779240145643,\"finish\":29.540199783595888,\"endV\":78.00000009856063,\"padHits\":1,\"impacts\":0,\"steerOps\":6,\"midPadHits\":0}"
+    },
+    {
+      "name": "内外线实驾 80 m/s outer 完成同起终点对比",
+      "ok": true,
+      "detail": "{\"speed\":80,\"line\":\"outer\",\"targetX\":-5,\"t2500\":2.5999999999999908,\"v2500\":132.8201878390098,\"t3400\":11.049999999999958,\"v3400\":78.10086360932064,\"finish\":29.469353768054237,\"endV\":78.00000009856093,\"padHits\":3,\"impacts\":0,\"steerOps\":12,\"midPadHits\":2}"
+    },
+    {
+      "name": "内外线实驾 80 m/s 弯后与时间/速度取舍",
+      "ok": true,
+      "detail": "{\"inner\":{\"speed\":80,\"line\":\"inner\",\"targetX\":5,\"t2500\":2.499999999999991,\"v2500\":131.80515798150424,\"t3400\":11.099999999999955,\"v3400\":78.03779240145643,\"finish\":29.540199783595888,\"endV\":78.00000009856063,\"padHits\":1,\"impacts\":0,\"steerOps\":6,\"midPadHits\":0},\"outer\":{\"speed\":80,\"line\":\"outer\",\"targetX\":-5,\"t2500\":2.5999999999999908,\"v2500\":132.8201878390098,\"t3400\":11.049999999999958,\"v3400\":78.10086360932064,\"finish\":29.469353768054237,\"endV\":78.00000009856093,\"padHits\":3,\"impacts\":0,\"steerOps\":12,\"midPadHits\":2}}"
+    }
+  ],
+  "screenshots": [
+    "drive-shots/p375__riverside.png",
+    "drive-shots/p375__tunnel-entry.png",
+    "drive-shots/p375__tunnel-inside.png",
+    "drive-shots/p375__curve-pad.png",
+    "drive-shots/p375__bridge-tower.png",
+    "drive-shots/p375__finish.png",
+    "drive-shots/p375__after-finish.png",
+    "drive-shots/p375__nose-mirror.png",
+    "drive-shots/pc__riverside.png",
+    "drive-shots/pc__tunnel-entry.png",
+    "drive-shots/pc__tunnel-inside.png",
+    "drive-shots/pc__curve-pad.png",
+    "drive-shots/pc__bridge-tower.png",
+    "drive-shots/pc__finish.png",
+    "drive-shots/pc__after-finish.png",
+    "drive-shots/finish-shanghai-dawn.png",
+    "drive-shots/finish-mist-descent.png"
+  ],
+  "mode": "lines-only (metadata merged with preceding full run perf/natural)",
+  "provenance": {
+    "fullRun": "56/56, 310.8s; perf & natural in this file are from that full-render run",
+    "linesRun1": "drive-repeat1.json (27.8 s, identical lines)",
+    "linesRun2": "drive-repeat2.json (26.6 s, this file lines come from repeat2)",
+    "note": "elapsedMs below is the lines-only repeat duration, not the full-render duration"
+  }
+}

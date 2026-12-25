@@ -1,0 +1,22 @@
+{
+  "note": "走线对比的并发循环问题与修正记录（收尾核对，2026-12-25）",
+  "harness_issue": "早期 lineComparison 在真实页面中运行，但 rAF 主循环与 __OD_STEP 显式步进同时推进物理；按键事件发生在 Node 与浏览器往返之间，导致不同运行获得的步数/输入相位不同。",
+  "earlier_unpersisted_observation": {
+    "context": "带 [2950,-5] 调整后的完整 drive 运行（当时工具输出可见，drive.json 随后被收尾复验覆盖，未单独保存为 JSON）",
+    "lines": [
+      {"speed": 55, "line": "inner", "t2500": 2.908, "v2500": 132.19, "t3400": 11.450, "v3400": 78.02, "finish": 29.872, "padHits": 1, "impacts": 0, "steerOps": 7},
+      {"speed": 55, "line": "outer", "t2500": 2.775, "v2500": 131.87, "t3400": 11.350, "v3400": 78.09, "finish": 29.920, "padHits": 2, "impacts": 1, "steerOps": 12},
+      {"speed": 80, "line": "inner", "t2500": 2.525, "v2500": 131.90, "t3400": 11.100, "v3400": 78.04, "finish": 29.540, "padHits": 1, "impacts": 0, "steerOps": 6},
+      {"speed": 80, "line": "outer", "t2500": 2.808, "v2500": 133.05, "t3400": 11.033, "v3400": 78.10, "finish": 29.476, "padHits": 3, "impacts": 0, "steerOps": 14}
+    ],
+    "reading": "该次运行在 55 m/s 时外线先到 2,500 m、内线出口速度更高；80 m/s 时内线先到、外线出口速度更高。这是并发步进造成的运行间相位差，不能作为稳定结论。"
+  },
+  "fix": "在测试内存 HTML 中为 loop() 增加 __OD_LOOP_PAUSED__ 开关；lineComparison 开始时暂停 rAF 主循环，全程只用真实键盘事件驱动、以游戏自身 update/simulate 按 0.05 s 显式步进（并跳过 WebGL 绘制），从此两次独立复跑结果完全一致。",
+  "after_fix": {
+    "repeat1": "drive-repeat1.json",
+    "repeat2": "drive-repeat2.json",
+    "identical_lines": true,
+    "summary": "两档速度均为内线先到 2,500 m（快 0.1 s）、外线出口速度更高（高 0.78–1.01 m/s）并多命中加速带；外线在 3,400 m 与终点也更快。"
+  },
+  "scope": "真实键盘事件（ArrowLeft/ArrowRight/Space）驱动游戏自身 update/simulate 固定步长；暂停 rAF 并跳过 WebGL 绘制，不是实体手机、真实人工驾驶或完整渲染帧耗时测试。"
+}

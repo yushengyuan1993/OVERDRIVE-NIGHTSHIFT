@@ -1,0 +1,308 @@
+{
+  "meta": {
+    "at": "2026-12-25T10:37:27.395Z",
+    "node": "v22.23.4",
+    "chrome": "Google Chrome 159.0.8154.113",
+    "htmlSha256": "442ee152a2eb93a248baedd6f2059cde5618beef4d875305140d816b11a619fc",
+    "mode": "离线 game.invalid + 内存桩模拟 SDK + 合成存档；桌面 Chrome 模拟视口，非实体手机；未验证微信内置浏览器",
+    "environment": "竖屏402x776触控 / 横屏776x402触控 / PC1280x800PC × 登录/未登录；账号 10007 为合成账号",
+    "evidencePolicy": "真实入口/按钮/键盘=Playwright；触点=CDP Input.dispatchTouchEvent；注入探针=读取真实内部函数状态或布置边界/视觉采样；截图=真实 WebGL 渲染；非实体手机实测；玩家主观体验未执行",
+    "noRealCloud": true,
+    "part": "drive"
+  },
+  "summary": {
+    "total": 48,
+    "pass": 48,
+    "fail": 0
+  },
+  "results": [
+    {
+      "item": "竖屏402x776/未登录 真实入口开赛、六车发车、独立会话",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"mode\":\"descent\",\"L\":4629,\"LAPS\":1,\"cars\":6,\"descent\":{\"mode\":\"descent\",\"course\":\"mist-descent\",\"rule\":\"ordinary-current\",\"participants\":[0,1,2,3,4,5],\"distance\":4629,\"result\":null}}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 起终点分离、端点夹取与 120m 视觉缓冲",
+      "ok": true,
+      "detail": "{\"start\":[0,260,0],\"finish\":[15,18,4240],\"past\":[15,18,4240],\"bufferDist\":120,\"previewLen\":4629,\"L\":4629}",
+      "evidence": "几何探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 面板预览与开赛实际路线一致",
+      "ok": true,
+      "detail": "{\"previewPoints\":773,\"actualPoints\":773}",
+      "evidence": "SVG 属性+探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 连续真实按键驾驶到终点且实际用时有效",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"time\":57.961541133516626,\"d\":4629.402316740727,\"L\":4629,\"finishCalls\":1,\"monotonic\":true,\"noOffRoad\":true,\"impacts\":9,\"best\":2,\"rank\":6,\"samples\":37}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "竖屏402x776/未登录 预览/比赛距离/终点门/HUD/结算距离一致",
+      "ok": true,
+      "detail": "{\"preview\":\"雾岭森林 · 4.63 km · 约 1 分钟\",\"L\":4629,\"stats\":\"本局用时00:57.962 | 行驶距离4.63 km | 说明本局不计生涯奖励\",\"result\":{\"won\":false,\"position\":6,\"time\":57.961541133516626,\"distance\":4629}}",
+      "evidence": "真实文本+探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 结算只执行一次且不计旧成绩/生涯/杯赛/每日",
+      "ok": true,
+      "detail": "{\"finishCalls\":1,\"result\":{\"won\":false,\"position\":6,\"time\":57.961541133516626,\"distance\":4629},\"stats\":[\"本局用时00:57.962\",\"行驶距离4.63 km\",\"说明本局不计生涯奖励\"]}",
+      "evidence": "存储快照+模拟SDK"
+    },
+    {
+      "item": "竖屏402x776/未登录 连续驾驶 S 弯操作结果已记录且区分探针边界",
+      "ok": true,
+      "detail": "{\"continuousBest\":2,\"continuousImpacts\":9,\"sampleForest\":[{\"d\":768.5,\"x\":5.02,\"v\":79.2,\"t\":11.52,\"impacts\":2,\"best\":1},{\"d\":899.9,\"x\":-1.05,\"v\":92.3,\"t\":13.12,\"impacts\":2,\"best\":2},{\"d\":1051,\"x\":3.08,\"v\":84.7,\"t\":14.72,\"impacts\":2,\"best\":2},{\"d\":1188.4,\"x\":-6.76,\"v\":79.8,\"t\":16.32,\"impacts\":2,\"best\":2},{\"d\":1324.3,\"x\":0.37,\"v\":89.9,\"t\":17.92,\"impacts\":4,\"best\":2},{\"d\":1460.6,\"x\":-6.74,\"v\":80.4,\"t\":19.52,\"impacts\":5,\"best\":2}]}",
+      "evidence": "连续驾驶实测"
+    },
+    {
+      "item": "竖屏402x776/未登录 连续驾驶无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "竖屏402x776/登录 真实入口开赛、六车发车、独立会话",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"mode\":\"descent\",\"L\":4629,\"LAPS\":1,\"cars\":6,\"descent\":{\"mode\":\"descent\",\"course\":\"mist-descent\",\"rule\":\"ordinary-current\",\"participants\":[0,1,2,3,4,5],\"distance\":4629,\"result\":null}}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "竖屏402x776/登录 起终点分离、端点夹取与 120m 视觉缓冲",
+      "ok": true,
+      "detail": "{\"start\":[0,260,0],\"finish\":[15,18,4240],\"past\":[15,18,4240],\"bufferDist\":120,\"previewLen\":4629,\"L\":4629}",
+      "evidence": "几何探针"
+    },
+    {
+      "item": "竖屏402x776/登录 面板预览与开赛实际路线一致",
+      "ok": true,
+      "detail": "{\"previewPoints\":773,\"actualPoints\":773}",
+      "evidence": "SVG 属性+探针"
+    },
+    {
+      "item": "竖屏402x776/登录 连续真实按键驾驶到终点且实际用时有效",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"time\":57.961541133516626,\"d\":4629.402316740727,\"L\":4629,\"finishCalls\":1,\"monotonic\":true,\"noOffRoad\":true,\"impacts\":9,\"best\":2,\"rank\":6,\"samples\":37}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "竖屏402x776/登录 预览/比赛距离/终点门/HUD/结算距离一致",
+      "ok": true,
+      "detail": "{\"preview\":\"雾岭森林 · 4.63 km · 约 1 分钟\",\"L\":4629,\"stats\":\"本局用时00:57.962 | 行驶距离4.63 km | 说明本局不计生涯奖励\",\"result\":{\"won\":false,\"position\":6,\"time\":57.961541133516626,\"distance\":4629}}",
+      "evidence": "真实文本+探针"
+    },
+    {
+      "item": "竖屏402x776/登录 结算只执行一次且不计旧成绩/生涯/杯赛/每日",
+      "ok": true,
+      "detail": "{\"finishCalls\":1,\"result\":{\"won\":false,\"position\":6,\"time\":57.961541133516626,\"distance\":4629},\"stats\":[\"本局用时00:57.962\",\"行驶距离4.63 km\",\"说明本局不计生涯奖励\"]}",
+      "evidence": "存储快照+模拟SDK"
+    },
+    {
+      "item": "竖屏402x776/登录 连续驾驶 S 弯操作结果已记录且区分探针边界",
+      "ok": true,
+      "detail": "{\"continuousBest\":2,\"continuousImpacts\":9,\"sampleForest\":[{\"d\":768.5,\"x\":5.02,\"v\":79.2,\"t\":11.52,\"impacts\":2,\"best\":1},{\"d\":899.9,\"x\":-1.05,\"v\":92.3,\"t\":13.12,\"impacts\":2,\"best\":2},{\"d\":1051,\"x\":3.08,\"v\":84.7,\"t\":14.72,\"impacts\":2,\"best\":2},{\"d\":1188.4,\"x\":-6.76,\"v\":79.8,\"t\":16.32,\"impacts\":2,\"best\":2},{\"d\":1324.3,\"x\":0.37,\"v\":89.9,\"t\":17.92,\"impacts\":4,\"best\":2},{\"d\":1460.6,\"x\":-6.74,\"v\":80.4,\"t\":19.52,\"impacts\":5,\"best\":2}]}",
+      "evidence": "连续驾驶实测"
+    },
+    {
+      "item": "竖屏402x776/登录 连续驾驶无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "横屏776x402/未登录 真实入口开赛、六车发车、独立会话",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"mode\":\"descent\",\"L\":4629,\"LAPS\":1,\"cars\":6,\"descent\":{\"mode\":\"descent\",\"course\":\"mist-descent\",\"rule\":\"ordinary-current\",\"participants\":[0,1,2,3,4,5],\"distance\":4629,\"result\":null}}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "横屏776x402/未登录 起终点分离、端点夹取与 120m 视觉缓冲",
+      "ok": true,
+      "detail": "{\"start\":[0,260,0],\"finish\":[15,18,4240],\"past\":[15,18,4240],\"bufferDist\":120,\"previewLen\":4629,\"L\":4629}",
+      "evidence": "几何探针"
+    },
+    {
+      "item": "横屏776x402/未登录 面板预览与开赛实际路线一致",
+      "ok": true,
+      "detail": "{\"previewPoints\":773,\"actualPoints\":773}",
+      "evidence": "SVG 属性+探针"
+    },
+    {
+      "item": "横屏776x402/未登录 连续真实按键驾驶到终点且实际用时有效",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"time\":57.961541133516626,\"d\":4629.402316740727,\"L\":4629,\"finishCalls\":1,\"monotonic\":true,\"noOffRoad\":true,\"impacts\":9,\"best\":2,\"rank\":6,\"samples\":37}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "横屏776x402/未登录 预览/比赛距离/终点门/HUD/结算距离一致",
+      "ok": true,
+      "detail": "{\"preview\":\"雾岭森林 · 4.63 km · 约 1 分钟\",\"L\":4629,\"stats\":\"本局用时00:57.962 | 行驶距离4.63 km | 说明本局不计生涯奖励\",\"result\":{\"won\":false,\"position\":6,\"time\":57.961541133516626,\"distance\":4629}}",
+      "evidence": "真实文本+探针"
+    },
+    {
+      "item": "横屏776x402/未登录 结算只执行一次且不计旧成绩/生涯/杯赛/每日",
+      "ok": true,
+      "detail": "{\"finishCalls\":1,\"result\":{\"won\":false,\"position\":6,\"time\":57.961541133516626,\"distance\":4629},\"stats\":[\"本局用时00:57.962\",\"行驶距离4.63 km\",\"说明本局不计生涯奖励\"]}",
+      "evidence": "存储快照+模拟SDK"
+    },
+    {
+      "item": "横屏776x402/未登录 连续驾驶 S 弯操作结果已记录且区分探针边界",
+      "ok": true,
+      "detail": "{\"continuousBest\":2,\"continuousImpacts\":9,\"sampleForest\":[{\"d\":768.5,\"x\":5.02,\"v\":79.2,\"t\":11.52,\"impacts\":2,\"best\":1},{\"d\":899.9,\"x\":-1.05,\"v\":92.3,\"t\":13.12,\"impacts\":2,\"best\":2},{\"d\":1051,\"x\":3.08,\"v\":84.7,\"t\":14.72,\"impacts\":2,\"best\":2},{\"d\":1188.4,\"x\":-6.76,\"v\":79.8,\"t\":16.32,\"impacts\":2,\"best\":2},{\"d\":1324.3,\"x\":0.37,\"v\":89.9,\"t\":17.92,\"impacts\":4,\"best\":2},{\"d\":1460.6,\"x\":-6.74,\"v\":80.4,\"t\":19.52,\"impacts\":5,\"best\":2}]}",
+      "evidence": "连续驾驶实测"
+    },
+    {
+      "item": "横屏776x402/未登录 连续驾驶无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "横屏776x402/登录 真实入口开赛、六车发车、独立会话",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"mode\":\"descent\",\"L\":4629,\"LAPS\":1,\"cars\":6,\"descent\":{\"mode\":\"descent\",\"course\":\"mist-descent\",\"rule\":\"ordinary-current\",\"participants\":[0,1,2,3,4,5],\"distance\":4629,\"result\":null}}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "横屏776x402/登录 起终点分离、端点夹取与 120m 视觉缓冲",
+      "ok": true,
+      "detail": "{\"start\":[0,260,0],\"finish\":[15,18,4240],\"past\":[15,18,4240],\"bufferDist\":120,\"previewLen\":4629,\"L\":4629}",
+      "evidence": "几何探针"
+    },
+    {
+      "item": "横屏776x402/登录 面板预览与开赛实际路线一致",
+      "ok": true,
+      "detail": "{\"previewPoints\":773,\"actualPoints\":773}",
+      "evidence": "SVG 属性+探针"
+    },
+    {
+      "item": "横屏776x402/登录 连续真实按键驾驶到终点且实际用时有效",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"time\":57.961541133516626,\"d\":4629.402316740727,\"L\":4629,\"finishCalls\":1,\"monotonic\":true,\"noOffRoad\":true,\"impacts\":9,\"best\":2,\"rank\":6,\"samples\":37}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "横屏776x402/登录 预览/比赛距离/终点门/HUD/结算距离一致",
+      "ok": true,
+      "detail": "{\"preview\":\"雾岭森林 · 4.63 km · 约 1 分钟\",\"L\":4629,\"stats\":\"本局用时00:57.962 | 行驶距离4.63 km | 说明本局不计生涯奖励\",\"result\":{\"won\":false,\"position\":6,\"time\":57.961541133516626,\"distance\":4629}}",
+      "evidence": "真实文本+探针"
+    },
+    {
+      "item": "横屏776x402/登录 结算只执行一次且不计旧成绩/生涯/杯赛/每日",
+      "ok": true,
+      "detail": "{\"finishCalls\":1,\"result\":{\"won\":false,\"position\":6,\"time\":57.961541133516626,\"distance\":4629},\"stats\":[\"本局用时00:57.962\",\"行驶距离4.63 km\",\"说明本局不计生涯奖励\"]}",
+      "evidence": "存储快照+模拟SDK"
+    },
+    {
+      "item": "横屏776x402/登录 连续驾驶 S 弯操作结果已记录且区分探针边界",
+      "ok": true,
+      "detail": "{\"continuousBest\":2,\"continuousImpacts\":9,\"sampleForest\":[{\"d\":768.5,\"x\":5.02,\"v\":79.2,\"t\":11.52,\"impacts\":2,\"best\":1},{\"d\":899.9,\"x\":-1.05,\"v\":92.3,\"t\":13.12,\"impacts\":2,\"best\":2},{\"d\":1051,\"x\":3.08,\"v\":84.7,\"t\":14.72,\"impacts\":2,\"best\":2},{\"d\":1188.4,\"x\":-6.76,\"v\":79.8,\"t\":16.32,\"impacts\":2,\"best\":2},{\"d\":1324.3,\"x\":0.37,\"v\":89.9,\"t\":17.92,\"impacts\":4,\"best\":2},{\"d\":1460.6,\"x\":-6.74,\"v\":80.4,\"t\":19.52,\"impacts\":5,\"best\":2}]}",
+      "evidence": "连续驾驶实测"
+    },
+    {
+      "item": "横屏776x402/登录 连续驾驶无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "PC1280x800/未登录 真实入口开赛、六车发车、独立会话",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"mode\":\"descent\",\"L\":4629,\"LAPS\":1,\"cars\":6,\"descent\":{\"mode\":\"descent\",\"course\":\"mist-descent\",\"rule\":\"ordinary-current\",\"participants\":[0,1,2,3,4,5],\"distance\":4629,\"result\":null}}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "PC1280x800/未登录 起终点分离、端点夹取与 120m 视觉缓冲",
+      "ok": true,
+      "detail": "{\"start\":[0,260,0],\"finish\":[15,18,4240],\"past\":[15,18,4240],\"bufferDist\":120,\"previewLen\":4629,\"L\":4629}",
+      "evidence": "几何探针"
+    },
+    {
+      "item": "PC1280x800/未登录 面板预览与开赛实际路线一致",
+      "ok": true,
+      "detail": "{\"previewPoints\":773,\"actualPoints\":773}",
+      "evidence": "SVG 属性+探针"
+    },
+    {
+      "item": "PC1280x800/未登录 连续真实按键驾驶到终点且实际用时有效",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"time\":57.961541133516626,\"d\":4629.402316740727,\"L\":4629,\"finishCalls\":1,\"monotonic\":true,\"noOffRoad\":true,\"impacts\":9,\"best\":2,\"rank\":6,\"samples\":37}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "PC1280x800/未登录 预览/比赛距离/终点门/HUD/结算距离一致",
+      "ok": true,
+      "detail": "{\"preview\":\"雾岭森林 · 4.63 km · 约 1 分钟\",\"L\":4629,\"stats\":\"本局用时00:57.962 | 行驶距离4.63 km | 说明本局不计生涯奖励\",\"result\":{\"won\":false,\"position\":6,\"time\":57.961541133516626,\"distance\":4629}}",
+      "evidence": "真实文本+探针"
+    },
+    {
+      "item": "PC1280x800/未登录 结算只执行一次且不计旧成绩/生涯/杯赛/每日",
+      "ok": true,
+      "detail": "{\"finishCalls\":1,\"result\":{\"won\":false,\"position\":6,\"time\":57.961541133516626,\"distance\":4629},\"stats\":[\"本局用时00:57.962\",\"行驶距离4.63 km\",\"说明本局不计生涯奖励\"]}",
+      "evidence": "存储快照+模拟SDK"
+    },
+    {
+      "item": "PC1280x800/未登录 连续驾驶 S 弯操作结果已记录且区分探针边界",
+      "ok": true,
+      "detail": "{\"continuousBest\":2,\"continuousImpacts\":9,\"sampleForest\":[{\"d\":768.5,\"x\":5.02,\"v\":79.2,\"t\":11.52,\"impacts\":2,\"best\":1},{\"d\":899.9,\"x\":-1.05,\"v\":92.3,\"t\":13.12,\"impacts\":2,\"best\":2},{\"d\":1051,\"x\":3.08,\"v\":84.7,\"t\":14.72,\"impacts\":2,\"best\":2},{\"d\":1188.4,\"x\":-6.76,\"v\":79.8,\"t\":16.32,\"impacts\":2,\"best\":2},{\"d\":1324.3,\"x\":0.37,\"v\":89.9,\"t\":17.92,\"impacts\":4,\"best\":2},{\"d\":1460.6,\"x\":-6.74,\"v\":80.4,\"t\":19.52,\"impacts\":5,\"best\":2}]}",
+      "evidence": "连续驾驶实测"
+    },
+    {
+      "item": "PC1280x800/未登录 连续驾驶无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "PC1280x800/登录 真实入口开赛、六车发车、独立会话",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"mode\":\"descent\",\"L\":4629,\"LAPS\":1,\"cars\":6,\"descent\":{\"mode\":\"descent\",\"course\":\"mist-descent\",\"rule\":\"ordinary-current\",\"participants\":[0,1,2,3,4,5],\"distance\":4629,\"result\":null}}",
+      "evidence": "真实按钮+探针"
+    },
+    {
+      "item": "PC1280x800/登录 起终点分离、端点夹取与 120m 视觉缓冲",
+      "ok": true,
+      "detail": "{\"start\":[0,260,0],\"finish\":[15,18,4240],\"past\":[15,18,4240],\"bufferDist\":120,\"previewLen\":4629,\"L\":4629}",
+      "evidence": "几何探针"
+    },
+    {
+      "item": "PC1280x800/登录 面板预览与开赛实际路线一致",
+      "ok": true,
+      "detail": "{\"previewPoints\":773,\"actualPoints\":773}",
+      "evidence": "SVG 属性+探针"
+    },
+    {
+      "item": "PC1280x800/登录 连续真实按键驾驶到终点且实际用时有效",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"time\":57.961541133516626,\"d\":4629.402316740727,\"L\":4629,\"finishCalls\":1,\"monotonic\":true,\"noOffRoad\":true,\"impacts\":9,\"best\":2,\"rank\":6,\"samples\":37}",
+      "evidence": "真实键盘+产品主循环"
+    },
+    {
+      "item": "PC1280x800/登录 预览/比赛距离/终点门/HUD/结算距离一致",
+      "ok": true,
+      "detail": "{\"preview\":\"雾岭森林 · 4.63 km · 约 1 分钟\",\"L\":4629,\"stats\":\"本局用时00:57.962 | 行驶距离4.63 km | 说明本局不计生涯奖励\",\"result\":{\"won\":false,\"position\":6,\"time\":57.961541133516626,\"distance\":4629}}",
+      "evidence": "真实文本+探针"
+    },
+    {
+      "item": "PC1280x800/登录 结算只执行一次且不计旧成绩/生涯/杯赛/每日",
+      "ok": true,
+      "detail": "{\"finishCalls\":1,\"result\":{\"won\":false,\"position\":6,\"time\":57.961541133516626,\"distance\":4629},\"stats\":[\"本局用时00:57.962\",\"行驶距离4.63 km\",\"说明本局不计生涯奖励\"]}",
+      "evidence": "存储快照+模拟SDK"
+    },
+    {
+      "item": "PC1280x800/登录 连续驾驶 S 弯操作结果已记录且区分探针边界",
+      "ok": true,
+      "detail": "{\"continuousBest\":2,\"continuousImpacts\":9,\"sampleForest\":[{\"d\":768.5,\"x\":5.02,\"v\":79.2,\"t\":11.52,\"impacts\":2,\"best\":1},{\"d\":899.9,\"x\":-1.05,\"v\":92.3,\"t\":13.12,\"impacts\":2,\"best\":2},{\"d\":1051,\"x\":3.08,\"v\":84.7,\"t\":14.72,\"impacts\":2,\"best\":2},{\"d\":1188.4,\"x\":-6.76,\"v\":79.8,\"t\":16.32,\"impacts\":2,\"best\":2},{\"d\":1324.3,\"x\":0.37,\"v\":89.9,\"t\":17.92,\"impacts\":4,\"best\":2},{\"d\":1460.6,\"x\":-6.74,\"v\":80.4,\"t\":19.52,\"impacts\":5,\"best\":2}]}",
+      "evidence": "连续驾驶实测"
+    },
+    {
+      "item": "PC1280x800/登录 连续驾驶无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    }
+  ]
+}

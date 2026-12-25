@@ -44,13 +44,14 @@ const catalogApi = vm.runInNewContext([
 ].join('\n'));
 
 // ---- 2. 目录结构、唯一 ID、引用身份 ----
-assert.equal(catalogApi.courseCatalog.length, 7, '目录应有七张静态图');
+assert.equal(catalogApi.courseCatalog.length, 8, '目录应有八张静态图');
 assert.equal(catalogApi.courses.length, 6, '旧六图视图应保持六张');
 assert.equal(catalogApi.forestCourse.id, 'mist-descent', '雾岭下行从目录取得');
 assert.equal(catalogApi.forestCourse.open, true, '雾岭下行保持开放单程标记');
 const ids = catalogApi.courseCatalog.map(c => c.id);
-assert.equal(new Set(ids).size, 7, '七张地图 ID 必须唯一');
-assert.equal(ids.join(','), 'port,bay,ice,mesa,orbit,rift,mist-descent', '目录顺序应保留原六图并追加雾岭下行');
+assert.equal(new Set(ids).size, 8, '八张地图 ID 必须唯一');
+assert.equal(ids.slice(0,7).join(','), 'port,bay,ice,mesa,orbit,rift,mist-descent', '原七图顺序必须保持');
+assert.equal(ids[7], 'shanghai-dawn', '上海独立追加到目录');
 assert.equal(catalogApi.courses.map(c => c.id).join(','), 'port,bay,ice,mesa,orbit,rift', '旧六图顺序不变');
 assert(catalogApi.courses.every((c, i) => c === catalogApi.courseCatalog[i]), 'courses 必须引用目录中的同一对象');
 assert.equal(catalogApi.getCourseById('mist-descent'), catalogApi.forestCourse, 'getCourseById 返回同一雾岭对象');
@@ -59,7 +60,7 @@ assert.equal(catalogApi.getCourseById('unknown'), null, '未知 ID 返回 null')
 assert.equal(catalogApi.getCourseById(''), null, '空 ID 返回 null');
 assert.equal(catalogApi.getCourseById(), null, '缺失 ID 返回 null');
 const builtIndex = catalogApi.buildCourseIndex(catalogApi.courseCatalog);
-assert(builtIndex && typeof builtIndex.get === 'function' && builtIndex.size === 7, '目录索引应含七个唯一 ID');
+assert(builtIndex && typeof builtIndex.get === 'function' && builtIndex.size === 8, '目录索引应含八个唯一 ID');
 assert.throws(() => catalogApi.buildCourseIndex([...catalogApi.courseCatalog, catalogApi.courseCatalog[0]]), /DUPLICATE_COURSE_ID:port/, '重复 ID 必须被拒绝');
 assert.throws(() => catalogApi.buildCourseIndex([{ name: 'bad' }]), /INVALID_COURSE_ID/, '缺失 ID 必须被拒绝');
 

@@ -440,7 +440,8 @@ void main(){
      // 标识按局部坐标投射到曲面，两侧保持可读，切换细节层次也不会滑动。
      vec2 mark=vec2(.5+sign(local.x)*(z-.93)*1.04,.5-(y-.345)*5.2);
      if(ax>.74&&localN.x>.44&&all(greaterThanEqual(mark,vec2(0.)))&&all(lessThanEqual(mark,vec2(1.)))){
-       float ink=texture(decals,vec2(mark.x,(mark.y+modelRow)/8.)).r;
+       float rows=float(textureSize(decals,0).y)/96.;
+       float ink=texture(decals,vec2(mark.x,(mark.y+modelRow)/rows)).r;
        vec3 contrast=dot(paint,vec3(.299,.587,.114))>.56?vec3(.024,.043,.092):vec3(.95,.97,1.);
        albedo=mix(paint,contrast,ink);
      }
@@ -705,7 +706,7 @@ function createAtlas(){
  return tex;
 }
 const atlas=createAtlas();
-const decalNumbers=[...fleet.map(s=>s.code.slice(1)),'77','99'];
+const decalNumbers=[...fleet.slice(0,6).map(s=>s.code.slice(1)),'77','99',...fleet.slice(6).map(s=>s.code.slice(1))];
 const decals=(()=>{
  const canvas=document.createElement('canvas');
  canvas.width=512;canvas.height=96*decalNumbers.length;

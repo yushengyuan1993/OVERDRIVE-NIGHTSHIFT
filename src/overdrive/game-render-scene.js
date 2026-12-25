@@ -5,7 +5,7 @@ const finishes=[['原厂',null],['冰川白','#eaf1fa'],['曜石黑','#191d2b'],
 const flames=[['原厂',null],['冰蓝','#36caff'],['熔橙','#ff6318'],['霓紫','#ce60ff'],['薄荷','#40ffbd'],['桃红','#ff2787']];
 finishes.push(['星芒金线','#15c3ae']);
 flames.push(['日冕金','#ffe855']);
-let custom=fleet.map(()=>[0,0]),numbers=fleet.map((_,i)=>i);
+let custom=fleet.map(()=>[0,0]),numbers=fleet.map((_,i)=>modelNumber(i));
 const finishOf=(i,pair)=>finishes[pair[0]][1]||colors[i][0];
 const flameOf=(i,pair)=>flames[pair[1]][1]||colors[i][2];
 function setRacerPass(pos,basis,studio=false){
@@ -19,7 +19,7 @@ function setRacerPass(pos,basis,studio=false){
  gl.uniform2f(u.deposits,studio?0:weather.wet,studio?0:weather.snow);
  gl.uniform1f(u.ghostAlpha,0);
 }
-function drawRacer(model,lod,a,pair,speed,brake,slide,thrust,over,number=model){
+function drawRacer(model,lod,a,pair,speed,brake,slide,thrust,over,number=modelNumber(model)){
  const u=racer.u,mesh=bodyFor(model,lod);
  gl.uniform1f(u.modelRow,number);
  gl.uniform1i(u.signature,pair[0]===7);

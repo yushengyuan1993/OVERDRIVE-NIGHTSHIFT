@@ -1,0 +1,187 @@
+{
+  "passed": 34,
+  "total": 34,
+  "failed": 0,
+  "elapsedMs": 58823,
+  "method": "desktop Chrome headless + SwiftShader WebGL2 viewport simulation; synthetic localStorage/in-memory cup saves; cup round 3 crossing accelerated via test-only seek near finish then real physics update; screenshot/GL uniform observation",
+  "results": [
+    {
+      "name": "L07-07 首页锦标赛显示可续赛",
+      "ok": true,
+      "detail": "{\"btnTitle\":\"锦标赛 · 继续赛程\"}"
+    },
+    {
+      "name": "L07-07 续赛面板显示第 2 站完成与下一站",
+      "ok": true,
+      "detail": "{\"title\":\"第 2 站完成 · 总排名第 1 名\",\"info\":\"专业 · 极光冰原 · 第 1 名 · 00:30.200\",\"race\":\"下一站 · 星环天际\",\"winnerHidden\":true,\"mine\":\"01你均衡+102002烈风进攻+71403弧光漂移+51004铁壁防守+3605流星抢带+2406夜隼追击+12\",\"routes\":\"✓ 夜港高架✓ 极光冰原03 星环天际\"}"
+    },
+    {
+      "name": "L07-07 续赛第 3 站使用第 5 张图并保持所选新车",
+      "ok": true,
+      "detail": "{\"cup\":{\"size\":3,\"rounds\":2},\"course\":\"orbit\",\"hero\":{\"model\":6,\"setupRole\":\"轻量\"},\"lineup\":[6,1,2,3,4,5]}"
+    },
+    {
+      "name": "L07-07 完赛结算保存第 3 站新车/车号/涂装",
+      "ok": true,
+      "detail": "{\"last\":{\"order\":[0,5,4,3,2,1],\"time\":1.1694483427812845,\"car\":6,\"paint\":3,\"flame\":2,\"number\":8},\"len\":3}"
+    },
+    {
+      "name": "L07-07 冠军领奖画面显示新车与冠军",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"prize\":{\"model\":6,\"number\":8,\"zoom\":1.04},\"dom\":{\"seriesOpen\":true,\"winnerHidden\":false,\"champion\":\"总冠军 · 你 / 流岚\",\"title\":\"赛季结束 · 总排名第 1 名\",\"cupRace\":\"新一届 · 夜港高架\",\"celebrating\":true,\"scores\":\"01你轻量+103002烈风进攻+11503弧光漂移+21204夜隼追击+7905流星抢带+5906铁壁防守+39\"},\"champion\":\"总冠军 · 你 / 流岚\"}"
+    },
+    {
+      "name": "L07-07 领奖视图 prizView 使用保存的车号",
+      "ok": true,
+      "detail": "{\"model\":6,\"number\":8,\"zoom\":1.04}"
+    },
+    {
+      "name": "L07-07 领奖画面实际渲染车号纹理行匹配（不串号）",
+      "ok": true,
+      "detail": "{\"rows\":[8],\"expected\":8,\"shaders\":14}"
+    },
+    {
+      "name": "L07-07 全程无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "L07-07 刷新后仍保留冠军展示与新车车号",
+      "ok": true,
+      "detail": "{\"after\":{\"championHidden\":false,\"champion\":\"总冠军 · 你 / 流岚\",\"title\":\"赛季结束 · 总排名第 1 名\",\"cupOpen\":true},\"prize\":{\"model\":6,\"number\":8,\"zoom\":1.04}}"
+    },
+    {
+      "name": "L07-07 刷新后领奖渲染车号仍正确",
+      "ok": true,
+      "detail": "{\"rows\":[8]}"
+    },
+    {
+      "name": "V08-08 首页锦标赛显示可续赛",
+      "ok": true,
+      "detail": "{\"btnTitle\":\"锦标赛 · 继续赛程\"}"
+    },
+    {
+      "name": "V08-08 续赛面板显示第 2 站完成与下一站",
+      "ok": true,
+      "detail": "{\"title\":\"第 2 站完成 · 总排名第 1 名\",\"info\":\"专业 · 极光冰原 · 第 1 名 · 00:30.200\",\"race\":\"下一站 · 星环天际\",\"winnerHidden\":true,\"mine\":\"01你均衡+102002烈风进攻+71403弧光漂移+51004铁壁防守+3605流星抢带+2406夜隼追击+12\",\"routes\":\"✓ 夜港高架✓ 极光冰原03 星环天际\"}"
+    },
+    {
+      "name": "V08-08 续赛第 3 站使用第 5 张图并保持所选新车",
+      "ok": true,
+      "detail": "{\"cup\":{\"size\":3,\"rounds\":2},\"course\":\"orbit\",\"hero\":{\"model\":7,\"setupRole\":\"巡航\"},\"lineup\":[7,1,2,3,4,5]}"
+    },
+    {
+      "name": "V08-08 完赛结算保存第 3 站新车/车号/涂装",
+      "ok": true,
+      "detail": "{\"last\":{\"order\":[0,5,4,3,2,1],\"time\":1.0858176765524108,\"car\":7,\"paint\":5,\"flame\":4,\"number\":9},\"len\":3}"
+    },
+    {
+      "name": "V08-08 冠军领奖画面显示新车与冠军",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"prize\":{\"model\":7,\"number\":9,\"zoom\":1.04},\"dom\":{\"seriesOpen\":true,\"winnerHidden\":false,\"champion\":\"总冠军 · 你 / 远航\",\"title\":\"赛季结束 · 总排名第 1 名\",\"cupRace\":\"新一届 · 夜港高架\",\"celebrating\":true,\"scores\":\"01你巡航+103002烈风进攻+11503弧光漂移+21204夜隼追击+7905流星抢带+5906铁壁防守+39\"},\"champion\":\"总冠军 · 你 / 远航\"}"
+    },
+    {
+      "name": "V08-08 领奖视图 prizView 使用保存的车号",
+      "ok": true,
+      "detail": "{\"model\":7,\"number\":9,\"zoom\":1.04}"
+    },
+    {
+      "name": "V08-08 领奖画面实际渲染车号纹理行匹配（不串号）",
+      "ok": true,
+      "detail": "{\"rows\":[9],\"expected\":9,\"shaders\":14}"
+    },
+    {
+      "name": "V08-08 全程无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "L07-77 首页锦标赛显示可续赛",
+      "ok": true,
+      "detail": "{\"btnTitle\":\"锦标赛 · 继续赛程\"}"
+    },
+    {
+      "name": "L07-77 续赛面板显示第 2 站完成与下一站",
+      "ok": true,
+      "detail": "{\"title\":\"第 2 站完成 · 总排名第 1 名\",\"info\":\"专业 · 极光冰原 · 第 1 名 · 00:30.200\",\"race\":\"下一站 · 星环天际\",\"winnerHidden\":true,\"mine\":\"01你均衡+102002烈风进攻+71403弧光漂移+51004铁壁防守+3605流星抢带+2406夜隼追击+12\",\"routes\":\"✓ 夜港高架✓ 极光冰原03 星环天际\"}"
+    },
+    {
+      "name": "L07-77 续赛第 3 站使用第 5 张图并保持所选新车",
+      "ok": true,
+      "detail": "{\"cup\":{\"size\":3,\"rounds\":2},\"course\":\"orbit\",\"hero\":{\"model\":6,\"setupRole\":\"轻量\"},\"lineup\":[6,1,2,3,4,5]}"
+    },
+    {
+      "name": "L07-77 完赛结算保存第 3 站新车/车号/涂装",
+      "ok": true,
+      "detail": "{\"last\":{\"order\":[0,5,4,3,2,1],\"time\":1.0861156926872253,\"car\":6,\"paint\":1,\"flame\":5,\"number\":6},\"len\":3}"
+    },
+    {
+      "name": "L07-77 冠军领奖画面显示新车与冠军",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"prize\":{\"model\":6,\"number\":6,\"zoom\":1.04},\"dom\":{\"seriesOpen\":true,\"winnerHidden\":false,\"champion\":\"总冠军 · 你 / 流岚\",\"title\":\"赛季结束 · 总排名第 1 名\",\"cupRace\":\"新一届 · 夜港高架\",\"celebrating\":true,\"scores\":\"01你轻量+103002烈风进攻+11503弧光漂移+21204夜隼追击+7905流星抢带+5906铁壁防守+39\"},\"champion\":\"总冠军 · 你 / 流岚\"}"
+    },
+    {
+      "name": "L07-77 领奖视图 prizView 使用保存的车号",
+      "ok": true,
+      "detail": "{\"model\":6,\"number\":6,\"zoom\":1.04}"
+    },
+    {
+      "name": "L07-77 领奖画面实际渲染车号纹理行匹配（不串号）",
+      "ok": true,
+      "detail": "{\"rows\":[6],\"expected\":6,\"shaders\":14}"
+    },
+    {
+      "name": "L07-77 全程无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "V08-99 首页锦标赛显示可续赛",
+      "ok": true,
+      "detail": "{\"btnTitle\":\"锦标赛 · 继续赛程\"}"
+    },
+    {
+      "name": "V08-99 续赛面板显示第 2 站完成与下一站",
+      "ok": true,
+      "detail": "{\"title\":\"第 2 站完成 · 总排名第 1 名\",\"info\":\"专业 · 极光冰原 · 第 1 名 · 00:30.200\",\"race\":\"下一站 · 星环天际\",\"winnerHidden\":true,\"mine\":\"01你均衡+102002烈风进攻+71403弧光漂移+51004铁壁防守+3605流星抢带+2406夜隼追击+12\",\"routes\":\"✓ 夜港高架✓ 极光冰原03 星环天际\"}"
+    },
+    {
+      "name": "V08-99 续赛第 3 站使用第 5 张图并保持所选新车",
+      "ok": true,
+      "detail": "{\"cup\":{\"size\":3,\"rounds\":2},\"course\":\"orbit\",\"hero\":{\"model\":7,\"setupRole\":\"巡航\"},\"lineup\":[7,1,2,3,4,5]}"
+    },
+    {
+      "name": "V08-99 完赛结算保存第 3 站新车/车号/涂装",
+      "ok": true,
+      "detail": "{\"last\":{\"order\":[0,5,4,3,2,1],\"time\":1.0858176765524108,\"car\":7,\"paint\":6,\"flame\":1,\"number\":7},\"len\":3}"
+    },
+    {
+      "name": "V08-99 冠军领奖画面显示新车与冠军",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"prize\":{\"model\":7,\"number\":7,\"zoom\":1.04},\"dom\":{\"seriesOpen\":true,\"winnerHidden\":false,\"champion\":\"总冠军 · 你 / 远航\",\"title\":\"赛季结束 · 总排名第 1 名\",\"cupRace\":\"新一届 · 夜港高架\",\"celebrating\":true,\"scores\":\"01你巡航+103002烈风进攻+11503弧光漂移+21204夜隼追击+7905流星抢带+5906铁壁防守+39\"},\"champion\":\"总冠军 · 你 / 远航\"}"
+    },
+    {
+      "name": "V08-99 领奖视图 prizView 使用保存的车号",
+      "ok": true,
+      "detail": "{\"model\":7,\"number\":7,\"zoom\":1.04}"
+    },
+    {
+      "name": "V08-99 领奖画面实际渲染车号纹理行匹配（不串号）",
+      "ok": true,
+      "detail": "{\"rows\":[7],\"expected\":7,\"shaders\":14}"
+    },
+    {
+      "name": "V08-99 全程无页面异常",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "screenshots": [
+    "shots/cup-continue-L07-07.png",
+    "shots/cup-prize-L07-07.png",
+    "shots/cup-prize-L07-07-reload.png",
+    "shots/cup-prize-V08-08.png",
+    "shots/cup-prize-L07-77.png",
+    "shots/cup-prize-V08-99.png"
+  ]
+}

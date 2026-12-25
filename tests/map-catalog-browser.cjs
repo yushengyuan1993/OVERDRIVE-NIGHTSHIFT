@@ -216,9 +216,9 @@ async function runMainFlow(vp, loggedIn) {
       stage: document.getElementById('stage').textContent,
     }));
     const ovHome = await overflowInfo(page);
-    check(section, `${tag} 启动：七图目录/六图视图、账号态正确、首页无横向溢出`,
+    check(section, `${tag} 启动：八图目录/六图视图、账号态正确、首页无横向溢出`,
       boot.state.maps.courses.join(',') === 'port,bay,ice,mesa,orbit,rift' &&
-      boot.state.maps.catalog.join(',') === 'port,bay,ice,mesa,orbit,rift,mist-descent' &&
+      boot.state.maps.catalog.join(',') === 'port,bay,ice,mesa,orbit,rift,mist-descent,shanghai-dawn' &&
       boot.state.maps.forest === 'mist-descent' && boot.state.maps.forestOpen === true && boot.state.maps.forestSame === true && boot.state.maps.unknownNull === true &&
       boot.state.course.id === 'port' && boot.steps === 6 && !boot.dailyHidden && !boot.accountHidden && overflowOk(ovHome) &&
       boot.label === (loggedIn ? '已登录' : '账号'),

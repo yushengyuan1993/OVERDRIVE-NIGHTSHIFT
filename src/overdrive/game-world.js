@@ -143,7 +143,8 @@ function barriers(){
    const d=46+L*n/8;
    if(!shelterAt(d)&&theme!==1&&theme!==3)gantry(at(d),false,n);
  }
- if(course.open)forestLandmarks();else{landmarks();scenicDetails()}
+ if(course.id==='shanghai-dawn')shanghaiLandmarks();
+ else if(course.open)forestLandmarks();else{landmarks();scenicDetails()}
  return upload(true);
 }
 // 里程和曲率沿用原采样。只抬高展示网格的坡顶，再从新切线重算道路局部坐标系。
@@ -353,6 +354,39 @@ function routeLandmarks(){
  }
 }
 // 山路地标都布置在护栏之外；隧道内维持原始道路净空。
+function shanghaiLandmarks(){
+ // 隧道沿用道路净空；桥柱置于护栏外，拉索只连接桥柱及路外锚点。
+ for(const tunnel of course.tunnels)passage(...tunnel);
+ for(const fraction of [.71,.81]){
+   const a=at(L*fraction);
+   for(const side of [-1,1]){
+     block(a,side*16,22,0,3,44,4,'#d4d4cf');
+     for(const dz of [-70,-45,-20,20,45,70]){
+       const b=at(clamp(L*fraction+dz,0,L));
+       beam(point(a,side*16,42,0),point(b,side*11.5,2,0),.18,'#d8e1df');
+     }
+   }
+   block(a,0,44,0,35,2,4,'#d4d4cf');
+ }
+}
+function shanghaiLandscape(){
+ // 低多边形城市轮廓和江面按道路局部坐标布置，不进入可行驶区域。
+ for(let d=100;d<L*.36;d+=100){
+   const a=at(d);
+   quad(point(a,28,-6,-50),point(a,220,-6,-50),point(a,220,-6,50),point(a,28,-6,50),'#397989',.08,6);
+   for(const side of [-1,1]){
+     const x=side*(side>0?125:48),h=25+((d/100*37)%65);
+     block(a,x,h/2-4,0,19,h,23,side>0?'#62788b':'#9d887e');
+     if(d%300===100)block(a,x,h-1,0,2,14,2,'#e6bd97',.25);
+   }
+ }
+ // 对岸明珠塔式轮廓作为远景，不复刻具体建筑比例。
+ const a=at(L*.18);
+ block(a,155,65,0,7,130,7,'#b99184');
+ block(a,155,72,0,21,14,21,'#d3a6a1');
+ block(a,155,118,0,14,11,14,'#e6b2a4');
+ return upload(true);
+}
 function forestLandmarks(){
  const station=at(L*.045);
  block(station,-44,6,0,18,12,17,'#405e6b');
@@ -669,6 +703,7 @@ function buildScenicEvent(event){
 }
 // 不同赛道使用各自的地貌。沿赛道抽样检查净空，避免把山体和塔架放进弯道。
 function landscape(){
+ if(course.id==='shanghai-dawn')return shanghaiLandscape();
  if(course.open)return forestLandscape();
  if(theme===0)return blocks();
  const rand=random(course.seed??(7081+theme)),lines=track.filter((_,i)=>i%10===0);

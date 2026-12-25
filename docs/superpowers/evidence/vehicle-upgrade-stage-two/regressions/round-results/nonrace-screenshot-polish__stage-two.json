@@ -1,0 +1,647 @@
+{
+  "date": "2026-12-25",
+  "scope": "复验 Codex 两处截图细节调整（横屏每日挑战地图码/里程同行、登录态用户名输入框与保存按钮），回归未登录/竖屏每日挑战、遮挡/溢出/功能",
+  "browser": "Desktop Chrome 159.0.8154.113 headless (viewport simulation, not real device)",
+  "htmlPath": "overdrive.html",
+  "htmlBytes": 425460,
+  "htmlSha256": "a66d2249a8d380a7f82c63654a1c3404a4f120d3f396b33717ff0317c0ff40d4",
+  "syntheticAccount": {
+    "no": 10007,
+    "username": "LongDriverName16",
+    "note": "内存 SDK 隔离，无真实账号/云端访问，无写类 RPC"
+  },
+  "passed": 126,
+  "total": 126,
+  "results": [
+    {
+      "item": "横屏667x375/未登录 首页：状态与入口完整、无横向溢出",
+      "ok": true,
+      "detail": "{\"label\":\"账号\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false}"
+    },
+    {
+      "item": "横屏667x375/未登录 每日挑战 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏667x375/未登录 每日挑战：地图码与里程同行可读、预览图清晰、无遮挡",
+      "ok": true,
+      "detail": "{\"text\":\"R1-000LFVQ · 2.60 km\",\"codeLines\":1,\"codeRect\":{\"x\":100,\"y\":112,\"w\":152,\"h\":15,\"right\":252,\"bottom\":127},\"nameRect\":{\"x\":100,\"y\":86,\"w\":152,\"h\":23,\"right\":252,\"bottom\":108},\"metaText\":\"小雨 · 单圈计时 · 取今日最快圈\",\"metaRect\":{\"x\":34,\"y\":145,\"w\":240,\"h\":20,\"right\":274,\"bottom\":165},\"svgRect\":{\"x\":45,\"y\":84,\"w\":45,\"h\":45,\"right\":90,\"bottom\":129},\"svgFilter\":\"drop-shadow(rgba(102, 250, 255, 0.27) 0px 0px 5px)\",\"routePathLen\":4234,\"previewRect\":{\"x\":34,\"y\":76,\"w\":240,\"h\":61,\"right\":274,\"bottom\":137},\"textOverlapSvg\":false,\"nameOverlapCode\":false,\"dlgOverflowX\":false,\"docOverflowX\":false}"
+    },
+    {
+      "item": "横屏667x375/未登录 每日挑战：开始/分享/周末杯/关闭按钮可达且≥44px",
+      "ok": true,
+      "detail": "{\"#dailyClose\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"},\"#dailyStart\":{\"w\":240,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"#dailyShare\":{\"w\":240,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"},\"#daily #weekendCupButton\":{\"w\":240,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"}}"
+    },
+    {
+      "item": "横屏667x375/未登录 每日挑战：分享文本与公开影子勾选功能正常",
+      "ok": true,
+      "detail": "{\"shareText\":{\"hidden\":true,\"val\":\"\",\"state\":\"分享文本已复制，可发送给朋友。\"},\"consent\":null}"
+    },
+    {
+      "item": "横屏667x375/未登录 账号面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏667x375/未登录 账号未登录：三标签切换、输入与关闭可达",
+      "ok": true,
+      "detail": "{\"tabs\":[{\"tab\":\"acTabLogin\",\"pane\":true,\"btn\":{\"w\":418,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogin\"}},{\"tab\":\"acTabCreate\",\"pane\":true,\"btn\":{\"w\":418,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acCreate\"}},{\"tab\":\"acTabRecover\",\"pane\":true,\"btn\":{\"w\":418,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRecover\"}}],\"close\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"}}"
+    },
+    {
+      "item": "横屏667x375/未登录 无写类 RPC、无页面异常",
+      "ok": true,
+      "detail": "{\"rpcCount\":2,\"writes\":[],\"errors\":[]}"
+    },
+    {
+      "item": "横屏667x375/登录 首页：状态与入口完整、无横向溢出",
+      "ok": true,
+      "detail": "{\"label\":\"已登录\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false}"
+    },
+    {
+      "item": "横屏667x375/登录 每日挑战 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏667x375/登录 每日挑战：地图码与里程同行可读、预览图清晰、无遮挡",
+      "ok": true,
+      "detail": "{\"text\":\"R1-000LFVQ · 2.60 km\",\"codeLines\":1,\"codeRect\":{\"x\":100,\"y\":112,\"w\":152,\"h\":15,\"right\":252,\"bottom\":127},\"nameRect\":{\"x\":100,\"y\":86,\"w\":152,\"h\":23,\"right\":252,\"bottom\":108},\"metaText\":\"小雨 · 单圈计时 · 取今日最快圈\",\"metaRect\":{\"x\":34,\"y\":145,\"w\":240,\"h\":20,\"right\":274,\"bottom\":165},\"svgRect\":{\"x\":45,\"y\":84,\"w\":45,\"h\":45,\"right\":90,\"bottom\":129},\"svgFilter\":\"drop-shadow(rgba(102, 250, 255, 0.27) 0px 0px 5px)\",\"routePathLen\":4234,\"previewRect\":{\"x\":34,\"y\":76,\"w\":240,\"h\":61,\"right\":274,\"bottom\":137},\"textOverlapSvg\":false,\"nameOverlapCode\":false,\"dlgOverflowX\":false,\"docOverflowX\":false}"
+    },
+    {
+      "item": "横屏667x375/登录 每日挑战：开始/分享/周末杯/关闭按钮可达且≥44px",
+      "ok": true,
+      "detail": "{\"#dailyClose\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"},\"#dailyStart\":{\"w\":240,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"#dailyShare\":{\"w\":240,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"},\"#daily #weekendCupButton\":{\"w\":240,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"},\"#dailyGhostManage\":{\"w\":240,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyGhostManage\"}}"
+    },
+    {
+      "item": "横屏667x375/登录 每日挑战：分享文本与公开影子勾选功能正常",
+      "ok": true,
+      "detail": "{\"shareText\":{\"hidden\":true,\"val\":\"\",\"state\":\"分享文本已复制，可发送给朋友。\"},\"consent\":{\"on\":true,\"off\":false}}"
+    },
+    {
+      "item": "横屏667x375/登录 账号面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏667x375/登录 账号登录态：用户名输入框与保存按钮布局合理、长用户名可查看",
+      "ok": true,
+      "detail": "{\"a\":{\"value\":\"LongDriverName16\",\"myName\":\"LongDriverName16\",\"myNameClip\":false,\"inputRect\":{\"x\":37,\"y\":241,\"w\":127,\"h\":44,\"right\":164,\"bottom\":285},\"btnRect\":{\"x\":172,\"y\":241,\"w\":97,\"h\":44,\"right\":269,\"bottom\":285},\"rowRect\":{\"x\":37,\"y\":219,\"w\":232,\"h\":66,\"right\":269,\"bottom\":285},\"dlgRect\":{\"x\":20,\"y\":13,\"w\":627,\"h\":349,\"right\":647,\"bottom\":362},\"closeRect\":{\"x\":586,\"y\":30,\"w\":44,\"h\":44,\"right\":630,\"bottom\":74},\"btnFont\":\"14px\",\"btnPadInline\":\"10px\",\"inputScrollW\":130,\"inputClientW\":101,\"dlgOverflowX\":false,\"docOverflowX\":false},\"inputHit\":{\"w\":127,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acNewName\"},\"btnHit\":{\"w\":97,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acSetName\"},\"noOverlap\":true,\"inDialog\":true}"
+    },
+    {
+      "item": "横屏667x375/登录 账号登录态：长用户名可编辑、保存按钮可点击且前端校验生效",
+      "ok": true,
+      "detail": "{\"edit\":{\"scrollLeft\":29,\"maxScroll\":29},\"edited\":\"EditUser16\",\"restored\":\"LongDriverName16\",\"note\":\"用户名须为 1–16 位字母或数字。\"}"
+    },
+    {
+      "item": "横屏667x375/登录 账号登录态：底部同步/退出操作与关闭入口可达",
+      "ok": true,
+      "detail": "{\"closeHit\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"},\"closeAfterScroll\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"},\"bottom\":{\"acUpload\":{\"w\":171,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acUpload\"},\"acRestore\":{\"w\":171,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRestore\"},\"acRefreshSync\":{\"w\":171,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRefreshSync\"},\"acExport\":{\"w\":171,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acExport\"},\"acLogout\":{\"w\":232,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogout\"}}}"
+    },
+    {
+      "item": "横屏667x375/登录 无写类 RPC、无页面异常",
+      "ok": true,
+      "detail": "{\"rpcCount\":4,\"writes\":[],\"errors\":[]}"
+    },
+    {
+      "item": "横屏844x390/未登录 首页：状态与入口完整、无横向溢出",
+      "ok": true,
+      "detail": "{\"label\":\"账号\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false}"
+    },
+    {
+      "item": "横屏844x390/未登录 每日挑战 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏844x390/未登录 每日挑战：地图码与里程同行可读、预览图清晰、无遮挡",
+      "ok": true,
+      "detail": "{\"text\":\"R1-000LFVQ · 2.60 km\",\"codeLines\":1,\"codeRect\":{\"x\":137,\"y\":114,\"w\":152,\"h\":15,\"right\":289,\"bottom\":129},\"nameRect\":{\"x\":137,\"y\":87,\"w\":152,\"h\":23,\"right\":289,\"bottom\":110},\"metaText\":\"小雨 · 单圈计时 · 取今日最快圈\",\"metaRect\":{\"x\":69,\"y\":147,\"w\":282,\"h\":20,\"right\":351,\"bottom\":167},\"svgRect\":{\"x\":80,\"y\":85,\"w\":47,\"h\":47,\"right\":127,\"bottom\":131},\"svgFilter\":\"drop-shadow(rgba(102, 250, 255, 0.27) 0px 0px 5px)\",\"routePathLen\":4234,\"previewRect\":{\"x\":69,\"y\":77,\"w\":282,\"h\":63,\"right\":351,\"bottom\":139},\"textOverlapSvg\":false,\"nameOverlapCode\":false,\"dlgOverflowX\":false,\"docOverflowX\":false}"
+    },
+    {
+      "item": "横屏844x390/未登录 每日挑战：开始/分享/周末杯/关闭按钮可达且≥44px",
+      "ok": true,
+      "detail": "{\"#dailyClose\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"},\"#dailyStart\":{\"w\":282,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"#dailyShare\":{\"w\":282,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"},\"#daily #weekendCupButton\":{\"w\":282,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"}}"
+    },
+    {
+      "item": "横屏844x390/未登录 每日挑战：分享文本与公开影子勾选功能正常",
+      "ok": true,
+      "detail": "{\"shareText\":{\"hidden\":true,\"val\":\"\",\"state\":\"分享文本已复制，可发送给朋友。\"},\"consent\":null}"
+    },
+    {
+      "item": "横屏844x390/未登录 账号面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏844x390/未登录 账号未登录：三标签切换、输入与关闭可达",
+      "ok": true,
+      "detail": "{\"tabs\":[{\"tab\":\"acTabLogin\",\"pane\":true,\"btn\":{\"w\":418,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogin\"}},{\"tab\":\"acTabCreate\",\"pane\":true,\"btn\":{\"w\":418,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acCreate\"}},{\"tab\":\"acTabRecover\",\"pane\":true,\"btn\":{\"w\":418,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRecover\"}}],\"close\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"}}"
+    },
+    {
+      "item": "横屏844x390/未登录 无写类 RPC、无页面异常",
+      "ok": true,
+      "detail": "{\"rpcCount\":2,\"writes\":[],\"errors\":[]}"
+    },
+    {
+      "item": "横屏844x390/登录 首页：状态与入口完整、无横向溢出",
+      "ok": true,
+      "detail": "{\"label\":\"已登录\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false}"
+    },
+    {
+      "item": "横屏844x390/登录 每日挑战 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏844x390/登录 每日挑战：地图码与里程同行可读、预览图清晰、无遮挡",
+      "ok": true,
+      "detail": "{\"text\":\"R1-000LFVQ · 2.60 km\",\"codeLines\":1,\"codeRect\":{\"x\":137,\"y\":114,\"w\":152,\"h\":15,\"right\":289,\"bottom\":129},\"nameRect\":{\"x\":137,\"y\":87,\"w\":152,\"h\":23,\"right\":289,\"bottom\":110},\"metaText\":\"小雨 · 单圈计时 · 取今日最快圈\",\"metaRect\":{\"x\":69,\"y\":147,\"w\":282,\"h\":20,\"right\":351,\"bottom\":167},\"svgRect\":{\"x\":80,\"y\":85,\"w\":47,\"h\":47,\"right\":127,\"bottom\":131},\"svgFilter\":\"drop-shadow(rgba(102, 250, 255, 0.27) 0px 0px 5px)\",\"routePathLen\":4234,\"previewRect\":{\"x\":69,\"y\":77,\"w\":282,\"h\":63,\"right\":351,\"bottom\":139},\"textOverlapSvg\":false,\"nameOverlapCode\":false,\"dlgOverflowX\":false,\"docOverflowX\":false}"
+    },
+    {
+      "item": "横屏844x390/登录 每日挑战：开始/分享/周末杯/关闭按钮可达且≥44px",
+      "ok": true,
+      "detail": "{\"#dailyClose\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"},\"#dailyStart\":{\"w\":282,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"#dailyShare\":{\"w\":282,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"},\"#daily #weekendCupButton\":{\"w\":282,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"},\"#dailyGhostManage\":{\"w\":282,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyGhostManage\"}}"
+    },
+    {
+      "item": "横屏844x390/登录 每日挑战：分享文本与公开影子勾选功能正常",
+      "ok": true,
+      "detail": "{\"shareText\":{\"hidden\":true,\"val\":\"\",\"state\":\"分享文本已复制，可发送给朋友。\"},\"consent\":{\"on\":true,\"off\":false}}"
+    },
+    {
+      "item": "横屏844x390/登录 账号面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏844x390/登录 账号登录态：用户名输入框与保存按钮布局合理、长用户名可查看",
+      "ok": true,
+      "detail": "{\"a\":{\"value\":\"LongDriverName16\",\"myName\":\"LongDriverName16\",\"myNameClip\":false,\"inputRect\":{\"x\":79,\"y\":241,\"w\":164,\"h\":44,\"right\":243,\"bottom\":285},\"btnRect\":{\"x\":251,\"y\":241,\"w\":97,\"h\":44,\"right\":348,\"bottom\":285},\"rowRect\":{\"x\":79,\"y\":219,\"w\":269,\"h\":66,\"right\":348,\"bottom\":285},\"dlgRect\":{\"x\":62,\"y\":14,\"w\":720,\"h\":363,\"right\":782,\"bottom\":376},\"closeRect\":{\"x\":721,\"y\":31,\"w\":44,\"h\":44,\"right\":765,\"bottom\":75},\"btnFont\":\"14px\",\"btnPadInline\":\"10px\",\"inputScrollW\":138,\"inputClientW\":138,\"dlgOverflowX\":false,\"docOverflowX\":false},\"inputHit\":{\"w\":164,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acNewName\"},\"btnHit\":{\"w\":97,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acSetName\"},\"noOverlap\":true,\"inDialog\":true}"
+    },
+    {
+      "item": "横屏844x390/登录 账号登录态：长用户名可编辑、保存按钮可点击且前端校验生效",
+      "ok": true,
+      "detail": "{\"edit\":{\"scrollLeft\":0,\"maxScroll\":0},\"edited\":\"EditUser16\",\"restored\":\"LongDriverName16\",\"note\":\"用户名须为 1–16 位字母或数字。\"}"
+    },
+    {
+      "item": "横屏844x390/登录 账号登录态：底部同步/退出操作与关闭入口可达",
+      "ok": true,
+      "detail": "{\"closeHit\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"},\"closeAfterScroll\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"},\"bottom\":{\"acUpload\":{\"w\":199,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acUpload\"},\"acRestore\":{\"w\":199,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRestore\"},\"acRefreshSync\":{\"w\":199,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRefreshSync\"},\"acExport\":{\"w\":199,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acExport\"},\"acLogout\":{\"w\":269,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogout\"}}}"
+    },
+    {
+      "item": "横屏844x390/登录 无写类 RPC、无页面异常",
+      "ok": true,
+      "detail": "{\"rpcCount\":4,\"writes\":[],\"errors\":[]}"
+    },
+    {
+      "item": "竖屏375x667/未登录 首页：状态与入口完整、无横向溢出",
+      "ok": true,
+      "detail": "{\"label\":\"账号\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false}"
+    },
+    {
+      "item": "竖屏375x667/未登录 每日挑战 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏375x667/未登录 每日挑战：地图码与里程同行可读、预览图清晰、无遮挡",
+      "ok": true,
+      "detail": "{\"text\":\"R1-000LFVQ · 2.60 km\",\"codeLines\":1,\"codeRect\":{\"x\":125,\"y\":220,\"w\":152,\"h\":15,\"right\":277,\"bottom\":235},\"nameRect\":{\"x\":125,\"y\":191,\"w\":152,\"h\":26,\"right\":277,\"bottom\":216},\"metaText\":\"小雨 · 单圈计时 · 取今日最快圈\",\"metaRect\":{\"x\":32,\"y\":264,\"w\":311,\"h\":20,\"right\":343,\"bottom\":283},\"svgRect\":{\"x\":47,\"y\":181,\"w\":64,\"h\":64,\"right\":111,\"bottom\":245},\"svgFilter\":\"drop-shadow(rgba(102, 250, 255, 0.27) 0px 0px 5px)\",\"routePathLen\":4234,\"previewRect\":{\"x\":32,\"y\":170,\"w\":311,\"h\":86,\"right\":343,\"bottom\":256},\"textOverlapSvg\":false,\"nameOverlapCode\":false,\"dlgOverflowX\":false,\"docOverflowX\":false}"
+    },
+    {
+      "item": "竖屏375x667/未登录 每日挑战：开始/分享/周末杯/关闭按钮可达且≥44px",
+      "ok": true,
+      "detail": "{\"#dailyClose\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"},\"#dailyStart\":{\"w\":311,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"#dailyShare\":{\"w\":311,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"},\"#daily #weekendCupButton\":{\"w\":311,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"}}"
+    },
+    {
+      "item": "竖屏375x667/未登录 每日挑战：分享文本与公开影子勾选功能正常",
+      "ok": true,
+      "detail": "{\"shareText\":{\"hidden\":true,\"val\":\"\",\"state\":\"分享文本已复制，可发送给朋友。\"},\"consent\":null}"
+    },
+    {
+      "item": "竖屏375x667/未登录 账号面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏375x667/未登录 账号未登录：三标签切换、输入与关闭可达",
+      "ok": true,
+      "detail": "{\"tabs\":[{\"tab\":\"acTabLogin\",\"pane\":true,\"btn\":{\"w\":311,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogin\"}},{\"tab\":\"acTabCreate\",\"pane\":true,\"btn\":{\"w\":311,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acCreate\"}},{\"tab\":\"acTabRecover\",\"pane\":true,\"btn\":{\"w\":311,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRecover\"}}],\"close\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"}}"
+    },
+    {
+      "item": "竖屏375x667/未登录 无写类 RPC、无页面异常",
+      "ok": true,
+      "detail": "{\"rpcCount\":2,\"writes\":[],\"errors\":[]}"
+    },
+    {
+      "item": "竖屏375x667/登录 首页：状态与入口完整、无横向溢出",
+      "ok": true,
+      "detail": "{\"label\":\"已登录\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false}"
+    },
+    {
+      "item": "竖屏375x667/登录 每日挑战 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏375x667/登录 每日挑战：地图码与里程同行可读、预览图清晰、无遮挡",
+      "ok": true,
+      "detail": "{\"text\":\"R1-000LFVQ · 2.60 km\",\"codeLines\":1,\"codeRect\":{\"x\":125,\"y\":168,\"w\":152,\"h\":15,\"right\":277,\"bottom\":183},\"nameRect\":{\"x\":125,\"y\":139,\"w\":152,\"h\":26,\"right\":277,\"bottom\":164},\"metaText\":\"小雨 · 单圈计时 · 取今日最快圈\",\"metaRect\":{\"x\":32,\"y\":212,\"w\":311,\"h\":20,\"right\":343,\"bottom\":231},\"svgRect\":{\"x\":47,\"y\":129,\"w\":64,\"h\":64,\"right\":111,\"bottom\":193},\"svgFilter\":\"drop-shadow(rgba(102, 250, 255, 0.27) 0px 0px 5px)\",\"routePathLen\":4234,\"previewRect\":{\"x\":32,\"y\":118,\"w\":311,\"h\":86,\"right\":343,\"bottom\":204},\"textOverlapSvg\":false,\"nameOverlapCode\":false,\"dlgOverflowX\":false,\"docOverflowX\":false}"
+    },
+    {
+      "item": "竖屏375x667/登录 每日挑战：开始/分享/周末杯/关闭按钮可达且≥44px",
+      "ok": true,
+      "detail": "{\"#dailyClose\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"},\"#dailyStart\":{\"w\":311,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"#dailyShare\":{\"w\":311,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"},\"#daily #weekendCupButton\":{\"w\":311,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"},\"#dailyGhostManage\":{\"w\":311,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyGhostManage\"}}"
+    },
+    {
+      "item": "竖屏375x667/登录 每日挑战：分享文本与公开影子勾选功能正常",
+      "ok": true,
+      "detail": "{\"shareText\":{\"hidden\":true,\"val\":\"\",\"state\":\"分享文本已复制，可发送给朋友。\"},\"consent\":{\"on\":true,\"off\":false}}"
+    },
+    {
+      "item": "竖屏375x667/登录 账号面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏375x667/登录 账号登录态：用户名输入框与保存按钮布局合理、长用户名可查看",
+      "ok": true,
+      "detail": "{\"a\":{\"value\":\"LongDriverName16\",\"myName\":\"LongDriverName16\",\"myNameClip\":false,\"inputRect\":{\"x\":32,\"y\":252,\"w\":206,\"h\":44,\"right\":238,\"bottom\":296},\"btnRect\":{\"x\":246,\"y\":252,\"w\":97,\"h\":44,\"right\":343,\"bottom\":296},\"rowRect\":{\"x\":32,\"y\":230,\"w\":311,\"h\":66,\"right\":343,\"bottom\":296},\"dlgRect\":{\"x\":11,\"y\":23,\"w\":353,\"h\":620,\"right\":364,\"bottom\":644},\"closeRect\":{\"x\":299,\"y\":42,\"w\":44,\"h\":44,\"right\":343,\"bottom\":86},\"btnFont\":\"14px\",\"btnPadInline\":\"10px\",\"inputScrollW\":180,\"inputClientW\":180,\"dlgOverflowX\":false,\"docOverflowX\":false},\"inputHit\":{\"w\":206,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acNewName\"},\"btnHit\":{\"w\":97,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acSetName\"},\"noOverlap\":true,\"inDialog\":true}"
+    },
+    {
+      "item": "竖屏375x667/登录 账号登录态：长用户名可编辑、保存按钮可点击且前端校验生效",
+      "ok": true,
+      "detail": "{\"edit\":{\"scrollLeft\":0,\"maxScroll\":0},\"edited\":\"EditUser16\",\"restored\":\"LongDriverName16\",\"note\":\"用户名须为 1–16 位字母或数字。\"}"
+    },
+    {
+      "item": "竖屏375x667/登录 账号登录态：底部同步/退出操作与关闭入口可达",
+      "ok": true,
+      "detail": "{\"closeHit\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"},\"closeAfterScroll\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"},\"bottom\":{\"acUpload\":{\"w\":151,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acUpload\"},\"acRestore\":{\"w\":151,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRestore\"},\"acRefreshSync\":{\"w\":151,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRefreshSync\"},\"acExport\":{\"w\":151,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acExport\"},\"acLogout\":{\"w\":311,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogout\"}}}"
+    },
+    {
+      "item": "竖屏375x667/登录 无写类 RPC、无页面异常",
+      "ok": true,
+      "detail": "{\"rpcCount\":4,\"writes\":[],\"errors\":[]}"
+    },
+    {
+      "item": "竖屏390x844/未登录 首页：状态与入口完整、无横向溢出",
+      "ok": true,
+      "detail": "{\"label\":\"账号\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false}"
+    },
+    {
+      "item": "竖屏390x844/未登录 每日挑战 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏390x844/未登录 每日挑战：地图码与里程同行可读、预览图清晰、无遮挡",
+      "ok": true,
+      "detail": "{\"text\":\"R1-000LFVQ · 2.60 km\",\"codeLines\":1,\"codeRect\":{\"x\":126,\"y\":309,\"w\":152,\"h\":15,\"right\":278,\"bottom\":324},\"nameRect\":{\"x\":126,\"y\":279,\"w\":152,\"h\":26,\"right\":278,\"bottom\":305},\"metaText\":\"小雨 · 单圈计时 · 取今日最快圈\",\"metaRect\":{\"x\":33,\"y\":352,\"w\":325,\"h\":20,\"right\":357,\"bottom\":372},\"svgRect\":{\"x\":48,\"y\":269,\"w\":64,\"h\":64,\"right\":112,\"bottom\":333},\"svgFilter\":\"drop-shadow(rgba(102, 250, 255, 0.27) 0px 0px 5px)\",\"routePathLen\":4234,\"previewRect\":{\"x\":33,\"y\":258,\"w\":325,\"h\":86,\"right\":357,\"bottom\":344},\"textOverlapSvg\":false,\"nameOverlapCode\":false,\"dlgOverflowX\":false,\"docOverflowX\":false}"
+    },
+    {
+      "item": "竖屏390x844/未登录 每日挑战：开始/分享/周末杯/关闭按钮可达且≥44px",
+      "ok": true,
+      "detail": "{\"#dailyClose\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"},\"#dailyStart\":{\"w\":325,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"#dailyShare\":{\"w\":325,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"},\"#daily #weekendCupButton\":{\"w\":325,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"}}"
+    },
+    {
+      "item": "竖屏390x844/未登录 每日挑战：分享文本与公开影子勾选功能正常",
+      "ok": true,
+      "detail": "{\"shareText\":{\"hidden\":true,\"val\":\"\",\"state\":\"分享文本已复制，可发送给朋友。\"},\"consent\":null}"
+    },
+    {
+      "item": "竖屏390x844/未登录 账号面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏390x844/未登录 账号未登录：三标签切换、输入与关闭可达",
+      "ok": true,
+      "detail": "{\"tabs\":[{\"tab\":\"acTabLogin\",\"pane\":true,\"btn\":{\"w\":325,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogin\"}},{\"tab\":\"acTabCreate\",\"pane\":true,\"btn\":{\"w\":325,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acCreate\"}},{\"tab\":\"acTabRecover\",\"pane\":true,\"btn\":{\"w\":325,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRecover\"}}],\"close\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"}}"
+    },
+    {
+      "item": "竖屏390x844/未登录 无写类 RPC、无页面异常",
+      "ok": true,
+      "detail": "{\"rpcCount\":2,\"writes\":[],\"errors\":[]}"
+    },
+    {
+      "item": "竖屏390x844/登录 首页：状态与入口完整、无横向溢出",
+      "ok": true,
+      "detail": "{\"label\":\"已登录\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false}"
+    },
+    {
+      "item": "竖屏390x844/登录 每日挑战 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏390x844/登录 每日挑战：地图码与里程同行可读、预览图清晰、无遮挡",
+      "ok": true,
+      "detail": "{\"text\":\"R1-000LFVQ · 2.60 km\",\"codeLines\":1,\"codeRect\":{\"x\":126,\"y\":257,\"w\":152,\"h\":15,\"right\":278,\"bottom\":272},\"nameRect\":{\"x\":126,\"y\":227,\"w\":152,\"h\":26,\"right\":278,\"bottom\":253},\"metaText\":\"小雨 · 单圈计时 · 取今日最快圈\",\"metaRect\":{\"x\":33,\"y\":300,\"w\":325,\"h\":20,\"right\":357,\"bottom\":320},\"svgRect\":{\"x\":48,\"y\":217,\"w\":64,\"h\":64,\"right\":112,\"bottom\":281},\"svgFilter\":\"drop-shadow(rgba(102, 250, 255, 0.27) 0px 0px 5px)\",\"routePathLen\":4234,\"previewRect\":{\"x\":33,\"y\":206,\"w\":325,\"h\":86,\"right\":357,\"bottom\":292},\"textOverlapSvg\":false,\"nameOverlapCode\":false,\"dlgOverflowX\":false,\"docOverflowX\":false}"
+    },
+    {
+      "item": "竖屏390x844/登录 每日挑战：开始/分享/周末杯/关闭按钮可达且≥44px",
+      "ok": true,
+      "detail": "{\"#dailyClose\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"},\"#dailyStart\":{\"w\":325,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"#dailyShare\":{\"w\":325,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"},\"#daily #weekendCupButton\":{\"w\":325,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"},\"#dailyGhostManage\":{\"w\":325,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyGhostManage\"}}"
+    },
+    {
+      "item": "竖屏390x844/登录 每日挑战：分享文本与公开影子勾选功能正常",
+      "ok": true,
+      "detail": "{\"shareText\":{\"hidden\":true,\"val\":\"\",\"state\":\"分享文本已复制，可发送给朋友。\"},\"consent\":{\"on\":true,\"off\":false}}"
+    },
+    {
+      "item": "竖屏390x844/登录 账号面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏390x844/登录 账号登录态：用户名输入框与保存按钮布局合理、长用户名可查看",
+      "ok": true,
+      "detail": "{\"a\":{\"value\":\"LongDriverName16\",\"myName\":\"LongDriverName16\",\"myNameClip\":false,\"inputRect\":{\"x\":33,\"y\":258,\"w\":220,\"h\":44,\"right\":252,\"bottom\":302},\"btnRect\":{\"x\":260,\"y\":258,\"w\":97,\"h\":44,\"right\":357,\"bottom\":302},\"rowRect\":{\"x\":33,\"y\":236,\"w\":325,\"h\":66,\"right\":357,\"bottom\":302},\"dlgRect\":{\"x\":12,\"y\":30,\"w\":367,\"h\":785,\"right\":378,\"bottom\":814},\"closeRect\":{\"x\":313,\"y\":49,\"w\":44,\"h\":44,\"right\":357,\"bottom\":93},\"btnFont\":\"14px\",\"btnPadInline\":\"10px\",\"inputScrollW\":194,\"inputClientW\":194,\"dlgOverflowX\":false,\"docOverflowX\":false},\"inputHit\":{\"w\":220,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acNewName\"},\"btnHit\":{\"w\":97,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acSetName\"},\"noOverlap\":true,\"inDialog\":true}"
+    },
+    {
+      "item": "竖屏390x844/登录 账号登录态：长用户名可编辑、保存按钮可点击且前端校验生效",
+      "ok": true,
+      "detail": "{\"edit\":{\"scrollLeft\":0,\"maxScroll\":0},\"edited\":\"EditUser16\",\"restored\":\"LongDriverName16\",\"note\":\"用户名须为 1–16 位字母或数字。\"}"
+    },
+    {
+      "item": "竖屏390x844/登录 账号登录态：底部同步/退出操作与关闭入口可达",
+      "ok": true,
+      "detail": "{\"closeHit\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"},\"closeAfterScroll\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"},\"bottom\":{\"acUpload\":{\"w\":158,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acUpload\"},\"acRestore\":{\"w\":158,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRestore\"},\"acRefreshSync\":{\"w\":158,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRefreshSync\"},\"acExport\":{\"w\":158,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acExport\"},\"acLogout\":{\"w\":325,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogout\"}}}"
+    },
+    {
+      "item": "竖屏390x844/登录 无写类 RPC、无页面异常",
+      "ok": true,
+      "detail": "{\"rpcCount\":4,\"writes\":[],\"errors\":[]}"
+    },
+    {
+      "item": "短屏360x560/未登录 首页：状态与入口完整、无横向溢出",
+      "ok": true,
+      "detail": "{\"label\":\"账号\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false}"
+    },
+    {
+      "item": "短屏360x560/未登录 每日挑战 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "短屏360x560/未登录 每日挑战：地图码与里程同行可读、预览图清晰、无遮挡",
+      "ok": true,
+      "detail": "{\"text\":\"R1-000LFVQ · 2.60 km\",\"codeLines\":1,\"codeRect\":{\"x\":125,\"y\":167,\"w\":152,\"h\":15,\"right\":277,\"bottom\":182},\"nameRect\":{\"x\":125,\"y\":137,\"w\":152,\"h\":26,\"right\":277,\"bottom\":163},\"metaText\":\"小雨 · 单圈计时 · 取今日最快圈\",\"metaRect\":{\"x\":32,\"y\":210,\"w\":296,\"h\":20,\"right\":328,\"bottom\":230},\"svgRect\":{\"x\":47,\"y\":127,\"w\":64,\"h\":64,\"right\":111,\"bottom\":191},\"svgFilter\":\"drop-shadow(rgba(102, 250, 255, 0.27) 0px 0px 5px)\",\"routePathLen\":4234,\"previewRect\":{\"x\":32,\"y\":116,\"w\":296,\"h\":86,\"right\":328,\"bottom\":202},\"textOverlapSvg\":false,\"nameOverlapCode\":false,\"dlgOverflowX\":false,\"docOverflowX\":false}"
+    },
+    {
+      "item": "短屏360x560/未登录 每日挑战：开始/分享/周末杯/关闭按钮可达且≥44px",
+      "ok": true,
+      "detail": "{\"#dailyClose\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"},\"#dailyStart\":{\"w\":296,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"#dailyShare\":{\"w\":296,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"},\"#daily #weekendCupButton\":{\"w\":296,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"}}"
+    },
+    {
+      "item": "短屏360x560/未登录 每日挑战：分享文本与公开影子勾选功能正常",
+      "ok": true,
+      "detail": "{\"shareText\":{\"hidden\":true,\"val\":\"\",\"state\":\"分享文本已复制，可发送给朋友。\"},\"consent\":null}"
+    },
+    {
+      "item": "短屏360x560/未登录 账号面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "短屏360x560/未登录 账号未登录：三标签切换、输入与关闭可达",
+      "ok": true,
+      "detail": "{\"tabs\":[{\"tab\":\"acTabLogin\",\"pane\":true,\"btn\":{\"w\":296,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogin\"}},{\"tab\":\"acTabCreate\",\"pane\":true,\"btn\":{\"w\":296,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acCreate\"}},{\"tab\":\"acTabRecover\",\"pane\":true,\"btn\":{\"w\":296,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRecover\"}}],\"close\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"}}"
+    },
+    {
+      "item": "短屏360x560/未登录 无写类 RPC、无页面异常",
+      "ok": true,
+      "detail": "{\"rpcCount\":2,\"writes\":[],\"errors\":[]}"
+    },
+    {
+      "item": "短屏360x560/登录 首页：状态与入口完整、无横向溢出",
+      "ok": true,
+      "detail": "{\"label\":\"已登录\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false}"
+    },
+    {
+      "item": "短屏360x560/登录 每日挑战 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "短屏360x560/登录 每日挑战：地图码与里程同行可读、预览图清晰、无遮挡",
+      "ok": true,
+      "detail": "{\"text\":\"R1-000LFVQ · 2.60 km\",\"codeLines\":1,\"codeRect\":{\"x\":125,\"y\":145,\"w\":152,\"h\":15,\"right\":277,\"bottom\":160},\"nameRect\":{\"x\":125,\"y\":115,\"w\":152,\"h\":26,\"right\":277,\"bottom\":141},\"metaText\":\"小雨 · 单圈计时 · 取今日最快圈\",\"metaRect\":{\"x\":32,\"y\":189,\"w\":296,\"h\":20,\"right\":328,\"bottom\":208},\"svgRect\":{\"x\":47,\"y\":106,\"w\":64,\"h\":64,\"right\":111,\"bottom\":170},\"svgFilter\":\"drop-shadow(rgba(102, 250, 255, 0.27) 0px 0px 5px)\",\"routePathLen\":4234,\"previewRect\":{\"x\":32,\"y\":95,\"w\":296,\"h\":86,\"right\":328,\"bottom\":181},\"textOverlapSvg\":false,\"nameOverlapCode\":false,\"dlgOverflowX\":false,\"docOverflowX\":false}"
+    },
+    {
+      "item": "短屏360x560/登录 每日挑战：开始/分享/周末杯/关闭按钮可达且≥44px",
+      "ok": true,
+      "detail": "{\"#dailyClose\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"},\"#dailyStart\":{\"w\":296,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"#dailyShare\":{\"w\":296,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"},\"#daily #weekendCupButton\":{\"w\":296,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"},\"#dailyGhostManage\":{\"w\":296,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyGhostManage\"}}"
+    },
+    {
+      "item": "短屏360x560/登录 每日挑战：分享文本与公开影子勾选功能正常",
+      "ok": true,
+      "detail": "{\"shareText\":{\"hidden\":true,\"val\":\"\",\"state\":\"分享文本已复制，可发送给朋友。\"},\"consent\":{\"on\":true,\"off\":false}}"
+    },
+    {
+      "item": "短屏360x560/登录 账号面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "短屏360x560/登录 账号登录态：用户名输入框与保存按钮布局合理、长用户名可查看",
+      "ok": true,
+      "detail": "{\"a\":{\"value\":\"LongDriverName16\",\"myName\":\"LongDriverName16\",\"myNameClip\":false,\"inputRect\":{\"x\":32,\"y\":248,\"w\":191,\"h\":44,\"right\":223,\"bottom\":292},\"btnRect\":{\"x\":231,\"y\":248,\"w\":97,\"h\":44,\"right\":328,\"bottom\":292},\"rowRect\":{\"x\":32,\"y\":226,\"w\":296,\"h\":66,\"right\":328,\"bottom\":292},\"dlgRect\":{\"x\":11,\"y\":20,\"w\":338,\"h\":521,\"right\":349,\"bottom\":540},\"closeRect\":{\"x\":284,\"y\":39,\"w\":44,\"h\":44,\"right\":328,\"bottom\":83},\"btnFont\":\"14px\",\"btnPadInline\":\"10px\",\"inputScrollW\":165,\"inputClientW\":165,\"dlgOverflowX\":false,\"docOverflowX\":false},\"inputHit\":{\"w\":191,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acNewName\"},\"btnHit\":{\"w\":97,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acSetName\"},\"noOverlap\":true,\"inDialog\":true}"
+    },
+    {
+      "item": "短屏360x560/登录 账号登录态：长用户名可编辑、保存按钮可点击且前端校验生效",
+      "ok": true,
+      "detail": "{\"edit\":{\"scrollLeft\":0,\"maxScroll\":0},\"edited\":\"EditUser16\",\"restored\":\"LongDriverName16\",\"note\":\"用户名须为 1–16 位字母或数字。\"}"
+    },
+    {
+      "item": "短屏360x560/登录 账号登录态：底部同步/退出操作与关闭入口可达",
+      "ok": true,
+      "detail": "{\"closeHit\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"},\"closeAfterScroll\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"},\"bottom\":{\"acUpload\":{\"w\":144,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acUpload\"},\"acRestore\":{\"w\":144,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRestore\"},\"acRefreshSync\":{\"w\":144,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRefreshSync\"},\"acExport\":{\"w\":144,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acExport\"},\"acLogout\":{\"w\":296,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogout\"}}}"
+    },
+    {
+      "item": "短屏360x560/登录 无写类 RPC、无页面异常",
+      "ok": true,
+      "detail": "{\"rpcCount\":4,\"writes\":[],\"errors\":[]}"
+    },
+    {
+      "item": "窄屏320x568/未登录 首页：状态与入口完整、无横向溢出",
+      "ok": true,
+      "detail": "{\"label\":\"账号\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false}"
+    },
+    {
+      "item": "窄屏320x568/未登录 每日挑战 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "窄屏320x568/未登录 每日挑战：地图码与里程同行可读、预览图清晰、无遮挡",
+      "ok": true,
+      "detail": "{\"text\":\"R1-000LFVQ · 2.60 km\",\"codeLines\":2,\"codeRect\":{\"x\":124,\"y\":163,\"w\":151,\"h\":30,\"right\":274,\"bottom\":193},\"nameRect\":{\"x\":124,\"y\":134,\"w\":151,\"h\":26,\"right\":274,\"bottom\":159},\"metaText\":\"小雨 · 单圈计时 · 取今日最快圈\",\"metaRect\":{\"x\":31,\"y\":214,\"w\":259,\"h\":20,\"right\":289,\"bottom\":234},\"svgRect\":{\"x\":46,\"y\":131,\"w\":64,\"h\":64,\"right\":110,\"bottom\":195},\"svgFilter\":\"drop-shadow(rgba(102, 250, 255, 0.27) 0px 0px 5px)\",\"routePathLen\":4234,\"previewRect\":{\"x\":31,\"y\":120,\"w\":259,\"h\":86,\"right\":289,\"bottom\":206},\"textOverlapSvg\":false,\"nameOverlapCode\":false,\"dlgOverflowX\":false,\"docOverflowX\":false}"
+    },
+    {
+      "item": "窄屏320x568/未登录 每日挑战：开始/分享/周末杯/关闭按钮可达且≥44px",
+      "ok": true,
+      "detail": "{\"#dailyClose\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"},\"#dailyStart\":{\"w\":259,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"#dailyShare\":{\"w\":259,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"},\"#daily #weekendCupButton\":{\"w\":259,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"}}"
+    },
+    {
+      "item": "窄屏320x568/未登录 每日挑战：分享文本与公开影子勾选功能正常",
+      "ok": true,
+      "detail": "{\"shareText\":{\"hidden\":true,\"val\":\"\",\"state\":\"分享文本已复制，可发送给朋友。\"},\"consent\":null}"
+    },
+    {
+      "item": "窄屏320x568/未登录 账号面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "窄屏320x568/未登录 账号未登录：三标签切换、输入与关闭可达",
+      "ok": true,
+      "detail": "{\"tabs\":[{\"tab\":\"acTabLogin\",\"pane\":true,\"btn\":{\"w\":259,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogin\"}},{\"tab\":\"acTabCreate\",\"pane\":true,\"btn\":{\"w\":259,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acCreate\"}},{\"tab\":\"acTabRecover\",\"pane\":true,\"btn\":{\"w\":259,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRecover\"}}],\"close\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"}}"
+    },
+    {
+      "item": "窄屏320x568/未登录 无写类 RPC、无页面异常",
+      "ok": true,
+      "detail": "{\"rpcCount\":2,\"writes\":[],\"errors\":[]}"
+    },
+    {
+      "item": "窄屏320x568/登录 首页：状态与入口完整、无横向溢出",
+      "ok": true,
+      "detail": "{\"label\":\"已登录\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false}"
+    },
+    {
+      "item": "窄屏320x568/登录 每日挑战 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "窄屏320x568/登录 每日挑战：地图码与里程同行可读、预览图清晰、无遮挡",
+      "ok": true,
+      "detail": "{\"text\":\"R1-000LFVQ · 2.60 km\",\"codeLines\":2,\"codeRect\":{\"x\":124,\"y\":138,\"w\":151,\"h\":30,\"right\":274,\"bottom\":168},\"nameRect\":{\"x\":124,\"y\":108,\"w\":151,\"h\":26,\"right\":274,\"bottom\":134},\"metaText\":\"小雨 · 单圈计时 · 取今日最快圈\",\"metaRect\":{\"x\":31,\"y\":189,\"w\":259,\"h\":20,\"right\":289,\"bottom\":208},\"svgRect\":{\"x\":46,\"y\":106,\"w\":64,\"h\":64,\"right\":110,\"bottom\":170},\"svgFilter\":\"drop-shadow(rgba(102, 250, 255, 0.27) 0px 0px 5px)\",\"routePathLen\":4234,\"previewRect\":{\"x\":31,\"y\":95,\"w\":259,\"h\":86,\"right\":289,\"bottom\":181},\"textOverlapSvg\":false,\"nameOverlapCode\":false,\"dlgOverflowX\":false,\"docOverflowX\":false}"
+    },
+    {
+      "item": "窄屏320x568/登录 每日挑战：开始/分享/周末杯/关闭按钮可达且≥44px",
+      "ok": true,
+      "detail": "{\"#dailyClose\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"},\"#dailyStart\":{\"w\":259,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"#dailyShare\":{\"w\":259,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"},\"#daily #weekendCupButton\":{\"w\":259,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"},\"#dailyGhostManage\":{\"w\":259,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyGhostManage\"}}"
+    },
+    {
+      "item": "窄屏320x568/登录 每日挑战：分享文本与公开影子勾选功能正常",
+      "ok": true,
+      "detail": "{\"shareText\":{\"hidden\":true,\"val\":\"\",\"state\":\"分享文本已复制，可发送给朋友。\"},\"consent\":{\"on\":true,\"off\":false}}"
+    },
+    {
+      "item": "窄屏320x568/登录 账号面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "窄屏320x568/登录 账号登录态：用户名输入框与保存按钮布局合理、长用户名可查看",
+      "ok": true,
+      "detail": "{\"a\":{\"value\":\"LongDriverName16\",\"myName\":\"LongDriverName16\",\"myNameClip\":false,\"inputRect\":{\"x\":31,\"y\":248,\"w\":154,\"h\":44,\"right\":184,\"bottom\":292},\"btnRect\":{\"x\":192,\"y\":248,\"w\":97,\"h\":44,\"right\":289,\"bottom\":292},\"rowRect\":{\"x\":31,\"y\":226,\"w\":259,\"h\":66,\"right\":289,\"bottom\":292},\"dlgRect\":{\"x\":10,\"y\":20,\"w\":301,\"h\":528,\"right\":310,\"bottom\":548},\"closeRect\":{\"x\":245,\"y\":39,\"w\":44,\"h\":44,\"right\":289,\"bottom\":83},\"btnFont\":\"14px\",\"btnPadInline\":\"10px\",\"inputScrollW\":130,\"inputClientW\":128,\"dlgOverflowX\":false,\"docOverflowX\":false},\"inputHit\":{\"w\":154,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acNewName\"},\"btnHit\":{\"w\":97,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acSetName\"},\"noOverlap\":true,\"inDialog\":true}"
+    },
+    {
+      "item": "窄屏320x568/登录 账号登录态：长用户名可编辑、保存按钮可点击且前端校验生效",
+      "ok": true,
+      "detail": "{\"edit\":{\"scrollLeft\":2,\"maxScroll\":2},\"edited\":\"EditUser16\",\"restored\":\"LongDriverName16\",\"note\":\"用户名须为 1–16 位字母或数字。\"}"
+    },
+    {
+      "item": "窄屏320x568/登录 账号登录态：底部同步/退出操作与关闭入口可达",
+      "ok": true,
+      "detail": "{\"closeHit\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"},\"closeAfterScroll\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"},\"bottom\":{\"acUpload\":{\"w\":259,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acUpload\"},\"acRestore\":{\"w\":259,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRestore\"},\"acRefreshSync\":{\"w\":259,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRefreshSync\"},\"acExport\":{\"w\":259,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acExport\"},\"acLogout\":{\"w\":259,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogout\"}}}"
+    },
+    {
+      "item": "窄屏320x568/登录 无写类 RPC、无页面异常",
+      "ok": true,
+      "detail": "{\"rpcCount\":4,\"writes\":[],\"errors\":[]}"
+    },
+    {
+      "item": "PC1280x800/未登录 首页：状态与入口完整、无横向溢出",
+      "ok": true,
+      "detail": "{\"label\":\"账号\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false}"
+    },
+    {
+      "item": "PC1280x800/未登录 每日挑战 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "PC1280x800/未登录 每日挑战：地图码与里程同行可读、预览图清晰、无遮挡",
+      "ok": true,
+      "detail": "{\"text\":\"R1-000LFVQ · 2.60 km\",\"codeLines\":1,\"codeRect\":{\"x\":544,\"y\":287,\"w\":152,\"h\":15,\"right\":696,\"bottom\":302},\"nameRect\":{\"x\":544,\"y\":257,\"w\":152,\"h\":26,\"right\":696,\"bottom\":283},\"metaText\":\"小雨 · 单圈计时 · 取今日最快圈\",\"metaRect\":{\"x\":451,\"y\":330,\"w\":378,\"h\":20,\"right\":829,\"bottom\":350},\"svgRect\":{\"x\":466,\"y\":247,\"w\":64,\"h\":64,\"right\":530,\"bottom\":311},\"svgFilter\":\"drop-shadow(rgba(102, 250, 255, 0.27) 0px 0px 5px)\",\"routePathLen\":4234,\"previewRect\":{\"x\":451,\"y\":236,\"w\":378,\"h\":86,\"right\":829,\"bottom\":322},\"textOverlapSvg\":false,\"nameOverlapCode\":false,\"dlgOverflowX\":false,\"docOverflowX\":false}"
+    },
+    {
+      "item": "PC1280x800/未登录 每日挑战：开始/分享/周末杯/关闭按钮可达且≥44px",
+      "ok": true,
+      "detail": "{\"#dailyClose\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"},\"#dailyStart\":{\"w\":378,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"#dailyShare\":{\"w\":378,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"},\"#daily #weekendCupButton\":{\"w\":378,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"}}"
+    },
+    {
+      "item": "PC1280x800/未登录 每日挑战：分享文本与公开影子勾选功能正常",
+      "ok": true,
+      "detail": "{\"shareText\":{\"hidden\":true,\"val\":\"\",\"state\":\"分享文本已复制，可发送给朋友。\"},\"consent\":null}"
+    },
+    {
+      "item": "PC1280x800/未登录 账号面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "PC1280x800/未登录 账号未登录：三标签切换、输入与关闭可达",
+      "ok": true,
+      "detail": "{\"tabs\":[{\"tab\":\"acTabLogin\",\"pane\":true,\"btn\":{\"w\":418,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogin\"}},{\"tab\":\"acTabCreate\",\"pane\":true,\"btn\":{\"w\":418,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acCreate\"}},{\"tab\":\"acTabRecover\",\"pane\":true,\"btn\":{\"w\":418,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRecover\"}}],\"close\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"}}"
+    },
+    {
+      "item": "PC1280x800/未登录 无写类 RPC、无页面异常",
+      "ok": true,
+      "detail": "{\"rpcCount\":2,\"writes\":[],\"errors\":[]}"
+    },
+    {
+      "item": "PC1280x800/登录 首页：状态与入口完整、无横向溢出",
+      "ok": true,
+      "detail": "{\"label\":\"已登录\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false}"
+    },
+    {
+      "item": "PC1280x800/登录 每日挑战 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "PC1280x800/登录 每日挑战：地图码与里程同行可读、预览图清晰、无遮挡",
+      "ok": true,
+      "detail": "{\"text\":\"R1-000LFVQ · 2.60 km\",\"codeLines\":1,\"codeRect\":{\"x\":544,\"y\":235,\"w\":152,\"h\":15,\"right\":696,\"bottom\":250},\"nameRect\":{\"x\":544,\"y\":205,\"w\":152,\"h\":26,\"right\":696,\"bottom\":231},\"metaText\":\"小雨 · 单圈计时 · 取今日最快圈\",\"metaRect\":{\"x\":451,\"y\":278,\"w\":378,\"h\":20,\"right\":829,\"bottom\":298},\"svgRect\":{\"x\":466,\"y\":195,\"w\":64,\"h\":64,\"right\":530,\"bottom\":259},\"svgFilter\":\"drop-shadow(rgba(102, 250, 255, 0.27) 0px 0px 5px)\",\"routePathLen\":4234,\"previewRect\":{\"x\":451,\"y\":184,\"w\":378,\"h\":86,\"right\":829,\"bottom\":270},\"textOverlapSvg\":false,\"nameOverlapCode\":false,\"dlgOverflowX\":false,\"docOverflowX\":false}"
+    },
+    {
+      "item": "PC1280x800/登录 每日挑战：开始/分享/周末杯/关闭按钮可达且≥44px",
+      "ok": true,
+      "detail": "{\"#dailyClose\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"},\"#dailyStart\":{\"w\":378,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"#dailyShare\":{\"w\":378,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"},\"#daily #weekendCupButton\":{\"w\":378,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"},\"#dailyGhostManage\":{\"w\":378,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyGhostManage\"}}"
+    },
+    {
+      "item": "PC1280x800/登录 每日挑战：分享文本与公开影子勾选功能正常",
+      "ok": true,
+      "detail": "{\"shareText\":{\"hidden\":true,\"val\":\"\",\"state\":\"分享文本已复制，可发送给朋友。\"},\"consent\":{\"on\":true,\"off\":false}}"
+    },
+    {
+      "item": "PC1280x800/登录 账号面板 无文字裁切/小目标/按钮重叠/横向溢出",
+      "ok": true,
+      "detail": "{\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"dialog\":{\"open\":true,\"inViewport\":true,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "PC1280x800/登录 账号登录态：用户名输入框与保存按钮布局合理、长用户名可查看",
+      "ok": true,
+      "detail": "{\"a\":{\"value\":\"LongDriverName16\",\"myName\":\"LongDriverName16\",\"myNameClip\":false,\"inputRect\":{\"x\":431,\"y\":235,\"w\":313,\"h\":44,\"right\":744,\"bottom\":279},\"btnRect\":{\"x\":752,\"y\":235,\"w\":97,\"h\":44,\"right\":849,\"bottom\":279},\"rowRect\":{\"x\":431,\"y\":213,\"w\":418,\"h\":66,\"right\":849,\"bottom\":279},\"dlgRect\":{\"x\":410,\"y\":29,\"w\":460,\"h\":743,\"right\":870,\"bottom\":771},\"closeRect\":{\"x\":805,\"y\":48,\"w\":44,\"h\":44,\"right\":849,\"bottom\":92},\"btnFont\":\"14px\",\"btnPadInline\":\"10px\",\"inputScrollW\":287,\"inputClientW\":287,\"dlgOverflowX\":false,\"docOverflowX\":false},\"inputHit\":{\"w\":313,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acNewName\"},\"btnHit\":{\"w\":97,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acSetName\"},\"noOverlap\":true,\"inDialog\":true}"
+    },
+    {
+      "item": "PC1280x800/登录 账号登录态：长用户名可编辑、保存按钮可点击且前端校验生效",
+      "ok": true,
+      "detail": "{\"edit\":{\"scrollLeft\":0,\"maxScroll\":0},\"edited\":\"EditUser16\",\"restored\":\"LongDriverName16\",\"note\":\"用户名须为 1–16 位字母或数字。\"}"
+    },
+    {
+      "item": "PC1280x800/登录 账号登录态：底部同步/退出操作与关闭入口可达",
+      "ok": true,
+      "detail": "{\"closeHit\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"},\"closeAfterScroll\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"},\"bottom\":{\"acUpload\":{\"w\":205,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acUpload\"},\"acRestore\":{\"w\":205,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRestore\"},\"acRefreshSync\":{\"w\":205,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRefreshSync\"},\"acExport\":{\"w\":205,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acExport\"},\"acLogout\":{\"w\":418,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogout\"}}}"
+    },
+    {
+      "item": "PC1280x800/登录 无写类 RPC、无页面异常",
+      "ok": true,
+      "detail": "{\"rpcCount\":4,\"writes\":[],\"errors\":[]}"
+    }
+  ]
+}

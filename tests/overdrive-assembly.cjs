@@ -16,7 +16,10 @@ const TOOL = path.join(ROOT, 'tools/assemble-overdrive.cjs');
 const SRC_DIR = path.join(ROOT, 'src/overdrive');
 const TEMPLATE = path.join(SRC_DIR, 'template.html');
 const ROOT_HTML = path.join(ROOT, 'overdrive.html');
-const EXPECTED_BASELINE_SHA256 = '96ddd03db0210625be05e98be4788ea60b25e7fbd70d979c03f4a9a5276efd44';
+// 当前阶段（上海 · 浦江破晓第一阶段）授权内容批次的根入口基线哈希。
+// 注意：此处不是源码完整拆分前的 6246824e… 历史基线；拆分前逐字节一致的验收记录保留在
+// docs/superpowers/evidence/full-decomposition/ 历史报告中，后续功能批次会随授权重组更新本常量。
+const EXPECTED_STAGE_ENTRY_SHA256 = '2074e49aae13d3bbb056ce6be890765b328379acd56366c5ae4fb94eb83192ae';
 const NESTED = { token: '{{OVERDRIVE:maps.js}}', file: 'maps.js', host: 'game.js' };
 // 完整拆分总计划的固定、有序嵌套片段清单；顺序即原 game.js 闭包内的执行顺序。
 const FRAGMENTS = [
@@ -194,13 +197,13 @@ check('四个源码块与地图目录存在、为有效 UTF-8、以 LF 结尾且
   return details.join(' ');
 });
 
-check('内存重组与拆分前基线及根入口逐字节一致', () => {
+check('内存重组与当前阶段入口基线及根入口逐字节一致', () => {
   needTool();
   const assembled = tool.assembleOverdrive();
   assert.equal(typeof assembled, 'string', 'assembleOverdrive 应返回字符串');
   const rootBuf = fs.readFileSync(ROOT_HTML);
   assert(bufOf(assembled).equals(rootBuf), '内存重组与根入口不一致');
-  assert.equal(sha256(bufOf(assembled)), EXPECTED_BASELINE_SHA256, '内存重组与当前基线哈希不一致');
+  assert.equal(sha256(bufOf(assembled)), EXPECTED_STAGE_ENTRY_SHA256, '内存重组与当前阶段入口基线哈希不一致');
   return sha256(bufOf(assembled));
 });
 
@@ -481,7 +484,7 @@ function findReserved(text) {
   return out;
 }
 
-check('16 个嵌套片段文件有效、无占位符/危险闭合，按清单顺序展开后与基线脚本正文逐字节一致', () => {
+check('16 个嵌套片段文件有效、无占位符/危险闭合，按清单顺序展开后与当前根入口脚本正文逐字节一致', () => {
   needTool();
   const blocks = parseBlocks(fs.readFileSync(ROOT_HTML, 'utf8'));
   assert.equal(blocks.length, 4);
@@ -507,10 +510,10 @@ check('16 个嵌套片段文件有效、无占位符/危险闭合，按清单顺
     sizes.push(f.file + '=' + buf.length);
   }
   expected += GAME_SKELETON_TAIL;
-  assert(bufOf(expected).equals(bufOf(baselineScript)), '片段顺序拼接与基线脚本正文不一致');
+  assert(bufOf(expected).equals(bufOf(baselineScript)), '片段顺序拼接与当前根入口脚本正文不一致');
   const assembled = tool.assembleOverdrive();
-  assert(bufOf(assembled).equals(fs.readFileSync(ROOT_HTML)), '内存组装与基线根入口不一致');
-  assert.equal(sha256(bufOf(assembled)), EXPECTED_BASELINE_SHA256, '内存组装与基线哈希不一致');
+  assert(bufOf(assembled).equals(fs.readFileSync(ROOT_HTML)), '内存组装与当前根入口不一致');
+  assert.equal(sha256(bufOf(assembled)), EXPECTED_STAGE_ENTRY_SHA256, '内存组装与当前阶段入口基线哈希不一致');
   return sizes.join(' ');
 });
 
