@@ -18,6 +18,27 @@ const TEMPLATE = path.join(SRC_DIR, 'template.html');
 const ROOT_HTML = path.join(ROOT, 'overdrive.html');
 const EXPECTED_BASELINE_SHA256 = '6246824e6a715a161106c74059b548f98f3a6e339d121185961c505208664d31';
 const NESTED = { token: '{{OVERDRIVE:maps.js}}', file: 'maps.js', host: 'game.js' };
+// 完整拆分总计划的固定、有序嵌套片段清单；顺序即原 game.js 闭包内的执行顺序。
+const FRAGMENTS = [
+  { token: '{{OVERDRIVE:game-bootstrap.js}}', file: 'game-bootstrap.js', host: 'game.js' },
+  { token: '{{OVERDRIVE:game-audio.js}}', file: 'game-audio.js', host: 'game.js' },
+  { token: '{{OVERDRIVE:game-vehicles.js}}', file: 'game-vehicles.js', host: 'game.js' },
+  NESTED,
+  { token: '{{OVERDRIVE:game-track.js}}', file: 'game-track.js', host: 'game.js' },
+  { token: '{{OVERDRIVE:game-simulation.js}}', file: 'game-simulation.js', host: 'game.js' },
+  { token: '{{OVERDRIVE:race-modes.js}}', file: 'race-modes.js', host: 'game.js' },
+  { token: '{{OVERDRIVE:game-render-engine.js}}', file: 'game-render-engine.js', host: 'game.js' },
+  { token: '{{OVERDRIVE:game-world.js}}', file: 'game-world.js', host: 'game.js' },
+  { token: '{{OVERDRIVE:game-render-scene.js}}', file: 'game-render-scene.js', host: 'game.js' },
+  { token: '{{OVERDRIVE:game-layout-hud.js}}', file: 'game-layout-hud.js', host: 'game.js' },
+  { token: '{{OVERDRIVE:game-controls.js}}', file: 'game-controls.js', host: 'game.js' },
+  { token: '{{OVERDRIVE:game-records.js}}', file: 'game-records.js', host: 'game.js' },
+  { token: '{{OVERDRIVE:game-career-garage.js}}', file: 'game-career-garage.js', host: 'game.js' },
+  { token: '{{OVERDRIVE:game-race-ui.js}}', file: 'game-race-ui.js', host: 'game.js' },
+  { token: '{{OVERDRIVE:game-bindings-loop.js}}', file: 'game-bindings-loop.js', host: 'game.js' },
+];
+const GAME_SKELETON_HEAD = "(()=>{\n'use strict';\n";
+const GAME_SKELETON_TAIL = '})();\n';
 const PLACEHOLDERS = [
   { token: '{{OVERDRIVE:game.css}}', file: 'game.css', tag: 'style' },
   { token: '{{OVERDRIVE:game.js}}', file: 'game.js', tag: 'script' },
@@ -70,8 +91,9 @@ let fixtureSeq = 0;
 function fixture(mutate) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'od-assembly-test-' + (fixtureSeq++) + '-'));
   fs.mkdirSync(path.join(dir, 'src/overdrive'), { recursive: true });
-  for (const f of ['template.html', ...PLACEHOLDERS.map(p => p.file), NESTED.file]) {
-    fs.copyFileSync(path.join(SRC_DIR, f), path.join(dir, 'src/overdrive', f));
+  for (const f of new Set(['template.html', ...PLACEHOLDERS.map(p => p.file), NESTED.file, ...FRAGMENTS.map(p => p.file)])) {
+    const src = path.join(SRC_DIR, f);
+    if (fs.existsSync(src)) fs.copyFileSync(src, path.join(dir, 'src/overdrive', f));
   }
   fs.copyFileSync(ROOT_HTML, path.join(dir, 'overdrive.html'));
   if (mutate) mutate(dir);
@@ -145,7 +167,23 @@ check('四个源码块与地图目录存在、为有效 UTF-8、以 LF 结尾且
       const pos = text.indexOf(NESTED.token);
       assert(pos === 0 || text[pos - 1] === '\n', 'game.js 嵌套占位符必须独占一行');
       assert.equal(text[pos + NESTED.token.length], '\n', 'game.js 嵌套占位符必须独占一行');
-      const expanded = text.slice(0, pos) + mapsText + text.slice(pos + NESTED.token.length + 1);
+      // 完整拆分后：按固定清单把全部嵌套片段插回同一闭包，逐字节比对原始脚本正文。
+      const list = tool && Array.isArray(tool.FRAGMENTS) ? tool.FRAGMENTS : [NESTED];
+      let expanded = text;
+      for (let j = list.length - 1; j >= 0; j--) {
+        const f = list[j];
+        const fp = path.join(SRC_DIR, f.file);
+        assert(fs.existsSync(fp), '缺少嵌套片段文件: ' + f.file);
+        const fb = fs.readFileSync(fp);
+        const ft = fb.toString('utf8');
+        assert(Buffer.from(ft, 'utf8').equals(fb), f.file + ' 不是有效 UTF-8');
+        assert(ft.length > 0 && ft.endsWith('\n') && !ft.includes('\r\n'), f.file + ' 换行/空文件异常');
+        assert(!/<\/script/i.test(ft), f.file + ' 不应包含危险闭合片段');
+        assert(!/\{\{OVERDRIVE:/.test(ft), f.file + ' 不应包含占位符标记');
+        const at = expanded.indexOf(f.token);
+        assert(at >= 0 && expanded.indexOf(f.token, at + 1) === -1, 'game.js 嵌套标记应唯一: ' + f.token);
+        expanded = expanded.slice(0, at) + ft + expanded.slice(at + f.token.length + 1);
+      }
       expected = '\n' + expanded;
       assert.equal(bufOf(blocks[i].body).length, bufOf(expected).length, '展开后的 game.js 正文长度不一致');
     }
@@ -412,6 +450,139 @@ check('根入口为自包含单 HTML（无外部 CSS/JS 引入）', () => {
   assert(!/<link\b[^>]+rel\s*=\s*["']?stylesheet/i.test(html), '不应引入外部样式表');
   assert(!/<script\b[^>]+\bsrc\s*=/i.test(html), '不应静态引入外部脚本');
   return '4 内联块，无外链样式/脚本标签';
+});
+
+// ---- 7. 完整拆分：固定有序嵌套片段清单与严格展开 ----
+check('组装器导出固定 16 项嵌套片段清单，game.js 标记唯一、独占一行且顺序与清单一致', () => {
+  needTool();
+  assert(Array.isArray(tool.FRAGMENTS), '组装器缺少 FRAGMENTS 导出');
+  assert.deepEqual(tool.FRAGMENTS.map(f => [f.token, f.file, f.host]), FRAGMENTS.map(f => [f.token, f.file, f.host]), 'FRAGMENTS 清单与计划不符');
+  assert.deepEqual(tool.NESTED_PLACEHOLDERS.map(f => f.token), [NESTED.token], 'maps.js 兼容导出被破坏');
+  const raw = readSrc(ROOT, 'game.js');
+  let last = -1;
+  for (const f of FRAGMENTS) {
+    const n = raw.split(f.token).length - 1;
+    assert.equal(n, 1, 'game.js 嵌套片段标记应唯一: ' + f.token + ' = ' + n);
+    const i = raw.indexOf(f.token);
+    assert(i > last, 'game.js 嵌套片段顺序错误: ' + f.token);
+    assert(i === 0 || raw[i - 1] === '\n', 'game.js 嵌套标记未独占一行: ' + f.token);
+    assert(raw[i + f.token.length] === '\n', 'game.js 嵌套标记未独占一行: ' + f.token);
+    last = i;
+  }
+  const unknown = findReserved(raw).filter(t => !FRAGMENTS.some(f => f.token === t));
+  assert.equal(unknown.length, 0, 'game.js 含未知嵌套标记: ' + unknown.join(','));
+  return FRAGMENTS.length + ' 个有序片段';
+});
+function findReserved(text) {
+  const out = [];
+  const scan = /\{\{OVERDRIVE:[^{}]*\}\}/g;
+  let m;
+  while ((m = scan.exec(text))) out.push(m[0]);
+  return out;
+}
+
+check('16 个嵌套片段文件有效、无占位符/危险闭合，按清单顺序展开后与基线脚本正文逐字节一致', () => {
+  needTool();
+  const blocks = parseBlocks(fs.readFileSync(ROOT_HTML, 'utf8'));
+  assert.equal(blocks.length, 4);
+  const baselineScript = blocks[1].body.slice(1); // <script> 后的前导换行不属于 game.js 源码正文
+  const raw = fs.readFileSync(path.join(SRC_DIR, 'game.js'));
+  const gameSrc = raw.toString('utf8');
+  assert(Buffer.from(gameSrc, 'utf8').equals(raw), 'game.js 不是有效 UTF-8');
+  assert(gameSrc.startsWith(GAME_SKELETON_HEAD), 'game.js 闭包骨架头部变化');
+  assert(gameSrc.endsWith(GAME_SKELETON_TAIL), 'game.js 闭包骨架尾部变化');
+  assert.equal(gameSrc, GAME_SKELETON_HEAD + FRAGMENTS.map(f => f.token + '\n').join('') + GAME_SKELETON_TAIL, 'game.js 含未分类主体逻辑或标记顺序异常');
+  let expected = GAME_SKELETON_HEAD;
+  const sizes = [];
+  for (const f of FRAGMENTS) {
+    const file = path.join(SRC_DIR, f.file);
+    assert(fs.existsSync(file), '缺少嵌套片段文件: ' + f.file);
+    const buf = fs.readFileSync(file);
+    const text = buf.toString('utf8');
+    assert(Buffer.from(text, 'utf8').equals(buf), f.file + ' 不是有效 UTF-8');
+    assert(text.length > 0 && text.endsWith('\n') && !text.includes('\r\n'), f.file + ' 换行/空文件异常');
+    assert(!/<\/script/i.test(text), f.file + ' 含危险闭合片段');
+    assert.equal(findReserved(text).length, 0, f.file + ' 含递归/循环占位符');
+    expected += text;
+    sizes.push(f.file + '=' + buf.length);
+  }
+  expected += GAME_SKELETON_TAIL;
+  assert(bufOf(expected).equals(bufOf(baselineScript)), '片段顺序拼接与基线脚本正文不一致');
+  const assembled = tool.assembleOverdrive();
+  assert(bufOf(assembled).equals(fs.readFileSync(ROOT_HTML)), '内存组装与基线根入口不一致');
+  assert.equal(sha256(bufOf(assembled)), EXPECTED_BASELINE_SHA256, '内存组装与基线哈希不一致');
+  return sizes.join(' ');
+});
+
+check('多片段缺失/重复/乱序/未知/非独占行标记均报错且不污染真实入口', () => {
+  needTool();
+  const rootBefore = sha256(fs.readFileSync(ROOT_HTML));
+  const t1 = '缺失', t2 = '重复', t3 = '乱序', t4 = '未知', t5 = '非独占行';
+  const dirs = [];
+  const mutate = (fn) => {
+    const d = fixture(fn);
+    dirs.push(d);
+    return d;
+  };
+  try {
+    const d1 = mutate(d => writeSrc(d, 'game.js', readSrc(d, 'game.js').replace(FRAGMENTS[5].token + '\n', '')));
+    expectThrow(() => tool.assembleOverdrive(d1), new RegExp('缺失.*' + FRAGMENTS[5].file.replace('.', '\\.')), t1);
+    const d2 = mutate(d => writeSrc(d, 'game.js', readSrc(d, 'game.js').replace(FRAGMENTS[1].token + '\n', FRAGMENTS[1].token + '\n' + FRAGMENTS[1].token + '\n')));
+    expectThrow(() => tool.assembleOverdrive(d2), new RegExp('重复.*' + FRAGMENTS[1].file.replace('.', '\\.')), t2);
+    const d3 = mutate(d => {
+      const a = FRAGMENTS[4].token, b = FRAGMENTS[6].token, s = readSrc(d, 'game.js');
+      writeSrc(d, 'game.js', s.replace(a, '__SWAP__').replace(b, a).replace('__SWAP__', b));
+    });
+    expectThrow(() => tool.assembleOverdrive(d3), /顺序|order/, t3);
+    const d4 = mutate(d => writeSrc(d, 'game.js', readSrc(d, 'game.js').replace(FRAGMENTS[15].token + '\n', FRAGMENTS[15].token + '\n{{OVERDRIVE:rogue.js}}\n')));
+    expectThrow(() => tool.assembleOverdrive(d4), /\{\{OVERDRIVE:rogue\.js\}\}/, t4);
+    const d5 = mutate(d => writeSrc(d, 'game.js', readSrc(d, 'game.js').replace(FRAGMENTS[0].token + '\n', 'x' + FRAGMENTS[0].token + '\n')));
+    expectThrow(() => tool.assembleOverdrive(d5), /独占一行/, t5);
+    assert.equal(sha256(fs.readFileSync(ROOT_HTML)), rootBefore, '失败路径不得触碰真实根入口');
+    return t1 + '/' + t2 + '/' + t3 + '/' + t4 + '/' + t5 + ' 均拒绝';
+  } finally { for (const d of dirs) cleanup(d); }
+});
+
+check('嵌套片段缺失、危险闭合、递归/循环引用、无效 UTF-8、CRLF、无末尾换行均失败且保留旧入口', () => {
+  needTool();
+  const dirs = [];
+  const mutate = (fn) => { const d = fixture(fn); dirs.push(d); return d; };
+  try {
+    const d0 = mutate(d => fs.rmSync(path.join(d, 'src/overdrive/race-modes.js')));
+    expectThrow(() => tool.assembleOverdrive(d0), /race-modes\.js/, '片段缺失');
+    const d1 = mutate(d => writeSrc(d, 'race-modes.js', readSrc(d, 'race-modes.js') + '</script>\n'));
+    expectThrow(() => tool.assembleOverdrive(d1), /race-modes\.js/, '片段危险闭合');
+    const before1 = sha256(fs.readFileSync(path.join(d1, 'overdrive.html')));
+    expectThrow(() => tool.writeOverdrive(d1), /race-modes\.js|<\/script/, '危险闭合写入');
+    assert.equal(sha256(fs.readFileSync(path.join(d1, 'overdrive.html'))), before1, '写入失败应保留旧入口');
+    assert.equal(fs.readdirSync(d1).filter(f => f.includes('.tmp')).length, 0, '不应遗留临时文件');
+    const d2 = mutate(d => writeSrc(d, 'game-audio.js', readSrc(d, 'game-audio.js') + FRAGMENTS[1].token + '\n'));
+    expectThrow(() => tool.assembleOverdrive(d2), /game-audio\.js|递归|循环|占位符/, '自身递归引用');
+    const d3 = mutate(d => writeSrc(d, 'game-world.js', readSrc(d, 'game-world.js') + FRAGMENTS[9].token + '\n'));
+    expectThrow(() => tool.assembleOverdrive(d3), /game-world\.js|递归|循环|占位符/, '跨片段循环引用');
+    const d4 = mutate(d => fs.writeFileSync(path.join(d, 'src/overdrive/game-track.js'), Buffer.from([0xff, 0xfe, 0x0a])));
+    expectThrow(() => tool.assembleOverdrive(d4), /game-track\.js/, '片段非 UTF-8');
+    const d5 = mutate(d => writeSrc(d, 'game-controls.js', readSrc(d, 'game-controls.js').replace(/\n/g, '\r\n')));
+    expectThrow(() => tool.assembleOverdrive(d5), /game-controls\.js/, '片段 CRLF');
+    const d6 = mutate(d => writeSrc(d, 'game-records.js', readSrc(d, 'game-records.js').replace(/\n$/, '')));
+    expectThrow(() => tool.assembleOverdrive(d6), /game-records\.js/, '片段无末尾换行');
+    return '缺失/危险闭合/递归/循环/编码/换行失败路径均覆盖';
+  } finally { for (const d of dirs) cleanup(d); }
+});
+
+check('任一嵌套片段修改后 check 失败，writeOverdrive 仅在夹具内更新且真实入口不变', () => {
+  needTool();
+  const rootBefore = sha256(fs.readFileSync(ROOT_HTML));
+  const dir = fixture(d => writeSrc(d, 'game-vehicles.js', readSrc(d, 'game-vehicles.js') + '// nested fragment changed\n'));
+  try {
+    assert.throws(() => tool.checkOverdrive(dir), /overdrive\.html|同步|一致/);
+    const res = tool.writeOverdrive(dir);
+    assert(res.bytes > 0);
+    assert.equal(tool.checkOverdrive(dir).ok, true);
+    assert(fs.readFileSync(path.join(dir, 'overdrive.html'), 'utf8').includes('nested fragment changed'));
+    assert.equal(sha256(fs.readFileSync(ROOT_HTML)), rootBefore, '夹具写入不得触碰真实入口');
+    return 'bytes=' + res.bytes;
+  } finally { cleanup(dir); }
 });
 
 const failed = results.filter(r => !r.ok);

@@ -1,0 +1,68 @@
+{
+  "environment": {
+    "browser": "Playwright + 桌面 Chrome（channel=chrome, headless）；视口模拟，非实体手机实测",
+    "viewports": [
+      "竖屏375x667（触控模拟）",
+      "横屏667x375（触控模拟）",
+      "PC1280x800（桌面键盘）"
+    ],
+    "sdk": "受控内存 SDK 与合成会话 10007；无真实云端、无真实账号数据、无写类 RPC",
+    "driving": "真实按钮/键盘/触控入口与暂停、重开、退出；未执行完整驾驶，不以注入探针冒充真实比赛"
+  },
+  "elapsedMs": 2871,
+  "passed": 6,
+  "total": 8,
+  "failed": 2,
+  "rootBytes": 416239,
+  "rootSha256": "6246824e6a715a161106c74059b548f98f3a6e339d121185961c505208664d31",
+  "results": [
+    {
+      "tag": "基线",
+      "name": "拆分前基线与当前根入口逐字节一致",
+      "ok": true,
+      "detail": "{\"bytes\":416239,\"sha256\":\"6246824e6a715a161106c74059b548f98f3a6e339d121185961c505208664d31\"}"
+    },
+    {
+      "tag": "基线",
+      "name": "根入口无新增外链样式/脚本且保持 4 个内联块",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "p375/未登录",
+      "name": "首页：六图起点、云入口、无横向溢出",
+      "ok": false,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "p375/未登录",
+      "name": "选图前后切换",
+      "ok": true,
+      "detail": "{\"next\":\"02 / 06 · 混凝土\",\"prev\":\"01 / 06 · 沥青\"}"
+    },
+    {
+      "tag": "p375/未登录",
+      "name": "车库：色块可见且不小于 44px，无横向溢出",
+      "ok": false,
+      "detail": "{\"count\":15,\"minW\":0,\"minH\":0,\"overflowX\":false}"
+    },
+    {
+      "tag": "p375/未登录",
+      "name": "生涯面板打开与关闭",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "p375/未登录",
+      "name": "地图册打开与关闭",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "p375/未登录",
+      "name": "每日挑战：地图码与里程、预览图、授权区",
+      "ok": true,
+      "detail": "{\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"consentHidden\":true}"
+    }
+  ]
+}

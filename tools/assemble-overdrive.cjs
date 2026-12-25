@@ -1,6 +1,7 @@
-// 超限环线 · 单 HTML 组装器（第一阶段机械拆分 + 第二阶段地图目录展开）
+// 超限环线 · 单 HTML 组装器（完整源码拆分：固定有序嵌套片段 + 4 个顶层块）
 // 将 src/overdrive/template.html 的 4 个占位符按固定顺序替换为独立源码正文；
-// 组装前先在 game.js 的唯一嵌套占位符处展开 maps.js，再在内存中还原 overdrive.html。
+// 组装前先在 game.js 的固定有序嵌套占位符处按原闭包顺序展开 16 个源码片段，
+// 再在内存中还原 overdrive.html。片段是原位置、原文本切片，不是独立模块作用域。
 // 用法：
 //   node tools/assemble-overdrive.cjs --check   只读校验根入口与源码一致（不写文件）
 //   node tools/assemble-overdrive.cjs --write   显式授权后生成根入口（先写临时文件再原子替换）
@@ -20,11 +21,29 @@ const PLACEHOLDERS = [
   { token: '{{OVERDRIVE:daily.js}}', file: 'daily.js', tag: 'script' },
   { token: '{{OVERDRIVE:account.js}}', file: 'account.js', tag: 'script' },
 ];
-const NESTED_PLACEHOLDERS = [
+// 固定、可审计的嵌套片段清单：顺序即原始闭包内的执行顺序，禁止自动发现或任意路径包含。
+const FRAGMENTS = [
+  { token: '{{OVERDRIVE:game-bootstrap.js}}', file: 'game-bootstrap.js', host: 'game.js' },
+  { token: '{{OVERDRIVE:game-audio.js}}', file: 'game-audio.js', host: 'game.js' },
+  { token: '{{OVERDRIVE:game-vehicles.js}}', file: 'game-vehicles.js', host: 'game.js' },
   { token: '{{OVERDRIVE:maps.js}}', file: 'maps.js', host: 'game.js' },
+  { token: '{{OVERDRIVE:game-track.js}}', file: 'game-track.js', host: 'game.js' },
+  { token: '{{OVERDRIVE:game-simulation.js}}', file: 'game-simulation.js', host: 'game.js' },
+  { token: '{{OVERDRIVE:race-modes.js}}', file: 'race-modes.js', host: 'game.js' },
+  { token: '{{OVERDRIVE:game-render-engine.js}}', file: 'game-render-engine.js', host: 'game.js' },
+  { token: '{{OVERDRIVE:game-world.js}}', file: 'game-world.js', host: 'game.js' },
+  { token: '{{OVERDRIVE:game-render-scene.js}}', file: 'game-render-scene.js', host: 'game.js' },
+  { token: '{{OVERDRIVE:game-layout-hud.js}}', file: 'game-layout-hud.js', host: 'game.js' },
+  { token: '{{OVERDRIVE:game-controls.js}}', file: 'game-controls.js', host: 'game.js' },
+  { token: '{{OVERDRIVE:game-records.js}}', file: 'game-records.js', host: 'game.js' },
+  { token: '{{OVERDRIVE:game-career-garage.js}}', file: 'game-career-garage.js', host: 'game.js' },
+  { token: '{{OVERDRIVE:game-race-ui.js}}', file: 'game-race-ui.js', host: 'game.js' },
+  { token: '{{OVERDRIVE:game-bindings-loop.js}}', file: 'game-bindings-loop.js', host: 'game.js' },
 ];
+// 兼容既有 maps.js 调用方：保留仅含 maps.js 的历史导出；完整清单由 FRAGMENTS 提供。
+const NESTED_PLACEHOLDERS = [FRAGMENTS.find(f => f.file === 'maps.js')];
 const KNOWN_TOKENS = new Set(PLACEHOLDERS.map(p => p.token));
-const KNOWN_NESTED_TOKENS = new Set(NESTED_PLACEHOLDERS.map(p => p.token));
+const KNOWN_NESTED_TOKENS = new Set(FRAGMENTS.map(p => p.token));
 const ALL_KNOWN_TOKENS = new Set([...KNOWN_TOKENS, ...KNOWN_NESTED_TOKENS]);
 const PLACEHOLDER_SCAN = /\{\{OVERDRIVE:[^{}]*\}\}/g;
 
@@ -97,29 +116,51 @@ function findReservedTokens(text) {
 
 function expandGameSource(rootDir, gameRaw) {
   const gameRel = 'src/overdrive/game.js';
-  const nested = NESTED_PLACEHOLDERS[0];
   const unknown = findReservedTokens(gameRaw).filter(t => !KNOWN_NESTED_TOKENS.has(t));
   if (unknown.length) {
     throw new Error(`game.js 包含未知占位符: ${unknown.join(', ')}（文件 ${gameRel}）`);
   }
-  const count = gameRaw.split(nested.token).length - 1;
-  if (count === 0) throw new Error(`嵌套占位符缺失: ${nested.token}（文件 ${gameRel}）`);
-  if (count > 1) throw new Error(`嵌套占位符重复: ${nested.token}（文件 ${gameRel}，出现 ${count} 次）`);
-  const pos = gameRaw.indexOf(nested.token);
-  const lineStart = pos === 0 || gameRaw[pos - 1] === '\n';
-  const lineEnd = gameRaw[pos + nested.token.length] === '\n';
-  if (!lineStart || !lineEnd) {
-    throw new Error(`嵌套占位符必须独占一行: ${nested.token}（文件 ${gameRel}）`);
+  // 先统一校验每个标记在宿主中出现且仅出现一次、独占一行，并按固定清单顺序排列。
+  const positions = [];
+  let lastPos = -1, prevFile = '';
+  for (const f of FRAGMENTS) {
+    const count = gameRaw.split(f.token).length - 1;
+    if (count === 0) throw new Error(`嵌套片段占位符缺失: ${f.token}（文件 ${gameRel}，对应 ${f.file}）`);
+    if (count > 1) throw new Error(`嵌套片段占位符重复: ${f.token}（文件 ${gameRel}，出现 ${count} 次）`);
+    const pos = gameRaw.indexOf(f.token);
+    const lineStart = pos === 0 || gameRaw[pos - 1] === '\n';
+    const lineEnd = gameRaw[pos + f.token.length] === '\n';
+    if (!lineStart || !lineEnd) {
+      throw new Error(`嵌套片段占位符必须独占一行: ${f.token}（文件 ${gameRel}）`);
+    }
+    if (pos <= lastPos) {
+      throw new Error(`嵌套片段顺序错误: ${f.token} 必须位于 ${prevFile} 的占位符之后（文件 ${gameRel}）`);
+    }
+    positions.push(pos);
+    lastPos = pos;
+    prevFile = f.file;
   }
-  const mapsRel = 'src/overdrive/' + nested.file;
-  const { buf: mapsBuf, text: mapsText } = readExactUtf8(path.join(rootDir, mapsRel), mapsRel);
-  validateSourceBody(mapsText, mapsRel, 'script');
-  const reserved = findReservedTokens(mapsText);
-  if (reserved.length) {
-    throw new Error(`目录源码包含保留占位符 ${reserved[0]}: ${mapsRel}`);
+  // 严格按固定清单展开：每个片段独占一行、只展开一次，禁止片段内出现任何占位符（递归/环）。
+  const fragments = [];
+  let expanded = gameRaw;
+  for (let i = FRAGMENTS.length - 1; i >= 0; i--) {
+    const f = FRAGMENTS[i];
+    const rel = 'src/overdrive/' + f.file;
+    const { buf, text } = readExactUtf8(path.join(rootDir, rel), rel);
+    validateSourceBody(text, rel, 'script');
+    const reserved = findReservedTokens(text);
+    if (reserved.length) {
+      throw new Error(`嵌套片段包含保留占位符 ${reserved[0]}（禁止递归/环形/跨宿主引用）: ${rel}`);
+    }
+    fragments.unshift({ ...f, rel, body: text, sha256: sha256(buf), bytes: buf.length });
+    expanded = expanded.slice(0, positions[i]) + text + expanded.slice(positions[i] + f.token.length + 1);
   }
-  const expanded = gameRaw.slice(0, pos) + mapsText + gameRaw.slice(pos + nested.token.length + 1);
-  return { raw: gameRaw, text: expanded, rel: gameRel, mapsRel, mapsText, mapsSha256: sha256(mapsBuf) };
+  const maps = fragments.find(f => f.file === 'maps.js');
+  return {
+    raw: gameRaw, text: expanded, rel: gameRel,
+    mapsRel: maps.rel, mapsText: fragments[FRAGMENTS.findIndex(f => f.file === 'maps.js')].body,
+    mapsSha256: maps.sha256, fragments,
+  };
 }
 
 function readSources(rootDir) {
@@ -130,7 +171,7 @@ function readSources(rootDir) {
     validateSourceBody(text, rel, p.tag);
     if (p.file === 'game.js') {
       const expanded = expandGameSource(rootDir, text);
-      sources.push({ ...p, rel, buf, rawText: text, text: expanded.text, mapsRel: expanded.mapsRel, mapsSha256: expanded.mapsSha256, sha256: sha256(buf) });
+      sources.push({ ...p, rel, buf, rawText: text, text: expanded.text, mapsRel: expanded.mapsRel, mapsSha256: expanded.mapsSha256, fragments: expanded.fragments, sha256: sha256(buf) });
     } else {
       const reserved = findReservedTokens(text);
       if (reserved.length) throw new Error(`源码包含保留占位符 ${reserved[0]}: ${rel}`);
@@ -161,7 +202,7 @@ function assembleOverdrive(rootDir = REPO_ROOT) {
   }
   out += template.slice(cursor);
 
-  // 组装后自检：标签块数量/顺序/属性不变，正文与（game.js 展开 maps.js 后的）源码逐字节一致。
+  // 组装后自检：标签块数量/顺序/属性不变，正文与（game.js 展开全部分片后的）源码逐字节一致。
   const blockRe = /<(script|style)\b[^>]*>([\s\S]*?)<\/\1>/gi;
   const blocks = [];
   let bm;
@@ -248,4 +289,4 @@ function main(argv) {
 
 if (require.main === module) main(process.argv);
 
-module.exports = { assembleOverdrive, checkOverdrive, writeOverdrive, PLACEHOLDERS, NESTED_PLACEHOLDERS, REPO_ROOT };
+module.exports = { assembleOverdrive, checkOverdrive, writeOverdrive, PLACEHOLDERS, NESTED_PLACEHOLDERS, FRAGMENTS, REPO_ROOT };

@@ -1,0 +1,1370 @@
+{
+  "environment": {
+    "browser": "Playwright + 桌面 Chrome（channel=chrome, headless）；视口模拟，非实体手机实测",
+    "viewports": [
+      "竖屏375x667（触控模拟）",
+      "横屏667x375（触控模拟）",
+      "PC1280x800（桌面键盘）"
+    ],
+    "sdk": "受控内存 SDK 与合成会话 10007；无真实云端、无真实账号数据、无写类 RPC",
+    "driving": "真实按钮/键盘/触控入口与暂停、重开、退出；未执行完整驾驶，不以注入探针冒充真实比赛"
+  },
+  "elapsedMs": 24998,
+  "passed": 225,
+  "total": 225,
+  "failed": 0,
+  "rootBytes": 416239,
+  "rootSha256": "6246824e6a715a161106c74059b548f98f3a6e339d121185961c505208664d31",
+  "results": [
+    {
+      "tag": "基线",
+      "name": "拆分前基线与当前根入口逐字节一致",
+      "ok": true,
+      "detail": "{\"bytes\":416239,\"sha256\":\"6246824e6a715a161106c74059b548f98f3a6e339d121185961c505208664d31\"}"
+    },
+    {
+      "tag": "基线",
+      "name": "根入口无新增外链样式/脚本且保持 4 个内联块",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "p375/未登录",
+      "name": "首页：六图起点、云入口、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "p375/未登录",
+      "name": "选图前后切换",
+      "ok": true,
+      "detail": "{\"next\":\"02 / 06 · 混凝土\",\"prev\":\"01 / 06 · 沥青\"}"
+    },
+    {
+      "tag": "p375/未登录",
+      "name": "车库：色块可见且不小于 44px，无横向溢出",
+      "ok": true,
+      "detail": "{\"count\":13,\"minW\":74,\"minH\":44,\"overflowX\":false}"
+    },
+    {
+      "tag": "p375/未登录",
+      "name": "生涯面板打开与关闭",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "p375/未登录",
+      "name": "地图册打开与关闭",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "p375/未登录",
+      "name": "每日挑战：地图码与里程、预览图、授权区",
+      "ok": true,
+      "detail": "{\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"consentHidden\":true}"
+    },
+    {
+      "tag": "p375/未登录",
+      "name": "账号面板：登录态分区与关闭入口",
+      "ok": true,
+      "detail": "{\"loggedHidden\":true,\"loggedOutHidden\":false,\"nameVisible\":false,\"syncVisible\":false,\"closeW\":44}"
+    },
+    {
+      "tag": "p375/未登录",
+      "name": "更多赛制四入口与雾岭预览",
+      "ok": true,
+      "detail": "{\"buttons\":[{\"id\":\"eliminationStart\",\"visible\":true,\"w\":281,\"h\":46},{\"id\":\"pursuitStart\",\"visible\":true,\"w\":281,\"h\":46},{\"id\":\"checkpointStart\",\"visible\":true,\"w\":281,\"h\":46},{\"id\":\"descentStart\",\"visible\":true,\"w\":281,\"h\":46}],\"preview\":7697}"
+    },
+    {
+      "tag": "p375/未登录",
+      "name": "声音开关状态切换",
+      "ok": true,
+      "detail": "{\"beforeSound\":\"false\",\"afterSound\":\"true\"}"
+    },
+    {
+      "tag": "p375/未登录/普通赛",
+      "name": "进入比赛：首页隐藏、暂停按钮可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":false,\"touchHidden\":false}"
+    },
+    {
+      "tag": "p375/未登录/普通赛",
+      "name": "触控控件按视口显示",
+      "ok": true,
+      "detail": "{\"touchHidden\":false,\"touch\":true}"
+    },
+    {
+      "tag": "p375/未登录/普通赛",
+      "name": "触控按钮可命中: left",
+      "ok": true,
+      "detail": "{\"x\":11.25,\"y\":568.25,\"width\":81.0625,\"height\":78.75}"
+    },
+    {
+      "tag": "p375/未登录/普通赛",
+      "name": "触控按钮可命中: right",
+      "ok": true,
+      "detail": "{\"x\":92.3125,\"y\":568.25,\"width\":81.078125,\"height\":78.75}"
+    },
+    {
+      "tag": "p375/未登录/普通赛",
+      "name": "触控按钮可命中: brake",
+      "ok": true,
+      "detail": "{\"x\":201.609375,\"y\":568.25,\"width\":71.6875,\"height\":78.75}"
+    },
+    {
+      "tag": "p375/未登录/普通赛",
+      "name": "触控按钮可命中: nitro",
+      "ok": true,
+      "detail": "{\"x\":281.296875,\"y\":568.25,\"width\":82.453125,\"height\":78.75}"
+    },
+    {
+      "tag": "p375/未登录/普通赛",
+      "name": "驾驶输入后无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "tag": "p375/未登录/普通赛",
+      "name": "暂停面板打开（含声音设置与重开）",
+      "ok": true,
+      "detail": "{\"pauseTools\":true}"
+    },
+    {
+      "tag": "p375/未登录/普通赛",
+      "name": "声音设置面板：5 个通道与关闭入口",
+      "ok": true,
+      "detail": "{\"sliders\":5,\"close\":true}"
+    },
+    {
+      "tag": "p375/未登录/普通赛",
+      "name": "重新比赛：结算面板关闭并回到比赛",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "p375/未登录/普通赛",
+      "name": "返回首页：首页恢复且无溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "p375/未登录/计时",
+      "name": "进入比赛：首页隐藏、暂停按钮可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":false,\"touchHidden\":false}"
+    },
+    {
+      "tag": "p375/未登录/计时",
+      "name": "暂停面板打开",
+      "ok": true,
+      "detail": "{\"pauseTools\":true}"
+    },
+    {
+      "tag": "p375/未登录/计时",
+      "name": "返回首页：首页恢复且无溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "p375/未登录/eliminationStart",
+      "name": "进入比赛：首页隐藏、暂停按钮可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":false,\"touchHidden\":false}"
+    },
+    {
+      "tag": "p375/未登录/eliminationStart",
+      "name": "暂停面板打开",
+      "ok": true,
+      "detail": "{\"pauseTools\":true}"
+    },
+    {
+      "tag": "p375/未登录/eliminationStart",
+      "name": "返回首页：首页恢复且无溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "p375/未登录/pursuitStart",
+      "name": "进入比赛：首页隐藏、暂停按钮可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":false,\"touchHidden\":false}"
+    },
+    {
+      "tag": "p375/未登录/pursuitStart",
+      "name": "暂停面板打开",
+      "ok": true,
+      "detail": "{\"pauseTools\":true}"
+    },
+    {
+      "tag": "p375/未登录/pursuitStart",
+      "name": "返回首页：首页恢复且无溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "p375/未登录/checkpointStart",
+      "name": "进入比赛：首页隐藏、暂停按钮可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":false,\"touchHidden\":false}"
+    },
+    {
+      "tag": "p375/未登录/checkpointStart",
+      "name": "暂停面板打开",
+      "ok": true,
+      "detail": "{\"pauseTools\":true}"
+    },
+    {
+      "tag": "p375/未登录/checkpointStart",
+      "name": "返回首页：首页恢复且无溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "p375/未登录/descentStart",
+      "name": "进入比赛：首页隐藏、暂停按钮可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"stage\":\"01 / 06 · 混凝土\",\"course\":\"雾岭下行\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":false,\"touchHidden\":false}"
+    },
+    {
+      "tag": "p375/未登录/descentStart",
+      "name": "暂停面板打开",
+      "ok": true,
+      "detail": "{\"pauseTools\":true}"
+    },
+    {
+      "tag": "p375/未登录/descentStart",
+      "name": "返回首页：首页恢复且无溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "p375/未登录",
+      "name": "全组无页面脚本异常且无横向溢出",
+      "ok": true,
+      "detail": "{\"errors\":[]}"
+    },
+    {
+      "tag": "p375/登录",
+      "name": "首页：六图起点、云入口、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"已登录\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "p375/登录",
+      "name": "选图前后切换",
+      "ok": true,
+      "detail": "{\"next\":\"02 / 06 · 混凝土\",\"prev\":\"01 / 06 · 沥青\"}"
+    },
+    {
+      "tag": "p375/登录",
+      "name": "车库：色块可见且不小于 44px，无横向溢出",
+      "ok": true,
+      "detail": "{\"count\":13,\"minW\":74,\"minH\":44,\"overflowX\":false}"
+    },
+    {
+      "tag": "p375/登录",
+      "name": "生涯面板打开与关闭",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "p375/登录",
+      "name": "地图册打开与关闭",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "p375/登录",
+      "name": "每日挑战：地图码与里程、预览图、授权区",
+      "ok": true,
+      "detail": "{\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"consentHidden\":false}"
+    },
+    {
+      "tag": "p375/登录",
+      "name": "账号面板：登录态分区与关闭入口",
+      "ok": true,
+      "detail": "{\"loggedHidden\":false,\"loggedOutHidden\":true,\"nameVisible\":true,\"syncVisible\":true,\"closeW\":44}"
+    },
+    {
+      "tag": "p375/登录",
+      "name": "更多赛制四入口与雾岭预览",
+      "ok": true,
+      "detail": "{\"buttons\":[{\"id\":\"eliminationStart\",\"visible\":true,\"w\":281,\"h\":46},{\"id\":\"pursuitStart\",\"visible\":true,\"w\":281,\"h\":46},{\"id\":\"checkpointStart\",\"visible\":true,\"w\":281,\"h\":46},{\"id\":\"descentStart\",\"visible\":true,\"w\":281,\"h\":46}],\"preview\":7697}"
+    },
+    {
+      "tag": "p375/登录",
+      "name": "声音开关状态切换",
+      "ok": true,
+      "detail": "{\"beforeSound\":\"false\",\"afterSound\":\"true\"}"
+    },
+    {
+      "tag": "p375/登录/普通赛",
+      "name": "进入比赛：首页隐藏、暂停按钮可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"已登录\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":false,\"touchHidden\":false}"
+    },
+    {
+      "tag": "p375/登录/普通赛",
+      "name": "触控控件按视口显示",
+      "ok": true,
+      "detail": "{\"touchHidden\":false,\"touch\":true}"
+    },
+    {
+      "tag": "p375/登录/普通赛",
+      "name": "触控按钮可命中: left",
+      "ok": true,
+      "detail": "{\"x\":11.25,\"y\":568.25,\"width\":81.0625,\"height\":78.75}"
+    },
+    {
+      "tag": "p375/登录/普通赛",
+      "name": "触控按钮可命中: right",
+      "ok": true,
+      "detail": "{\"x\":92.3125,\"y\":568.25,\"width\":81.078125,\"height\":78.75}"
+    },
+    {
+      "tag": "p375/登录/普通赛",
+      "name": "触控按钮可命中: brake",
+      "ok": true,
+      "detail": "{\"x\":201.609375,\"y\":568.25,\"width\":71.6875,\"height\":78.75}"
+    },
+    {
+      "tag": "p375/登录/普通赛",
+      "name": "触控按钮可命中: nitro",
+      "ok": true,
+      "detail": "{\"x\":281.296875,\"y\":568.25,\"width\":82.453125,\"height\":78.75}"
+    },
+    {
+      "tag": "p375/登录/普通赛",
+      "name": "驾驶输入后无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "tag": "p375/登录/普通赛",
+      "name": "暂停面板打开（含声音设置与重开）",
+      "ok": true,
+      "detail": "{\"pauseTools\":true}"
+    },
+    {
+      "tag": "p375/登录/普通赛",
+      "name": "声音设置面板：5 个通道与关闭入口",
+      "ok": true,
+      "detail": "{\"sliders\":5,\"close\":true}"
+    },
+    {
+      "tag": "p375/登录/普通赛",
+      "name": "重新比赛：结算面板关闭并回到比赛",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "p375/登录/普通赛",
+      "name": "返回首页：首页恢复且无溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"已登录\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "p375/登录/计时",
+      "name": "进入比赛：首页隐藏、暂停按钮可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"已登录\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":false,\"touchHidden\":false}"
+    },
+    {
+      "tag": "p375/登录/计时",
+      "name": "暂停面板打开",
+      "ok": true,
+      "detail": "{\"pauseTools\":true}"
+    },
+    {
+      "tag": "p375/登录/计时",
+      "name": "返回首页：首页恢复且无溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"已登录\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "p375/登录/eliminationStart",
+      "name": "进入比赛：首页隐藏、暂停按钮可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"已登录\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":false,\"touchHidden\":false}"
+    },
+    {
+      "tag": "p375/登录/eliminationStart",
+      "name": "暂停面板打开",
+      "ok": true,
+      "detail": "{\"pauseTools\":true}"
+    },
+    {
+      "tag": "p375/登录/eliminationStart",
+      "name": "返回首页：首页恢复且无溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"已登录\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "p375/登录/pursuitStart",
+      "name": "进入比赛：首页隐藏、暂停按钮可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"已登录\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":false,\"touchHidden\":false}"
+    },
+    {
+      "tag": "p375/登录/pursuitStart",
+      "name": "暂停面板打开",
+      "ok": true,
+      "detail": "{\"pauseTools\":true}"
+    },
+    {
+      "tag": "p375/登录/pursuitStart",
+      "name": "返回首页：首页恢复且无溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"已登录\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "p375/登录/checkpointStart",
+      "name": "进入比赛：首页隐藏、暂停按钮可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"已登录\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":false,\"touchHidden\":false}"
+    },
+    {
+      "tag": "p375/登录/checkpointStart",
+      "name": "暂停面板打开",
+      "ok": true,
+      "detail": "{\"pauseTools\":true}"
+    },
+    {
+      "tag": "p375/登录/checkpointStart",
+      "name": "返回首页：首页恢复且无溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"已登录\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "p375/登录/descentStart",
+      "name": "进入比赛：首页隐藏、暂停按钮可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"stage\":\"01 / 06 · 混凝土\",\"course\":\"雾岭下行\",\"accountLabel\":\"已登录\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":false,\"touchHidden\":false}"
+    },
+    {
+      "tag": "p375/登录/descentStart",
+      "name": "暂停面板打开",
+      "ok": true,
+      "detail": "{\"pauseTools\":true}"
+    },
+    {
+      "tag": "p375/登录/descentStart",
+      "name": "返回首页：首页恢复且无溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"已登录\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "p375/登录",
+      "name": "全组无页面脚本异常且无横向溢出",
+      "ok": true,
+      "detail": "{\"errors\":[]}"
+    },
+    {
+      "tag": "l667/未登录",
+      "name": "首页：六图起点、云入口、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "l667/未登录",
+      "name": "选图前后切换",
+      "ok": true,
+      "detail": "{\"next\":\"02 / 06 · 混凝土\",\"prev\":\"01 / 06 · 沥青\"}"
+    },
+    {
+      "tag": "l667/未登录",
+      "name": "车库：色块可见且不小于 44px，无横向溢出",
+      "ok": true,
+      "detail": "{\"count\":13,\"minW\":55,\"minH\":44,\"overflowX\":false}"
+    },
+    {
+      "tag": "l667/未登录",
+      "name": "生涯面板打开与关闭",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "l667/未登录",
+      "name": "地图册打开与关闭",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "l667/未登录",
+      "name": "每日挑战：地图码与里程、预览图、授权区",
+      "ok": true,
+      "detail": "{\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"consentHidden\":true}"
+    },
+    {
+      "tag": "l667/未登录",
+      "name": "账号面板：登录态分区与关闭入口",
+      "ok": true,
+      "detail": "{\"loggedHidden\":true,\"loggedOutHidden\":false,\"nameVisible\":false,\"syncVisible\":false,\"closeW\":44}"
+    },
+    {
+      "tag": "l667/未登录",
+      "name": "更多赛制四入口与雾岭预览",
+      "ok": true,
+      "detail": "{\"buttons\":[{\"id\":\"eliminationStart\",\"visible\":true,\"w\":271,\"h\":44},{\"id\":\"pursuitStart\",\"visible\":true,\"w\":271,\"h\":44},{\"id\":\"checkpointStart\",\"visible\":true,\"w\":271,\"h\":44},{\"id\":\"descentStart\",\"visible\":true,\"w\":271,\"h\":44}],\"preview\":7697}"
+    },
+    {
+      "tag": "l667/未登录",
+      "name": "声音开关状态切换",
+      "ok": true,
+      "detail": "{\"beforeSound\":\"false\",\"afterSound\":\"true\"}"
+    },
+    {
+      "tag": "l667/未登录/普通赛",
+      "name": "进入比赛：首页隐藏、暂停按钮可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":false,\"touchHidden\":false}"
+    },
+    {
+      "tag": "l667/未登录/普通赛",
+      "name": "触控控件按视口显示",
+      "ok": true,
+      "detail": "{\"touchHidden\":false,\"touch\":true}"
+    },
+    {
+      "tag": "l667/未登录/普通赛",
+      "name": "触控按钮可命中: left",
+      "ok": true,
+      "detail": "{\"x\":20,\"y\":297.5,\"width\":100,\"height\":67.5}"
+    },
+    {
+      "tag": "l667/未登录/普通赛",
+      "name": "触控按钮可命中: right",
+      "ok": true,
+      "detail": "{\"x\":120,\"y\":297.5,\"width\":100,\"height\":67.5}"
+    },
+    {
+      "tag": "l667/未登录/普通赛",
+      "name": "触控按钮可命中: brake",
+      "ok": true,
+      "detail": "{\"x\":447,\"y\":297.5,\"width\":89.296875,\"height\":67.5}"
+    },
+    {
+      "tag": "l667/未登录/普通赛",
+      "name": "触控按钮可命中: nitro",
+      "ok": true,
+      "detail": "{\"x\":544.296875,\"y\":297.5,\"width\":102.703125,\"height\":67.5}"
+    },
+    {
+      "tag": "l667/未登录/普通赛",
+      "name": "驾驶输入后无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "tag": "l667/未登录/普通赛",
+      "name": "暂停面板打开（含声音设置与重开）",
+      "ok": true,
+      "detail": "{\"pauseTools\":true}"
+    },
+    {
+      "tag": "l667/未登录/普通赛",
+      "name": "声音设置面板：5 个通道与关闭入口",
+      "ok": true,
+      "detail": "{\"sliders\":5,\"close\":true}"
+    },
+    {
+      "tag": "l667/未登录/普通赛",
+      "name": "重新比赛：结算面板关闭并回到比赛",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "l667/未登录/普通赛",
+      "name": "返回首页：首页恢复且无溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "l667/未登录/计时",
+      "name": "进入比赛：首页隐藏、暂停按钮可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":false,\"touchHidden\":false}"
+    },
+    {
+      "tag": "l667/未登录/计时",
+      "name": "暂停面板打开",
+      "ok": true,
+      "detail": "{\"pauseTools\":true}"
+    },
+    {
+      "tag": "l667/未登录/计时",
+      "name": "返回首页：首页恢复且无溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "l667/未登录/eliminationStart",
+      "name": "进入比赛：首页隐藏、暂停按钮可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":false,\"touchHidden\":false}"
+    },
+    {
+      "tag": "l667/未登录/eliminationStart",
+      "name": "暂停面板打开",
+      "ok": true,
+      "detail": "{\"pauseTools\":true}"
+    },
+    {
+      "tag": "l667/未登录/eliminationStart",
+      "name": "返回首页：首页恢复且无溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "l667/未登录/pursuitStart",
+      "name": "进入比赛：首页隐藏、暂停按钮可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":false,\"touchHidden\":false}"
+    },
+    {
+      "tag": "l667/未登录/pursuitStart",
+      "name": "暂停面板打开",
+      "ok": true,
+      "detail": "{\"pauseTools\":true}"
+    },
+    {
+      "tag": "l667/未登录/pursuitStart",
+      "name": "返回首页：首页恢复且无溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "l667/未登录/checkpointStart",
+      "name": "进入比赛：首页隐藏、暂停按钮可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":false,\"touchHidden\":false}"
+    },
+    {
+      "tag": "l667/未登录/checkpointStart",
+      "name": "暂停面板打开",
+      "ok": true,
+      "detail": "{\"pauseTools\":true}"
+    },
+    {
+      "tag": "l667/未登录/checkpointStart",
+      "name": "返回首页：首页恢复且无溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "l667/未登录/descentStart",
+      "name": "进入比赛：首页隐藏、暂停按钮可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"stage\":\"01 / 06 · 混凝土\",\"course\":\"雾岭下行\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":false,\"touchHidden\":false}"
+    },
+    {
+      "tag": "l667/未登录/descentStart",
+      "name": "暂停面板打开",
+      "ok": true,
+      "detail": "{\"pauseTools\":true}"
+    },
+    {
+      "tag": "l667/未登录/descentStart",
+      "name": "返回首页：首页恢复且无溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "l667/未登录",
+      "name": "全组无页面脚本异常且无横向溢出",
+      "ok": true,
+      "detail": "{\"errors\":[]}"
+    },
+    {
+      "tag": "l667/登录",
+      "name": "首页：六图起点、云入口、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"已登录\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "l667/登录",
+      "name": "选图前后切换",
+      "ok": true,
+      "detail": "{\"next\":\"02 / 06 · 混凝土\",\"prev\":\"01 / 06 · 沥青\"}"
+    },
+    {
+      "tag": "l667/登录",
+      "name": "车库：色块可见且不小于 44px，无横向溢出",
+      "ok": true,
+      "detail": "{\"count\":13,\"minW\":55,\"minH\":44,\"overflowX\":false}"
+    },
+    {
+      "tag": "l667/登录",
+      "name": "生涯面板打开与关闭",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "l667/登录",
+      "name": "地图册打开与关闭",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "l667/登录",
+      "name": "每日挑战：地图码与里程、预览图、授权区",
+      "ok": true,
+      "detail": "{\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"consentHidden\":false}"
+    },
+    {
+      "tag": "l667/登录",
+      "name": "账号面板：登录态分区与关闭入口",
+      "ok": true,
+      "detail": "{\"loggedHidden\":false,\"loggedOutHidden\":true,\"nameVisible\":true,\"syncVisible\":true,\"closeW\":44}"
+    },
+    {
+      "tag": "l667/登录",
+      "name": "更多赛制四入口与雾岭预览",
+      "ok": true,
+      "detail": "{\"buttons\":[{\"id\":\"eliminationStart\",\"visible\":true,\"w\":271,\"h\":44},{\"id\":\"pursuitStart\",\"visible\":true,\"w\":271,\"h\":44},{\"id\":\"checkpointStart\",\"visible\":true,\"w\":271,\"h\":44},{\"id\":\"descentStart\",\"visible\":true,\"w\":271,\"h\":44}],\"preview\":7697}"
+    },
+    {
+      "tag": "l667/登录",
+      "name": "声音开关状态切换",
+      "ok": true,
+      "detail": "{\"beforeSound\":\"false\",\"afterSound\":\"true\"}"
+    },
+    {
+      "tag": "l667/登录/普通赛",
+      "name": "进入比赛：首页隐藏、暂停按钮可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"已登录\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":false,\"touchHidden\":false}"
+    },
+    {
+      "tag": "l667/登录/普通赛",
+      "name": "触控控件按视口显示",
+      "ok": true,
+      "detail": "{\"touchHidden\":false,\"touch\":true}"
+    },
+    {
+      "tag": "l667/登录/普通赛",
+      "name": "触控按钮可命中: left",
+      "ok": true,
+      "detail": "{\"x\":20,\"y\":297.5,\"width\":100,\"height\":67.5}"
+    },
+    {
+      "tag": "l667/登录/普通赛",
+      "name": "触控按钮可命中: right",
+      "ok": true,
+      "detail": "{\"x\":120,\"y\":297.5,\"width\":100,\"height\":67.5}"
+    },
+    {
+      "tag": "l667/登录/普通赛",
+      "name": "触控按钮可命中: brake",
+      "ok": true,
+      "detail": "{\"x\":447,\"y\":297.5,\"width\":89.296875,\"height\":67.5}"
+    },
+    {
+      "tag": "l667/登录/普通赛",
+      "name": "触控按钮可命中: nitro",
+      "ok": true,
+      "detail": "{\"x\":544.296875,\"y\":297.5,\"width\":102.703125,\"height\":67.5}"
+    },
+    {
+      "tag": "l667/登录/普通赛",
+      "name": "驾驶输入后无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "tag": "l667/登录/普通赛",
+      "name": "暂停面板打开（含声音设置与重开）",
+      "ok": true,
+      "detail": "{\"pauseTools\":true}"
+    },
+    {
+      "tag": "l667/登录/普通赛",
+      "name": "声音设置面板：5 个通道与关闭入口",
+      "ok": true,
+      "detail": "{\"sliders\":5,\"close\":true}"
+    },
+    {
+      "tag": "l667/登录/普通赛",
+      "name": "重新比赛：结算面板关闭并回到比赛",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "l667/登录/普通赛",
+      "name": "返回首页：首页恢复且无溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"已登录\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "l667/登录/计时",
+      "name": "进入比赛：首页隐藏、暂停按钮可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"已登录\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":false,\"touchHidden\":false}"
+    },
+    {
+      "tag": "l667/登录/计时",
+      "name": "暂停面板打开",
+      "ok": true,
+      "detail": "{\"pauseTools\":true}"
+    },
+    {
+      "tag": "l667/登录/计时",
+      "name": "返回首页：首页恢复且无溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"已登录\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "l667/登录/eliminationStart",
+      "name": "进入比赛：首页隐藏、暂停按钮可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"已登录\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":false,\"touchHidden\":false}"
+    },
+    {
+      "tag": "l667/登录/eliminationStart",
+      "name": "暂停面板打开",
+      "ok": true,
+      "detail": "{\"pauseTools\":true}"
+    },
+    {
+      "tag": "l667/登录/eliminationStart",
+      "name": "返回首页：首页恢复且无溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"已登录\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "l667/登录/pursuitStart",
+      "name": "进入比赛：首页隐藏、暂停按钮可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"已登录\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":false,\"touchHidden\":false}"
+    },
+    {
+      "tag": "l667/登录/pursuitStart",
+      "name": "暂停面板打开",
+      "ok": true,
+      "detail": "{\"pauseTools\":true}"
+    },
+    {
+      "tag": "l667/登录/pursuitStart",
+      "name": "返回首页：首页恢复且无溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"已登录\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "l667/登录/checkpointStart",
+      "name": "进入比赛：首页隐藏、暂停按钮可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"已登录\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":false,\"touchHidden\":false}"
+    },
+    {
+      "tag": "l667/登录/checkpointStart",
+      "name": "暂停面板打开",
+      "ok": true,
+      "detail": "{\"pauseTools\":true}"
+    },
+    {
+      "tag": "l667/登录/checkpointStart",
+      "name": "返回首页：首页恢复且无溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"已登录\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "l667/登录/descentStart",
+      "name": "进入比赛：首页隐藏、暂停按钮可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"stage\":\"01 / 06 · 混凝土\",\"course\":\"雾岭下行\",\"accountLabel\":\"已登录\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":false,\"touchHidden\":false}"
+    },
+    {
+      "tag": "l667/登录/descentStart",
+      "name": "暂停面板打开",
+      "ok": true,
+      "detail": "{\"pauseTools\":true}"
+    },
+    {
+      "tag": "l667/登录/descentStart",
+      "name": "返回首页：首页恢复且无溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"已登录\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "l667/登录",
+      "name": "全组无页面脚本异常且无横向溢出",
+      "ok": true,
+      "detail": "{\"errors\":[]}"
+    },
+    {
+      "tag": "pc/未登录",
+      "name": "首页：六图起点、云入口、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "pc/未登录",
+      "name": "选图前后切换",
+      "ok": true,
+      "detail": "{\"next\":\"02 / 06 · 混凝土\",\"prev\":\"01 / 06 · 沥青\"}"
+    },
+    {
+      "tag": "pc/未登录",
+      "name": "车库：色块可见且不小于 44px，无横向溢出",
+      "ok": true,
+      "detail": "{\"count\":13,\"minW\":50,\"minH\":44,\"overflowX\":false}"
+    },
+    {
+      "tag": "pc/未登录",
+      "name": "生涯面板打开与关闭",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "pc/未登录",
+      "name": "地图册打开与关闭",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "pc/未登录",
+      "name": "每日挑战：地图码与里程、预览图、授权区",
+      "ok": true,
+      "detail": "{\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"consentHidden\":true}"
+    },
+    {
+      "tag": "pc/未登录",
+      "name": "账号面板：登录态分区与关闭入口",
+      "ok": true,
+      "detail": "{\"loggedHidden\":true,\"loggedOutHidden\":false,\"nameVisible\":false,\"syncVisible\":false,\"closeW\":44}"
+    },
+    {
+      "tag": "pc/未登录",
+      "name": "更多赛制四入口与雾岭预览",
+      "ok": true,
+      "detail": "{\"buttons\":[{\"id\":\"eliminationStart\",\"visible\":true,\"w\":388,\"h\":46},{\"id\":\"pursuitStart\",\"visible\":true,\"w\":388,\"h\":46},{\"id\":\"checkpointStart\",\"visible\":true,\"w\":388,\"h\":46},{\"id\":\"descentStart\",\"visible\":true,\"w\":388,\"h\":46}],\"preview\":7697}"
+    },
+    {
+      "tag": "pc/未登录",
+      "name": "声音开关状态切换",
+      "ok": true,
+      "detail": "{\"beforeSound\":\"false\",\"afterSound\":\"true\"}"
+    },
+    {
+      "tag": "pc/未登录/普通赛",
+      "name": "进入比赛：首页隐藏、暂停按钮可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":false,\"touchHidden\":true}"
+    },
+    {
+      "tag": "pc/未登录/普通赛",
+      "name": "触控控件按视口显示",
+      "ok": true,
+      "detail": "{\"touchHidden\":true,\"touch\":false}"
+    },
+    {
+      "tag": "pc/未登录/普通赛",
+      "name": "驾驶输入后无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "tag": "pc/未登录/普通赛",
+      "name": "暂停面板打开（含声音设置与重开）",
+      "ok": true,
+      "detail": "{\"pauseTools\":true}"
+    },
+    {
+      "tag": "pc/未登录/普通赛",
+      "name": "声音设置面板：5 个通道与关闭入口",
+      "ok": true,
+      "detail": "{\"sliders\":5,\"close\":true}"
+    },
+    {
+      "tag": "pc/未登录/普通赛",
+      "name": "重新比赛：结算面板关闭并回到比赛",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "pc/未登录/普通赛",
+      "name": "返回首页：首页恢复且无溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "pc/未登录/计时",
+      "name": "进入比赛：首页隐藏、暂停按钮可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":false,\"touchHidden\":true}"
+    },
+    {
+      "tag": "pc/未登录/计时",
+      "name": "暂停面板打开",
+      "ok": true,
+      "detail": "{\"pauseTools\":true}"
+    },
+    {
+      "tag": "pc/未登录/计时",
+      "name": "返回首页：首页恢复且无溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "pc/未登录/eliminationStart",
+      "name": "进入比赛：首页隐藏、暂停按钮可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":false,\"touchHidden\":true}"
+    },
+    {
+      "tag": "pc/未登录/eliminationStart",
+      "name": "暂停面板打开",
+      "ok": true,
+      "detail": "{\"pauseTools\":true}"
+    },
+    {
+      "tag": "pc/未登录/eliminationStart",
+      "name": "返回首页：首页恢复且无溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "pc/未登录/pursuitStart",
+      "name": "进入比赛：首页隐藏、暂停按钮可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":false,\"touchHidden\":true}"
+    },
+    {
+      "tag": "pc/未登录/pursuitStart",
+      "name": "暂停面板打开",
+      "ok": true,
+      "detail": "{\"pauseTools\":true}"
+    },
+    {
+      "tag": "pc/未登录/pursuitStart",
+      "name": "返回首页：首页恢复且无溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "pc/未登录/checkpointStart",
+      "name": "进入比赛：首页隐藏、暂停按钮可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":false,\"touchHidden\":true}"
+    },
+    {
+      "tag": "pc/未登录/checkpointStart",
+      "name": "暂停面板打开",
+      "ok": true,
+      "detail": "{\"pauseTools\":true}"
+    },
+    {
+      "tag": "pc/未登录/checkpointStart",
+      "name": "返回首页：首页恢复且无溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "pc/未登录/descentStart",
+      "name": "进入比赛：首页隐藏、暂停按钮可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"stage\":\"01 / 06 · 混凝土\",\"course\":\"雾岭下行\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":false,\"touchHidden\":true}"
+    },
+    {
+      "tag": "pc/未登录/descentStart",
+      "name": "暂停面板打开",
+      "ok": true,
+      "detail": "{\"pauseTools\":true}"
+    },
+    {
+      "tag": "pc/未登录/descentStart",
+      "name": "返回首页：首页恢复且无溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "pc/未登录",
+      "name": "键盘 P 暂停/恢复/再暂停与退出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "pc/未登录",
+      "name": "全组无页面脚本异常且无横向溢出",
+      "ok": true,
+      "detail": "{\"errors\":[]}"
+    },
+    {
+      "tag": "pc/登录",
+      "name": "首页：六图起点、云入口、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"已登录\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "pc/登录",
+      "name": "选图前后切换",
+      "ok": true,
+      "detail": "{\"next\":\"02 / 06 · 混凝土\",\"prev\":\"01 / 06 · 沥青\"}"
+    },
+    {
+      "tag": "pc/登录",
+      "name": "车库：色块可见且不小于 44px，无横向溢出",
+      "ok": true,
+      "detail": "{\"count\":13,\"minW\":50,\"minH\":44,\"overflowX\":false}"
+    },
+    {
+      "tag": "pc/登录",
+      "name": "生涯面板打开与关闭",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "pc/登录",
+      "name": "地图册打开与关闭",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "pc/登录",
+      "name": "每日挑战：地图码与里程、预览图、授权区",
+      "ok": true,
+      "detail": "{\"code\":\"R1-000LFVQ · 2.60 km\",\"previewHidden\":false,\"consentHidden\":false}"
+    },
+    {
+      "tag": "pc/登录",
+      "name": "账号面板：登录态分区与关闭入口",
+      "ok": true,
+      "detail": "{\"loggedHidden\":false,\"loggedOutHidden\":true,\"nameVisible\":true,\"syncVisible\":true,\"closeW\":44}"
+    },
+    {
+      "tag": "pc/登录",
+      "name": "更多赛制四入口与雾岭预览",
+      "ok": true,
+      "detail": "{\"buttons\":[{\"id\":\"eliminationStart\",\"visible\":true,\"w\":388,\"h\":46},{\"id\":\"pursuitStart\",\"visible\":true,\"w\":388,\"h\":46},{\"id\":\"checkpointStart\",\"visible\":true,\"w\":388,\"h\":46},{\"id\":\"descentStart\",\"visible\":true,\"w\":388,\"h\":46}],\"preview\":7697}"
+    },
+    {
+      "tag": "pc/登录",
+      "name": "声音开关状态切换",
+      "ok": true,
+      "detail": "{\"beforeSound\":\"false\",\"afterSound\":\"true\"}"
+    },
+    {
+      "tag": "pc/登录/普通赛",
+      "name": "进入比赛：首页隐藏、暂停按钮可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"已登录\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":false,\"touchHidden\":true}"
+    },
+    {
+      "tag": "pc/登录/普通赛",
+      "name": "触控控件按视口显示",
+      "ok": true,
+      "detail": "{\"touchHidden\":true,\"touch\":false}"
+    },
+    {
+      "tag": "pc/登录/普通赛",
+      "name": "驾驶输入后无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "tag": "pc/登录/普通赛",
+      "name": "暂停面板打开（含声音设置与重开）",
+      "ok": true,
+      "detail": "{\"pauseTools\":true}"
+    },
+    {
+      "tag": "pc/登录/普通赛",
+      "name": "声音设置面板：5 个通道与关闭入口",
+      "ok": true,
+      "detail": "{\"sliders\":5,\"close\":true}"
+    },
+    {
+      "tag": "pc/登录/普通赛",
+      "name": "重新比赛：结算面板关闭并回到比赛",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "pc/登录/普通赛",
+      "name": "返回首页：首页恢复且无溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"已登录\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "pc/登录/计时",
+      "name": "进入比赛：首页隐藏、暂停按钮可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"已登录\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":false,\"touchHidden\":true}"
+    },
+    {
+      "tag": "pc/登录/计时",
+      "name": "暂停面板打开",
+      "ok": true,
+      "detail": "{\"pauseTools\":true}"
+    },
+    {
+      "tag": "pc/登录/计时",
+      "name": "返回首页：首页恢复且无溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"已登录\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "pc/登录/eliminationStart",
+      "name": "进入比赛：首页隐藏、暂停按钮可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"已登录\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":false,\"touchHidden\":true}"
+    },
+    {
+      "tag": "pc/登录/eliminationStart",
+      "name": "暂停面板打开",
+      "ok": true,
+      "detail": "{\"pauseTools\":true}"
+    },
+    {
+      "tag": "pc/登录/eliminationStart",
+      "name": "返回首页：首页恢复且无溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"已登录\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "pc/登录/pursuitStart",
+      "name": "进入比赛：首页隐藏、暂停按钮可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"已登录\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":false,\"touchHidden\":true}"
+    },
+    {
+      "tag": "pc/登录/pursuitStart",
+      "name": "暂停面板打开",
+      "ok": true,
+      "detail": "{\"pauseTools\":true}"
+    },
+    {
+      "tag": "pc/登录/pursuitStart",
+      "name": "返回首页：首页恢复且无溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"已登录\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "pc/登录/checkpointStart",
+      "name": "进入比赛：首页隐藏、暂停按钮可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"已登录\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":false,\"touchHidden\":true}"
+    },
+    {
+      "tag": "pc/登录/checkpointStart",
+      "name": "暂停面板打开",
+      "ok": true,
+      "detail": "{\"pauseTools\":true}"
+    },
+    {
+      "tag": "pc/登录/checkpointStart",
+      "name": "返回首页：首页恢复且无溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"已登录\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "pc/登录/descentStart",
+      "name": "进入比赛：首页隐藏、暂停按钮可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"stage\":\"01 / 06 · 混凝土\",\"course\":\"雾岭下行\",\"accountLabel\":\"已登录\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":false,\"touchHidden\":true}"
+    },
+    {
+      "tag": "pc/登录/descentStart",
+      "name": "暂停面板打开",
+      "ok": true,
+      "detail": "{\"pauseTools\":true}"
+    },
+    {
+      "tag": "pc/登录/descentStart",
+      "name": "返回首页：首页恢复且无溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"已登录\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":false,\"accountHidden\":false,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "pc/登录",
+      "name": "键盘 P 暂停/恢复/再暂停与退出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "pc/登录",
+      "name": "全组无页面脚本异常且无横向溢出",
+      "ok": true,
+      "detail": "{\"errors\":[]}"
+    },
+    {
+      "tag": "离线/file://+SDK故障",
+      "name": "本地 file:// 打开且 SDK 故障时离线首页可用",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":true,\"accountHidden\":true,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "离线/file://+SDK故障/普通赛",
+      "name": "进入比赛：首页隐藏、暂停按钮可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":true,\"accountHidden\":true,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":false,\"touchHidden\":false}"
+    },
+    {
+      "tag": "离线/file://+SDK故障/普通赛",
+      "name": "暂停面板打开",
+      "ok": true,
+      "detail": "{\"pauseTools\":true}"
+    },
+    {
+      "tag": "离线/file://+SDK故障/普通赛",
+      "name": "返回首页：首页恢复且无溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":true,\"accountHidden\":true,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "离线/file://+SDK故障/雾岭下行",
+      "name": "进入比赛：首页隐藏、暂停按钮可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"stage\":\"01 / 06 · 混凝土\",\"course\":\"雾岭下行\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":true,\"accountHidden\":true,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":false,\"touchHidden\":false}"
+    },
+    {
+      "tag": "离线/file://+SDK故障/雾岭下行",
+      "name": "暂停面板打开",
+      "ok": true,
+      "detail": "{\"pauseTools\":true}"
+    },
+    {
+      "tag": "离线/file://+SDK故障/雾岭下行",
+      "name": "返回首页：首页恢复且无溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":true,\"accountHidden\":true,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "离线/file://+SDK故障",
+      "name": "离线闭环无页面脚本异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "tag": "离线/HTTP+SDK故障",
+      "name": "云 SDK 加载失败时普通开赛仍可用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "tag": "离线/HTTP+SDK故障/普通赛",
+      "name": "进入比赛：首页隐藏、暂停按钮可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":true,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":true,\"accountHidden\":true,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":false,\"touchHidden\":true}"
+    },
+    {
+      "tag": "离线/HTTP+SDK故障/普通赛",
+      "name": "暂停面板打开",
+      "ok": true,
+      "detail": "{\"pauseTools\":true}"
+    },
+    {
+      "tag": "离线/HTTP+SDK故障/普通赛",
+      "name": "返回首页：首页恢复且无溢出",
+      "ok": true,
+      "detail": "{\"homeHidden\":false,\"stage\":\"01 / 06 · 沥青\",\"course\":\"夜港高架\",\"accountLabel\":\"账号\",\"accountAria\":\"账号与云存档\",\"dailyHidden\":true,\"accountHidden\":true,\"overflowX\":false,\"panelOpen\":false,\"pauseHidden\":true,\"touchHidden\":true}"
+    },
+    {
+      "tag": "离线/HTTP+SDK故障",
+      "name": "云 SDK 故障下闭环无页面脚本异常",
+      "ok": true,
+      "detail": "[]"
+    }
+  ]
+}

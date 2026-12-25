@@ -1,0 +1,580 @@
+{
+  "env": {
+    "viewports": [
+      "竖屏402x776(402x776,移动视口模拟)",
+      "横屏776x402(776x402,移动视口模拟)",
+      "PC1280x800(1280x800,桌面)",
+      "短视口360x560(360x560,移动视口模拟)"
+    ],
+    "notes": [],
+    "migrationSha256": "50fcf7e3e358d198dbd1a555d90430d1c017f10ee859dae7880fe962eef0c25f",
+    "migrationBlocks": 2,
+    "pg": "PostgreSQL 17.10 on x86_64-apple-darwin24.6.0, compiled by Apple clang version 17.0.0 (clang-1700.6.3.2), 64-bit",
+    "sourceSha256": "6246824e6a715a161106c74059b548f98f3a6e339d121185961c505208664d31",
+    "browser": "Playwright + 桌面 Chrome 159.0.8154.113 headless（SwiftShader 软件 WebGL）",
+    "dates": {
+      "today": "2026-12-25",
+      "friday": "2026-12-25",
+      "pgTz": "Asia/Shanghai",
+      "now": "2026-12-25 16:04:32.01019+08"
+    },
+    "challenges": {
+      "active": 1,
+      "weekCids": [
+        1,
+        2,
+        3
+      ],
+      "days": [
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27"
+      ]
+    },
+    "modePat": {
+      "grace": "2026-12-27T16:10:00.000Z",
+      "finished": "2026-12-27T16:10:01.000Z",
+      "incomplete": "2027-01-03T16:10:01.000Z",
+      "empty": "2027-01-10T16:10:01.000Z",
+      "missing": "2027-01-17T16:10:01.000Z"
+    },
+    "accounts": [
+      {
+        "username": "WCUPUI01",
+        "account_no": 10000
+      },
+      {
+        "username": "WCUPUI02",
+        "account_no": 10001
+      },
+      {
+        "username": "WCUPUI03",
+        "account_no": 10002
+      },
+      {
+        "username": "WCUPUI04",
+        "account_no": 10003
+      }
+    ],
+    "browserVersion": "159.0.8154.113",
+    "elapsedMs": 192399,
+    "passed": 99,
+    "total": 99,
+    "screenshots": [
+      "main-landscape-anon-open.png",
+      "main-landscape-auth-open.png",
+      "main-pc-anon-open.png",
+      "main-pc-auth-open.png",
+      "main-portrait-anon-open.png",
+      "main-portrait-auth-open.png",
+      "main-short-anon-open.png",
+      "main-short-auth-open.png",
+      "state-landscape-empty.png",
+      "state-landscape-finished.png",
+      "state-landscape-grace.png",
+      "state-pc-empty.png",
+      "state-pc-finished.png",
+      "state-pc-grace.png",
+      "state-portrait-empty.png",
+      "state-portrait-finished.png",
+      "state-portrait-grace.png"
+    ]
+  },
+  "results": [
+    {
+      "item": "竖屏402x776未登录 初始：周末三站杯按钮可见、面板默认隐藏且未自动查询；每日入口/目标按钮仍在",
+      "ok": true,
+      "detail": "{\"cupHidden\":true,\"cupBtnHidden\":false,\"expanded\":\"false\",\"consentHidden\":true,\"consentChecked\":false,\"manageHidden\":true,\"startHidden\":false,\"shareHidden\":false,\"rows\":10,\"targetBtns\":10,\"calls\":[\"current_challenge\",\"my_rank\"]}"
+    },
+    {
+      "item": "竖屏402x776未登录 周末三站杯按钮可滚动到达、尺寸≥44px、目录内可点击",
+      "ok": true,
+      "detail": "{\"w\":336,\"h\":44,\"x\":33,\"y\":328,\"hidden\":false,\"inViewport\":true,\"inDialog\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"}"
+    },
+    {
+      "item": "竖屏402x776未登录 展开面板：标题/赛事状态/逐站日期与本人成绩积分/前十/本人摘要与真实 RPC 一致",
+      "ok": true,
+      "detail": "{\"mism\":[],\"status\":\"赛事进行中 · 积分暂定\",\"title\":\"周末三站杯 · 2026-12-25 起\",\"stages\":[\"第 1 站 · 2026-12-25 · 进行中 · 本机 00:25.000 / 10 分\",\"第 2 站 · 2026-12-26 · 尚未开始 · 本机暂无成绩\",\"第 3 站 · 2026-12-27 · 尚未开始 · 本机暂无成绩\"],\"board\":10,\"mine\":\"本机 #1 · 10 分 · 已完成 1/3 站\"}"
+    },
+    {
+      "item": "竖屏402x776未登录 展开只读取 get_weekend_cup，不触发领证/提交/写入类 RPC",
+      "ok": true,
+      "detail": "{\"deltaCalls\":[\"get_weekend_cup\"]}"
+    },
+    {
+      "item": "竖屏402x776未登录 面板与榜单无横向溢出；榜单末行可滚动到达视口/滚动容器内",
+      "ok": true,
+      "detail": "{\"layout\":{\"vw\":402,\"vh\":776,\"panelHidden\":false,\"panelInDialogHoriz\":true,\"panelInViewportHoriz\":true,\"dialogHorizOverflow\":true,\"panelHorizOverflow\":true,\"docHorizOverflow\":true,\"dialogScrollable\":true,\"actionsScrollable\":false,\"boardRows\":10},\"reach\":{\"text\":\"#10车手 C4F4D3091 分\",\"inViewport\":true,\"inDialogVert\":true,\"inActionsVert\":true,\"bottom\":543,\"vh\":776}}"
+    },
+    {
+      "item": "竖屏402x776未登录 再次点击可关闭面板（aria-expanded=false），关闭后每日开始/分享/目标/公开影子入口仍在",
+      "ok": true,
+      "detail": "{\"btnAfter\":{\"w\":336,\"h\":44,\"x\":33,\"y\":78,\"hidden\":false,\"inViewport\":true,\"inDialog\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"},\"closed\":{\"hidden\":true,\"expanded\":\"false\",\"startHidden\":false,\"shareHidden\":false,\"consentHidden\":true,\"consentChecked\":false,\"targetBtns\":10,\"calls\":[\"current_challenge\",\"my_rank\",\"get_weekend_cup\"]}}"
+    },
+    {
+      "item": "竖屏402x776未登录 页面无脚本异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "item": "竖屏402x776未登录 每日挑战仍可开始（真实 claim_entry、进入比赛、关闭面板）",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"dailyOpen\":false}"
+    },
+    {
+      "item": "竖屏402x776未登录 每日挑战暂停退出后返回首页",
+      "ok": true,
+      "detail": "null"
+    },
+    {
+      "item": "竖屏402x776登录 初始：周末三站杯按钮可见、面板默认隐藏且未自动查询；每日入口/目标按钮仍在",
+      "ok": true,
+      "detail": "{\"cupHidden\":true,\"cupBtnHidden\":false,\"expanded\":\"false\",\"consentHidden\":false,\"consentChecked\":false,\"manageHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"rows\":10,\"targetBtns\":10,\"calls\":[\"account_login_identity\",\"save_download\",\"current_challenge\",\"my_rank\"]}"
+    },
+    {
+      "item": "竖屏402x776登录 周末三站杯按钮可滚动到达、尺寸≥44px、目录内可点击",
+      "ok": true,
+      "detail": "{\"w\":336,\"h\":44,\"x\":33,\"y\":380,\"hidden\":false,\"inViewport\":true,\"inDialog\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"}"
+    },
+    {
+      "item": "竖屏402x776登录 展开面板：标题/赛事状态/逐站日期与本人成绩积分/前十/本人摘要与真实 RPC 一致",
+      "ok": true,
+      "detail": "{\"mism\":[],\"status\":\"赛事进行中 · 积分暂定\",\"title\":\"周末三站杯 · 2026-12-25 起\",\"stages\":[\"第 1 站 · 2026-12-25 · 进行中 · 本机 00:26.000 / 8 分\",\"第 2 站 · 2026-12-26 · 尚未开始 · 本机暂无成绩\",\"第 3 站 · 2026-12-27 · 尚未开始 · 本机暂无成绩\"],\"board\":10,\"mine\":\"本机 #2 · 8 分 · 已完成 1/3 站\"}"
+    },
+    {
+      "item": "竖屏402x776登录 展开只读取 get_weekend_cup，不触发领证/提交/写入类 RPC",
+      "ok": true,
+      "detail": "{\"deltaCalls\":[\"get_weekend_cup\"]}"
+    },
+    {
+      "item": "竖屏402x776登录 面板与榜单无横向溢出；榜单末行可滚动到达视口/滚动容器内",
+      "ok": true,
+      "detail": "{\"layout\":{\"vw\":402,\"vh\":776,\"panelHidden\":false,\"panelInDialogHoriz\":true,\"panelInViewportHoriz\":true,\"dialogHorizOverflow\":true,\"panelHorizOverflow\":true,\"docHorizOverflow\":true,\"dialogScrollable\":true,\"actionsScrollable\":false,\"boardRows\":10},\"reach\":{\"text\":\"#10车手 C4F4D3091 分\",\"inViewport\":true,\"inDialogVert\":true,\"inActionsVert\":true,\"bottom\":491,\"vh\":776}}"
+    },
+    {
+      "item": "竖屏402x776登录 再次点击可关闭面板（aria-expanded=false），关闭后每日开始/分享/目标/公开影子入口仍在",
+      "ok": true,
+      "detail": "{\"btnAfter\":{\"w\":336,\"h\":44,\"x\":33,\"y\":45,\"hidden\":false,\"inViewport\":true,\"inDialog\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"},\"closed\":{\"hidden\":true,\"expanded\":\"false\",\"startHidden\":false,\"shareHidden\":false,\"consentHidden\":false,\"consentChecked\":false,\"targetBtns\":10,\"calls\":[\"account_login_identity\",\"save_download\",\"current_challenge\",\"my_rank\",\"get_weekend_cup\"]}}"
+    },
+    {
+      "item": "竖屏402x776登录 页面无脚本异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "item": "竖屏402x776登录 登录态公开影子入口仍可见可点击（默认未勾选公开）",
+      "ok": true,
+      "detail": "{\"w\":336,\"h\":44,\"x\":33,\"y\":432,\"hidden\":false,\"inViewport\":true,\"inDialog\":true,\"hit\":true,\"hitEl\":\"dailyGhostManage\"}"
+    },
+    {
+      "item": "横屏776x402未登录 初始：周末三站杯按钮可见、面板默认隐藏且未自动查询；每日入口/目标按钮仍在",
+      "ok": true,
+      "detail": "{\"cupHidden\":true,\"cupBtnHidden\":false,\"expanded\":\"false\",\"consentHidden\":true,\"consentChecked\":false,\"manageHidden\":true,\"startHidden\":false,\"shareHidden\":false,\"rows\":10,\"targetBtns\":10,\"calls\":[\"current_challenge\",\"my_rank\"]}"
+    },
+    {
+      "item": "横屏776x402未登录 周末三站杯按钮可滚动到达、尺寸≥44px、目录内可点击",
+      "ok": true,
+      "detail": "{\"w\":281,\"h\":44,\"x\":36,\"y\":281,\"hidden\":false,\"inViewport\":true,\"inDialog\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"}"
+    },
+    {
+      "item": "横屏776x402未登录 展开面板：标题/赛事状态/逐站日期与本人成绩积分/前十/本人摘要与真实 RPC 一致",
+      "ok": true,
+      "detail": "{\"mism\":[],\"status\":\"赛事进行中 · 积分暂定\",\"title\":\"周末三站杯 · 2026-12-25 起\",\"stages\":[\"第 1 站 · 2026-12-25 · 进行中 · 本机 00:34.000 / 1 分\",\"第 2 站 · 2026-12-26 · 尚未开始 · 本机暂无成绩\",\"第 3 站 · 2026-12-27 · 尚未开始 · 本机暂无成绩\"],\"board\":10,\"mine\":\"本机 #7 · 1 分 · 已完成 1/3 站\"}"
+    },
+    {
+      "item": "横屏776x402未登录 展开只读取 get_weekend_cup，不触发领证/提交/写入类 RPC",
+      "ok": true,
+      "detail": "{\"deltaCalls\":[\"get_weekend_cup\"]}"
+    },
+    {
+      "item": "横屏776x402未登录 面板与榜单无横向溢出；榜单末行可滚动到达视口/滚动容器内",
+      "ok": true,
+      "detail": "{\"layout\":{\"vw\":776,\"vh\":402,\"panelHidden\":false,\"panelInDialogHoriz\":true,\"panelInViewportHoriz\":true,\"dialogHorizOverflow\":true,\"panelHorizOverflow\":true,\"docHorizOverflow\":true,\"dialogScrollable\":false,\"actionsScrollable\":true,\"boardRows\":10},\"reach\":{\"text\":\"#10车手 C4F4D3091 分\",\"inViewport\":true,\"inDialogVert\":true,\"inActionsVert\":true,\"bottom\":307,\"vh\":402}}"
+    },
+    {
+      "item": "横屏776x402未登录 再次点击可关闭面板（aria-expanded=false），关闭后每日开始/分享/目标/公开影子入口仍在",
+      "ok": true,
+      "detail": "{\"btnAfter\":{\"w\":281,\"h\":44,\"x\":36,\"y\":204,\"hidden\":false,\"inViewport\":true,\"inDialog\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"},\"closed\":{\"hidden\":true,\"expanded\":\"false\",\"startHidden\":false,\"shareHidden\":false,\"consentHidden\":true,\"consentChecked\":false,\"targetBtns\":10,\"calls\":[\"current_challenge\",\"my_rank\",\"get_weekend_cup\"]}}"
+    },
+    {
+      "item": "横屏776x402未登录 短视口面板底部说明可滚动到达且不超出对话框",
+      "ok": true,
+      "detail": "{\"text\":\"积分基于本设备游客成绩，换设备不自动合并；仅供娱乐比较。\",\"inViewport\":true,\"inDialogVert\":true,\"inScrollVert\":true,\"scrollMode\":\"dailyActions\",\"dlgScrollable\":false}"
+    },
+    {
+      "item": "横屏776x402未登录 页面无脚本异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "item": "横屏776x402登录 初始：周末三站杯按钮可见、面板默认隐藏且未自动查询；每日入口/目标按钮仍在",
+      "ok": true,
+      "detail": "{\"cupHidden\":true,\"cupBtnHidden\":false,\"expanded\":\"false\",\"consentHidden\":false,\"consentChecked\":false,\"manageHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"rows\":10,\"targetBtns\":10,\"calls\":[\"account_login_identity\",\"save_download\",\"current_challenge\",\"my_rank\"]}"
+    },
+    {
+      "item": "横屏776x402登录 周末三站杯按钮可滚动到达、尺寸≥44px、目录内可点击",
+      "ok": true,
+      "detail": "{\"w\":281,\"h\":44,\"x\":36,\"y\":333,\"hidden\":false,\"inViewport\":true,\"inDialog\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"}"
+    },
+    {
+      "item": "横屏776x402登录 展开面板：标题/赛事状态/逐站日期与本人成绩积分/前十/本人摘要与真实 RPC 一致",
+      "ok": true,
+      "detail": "{\"mism\":[],\"status\":\"赛事进行中 · 积分暂定\",\"title\":\"周末三站杯 · 2026-12-25 起\",\"stages\":[\"第 1 站 · 2026-12-25 · 进行中 · 本机 00:35.000 / 1 分\",\"第 2 站 · 2026-12-26 · 尚未开始 · 本机暂无成绩\",\"第 3 站 · 2026-12-27 · 尚未开始 · 本机暂无成绩\"],\"board\":10,\"mine\":\"本机 #8 · 1 分 · 已完成 1/3 站\"}"
+    },
+    {
+      "item": "横屏776x402登录 展开只读取 get_weekend_cup，不触发领证/提交/写入类 RPC",
+      "ok": true,
+      "detail": "{\"deltaCalls\":[\"get_weekend_cup\"]}"
+    },
+    {
+      "item": "横屏776x402登录 面板与榜单无横向溢出；榜单末行可滚动到达视口/滚动容器内",
+      "ok": true,
+      "detail": "{\"layout\":{\"vw\":776,\"vh\":402,\"panelHidden\":false,\"panelInDialogHoriz\":true,\"panelInViewportHoriz\":true,\"dialogHorizOverflow\":true,\"panelHorizOverflow\":true,\"docHorizOverflow\":true,\"dialogScrollable\":false,\"actionsScrollable\":true,\"boardRows\":10},\"reach\":{\"text\":\"#10车手 C4F4D3091 分\",\"inViewport\":true,\"inDialogVert\":true,\"inActionsVert\":true,\"bottom\":255,\"vh\":402}}"
+    },
+    {
+      "item": "横屏776x402登录 再次点击可关闭面板（aria-expanded=false），关闭后每日开始/分享/目标/公开影子入口仍在",
+      "ok": true,
+      "detail": "{\"btnAfter\":{\"w\":281,\"h\":44,\"x\":36,\"y\":204,\"hidden\":false,\"inViewport\":true,\"inDialog\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"},\"closed\":{\"hidden\":true,\"expanded\":\"false\",\"startHidden\":false,\"shareHidden\":false,\"consentHidden\":false,\"consentChecked\":false,\"targetBtns\":10,\"calls\":[\"account_login_identity\",\"save_download\",\"current_challenge\",\"my_rank\",\"get_weekend_cup\"]}}"
+    },
+    {
+      "item": "横屏776x402登录 短视口面板底部说明可滚动到达且不超出对话框",
+      "ok": true,
+      "detail": "{\"text\":\"积分基于本设备游客成绩，换设备不自动合并；仅供娱乐比较。\",\"inViewport\":true,\"inDialogVert\":true,\"inScrollVert\":true,\"scrollMode\":\"dailyActions\",\"dlgScrollable\":false}"
+    },
+    {
+      "item": "横屏776x402登录 页面无脚本异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "item": "横屏776x402登录 登录态公开影子入口仍可见可点击（默认未勾选公开）",
+      "ok": true,
+      "detail": "{\"w\":281,\"h\":44,\"x\":36,\"y\":331,\"hidden\":false,\"inViewport\":true,\"inDialog\":true,\"hit\":true,\"hitEl\":\"dailyGhostManage\"}"
+    },
+    {
+      "item": "PC1280x800未登录 初始：周末三站杯按钮可见、面板默认隐藏且未自动查询；每日入口/目标按钮仍在",
+      "ok": true,
+      "detail": "{\"cupHidden\":true,\"cupBtnHidden\":false,\"expanded\":\"false\",\"consentHidden\":true,\"consentChecked\":false,\"manageHidden\":true,\"startHidden\":false,\"shareHidden\":false,\"rows\":10,\"targetBtns\":10,\"calls\":[\"current_challenge\",\"my_rank\"]}"
+    },
+    {
+      "item": "PC1280x800未登录 周末三站杯按钮可滚动到达、尺寸≥44px、目录内可点击",
+      "ok": true,
+      "detail": "{\"w\":378,\"h\":44,\"x\":451,\"y\":329,\"hidden\":false,\"inViewport\":true,\"inDialog\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"}"
+    },
+    {
+      "item": "PC1280x800未登录 展开面板：标题/赛事状态/逐站日期与本人成绩积分/前十/本人摘要与真实 RPC 一致",
+      "ok": true,
+      "detail": "{\"mism\":[],\"status\":\"赛事进行中 · 积分暂定\",\"title\":\"周末三站杯 · 2026-12-25 起\",\"stages\":[\"第 1 站 · 2026-12-25 · 进行中 · 本机 00:36.000 / 1 分\",\"第 2 站 · 2026-12-26 · 尚未开始 · 本机暂无成绩\",\"第 3 站 · 2026-12-27 · 尚未开始 · 本机暂无成绩\"],\"board\":10,\"mine\":\"本机 #9 · 1 分 · 已完成 1/3 站\"}"
+    },
+    {
+      "item": "PC1280x800未登录 展开只读取 get_weekend_cup，不触发领证/提交/写入类 RPC",
+      "ok": true,
+      "detail": "{\"deltaCalls\":[\"get_weekend_cup\"]}"
+    },
+    {
+      "item": "PC1280x800未登录 面板与榜单无横向溢出；榜单末行可滚动到达视口/滚动容器内",
+      "ok": true,
+      "detail": "{\"layout\":{\"vw\":1280,\"vh\":800,\"panelHidden\":false,\"panelInDialogHoriz\":true,\"panelInViewportHoriz\":true,\"dialogHorizOverflow\":true,\"panelHorizOverflow\":true,\"docHorizOverflow\":true,\"dialogScrollable\":true,\"actionsScrollable\":false,\"boardRows\":10},\"reach\":{\"text\":\"#10车手 C4F4D3091 分\",\"inViewport\":true,\"inDialogVert\":true,\"inActionsVert\":true,\"bottom\":771,\"vh\":800}}"
+    },
+    {
+      "item": "PC1280x800未登录 再次点击可关闭面板（aria-expanded=false），关闭后每日开始/分享/目标/公开影子入口仍在",
+      "ok": true,
+      "detail": "{\"btnAfter\":{\"w\":378,\"h\":44,\"x\":451,\"y\":325,\"hidden\":false,\"inViewport\":true,\"inDialog\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"},\"closed\":{\"hidden\":true,\"expanded\":\"false\",\"startHidden\":false,\"shareHidden\":false,\"consentHidden\":true,\"consentChecked\":false,\"targetBtns\":10,\"calls\":[\"current_challenge\",\"my_rank\",\"get_weekend_cup\"]}}"
+    },
+    {
+      "item": "PC1280x800未登录 页面无脚本异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "item": "PC1280x800未登录 每日挑战仍可开始（真实 claim_entry、进入比赛、关闭面板）",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"dailyOpen\":false}"
+    },
+    {
+      "item": "PC1280x800未登录 每日挑战暂停退出后返回首页",
+      "ok": true,
+      "detail": "null"
+    },
+    {
+      "item": "PC1280x800登录 初始：周末三站杯按钮可见、面板默认隐藏且未自动查询；每日入口/目标按钮仍在",
+      "ok": true,
+      "detail": "{\"cupHidden\":true,\"cupBtnHidden\":false,\"expanded\":\"false\",\"consentHidden\":false,\"consentChecked\":false,\"manageHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"rows\":10,\"targetBtns\":10,\"calls\":[\"account_login_identity\",\"save_download\",\"current_challenge\",\"my_rank\"]}"
+    },
+    {
+      "item": "PC1280x800登录 周末三站杯按钮可滚动到达、尺寸≥44px、目录内可点击",
+      "ok": true,
+      "detail": "{\"w\":378,\"h\":44,\"x\":451,\"y\":381,\"hidden\":false,\"inViewport\":true,\"inDialog\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"}"
+    },
+    {
+      "item": "PC1280x800登录 展开面板：标题/赛事状态/逐站日期与本人成绩积分/前十/本人摘要与真实 RPC 一致",
+      "ok": true,
+      "detail": "{\"mism\":[],\"status\":\"赛事进行中 · 积分暂定\",\"title\":\"周末三站杯 · 2026-12-25 起\",\"stages\":[\"第 1 站 · 2026-12-25 · 进行中 · 本机 00:37.000 / 1 分\",\"第 2 站 · 2026-12-26 · 尚未开始 · 本机暂无成绩\",\"第 3 站 · 2026-12-27 · 尚未开始 · 本机暂无成绩\"],\"board\":10,\"mine\":\"本机 #10 · 1 分 · 已完成 1/3 站\"}"
+    },
+    {
+      "item": "PC1280x800登录 展开只读取 get_weekend_cup，不触发领证/提交/写入类 RPC",
+      "ok": true,
+      "detail": "{\"deltaCalls\":[\"get_weekend_cup\"]}"
+    },
+    {
+      "item": "PC1280x800登录 面板与榜单无横向溢出；榜单末行可滚动到达视口/滚动容器内",
+      "ok": true,
+      "detail": "{\"layout\":{\"vw\":1280,\"vh\":800,\"panelHidden\":false,\"panelInDialogHoriz\":true,\"panelInViewportHoriz\":true,\"dialogHorizOverflow\":true,\"panelHorizOverflow\":true,\"docHorizOverflow\":true,\"dialogScrollable\":true,\"actionsScrollable\":false,\"boardRows\":10},\"reach\":{\"text\":\"#10车手 C4F4D309（你）1 分\",\"inViewport\":true,\"inDialogVert\":true,\"inActionsVert\":true,\"bottom\":514,\"vh\":800}}"
+    },
+    {
+      "item": "PC1280x800登录 再次点击可关闭面板（aria-expanded=false），关闭后每日开始/分享/目标/公开影子入口仍在",
+      "ok": true,
+      "detail": "{\"btnAfter\":{\"w\":378,\"h\":44,\"x\":451,\"y\":68,\"hidden\":false,\"inViewport\":true,\"inDialog\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"},\"closed\":{\"hidden\":true,\"expanded\":\"false\",\"startHidden\":false,\"shareHidden\":false,\"consentHidden\":false,\"consentChecked\":false,\"targetBtns\":10,\"calls\":[\"account_login_identity\",\"save_download\",\"current_challenge\",\"my_rank\",\"get_weekend_cup\"]}}"
+    },
+    {
+      "item": "PC1280x800登录 页面无脚本异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "item": "PC1280x800登录 登录态公开影子入口仍可见可点击（默认未勾选公开）",
+      "ok": true,
+      "detail": "{\"w\":378,\"h\":44,\"x\":451,\"y\":433,\"hidden\":false,\"inViewport\":true,\"inDialog\":true,\"hit\":true,\"hitEl\":\"dailyGhostManage\"}"
+    },
+    {
+      "item": "短视口360x560未登录 初始：周末三站杯按钮可见、面板默认隐藏且未自动查询；每日入口/目标按钮仍在",
+      "ok": true,
+      "detail": "{\"cupHidden\":true,\"cupBtnHidden\":false,\"expanded\":\"false\",\"consentHidden\":true,\"consentChecked\":false,\"manageHidden\":true,\"startHidden\":false,\"shareHidden\":false,\"rows\":10,\"targetBtns\":10,\"calls\":[\"current_challenge\",\"my_rank\"]}"
+    },
+    {
+      "item": "短视口360x560未登录 周末三站杯按钮可滚动到达、尺寸≥44px、目录内可点击",
+      "ok": true,
+      "detail": "{\"w\":296,\"h\":44,\"x\":32,\"y\":320,\"hidden\":false,\"inViewport\":true,\"inDialog\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"}"
+    },
+    {
+      "item": "短视口360x560未登录 展开面板：标题/赛事状态/逐站日期与本人成绩积分/前十/本人摘要与真实 RPC 一致",
+      "ok": true,
+      "detail": "{\"mism\":[],\"status\":\"赛事进行中 · 积分暂定\",\"title\":\"周末三站杯 · 2026-12-25 起\",\"stages\":[\"第 1 站 · 2026-12-25 · 进行中 · 本机 00:38.000 / 1 分\",\"第 2 站 · 2026-12-26 · 尚未开始 · 本机暂无成绩\",\"第 3 站 · 2026-12-27 · 尚未开始 · 本机暂无成绩\"],\"board\":10,\"mine\":\"本机 #11 · 1 分 · 已完成 1/3 站\"}"
+    },
+    {
+      "item": "短视口360x560未登录 展开只读取 get_weekend_cup，不触发领证/提交/写入类 RPC",
+      "ok": true,
+      "detail": "{\"deltaCalls\":[\"get_weekend_cup\"]}"
+    },
+    {
+      "item": "短视口360x560未登录 面板与榜单无横向溢出；榜单末行可滚动到达视口/滚动容器内",
+      "ok": true,
+      "detail": "{\"layout\":{\"vw\":360,\"vh\":560,\"panelHidden\":false,\"panelInDialogHoriz\":true,\"panelInViewportHoriz\":true,\"dialogHorizOverflow\":true,\"panelHorizOverflow\":true,\"docHorizOverflow\":true,\"dialogScrollable\":true,\"actionsScrollable\":false,\"boardRows\":10},\"reach\":{\"text\":\"#10车手 C4F4D3091 分\",\"inViewport\":true,\"inDialogVert\":true,\"inActionsVert\":true,\"bottom\":335,\"vh\":560}}"
+    },
+    {
+      "item": "短视口360x560未登录 再次点击可关闭面板（aria-expanded=false），关闭后每日开始/分享/目标/公开影子入口仍在",
+      "ok": true,
+      "detail": "{\"btnAfter\":{\"w\":296,\"h\":44,\"x\":32,\"y\":258,\"hidden\":false,\"inViewport\":true,\"inDialog\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"},\"closed\":{\"hidden\":true,\"expanded\":\"false\",\"startHidden\":false,\"shareHidden\":false,\"consentHidden\":true,\"consentChecked\":false,\"targetBtns\":10,\"calls\":[\"current_challenge\",\"my_rank\",\"get_weekend_cup\"]}}"
+    },
+    {
+      "item": "短视口360x560未登录 短视口面板底部说明可滚动到达且不超出对话框",
+      "ok": true,
+      "detail": "{\"text\":\"积分基于本设备游客成绩，换设备不自动合并；仅供娱乐比较。\",\"inViewport\":true,\"inDialogVert\":true,\"inScrollVert\":true,\"scrollMode\":\"dialog\",\"dlgScrollable\":true}"
+    },
+    {
+      "item": "短视口360x560未登录 页面无脚本异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "item": "短视口360x560登录 初始：周末三站杯按钮可见、面板默认隐藏且未自动查询；每日入口/目标按钮仍在",
+      "ok": true,
+      "detail": "{\"cupHidden\":true,\"cupBtnHidden\":false,\"expanded\":\"false\",\"consentHidden\":false,\"consentChecked\":false,\"manageHidden\":false,\"startHidden\":false,\"shareHidden\":false,\"rows\":10,\"targetBtns\":10,\"calls\":[\"account_login_identity\",\"save_download\",\"current_challenge\",\"my_rank\"]}"
+    },
+    {
+      "item": "短视口360x560登录 周末三站杯按钮可滚动到达、尺寸≥44px、目录内可点击",
+      "ok": true,
+      "detail": "{\"w\":296,\"h\":44,\"x\":32,\"y\":372,\"hidden\":false,\"inViewport\":true,\"inDialog\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"}"
+    },
+    {
+      "item": "短视口360x560登录 展开面板：标题/赛事状态/逐站日期与本人成绩积分/前十/本人摘要与真实 RPC 一致",
+      "ok": true,
+      "detail": "{\"mism\":[],\"status\":\"赛事进行中 · 积分暂定\",\"title\":\"周末三站杯 · 2026-12-25 起\",\"stages\":[\"第 1 站 · 2026-12-25 · 进行中 · 本机 00:39.000 / 1 分\",\"第 2 站 · 2026-12-26 · 尚未开始 · 本机暂无成绩\",\"第 3 站 · 2026-12-27 · 尚未开始 · 本机暂无成绩\"],\"board\":10,\"mine\":\"本机 #12 · 1 分 · 已完成 1/3 站\"}"
+    },
+    {
+      "item": "短视口360x560登录 展开只读取 get_weekend_cup，不触发领证/提交/写入类 RPC",
+      "ok": true,
+      "detail": "{\"deltaCalls\":[\"get_weekend_cup\"]}"
+    },
+    {
+      "item": "短视口360x560登录 面板与榜单无横向溢出；榜单末行可滚动到达视口/滚动容器内",
+      "ok": true,
+      "detail": "{\"layout\":{\"vw\":360,\"vh\":560,\"panelHidden\":false,\"panelInDialogHoriz\":true,\"panelInViewportHoriz\":true,\"dialogHorizOverflow\":true,\"panelHorizOverflow\":true,\"docHorizOverflow\":true,\"dialogScrollable\":true,\"actionsScrollable\":false,\"boardRows\":10},\"reach\":{\"text\":\"#10车手 C4F4D3091 分\",\"inViewport\":true,\"inDialogVert\":true,\"inActionsVert\":true,\"bottom\":289,\"vh\":560}}"
+    },
+    {
+      "item": "短视口360x560登录 再次点击可关闭面板（aria-expanded=false），关闭后每日开始/分享/目标/公开影子入口仍在",
+      "ok": true,
+      "detail": "{\"btnAfter\":{\"w\":296,\"h\":44,\"x\":32,\"y\":258,\"hidden\":false,\"inViewport\":true,\"inDialog\":true,\"hit\":true,\"hitEl\":\"weekendCupButton\"},\"closed\":{\"hidden\":true,\"expanded\":\"false\",\"startHidden\":false,\"shareHidden\":false,\"consentHidden\":false,\"consentChecked\":false,\"targetBtns\":10,\"calls\":[\"account_login_identity\",\"save_download\",\"current_challenge\",\"my_rank\",\"get_weekend_cup\"]}}"
+    },
+    {
+      "item": "短视口360x560登录 短视口面板底部说明可滚动到达且不超出对话框",
+      "ok": true,
+      "detail": "{\"text\":\"积分基于本设备游客成绩，换设备不自动合并；仅供娱乐比较。\",\"inViewport\":true,\"inDialogVert\":true,\"inScrollVert\":true,\"scrollMode\":\"dialog\",\"dlgScrollable\":true}"
+    },
+    {
+      "item": "短视口360x560登录 页面无脚本异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "item": "短视口360x560登录 登录态公开影子入口仍可见可点击（默认未勾选公开）",
+      "ok": true,
+      "detail": "{\"w\":296,\"h\":44,\"x\":32,\"y\":359,\"hidden\":false,\"inViewport\":true,\"inDialog\":true,\"hit\":true,\"hitEl\":\"dailyGhostManage\"}"
+    },
+    {
+      "item": "竖屏402x776 状态[grace]：状态/三站/榜单/本人摘要渲染正确且只调用 get_weekend_cup",
+      "ok": true,
+      "detail": "{\"mism\":[],\"status\":\"等待最后一站补交 · 积分暂定\",\"stages\":[\"第 1 站 · 2026-12-25 · 已结束 · 本机 00:25.000 / 10 分\",\"第 2 站 · 2026-12-26 · 已结束 · 本机暂无成绩\",\"第 3 站 · 2026-12-27 · 等待补交 · 本机暂无成绩\"],\"board\":10,\"mine\":\"本机 #1 · 10 分 · 已完成 1/3 站\"}"
+    },
+    {
+      "item": "竖屏402x776 状态[finished]：状态/三站/榜单/本人摘要渲染正确且只调用 get_weekend_cup",
+      "ok": true,
+      "detail": "{\"mism\":[],\"status\":\"赛事已结束 · 结果按当前榜单汇总\",\"stages\":[\"第 1 站 · 2026-12-25 · 已结束 · 本机 00:25.000 / 10 分\",\"第 2 站 · 2026-12-26 · 已结束 · 本机暂无成绩\",\"第 3 站 · 2026-12-27 · 已结束 · 本机暂无成绩\"],\"board\":10,\"mine\":\"本机 #1 · 10 分 · 已完成 1/3 站\"}"
+    },
+    {
+      "item": "竖屏402x776 状态[incomplete]：状态/三站/榜单/本人摘要渲染正确且只调用 get_weekend_cup",
+      "ok": true,
+      "detail": "{\"mism\":[],\"status\":\"赛事配置不完整 · 积分仅供参考\",\"stages\":[\"第 1 站 · 2027-01-01 · 已结束 · 本机暂无成绩\",\"第 2 站 · 2027-01-02 · 赛题配置异常 · 本机暂无成绩\",\"第 3 站 · 2027-01-03 · 赛题未发布 · 本机暂无成绩\"],\"board\":1,\"mine\":\"本机本届尚无成绩。\"}"
+    },
+    {
+      "item": "竖屏402x776 状态[empty]：状态/三站/榜单/本人摘要渲染正确且只调用 get_weekend_cup",
+      "ok": true,
+      "detail": "{\"mism\":[],\"status\":\"赛事已结束 · 结果按当前榜单汇总\",\"stages\":[\"第 1 站 · 2027-01-08 · 已结束 · 本机暂无成绩\",\"第 2 站 · 2027-01-09 · 已结束 · 本机暂无成绩\",\"第 3 站 · 2027-01-10 · 已结束 · 本机暂无成绩\"],\"board\":0,\"mine\":\"本机本届尚无成绩。\"}"
+    },
+    {
+      "item": "竖屏402x776 状态[missing]：状态/三站/榜单/本人摘要渲染正确且只调用 get_weekend_cup",
+      "ok": true,
+      "detail": "{\"mism\":[],\"status\":\"赛事配置不完整 · 积分仅供参考\",\"stages\":[\"第 1 站 · 2027-01-15 · 赛题未发布 · 本机暂无成绩\",\"第 2 站 · 2027-01-16 · 赛题未发布 · 本机暂无成绩\",\"第 3 站 · 2027-01-17 · 赛题未发布 · 本机暂无成绩\"],\"board\":0,\"mine\":\"本机本届尚无成绩。\"}"
+    },
+    {
+      "item": "竖屏402x776 查询失败：明确提示不可用、清空内容且不禁用每日挑战/分享，无脚本异常",
+      "ok": true,
+      "detail": "{\"errUi\":{\"hidden\":false,\"title\":\"周末三站杯\",\"status\":\"赛事暂不可用，请稍后重试。\",\"stages\":0,\"board\":0,\"boardText\":\"\",\"mine\":\"\",\"startHidden\":false,\"startDisabled\":false,\"shareHidden\":false,\"calls\":[\"current_challenge\",\"my_rank\",\"get_weekend_cup\",\"get_weekend_cup\",\"get_weekend_cup\",\"get_weekend_cup\",\"get_weekend_cup\",\"get_weekend_cup\"]},\"errs\":[]}"
+    },
+    {
+      "item": "竖屏402x776 查询失败后可重新展开恢复真实数据",
+      "ok": true,
+      "detail": "{\"status\":\"赛事进行中 · 积分暂定\"}"
+    },
+    {
+      "item": "竖屏402x776 关闭面板后的迟到响应不更新隐藏面板",
+      "ok": true,
+      "detail": "{\"closedState\":{\"hidden\":true,\"expanded\":\"false\"},\"late\":{\"hidden\":true,\"status\":\"正在读取赛事…\",\"stages\":0,\"board\":0,\"mine\":\"\",\"calls\":[\"current_challenge\",\"my_rank\",\"get_weekend_cup\",\"get_weekend_cup\",\"get_weekend_cup\",\"get_weekend_cup\",\"get_weekend_cup\",\"get_weekend_cup\",\"get_weekend_cup\",\"get_weekend_cup\"]}}"
+    },
+    {
+      "item": "竖屏402x776 关闭并重新打开每日面板：周末杯恢复默认隐藏且不自动查询",
+      "ok": true,
+      "detail": "{\"hidden\":true,\"expanded\":\"false\",\"newCalls\":[\"current_challenge\",\"my_rank\"]}"
+    },
+    {
+      "item": "竖屏402x776 状态矩阵页面无脚本异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "item": "横屏776x402 状态[grace]：状态/三站/榜单/本人摘要渲染正确且只调用 get_weekend_cup",
+      "ok": true,
+      "detail": "{\"mism\":[],\"status\":\"等待最后一站补交 · 积分暂定\",\"stages\":[\"第 1 站 · 2026-12-25 · 已结束 · 本机 00:34.000 / 1 分\",\"第 2 站 · 2026-12-26 · 已结束 · 本机暂无成绩\",\"第 3 站 · 2026-12-27 · 等待补交 · 本机暂无成绩\"],\"board\":10,\"mine\":\"本机 #7 · 1 分 · 已完成 1/3 站\"}"
+    },
+    {
+      "item": "横屏776x402 状态[finished]：状态/三站/榜单/本人摘要渲染正确且只调用 get_weekend_cup",
+      "ok": true,
+      "detail": "{\"mism\":[],\"status\":\"赛事已结束 · 结果按当前榜单汇总\",\"stages\":[\"第 1 站 · 2026-12-25 · 已结束 · 本机 00:34.000 / 1 分\",\"第 2 站 · 2026-12-26 · 已结束 · 本机暂无成绩\",\"第 3 站 · 2026-12-27 · 已结束 · 本机暂无成绩\"],\"board\":10,\"mine\":\"本机 #7 · 1 分 · 已完成 1/3 站\"}"
+    },
+    {
+      "item": "横屏776x402 状态[incomplete]：状态/三站/榜单/本人摘要渲染正确且只调用 get_weekend_cup",
+      "ok": true,
+      "detail": "{\"mism\":[],\"status\":\"赛事配置不完整 · 积分仅供参考\",\"stages\":[\"第 1 站 · 2027-01-01 · 已结束 · 本机暂无成绩\",\"第 2 站 · 2027-01-02 · 赛题配置异常 · 本机暂无成绩\",\"第 3 站 · 2027-01-03 · 赛题未发布 · 本机暂无成绩\"],\"board\":1,\"mine\":\"本机本届尚无成绩。\"}"
+    },
+    {
+      "item": "横屏776x402 状态[empty]：状态/三站/榜单/本人摘要渲染正确且只调用 get_weekend_cup",
+      "ok": true,
+      "detail": "{\"mism\":[],\"status\":\"赛事已结束 · 结果按当前榜单汇总\",\"stages\":[\"第 1 站 · 2027-01-08 · 已结束 · 本机暂无成绩\",\"第 2 站 · 2027-01-09 · 已结束 · 本机暂无成绩\",\"第 3 站 · 2027-01-10 · 已结束 · 本机暂无成绩\"],\"board\":0,\"mine\":\"本机本届尚无成绩。\"}"
+    },
+    {
+      "item": "横屏776x402 状态[missing]：状态/三站/榜单/本人摘要渲染正确且只调用 get_weekend_cup",
+      "ok": true,
+      "detail": "{\"mism\":[],\"status\":\"赛事配置不完整 · 积分仅供参考\",\"stages\":[\"第 1 站 · 2027-01-15 · 赛题未发布 · 本机暂无成绩\",\"第 2 站 · 2027-01-16 · 赛题未发布 · 本机暂无成绩\",\"第 3 站 · 2027-01-17 · 赛题未发布 · 本机暂无成绩\"],\"board\":0,\"mine\":\"本机本届尚无成绩。\"}"
+    },
+    {
+      "item": "横屏776x402 查询失败：明确提示不可用、清空内容且不禁用每日挑战/分享，无脚本异常",
+      "ok": true,
+      "detail": "{\"errUi\":{\"hidden\":false,\"title\":\"周末三站杯\",\"status\":\"赛事暂不可用，请稍后重试。\",\"stages\":0,\"board\":0,\"boardText\":\"\",\"mine\":\"\",\"startHidden\":false,\"startDisabled\":false,\"shareHidden\":false,\"calls\":[\"current_challenge\",\"my_rank\",\"get_weekend_cup\",\"get_weekend_cup\",\"get_weekend_cup\",\"get_weekend_cup\",\"get_weekend_cup\",\"get_weekend_cup\"]},\"errs\":[]}"
+    },
+    {
+      "item": "横屏776x402 查询失败后可重新展开恢复真实数据",
+      "ok": true,
+      "detail": "{\"status\":\"赛事进行中 · 积分暂定\"}"
+    },
+    {
+      "item": "横屏776x402 关闭并重新打开每日面板：周末杯恢复默认隐藏且不自动查询",
+      "ok": true,
+      "detail": "{\"hidden\":true,\"expanded\":\"false\",\"newCalls\":[\"current_challenge\",\"my_rank\"]}"
+    },
+    {
+      "item": "横屏776x402 状态矩阵页面无脚本异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "item": "PC1280x800 状态[grace]：状态/三站/榜单/本人摘要渲染正确且只调用 get_weekend_cup",
+      "ok": true,
+      "detail": "{\"mism\":[],\"status\":\"等待最后一站补交 · 积分暂定\",\"stages\":[\"第 1 站 · 2026-12-25 · 已结束 · 本机 00:36.000 / 1 分\",\"第 2 站 · 2026-12-26 · 已结束 · 本机暂无成绩\",\"第 3 站 · 2026-12-27 · 等待补交 · 本机暂无成绩\"],\"board\":10,\"mine\":\"本机 #9 · 1 分 · 已完成 1/3 站\"}"
+    },
+    {
+      "item": "PC1280x800 状态[finished]：状态/三站/榜单/本人摘要渲染正确且只调用 get_weekend_cup",
+      "ok": true,
+      "detail": "{\"mism\":[],\"status\":\"赛事已结束 · 结果按当前榜单汇总\",\"stages\":[\"第 1 站 · 2026-12-25 · 已结束 · 本机 00:36.000 / 1 分\",\"第 2 站 · 2026-12-26 · 已结束 · 本机暂无成绩\",\"第 3 站 · 2026-12-27 · 已结束 · 本机暂无成绩\"],\"board\":10,\"mine\":\"本机 #9 · 1 分 · 已完成 1/3 站\"}"
+    },
+    {
+      "item": "PC1280x800 状态[incomplete]：状态/三站/榜单/本人摘要渲染正确且只调用 get_weekend_cup",
+      "ok": true,
+      "detail": "{\"mism\":[],\"status\":\"赛事配置不完整 · 积分仅供参考\",\"stages\":[\"第 1 站 · 2027-01-01 · 已结束 · 本机暂无成绩\",\"第 2 站 · 2027-01-02 · 赛题配置异常 · 本机暂无成绩\",\"第 3 站 · 2027-01-03 · 赛题未发布 · 本机暂无成绩\"],\"board\":1,\"mine\":\"本机本届尚无成绩。\"}"
+    },
+    {
+      "item": "PC1280x800 状态[empty]：状态/三站/榜单/本人摘要渲染正确且只调用 get_weekend_cup",
+      "ok": true,
+      "detail": "{\"mism\":[],\"status\":\"赛事已结束 · 结果按当前榜单汇总\",\"stages\":[\"第 1 站 · 2027-01-08 · 已结束 · 本机暂无成绩\",\"第 2 站 · 2027-01-09 · 已结束 · 本机暂无成绩\",\"第 3 站 · 2027-01-10 · 已结束 · 本机暂无成绩\"],\"board\":0,\"mine\":\"本机本届尚无成绩。\"}"
+    },
+    {
+      "item": "PC1280x800 状态[missing]：状态/三站/榜单/本人摘要渲染正确且只调用 get_weekend_cup",
+      "ok": true,
+      "detail": "{\"mism\":[],\"status\":\"赛事配置不完整 · 积分仅供参考\",\"stages\":[\"第 1 站 · 2027-01-15 · 赛题未发布 · 本机暂无成绩\",\"第 2 站 · 2027-01-16 · 赛题未发布 · 本机暂无成绩\",\"第 3 站 · 2027-01-17 · 赛题未发布 · 本机暂无成绩\"],\"board\":0,\"mine\":\"本机本届尚无成绩。\"}"
+    },
+    {
+      "item": "PC1280x800 查询失败：明确提示不可用、清空内容且不禁用每日挑战/分享，无脚本异常",
+      "ok": true,
+      "detail": "{\"errUi\":{\"hidden\":false,\"title\":\"周末三站杯\",\"status\":\"赛事暂不可用，请稍后重试。\",\"stages\":0,\"board\":0,\"boardText\":\"\",\"mine\":\"\",\"startHidden\":false,\"startDisabled\":false,\"shareHidden\":false,\"calls\":[\"current_challenge\",\"my_rank\",\"get_weekend_cup\",\"get_weekend_cup\",\"get_weekend_cup\",\"get_weekend_cup\",\"get_weekend_cup\",\"get_weekend_cup\"]},\"errs\":[]}"
+    },
+    {
+      "item": "PC1280x800 查询失败后可重新展开恢复真实数据",
+      "ok": true,
+      "detail": "{\"status\":\"赛事进行中 · 积分暂定\"}"
+    },
+    {
+      "item": "PC1280x800 关闭并重新打开每日面板：周末杯恢复默认隐藏且不自动查询",
+      "ok": true,
+      "detail": "{\"hidden\":true,\"expanded\":\"false\",\"newCalls\":[\"current_challenge\",\"my_rank\"]}"
+    },
+    {
+      "item": "PC1280x800 状态矩阵页面无脚本异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "item": "旧「分享挑战」仍可用：仅 sharecode/share 参数，不夹带 target/ghost/账号令牌",
+      "ok": true,
+      "detail": "{\"url\":\"https://game.invalid/?sharecode=QRQW5M6N5G&share=1.1\",\"keys\":[\"sharecode\",\"share\"]}"
+    },
+    {
+      "item": "好友目标仍可用：榜单目标按钮生成目标链接（sharecode/share/target）并显示已准备",
+      "ok": true,
+      "detail": "{\"url\":\"https://game.invalid/?sharecode=QRQW5M6N5G&share=1.1&target=2e1c7dc3c6474eb2b4fecd888e96c5e5\",\"state\":\"榜单目标 00:25.000 已准备好，点击分享。\"}"
+    },
+    {
+      "item": "云 SDK 不可用时离线游戏仍可开始（无云入口但开始比赛可用、进入比赛）",
+      "ok": true,
+      "detail": "{\"pre\":{\"startVisible\":true,\"dailyHidden\":true,\"phase\":\"home\",\"sdkPresent\":false},\"phase\":\"count\",\"errs\":[]}"
+    }
+  ]
+}
