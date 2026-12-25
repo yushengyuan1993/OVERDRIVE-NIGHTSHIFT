@@ -146,19 +146,27 @@
   <button id="skipFinish" hidden>点按跳过</button>
   <dialog id="modes" aria-labelledby="modesTitle">
     <div class="careerHead"><h2 id="modesTitle">更多赛制</h2><button id="modesClose" class="icon" aria-label="关闭赛制选择">×</button></div>
-    <h3>末位淘汰赛</h3>
-    <p>夜港高架 · 约 2–3 分钟<br>每圈淘汰最后一位车手，坚持到最后获胜。出局后可以重试。</p>
-    <button id="eliminationStart" class="primary">开始淘汰赛</button>
-    <h3>雾岭下行</h3>
-    <p><span id="descentDetails">雾岭森林 · 约 1 分钟</span><br>从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。</p>
-    <svg viewBox="0 0 100 100" role="img" aria-label="雾岭下行单程路线预览，青色为起点，橙色为终点" style="display:block;width:100%;height:100px"><path id="forestPreview" fill="none" stroke="#66faff" stroke-width="2"/><circle id="forestOrigin" r="2.5" fill="#66faff"/><circle id="forestFinish" r="2.5" fill="#ffb95a"/></svg>
-    <button id="descentStart" class="secondary">开始雾岭下行</button>
-    <h3>追击赛</h3>
-    <p>夜港高架 · 约 20–35 秒<br>对手领先 80 米出发，先到终点获胜；失败或平局后可以重试。</p>
-    <button id="pursuitStart" class="secondary">开始追击赛</button>
-    <h3>检查点续时</h3>
-    <p>夜港高架 · 约 25–35 秒<br>初始 9 秒，每过一个检查点增加 7 秒，在时间耗尽前到达终点；失败后可以重试。</p>
-    <button id="checkpointStart" class="secondary">开始续时挑战</button>
+    <section class="modeCard">
+      <h3>末位淘汰赛</h3>
+      <p>夜港高架 · 约 2–3 分钟<br>每圈淘汰最后一位车手，坚持到最后获胜。出局后可以重试。</p>
+      <button id="eliminationStart" class="primary">开始淘汰赛</button>
+    </section>
+    <section class="modeCard modeCardForest">
+      <h3>雾岭下行</h3>
+      <p><span id="descentDetails">雾岭森林 · 约 1 分钟</span><br>从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。</p>
+      <svg viewBox="0 0 100 100" role="img" aria-label="雾岭下行单程路线预览，青色为起点，橙色为终点"><path id="forestPreview" fill="none" stroke="#66faff" stroke-width="2"/><circle id="forestOrigin" r="2.5" fill="#66faff"/><circle id="forestFinish" r="2.5" fill="#ffb95a"/></svg>
+      <button id="descentStart" class="secondary">开始雾岭下行</button>
+    </section>
+    <section class="modeCard">
+      <h3>追击赛</h3>
+      <p>夜港高架 · 约 20–35 秒<br>对手领先 80 米出发，先到终点获胜；失败或平局后可以重试。</p>
+      <button id="pursuitStart" class="secondary">开始追击赛</button>
+    </section>
+    <section class="modeCard">
+      <h3>检查点续时</h3>
+      <p>夜港高架 · 约 25–35 秒<br>初始 9 秒，每过一个检查点增加 7 秒，在时间耗尽前到达终点；失败后可以重试。</p>
+      <button id="checkpointStart" class="secondary">开始续时挑战</button>
+    </section>
   </dialog>
   <dialog id="career" aria-labelledby="careerTitle">
     <div class="careerHead"><h2 id="careerTitle">车手生涯</h2><button id="careerClose" class="icon" aria-label="关闭生涯">×</button></div>
@@ -206,7 +214,7 @@
     </footer>
   </dialog>
   <dialog id="routes" aria-labelledby="routesTitle">
-    <div class="careerHead"><h2 id="routesTitle">无限赛道</h2><button id="routesClose" aria-label="返回选图">×</button></div>
+    <div class="careerHead"><h2 id="routesTitle">无限赛道</h2><button id="routesClose" class="icon" aria-label="返回选图">×</button></div>
     <div id="routeCard">
       <svg viewBox="0 0 100 100" aria-hidden="true"><path id="bookPath" stroke-width="4" fill="none" stroke-linejoin="round"/><circle id="bookOrigin" r="5" fill="#fff"/></svg>
       <div><em id="bookCode"></em><b id="bookName"></b><small id="bookSurface"></small><small id="bookLength"></small></div>
@@ -345,14 +353,14 @@
             <div class="acInfo">编号 <b id="acMyNo">—</b> · 用户名 <b id="acMyName">—</b></div>
           </div>
         </div>
-        <div class="acSection">
+        <div class="acSection acNameSection">
           <span class="acSectionTitle">账号设置</span>
           <div class="acRow">
             <label class="acField">改用户名 <input id="acNewName" maxlength="16" autocomplete="off" autocapitalize="off" placeholder="1–16 位字母或数字，区分大小写"></label>
             <button class="secondary" id="acSetName">保存用户名</button>
           </div>
         </div>
-        <div class="acSection">
+        <div class="acSection acSyncSection">
           <div class="acSep">进度同步状态</div>
           <div class="acSyncPair" id="acSyncPair" data-diff="0">
             <div class="acSyncCard">

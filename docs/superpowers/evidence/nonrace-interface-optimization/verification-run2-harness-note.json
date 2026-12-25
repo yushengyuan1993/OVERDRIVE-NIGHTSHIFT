@@ -1,0 +1,12 @@
+{
+  "at": "2026-12-25T06:53:10.005Z",
+  "label": "verification-run2（第二次运行）测试脚本问题摘要；原始 run2 日志未单独留存，本文件据当轮终端输出如实记录",
+  "total": 323,
+  "passed": 309,
+  "failed": 14,
+  "failedItems": "14 个视口/登录态组合的「流程异常」均在同一处超时：确认弹窗 acConfirmCancel 点击后未关闭",
+  "error": "page.waitForFunction: Timeout 5000ms exceeded (tests/nonrace-interface-optimization.cjs 约 line 526)",
+  "cause": "测试脚本直接 showModal() 打开 acConfirm，未调用产品 confirmOverride()，因此未绑定 ok/cancel 的 onclick；点击取消不会关闭。产品真实确认流程未修改。",
+  "fix": "测试确认弹窗布局后改用原生 Escape 关闭并等待 dialog 关闭；真实确认点击流程由现有 cloud-save 测试覆盖。",
+  "finalRun": "verification.json：351/351 通过（165.7s）"
+}

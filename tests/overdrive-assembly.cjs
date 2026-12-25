@@ -16,7 +16,7 @@ const TOOL = path.join(ROOT, 'tools/assemble-overdrive.cjs');
 const SRC_DIR = path.join(ROOT, 'src/overdrive');
 const TEMPLATE = path.join(SRC_DIR, 'template.html');
 const ROOT_HTML = path.join(ROOT, 'overdrive.html');
-const EXPECTED_BASELINE_SHA256 = 'af9e5798afad1fa8fa7e5bb3d2fdb4c290bb7923f4726a8e711ea37302de3180';
+const EXPECTED_BASELINE_SHA256 = '6246824e6a715a161106c74059b548f98f3a6e339d121185961c505208664d31';
 const NESTED = { token: '{{OVERDRIVE:maps.js}}', file: 'maps.js', host: 'game.js' };
 const PLACEHOLDERS = [
   { token: '{{OVERDRIVE:game.css}}', file: 'game.css', tag: 'style' },

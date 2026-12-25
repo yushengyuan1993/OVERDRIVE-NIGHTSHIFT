@@ -1,0 +1,8758 @@
+[
+  {
+    "tag": "p375-out",
+    "vp": {
+      "key": "p375",
+      "w": 375,
+      "h": 667,
+      "touch": true
+    },
+    "loggedIn": false,
+    "home": {
+      "toolbar": [
+        {
+          "id": "dailyButton",
+          "x": 8,
+          "y": 14,
+          "w": 44,
+          "h": 44,
+          "font": "11px",
+          "text": "每日挑战"
+        },
+        {
+          "id": "accountButton",
+          "x": 64,
+          "y": 14,
+          "w": 44,
+          "h": 44,
+          "font": "12px",
+          "text": "账号"
+        },
+        {
+          "id": "careerButton",
+          "x": 121,
+          "y": 14,
+          "w": 44,
+          "h": 44,
+          "font": "13px",
+          "text": "生涯 LV.11"
+        },
+        {
+          "id": "difficulty",
+          "x": 177,
+          "y": 14,
+          "w": 77,
+          "h": 44,
+          "font": "13px",
+          "text": "难度 · 专业"
+        },
+        {
+          "id": "garageButton",
+          "x": 267,
+          "y": 14,
+          "w": 44,
+          "h": 44,
+          "font": "13px",
+          "text": "车库"
+        },
+        {
+          "id": "moreTools",
+          "x": 323,
+          "y": 14,
+          "w": 44,
+          "h": 44,
+          "font": "16px",
+          "text": ""
+        },
+        {
+          "id": "legacyTrial",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "16px",
+          "text": "经典规则计时"
+        },
+        {
+          "id": "sound",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "16px",
+          "text": "声音"
+        },
+        {
+          "id": "help",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "16px",
+          "text": "驾驶说明"
+        },
+        {
+          "id": "immerse",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "16px",
+          "text": "横屏沉浸"
+        }
+      ],
+      "bodyOverflow": false
+    },
+    "panels": {
+      "garage": {
+        "leaveGarage": {
+          "w": 86,
+          "h": 44,
+          "top": 4,
+          "bottom": 48,
+          "hit": true
+        },
+        "turntable": {
+          "w": 351,
+          "h": 259,
+          "top": 48,
+          "bottom": 307,
+          "hit": true
+        },
+        "zoomOut": {
+          "w": 44,
+          "h": 44,
+          "top": 307,
+          "bottom": 351,
+          "hit": true
+        },
+        "resetView": {
+          "w": 44,
+          "h": 44,
+          "top": 307,
+          "bottom": 351,
+          "hit": true
+        },
+        "zoomIn": {
+          "w": 44,
+          "h": 44,
+          "top": 307,
+          "bottom": 351,
+          "hit": true
+        },
+        "prevCar": {
+          "w": 44,
+          "h": 44,
+          "top": 382,
+          "bottom": 426,
+          "hit": true
+        },
+        "nextCar": {
+          "w": 44,
+          "h": 44,
+          "top": 382,
+          "bottom": 426,
+          "hit": true
+        },
+        "useCar": {
+          "w": 325,
+          "h": 44,
+          "top": 602,
+          "bottom": 646,
+          "hit": true
+        }
+      },
+      "modes": {
+        "open": true,
+        "top": 23,
+        "bottom": 644,
+        "h": 620,
+        "w": 349,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": true,
+        "scrollH": 949,
+        "clientH": 618,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "modesClose",
+            "w": 44,
+            "h": 44,
+            "top": 52,
+            "bottom": 96,
+            "hit": true
+          },
+          {
+            "id": "eliminationStart",
+            "w": 291,
+            "h": 56,
+            "top": 228,
+            "bottom": 284,
+            "hit": true
+          },
+          {
+            "id": "descentStart",
+            "w": 291,
+            "h": 56,
+            "top": 515,
+            "bottom": 571,
+            "hit": true
+          },
+          {
+            "id": "pursuitStart",
+            "w": 291,
+            "h": 56,
+            "top": 587,
+            "bottom": 643,
+            "hit": true
+          },
+          {
+            "id": "checkpointStart",
+            "w": 291,
+            "h": 56,
+            "top": 586,
+            "bottom": 642,
+            "hit": true
+          }
+        ]
+      },
+      "career": {
+        "open": true,
+        "top": 10,
+        "bottom": 657,
+        "h": 647,
+        "w": 353,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": true,
+        "scrollH": 659,
+        "clientH": 645,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "careerClose",
+            "w": 44,
+            "h": 44,
+            "top": 23,
+            "bottom": 67,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 76,
+            "h": 44,
+            "top": 177,
+            "bottom": 221,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 76,
+            "h": 44,
+            "top": 177,
+            "bottom": 221,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 76,
+            "h": 44,
+            "top": 177,
+            "bottom": 221,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 76,
+            "h": 44,
+            "top": 177,
+            "bottom": 221,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 275,
+            "bottom": 319,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 345,
+            "bottom": 389,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 415,
+            "bottom": 459,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 514,
+            "bottom": 558,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 563,
+            "bottom": 607,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 563,
+            "bottom": 607,
+            "hit": true
+          }
+        ]
+      },
+      "guide": {
+        "open": true,
+        "top": 63,
+        "bottom": 604,
+        "h": 541,
+        "w": 349,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 539,
+        "clientH": 539,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "guideMix",
+            "w": 150,
+            "h": 44,
+            "top": 541,
+            "bottom": 585,
+            "hit": true
+          },
+          {
+            "id": "understood",
+            "w": 149,
+            "h": 44,
+            "top": 541,
+            "bottom": 585,
+            "hit": true
+          }
+        ]
+      },
+      "mixer": {
+        "open": true,
+        "top": 153,
+        "bottom": 515,
+        "h": 362,
+        "w": 353,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 360,
+        "clientH": 360,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "mixClose",
+            "w": 44,
+            "h": 44,
+            "top": 170,
+            "bottom": 214,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 205,
+            "h": 44,
+            "top": 224,
+            "bottom": 268,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 191,
+            "h": 44,
+            "top": 268,
+            "bottom": 312,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 191,
+            "h": 44,
+            "top": 312,
+            "bottom": 356,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 191,
+            "h": 44,
+            "top": 356,
+            "bottom": 400,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 191,
+            "h": 44,
+            "top": 400,
+            "bottom": 444,
+            "hit": true
+          },
+          {
+            "id": "mixReset",
+            "w": 150,
+            "h": 44,
+            "top": 454,
+            "bottom": 498,
+            "hit": true
+          },
+          {
+            "id": "mixMute",
+            "w": 150,
+            "h": 44,
+            "top": 454,
+            "bottom": 498,
+            "hit": true
+          }
+        ]
+      },
+      "routes": {
+        "open": true,
+        "top": 10,
+        "bottom": 657,
+        "h": 647,
+        "w": 353,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": true,
+        "scrollH": 723,
+        "clientH": 645,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "routesClose",
+            "w": 44,
+            "h": 44,
+            "top": 29,
+            "bottom": 73,
+            "hit": true
+          },
+          {
+            "id": "newRoute",
+            "w": 311,
+            "h": 44,
+            "top": 209,
+            "bottom": 253,
+            "hit": true
+          },
+          {
+            "id": "routeStyleH",
+            "w": 82,
+            "h": 44,
+            "top": 261,
+            "bottom": 305,
+            "hit": true
+          },
+          {
+            "id": "routeStyleT",
+            "w": 82,
+            "h": 44,
+            "top": 261,
+            "bottom": 305,
+            "hit": true
+          },
+          {
+            "id": "routeStyleM",
+            "w": 82,
+            "h": 44,
+            "top": 261,
+            "bottom": 305,
+            "hit": true
+          },
+          {
+            "id": "routeInput",
+            "w": 232,
+            "h": 44,
+            "top": 319,
+            "bottom": 363,
+            "hit": true
+          },
+          {
+            "id": "importRoute",
+            "w": 72,
+            "h": 44,
+            "top": 319,
+            "bottom": 363,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 152,
+            "h": 46,
+            "top": 429,
+            "bottom": 475,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 152,
+            "h": 46,
+            "top": 429,
+            "bottom": 475,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 152,
+            "h": 46,
+            "top": 481,
+            "bottom": 527,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 152,
+            "h": 46,
+            "top": 481,
+            "bottom": 527,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 152,
+            "h": 46,
+            "top": 533,
+            "bottom": 579,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 152,
+            "h": 46,
+            "top": 533,
+            "bottom": 579,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 152,
+            "h": 46,
+            "top": 610,
+            "bottom": 656,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 152,
+            "h": 46,
+            "top": 610,
+            "bottom": 656,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 152,
+            "h": 46,
+            "top": 610,
+            "bottom": 656,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 152,
+            "h": 46,
+            "top": 610,
+            "bottom": 656,
+            "hit": true
+          }
+        ]
+      },
+      "series": {
+        "open": true,
+        "top": 119,
+        "bottom": 548,
+        "h": 429,
+        "w": 353,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 429,
+        "clientH": 429,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "miniCup",
+            "w": 157,
+            "h": 44,
+            "top": 132,
+            "bottom": 176,
+            "hit": true
+          },
+          {
+            "id": "worldCup",
+            "w": 157,
+            "h": 44,
+            "top": 132,
+            "bottom": 176,
+            "hit": true
+          },
+          {
+            "id": "cupQuit",
+            "w": 110,
+            "h": 44,
+            "top": 491,
+            "bottom": 535,
+            "hit": true
+          },
+          {
+            "id": "cupRace",
+            "w": 204,
+            "h": 44,
+            "top": 491,
+            "bottom": 535,
+            "hit": true
+          }
+        ]
+      },
+      "daily": {
+        "open": true,
+        "top": 95,
+        "bottom": 572,
+        "h": 478,
+        "w": 353,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 476,
+        "clientH": 476,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "dailyClose",
+            "w": 44,
+            "h": 44,
+            "top": 112,
+            "bottom": 156,
+            "hit": true
+          },
+          {
+            "id": "dailyGhostConsent",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "dailyStart",
+            "w": 311,
+            "h": 44,
+            "top": 291,
+            "bottom": 335,
+            "hit": true
+          },
+          {
+            "id": "dailyShare",
+            "w": 311,
+            "h": 44,
+            "top": 343,
+            "bottom": 387,
+            "hit": true
+          },
+          {
+            "id": "weekendCupButton",
+            "w": 311,
+            "h": 44,
+            "top": 395,
+            "bottom": 439,
+            "hit": true
+          }
+        ]
+      },
+      "account": {
+        "open": true,
+        "top": 124,
+        "bottom": 543,
+        "h": 419,
+        "w": 349,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 417,
+        "clientH": 417,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "accountClose",
+            "w": 44,
+            "h": 44,
+            "top": 153,
+            "bottom": 197,
+            "hit": true
+          },
+          {
+            "id": "acTabLogin",
+            "w": 94,
+            "h": 44,
+            "top": 250,
+            "bottom": 294,
+            "hit": true
+          },
+          {
+            "id": "acTabCreate",
+            "w": 94,
+            "h": 44,
+            "top": 250,
+            "bottom": 294,
+            "hit": true
+          },
+          {
+            "id": "acTabRecover",
+            "w": 94,
+            "h": 44,
+            "top": 250,
+            "bottom": 294,
+            "hit": true
+          },
+          {
+            "id": "acLoginType",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acIdentity",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acCode",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acLogin",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acNewUser",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acCreate",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acRecoverNo",
+            "w": 291,
+            "h": 44,
+            "top": 360,
+            "bottom": 404,
+            "hit": true
+          },
+          {
+            "id": "acRecoverCode",
+            "w": 291,
+            "h": 44,
+            "top": 426,
+            "bottom": 470,
+            "hit": true
+          },
+          {
+            "id": "acRecover",
+            "w": 291,
+            "h": 44,
+            "top": 470,
+            "bottom": 514,
+            "hit": true
+          },
+          {
+            "id": "acNewName",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acSetName",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acUpload",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acRestore",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acRefreshSync",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acExport",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acUndo",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acRefresh",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acLogout",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          }
+        ]
+      },
+      "confirm": {
+        "open": true,
+        "top": 213,
+        "bottom": 454,
+        "h": 241,
+        "w": 349,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 239,
+        "clientH": 239,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "acConfirmOk",
+            "w": 291,
+            "h": 44,
+            "top": 329,
+            "bottom": 373,
+            "hit": true
+          },
+          {
+            "id": "acConfirmCancel",
+            "w": 291,
+            "h": 44,
+            "top": 381,
+            "bottom": 425,
+            "hit": true
+          }
+        ]
+      },
+      "panel": {
+        "open": true,
+        "top": 132,
+        "bottom": 535,
+        "h": 404,
+        "w": 349,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 402,
+        "clientH": 402,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "resume",
+            "w": 307,
+            "h": 44,
+            "top": 318,
+            "bottom": 362,
+            "hit": true
+          },
+          {
+            "id": "pauseImmerse",
+            "w": 150,
+            "h": 44,
+            "top": 370,
+            "bottom": 414,
+            "hit": true
+          },
+          {
+            "id": "pauseMix",
+            "w": 150,
+            "h": 44,
+            "top": 370,
+            "bottom": 414,
+            "hit": true
+          },
+          {
+            "id": "again",
+            "w": 307,
+            "h": 44,
+            "top": 422,
+            "bottom": 466,
+            "hit": true
+          },
+          {
+            "id": "exit",
+            "w": 307,
+            "h": 44,
+            "top": 474,
+            "bottom": 518,
+            "hit": true
+          }
+        ]
+      }
+    },
+    "errors": []
+  },
+  {
+    "tag": "p375-in",
+    "vp": {
+      "key": "p375",
+      "w": 375,
+      "h": 667,
+      "touch": true
+    },
+    "loggedIn": true,
+    "home": {
+      "toolbar": [
+        {
+          "id": "dailyButton",
+          "x": 8,
+          "y": 14,
+          "w": 44,
+          "h": 44,
+          "font": "11px",
+          "text": "每日挑战"
+        },
+        {
+          "id": "accountButton",
+          "x": 64,
+          "y": 14,
+          "w": 44,
+          "h": 44,
+          "font": "12px",
+          "text": "已登录"
+        },
+        {
+          "id": "careerButton",
+          "x": 121,
+          "y": 14,
+          "w": 44,
+          "h": 44,
+          "font": "13px",
+          "text": "生涯 LV.11"
+        },
+        {
+          "id": "difficulty",
+          "x": 177,
+          "y": 14,
+          "w": 77,
+          "h": 44,
+          "font": "13px",
+          "text": "难度 · 专业"
+        },
+        {
+          "id": "garageButton",
+          "x": 267,
+          "y": 14,
+          "w": 44,
+          "h": 44,
+          "font": "13px",
+          "text": "车库"
+        },
+        {
+          "id": "moreTools",
+          "x": 323,
+          "y": 14,
+          "w": 44,
+          "h": 44,
+          "font": "16px",
+          "text": ""
+        },
+        {
+          "id": "legacyTrial",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "16px",
+          "text": "经典规则计时"
+        },
+        {
+          "id": "sound",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "16px",
+          "text": "声音"
+        },
+        {
+          "id": "help",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "16px",
+          "text": "驾驶说明"
+        },
+        {
+          "id": "immerse",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "16px",
+          "text": "横屏沉浸"
+        }
+      ],
+      "bodyOverflow": false
+    },
+    "panels": {
+      "garage": {
+        "leaveGarage": {
+          "w": 86,
+          "h": 44,
+          "top": 4,
+          "bottom": 48,
+          "hit": true
+        },
+        "turntable": {
+          "w": 351,
+          "h": 259,
+          "top": 48,
+          "bottom": 307,
+          "hit": true
+        },
+        "zoomOut": {
+          "w": 44,
+          "h": 44,
+          "top": 307,
+          "bottom": 351,
+          "hit": true
+        },
+        "resetView": {
+          "w": 44,
+          "h": 44,
+          "top": 307,
+          "bottom": 351,
+          "hit": true
+        },
+        "zoomIn": {
+          "w": 44,
+          "h": 44,
+          "top": 307,
+          "bottom": 351,
+          "hit": true
+        },
+        "prevCar": {
+          "w": 44,
+          "h": 44,
+          "top": 382,
+          "bottom": 426,
+          "hit": true
+        },
+        "nextCar": {
+          "w": 44,
+          "h": 44,
+          "top": 382,
+          "bottom": 426,
+          "hit": true
+        },
+        "useCar": {
+          "w": 325,
+          "h": 44,
+          "top": 602,
+          "bottom": 646,
+          "hit": true
+        }
+      },
+      "modes": {
+        "open": true,
+        "top": 23,
+        "bottom": 644,
+        "h": 620,
+        "w": 349,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": true,
+        "scrollH": 949,
+        "clientH": 618,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "modesClose",
+            "w": 44,
+            "h": 44,
+            "top": 52,
+            "bottom": 96,
+            "hit": true
+          },
+          {
+            "id": "eliminationStart",
+            "w": 291,
+            "h": 56,
+            "top": 228,
+            "bottom": 284,
+            "hit": true
+          },
+          {
+            "id": "descentStart",
+            "w": 291,
+            "h": 56,
+            "top": 515,
+            "bottom": 571,
+            "hit": true
+          },
+          {
+            "id": "pursuitStart",
+            "w": 291,
+            "h": 56,
+            "top": 587,
+            "bottom": 643,
+            "hit": true
+          },
+          {
+            "id": "checkpointStart",
+            "w": 291,
+            "h": 56,
+            "top": 586,
+            "bottom": 642,
+            "hit": true
+          }
+        ]
+      },
+      "career": {
+        "open": true,
+        "top": 10,
+        "bottom": 657,
+        "h": 647,
+        "w": 353,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": true,
+        "scrollH": 659,
+        "clientH": 645,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "careerClose",
+            "w": 44,
+            "h": 44,
+            "top": 23,
+            "bottom": 67,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 76,
+            "h": 44,
+            "top": 177,
+            "bottom": 221,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 76,
+            "h": 44,
+            "top": 177,
+            "bottom": 221,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 76,
+            "h": 44,
+            "top": 177,
+            "bottom": 221,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 76,
+            "h": 44,
+            "top": 177,
+            "bottom": 221,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 275,
+            "bottom": 319,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 345,
+            "bottom": 389,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 415,
+            "bottom": 459,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 514,
+            "bottom": 558,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 563,
+            "bottom": 607,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 563,
+            "bottom": 607,
+            "hit": true
+          }
+        ]
+      },
+      "guide": {
+        "open": true,
+        "top": 63,
+        "bottom": 604,
+        "h": 541,
+        "w": 349,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 539,
+        "clientH": 539,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "guideMix",
+            "w": 150,
+            "h": 44,
+            "top": 541,
+            "bottom": 585,
+            "hit": true
+          },
+          {
+            "id": "understood",
+            "w": 149,
+            "h": 44,
+            "top": 541,
+            "bottom": 585,
+            "hit": true
+          }
+        ]
+      },
+      "mixer": {
+        "open": true,
+        "top": 153,
+        "bottom": 515,
+        "h": 362,
+        "w": 353,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 360,
+        "clientH": 360,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "mixClose",
+            "w": 44,
+            "h": 44,
+            "top": 170,
+            "bottom": 214,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 205,
+            "h": 44,
+            "top": 224,
+            "bottom": 268,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 191,
+            "h": 44,
+            "top": 268,
+            "bottom": 312,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 191,
+            "h": 44,
+            "top": 312,
+            "bottom": 356,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 191,
+            "h": 44,
+            "top": 356,
+            "bottom": 400,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 191,
+            "h": 44,
+            "top": 400,
+            "bottom": 444,
+            "hit": true
+          },
+          {
+            "id": "mixReset",
+            "w": 150,
+            "h": 44,
+            "top": 454,
+            "bottom": 498,
+            "hit": true
+          },
+          {
+            "id": "mixMute",
+            "w": 150,
+            "h": 44,
+            "top": 454,
+            "bottom": 498,
+            "hit": true
+          }
+        ]
+      },
+      "routes": {
+        "open": true,
+        "top": 10,
+        "bottom": 657,
+        "h": 647,
+        "w": 353,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": true,
+        "scrollH": 723,
+        "clientH": 645,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "routesClose",
+            "w": 44,
+            "h": 44,
+            "top": 29,
+            "bottom": 73,
+            "hit": true
+          },
+          {
+            "id": "newRoute",
+            "w": 311,
+            "h": 44,
+            "top": 209,
+            "bottom": 253,
+            "hit": true
+          },
+          {
+            "id": "routeStyleH",
+            "w": 82,
+            "h": 44,
+            "top": 261,
+            "bottom": 305,
+            "hit": true
+          },
+          {
+            "id": "routeStyleT",
+            "w": 82,
+            "h": 44,
+            "top": 261,
+            "bottom": 305,
+            "hit": true
+          },
+          {
+            "id": "routeStyleM",
+            "w": 82,
+            "h": 44,
+            "top": 261,
+            "bottom": 305,
+            "hit": true
+          },
+          {
+            "id": "routeInput",
+            "w": 232,
+            "h": 44,
+            "top": 319,
+            "bottom": 363,
+            "hit": true
+          },
+          {
+            "id": "importRoute",
+            "w": 72,
+            "h": 44,
+            "top": 319,
+            "bottom": 363,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 152,
+            "h": 46,
+            "top": 429,
+            "bottom": 475,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 152,
+            "h": 46,
+            "top": 429,
+            "bottom": 475,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 152,
+            "h": 46,
+            "top": 481,
+            "bottom": 527,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 152,
+            "h": 46,
+            "top": 481,
+            "bottom": 527,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 152,
+            "h": 46,
+            "top": 533,
+            "bottom": 579,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 152,
+            "h": 46,
+            "top": 533,
+            "bottom": 579,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 152,
+            "h": 46,
+            "top": 610,
+            "bottom": 656,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 152,
+            "h": 46,
+            "top": 610,
+            "bottom": 656,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 152,
+            "h": 46,
+            "top": 610,
+            "bottom": 656,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 152,
+            "h": 46,
+            "top": 610,
+            "bottom": 656,
+            "hit": true
+          }
+        ]
+      },
+      "series": {
+        "open": true,
+        "top": 119,
+        "bottom": 548,
+        "h": 429,
+        "w": 353,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 429,
+        "clientH": 429,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "miniCup",
+            "w": 157,
+            "h": 44,
+            "top": 132,
+            "bottom": 176,
+            "hit": true
+          },
+          {
+            "id": "worldCup",
+            "w": 157,
+            "h": 44,
+            "top": 132,
+            "bottom": 176,
+            "hit": true
+          },
+          {
+            "id": "cupQuit",
+            "w": 110,
+            "h": 44,
+            "top": 491,
+            "bottom": 535,
+            "hit": true
+          },
+          {
+            "id": "cupRace",
+            "w": 204,
+            "h": 44,
+            "top": 491,
+            "bottom": 535,
+            "hit": true
+          }
+        ]
+      },
+      "daily": {
+        "open": true,
+        "top": 43,
+        "bottom": 624,
+        "h": 582,
+        "w": 353,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 580,
+        "clientH": 580,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "dailyClose",
+            "w": 44,
+            "h": 44,
+            "top": 60,
+            "bottom": 104,
+            "hit": true
+          },
+          {
+            "id": "dailyGhostConsent",
+            "w": 22,
+            "h": 22,
+            "top": 250,
+            "bottom": 272,
+            "hit": true
+          },
+          {
+            "id": "dailyStart",
+            "w": 311,
+            "h": 44,
+            "top": 291,
+            "bottom": 335,
+            "hit": true
+          },
+          {
+            "id": "dailyShare",
+            "w": 311,
+            "h": 44,
+            "top": 343,
+            "bottom": 387,
+            "hit": true
+          },
+          {
+            "id": "weekendCupButton",
+            "w": 311,
+            "h": 44,
+            "top": 395,
+            "bottom": 439,
+            "hit": true
+          },
+          {
+            "id": "dailyGhostManage",
+            "w": 311,
+            "h": 44,
+            "top": 447,
+            "bottom": 491,
+            "hit": true
+          }
+        ]
+      },
+      "account": {
+        "open": true,
+        "top": 23,
+        "bottom": 644,
+        "h": 620,
+        "w": 349,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 618,
+        "clientH": 618,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "accountClose",
+            "w": 44,
+            "h": 44,
+            "top": 52,
+            "bottom": 96,
+            "hit": true
+          },
+          {
+            "id": "acTabLogin",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acTabCreate",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acTabRecover",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acLoginType",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acIdentity",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acCode",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acLogin",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acNewUser",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acCreate",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acRecoverNo",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acRecoverCode",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acRecover",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acNewName",
+            "w": 134,
+            "h": 44,
+            "top": 292,
+            "bottom": 336,
+            "hit": true
+          },
+          {
+            "id": "acSetName",
+            "w": 148,
+            "h": 44,
+            "top": 292,
+            "bottom": 336,
+            "hit": true
+          },
+          {
+            "id": "acUpload",
+            "w": 141,
+            "h": 44,
+            "top": 571,
+            "bottom": 615,
+            "hit": true
+          },
+          {
+            "id": "acRestore",
+            "w": 141,
+            "h": 44,
+            "top": 571,
+            "bottom": 615,
+            "hit": true
+          },
+          {
+            "id": "acRefreshSync",
+            "w": 291,
+            "h": 44,
+            "top": 571,
+            "bottom": 615,
+            "hit": true
+          },
+          {
+            "id": "acExport",
+            "w": 291,
+            "h": 44,
+            "top": 571,
+            "bottom": 615,
+            "hit": true
+          },
+          {
+            "id": "acUndo",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acRefresh",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acLogout",
+            "w": 291,
+            "h": 44,
+            "top": 571,
+            "bottom": 615,
+            "hit": true
+          }
+        ]
+      },
+      "confirm": {
+        "open": true,
+        "top": 213,
+        "bottom": 454,
+        "h": 241,
+        "w": 349,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 239,
+        "clientH": 239,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "acConfirmOk",
+            "w": 291,
+            "h": 44,
+            "top": 329,
+            "bottom": 373,
+            "hit": true
+          },
+          {
+            "id": "acConfirmCancel",
+            "w": 291,
+            "h": 44,
+            "top": 381,
+            "bottom": 425,
+            "hit": true
+          }
+        ]
+      },
+      "panel": {
+        "open": true,
+        "top": 132,
+        "bottom": 535,
+        "h": 404,
+        "w": 349,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 402,
+        "clientH": 402,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "resume",
+            "w": 307,
+            "h": 44,
+            "top": 318,
+            "bottom": 362,
+            "hit": true
+          },
+          {
+            "id": "pauseImmerse",
+            "w": 150,
+            "h": 44,
+            "top": 370,
+            "bottom": 414,
+            "hit": true
+          },
+          {
+            "id": "pauseMix",
+            "w": 150,
+            "h": 44,
+            "top": 370,
+            "bottom": 414,
+            "hit": true
+          },
+          {
+            "id": "again",
+            "w": 307,
+            "h": 44,
+            "top": 422,
+            "bottom": 466,
+            "hit": true
+          },
+          {
+            "id": "exit",
+            "w": 307,
+            "h": 44,
+            "top": 474,
+            "bottom": 518,
+            "hit": true
+          }
+        ]
+      }
+    },
+    "errors": []
+  },
+  {
+    "tag": "p390-out",
+    "vp": {
+      "key": "p390",
+      "w": 390,
+      "h": 844,
+      "touch": true
+    },
+    "loggedIn": false,
+    "home": {
+      "toolbar": [
+        {
+          "id": "dailyButton",
+          "x": 8,
+          "y": 14,
+          "w": 44,
+          "h": 44,
+          "font": "11px",
+          "text": "每日挑战"
+        },
+        {
+          "id": "accountButton",
+          "x": 61,
+          "y": 14,
+          "w": 44,
+          "h": 44,
+          "font": "12px",
+          "text": "账号"
+        },
+        {
+          "id": "careerButton",
+          "x": 114,
+          "y": 14,
+          "w": 77,
+          "h": 44,
+          "font": "13px",
+          "text": "生涯 LV.11"
+        },
+        {
+          "id": "difficulty",
+          "x": 200,
+          "y": 14,
+          "w": 77,
+          "h": 44,
+          "font": "13px",
+          "text": "难度 · 专业"
+        },
+        {
+          "id": "garageButton",
+          "x": 285,
+          "y": 14,
+          "w": 44,
+          "h": 44,
+          "font": "13px",
+          "text": "车库"
+        },
+        {
+          "id": "moreTools",
+          "x": 338,
+          "y": 14,
+          "w": 44,
+          "h": 44,
+          "font": "16px",
+          "text": ""
+        },
+        {
+          "id": "legacyTrial",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "16px",
+          "text": "经典规则计时"
+        },
+        {
+          "id": "sound",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "16px",
+          "text": "声音"
+        },
+        {
+          "id": "help",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "16px",
+          "text": "驾驶说明"
+        },
+        {
+          "id": "immerse",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "16px",
+          "text": "横屏沉浸"
+        }
+      ],
+      "bodyOverflow": false
+    },
+    "panels": {
+      "garage": {
+        "leaveGarage": {
+          "w": 86,
+          "h": 44,
+          "top": 8,
+          "bottom": 52,
+          "hit": true
+        },
+        "turntable": {
+          "w": 366,
+          "h": 271,
+          "top": 52,
+          "bottom": 323,
+          "hit": true
+        },
+        "zoomOut": {
+          "w": 44,
+          "h": 44,
+          "top": 323,
+          "bottom": 367,
+          "hit": true
+        },
+        "resetView": {
+          "w": 44,
+          "h": 44,
+          "top": 323,
+          "bottom": 367,
+          "hit": true
+        },
+        "zoomIn": {
+          "w": 44,
+          "h": 44,
+          "top": 323,
+          "bottom": 367,
+          "hit": true
+        },
+        "prevCar": {
+          "w": 44,
+          "h": 44,
+          "top": 414,
+          "bottom": 458,
+          "hit": true
+        },
+        "nextCar": {
+          "w": 44,
+          "h": 44,
+          "top": 414,
+          "bottom": 458,
+          "hit": true
+        },
+        "useCar": {
+          "w": 334,
+          "h": 48,
+          "top": 770,
+          "bottom": 818,
+          "hit": true
+        }
+      },
+      "modes": {
+        "open": true,
+        "top": 30,
+        "bottom": 814,
+        "h": 785,
+        "w": 363,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": true,
+        "scrollH": 949,
+        "clientH": 783,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "modesClose",
+            "w": 44,
+            "h": 44,
+            "top": 59,
+            "bottom": 103,
+            "hit": true
+          },
+          {
+            "id": "eliminationStart",
+            "w": 305,
+            "h": 56,
+            "top": 234,
+            "bottom": 290,
+            "hit": true
+          },
+          {
+            "id": "descentStart",
+            "w": 305,
+            "h": 56,
+            "top": 521,
+            "bottom": 577,
+            "hit": true
+          },
+          {
+            "id": "pursuitStart",
+            "w": 305,
+            "h": 56,
+            "top": 708,
+            "bottom": 764,
+            "hit": true
+          },
+          {
+            "id": "checkpointStart",
+            "w": 305,
+            "h": 56,
+            "top": 758,
+            "bottom": 814,
+            "hit": true
+          }
+        ]
+      },
+      "career": {
+        "open": true,
+        "top": 42,
+        "bottom": 802,
+        "h": 760,
+        "w": 367,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 758,
+        "clientH": 758,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "careerClose",
+            "w": 44,
+            "h": 44,
+            "top": 55,
+            "bottom": 99,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 79,
+            "h": 44,
+            "top": 209,
+            "bottom": 253,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 79,
+            "h": 44,
+            "top": 209,
+            "bottom": 253,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 79,
+            "h": 44,
+            "top": 209,
+            "bottom": 253,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 79,
+            "h": 44,
+            "top": 209,
+            "bottom": 253,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 307,
+            "bottom": 351,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 377,
+            "bottom": 421,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 447,
+            "bottom": 491,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 546,
+            "bottom": 590,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 616,
+            "bottom": 660,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 686,
+            "bottom": 730,
+            "hit": true
+          }
+        ]
+      },
+      "guide": {
+        "open": true,
+        "top": 88,
+        "bottom": 756,
+        "h": 668,
+        "w": 363,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 666,
+        "clientH": 666,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "guideMix",
+            "w": 149,
+            "h": 44,
+            "top": 683,
+            "bottom": 727,
+            "hit": true
+          },
+          {
+            "id": "understood",
+            "w": 148,
+            "h": 44,
+            "top": 683,
+            "bottom": 727,
+            "hit": true
+          }
+        ]
+      },
+      "mixer": {
+        "open": true,
+        "top": 241,
+        "bottom": 603,
+        "h": 362,
+        "w": 367,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 360,
+        "clientH": 360,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "mixClose",
+            "w": 44,
+            "h": 44,
+            "top": 258,
+            "bottom": 302,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 219,
+            "h": 44,
+            "top": 312,
+            "bottom": 356,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 205,
+            "h": 44,
+            "top": 356,
+            "bottom": 400,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 205,
+            "h": 44,
+            "top": 400,
+            "bottom": 444,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 205,
+            "h": 44,
+            "top": 444,
+            "bottom": 488,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 205,
+            "h": 44,
+            "top": 488,
+            "bottom": 532,
+            "hit": true
+          },
+          {
+            "id": "mixReset",
+            "w": 157,
+            "h": 44,
+            "top": 542,
+            "bottom": 586,
+            "hit": true
+          },
+          {
+            "id": "mixMute",
+            "w": 157,
+            "h": 44,
+            "top": 542,
+            "bottom": 586,
+            "hit": true
+          }
+        ]
+      },
+      "routes": {
+        "open": true,
+        "top": 60,
+        "bottom": 784,
+        "h": 725,
+        "w": 367,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 723,
+        "clientH": 723,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "routesClose",
+            "w": 44,
+            "h": 44,
+            "top": 79,
+            "bottom": 123,
+            "hit": true
+          },
+          {
+            "id": "newRoute",
+            "w": 325,
+            "h": 44,
+            "top": 259,
+            "bottom": 303,
+            "hit": true
+          },
+          {
+            "id": "routeStyleH",
+            "w": 87,
+            "h": 44,
+            "top": 311,
+            "bottom": 355,
+            "hit": true
+          },
+          {
+            "id": "routeStyleT",
+            "w": 87,
+            "h": 44,
+            "top": 311,
+            "bottom": 355,
+            "hit": true
+          },
+          {
+            "id": "routeStyleM",
+            "w": 87,
+            "h": 44,
+            "top": 311,
+            "bottom": 355,
+            "hit": true
+          },
+          {
+            "id": "routeInput",
+            "w": 246,
+            "h": 44,
+            "top": 369,
+            "bottom": 413,
+            "hit": true
+          },
+          {
+            "id": "importRoute",
+            "w": 72,
+            "h": 44,
+            "top": 369,
+            "bottom": 413,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 159,
+            "h": 46,
+            "top": 478,
+            "bottom": 524,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 159,
+            "h": 46,
+            "top": 478,
+            "bottom": 524,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 159,
+            "h": 46,
+            "top": 530,
+            "bottom": 576,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 159,
+            "h": 46,
+            "top": 530,
+            "bottom": 576,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 159,
+            "h": 46,
+            "top": 582,
+            "bottom": 628,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 159,
+            "h": 46,
+            "top": 582,
+            "bottom": 628,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 159,
+            "h": 46,
+            "top": 667,
+            "bottom": 713,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 159,
+            "h": 46,
+            "top": 667,
+            "bottom": 713,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 159,
+            "h": 46,
+            "top": 719,
+            "bottom": 765,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 159,
+            "h": 46,
+            "top": 719,
+            "bottom": 765,
+            "hit": true
+          }
+        ]
+      },
+      "series": {
+        "open": true,
+        "top": 208,
+        "bottom": 637,
+        "h": 429,
+        "w": 367,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 429,
+        "clientH": 429,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "miniCup",
+            "w": 164,
+            "h": 44,
+            "top": 221,
+            "bottom": 265,
+            "hit": true
+          },
+          {
+            "id": "worldCup",
+            "w": 164,
+            "h": 44,
+            "top": 221,
+            "bottom": 265,
+            "hit": true
+          },
+          {
+            "id": "cupQuit",
+            "w": 115,
+            "h": 44,
+            "top": 580,
+            "bottom": 624,
+            "hit": true
+          },
+          {
+            "id": "cupRace",
+            "w": 214,
+            "h": 44,
+            "top": 580,
+            "bottom": 624,
+            "hit": true
+          }
+        ]
+      },
+      "daily": {
+        "open": true,
+        "top": 183,
+        "bottom": 661,
+        "h": 478,
+        "w": 367,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 476,
+        "clientH": 476,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "dailyClose",
+            "w": 44,
+            "h": 44,
+            "top": 200,
+            "bottom": 244,
+            "hit": true
+          },
+          {
+            "id": "dailyGhostConsent",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "dailyStart",
+            "w": 325,
+            "h": 44,
+            "top": 380,
+            "bottom": 424,
+            "hit": true
+          },
+          {
+            "id": "dailyShare",
+            "w": 325,
+            "h": 44,
+            "top": 432,
+            "bottom": 476,
+            "hit": true
+          },
+          {
+            "id": "weekendCupButton",
+            "w": 325,
+            "h": 44,
+            "top": 484,
+            "bottom": 528,
+            "hit": true
+          }
+        ]
+      },
+      "account": {
+        "open": true,
+        "top": 213,
+        "bottom": 631,
+        "h": 419,
+        "w": 363,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 417,
+        "clientH": 417,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "accountClose",
+            "w": 44,
+            "h": 44,
+            "top": 242,
+            "bottom": 286,
+            "hit": true
+          },
+          {
+            "id": "acTabLogin",
+            "w": 99,
+            "h": 44,
+            "top": 338,
+            "bottom": 382,
+            "hit": true
+          },
+          {
+            "id": "acTabCreate",
+            "w": 99,
+            "h": 44,
+            "top": 338,
+            "bottom": 382,
+            "hit": true
+          },
+          {
+            "id": "acTabRecover",
+            "w": 99,
+            "h": 44,
+            "top": 338,
+            "bottom": 382,
+            "hit": true
+          },
+          {
+            "id": "acLoginType",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acIdentity",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acCode",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acLogin",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acNewUser",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acCreate",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acRecoverNo",
+            "w": 305,
+            "h": 44,
+            "top": 448,
+            "bottom": 492,
+            "hit": true
+          },
+          {
+            "id": "acRecoverCode",
+            "w": 305,
+            "h": 44,
+            "top": 514,
+            "bottom": 558,
+            "hit": true
+          },
+          {
+            "id": "acRecover",
+            "w": 305,
+            "h": 44,
+            "top": 558,
+            "bottom": 602,
+            "hit": true
+          },
+          {
+            "id": "acNewName",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acSetName",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acUpload",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acRestore",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acRefreshSync",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acExport",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acUndo",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acRefresh",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acLogout",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          }
+        ]
+      },
+      "confirm": {
+        "open": true,
+        "top": 301,
+        "bottom": 543,
+        "h": 241,
+        "w": 363,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 239,
+        "clientH": 239,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "acConfirmOk",
+            "w": 305,
+            "h": 44,
+            "top": 418,
+            "bottom": 462,
+            "hit": true
+          },
+          {
+            "id": "acConfirmCancel",
+            "w": 305,
+            "h": 44,
+            "top": 470,
+            "bottom": 514,
+            "hit": true
+          }
+        ]
+      },
+      "panel": {
+        "open": true,
+        "top": 156,
+        "bottom": 688,
+        "h": 532,
+        "w": 363,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 530,
+        "clientH": 530,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "resume",
+            "w": 305,
+            "h": 56,
+            "top": 413,
+            "bottom": 469,
+            "hit": true
+          },
+          {
+            "id": "pauseImmerse",
+            "w": 149,
+            "h": 48,
+            "top": 479,
+            "bottom": 527,
+            "hit": true
+          },
+          {
+            "id": "pauseMix",
+            "w": 149,
+            "h": 48,
+            "top": 479,
+            "bottom": 527,
+            "hit": true
+          },
+          {
+            "id": "again",
+            "w": 305,
+            "h": 56,
+            "top": 537,
+            "bottom": 593,
+            "hit": true
+          },
+          {
+            "id": "exit",
+            "w": 305,
+            "h": 56,
+            "top": 603,
+            "bottom": 659,
+            "hit": true
+          }
+        ]
+      }
+    },
+    "errors": []
+  },
+  {
+    "tag": "l667-out",
+    "vp": {
+      "key": "l667",
+      "w": 667,
+      "h": 375,
+      "touch": true
+    },
+    "loggedIn": false,
+    "home": {
+      "toolbar": [
+        {
+          "id": "dailyButton",
+          "x": 138,
+          "y": 6,
+          "w": 97,
+          "h": 44,
+          "font": "13px",
+          "text": "每日挑战"
+        },
+        {
+          "id": "accountButton",
+          "x": 240,
+          "y": 6,
+          "w": 63,
+          "h": 44,
+          "font": "12px",
+          "text": "账号"
+        },
+        {
+          "id": "careerButton",
+          "x": 308,
+          "y": 6,
+          "w": 86,
+          "h": 44,
+          "font": "13px",
+          "text": "生涯 LV.11"
+        },
+        {
+          "id": "difficulty",
+          "x": 400,
+          "y": 6,
+          "w": 106,
+          "h": 44,
+          "font": "13px",
+          "text": "难度 · 专业"
+        },
+        {
+          "id": "garageButton",
+          "x": 511,
+          "y": 6,
+          "w": 74,
+          "h": 44,
+          "font": "13px",
+          "text": "车库"
+        },
+        {
+          "id": "moreTools",
+          "x": 590,
+          "y": 6,
+          "w": 44,
+          "h": 44,
+          "font": "16px",
+          "text": ""
+        },
+        {
+          "id": "legacyTrial",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "16px",
+          "text": "经典规则计时"
+        },
+        {
+          "id": "sound",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "16px",
+          "text": "声音"
+        },
+        {
+          "id": "help",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "16px",
+          "text": "驾驶说明"
+        },
+        {
+          "id": "immerse",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "16px",
+          "text": "横屏沉浸"
+        }
+      ],
+      "bodyOverflow": false
+    },
+    "panels": {
+      "garage": {
+        "leaveGarage": {
+          "w": 86,
+          "h": 44,
+          "top": 4,
+          "bottom": 48,
+          "hit": true
+        },
+        "turntable": {
+          "w": 364,
+          "h": 278,
+          "top": 48,
+          "bottom": 326,
+          "hit": true
+        },
+        "zoomOut": {
+          "w": 44,
+          "h": 44,
+          "top": 326,
+          "bottom": 370,
+          "hit": true
+        },
+        "resetView": {
+          "w": 44,
+          "h": 44,
+          "top": 326,
+          "bottom": 370,
+          "hit": true
+        },
+        "zoomIn": {
+          "w": 44,
+          "h": 44,
+          "top": 326,
+          "bottom": 370,
+          "hit": true
+        },
+        "prevCar": {
+          "w": 44,
+          "h": 44,
+          "top": 58,
+          "bottom": 102,
+          "hit": true
+        },
+        "nextCar": {
+          "w": 44,
+          "h": 44,
+          "top": 58,
+          "bottom": 102,
+          "hit": true
+        },
+        "useCar": {
+          "w": 249,
+          "h": 44,
+          "top": 278,
+          "bottom": 322,
+          "hit": true
+        }
+      },
+      "modes": {
+        "open": true,
+        "top": 13,
+        "bottom": 362,
+        "h": 349,
+        "w": 415,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": true,
+        "scrollH": 949,
+        "clientH": 347,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "modesClose",
+            "w": 44,
+            "h": 44,
+            "top": 42,
+            "bottom": 86,
+            "hit": true
+          },
+          {
+            "id": "eliminationStart",
+            "w": 357,
+            "h": 56,
+            "top": 217,
+            "bottom": 273,
+            "hit": true
+          },
+          {
+            "id": "descentStart",
+            "w": 357,
+            "h": 56,
+            "top": 305,
+            "bottom": 361,
+            "hit": true
+          },
+          {
+            "id": "pursuitStart",
+            "w": 357,
+            "h": 56,
+            "top": 305,
+            "bottom": 361,
+            "hit": true
+          },
+          {
+            "id": "checkpointStart",
+            "w": 357,
+            "h": 56,
+            "top": 305,
+            "bottom": 361,
+            "hit": true
+          }
+        ]
+      },
+      "career": {
+        "open": true,
+        "top": 11,
+        "bottom": 365,
+        "h": 354,
+        "w": 643,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 352,
+        "clientH": 352,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "careerClose",
+            "w": 44,
+            "h": 44,
+            "top": 24,
+            "bottom": 68,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 54,
+            "h": 44,
+            "top": 149,
+            "bottom": 193,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 53,
+            "h": 44,
+            "top": 149,
+            "bottom": 193,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 53,
+            "h": 44,
+            "top": 149,
+            "bottom": 193,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 53,
+            "h": 44,
+            "top": 149,
+            "bottom": 193,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 61,
+            "bottom": 105,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 122,
+            "bottom": 166,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 184,
+            "bottom": 228,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 274,
+            "bottom": 318,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 308,
+            "bottom": 352,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 307,
+            "bottom": 351,
+            "hit": true
+          }
+        ]
+      },
+      "guide": {
+        "open": true,
+        "top": 44,
+        "bottom": 331,
+        "h": 287,
+        "w": 620,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 285,
+        "clientH": 285,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "guideMix",
+            "w": 290,
+            "h": 44,
+            "top": 274,
+            "bottom": 318,
+            "hit": true
+          },
+          {
+            "id": "understood",
+            "w": 289,
+            "h": 44,
+            "top": 274,
+            "bottom": 318,
+            "hit": true
+          }
+        ]
+      },
+      "mixer": {
+        "open": true,
+        "top": 61,
+        "bottom": 315,
+        "h": 254,
+        "w": 630,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 252,
+        "clientH": 252,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "mixClose",
+            "w": 44,
+            "h": 44,
+            "top": 72,
+            "bottom": 116,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 498,
+            "h": 44,
+            "top": 120,
+            "bottom": 164,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 176,
+            "h": 44,
+            "top": 166,
+            "bottom": 210,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 176,
+            "h": 44,
+            "top": 166,
+            "bottom": 210,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 176,
+            "h": 44,
+            "top": 212,
+            "bottom": 256,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 176,
+            "h": 44,
+            "top": 212,
+            "bottom": 256,
+            "hit": true
+          },
+          {
+            "id": "mixReset",
+            "w": 293,
+            "h": 44,
+            "top": 260,
+            "bottom": 304,
+            "hit": true
+          },
+          {
+            "id": "mixMute",
+            "w": 293,
+            "h": 44,
+            "top": 260,
+            "bottom": 304,
+            "hit": true
+          }
+        ]
+      },
+      "routes": {
+        "open": true,
+        "top": 13,
+        "bottom": 362,
+        "h": 349,
+        "w": 643,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 347,
+        "clientH": 347,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "routesClose",
+            "w": 44,
+            "h": 44,
+            "top": 24,
+            "bottom": 68,
+            "hit": true
+          },
+          {
+            "id": "newRoute",
+            "w": 302,
+            "h": 46,
+            "top": 175,
+            "bottom": 221,
+            "hit": true
+          },
+          {
+            "id": "routeStyleH",
+            "w": 79,
+            "h": 44,
+            "top": 231,
+            "bottom": 275,
+            "hit": true
+          },
+          {
+            "id": "routeStyleT",
+            "w": 79,
+            "h": 44,
+            "top": 231,
+            "bottom": 275,
+            "hit": true
+          },
+          {
+            "id": "routeStyleM",
+            "w": 79,
+            "h": 44,
+            "top": 231,
+            "bottom": 275,
+            "hit": true
+          },
+          {
+            "id": "routeInput",
+            "w": 223,
+            "h": 46,
+            "top": 282,
+            "bottom": 328,
+            "hit": true
+          },
+          {
+            "id": "importRoute",
+            "w": 72,
+            "h": 46,
+            "top": 282,
+            "bottom": 328,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 148,
+            "h": 45,
+            "top": 100,
+            "bottom": 145,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 148,
+            "h": 45,
+            "top": 100,
+            "bottom": 145,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 148,
+            "h": 45,
+            "top": 151,
+            "bottom": 195,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 148,
+            "h": 45,
+            "top": 151,
+            "bottom": 195,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 148,
+            "h": 45,
+            "top": 201,
+            "bottom": 246,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 148,
+            "h": 45,
+            "top": 201,
+            "bottom": 246,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 148,
+            "h": 45,
+            "top": 278,
+            "bottom": 322,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 148,
+            "h": 45,
+            "top": 278,
+            "bottom": 322,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 148,
+            "h": 45,
+            "top": 306,
+            "bottom": 351,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 148,
+            "h": 45,
+            "top": 306,
+            "bottom": 351,
+            "hit": true
+          }
+        ]
+      },
+      "series": {
+        "open": true,
+        "top": 71,
+        "bottom": 304,
+        "h": 233,
+        "w": 627,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 233,
+        "clientH": 233,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "miniCup",
+            "w": 142,
+            "h": 44,
+            "top": 79,
+            "bottom": 123,
+            "hit": true
+          },
+          {
+            "id": "worldCup",
+            "w": 142,
+            "h": 44,
+            "top": 79,
+            "bottom": 123,
+            "hit": true
+          },
+          {
+            "id": "cupQuit",
+            "w": 100,
+            "h": 44,
+            "top": 252,
+            "bottom": 296,
+            "hit": true
+          },
+          {
+            "id": "cupRace",
+            "w": 184,
+            "h": 44,
+            "top": 252,
+            "bottom": 296,
+            "hit": true
+          }
+        ]
+      },
+      "daily": {
+        "open": true,
+        "top": 13,
+        "bottom": 362,
+        "h": 349,
+        "w": 634,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 347,
+        "clientH": 347,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "dailyClose",
+            "w": 44,
+            "h": 44,
+            "top": 24,
+            "bottom": 68,
+            "hit": true
+          },
+          {
+            "id": "dailyGhostConsent",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "dailyStart",
+            "w": 240,
+            "h": 44,
+            "top": 195,
+            "bottom": 239,
+            "hit": true
+          },
+          {
+            "id": "dailyShare",
+            "w": 240,
+            "h": 44,
+            "top": 247,
+            "bottom": 291,
+            "hit": true
+          },
+          {
+            "id": "weekendCupButton",
+            "w": 240,
+            "h": 44,
+            "top": 299,
+            "bottom": 343,
+            "hit": true
+          }
+        ]
+      },
+      "account": {
+        "open": true,
+        "top": 13,
+        "bottom": 362,
+        "h": 349,
+        "w": 415,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 347,
+        "clientH": 347,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "accountClose",
+            "w": 44,
+            "h": 44,
+            "top": 42,
+            "bottom": 86,
+            "hit": true
+          },
+          {
+            "id": "acTabLogin",
+            "w": 116,
+            "h": 44,
+            "top": 141,
+            "bottom": 185,
+            "hit": true
+          },
+          {
+            "id": "acTabCreate",
+            "w": 116,
+            "h": 44,
+            "top": 141,
+            "bottom": 185,
+            "hit": true
+          },
+          {
+            "id": "acTabRecover",
+            "w": 116,
+            "h": 44,
+            "top": 141,
+            "bottom": 185,
+            "hit": true
+          },
+          {
+            "id": "acLoginType",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acIdentity",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acCode",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acLogin",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acNewUser",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acCreate",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acRecoverNo",
+            "w": 357,
+            "h": 44,
+            "top": 251,
+            "bottom": 295,
+            "hit": true
+          },
+          {
+            "id": "acRecoverCode",
+            "w": 357,
+            "h": 44,
+            "top": 289,
+            "bottom": 333,
+            "hit": true
+          },
+          {
+            "id": "acRecover",
+            "w": 357,
+            "h": 44,
+            "top": 289,
+            "bottom": 333,
+            "hit": true
+          },
+          {
+            "id": "acNewName",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acSetName",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acUpload",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acRestore",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acRefreshSync",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acExport",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acUndo",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acRefresh",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acLogout",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          }
+        ]
+      },
+      "confirm": {
+        "open": true,
+        "top": 69,
+        "bottom": 306,
+        "h": 236,
+        "w": 415,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 234,
+        "clientH": 234,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "acConfirmOk",
+            "w": 357,
+            "h": 44,
+            "top": 179,
+            "bottom": 223,
+            "hit": true
+          },
+          {
+            "id": "acConfirmCancel",
+            "w": 357,
+            "h": 44,
+            "top": 231,
+            "bottom": 275,
+            "hit": true
+          }
+        ]
+      },
+      "panel": {
+        "open": true,
+        "top": 67,
+        "bottom": 309,
+        "h": 242,
+        "w": 627,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 240,
+        "clientH": 240,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "resume",
+            "w": 222,
+            "h": 44,
+            "top": 88,
+            "bottom": 132,
+            "hit": true
+          },
+          {
+            "id": "pauseImmerse",
+            "w": 108,
+            "h": 44,
+            "top": 140,
+            "bottom": 184,
+            "hit": true
+          },
+          {
+            "id": "pauseMix",
+            "w": 108,
+            "h": 44,
+            "top": 140,
+            "bottom": 184,
+            "hit": true
+          },
+          {
+            "id": "again",
+            "w": 222,
+            "h": 44,
+            "top": 192,
+            "bottom": 236,
+            "hit": true
+          },
+          {
+            "id": "exit",
+            "w": 222,
+            "h": 44,
+            "top": 244,
+            "bottom": 288,
+            "hit": true
+          }
+        ]
+      }
+    },
+    "errors": []
+  },
+  {
+    "tag": "l667-in",
+    "vp": {
+      "key": "l667",
+      "w": 667,
+      "h": 375,
+      "touch": true
+    },
+    "loggedIn": true,
+    "home": {
+      "toolbar": [
+        {
+          "id": "dailyButton",
+          "x": 126,
+          "y": 6,
+          "w": 97,
+          "h": 44,
+          "font": "13px",
+          "text": "每日挑战"
+        },
+        {
+          "id": "accountButton",
+          "x": 228,
+          "y": 6,
+          "w": 75,
+          "h": 44,
+          "font": "12px",
+          "text": "已登录"
+        },
+        {
+          "id": "careerButton",
+          "x": 308,
+          "y": 6,
+          "w": 86,
+          "h": 44,
+          "font": "13px",
+          "text": "生涯 LV.11"
+        },
+        {
+          "id": "difficulty",
+          "x": 400,
+          "y": 6,
+          "w": 106,
+          "h": 44,
+          "font": "13px",
+          "text": "难度 · 专业"
+        },
+        {
+          "id": "garageButton",
+          "x": 511,
+          "y": 6,
+          "w": 74,
+          "h": 44,
+          "font": "13px",
+          "text": "车库"
+        },
+        {
+          "id": "moreTools",
+          "x": 590,
+          "y": 6,
+          "w": 44,
+          "h": 44,
+          "font": "16px",
+          "text": ""
+        },
+        {
+          "id": "legacyTrial",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "16px",
+          "text": "经典规则计时"
+        },
+        {
+          "id": "sound",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "16px",
+          "text": "声音"
+        },
+        {
+          "id": "help",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "16px",
+          "text": "驾驶说明"
+        },
+        {
+          "id": "immerse",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "16px",
+          "text": "横屏沉浸"
+        }
+      ],
+      "bodyOverflow": false
+    },
+    "panels": {
+      "garage": {
+        "leaveGarage": {
+          "w": 86,
+          "h": 44,
+          "top": 4,
+          "bottom": 48,
+          "hit": true
+        },
+        "turntable": {
+          "w": 364,
+          "h": 278,
+          "top": 48,
+          "bottom": 326,
+          "hit": true
+        },
+        "zoomOut": {
+          "w": 44,
+          "h": 44,
+          "top": 326,
+          "bottom": 370,
+          "hit": true
+        },
+        "resetView": {
+          "w": 44,
+          "h": 44,
+          "top": 326,
+          "bottom": 370,
+          "hit": true
+        },
+        "zoomIn": {
+          "w": 44,
+          "h": 44,
+          "top": 326,
+          "bottom": 370,
+          "hit": true
+        },
+        "prevCar": {
+          "w": 44,
+          "h": 44,
+          "top": 58,
+          "bottom": 102,
+          "hit": true
+        },
+        "nextCar": {
+          "w": 44,
+          "h": 44,
+          "top": 58,
+          "bottom": 102,
+          "hit": true
+        },
+        "useCar": {
+          "w": 249,
+          "h": 44,
+          "top": 278,
+          "bottom": 322,
+          "hit": true
+        }
+      },
+      "modes": {
+        "open": true,
+        "top": 13,
+        "bottom": 362,
+        "h": 349,
+        "w": 415,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": true,
+        "scrollH": 949,
+        "clientH": 347,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "modesClose",
+            "w": 44,
+            "h": 44,
+            "top": 42,
+            "bottom": 86,
+            "hit": true
+          },
+          {
+            "id": "eliminationStart",
+            "w": 357,
+            "h": 56,
+            "top": 217,
+            "bottom": 273,
+            "hit": true
+          },
+          {
+            "id": "descentStart",
+            "w": 357,
+            "h": 56,
+            "top": 305,
+            "bottom": 361,
+            "hit": true
+          },
+          {
+            "id": "pursuitStart",
+            "w": 357,
+            "h": 56,
+            "top": 305,
+            "bottom": 361,
+            "hit": true
+          },
+          {
+            "id": "checkpointStart",
+            "w": 357,
+            "h": 56,
+            "top": 305,
+            "bottom": 361,
+            "hit": true
+          }
+        ]
+      },
+      "career": {
+        "open": true,
+        "top": 11,
+        "bottom": 365,
+        "h": 354,
+        "w": 643,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 352,
+        "clientH": 352,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "careerClose",
+            "w": 44,
+            "h": 44,
+            "top": 24,
+            "bottom": 68,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 54,
+            "h": 44,
+            "top": 149,
+            "bottom": 193,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 53,
+            "h": 44,
+            "top": 149,
+            "bottom": 193,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 53,
+            "h": 44,
+            "top": 149,
+            "bottom": 193,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 53,
+            "h": 44,
+            "top": 149,
+            "bottom": 193,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 61,
+            "bottom": 105,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 122,
+            "bottom": 166,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 184,
+            "bottom": 228,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 274,
+            "bottom": 318,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 308,
+            "bottom": 352,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 307,
+            "bottom": 351,
+            "hit": true
+          }
+        ]
+      },
+      "guide": {
+        "open": true,
+        "top": 44,
+        "bottom": 331,
+        "h": 287,
+        "w": 620,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 285,
+        "clientH": 285,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "guideMix",
+            "w": 290,
+            "h": 44,
+            "top": 274,
+            "bottom": 318,
+            "hit": true
+          },
+          {
+            "id": "understood",
+            "w": 289,
+            "h": 44,
+            "top": 274,
+            "bottom": 318,
+            "hit": true
+          }
+        ]
+      },
+      "mixer": {
+        "open": true,
+        "top": 61,
+        "bottom": 315,
+        "h": 254,
+        "w": 630,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 252,
+        "clientH": 252,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "mixClose",
+            "w": 44,
+            "h": 44,
+            "top": 72,
+            "bottom": 116,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 498,
+            "h": 44,
+            "top": 120,
+            "bottom": 164,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 176,
+            "h": 44,
+            "top": 166,
+            "bottom": 210,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 176,
+            "h": 44,
+            "top": 166,
+            "bottom": 210,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 176,
+            "h": 44,
+            "top": 212,
+            "bottom": 256,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 176,
+            "h": 44,
+            "top": 212,
+            "bottom": 256,
+            "hit": true
+          },
+          {
+            "id": "mixReset",
+            "w": 293,
+            "h": 44,
+            "top": 260,
+            "bottom": 304,
+            "hit": true
+          },
+          {
+            "id": "mixMute",
+            "w": 293,
+            "h": 44,
+            "top": 260,
+            "bottom": 304,
+            "hit": true
+          }
+        ]
+      },
+      "routes": {
+        "open": true,
+        "top": 13,
+        "bottom": 362,
+        "h": 349,
+        "w": 643,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 347,
+        "clientH": 347,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "routesClose",
+            "w": 44,
+            "h": 44,
+            "top": 24,
+            "bottom": 68,
+            "hit": true
+          },
+          {
+            "id": "newRoute",
+            "w": 302,
+            "h": 46,
+            "top": 175,
+            "bottom": 221,
+            "hit": true
+          },
+          {
+            "id": "routeStyleH",
+            "w": 79,
+            "h": 44,
+            "top": 231,
+            "bottom": 275,
+            "hit": true
+          },
+          {
+            "id": "routeStyleT",
+            "w": 79,
+            "h": 44,
+            "top": 231,
+            "bottom": 275,
+            "hit": true
+          },
+          {
+            "id": "routeStyleM",
+            "w": 79,
+            "h": 44,
+            "top": 231,
+            "bottom": 275,
+            "hit": true
+          },
+          {
+            "id": "routeInput",
+            "w": 223,
+            "h": 46,
+            "top": 282,
+            "bottom": 328,
+            "hit": true
+          },
+          {
+            "id": "importRoute",
+            "w": 72,
+            "h": 46,
+            "top": 282,
+            "bottom": 328,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 148,
+            "h": 45,
+            "top": 100,
+            "bottom": 145,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 148,
+            "h": 45,
+            "top": 100,
+            "bottom": 145,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 148,
+            "h": 45,
+            "top": 151,
+            "bottom": 195,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 148,
+            "h": 45,
+            "top": 151,
+            "bottom": 195,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 148,
+            "h": 45,
+            "top": 201,
+            "bottom": 246,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 148,
+            "h": 45,
+            "top": 201,
+            "bottom": 246,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 148,
+            "h": 45,
+            "top": 278,
+            "bottom": 322,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 148,
+            "h": 45,
+            "top": 278,
+            "bottom": 322,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 148,
+            "h": 45,
+            "top": 306,
+            "bottom": 351,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 148,
+            "h": 45,
+            "top": 306,
+            "bottom": 351,
+            "hit": true
+          }
+        ]
+      },
+      "series": {
+        "open": true,
+        "top": 71,
+        "bottom": 304,
+        "h": 233,
+        "w": 627,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 233,
+        "clientH": 233,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "miniCup",
+            "w": 142,
+            "h": 44,
+            "top": 79,
+            "bottom": 123,
+            "hit": true
+          },
+          {
+            "id": "worldCup",
+            "w": 142,
+            "h": 44,
+            "top": 79,
+            "bottom": 123,
+            "hit": true
+          },
+          {
+            "id": "cupQuit",
+            "w": 100,
+            "h": 44,
+            "top": 252,
+            "bottom": 296,
+            "hit": true
+          },
+          {
+            "id": "cupRace",
+            "w": 184,
+            "h": 44,
+            "top": 252,
+            "bottom": 296,
+            "hit": true
+          }
+        ]
+      },
+      "daily": {
+        "open": true,
+        "top": 13,
+        "bottom": 362,
+        "h": 349,
+        "w": 634,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 347,
+        "clientH": 347,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "dailyClose",
+            "w": 44,
+            "h": 44,
+            "top": 24,
+            "bottom": 68,
+            "hit": true
+          },
+          {
+            "id": "dailyGhostConsent",
+            "w": 22,
+            "h": 22,
+            "top": 206,
+            "bottom": 228,
+            "hit": true
+          },
+          {
+            "id": "dailyStart",
+            "w": 240,
+            "h": 44,
+            "top": 247,
+            "bottom": 291,
+            "hit": true
+          },
+          {
+            "id": "dailyShare",
+            "w": 240,
+            "h": 44,
+            "top": 299,
+            "bottom": 343,
+            "hit": true
+          },
+          {
+            "id": "weekendCupButton",
+            "w": 240,
+            "h": 44,
+            "top": 307,
+            "bottom": 351,
+            "hit": true
+          },
+          {
+            "id": "dailyGhostManage",
+            "w": 240,
+            "h": 44,
+            "top": 307,
+            "bottom": 351,
+            "hit": true
+          }
+        ]
+      },
+      "account": {
+        "open": true,
+        "top": 13,
+        "bottom": 362,
+        "h": 349,
+        "w": 415,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 347,
+        "clientH": 347,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "accountClose",
+            "w": 44,
+            "h": 44,
+            "top": 42,
+            "bottom": 86,
+            "hit": true
+          },
+          {
+            "id": "acTabLogin",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acTabCreate",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acTabRecover",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acLoginType",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acIdentity",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acCode",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acLogin",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acNewUser",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acCreate",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acRecoverNo",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acRecoverCode",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acRecover",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acNewName",
+            "w": 219,
+            "h": 44,
+            "top": 261,
+            "bottom": 305,
+            "hit": true
+          },
+          {
+            "id": "acSetName",
+            "w": 130,
+            "h": 44,
+            "top": 261,
+            "bottom": 305,
+            "hit": true
+          },
+          {
+            "id": "acUpload",
+            "w": 175,
+            "h": 44,
+            "top": 288,
+            "bottom": 332,
+            "hit": true
+          },
+          {
+            "id": "acRestore",
+            "w": 175,
+            "h": 44,
+            "top": 288,
+            "bottom": 332,
+            "hit": true
+          },
+          {
+            "id": "acRefreshSync",
+            "w": 357,
+            "h": 44,
+            "top": 288,
+            "bottom": 332,
+            "hit": true
+          },
+          {
+            "id": "acExport",
+            "w": 357,
+            "h": 44,
+            "top": 288,
+            "bottom": 332,
+            "hit": true
+          },
+          {
+            "id": "acUndo",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acRefresh",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acLogout",
+            "w": 357,
+            "h": 44,
+            "top": 288,
+            "bottom": 332,
+            "hit": true
+          }
+        ]
+      },
+      "confirm": {
+        "open": true,
+        "top": 69,
+        "bottom": 306,
+        "h": 236,
+        "w": 415,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 234,
+        "clientH": 234,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "acConfirmOk",
+            "w": 357,
+            "h": 44,
+            "top": 179,
+            "bottom": 223,
+            "hit": true
+          },
+          {
+            "id": "acConfirmCancel",
+            "w": 357,
+            "h": 44,
+            "top": 231,
+            "bottom": 275,
+            "hit": true
+          }
+        ]
+      },
+      "panel": {
+        "open": true,
+        "top": 67,
+        "bottom": 309,
+        "h": 242,
+        "w": 627,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 240,
+        "clientH": 240,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "resume",
+            "w": 222,
+            "h": 44,
+            "top": 88,
+            "bottom": 132,
+            "hit": true
+          },
+          {
+            "id": "pauseImmerse",
+            "w": 108,
+            "h": 44,
+            "top": 140,
+            "bottom": 184,
+            "hit": true
+          },
+          {
+            "id": "pauseMix",
+            "w": 108,
+            "h": 44,
+            "top": 140,
+            "bottom": 184,
+            "hit": true
+          },
+          {
+            "id": "again",
+            "w": 222,
+            "h": 44,
+            "top": 192,
+            "bottom": 236,
+            "hit": true
+          },
+          {
+            "id": "exit",
+            "w": 222,
+            "h": 44,
+            "top": 244,
+            "bottom": 288,
+            "hit": true
+          }
+        ]
+      }
+    },
+    "errors": []
+  },
+  {
+    "tag": "l844-out",
+    "vp": {
+      "key": "l844",
+      "w": 844,
+      "h": 390,
+      "touch": true
+    },
+    "loggedIn": false,
+    "home": {
+      "toolbar": [
+        {
+          "id": "dailyButton",
+          "x": 244,
+          "y": 6,
+          "w": 109,
+          "h": 44,
+          "font": "14px",
+          "text": "每日挑战"
+        },
+        {
+          "id": "accountButton",
+          "x": 360,
+          "y": 6,
+          "w": 71,
+          "h": 44,
+          "font": "13px",
+          "text": "账号"
+        },
+        {
+          "id": "careerButton",
+          "x": 438,
+          "y": 6,
+          "w": 96,
+          "h": 44,
+          "font": "14px",
+          "text": "生涯 LV.11"
+        },
+        {
+          "id": "difficulty",
+          "x": 541,
+          "y": 6,
+          "w": 119,
+          "h": 44,
+          "font": "14px",
+          "text": "难度 · 专业"
+        },
+        {
+          "id": "garageButton",
+          "x": 667,
+          "y": 6,
+          "w": 84,
+          "h": 44,
+          "font": "14px",
+          "text": "车库"
+        },
+        {
+          "id": "moreTools",
+          "x": 758,
+          "y": 6,
+          "w": 44,
+          "h": 44,
+          "font": "16px",
+          "text": ""
+        },
+        {
+          "id": "legacyTrial",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "16px",
+          "text": "经典规则计时"
+        },
+        {
+          "id": "sound",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "16px",
+          "text": "声音"
+        },
+        {
+          "id": "help",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "16px",
+          "text": "驾驶说明"
+        },
+        {
+          "id": "immerse",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "16px",
+          "text": "横屏沉浸"
+        }
+      ],
+      "bodyOverflow": false
+    },
+    "panels": {
+      "garage": {
+        "leaveGarage": {
+          "w": 86,
+          "h": 44,
+          "top": 4,
+          "bottom": 48,
+          "hit": true
+        },
+        "turntable": {
+          "w": 481,
+          "h": 293,
+          "top": 48,
+          "bottom": 341,
+          "hit": true
+        },
+        "zoomOut": {
+          "w": 44,
+          "h": 44,
+          "top": 341,
+          "bottom": 385,
+          "hit": true
+        },
+        "resetView": {
+          "w": 44,
+          "h": 44,
+          "top": 341,
+          "bottom": 385,
+          "hit": true
+        },
+        "zoomIn": {
+          "w": 44,
+          "h": 44,
+          "top": 341,
+          "bottom": 385,
+          "hit": true
+        },
+        "prevCar": {
+          "w": 44,
+          "h": 44,
+          "top": 65,
+          "bottom": 109,
+          "hit": true
+        },
+        "nextCar": {
+          "w": 44,
+          "h": 44,
+          "top": 65,
+          "bottom": 109,
+          "hit": true
+        },
+        "useCar": {
+          "w": 309,
+          "h": 44,
+          "top": 285,
+          "bottom": 329,
+          "hit": true
+        }
+      },
+      "modes": {
+        "open": true,
+        "top": 14,
+        "bottom": 376,
+        "h": 363,
+        "w": 415,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": true,
+        "scrollH": 949,
+        "clientH": 361,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "modesClose",
+            "w": 44,
+            "h": 44,
+            "top": 43,
+            "bottom": 87,
+            "hit": true
+          },
+          {
+            "id": "eliminationStart",
+            "w": 357,
+            "h": 56,
+            "top": 218,
+            "bottom": 274,
+            "hit": true
+          },
+          {
+            "id": "descentStart",
+            "w": 357,
+            "h": 56,
+            "top": 319,
+            "bottom": 375,
+            "hit": true
+          },
+          {
+            "id": "pursuitStart",
+            "w": 357,
+            "h": 56,
+            "top": 319,
+            "bottom": 375,
+            "hit": true
+          },
+          {
+            "id": "checkpointStart",
+            "w": 357,
+            "h": 56,
+            "top": 320,
+            "bottom": 376,
+            "hit": true
+          }
+        ]
+      },
+      "career": {
+        "open": true,
+        "top": 11,
+        "bottom": 380,
+        "h": 369,
+        "w": 760,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 367,
+        "clientH": 367,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "careerClose",
+            "w": 44,
+            "h": 44,
+            "top": 24,
+            "bottom": 68,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 64,
+            "h": 44,
+            "top": 149,
+            "bottom": 193,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 64,
+            "h": 44,
+            "top": 149,
+            "bottom": 193,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 64,
+            "h": 44,
+            "top": 149,
+            "bottom": 193,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 64,
+            "h": 44,
+            "top": 149,
+            "bottom": 193,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 57,
+            "bottom": 101,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 114,
+            "bottom": 158,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 171,
+            "bottom": 215,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 257,
+            "bottom": 301,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 319,
+            "bottom": 363,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 322,
+            "bottom": 366,
+            "hit": true
+          }
+        ]
+      },
+      "guide": {
+        "open": true,
+        "top": 51,
+        "bottom": 339,
+        "h": 287,
+        "w": 674,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 285,
+        "clientH": 285,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "guideMix",
+            "w": 317,
+            "h": 44,
+            "top": 282,
+            "bottom": 326,
+            "hit": true
+          },
+          {
+            "id": "understood",
+            "w": 315,
+            "h": 44,
+            "top": 282,
+            "bottom": 326,
+            "hit": true
+          }
+        ]
+      },
+      "mixer": {
+        "open": true,
+        "top": 68,
+        "bottom": 322,
+        "h": 254,
+        "w": 630,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 252,
+        "clientH": 252,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "mixClose",
+            "w": 44,
+            "h": 44,
+            "top": 79,
+            "bottom": 123,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 498,
+            "h": 44,
+            "top": 127,
+            "bottom": 171,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 176,
+            "h": 44,
+            "top": 173,
+            "bottom": 217,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 176,
+            "h": 44,
+            "top": 173,
+            "bottom": 217,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 176,
+            "h": 44,
+            "top": 219,
+            "bottom": 263,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 176,
+            "h": 44,
+            "top": 219,
+            "bottom": 263,
+            "hit": true
+          },
+          {
+            "id": "mixReset",
+            "w": 293,
+            "h": 44,
+            "top": 267,
+            "bottom": 311,
+            "hit": true
+          },
+          {
+            "id": "mixMute",
+            "w": 293,
+            "h": 44,
+            "top": 267,
+            "bottom": 311,
+            "hit": true
+          }
+        ]
+      },
+      "routes": {
+        "open": true,
+        "top": 13,
+        "bottom": 377,
+        "h": 364,
+        "w": 736,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 362,
+        "clientH": 362,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "routesClose",
+            "w": 44,
+            "h": 44,
+            "top": 24,
+            "bottom": 68,
+            "hit": true
+          },
+          {
+            "id": "newRoute",
+            "w": 348,
+            "h": 48,
+            "top": 185,
+            "bottom": 233,
+            "hit": true
+          },
+          {
+            "id": "routeStyleH",
+            "w": 95,
+            "h": 44,
+            "top": 242,
+            "bottom": 286,
+            "hit": true
+          },
+          {
+            "id": "routeStyleT",
+            "w": 95,
+            "h": 44,
+            "top": 242,
+            "bottom": 286,
+            "hit": true
+          },
+          {
+            "id": "routeStyleM",
+            "w": 95,
+            "h": 44,
+            "top": 242,
+            "bottom": 286,
+            "hit": true
+          },
+          {
+            "id": "routeInput",
+            "w": 269,
+            "h": 48,
+            "top": 294,
+            "bottom": 342,
+            "hit": true
+          },
+          {
+            "id": "importRoute",
+            "w": 72,
+            "h": 48,
+            "top": 294,
+            "bottom": 342,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 171,
+            "h": 45,
+            "top": 100,
+            "bottom": 145,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 171,
+            "h": 45,
+            "top": 100,
+            "bottom": 145,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 171,
+            "h": 45,
+            "top": 151,
+            "bottom": 195,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 171,
+            "h": 45,
+            "top": 151,
+            "bottom": 195,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 171,
+            "h": 45,
+            "top": 201,
+            "bottom": 246,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 171,
+            "h": 45,
+            "top": 201,
+            "bottom": 246,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 171,
+            "h": 45,
+            "top": 278,
+            "bottom": 322,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 171,
+            "h": 45,
+            "top": 278,
+            "bottom": 322,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 171,
+            "h": 45,
+            "top": 321,
+            "bottom": 366,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 171,
+            "h": 45,
+            "top": 321,
+            "bottom": 366,
+            "hit": true
+          }
+        ]
+      },
+      "series": {
+        "open": true,
+        "top": 79,
+        "bottom": 311,
+        "h": 233,
+        "w": 710,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 233,
+        "clientH": 233,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "miniCup",
+            "w": 163,
+            "h": 44,
+            "top": 87,
+            "bottom": 131,
+            "hit": true
+          },
+          {
+            "id": "worldCup",
+            "w": 163,
+            "h": 44,
+            "top": 87,
+            "bottom": 131,
+            "hit": true
+          },
+          {
+            "id": "cupQuit",
+            "w": 114,
+            "h": 44,
+            "top": 259,
+            "bottom": 303,
+            "hit": true
+          },
+          {
+            "id": "cupRace",
+            "w": 211,
+            "h": 44,
+            "top": 259,
+            "bottom": 303,
+            "hit": true
+          }
+        ]
+      },
+      "daily": {
+        "open": true,
+        "top": 14,
+        "bottom": 376,
+        "h": 363,
+        "w": 740,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 361,
+        "clientH": 361,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "dailyClose",
+            "w": 44,
+            "h": 44,
+            "top": 25,
+            "bottom": 69,
+            "hit": true
+          },
+          {
+            "id": "dailyGhostConsent",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "dailyStart",
+            "w": 282,
+            "h": 44,
+            "top": 198,
+            "bottom": 242,
+            "hit": true
+          },
+          {
+            "id": "dailyShare",
+            "w": 282,
+            "h": 44,
+            "top": 250,
+            "bottom": 294,
+            "hit": true
+          },
+          {
+            "id": "weekendCupButton",
+            "w": 282,
+            "h": 44,
+            "top": 302,
+            "bottom": 346,
+            "hit": true
+          }
+        ]
+      },
+      "account": {
+        "open": true,
+        "top": 14,
+        "bottom": 376,
+        "h": 363,
+        "w": 415,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 361,
+        "clientH": 361,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "accountClose",
+            "w": 44,
+            "h": 44,
+            "top": 43,
+            "bottom": 87,
+            "hit": true
+          },
+          {
+            "id": "acTabLogin",
+            "w": 116,
+            "h": 44,
+            "top": 141,
+            "bottom": 185,
+            "hit": true
+          },
+          {
+            "id": "acTabCreate",
+            "w": 116,
+            "h": 44,
+            "top": 141,
+            "bottom": 185,
+            "hit": true
+          },
+          {
+            "id": "acTabRecover",
+            "w": 116,
+            "h": 44,
+            "top": 141,
+            "bottom": 185,
+            "hit": true
+          },
+          {
+            "id": "acLoginType",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acIdentity",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acCode",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acLogin",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acNewUser",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acCreate",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acRecoverNo",
+            "w": 357,
+            "h": 44,
+            "top": 251,
+            "bottom": 295,
+            "hit": true
+          },
+          {
+            "id": "acRecoverCode",
+            "w": 357,
+            "h": 44,
+            "top": 303,
+            "bottom": 347,
+            "hit": true
+          },
+          {
+            "id": "acRecover",
+            "w": 357,
+            "h": 44,
+            "top": 303,
+            "bottom": 347,
+            "hit": true
+          },
+          {
+            "id": "acNewName",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acSetName",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acUpload",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acRestore",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acRefreshSync",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acExport",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acUndo",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acRefresh",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acLogout",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          }
+        ]
+      },
+      "confirm": {
+        "open": true,
+        "top": 77,
+        "bottom": 313,
+        "h": 236,
+        "w": 415,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 234,
+        "clientH": 234,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "acConfirmOk",
+            "w": 357,
+            "h": 44,
+            "top": 186,
+            "bottom": 230,
+            "hit": true
+          },
+          {
+            "id": "acConfirmCancel",
+            "w": 357,
+            "h": 44,
+            "top": 238,
+            "bottom": 282,
+            "hit": true
+          }
+        ]
+      },
+      "panel": {
+        "open": true,
+        "top": 74,
+        "bottom": 316,
+        "h": 242,
+        "w": 640,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 240,
+        "clientH": 240,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "resume",
+            "w": 227,
+            "h": 44,
+            "top": 95,
+            "bottom": 139,
+            "hit": true
+          },
+          {
+            "id": "pauseImmerse",
+            "w": 111,
+            "h": 44,
+            "top": 147,
+            "bottom": 191,
+            "hit": true
+          },
+          {
+            "id": "pauseMix",
+            "w": 111,
+            "h": 44,
+            "top": 147,
+            "bottom": 191,
+            "hit": true
+          },
+          {
+            "id": "again",
+            "w": 227,
+            "h": 44,
+            "top": 199,
+            "bottom": 243,
+            "hit": true
+          },
+          {
+            "id": "exit",
+            "w": 227,
+            "h": 44,
+            "top": 251,
+            "bottom": 295,
+            "hit": true
+          }
+        ]
+      }
+    },
+    "errors": []
+  },
+  {
+    "tag": "pc-out",
+    "vp": {
+      "key": "pc",
+      "w": 1280,
+      "h": 800,
+      "touch": false
+    },
+    "loggedIn": false,
+    "home": {
+      "toolbar": [
+        {
+          "id": "dailyButton",
+          "x": 643,
+          "y": 28,
+          "w": 109,
+          "h": 44,
+          "font": "14px",
+          "text": "每日挑战"
+        },
+        {
+          "id": "accountButton",
+          "x": 762,
+          "y": 28,
+          "w": 71,
+          "h": 44,
+          "font": "13px",
+          "text": "账号"
+        },
+        {
+          "id": "careerButton",
+          "x": 843,
+          "y": 28,
+          "w": 96,
+          "h": 44,
+          "font": "14px",
+          "text": "生涯 LV.11"
+        },
+        {
+          "id": "difficulty",
+          "x": 949,
+          "y": 28,
+          "w": 119,
+          "h": 44,
+          "font": "14px",
+          "text": "难度 · 专业"
+        },
+        {
+          "id": "garageButton",
+          "x": 1078,
+          "y": 28,
+          "w": 84,
+          "h": 44,
+          "font": "14px",
+          "text": "车库"
+        },
+        {
+          "id": "moreTools",
+          "x": 1172,
+          "y": 28,
+          "w": 44,
+          "h": 44,
+          "font": "16px",
+          "text": ""
+        },
+        {
+          "id": "legacyTrial",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "16px",
+          "text": "经典规则计时"
+        },
+        {
+          "id": "sound",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "16px",
+          "text": "声音"
+        },
+        {
+          "id": "help",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "16px",
+          "text": "驾驶说明"
+        }
+      ],
+      "bodyOverflow": false
+    },
+    "panels": {
+      "garage": {
+        "leaveGarage": {
+          "w": 86,
+          "h": 44,
+          "top": 32,
+          "bottom": 76,
+          "hit": true
+        },
+        "turntable": {
+          "w": 755,
+          "h": 640,
+          "top": 76,
+          "bottom": 716,
+          "hit": true
+        },
+        "zoomOut": {
+          "w": 44,
+          "h": 44,
+          "top": 716,
+          "bottom": 760,
+          "hit": true
+        },
+        "resetView": {
+          "w": 44,
+          "h": 44,
+          "top": 716,
+          "bottom": 760,
+          "hit": true
+        },
+        "zoomIn": {
+          "w": 44,
+          "h": 44,
+          "top": 716,
+          "bottom": 760,
+          "hit": true
+        },
+        "prevCar": {
+          "w": 44,
+          "h": 44,
+          "top": 208,
+          "bottom": 252,
+          "hit": true
+        },
+        "nextCar": {
+          "w": 44,
+          "h": 44,
+          "top": 208,
+          "bottom": 252,
+          "hit": true
+        },
+        "useCar": {
+          "w": 344,
+          "h": 48,
+          "top": 564,
+          "bottom": 612,
+          "hit": true
+        }
+      },
+      "modes": {
+        "open": true,
+        "top": 28,
+        "bottom": 772,
+        "h": 744,
+        "w": 415,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": true,
+        "scrollH": 949,
+        "clientH": 742,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "modesClose",
+            "w": 44,
+            "h": 44,
+            "top": 57,
+            "bottom": 101,
+            "hit": true
+          },
+          {
+            "id": "eliminationStart",
+            "w": 357,
+            "h": 56,
+            "top": 232,
+            "bottom": 288,
+            "hit": true
+          },
+          {
+            "id": "descentStart",
+            "w": 357,
+            "h": 56,
+            "top": 520,
+            "bottom": 576,
+            "hit": true
+          },
+          {
+            "id": "pursuitStart",
+            "w": 357,
+            "h": 56,
+            "top": 707,
+            "bottom": 763,
+            "hit": true
+          },
+          {
+            "id": "checkpointStart",
+            "w": 357,
+            "h": 56,
+            "top": 715,
+            "bottom": 771,
+            "hit": true
+          }
+        ]
+      },
+      "career": {
+        "open": true,
+        "top": 25,
+        "bottom": 776,
+        "h": 751,
+        "w": 465,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 749,
+        "clientH": 749,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "careerClose",
+            "w": 44,
+            "h": 44,
+            "top": 46,
+            "bottom": 90,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 100,
+            "h": 44,
+            "top": 200,
+            "bottom": 244,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 100,
+            "h": 44,
+            "top": 200,
+            "bottom": 244,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 100,
+            "h": 44,
+            "top": 200,
+            "bottom": 244,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 100,
+            "h": 44,
+            "top": 200,
+            "bottom": 244,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 297,
+            "bottom": 341,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 367,
+            "bottom": 411,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 437,
+            "bottom": 481,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 536,
+            "bottom": 580,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 606,
+            "bottom": 650,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 659,
+            "bottom": 703,
+            "hit": true
+          }
+        ]
+      },
+      "guide": {
+        "open": true,
+        "top": 78,
+        "bottom": 722,
+        "h": 643,
+        "w": 415,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 641,
+        "clientH": 641,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "guideMix",
+            "w": 175,
+            "h": 44,
+            "top": 649,
+            "bottom": 693,
+            "hit": true
+          },
+          {
+            "id": "understood",
+            "w": 174,
+            "h": 44,
+            "top": 649,
+            "bottom": 693,
+            "hit": true
+          }
+        ]
+      },
+      "mixer": {
+        "open": true,
+        "top": 219,
+        "bottom": 581,
+        "h": 362,
+        "w": 450,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 360,
+        "clientH": 360,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "mixClose",
+            "w": 44,
+            "h": 44,
+            "top": 236,
+            "bottom": 280,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 302,
+            "h": 44,
+            "top": 290,
+            "bottom": 334,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 288,
+            "h": 44,
+            "top": 334,
+            "bottom": 378,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 288,
+            "h": 44,
+            "top": 378,
+            "bottom": 422,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 288,
+            "h": 44,
+            "top": 422,
+            "bottom": 466,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 288,
+            "h": 44,
+            "top": 466,
+            "bottom": 510,
+            "hit": true
+          },
+          {
+            "id": "mixReset",
+            "w": 199,
+            "h": 44,
+            "top": 520,
+            "bottom": 564,
+            "hit": true
+          },
+          {
+            "id": "mixMute",
+            "w": 199,
+            "h": 44,
+            "top": 520,
+            "bottom": 564,
+            "hit": true
+          }
+        ]
+      },
+      "routes": {
+        "open": true,
+        "top": 38,
+        "bottom": 762,
+        "h": 725,
+        "w": 448,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 723,
+        "clientH": 723,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "routesClose",
+            "w": 44,
+            "h": 44,
+            "top": 57,
+            "bottom": 101,
+            "hit": true
+          },
+          {
+            "id": "newRoute",
+            "w": 406,
+            "h": 44,
+            "top": 237,
+            "bottom": 281,
+            "hit": true
+          },
+          {
+            "id": "routeStyleH",
+            "w": 114,
+            "h": 44,
+            "top": 289,
+            "bottom": 333,
+            "hit": true
+          },
+          {
+            "id": "routeStyleT",
+            "w": 114,
+            "h": 44,
+            "top": 289,
+            "bottom": 333,
+            "hit": true
+          },
+          {
+            "id": "routeStyleM",
+            "w": 114,
+            "h": 44,
+            "top": 289,
+            "bottom": 333,
+            "hit": true
+          },
+          {
+            "id": "routeInput",
+            "w": 327,
+            "h": 44,
+            "top": 347,
+            "bottom": 391,
+            "hit": true
+          },
+          {
+            "id": "importRoute",
+            "w": 72,
+            "h": 44,
+            "top": 347,
+            "bottom": 391,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 200,
+            "h": 46,
+            "top": 456,
+            "bottom": 502,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 200,
+            "h": 46,
+            "top": 456,
+            "bottom": 502,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 200,
+            "h": 46,
+            "top": 508,
+            "bottom": 554,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 200,
+            "h": 46,
+            "top": 508,
+            "bottom": 554,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 200,
+            "h": 46,
+            "top": 560,
+            "bottom": 606,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 200,
+            "h": 46,
+            "top": 560,
+            "bottom": 606,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 200,
+            "h": 46,
+            "top": 645,
+            "bottom": 691,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 200,
+            "h": 46,
+            "top": 645,
+            "bottom": 691,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 200,
+            "h": 46,
+            "top": 697,
+            "bottom": 743,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 200,
+            "h": 46,
+            "top": 697,
+            "bottom": 743,
+            "hit": true
+          }
+        ]
+      },
+      "series": {
+        "open": true,
+        "top": 139,
+        "bottom": 662,
+        "h": 523,
+        "w": 460,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 523,
+        "clientH": 523,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "miniCup",
+            "w": 203,
+            "h": 46,
+            "top": 162,
+            "bottom": 208,
+            "hit": true
+          },
+          {
+            "id": "worldCup",
+            "w": 203,
+            "h": 46,
+            "top": 162,
+            "bottom": 208,
+            "hit": true
+          },
+          {
+            "id": "cupQuit",
+            "w": 141,
+            "h": 46,
+            "top": 593,
+            "bottom": 639,
+            "hit": true
+          },
+          {
+            "id": "cupRace",
+            "w": 265,
+            "h": 46,
+            "top": 593,
+            "bottom": 639,
+            "hit": true
+          }
+        ]
+      },
+      "daily": {
+        "open": true,
+        "top": 161,
+        "bottom": 639,
+        "h": 478,
+        "w": 420,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 476,
+        "clientH": 476,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "dailyClose",
+            "w": 44,
+            "h": 44,
+            "top": 178,
+            "bottom": 222,
+            "hit": true
+          },
+          {
+            "id": "dailyGhostConsent",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "dailyStart",
+            "w": 378,
+            "h": 44,
+            "top": 358,
+            "bottom": 402,
+            "hit": true
+          },
+          {
+            "id": "dailyShare",
+            "w": 378,
+            "h": 44,
+            "top": 410,
+            "bottom": 454,
+            "hit": true
+          },
+          {
+            "id": "weekendCupButton",
+            "w": 378,
+            "h": 44,
+            "top": 462,
+            "bottom": 506,
+            "hit": true
+          }
+        ]
+      },
+      "account": {
+        "open": true,
+        "top": 191,
+        "bottom": 609,
+        "h": 419,
+        "w": 415,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 417,
+        "clientH": 417,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "accountClose",
+            "w": 44,
+            "h": 44,
+            "top": 220,
+            "bottom": 264,
+            "hit": true
+          },
+          {
+            "id": "acTabLogin",
+            "w": 116,
+            "h": 44,
+            "top": 316,
+            "bottom": 360,
+            "hit": true
+          },
+          {
+            "id": "acTabCreate",
+            "w": 116,
+            "h": 44,
+            "top": 316,
+            "bottom": 360,
+            "hit": true
+          },
+          {
+            "id": "acTabRecover",
+            "w": 116,
+            "h": 44,
+            "top": 316,
+            "bottom": 360,
+            "hit": true
+          },
+          {
+            "id": "acLoginType",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acIdentity",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acCode",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acLogin",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acNewUser",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acCreate",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acRecoverNo",
+            "w": 357,
+            "h": 44,
+            "top": 426,
+            "bottom": 470,
+            "hit": true
+          },
+          {
+            "id": "acRecoverCode",
+            "w": 357,
+            "h": 44,
+            "top": 492,
+            "bottom": 536,
+            "hit": true
+          },
+          {
+            "id": "acRecover",
+            "w": 357,
+            "h": 44,
+            "top": 536,
+            "bottom": 580,
+            "hit": true
+          },
+          {
+            "id": "acNewName",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acSetName",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acUpload",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acRestore",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acRefreshSync",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acExport",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acUndo",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acRefresh",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acLogout",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          }
+        ]
+      },
+      "confirm": {
+        "open": true,
+        "top": 279,
+        "bottom": 521,
+        "h": 241,
+        "w": 415,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 239,
+        "clientH": 239,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "acConfirmOk",
+            "w": 357,
+            "h": 44,
+            "top": 396,
+            "bottom": 440,
+            "hit": true
+          },
+          {
+            "id": "acConfirmCancel",
+            "w": 357,
+            "h": 44,
+            "top": 448,
+            "bottom": 492,
+            "hit": true
+          }
+        ]
+      },
+      "panel": {
+        "open": true,
+        "top": 134,
+        "bottom": 666,
+        "h": 532,
+        "w": 415,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 530,
+        "clientH": 530,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "resume",
+            "w": 357,
+            "h": 56,
+            "top": 391,
+            "bottom": 447,
+            "hit": true
+          },
+          {
+            "id": "pauseMix",
+            "w": 357,
+            "h": 48,
+            "top": 457,
+            "bottom": 505,
+            "hit": true
+          },
+          {
+            "id": "again",
+            "w": 357,
+            "h": 56,
+            "top": 515,
+            "bottom": 571,
+            "hit": true
+          },
+          {
+            "id": "exit",
+            "w": 357,
+            "h": 56,
+            "top": 581,
+            "bottom": 637,
+            "hit": true
+          }
+        ]
+      }
+    },
+    "errors": []
+  },
+  {
+    "tag": "pc-in",
+    "vp": {
+      "key": "pc",
+      "w": 1280,
+      "h": 800,
+      "touch": false
+    },
+    "loggedIn": true,
+    "home": {
+      "toolbar": [
+        {
+          "id": "dailyButton",
+          "x": 630,
+          "y": 28,
+          "w": 109,
+          "h": 44,
+          "font": "14px",
+          "text": "每日挑战"
+        },
+        {
+          "id": "accountButton",
+          "x": 749,
+          "y": 28,
+          "w": 84,
+          "h": 44,
+          "font": "13px",
+          "text": "已登录"
+        },
+        {
+          "id": "careerButton",
+          "x": 843,
+          "y": 28,
+          "w": 96,
+          "h": 44,
+          "font": "14px",
+          "text": "生涯 LV.11"
+        },
+        {
+          "id": "difficulty",
+          "x": 949,
+          "y": 28,
+          "w": 119,
+          "h": 44,
+          "font": "14px",
+          "text": "难度 · 专业"
+        },
+        {
+          "id": "garageButton",
+          "x": 1078,
+          "y": 28,
+          "w": 84,
+          "h": 44,
+          "font": "14px",
+          "text": "车库"
+        },
+        {
+          "id": "moreTools",
+          "x": 1172,
+          "y": 28,
+          "w": 44,
+          "h": 44,
+          "font": "16px",
+          "text": ""
+        },
+        {
+          "id": "legacyTrial",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "16px",
+          "text": "经典规则计时"
+        },
+        {
+          "id": "sound",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "16px",
+          "text": "声音"
+        },
+        {
+          "id": "help",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "16px",
+          "text": "驾驶说明"
+        }
+      ],
+      "bodyOverflow": false
+    },
+    "panels": {
+      "garage": {
+        "leaveGarage": {
+          "w": 86,
+          "h": 44,
+          "top": 32,
+          "bottom": 76,
+          "hit": true
+        },
+        "turntable": {
+          "w": 755,
+          "h": 640,
+          "top": 76,
+          "bottom": 716,
+          "hit": true
+        },
+        "zoomOut": {
+          "w": 44,
+          "h": 44,
+          "top": 716,
+          "bottom": 760,
+          "hit": true
+        },
+        "resetView": {
+          "w": 44,
+          "h": 44,
+          "top": 716,
+          "bottom": 760,
+          "hit": true
+        },
+        "zoomIn": {
+          "w": 44,
+          "h": 44,
+          "top": 716,
+          "bottom": 760,
+          "hit": true
+        },
+        "prevCar": {
+          "w": 44,
+          "h": 44,
+          "top": 208,
+          "bottom": 252,
+          "hit": true
+        },
+        "nextCar": {
+          "w": 44,
+          "h": 44,
+          "top": 208,
+          "bottom": 252,
+          "hit": true
+        },
+        "useCar": {
+          "w": 344,
+          "h": 48,
+          "top": 564,
+          "bottom": 612,
+          "hit": true
+        }
+      },
+      "modes": {
+        "open": true,
+        "top": 28,
+        "bottom": 772,
+        "h": 744,
+        "w": 415,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": true,
+        "scrollH": 949,
+        "clientH": 742,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "modesClose",
+            "w": 44,
+            "h": 44,
+            "top": 57,
+            "bottom": 101,
+            "hit": true
+          },
+          {
+            "id": "eliminationStart",
+            "w": 357,
+            "h": 56,
+            "top": 232,
+            "bottom": 288,
+            "hit": true
+          },
+          {
+            "id": "descentStart",
+            "w": 357,
+            "h": 56,
+            "top": 520,
+            "bottom": 576,
+            "hit": true
+          },
+          {
+            "id": "pursuitStart",
+            "w": 357,
+            "h": 56,
+            "top": 707,
+            "bottom": 763,
+            "hit": true
+          },
+          {
+            "id": "checkpointStart",
+            "w": 357,
+            "h": 56,
+            "top": 715,
+            "bottom": 771,
+            "hit": true
+          }
+        ]
+      },
+      "career": {
+        "open": true,
+        "top": 25,
+        "bottom": 776,
+        "h": 751,
+        "w": 465,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 749,
+        "clientH": 749,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "careerClose",
+            "w": 44,
+            "h": 44,
+            "top": 46,
+            "bottom": 90,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 100,
+            "h": 44,
+            "top": 200,
+            "bottom": 244,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 100,
+            "h": 44,
+            "top": 200,
+            "bottom": 244,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 100,
+            "h": 44,
+            "top": 200,
+            "bottom": 244,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 100,
+            "h": 44,
+            "top": 200,
+            "bottom": 244,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 297,
+            "bottom": 341,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 367,
+            "bottom": 411,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 437,
+            "bottom": 481,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 536,
+            "bottom": 580,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 606,
+            "bottom": 650,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 659,
+            "bottom": 703,
+            "hit": true
+          }
+        ]
+      },
+      "guide": {
+        "open": true,
+        "top": 78,
+        "bottom": 722,
+        "h": 643,
+        "w": 415,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 641,
+        "clientH": 641,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "guideMix",
+            "w": 175,
+            "h": 44,
+            "top": 649,
+            "bottom": 693,
+            "hit": true
+          },
+          {
+            "id": "understood",
+            "w": 174,
+            "h": 44,
+            "top": 649,
+            "bottom": 693,
+            "hit": true
+          }
+        ]
+      },
+      "mixer": {
+        "open": true,
+        "top": 219,
+        "bottom": 581,
+        "h": 362,
+        "w": 450,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 360,
+        "clientH": 360,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "mixClose",
+            "w": 44,
+            "h": 44,
+            "top": 236,
+            "bottom": 280,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 302,
+            "h": 44,
+            "top": 290,
+            "bottom": 334,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 288,
+            "h": 44,
+            "top": 334,
+            "bottom": 378,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 288,
+            "h": 44,
+            "top": 378,
+            "bottom": 422,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 288,
+            "h": 44,
+            "top": 422,
+            "bottom": 466,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 288,
+            "h": 44,
+            "top": 466,
+            "bottom": 510,
+            "hit": true
+          },
+          {
+            "id": "mixReset",
+            "w": 199,
+            "h": 44,
+            "top": 520,
+            "bottom": 564,
+            "hit": true
+          },
+          {
+            "id": "mixMute",
+            "w": 199,
+            "h": 44,
+            "top": 520,
+            "bottom": 564,
+            "hit": true
+          }
+        ]
+      },
+      "routes": {
+        "open": true,
+        "top": 38,
+        "bottom": 762,
+        "h": 725,
+        "w": 448,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 723,
+        "clientH": 723,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "routesClose",
+            "w": 44,
+            "h": 44,
+            "top": 57,
+            "bottom": 101,
+            "hit": true
+          },
+          {
+            "id": "newRoute",
+            "w": 406,
+            "h": 44,
+            "top": 237,
+            "bottom": 281,
+            "hit": true
+          },
+          {
+            "id": "routeStyleH",
+            "w": 114,
+            "h": 44,
+            "top": 289,
+            "bottom": 333,
+            "hit": true
+          },
+          {
+            "id": "routeStyleT",
+            "w": 114,
+            "h": 44,
+            "top": 289,
+            "bottom": 333,
+            "hit": true
+          },
+          {
+            "id": "routeStyleM",
+            "w": 114,
+            "h": 44,
+            "top": 289,
+            "bottom": 333,
+            "hit": true
+          },
+          {
+            "id": "routeInput",
+            "w": 327,
+            "h": 44,
+            "top": 347,
+            "bottom": 391,
+            "hit": true
+          },
+          {
+            "id": "importRoute",
+            "w": 72,
+            "h": 44,
+            "top": 347,
+            "bottom": 391,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 200,
+            "h": 46,
+            "top": 456,
+            "bottom": 502,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 200,
+            "h": 46,
+            "top": 456,
+            "bottom": 502,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 200,
+            "h": 46,
+            "top": 508,
+            "bottom": 554,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 200,
+            "h": 46,
+            "top": 508,
+            "bottom": 554,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 200,
+            "h": 46,
+            "top": 560,
+            "bottom": 606,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 200,
+            "h": 46,
+            "top": 560,
+            "bottom": 606,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 200,
+            "h": 46,
+            "top": 645,
+            "bottom": 691,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 200,
+            "h": 46,
+            "top": 645,
+            "bottom": 691,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 200,
+            "h": 46,
+            "top": 697,
+            "bottom": 743,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 200,
+            "h": 46,
+            "top": 697,
+            "bottom": 743,
+            "hit": true
+          }
+        ]
+      },
+      "series": {
+        "open": true,
+        "top": 139,
+        "bottom": 662,
+        "h": 523,
+        "w": 460,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 523,
+        "clientH": 523,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "miniCup",
+            "w": 203,
+            "h": 46,
+            "top": 162,
+            "bottom": 208,
+            "hit": true
+          },
+          {
+            "id": "worldCup",
+            "w": 203,
+            "h": 46,
+            "top": 162,
+            "bottom": 208,
+            "hit": true
+          },
+          {
+            "id": "cupQuit",
+            "w": 141,
+            "h": 46,
+            "top": 593,
+            "bottom": 639,
+            "hit": true
+          },
+          {
+            "id": "cupRace",
+            "w": 265,
+            "h": 46,
+            "top": 593,
+            "bottom": 639,
+            "hit": true
+          }
+        ]
+      },
+      "daily": {
+        "open": true,
+        "top": 109,
+        "bottom": 691,
+        "h": 582,
+        "w": 420,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 580,
+        "clientH": 580,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "dailyClose",
+            "w": 44,
+            "h": 44,
+            "top": 126,
+            "bottom": 170,
+            "hit": true
+          },
+          {
+            "id": "dailyGhostConsent",
+            "w": 22,
+            "h": 22,
+            "top": 317,
+            "bottom": 339,
+            "hit": true
+          },
+          {
+            "id": "dailyStart",
+            "w": 378,
+            "h": 44,
+            "top": 358,
+            "bottom": 402,
+            "hit": true
+          },
+          {
+            "id": "dailyShare",
+            "w": 378,
+            "h": 44,
+            "top": 410,
+            "bottom": 454,
+            "hit": true
+          },
+          {
+            "id": "weekendCupButton",
+            "w": 378,
+            "h": 44,
+            "top": 462,
+            "bottom": 506,
+            "hit": true
+          },
+          {
+            "id": "dailyGhostManage",
+            "w": 378,
+            "h": 44,
+            "top": 514,
+            "bottom": 558,
+            "hit": true
+          }
+        ]
+      },
+      "account": {
+        "open": true,
+        "top": 28,
+        "bottom": 772,
+        "h": 744,
+        "w": 415,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 742,
+        "clientH": 742,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "accountClose",
+            "w": 44,
+            "h": 44,
+            "top": 57,
+            "bottom": 101,
+            "hit": true
+          },
+          {
+            "id": "acTabLogin",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acTabCreate",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acTabRecover",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acLoginType",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acIdentity",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acCode",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acLogin",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acNewUser",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acCreate",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acRecoverNo",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acRecoverCode",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acRecover",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acNewName",
+            "w": 201,
+            "h": 44,
+            "top": 274,
+            "bottom": 318,
+            "hit": true
+          },
+          {
+            "id": "acSetName",
+            "w": 148,
+            "h": 44,
+            "top": 274,
+            "bottom": 318,
+            "hit": true
+          },
+          {
+            "id": "acUpload",
+            "w": 175,
+            "h": 44,
+            "top": 562,
+            "bottom": 606,
+            "hit": true
+          },
+          {
+            "id": "acRestore",
+            "w": 175,
+            "h": 44,
+            "top": 562,
+            "bottom": 606,
+            "hit": true
+          },
+          {
+            "id": "acRefreshSync",
+            "w": 357,
+            "h": 44,
+            "top": 614,
+            "bottom": 658,
+            "hit": true
+          },
+          {
+            "id": "acExport",
+            "w": 357,
+            "h": 44,
+            "top": 666,
+            "bottom": 710,
+            "hit": true
+          },
+          {
+            "id": "acUndo",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acRefresh",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acLogout",
+            "w": 357,
+            "h": 44,
+            "top": 699,
+            "bottom": 743,
+            "hit": true
+          }
+        ]
+      },
+      "confirm": {
+        "open": true,
+        "top": 279,
+        "bottom": 521,
+        "h": 241,
+        "w": 415,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 239,
+        "clientH": 239,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "acConfirmOk",
+            "w": 357,
+            "h": 44,
+            "top": 396,
+            "bottom": 440,
+            "hit": true
+          },
+          {
+            "id": "acConfirmCancel",
+            "w": 357,
+            "h": 44,
+            "top": 448,
+            "bottom": 492,
+            "hit": true
+          }
+        ]
+      },
+      "panel": {
+        "open": true,
+        "top": 134,
+        "bottom": 666,
+        "h": 532,
+        "w": 415,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 530,
+        "clientH": 530,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "resume",
+            "w": 357,
+            "h": 56,
+            "top": 391,
+            "bottom": 447,
+            "hit": true
+          },
+          {
+            "id": "pauseMix",
+            "w": 357,
+            "h": 48,
+            "top": 457,
+            "bottom": 505,
+            "hit": true
+          },
+          {
+            "id": "again",
+            "w": 357,
+            "h": 56,
+            "top": 515,
+            "bottom": 571,
+            "hit": true
+          },
+          {
+            "id": "exit",
+            "w": 357,
+            "h": 56,
+            "top": 581,
+            "bottom": 637,
+            "hit": true
+          }
+        ]
+      }
+    },
+    "errors": []
+  },
+  {
+    "tag": "short-out",
+    "vp": {
+      "key": "short",
+      "w": 360,
+      "h": 560,
+      "touch": true
+    },
+    "loggedIn": false,
+    "home": {
+      "toolbar": [
+        {
+          "id": "dailyButton",
+          "x": 8,
+          "y": 14,
+          "w": 44,
+          "h": 44,
+          "font": "11px",
+          "text": "每日挑战"
+        },
+        {
+          "id": "accountButton",
+          "x": 61,
+          "y": 14,
+          "w": 44,
+          "h": 44,
+          "font": "12px",
+          "text": "账号"
+        },
+        {
+          "id": "careerButton",
+          "x": 115,
+          "y": 14,
+          "w": 44,
+          "h": 44,
+          "font": "13px",
+          "text": "生涯 LV.11"
+        },
+        {
+          "id": "difficulty",
+          "x": 168,
+          "y": 14,
+          "w": 77,
+          "h": 44,
+          "font": "13px",
+          "text": "难度 · 专业"
+        },
+        {
+          "id": "garageButton",
+          "x": 255,
+          "y": 14,
+          "w": 44,
+          "h": 44,
+          "font": "13px",
+          "text": "车库"
+        },
+        {
+          "id": "moreTools",
+          "x": 308,
+          "y": 14,
+          "w": 44,
+          "h": 44,
+          "font": "16px",
+          "text": ""
+        },
+        {
+          "id": "legacyTrial",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "16px",
+          "text": "经典规则计时"
+        },
+        {
+          "id": "sound",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "16px",
+          "text": "声音"
+        },
+        {
+          "id": "help",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "16px",
+          "text": "驾驶说明"
+        },
+        {
+          "id": "immerse",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "font": "16px",
+          "text": "横屏沉浸"
+        }
+      ],
+      "bodyOverflow": false
+    },
+    "panels": {
+      "garage": {
+        "leaveGarage": {
+          "w": 86,
+          "h": 44,
+          "top": 4,
+          "bottom": 48,
+          "hit": true
+        },
+        "turntable": {
+          "w": 336,
+          "h": 152,
+          "top": 48,
+          "bottom": 200,
+          "hit": true
+        },
+        "zoomOut": {
+          "w": 44,
+          "h": 44,
+          "top": 200,
+          "bottom": 244,
+          "hit": true
+        },
+        "resetView": {
+          "w": 44,
+          "h": 44,
+          "top": 200,
+          "bottom": 244,
+          "hit": true
+        },
+        "zoomIn": {
+          "w": 44,
+          "h": 44,
+          "top": 200,
+          "bottom": 244,
+          "hit": true
+        },
+        "prevCar": {
+          "w": 44,
+          "h": 44,
+          "top": 275,
+          "bottom": 319,
+          "hit": true
+        },
+        "nextCar": {
+          "w": 44,
+          "h": 44,
+          "top": 275,
+          "bottom": 319,
+          "hit": true
+        },
+        "useCar": {
+          "w": 310,
+          "h": 44,
+          "top": 495,
+          "bottom": 539,
+          "hit": true
+        }
+      },
+      "modes": {
+        "open": true,
+        "top": 20,
+        "bottom": 540,
+        "h": 521,
+        "w": 335,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": true,
+        "scrollH": 949,
+        "clientH": 519,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "modesClose",
+            "w": 44,
+            "h": 44,
+            "top": 49,
+            "bottom": 93,
+            "hit": true
+          },
+          {
+            "id": "eliminationStart",
+            "w": 277,
+            "h": 56,
+            "top": 224,
+            "bottom": 280,
+            "hit": true
+          },
+          {
+            "id": "descentStart",
+            "w": 277,
+            "h": 56,
+            "top": 483,
+            "bottom": 539,
+            "hit": true
+          },
+          {
+            "id": "pursuitStart",
+            "w": 277,
+            "h": 56,
+            "top": 483,
+            "bottom": 539,
+            "hit": true
+          },
+          {
+            "id": "checkpointStart",
+            "w": 277,
+            "h": 56,
+            "top": 484,
+            "bottom": 540,
+            "hit": true
+          }
+        ]
+      },
+      "career": {
+        "open": true,
+        "top": 10,
+        "bottom": 550,
+        "h": 540,
+        "w": 338,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": true,
+        "scrollH": 599,
+        "clientH": 538,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "careerClose",
+            "w": 44,
+            "h": 44,
+            "top": 23,
+            "bottom": 67,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 72,
+            "h": 44,
+            "top": 177,
+            "bottom": 221,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 72,
+            "h": 44,
+            "top": 177,
+            "bottom": 221,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 72,
+            "h": 44,
+            "top": 177,
+            "bottom": 221,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 72,
+            "h": 44,
+            "top": 177,
+            "bottom": 221,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 275,
+            "bottom": 319,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 354,
+            "bottom": 398,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 433,
+            "bottom": 477,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 503,
+            "bottom": 547,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 503,
+            "bottom": 547,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 78,
+            "h": 44,
+            "top": 503,
+            "bottom": 547,
+            "hit": true
+          }
+        ]
+      },
+      "guide": {
+        "open": true,
+        "top": 20,
+        "bottom": 540,
+        "h": 521,
+        "w": 335,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 519,
+        "clientH": 519,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "guideMix",
+            "w": 143,
+            "h": 44,
+            "top": 477,
+            "bottom": 521,
+            "hit": true
+          },
+          {
+            "id": "understood",
+            "w": 142,
+            "h": 44,
+            "top": 477,
+            "bottom": 521,
+            "hit": true
+          }
+        ]
+      },
+      "mixer": {
+        "open": true,
+        "top": 99,
+        "bottom": 461,
+        "h": 362,
+        "w": 338,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 360,
+        "clientH": 360,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "mixClose",
+            "w": 44,
+            "h": 44,
+            "top": 116,
+            "bottom": 160,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 190,
+            "h": 44,
+            "top": 170,
+            "bottom": 214,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 176,
+            "h": 44,
+            "top": 214,
+            "bottom": 258,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 176,
+            "h": 44,
+            "top": 258,
+            "bottom": 302,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 176,
+            "h": 44,
+            "top": 302,
+            "bottom": 346,
+            "hit": true
+          },
+          {
+            "id": "INPUT",
+            "w": 176,
+            "h": 44,
+            "top": 346,
+            "bottom": 390,
+            "hit": true
+          },
+          {
+            "id": "mixReset",
+            "w": 143,
+            "h": 44,
+            "top": 400,
+            "bottom": 444,
+            "hit": true
+          },
+          {
+            "id": "mixMute",
+            "w": 143,
+            "h": 44,
+            "top": 400,
+            "bottom": 444,
+            "hit": true
+          }
+        ]
+      },
+      "routes": {
+        "open": true,
+        "top": 10,
+        "bottom": 550,
+        "h": 540,
+        "w": 338,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": true,
+        "scrollH": 688,
+        "clientH": 538,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "routesClose",
+            "w": 44,
+            "h": 44,
+            "top": 21,
+            "bottom": 65,
+            "hit": true
+          },
+          {
+            "id": "newRoute",
+            "w": 312,
+            "h": 44,
+            "top": 190,
+            "bottom": 234,
+            "hit": true
+          },
+          {
+            "id": "routeStyleH",
+            "w": 83,
+            "h": 44,
+            "top": 242,
+            "bottom": 286,
+            "hit": true
+          },
+          {
+            "id": "routeStyleT",
+            "w": 83,
+            "h": 44,
+            "top": 242,
+            "bottom": 286,
+            "hit": true
+          },
+          {
+            "id": "routeStyleM",
+            "w": 83,
+            "h": 44,
+            "top": 242,
+            "bottom": 286,
+            "hit": true
+          },
+          {
+            "id": "routeInput",
+            "w": 233,
+            "h": 44,
+            "top": 300,
+            "bottom": 344,
+            "hit": true
+          },
+          {
+            "id": "importRoute",
+            "w": 72,
+            "h": 44,
+            "top": 300,
+            "bottom": 344,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 153,
+            "h": 45,
+            "top": 409,
+            "bottom": 454,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 153,
+            "h": 45,
+            "top": 409,
+            "bottom": 454,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 153,
+            "h": 45,
+            "top": 460,
+            "bottom": 504,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 153,
+            "h": 45,
+            "top": 460,
+            "bottom": 504,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 153,
+            "h": 45,
+            "top": 504,
+            "bottom": 549,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 153,
+            "h": 45,
+            "top": 504,
+            "bottom": 549,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 153,
+            "h": 45,
+            "top": 505,
+            "bottom": 549,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 153,
+            "h": 45,
+            "top": 505,
+            "bottom": 549,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 153,
+            "h": 45,
+            "top": 504,
+            "bottom": 549,
+            "hit": true
+          },
+          {
+            "id": "BUTTON",
+            "w": 153,
+            "h": 45,
+            "top": 504,
+            "bottom": 549,
+            "hit": true
+          }
+        ]
+      },
+      "series": {
+        "open": true,
+        "top": 66,
+        "bottom": 495,
+        "h": 429,
+        "w": 338,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 429,
+        "clientH": 429,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "miniCup",
+            "w": 150,
+            "h": 44,
+            "top": 79,
+            "bottom": 123,
+            "hit": true
+          },
+          {
+            "id": "worldCup",
+            "w": 150,
+            "h": 44,
+            "top": 79,
+            "bottom": 123,
+            "hit": true
+          },
+          {
+            "id": "cupQuit",
+            "w": 105,
+            "h": 44,
+            "top": 438,
+            "bottom": 482,
+            "hit": true
+          },
+          {
+            "id": "cupRace",
+            "w": 195,
+            "h": 44,
+            "top": 438,
+            "bottom": 482,
+            "hit": true
+          }
+        ]
+      },
+      "daily": {
+        "open": true,
+        "top": 41,
+        "bottom": 519,
+        "h": 478,
+        "w": 338,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 476,
+        "clientH": 476,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "dailyClose",
+            "w": 44,
+            "h": 44,
+            "top": 58,
+            "bottom": 102,
+            "hit": true
+          },
+          {
+            "id": "dailyGhostConsent",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "dailyStart",
+            "w": 296,
+            "h": 44,
+            "top": 238,
+            "bottom": 282,
+            "hit": true
+          },
+          {
+            "id": "dailyShare",
+            "w": 296,
+            "h": 44,
+            "top": 290,
+            "bottom": 334,
+            "hit": true
+          },
+          {
+            "id": "weekendCupButton",
+            "w": 296,
+            "h": 44,
+            "top": 342,
+            "bottom": 386,
+            "hit": true
+          }
+        ]
+      },
+      "account": {
+        "open": true,
+        "top": 71,
+        "bottom": 489,
+        "h": 419,
+        "w": 335,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 417,
+        "clientH": 417,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "accountClose",
+            "w": 44,
+            "h": 44,
+            "top": 100,
+            "bottom": 144,
+            "hit": true
+          },
+          {
+            "id": "acTabLogin",
+            "w": 90,
+            "h": 44,
+            "top": 196,
+            "bottom": 240,
+            "hit": true
+          },
+          {
+            "id": "acTabCreate",
+            "w": 90,
+            "h": 44,
+            "top": 196,
+            "bottom": 240,
+            "hit": true
+          },
+          {
+            "id": "acTabRecover",
+            "w": 90,
+            "h": 44,
+            "top": 196,
+            "bottom": 240,
+            "hit": true
+          },
+          {
+            "id": "acLoginType",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acIdentity",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acCode",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acLogin",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acNewUser",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acCreate",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acRecoverNo",
+            "w": 277,
+            "h": 44,
+            "top": 306,
+            "bottom": 350,
+            "hit": true
+          },
+          {
+            "id": "acRecoverCode",
+            "w": 277,
+            "h": 44,
+            "top": 372,
+            "bottom": 416,
+            "hit": true
+          },
+          {
+            "id": "acRecover",
+            "w": 277,
+            "h": 44,
+            "top": 416,
+            "bottom": 460,
+            "hit": true
+          },
+          {
+            "id": "acNewName",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acSetName",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acUpload",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acRestore",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acRefreshSync",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acExport",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acUndo",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acRefresh",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          },
+          {
+            "id": "acLogout",
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "hit": false
+          }
+        ]
+      },
+      "confirm": {
+        "open": true,
+        "top": 159,
+        "bottom": 401,
+        "h": 241,
+        "w": 335,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 239,
+        "clientH": 239,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "acConfirmOk",
+            "w": 277,
+            "h": 44,
+            "top": 276,
+            "bottom": 320,
+            "hit": true
+          },
+          {
+            "id": "acConfirmCancel",
+            "w": 277,
+            "h": 44,
+            "top": 328,
+            "bottom": 372,
+            "hit": true
+          }
+        ]
+      },
+      "panel": {
+        "open": true,
+        "top": 78,
+        "bottom": 482,
+        "h": 404,
+        "w": 335,
+        "inViewport": true,
+        "overflowX": false,
+        "overflowY": false,
+        "scrollH": 402,
+        "clientH": 402,
+        "docOverflowX": false,
+        "smallTargets": [],
+        "buttons": [
+          {
+            "id": "resume",
+            "w": 293,
+            "h": 44,
+            "top": 265,
+            "bottom": 309,
+            "hit": true
+          },
+          {
+            "id": "pauseImmerse",
+            "w": 143,
+            "h": 44,
+            "top": 317,
+            "bottom": 361,
+            "hit": true
+          },
+          {
+            "id": "pauseMix",
+            "w": 143,
+            "h": 44,
+            "top": 317,
+            "bottom": 361,
+            "hit": true
+          },
+          {
+            "id": "again",
+            "w": 293,
+            "h": 44,
+            "top": 369,
+            "bottom": 413,
+            "hit": true
+          },
+          {
+            "id": "exit",
+            "w": 293,
+            "h": 44,
+            "top": 421,
+            "bottom": 465,
+            "hit": true
+          }
+        ]
+      }
+    },
+    "errors": []
+  }
+]

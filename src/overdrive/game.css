@@ -274,8 +274,17 @@ dialog button{width:100%;margin-top:10px;min-height:48px}
 #ratings .best b{color:var(--lime)}
 .garageRow{justify-content:space-between;margin-top:21px;font-size:14px;font-weight:700}
 .garageRow output{font-size:12px;color:#abc2d8}
-.swatches{margin:4px -3px 0}
-.swatches button{flex:1;min-width:0;position:relative}
+.swatches{display:flex;flex-wrap:nowrap;justify-content:space-between;margin:4px -3px 0}
+.swatches button{flex:1 1 44px;min-width:44px;min-height:44px;position:relative}
+/* 窄竖屏与短横屏车漆/尾焰按钮保持 44px 目标并均衡分行，避免末项被拉宽或单列孤立。 */
+@container (max-width:380px){
+ .swatches{display:grid;grid-template-columns:repeat(4,minmax(44px,1fr));gap:0}
+ #flameList{grid-template-columns:repeat(3,minmax(44px,1fr))}
+}
+@container (max-height:528px) and (min-aspect-ratio:1/1){
+ .swatches{display:grid;grid-template-columns:repeat(4,minmax(44px,1fr));gap:0}
+ #flameList{grid-template-columns:repeat(3,minmax(44px,1fr))}
+}
 .swatches button:before{content:'';width:24px;height:24px;background:linear-gradient(140deg,#ffffff70,transparent 38%,#0004 88%),var(--color);border-radius:50%;border:1px solid #d3edff73}
 .swatches button[aria-pressed=true]:before{box-shadow:0 0 0 3px #0c192b,0 0 0 5px #fff}
 .swatches button:first-child:after{content:'';position:absolute;width:10px;height:12px;transform:skew(-18deg);background:linear-gradient(90deg,#0a1129 40%,transparent 40% 57%,#0a1129 57%);filter:drop-shadow(0 0 1px #fff)}
@@ -402,6 +411,25 @@ dialog button{width:100%;margin-top:10px;min-height:48px}
 .careerHead h2{margin:0;font-size:23px}
 #careerClose{width:44px;font-size:23px}
 #modes #modesClose{flex:0 0 44px;width:44px;height:44px;min-height:44px;margin:0;font-size:23px}
+/* 更多赛制：按玩法分组，名称、说明与开始操作就近排列；横屏短屏两列减少滚动。 */
+#modes{width:min(460px,94cqw);padding:20px 22px;background:linear-gradient(145deg,#152b44fa,#071020fa)}
+#modes .careerHead{margin-bottom:2px}
+#modes .modeCard{display:grid;gap:7px;margin-top:10px;padding:11px 12px 12px;border:1px solid #8fc9ff2e;border-radius:12px;background:linear-gradient(135deg,#132743ad,#081222b8)}
+#modes .modeCard:first-of-type{border-color:#d3ff3745;background:linear-gradient(135deg,#1d302b9c,#081222c2)}
+#modes .modeCard h3{margin:0;font-size:16px;line-height:1.35}
+#modes .modeCard p{margin:0;font-size:13px;line-height:1.55;color:#c8d9eb}
+#modes .modeCard svg{display:block;width:100%;height:78px;margin:0;padding:2px 0;border-radius:7px;background:#04102180;border:1px solid #62edff24}
+#modes .modeCard button{margin-top:1px;min-height:46px;font-size:16px}
+@container (max-height:560px) and (min-aspect-ratio:1/1){
+ #modes[open]{display:grid;width:min(760px,94cqw);padding:8px 14px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 10px;align-content:start}
+ #modes .careerHead{grid-column:1/-1;margin:0}
+ #modes .modeCard{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto;gap:3px 8px;margin:0;padding:6px 10px 7px;align-items:start}
+ #modes .modeCard h3{grid-column:1;font-size:14px}
+ #modes .modeCard p{grid-column:1;font-size:12px;line-height:1.4}
+ #modes .modeCard svg{grid-column:2;grid-row:1/3;width:56px;height:56px;padding:0;align-self:center;background:none;border:0}
+ #modes .modeCard button{grid-column:1/-1;min-height:44px;font-size:14px;padding:0 6px}
+}
+
 .licence{margin:12px 0 15px;border:1px solid #78e9f869;border-radius:10px;overflow:hidden;background:linear-gradient(125deg,#133556,#172056a8),repeating-linear-gradient(120deg,transparent 0 9px,#61d9ff19 9px 13px)}
 .licence>div{display:flex;justify-content:space-between;align-items:center;padding:13px 15px}
 #driverLevel{font:italic 950 25px Arial;color:var(--lime)}
@@ -473,7 +501,7 @@ dialog button{width:100%;margin-top:10px;min-height:48px}
 #mapBook #outline{height:clamp(30px,5cqh,41px)}
 #routes{width:min(448px,94cqw);padding:18px 20px;max-height:calc(100cqh - 2 * max(10px,var(--top),var(--bottom)));overflow:auto;overscroll-behavior:contain}
 #routes button{margin:0;min-height:44px;font-size:14px}
-#routes #routesClose{width:44px;font-size:23px}
+#routes #routesClose{flex:0 0 44px;width:44px;height:44px;min-height:44px;margin:0;font-size:23px}
 #routeCard{display:grid;grid-template-columns:28% 1fr;gap:12px;background:linear-gradient(112deg,#103351b5,#0a1327ab),repeating-linear-gradient(140deg,transparent 0 11px,#75d4fe16 11px 13px);border:1px solid #71d8f54d;border-radius:9px;padding:12px;margin:8px 0}
 #routeCard svg{width:100%;max-height:90px;align-self:center;filter:drop-shadow(0 0 7px #32ddff55)}
 #routeCard b{display:block;font-size:19px}
@@ -486,6 +514,7 @@ dialog button{width:100%;margin-top:10px;min-height:48px}
 #routes #starRoute,#routes #newRoute{color:var(--lime)}
 #routeForm{margin-top:14px}
 #routeInput{flex:1;min-width:0;border:1px solid #9bc4e65c;border-radius:6px;padding:0 12px;background:#040d1f;color:white;font:600 16px Arial;user-select:text;-webkit-user-select:text;touch-action:manipulation}
+#routeInput:focus{border-color:var(--cyan)}
 #routeInput::placeholder{color:#9faec3;font:400 13px Arial}
 /* 仅输入控件与地图码允许系统选择/复制；其余区域禁止长按弹出“搜一搜/翻译”菜单 */
 input,textarea,#bookCode,#routeCard em{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
@@ -644,7 +673,9 @@ dialog:not(.award){max-width:calc(100cqw - 2 * max(6px,var(--left),var(--right))
 .dailyActions{display:grid;gap:8px;align-content:start}
 #dailyGhostConsentWrap{display:flex;align-items:center;gap:9px;min-height:44px;font-size:13px;line-height:1.45;color:#dcecff}
 #dailyGhostConsentWrap[hidden]{display:none}
-#dailyGhostConsent{width:22px;height:22px;flex:0 0 22px;accent-color:var(--lime)}
+#dailyGhostConsent{appearance:none;-webkit-appearance:none;width:24px;height:24px;flex:0 0 24px;margin:0;border:1.5px solid #7edcff8c;border-radius:6px;background:#050f1f;cursor:pointer}
+#dailyGhostConsent:checked{border-color:var(--lime);background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 8 3.2 3.2L13 4.8' fill='none' stroke='%23061020' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/15px 15px no-repeat}
+#dailyGhostConsent:focus-visible{outline:3px solid white;outline-offset:3px}
 #dailyGhostState:empty,#dailyGhostList:empty{display:none}
 #dailyGhostList>div{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid #b2d4ff2c}
 #dailyGhostList>div>span{flex:1;min-width:100px}
@@ -655,11 +686,17 @@ dialog:not(.award){max-width:calc(100cqw - 2 * max(6px,var(--left),var(--right))
 #weekendCupStages,#weekendCupBoard{display:grid;gap:4px}
 #weekendCupBoard>div{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:5px}
 /* 账号与云存档面板 */
+#account{width:min(460px,94cqw);padding:14px 20px;background:linear-gradient(145deg,#152b44fa,#071020fa)}
+#account .careerHead h2{font-size:22px}
+#account .careerHead{padding-top:4px}
+#account .dailyActions{gap:8px}
+#account #accountMeta{font-size:13px;line-height:1.5;margin:0}
 #account button,#acConfirm button{margin:0;min-height:44px}
 #accountClose{flex:0 0 44px;width:44px;min-width:44px}
 .acField{display:grid;gap:4px;font-size:12px;color:#b2d4ff;letter-spacing:.02em}
 .acField input,.acField select{width:100%;box-sizing:border-box;padding:10px 12px;min-height:44px;border-radius:9px;border:1px solid #62edff45;background:#0b1526;color:#fff;font:15px Arial;outline:none}
 .acField input:focus,.acField select:focus{border-color:var(--cyan)}
+.acField input:focus-visible,.acField select:focus-visible,#routeInput:focus-visible,#dailyShareText:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .acSep{margin:6px 0 2px;padding-top:10px;border-top:1px solid #b2d4ff2c;font-size:11px;letter-spacing:.12em;color:#7fa8d8;text-transform:uppercase}
 .acInfo{font-size:14px;color:#dcecff}
 .acInfo b{color:var(--lime)}
@@ -671,8 +708,9 @@ dialog:not(.award){max-width:calc(100cqw - 2 * max(6px,var(--left),var(--right))
 .acTab[aria-selected="true"]{background:#d3ff3719;border-color:#d3ff3788;color:var(--lime)}
 .acHelp{font-size:12px;line-height:1.5;color:#a9c6e8;margin:0 0 4px}
 /* 登录态账户面板：身份卡 + 分区操作，弱化退出登录，横屏紧凑排列 */
-#accountLoggedIn:not([hidden]){display:grid;gap:10px}
-.acIdentity{display:flex;align-items:center;gap:11px;padding:11px 13px;border:1px solid #62edff3d;border-radius:12px;background:linear-gradient(115deg,#16536855,#0b1526)}
+#accountLoggedIn:not([hidden]){display:grid;gap:8px}
+#accountLoggedIn .acSection{gap:7px}
+.acIdentity{display:flex;align-items:center;gap:11px;padding:9px 11px;border:1px solid #62edff3d;border-radius:12px;background:linear-gradient(115deg,#16536855,#0b1526)}
 .acIdentityBadge{flex:0 0 auto;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:#d3ff3719;border:1px solid #d3ff3766;color:var(--lime);font:800 19px Arial}
 .acIdentityBody{min-width:0;display:grid;gap:3px}
 .acIdentityBody .acInfo{font-size:12px;color:#8fb0d8}
@@ -682,29 +720,49 @@ dialog:not(.award){max-width:calc(100cqw - 2 * max(6px,var(--left),var(--right))
 .acRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
 .acRow .acField{min-width:0}
 .acRow button{white-space:nowrap}
+/* 为最长用户名保留更多输入空间，避免保存按钮占据过宽的一列。 */
+#accountLoggedIn .acRow button{width:auto;padding-inline:10px;font-size:14px}
 .acSaves{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
 /* 云存档状态：本机/云端并排，窄屏堆叠；选中/分歧用色彩区分 */
 .acSyncPair{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
-.acSyncCard{min-width:0;display:grid;gap:4px;padding:9px 10px;border:1px solid #62edff35;border-radius:10px;background:#0b1526}
+.acSyncCard{min-width:0;display:grid;gap:3px;padding:7px 10px;border:1px solid #62edff35;border-radius:10px;background:#0b1526}
 .acSyncCard b{display:block;font-size:11px;letter-spacing:.1em;color:#7fa8d8;text-transform:uppercase}
 .acSyncCard .acSyncLine{font-size:13px;line-height:1.5;color:#dcecff}
 .acSyncCard .acSyncMuted{font-size:12px;color:#8fb0d8}
 .acSyncPair[data-diff="1"] .acSyncCard{border-color:#ffda8755}
-.acSyncVerdict{font-size:12px;line-height:1.5;padding:7px 10px;border-radius:8px;border:1px solid #62edff35;background:#adcaff0d;color:#d0dded}
+.acSyncVerdict{font-size:12px;line-height:1.5;padding:6px 10px;border-radius:8px;border:1px solid #62edff35;background:#adcaff0d;color:#d0dded}
 .acSyncVerdict[data-diff="1"]{border-color:#ffda8788;background:#ffda8712;color:#ffda87}
 .acSyncVerdict[data-offline="1"]{border-color:#b2d4ff44;color:#b2d4ff}
 .acSyncChoice{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .acSyncChoice button{font-size:13px;line-height:1.35}
 .acSyncFoot{display:flex;gap:8px;flex-wrap:wrap}
-.acSyncFoot button{flex:1 1 auto;font-size:13px}
-@media (max-width:359px){.acSyncPair,.acSyncChoice{grid-template-columns:1fr}}
+.acSyncFoot button{width:auto;flex:1 1 130px;min-width:0;font-size:12px;line-height:1.25;padding:0 6px}
+@media (max-width:359px){.acSyncChoice{grid-template-columns:1fr}}
 .acLogout{background:#ff6b6b12;border-color:#ff6b6b4d;color:#ffb3b3}
 .acLogout:hover{background:#ff6b6b24}
-@container (max-height:540px) and (min-width:540px){
- #accountLoggedIn .acSaves{grid-template-columns:repeat(2,minmax(0,1fr))}
- #accountLoggedIn .acSaves .primary{grid-column:1/-1}
- #accountLoggedIn .acSaves button{font-size:15px;letter-spacing:.02em;padding:0 8px}
- #accountLoggedIn .acRow{grid-template-columns:minmax(0,1fr) 130px}
+/* 同步摘要单列完整展示，避免窄弹窗内两列挤压换行；横屏短屏改为双列面板。 */
+#accountLoggedIn .acSyncPair{grid-template-columns:minmax(0,1fr)}
+#accountLoggedIn .acSyncCard{padding:8px 10px;gap:3px}
+#accountLoggedIn .acSyncCard .acSyncLine{font-size:13px;line-height:1.5}
+@container (max-height:540px) and (min-aspect-ratio:1/1){
+ #account[open]:has(#accountLoggedIn:not([hidden])){width:min(720px,94cqw);padding:12px 16px}
+ #account[open]:has(#accountLoggedIn:not([hidden])) .careerHead{margin-bottom:2px}
+ #account[open]:has(#accountLoggedIn:not([hidden])) .dailyActions{gap:6px}
+ #accountLoggedIn:not([hidden]){grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:auto auto 1fr;gap:7px 14px;align-items:start}
+ #accountLoggedIn .acIdentity{grid-column:1;grid-row:1}
+ #accountLoggedIn .acNameSection{grid-column:1;grid-row:2}
+ #accountLoggedIn .acSyncSection{grid-column:2;grid-row:1 / span 3;gap:5px;align-content:start}
+ #accountLoggedIn .acLogout{grid-column:1;grid-row:3;align-self:end;margin-top:0}
+ #accountLoggedIn .acRow{grid-template-columns:minmax(0,1fr) auto}
+ #accountLoggedIn .acSyncPair{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ #accountLoggedIn .acSyncCard{padding:5px 8px}
+ #accountLoggedIn .acSyncFoot{gap:5px}
+ #accountLoggedIn .acSyncFoot button{flex-basis:100px}
+ #accountLoggedIn .acSyncVerdict{padding:5px 8px;font-size:11px}
+ #accountLoggedIn .acSyncChoice{gap:6px}
+ #accountLoggedIn .acSyncChoice button{font-size:12px;padding:0 6px}
+ #accountLoggedIn .acSyncFoot{gap:6px}
+ #accountLoggedIn .acSyncFoot button{font-size:12px;padding:0 8px}
 }
 #acConfirmText{margin:0;font-size:14px;line-height:1.6}
 #dailyPreview{display:flex;align-items:center;gap:14px;border:1px solid #62edff35;border-radius:10px;padding:10px 14px;background:linear-gradient(115deg,#16536866,#0b1526)}
@@ -717,7 +775,10 @@ dialog:not(.award){max-width:calc(100cqw - 2 * max(6px,var(--left),var(--right))
 #dailyStart{font-size:16px;min-height:48px}
 #dailyStart:disabled{opacity:.55}
 /* 每日挑战分享：状态提示 + 可手动复制的文本域 */
-#dailyShare{font-size:14px;background:#adcaff12;border:1px solid #acbed048}
+#dailyShare{font-size:15px;min-height:46px;background:#adcaff12;border:1px solid #acbed048}
+#daily .secondary{font-size:14px;min-height:44px;padding:0 10px}
+#daily #weekendCupButton,#daily #dailyGhostManage,#daily #dailyGhostMore,#daily #dailyTargetShare{font-size:14px;min-height:44px;background:#9cc9ff0d;border-color:#9fc9f02e;color:#d7e6f5}
+#daily #weekendCupButton[aria-expanded=true]{color:var(--cyan);border-color:#62edff5c;background:#62edff12}
 #dailyShareState{font-size:12px;line-height:1.55;color:#d0dded;background:#0b1526;border:1px solid #62edff35;border-radius:9px;padding:8px 10px}
 #dailyShareState:empty{display:none}
 #dailyShareState.isShare{color:#ffda87;border-color:#ffda8759}
@@ -749,7 +810,8 @@ dialog:not(.award){max-width:calc(100cqw - 2 * max(6px,var(--left),var(--right))
  #dailyTitle{font-size:19px}
  .dailyActions{overflow-y:auto;padding:2px 0}
  #dailyPreview{gap:10px;padding:7px 10px}
- #dailyPreview svg{width:clamp(40px,18cqh,72px);height:clamp(40px,18cqh,72px)}
+ /* 横屏缩小预览图，为地图码与里程留出同一行的空间。 */
+ #dailyPreview svg{width:clamp(40px,12cqh,56px);height:clamp(40px,12cqh,56px)}
  #dailyName{font-size:15px}
  #dailyMine{margin-bottom:0}
  .dailyBoardHead,#dailyList .row{padding-block:6px}
