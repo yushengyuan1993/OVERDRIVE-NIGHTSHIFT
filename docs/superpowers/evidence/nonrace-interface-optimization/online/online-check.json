@@ -1,0 +1,291 @@
+{
+  "date": "2026-12-25",
+  "liveUrl": "https://overdrive-nightshift-63026.app.workbuddy.host/?sharecode=QRQW5M6N5G",
+  "sourceSha256": "6246824e6a715a161106c74059b548f98f3a6e339d121185961c505208664d31",
+  "artifactSha256": "b9086d93f96c325b65c60283b2127f35926bee8b5190cc0149bfaaa7764a03f6",
+  "liveHtmlSha256": "b9086d93f96c325b65c60283b2127f35926bee8b5190cc0149bfaaa7764a03f6",
+  "liveHttpStatus": 200,
+  "browser": "Playwright 1.66.0 + 桌面 Chrome 159.0.8154.113 headless (视口模拟，非实体手机)",
+  "viewports": [
+    "竖屏375x667(375x667,触控视口模拟)",
+    "横屏667x375(667x375,触控视口模拟)",
+    "PC1280x800(1280x800,桌面视口)"
+  ],
+  "account": 10007,
+  "sessionTokenHashes": [
+    "3dd54ee314b5",
+    "bf4122df2c83",
+    "45f6b05dfd6b"
+  ],
+  "notes": [
+    "桌面 Chrome 视口模拟，非实体手机；真实部署页面与真实云端 SDK/RPC/PostgreSQL。",
+    "不点击每日开始/分享/上传/保存用户名/改涂装/选择此车，不修改真实账号资料、密码、存档或成绩。",
+    "登录态使用测试账号 10007 界面登录，验证后界面退出并撤销本次临时会话；仅记录 token SHA-256 前 12 位，不保存明文。"
+  ],
+  "liveHtmlBytes": 303035,
+  "elapsedMs": 57849,
+  "passed": 52,
+  "total": 52,
+  "results": [
+    {
+      "item": "部署版本：线上 HTTP 200 且 HTML 与压缩产物字节一致",
+      "ok": true,
+      "detail": "{\"status\":200,\"bytes\":303035,\"artifact\":\"b9086d93f96c325b65c60283b2127f35926bee8b5190cc0149bfaaa7764a03f6\",\"live\":\"b9086d93f96c325b65c60283b2127f35926bee8b5190cc0149bfaaa7764a03f6\"}"
+    },
+    {
+      "item": "竖屏375x667/未登录 首页：SDK 就绪、六图起点、入口可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"readyMs\":2394,\"home\":{\"sdk\":true,\"course\":\"夜港高架\",\"steps\":6,\"label\":\"账号\",\"docOverflowX\":false},\"hitA\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountButton\"},\"hitD\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyButton\"},\"errors\":[]}"
+    },
+    {
+      "item": "竖屏375x667/未登录 首页：地图切换正常",
+      "ok": true,
+      "detail": "{\"nextCourse\":\"落日海湾\"}"
+    },
+    {
+      "item": "竖屏375x667/未登录 车库：涂装/尾焰色块 ≥44px、返回可达、无裁切重叠或横向溢出",
+      "ok": true,
+      "detail": "{\"garage\":{\"count\":13,\"minW\":74,\"minH\":44,\"model\":\"白昼\",\"docOverflowX\":false},\"leaveHit\":{\"w\":86,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"leaveGarage\"},\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]}}"
+    },
+    {
+      "item": "竖屏375x667/未登录 更多赛制：四卡分组、雾岭预览与按钮可达、无溢出裁切",
+      "ok": true,
+      "detail": "{\"modes\":{\"cards\":4,\"pathLen\":7697,\"details\":\"雾岭森林 · 4.63 km · 约 1 分钟\"},\"modesInfo\":{\"open\":true,\"inViewport\":true,\"scrollW\":351,\"clientW\":351,\"overflowX\":false,\"docOverflowX\":false},\"modesHits\":{\"close\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"modesClose\"},\"descent\":{\"w\":281,\"h\":46,\"inViewport\":true,\"hit\":true,\"hitEl\":\"descentStart\"}},\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]}}"
+    },
+    {
+      "item": "竖屏375x667/未登录 每日挑战：赛题预览清晰、地图码/里程同行（横屏）、按钮可达、无遮挡溢出",
+      "ok": true,
+      "detail": "{\"daily\":{\"code\":\"R1-000LFVQ · 2.60 km\",\"lines\":1,\"svgW\":64,\"svgH\":64,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"consentHidden\":true},\"dailyInfo\":{\"open\":true,\"inViewport\":true,\"scrollW\":351,\"clientW\":351,\"overflowX\":false,\"docOverflowX\":false},\"dailyHits\":{\"close\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"},\"start\":{\"w\":311,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"share\":{\"w\":311,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"}},\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]}}"
+    },
+    {
+      "item": "竖屏375x667/未登录 账号未登录：三标签切换、入口可达、无裁切溢出",
+      "ok": true,
+      "detail": "{\"tabs\":[{\"tab\":\"acTabLogin\",\"pane\":true,\"btn\":{\"w\":311,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogin\"}},{\"tab\":\"acTabCreate\",\"pane\":true,\"btn\":{\"w\":311,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acCreate\"}},{\"tab\":\"acTabRecover\",\"pane\":true,\"btn\":{\"w\":311,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRecover\"}}],\"accInfo\":{\"open\":true,\"inViewport\":true,\"scrollW\":351,\"clientW\":351,\"overflowX\":false,\"docOverflowX\":false},\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]}}"
+    },
+    {
+      "item": "竖屏375x667/未登录 无写类 RPC、无页面异常",
+      "ok": true,
+      "detail": "{\"rpcCalls\":[\"current_challenge\",\"my_rank\"],\"restPaths\":0,\"writes\":[],\"errors\":[]}"
+    },
+    {
+      "item": "竖屏375x667/登录 首页：SDK 就绪、六图起点、入口可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"readyMs\":2902,\"home\":{\"sdk\":true,\"course\":\"夜港高架\",\"steps\":6,\"label\":\"账号\",\"docOverflowX\":false},\"hitA\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountButton\"},\"hitD\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyButton\"},\"errors\":[]}"
+    },
+    {
+      "item": "竖屏375x667/登录 首页：地图切换正常",
+      "ok": true,
+      "detail": "{\"nextCourse\":\"落日海湾\"}"
+    },
+    {
+      "item": "竖屏375x667/登录 车库：涂装/尾焰色块 ≥44px、返回可达、无裁切重叠或横向溢出",
+      "ok": true,
+      "detail": "{\"garage\":{\"count\":13,\"minW\":74,\"minH\":44,\"model\":\"白昼\",\"docOverflowX\":false},\"leaveHit\":{\"w\":86,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"leaveGarage\"},\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]}}"
+    },
+    {
+      "item": "竖屏375x667/登录 更多赛制：四卡分组、雾岭预览与按钮可达、无溢出裁切",
+      "ok": true,
+      "detail": "{\"modes\":{\"cards\":4,\"pathLen\":7697,\"details\":\"雾岭森林 · 4.63 km · 约 1 分钟\"},\"modesInfo\":{\"open\":true,\"inViewport\":true,\"scrollW\":351,\"clientW\":351,\"overflowX\":false,\"docOverflowX\":false},\"modesHits\":{\"close\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"modesClose\"},\"descent\":{\"w\":281,\"h\":46,\"inViewport\":true,\"hit\":true,\"hitEl\":\"descentStart\"}},\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]}}"
+    },
+    {
+      "item": "竖屏375x667/登录 每日挑战：赛题预览清晰、地图码/里程同行（横屏）、按钮可达、无遮挡溢出",
+      "ok": true,
+      "detail": "{\"daily\":{\"code\":\"R1-000LFVQ · 2.60 km\",\"lines\":1,\"svgW\":64,\"svgH\":64,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"consentHidden\":true},\"dailyInfo\":{\"open\":true,\"inViewport\":true,\"scrollW\":351,\"clientW\":351,\"overflowX\":false,\"docOverflowX\":false},\"dailyHits\":{\"close\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"},\"start\":{\"w\":311,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"share\":{\"w\":311,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"}},\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]}}"
+    },
+    {
+      "item": "竖屏375x667/登录 账号登录态：用户名区域布局合理、长用户名可查看、保存按钮可点击",
+      "ok": true,
+      "detail": "{\"acc\":{\"meta\":\"已登录 · 编号 10007 · bot\",\"myNo\":\"10007\",\"myName\":\"bot\",\"myNameClip\":false,\"inputVal\":\"bot\",\"inputRect\":{\"x\":32,\"w\":206,\"h\":44,\"right\":238,\"top\":229,\"bottom\":273},\"btnRect\":{\"x\":246,\"w\":97,\"h\":44,\"right\":343,\"top\":229,\"bottom\":273},\"btnFont\":\"14px\",\"btnPad\":\"10px\",\"inputScroll\":0,\"dlgRect\":{\"x\":11,\"w\":353,\"h\":620,\"right\":364,\"top\":23,\"bottom\":644}},\"accInfo\":{\"open\":true,\"inViewport\":true,\"scrollW\":351,\"clientW\":351,\"overflowX\":false,\"docOverflowX\":false},\"inpHit\":{\"w\":206,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acNewName\"},\"btnHit\":{\"w\":97,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acSetName\"},\"closeHit\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"},\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"tokenSha256Prefix\":\"3dd54ee314b5\"}"
+    },
+    {
+      "item": "竖屏375x667/登录 账号登录态：底部同步/退出操作可达",
+      "ok": true,
+      "detail": "{\"acUpload\":{\"w\":151,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acUpload\"},\"acRestore\":{\"w\":151,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRestore\"},\"acRefreshSync\":{\"w\":151,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRefreshSync\"},\"acExport\":{\"w\":151,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acExport\"},\"acLogout\":{\"w\":311,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogout\"}}"
+    },
+    {
+      "item": "竖屏375x667/登录 登录后每日挑战：公开影子授权区显示、24px 勾选框与入口可见、无溢出",
+      "ok": true,
+      "detail": "{\"consent\":{\"label\":\"已登录\",\"hidden\":false,\"wrapH\":44,\"cbW\":24,\"cbH\":24,\"appearance\":\"none\",\"manageHidden\":false},\"manageHit\":{\"w\":311,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyGhostManage\"},\"dInfo2\":{\"open\":true,\"inViewport\":true,\"scrollW\":351,\"clientW\":351,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "竖屏375x667/登录 无写类 RPC、无页面异常",
+      "ok": true,
+      "detail": "{\"rpcCalls\":[\"current_challenge\",\"my_rank\",\"account_login_identity\",\"save_download\",\"current_challenge\",\"my_rank\"],\"restPaths\":0,\"writes\":[],\"errors\":[]}"
+    },
+    {
+      "item": "竖屏375x667/登录 退出并撤销临时会话",
+      "ok": true,
+      "detail": "{\"tokenSha256Prefix\":\"3dd54ee314b5\"}"
+    },
+    {
+      "item": "横屏667x375/未登录 首页：SDK 就绪、六图起点、入口可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"readyMs\":3628,\"home\":{\"sdk\":true,\"course\":\"夜港高架\",\"steps\":6,\"label\":\"账号\",\"docOverflowX\":false},\"hitA\":{\"w\":63,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountLabel\"},\"hitD\":{\"w\":97,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"SPAN\"},\"errors\":[]}"
+    },
+    {
+      "item": "横屏667x375/未登录 首页：地图切换正常",
+      "ok": true,
+      "detail": "{\"nextCourse\":\"落日海湾\"}"
+    },
+    {
+      "item": "横屏667x375/未登录 车库：涂装/尾焰色块 ≥44px、返回可达、无裁切重叠或横向溢出",
+      "ok": true,
+      "detail": "{\"garage\":{\"count\":13,\"minW\":55,\"minH\":44,\"model\":\"白昼\",\"docOverflowX\":false},\"leaveHit\":{\"w\":86,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"leaveGarage\"},\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]}}"
+    },
+    {
+      "item": "横屏667x375/未登录 更多赛制：四卡分组、雾岭预览与按钮可达、无溢出裁切",
+      "ok": true,
+      "detail": "{\"modes\":{\"cards\":4,\"pathLen\":7697,\"details\":\"雾岭森林 · 4.63 km · 约 1 分钟\"},\"modesInfo\":{\"open\":true,\"inViewport\":true,\"scrollW\":625,\"clientW\":625,\"overflowX\":false,\"docOverflowX\":false},\"modesHits\":{\"close\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"modesClose\"},\"descent\":{\"w\":271,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"descentStart\"}},\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]}}"
+    },
+    {
+      "item": "横屏667x375/未登录 每日挑战：赛题预览清晰、地图码/里程同行（横屏）、按钮可达、无遮挡溢出",
+      "ok": true,
+      "detail": "{\"daily\":{\"code\":\"R1-000LFVQ · 2.60 km\",\"lines\":1,\"svgW\":45,\"svgH\":45,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"consentHidden\":true},\"dailyInfo\":{\"open\":true,\"inViewport\":true,\"scrollW\":632,\"clientW\":632,\"overflowX\":false,\"docOverflowX\":false},\"dailyHits\":{\"close\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"},\"start\":{\"w\":240,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"share\":{\"w\":240,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"}},\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]}}"
+    },
+    {
+      "item": "横屏667x375/未登录 账号未登录：三标签切换、入口可达、无裁切溢出",
+      "ok": true,
+      "detail": "{\"tabs\":[{\"tab\":\"acTabLogin\",\"pane\":true,\"btn\":{\"w\":418,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogin\"}},{\"tab\":\"acTabCreate\",\"pane\":true,\"btn\":{\"w\":418,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acCreate\"}},{\"tab\":\"acTabRecover\",\"pane\":true,\"btn\":{\"w\":418,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRecover\"}}],\"accInfo\":{\"open\":true,\"inViewport\":true,\"scrollW\":458,\"clientW\":458,\"overflowX\":false,\"docOverflowX\":false},\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]}}"
+    },
+    {
+      "item": "横屏667x375/未登录 无写类 RPC、无页面异常",
+      "ok": true,
+      "detail": "{\"rpcCalls\":[\"current_challenge\",\"my_rank\"],\"restPaths\":0,\"writes\":[],\"errors\":[]}"
+    },
+    {
+      "item": "横屏667x375/登录 首页：SDK 就绪、六图起点、入口可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"readyMs\":2719,\"home\":{\"sdk\":true,\"course\":\"夜港高架\",\"steps\":6,\"label\":\"账号\",\"docOverflowX\":false},\"hitA\":{\"w\":63,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountLabel\"},\"hitD\":{\"w\":97,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"SPAN\"},\"errors\":[]}"
+    },
+    {
+      "item": "横屏667x375/登录 首页：地图切换正常",
+      "ok": true,
+      "detail": "{\"nextCourse\":\"落日海湾\"}"
+    },
+    {
+      "item": "横屏667x375/登录 车库：涂装/尾焰色块 ≥44px、返回可达、无裁切重叠或横向溢出",
+      "ok": true,
+      "detail": "{\"garage\":{\"count\":13,\"minW\":55,\"minH\":44,\"model\":\"白昼\",\"docOverflowX\":false},\"leaveHit\":{\"w\":86,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"leaveGarage\"},\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]}}"
+    },
+    {
+      "item": "横屏667x375/登录 更多赛制：四卡分组、雾岭预览与按钮可达、无溢出裁切",
+      "ok": true,
+      "detail": "{\"modes\":{\"cards\":4,\"pathLen\":7697,\"details\":\"雾岭森林 · 4.63 km · 约 1 分钟\"},\"modesInfo\":{\"open\":true,\"inViewport\":true,\"scrollW\":625,\"clientW\":625,\"overflowX\":false,\"docOverflowX\":false},\"modesHits\":{\"close\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"modesClose\"},\"descent\":{\"w\":271,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"descentStart\"}},\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]}}"
+    },
+    {
+      "item": "横屏667x375/登录 每日挑战：赛题预览清晰、地图码/里程同行（横屏）、按钮可达、无遮挡溢出",
+      "ok": true,
+      "detail": "{\"daily\":{\"code\":\"R1-000LFVQ · 2.60 km\",\"lines\":1,\"svgW\":45,\"svgH\":45,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"consentHidden\":true},\"dailyInfo\":{\"open\":true,\"inViewport\":true,\"scrollW\":632,\"clientW\":632,\"overflowX\":false,\"docOverflowX\":false},\"dailyHits\":{\"close\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"},\"start\":{\"w\":240,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"share\":{\"w\":240,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"}},\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]}}"
+    },
+    {
+      "item": "横屏667x375/登录 账号登录态：用户名区域布局合理、长用户名可查看、保存按钮可点击",
+      "ok": true,
+      "detail": "{\"acc\":{\"meta\":\"已登录 · 编号 10007 · bot\",\"myNo\":\"10007\",\"myName\":\"bot\",\"myNameClip\":false,\"inputVal\":\"bot\",\"inputRect\":{\"x\":37,\"w\":127,\"h\":44,\"right\":164,\"top\":165,\"bottom\":209},\"btnRect\":{\"x\":172,\"w\":97,\"h\":44,\"right\":269,\"top\":165,\"bottom\":209},\"btnFont\":\"14px\",\"btnPad\":\"10px\",\"inputScroll\":0,\"dlgRect\":{\"x\":20,\"w\":627,\"h\":349,\"right\":647,\"top\":13,\"bottom\":362}},\"accInfo\":{\"open\":true,\"inViewport\":true,\"scrollW\":625,\"clientW\":625,\"overflowX\":false,\"docOverflowX\":false},\"inpHit\":{\"w\":127,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acNewName\"},\"btnHit\":{\"w\":97,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acSetName\"},\"closeHit\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"},\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"tokenSha256Prefix\":\"bf4122df2c83\"}"
+    },
+    {
+      "item": "横屏667x375/登录 账号登录态：底部同步/退出操作可达",
+      "ok": true,
+      "detail": "{\"acUpload\":{\"w\":171,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acUpload\"},\"acRestore\":{\"w\":171,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRestore\"},\"acRefreshSync\":{\"w\":171,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRefreshSync\"},\"acExport\":{\"w\":171,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acExport\"},\"acLogout\":{\"w\":232,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogout\"}}"
+    },
+    {
+      "item": "横屏667x375/登录 登录后每日挑战：公开影子授权区显示、24px 勾选框与入口可见、无溢出",
+      "ok": true,
+      "detail": "{\"consent\":{\"label\":\"已登录\",\"hidden\":false,\"wrapH\":44,\"cbW\":24,\"cbH\":24,\"appearance\":\"none\",\"manageHidden\":false},\"manageHit\":{\"w\":240,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyGhostManage\"},\"dInfo2\":{\"open\":true,\"inViewport\":true,\"scrollW\":632,\"clientW\":632,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "横屏667x375/登录 无写类 RPC、无页面异常",
+      "ok": true,
+      "detail": "{\"rpcCalls\":[\"current_challenge\",\"my_rank\",\"account_login_identity\",\"save_download\",\"current_challenge\",\"my_rank\"],\"restPaths\":0,\"writes\":[],\"errors\":[]}"
+    },
+    {
+      "item": "横屏667x375/登录 退出并撤销临时会话",
+      "ok": true,
+      "detail": "{\"tokenSha256Prefix\":\"bf4122df2c83\"}"
+    },
+    {
+      "item": "PC1280x800/未登录 首页：SDK 就绪、六图起点、入口可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"readyMs\":2138,\"home\":{\"sdk\":true,\"course\":\"夜港高架\",\"steps\":6,\"label\":\"账号\",\"docOverflowX\":false},\"hitA\":{\"w\":71,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountLabel\"},\"hitD\":{\"w\":109,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"SPAN\"},\"errors\":[]}"
+    },
+    {
+      "item": "PC1280x800/未登录 首页：地图切换正常",
+      "ok": true,
+      "detail": "{\"nextCourse\":\"落日海湾\"}"
+    },
+    {
+      "item": "PC1280x800/未登录 车库：涂装/尾焰色块 ≥44px、返回可达、无裁切重叠或横向溢出",
+      "ok": true,
+      "detail": "{\"garage\":{\"count\":13,\"minW\":50,\"minH\":44,\"model\":\"白昼\",\"docOverflowX\":false},\"leaveHit\":{\"w\":86,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"leaveGarage\"},\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]}}"
+    },
+    {
+      "item": "PC1280x800/未登录 更多赛制：四卡分组、雾岭预览与按钮可达、无溢出裁切",
+      "ok": true,
+      "detail": "{\"modes\":{\"cards\":4,\"pathLen\":7697,\"details\":\"雾岭森林 · 4.63 km · 约 1 分钟\"},\"modesInfo\":{\"open\":true,\"inViewport\":true,\"scrollW\":458,\"clientW\":458,\"overflowX\":false,\"docOverflowX\":false},\"modesHits\":{\"close\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"modesClose\"},\"descent\":{\"w\":388,\"h\":46,\"inViewport\":true,\"hit\":true,\"hitEl\":\"descentStart\"}},\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]}}"
+    },
+    {
+      "item": "PC1280x800/未登录 每日挑战：赛题预览清晰、地图码/里程同行（横屏）、按钮可达、无遮挡溢出",
+      "ok": true,
+      "detail": "{\"daily\":{\"code\":\"R1-000LFVQ · 2.60 km\",\"lines\":1,\"svgW\":64,\"svgH\":64,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"consentHidden\":true},\"dailyInfo\":{\"open\":true,\"inViewport\":true,\"scrollW\":418,\"clientW\":418,\"overflowX\":false,\"docOverflowX\":false},\"dailyHits\":{\"close\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"},\"start\":{\"w\":378,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"share\":{\"w\":378,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"}},\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]}}"
+    },
+    {
+      "item": "PC1280x800/未登录 账号未登录：三标签切换、入口可达、无裁切溢出",
+      "ok": true,
+      "detail": "{\"tabs\":[{\"tab\":\"acTabLogin\",\"pane\":true,\"btn\":{\"w\":418,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogin\"}},{\"tab\":\"acTabCreate\",\"pane\":true,\"btn\":{\"w\":418,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acCreate\"}},{\"tab\":\"acTabRecover\",\"pane\":true,\"btn\":{\"w\":418,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRecover\"}}],\"accInfo\":{\"open\":true,\"inViewport\":true,\"scrollW\":458,\"clientW\":458,\"overflowX\":false,\"docOverflowX\":false},\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]}}"
+    },
+    {
+      "item": "PC1280x800/未登录 无写类 RPC、无页面异常",
+      "ok": true,
+      "detail": "{\"rpcCalls\":[\"current_challenge\",\"my_rank\"],\"restPaths\":0,\"writes\":[],\"errors\":[]}"
+    },
+    {
+      "item": "PC1280x800/登录 首页：SDK 就绪、六图起点、入口可见、无横向溢出",
+      "ok": true,
+      "detail": "{\"readyMs\":1957,\"home\":{\"sdk\":true,\"course\":\"夜港高架\",\"steps\":6,\"label\":\"账号\",\"docOverflowX\":false},\"hitA\":{\"w\":71,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountLabel\"},\"hitD\":{\"w\":109,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"SPAN\"},\"errors\":[]}"
+    },
+    {
+      "item": "PC1280x800/登录 首页：地图切换正常",
+      "ok": true,
+      "detail": "{\"nextCourse\":\"落日海湾\"}"
+    },
+    {
+      "item": "PC1280x800/登录 车库：涂装/尾焰色块 ≥44px、返回可达、无裁切重叠或横向溢出",
+      "ok": true,
+      "detail": "{\"garage\":{\"count\":13,\"minW\":50,\"minH\":44,\"model\":\"白昼\",\"docOverflowX\":false},\"leaveHit\":{\"w\":86,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"leaveGarage\"},\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]}}"
+    },
+    {
+      "item": "PC1280x800/登录 更多赛制：四卡分组、雾岭预览与按钮可达、无溢出裁切",
+      "ok": true,
+      "detail": "{\"modes\":{\"cards\":4,\"pathLen\":7697,\"details\":\"雾岭森林 · 4.63 km · 约 1 分钟\"},\"modesInfo\":{\"open\":true,\"inViewport\":true,\"scrollW\":458,\"clientW\":458,\"overflowX\":false,\"docOverflowX\":false},\"modesHits\":{\"close\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"modesClose\"},\"descent\":{\"w\":388,\"h\":46,\"inViewport\":true,\"hit\":true,\"hitEl\":\"descentStart\"}},\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]}}"
+    },
+    {
+      "item": "PC1280x800/登录 每日挑战：赛题预览清晰、地图码/里程同行（横屏）、按钮可达、无遮挡溢出",
+      "ok": true,
+      "detail": "{\"daily\":{\"code\":\"R1-000LFVQ · 2.60 km\",\"lines\":1,\"svgW\":64,\"svgH\":64,\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"consentHidden\":true},\"dailyInfo\":{\"open\":true,\"inViewport\":true,\"scrollW\":418,\"clientW\":418,\"overflowX\":false,\"docOverflowX\":false},\"dailyHits\":{\"close\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyClose\"},\"start\":{\"w\":378,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyStart\"},\"share\":{\"w\":378,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyShare\"}},\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]}}"
+    },
+    {
+      "item": "PC1280x800/登录 账号登录态：用户名区域布局合理、长用户名可查看、保存按钮可点击",
+      "ok": true,
+      "detail": "{\"acc\":{\"meta\":\"已登录 · 编号 10007 · bot\",\"myNo\":\"10007\",\"myName\":\"bot\",\"myNameClip\":false,\"inputVal\":\"bot\",\"inputRect\":{\"x\":431,\"w\":313,\"h\":44,\"right\":744,\"top\":235,\"bottom\":279},\"btnRect\":{\"x\":752,\"w\":97,\"h\":44,\"right\":849,\"top\":235,\"bottom\":279},\"btnFont\":\"14px\",\"btnPad\":\"10px\",\"inputScroll\":0,\"dlgRect\":{\"x\":410,\"w\":460,\"h\":743,\"right\":870,\"top\":29,\"bottom\":771}},\"accInfo\":{\"open\":true,\"inViewport\":true,\"scrollW\":458,\"clientW\":458,\"overflowX\":false,\"docOverflowX\":false},\"inpHit\":{\"w\":313,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acNewName\"},\"btnHit\":{\"w\":97,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acSetName\"},\"closeHit\":{\"w\":44,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"accountClose\"},\"scan\":{\"clipped\":[],\"small\":[],\"overlap\":[]},\"tokenSha256Prefix\":\"45f6b05dfd6b\"}"
+    },
+    {
+      "item": "PC1280x800/登录 账号登录态：底部同步/退出操作可达",
+      "ok": true,
+      "detail": "{\"acUpload\":{\"w\":205,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acUpload\"},\"acRestore\":{\"w\":205,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRestore\"},\"acRefreshSync\":{\"w\":205,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acRefreshSync\"},\"acExport\":{\"w\":205,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acExport\"},\"acLogout\":{\"w\":418,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"acLogout\"}}"
+    },
+    {
+      "item": "PC1280x800/登录 登录后每日挑战：公开影子授权区显示、24px 勾选框与入口可见、无溢出",
+      "ok": true,
+      "detail": "{\"consent\":{\"label\":\"已登录\",\"hidden\":false,\"wrapH\":44,\"cbW\":24,\"cbH\":24,\"appearance\":\"none\",\"manageHidden\":false},\"manageHit\":{\"w\":378,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"dailyGhostManage\"},\"dInfo2\":{\"open\":true,\"inViewport\":true,\"scrollW\":418,\"clientW\":418,\"overflowX\":false,\"docOverflowX\":false}}"
+    },
+    {
+      "item": "PC1280x800/登录 无写类 RPC、无页面异常",
+      "ok": true,
+      "detail": "{\"rpcCalls\":[\"current_challenge\",\"my_rank\",\"account_login_identity\",\"save_download\",\"current_challenge\",\"my_rank\"],\"restPaths\":0,\"writes\":[],\"errors\":[]}"
+    },
+    {
+      "item": "PC1280x800/登录 退出并撤销临时会话",
+      "ok": true,
+      "detail": "{\"tokenSha256Prefix\":\"45f6b05dfd6b\"}"
+    }
+  ]
+}
