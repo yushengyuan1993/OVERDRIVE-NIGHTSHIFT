@@ -1,0 +1,85 @@
+{
+  "verifiedAt": "2026-12-25T11:20:02.930757+08:00",
+  "method": "WorkBuddy 云服务 db_exec_sql mode=read 只读核对（写入后）",
+  "pgVersion": "17.11",
+  "mutation": {
+    "mode": "migrate",
+    "script": "docs/superpowers/database/seed/005_renew_challenges_20270107_20270124.sql",
+    "scriptSha256": "47fca97287a868ad9f7d8bb44d094622459e492ce134457348521d3d5f3e00f5",
+    "result": "[]（无返回行，写入后只读核对确认）"
+  },
+  "result": {
+    "total": 39,
+    "minId": 3,
+    "maxId": 41,
+    "minDate": "2026-12-17",
+    "maxDate": "2027-01-24",
+    "distinctDays": 39,
+    "identityLast": 41,
+    "missingDaysInSpan": 0,
+    "newRows": 18,
+    "newMinId": 24,
+    "newMaxId": 41,
+    "newBadRule": 0,
+    "newBadWindow": 0,
+    "newCreatedAtLocal": "2026-12-25 11:19:55 +08（18 行同一批）",
+    "newMapCodes": [
+      "R1-000LFW3",
+      "R1-000LFW4",
+      "R1-000LFW5",
+      "R1-000LFW6",
+      "R1-000LFW7",
+      "R1-000LFW8",
+      "R1-000LFW9",
+      "R1-000LFWA",
+      "R1-000LFWB",
+      "R1-000LFWC",
+      "R1-000LFWD",
+      "R1-000LFWE",
+      "R1-000LFWF",
+      "R1-000LFWG",
+      "R1-000LFWH",
+      "R1-000LFWI",
+      "R1-000LFWJ",
+      "R1-000LFWK"
+    ],
+    "newMapCodesMatchAlgorithm": true,
+    "allRowsBadRuleOrWindow": 0,
+    "old21RowsUnchanged": true,
+    "weekendCup": {
+      "range": "2026-12-25 ~ 2027-01-24",
+      "totalFridayToSundayDays": 15,
+      "missingWeekendDays": 0,
+      "weekends": [
+        "2026-12-25~27",
+        "2027-01-01~03",
+        "2027-01-08~10",
+        "2027-01-15~17",
+        "2027-01-22~24"
+      ]
+    },
+    "tableCounts": {
+      "challenges": 39,
+      "submissions": 14,
+      "daily_best": 8,
+      "entries": 20,
+      "friend_targets": 0,
+      "public_ghosts": 0
+    },
+    "newRangeRefs": {
+      "submissions": 0,
+      "entries": 0,
+      "daily_best": 0
+    },
+    "currentChallenge": {
+      "id": 11,
+      "challenge_date": "2026-12-25",
+      "map_code": "R1-000LFVQ",
+      "version": 1,
+      "climate": "clear",
+      "difficulty": 1,
+      "start_at": "2026-12-25T00:00:00+08:00",
+      "end_at": "2026-12-26T00:00:00+08:00"
+    }
+  }
+}

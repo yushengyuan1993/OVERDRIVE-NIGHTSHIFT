@@ -1,0 +1,675 @@
+{
+  "checkedAt": "2026-12-25T11:13:16.963397+08:00",
+  "method": "WorkBuddy 云服务 db_exec_sql mode=read 只读查询（applicationId=wbapp_pq3cvTrWXlXG5n1SZoB8z1）",
+  "pgVersion": "17.11",
+  "databaseNow": "2026-12-25T11:13:16.963397+08:00",
+  "queries": [
+    "SELECT now(), current_setting('server_version')",
+    "SELECT count(*), count(DISTINCT challenge_date), min/max(challenge_date), min/max(id) FROM challenges",
+    "SELECT version, climate, difficulty, count(*) FROM challenges GROUP BY 1,2,3",
+    "SELECT id, challenge_date, version, map_code, climate, difficulty, start_at, end_at, created_at FROM challenges ORDER BY challenge_date, version, id",
+    "generate_series 逐日缺口查询",
+    "窗口与规则形状聚合校验",
+    "按 challenge_id 的 submissions/entries/daily_best 引用计数",
+    "current_challenge()",
+    "周五至周日覆盖查询",
+    "各表总行数"
+  ],
+  "challenges": {
+    "total": 21,
+    "idRange": [
+      3,
+      23
+    ],
+    "minDate": "2026-12-17",
+    "maxDate": "2027-01-06",
+    "distinctDays": 21,
+    "missingDays": [],
+    "rules": {
+      "allVersion1": true,
+      "allClimateClear": true,
+      "allDifficulty1": true,
+      "badWindowCount": 0,
+      "badMapCodeShape": 0,
+      "actualRows": 21,
+      "mismatchMapCodeAlgorithm": 0
+    },
+    "mapCodeAlgorithmVerified": "线上实际 21 行 map_code 与 seed=1000000+(日期-2026-01-01 天数) base36 结果 21/21 一致",
+    "createdBatches": {
+      "id 3-9": "2026-12-17T10:20:58.075702+08:00",
+      "id 10-23": "2026-12-17T14:47:50.526108+08:00"
+    },
+    "rows": [
+      {
+        "id": 3,
+        "challenge_date": "2026-12-17",
+        "version": 1,
+        "map_code": "R1-000LFVI",
+        "climate": "clear",
+        "difficulty": 1,
+        "start_at": "2026-12-17T00:00:00+08:00",
+        "end_at": "2026-12-18T00:00:00+08:00",
+        "created_at": "2026-12-17T10:20:58.075702+08:00"
+      },
+      {
+        "id": 4,
+        "challenge_date": "2026-12-18",
+        "version": 1,
+        "map_code": "R1-000LFVJ",
+        "climate": "clear",
+        "difficulty": 1,
+        "start_at": "2026-12-18T00:00:00+08:00",
+        "end_at": "2026-12-19T00:00:00+08:00",
+        "created_at": "2026-12-17T10:20:58.075702+08:00"
+      },
+      {
+        "id": 5,
+        "challenge_date": "2026-12-19",
+        "version": 1,
+        "map_code": "R1-000LFVK",
+        "climate": "clear",
+        "difficulty": 1,
+        "start_at": "2026-12-19T00:00:00+08:00",
+        "end_at": "2026-12-20T00:00:00+08:00",
+        "created_at": "2026-12-17T10:20:58.075702+08:00"
+      },
+      {
+        "id": 6,
+        "challenge_date": "2026-12-20",
+        "version": 1,
+        "map_code": "R1-000LFVL",
+        "climate": "clear",
+        "difficulty": 1,
+        "start_at": "2026-12-20T00:00:00+08:00",
+        "end_at": "2026-12-21T00:00:00+08:00",
+        "created_at": "2026-12-17T10:20:58.075702+08:00"
+      },
+      {
+        "id": 7,
+        "challenge_date": "2026-12-21",
+        "version": 1,
+        "map_code": "R1-000LFVM",
+        "climate": "clear",
+        "difficulty": 1,
+        "start_at": "2026-12-21T00:00:00+08:00",
+        "end_at": "2026-12-22T00:00:00+08:00",
+        "created_at": "2026-12-17T10:20:58.075702+08:00"
+      },
+      {
+        "id": 8,
+        "challenge_date": "2026-12-22",
+        "version": 1,
+        "map_code": "R1-000LFVN",
+        "climate": "clear",
+        "difficulty": 1,
+        "start_at": "2026-12-22T00:00:00+08:00",
+        "end_at": "2026-12-23T00:00:00+08:00",
+        "created_at": "2026-12-17T10:20:58.075702+08:00"
+      },
+      {
+        "id": 9,
+        "challenge_date": "2026-12-23",
+        "version": 1,
+        "map_code": "R1-000LFVO",
+        "climate": "clear",
+        "difficulty": 1,
+        "start_at": "2026-12-23T00:00:00+08:00",
+        "end_at": "2026-12-24T00:00:00+08:00",
+        "created_at": "2026-12-17T10:20:58.075702+08:00"
+      },
+      {
+        "id": 10,
+        "challenge_date": "2026-12-24",
+        "version": 1,
+        "map_code": "R1-000LFVP",
+        "climate": "clear",
+        "difficulty": 1,
+        "start_at": "2026-12-24T00:00:00+08:00",
+        "end_at": "2026-12-25T00:00:00+08:00",
+        "created_at": "2026-12-17T14:47:50.526108+08:00"
+      },
+      {
+        "id": 11,
+        "challenge_date": "2026-12-25",
+        "version": 1,
+        "map_code": "R1-000LFVQ",
+        "climate": "clear",
+        "difficulty": 1,
+        "start_at": "2026-12-25T00:00:00+08:00",
+        "end_at": "2026-12-26T00:00:00+08:00",
+        "created_at": "2026-12-17T14:47:50.526108+08:00"
+      },
+      {
+        "id": 12,
+        "challenge_date": "2026-12-26",
+        "version": 1,
+        "map_code": "R1-000LFVR",
+        "climate": "clear",
+        "difficulty": 1,
+        "start_at": "2026-12-26T00:00:00+08:00",
+        "end_at": "2026-12-27T00:00:00+08:00",
+        "created_at": "2026-12-17T14:47:50.526108+08:00"
+      },
+      {
+        "id": 13,
+        "challenge_date": "2026-12-27",
+        "version": 1,
+        "map_code": "R1-000LFVS",
+        "climate": "clear",
+        "difficulty": 1,
+        "start_at": "2026-12-27T00:00:00+08:00",
+        "end_at": "2026-12-28T00:00:00+08:00",
+        "created_at": "2026-12-17T14:47:50.526108+08:00"
+      },
+      {
+        "id": 14,
+        "challenge_date": "2026-12-28",
+        "version": 1,
+        "map_code": "R1-000LFVT",
+        "climate": "clear",
+        "difficulty": 1,
+        "start_at": "2026-12-28T00:00:00+08:00",
+        "end_at": "2026-12-29T00:00:00+08:00",
+        "created_at": "2026-12-17T14:47:50.526108+08:00"
+      },
+      {
+        "id": 15,
+        "challenge_date": "2026-12-29",
+        "version": 1,
+        "map_code": "R1-000LFVU",
+        "climate": "clear",
+        "difficulty": 1,
+        "start_at": "2026-12-29T00:00:00+08:00",
+        "end_at": "2026-12-30T00:00:00+08:00",
+        "created_at": "2026-12-17T14:47:50.526108+08:00"
+      },
+      {
+        "id": 16,
+        "challenge_date": "2026-12-30",
+        "version": 1,
+        "map_code": "R1-000LFVV",
+        "climate": "clear",
+        "difficulty": 1,
+        "start_at": "2026-12-30T00:00:00+08:00",
+        "end_at": "2026-12-31T00:00:00+08:00",
+        "created_at": "2026-12-17T14:47:50.526108+08:00"
+      },
+      {
+        "id": 17,
+        "challenge_date": "2026-12-31",
+        "version": 1,
+        "map_code": "R1-000LFVW",
+        "climate": "clear",
+        "difficulty": 1,
+        "start_at": "2026-12-31T00:00:00+08:00",
+        "end_at": "2027-01-01T00:00:00+08:00",
+        "created_at": "2026-12-17T14:47:50.526108+08:00"
+      },
+      {
+        "id": 18,
+        "challenge_date": "2027-01-01",
+        "version": 1,
+        "map_code": "R1-000LFVX",
+        "climate": "clear",
+        "difficulty": 1,
+        "start_at": "2027-01-01T00:00:00+08:00",
+        "end_at": "2027-01-02T00:00:00+08:00",
+        "created_at": "2026-12-17T14:47:50.526108+08:00"
+      },
+      {
+        "id": 19,
+        "challenge_date": "2027-01-02",
+        "version": 1,
+        "map_code": "R1-000LFVY",
+        "climate": "clear",
+        "difficulty": 1,
+        "start_at": "2027-01-02T00:00:00+08:00",
+        "end_at": "2027-01-03T00:00:00+08:00",
+        "created_at": "2026-12-17T14:47:50.526108+08:00"
+      },
+      {
+        "id": 20,
+        "challenge_date": "2027-01-03",
+        "version": 1,
+        "map_code": "R1-000LFVZ",
+        "climate": "clear",
+        "difficulty": 1,
+        "start_at": "2027-01-03T00:00:00+08:00",
+        "end_at": "2027-01-04T00:00:00+08:00",
+        "created_at": "2026-12-17T14:47:50.526108+08:00"
+      },
+      {
+        "id": 21,
+        "challenge_date": "2027-01-04",
+        "version": 1,
+        "map_code": "R1-000LFW0",
+        "climate": "clear",
+        "difficulty": 1,
+        "start_at": "2027-01-04T00:00:00+08:00",
+        "end_at": "2027-01-05T00:00:00+08:00",
+        "created_at": "2026-12-17T14:47:50.526108+08:00"
+      },
+      {
+        "id": 22,
+        "challenge_date": "2027-01-05",
+        "version": 1,
+        "map_code": "R1-000LFW1",
+        "climate": "clear",
+        "difficulty": 1,
+        "start_at": "2027-01-05T00:00:00+08:00",
+        "end_at": "2027-01-06T00:00:00+08:00",
+        "created_at": "2026-12-17T14:47:50.526108+08:00"
+      },
+      {
+        "id": 23,
+        "challenge_date": "2027-01-06",
+        "version": 1,
+        "map_code": "R1-000LFW2",
+        "climate": "clear",
+        "difficulty": 1,
+        "start_at": "2027-01-06T00:00:00+08:00",
+        "end_at": "2027-01-07T00:00:00+08:00",
+        "created_at": "2026-12-17T14:47:50.526108+08:00"
+      }
+    ]
+  },
+  "currentChallenge": {
+    "id": 11,
+    "challenge_date": "2026-12-25",
+    "version": 1,
+    "map_code": "R1-000LFVQ",
+    "climate": "clear",
+    "difficulty": 1,
+    "start_at": "2026-12-25T00:00:00+08:00",
+    "end_at": "2026-12-26T00:00:00+08:00"
+  },
+  "tableCounts": {
+    "challenges": 21,
+    "submissions": 14,
+    "daily_best": 8,
+    "entries": 20,
+    "friend_targets": 0,
+    "public_ghosts": 0
+  },
+  "referencesByChallengeId": {
+    "3": {
+      "date": "2026-12-17",
+      "submissions": 8,
+      "daily_best": 4,
+      "entries": 13
+    },
+    "4": {
+      "date": "2026-12-18",
+      "submissions": 1,
+      "daily_best": 1,
+      "entries": 1
+    },
+    "5": {
+      "date": "2026-12-19",
+      "submissions": 4,
+      "daily_best": 2,
+      "entries": 5
+    },
+    "6": {
+      "date": "2026-12-20",
+      "submissions": 1,
+      "daily_best": 1,
+      "entries": 1
+    },
+    "7": {
+      "date": "2026-12-21",
+      "submissions": 0,
+      "daily_best": 0,
+      "entries": 0
+    },
+    "8": {
+      "date": "2026-12-22",
+      "submissions": 0,
+      "daily_best": 0,
+      "entries": 0
+    },
+    "9": {
+      "date": "2026-12-23",
+      "submissions": 0,
+      "daily_best": 0,
+      "entries": 0
+    },
+    "10": {
+      "date": "2026-12-24",
+      "submissions": 0,
+      "daily_best": 0,
+      "entries": 0
+    },
+    "11": {
+      "date": "2026-12-25",
+      "submissions": 0,
+      "daily_best": 0,
+      "entries": 0
+    },
+    "12": {
+      "date": "2026-12-26",
+      "submissions": 0,
+      "daily_best": 0,
+      "entries": 0
+    },
+    "13": {
+      "date": "2026-12-27",
+      "submissions": 0,
+      "daily_best": 0,
+      "entries": 0
+    },
+    "14": {
+      "date": "2026-12-28",
+      "submissions": 0,
+      "daily_best": 0,
+      "entries": 0
+    },
+    "15": {
+      "date": "2026-12-29",
+      "submissions": 0,
+      "daily_best": 0,
+      "entries": 0
+    },
+    "16": {
+      "date": "2026-12-30",
+      "submissions": 0,
+      "daily_best": 0,
+      "entries": 0
+    },
+    "17": {
+      "date": "2026-12-31",
+      "submissions": 0,
+      "daily_best": 0,
+      "entries": 0
+    },
+    "18": {
+      "date": "2027-01-01",
+      "submissions": 0,
+      "daily_best": 0,
+      "entries": 0
+    },
+    "19": {
+      "date": "2027-01-02",
+      "submissions": 0,
+      "daily_best": 0,
+      "entries": 0
+    },
+    "20": {
+      "date": "2027-01-03",
+      "submissions": 0,
+      "daily_best": 0,
+      "entries": 0
+    },
+    "21": {
+      "date": "2027-01-04",
+      "submissions": 0,
+      "daily_best": 0,
+      "entries": 0
+    },
+    "22": {
+      "date": "2027-01-05",
+      "submissions": 0,
+      "daily_best": 0,
+      "entries": 0
+    },
+    "23": {
+      "date": "2027-01-06",
+      "submissions": 0,
+      "daily_best": 0,
+      "entries": 0
+    }
+  },
+  "coverageAssessment": {
+    "today": "2026-12-25",
+    "daysInclusiveNow": 13,
+    "daysAfterToday": 12,
+    "thresholdDaysInclusive": 14,
+    "renewalTriggered": true,
+    "base30TargetDate": "2027-01-23",
+    "weekendAlignedTargetDate": "2027-01-24",
+    "targetDaysInclusive": 31,
+    "proposedNewRange": [
+      "2027-01-07",
+      "2027-01-24"
+    ],
+    "proposedNewDays": 18,
+    "existingWeekendCup": [
+      {
+        "weekend": "2026-12-25~2026-12-27",
+        "status": "完整（id 11/12/13，12-25~27）"
+      },
+      {
+        "weekend": "2027-01-01~2027-01-03",
+        "status": "完整（id 18/19/20，01-01~03）"
+      },
+      {
+        "weekend": "2027-01-08~2027-01-10",
+        "status": "当前缺失（3 天均未配置）"
+      }
+    ],
+    "weekendsWithinExistingCoverage": [
+      {
+        "day": "2026-12-25",
+        "weekday": "Fri",
+        "present": true
+      },
+      {
+        "day": "2026-12-26",
+        "weekday": "Sat",
+        "present": true
+      },
+      {
+        "day": "2026-12-27",
+        "weekday": "Sun",
+        "present": true
+      },
+      {
+        "day": "2027-01-01",
+        "weekday": "Fri",
+        "present": true
+      },
+      {
+        "day": "2027-01-02",
+        "weekday": "Sat",
+        "present": true
+      },
+      {
+        "day": "2027-01-03",
+        "weekday": "Sun",
+        "present": true
+      }
+    ],
+    "weekendsAfterProposed": [
+      {
+        "day": "2026-12-25",
+        "weekday": "Fri",
+        "present": true
+      },
+      {
+        "day": "2026-12-26",
+        "weekday": "Sat",
+        "present": true
+      },
+      {
+        "day": "2026-12-27",
+        "weekday": "Sun",
+        "present": true
+      },
+      {
+        "day": "2027-01-01",
+        "weekday": "Fri",
+        "present": true
+      },
+      {
+        "day": "2027-01-02",
+        "weekday": "Sat",
+        "present": true
+      },
+      {
+        "day": "2027-01-03",
+        "weekday": "Sun",
+        "present": true
+      },
+      {
+        "day": "2027-01-08",
+        "weekday": "Fri",
+        "present": true
+      },
+      {
+        "day": "2027-01-09",
+        "weekday": "Sat",
+        "present": true
+      },
+      {
+        "day": "2027-01-10",
+        "weekday": "Sun",
+        "present": true
+      },
+      {
+        "day": "2027-01-15",
+        "weekday": "Fri",
+        "present": true
+      },
+      {
+        "day": "2027-01-16",
+        "weekday": "Sat",
+        "present": true
+      },
+      {
+        "day": "2027-01-17",
+        "weekday": "Sun",
+        "present": true
+      },
+      {
+        "day": "2027-01-22",
+        "weekday": "Fri",
+        "present": true
+      },
+      {
+        "day": "2027-01-23",
+        "weekday": "Sat",
+        "present": true
+      },
+      {
+        "day": "2027-01-24",
+        "weekday": "Sun",
+        "present": true
+      }
+    ],
+    "proposedMapCodes": [
+      {
+        "date": "2027-01-07",
+        "seed": 1000371,
+        "map_code": "R1-000LFW3",
+        "expectedId": 24
+      },
+      {
+        "date": "2027-01-08",
+        "seed": 1000372,
+        "map_code": "R1-000LFW4",
+        "expectedId": 25
+      },
+      {
+        "date": "2027-01-09",
+        "seed": 1000373,
+        "map_code": "R1-000LFW5",
+        "expectedId": 26
+      },
+      {
+        "date": "2027-01-10",
+        "seed": 1000374,
+        "map_code": "R1-000LFW6",
+        "expectedId": 27
+      },
+      {
+        "date": "2027-01-11",
+        "seed": 1000375,
+        "map_code": "R1-000LFW7",
+        "expectedId": 28
+      },
+      {
+        "date": "2027-01-12",
+        "seed": 1000376,
+        "map_code": "R1-000LFW8",
+        "expectedId": 29
+      },
+      {
+        "date": "2027-01-13",
+        "seed": 1000377,
+        "map_code": "R1-000LFW9",
+        "expectedId": 30
+      },
+      {
+        "date": "2027-01-14",
+        "seed": 1000378,
+        "map_code": "R1-000LFWA",
+        "expectedId": 31
+      },
+      {
+        "date": "2027-01-15",
+        "seed": 1000379,
+        "map_code": "R1-000LFWB",
+        "expectedId": 32
+      },
+      {
+        "date": "2027-01-16",
+        "seed": 1000380,
+        "map_code": "R1-000LFWC",
+        "expectedId": 33
+      },
+      {
+        "date": "2027-01-17",
+        "seed": 1000381,
+        "map_code": "R1-000LFWD",
+        "expectedId": 34
+      },
+      {
+        "date": "2027-01-18",
+        "seed": 1000382,
+        "map_code": "R1-000LFWE",
+        "expectedId": 35
+      },
+      {
+        "date": "2027-01-19",
+        "seed": 1000383,
+        "map_code": "R1-000LFWF",
+        "expectedId": 36
+      },
+      {
+        "date": "2027-01-20",
+        "seed": 1000384,
+        "map_code": "R1-000LFWG",
+        "expectedId": 37
+      },
+      {
+        "date": "2027-01-21",
+        "seed": 1000385,
+        "map_code": "R1-000LFWH",
+        "expectedId": 38
+      },
+      {
+        "date": "2027-01-22",
+        "seed": 1000386,
+        "map_code": "R1-000LFWI",
+        "expectedId": 39
+      },
+      {
+        "date": "2027-01-23",
+        "seed": 1000387,
+        "map_code": "R1-000LFWJ",
+        "expectedId": 40
+      },
+      {
+        "date": "2027-01-24",
+        "seed": 1000388,
+        "map_code": "R1-000LFWK",
+        "expectedId": 41
+      }
+    ]
+  },
+  "notes": [
+    "只读查询，未写入线上数据库。",
+    "未读取 player_key、会话、令牌或轨迹；仅聚合引用计数。",
+    "已有赛题 21 行与玩家引用计数来自只读汇总；新日期范围之外。"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "checkedAt": "2026-12-25T11:19:32.128289+08:00",
+  "method": "WorkBuddy 云服务 db_exec_sql mode=read 只读核对（执行前）",
+  "applicationId": "wbapp_pq3cvTrWXlXG5n1SZoB8z1",
+  "pgVersion": "17.11",
+  "challenges": {
+    "total": 21,
+    "minId": 3,
+    "maxId": 23,
+    "minDate": "2026-12-17",
+    "maxDate": "2027-01-06",
+    "distinctDays": 21,
+    "targetRangeExisting": 0,
+    "afterLastExisting": 0,
+    "identityLast": 23
+  },
+  "tableCounts": {
+    "submissions": 14,
+    "daily_best": 8,
+    "entries": 20,
+    "friend_targets": 0,
+    "public_ghosts": 0
+  },
+  "newRangeRefs": {
+    "submissions": 0,
+    "entries": 0,
+    "daily_best": 0
+  },
+  "currentChallenge": {
+    "id": 11,
+    "challenge_date": "2026-12-25",
+    "map_code": "R1-000LFVQ",
+    "version": 1,
+    "climate": "clear",
+    "difficulty": 1
+  },
+  "baselineMatchesPreparation": true,
+  "decision": "基线为 21 行、id 3-23、目标日期 2027-01-07~2027-01-24 无既有行、无新增引用；与准备时记录一致，具备执行条件"
+}

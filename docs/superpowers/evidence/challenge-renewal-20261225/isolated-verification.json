@@ -1,0 +1,1309 @@
+{
+  "pgVersion": "17.10",
+  "sourceSha256": "692ad1a5e5e925aafef283605b19d66a20a03ef802b693a52ccd16fc1a476607",
+  "seedSqlSha256": "47fca97287a868ad9f7d8bb44d094622459e492ce134457348521d3d5f3e00f5",
+  "rollbackSqlSha256": "8c96bd57b6eee1cb9e68905ea5b77c81ef745333d2bc1727b357e512cf514fe6",
+  "dataDir": "/tmp/od-renew-20261225-pg",
+  "startedAt": "2026-12-25T03:16:19.371Z",
+  "summary": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0
+  },
+  "baseline": {
+    "challenges": {
+      "rows": 21,
+      "sha256": "02c2f50361adb2c921475aab3ab1f1785cf304faf5b141dbd7580b7da956c918",
+      "rowsRaw": [
+        {
+          "id": "3",
+          "challenge_date": "2026-12-16T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFVI",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2026-12-16T16:00:00.000Z",
+          "end_at": "2026-12-17T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.721Z"
+        },
+        {
+          "id": "4",
+          "challenge_date": "2026-12-17T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFVJ",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2026-12-17T16:00:00.000Z",
+          "end_at": "2026-12-18T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.723Z"
+        },
+        {
+          "id": "5",
+          "challenge_date": "2026-12-18T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFVK",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2026-12-18T16:00:00.000Z",
+          "end_at": "2026-12-19T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.724Z"
+        },
+        {
+          "id": "6",
+          "challenge_date": "2026-12-19T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFVL",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2026-12-19T16:00:00.000Z",
+          "end_at": "2026-12-20T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.724Z"
+        },
+        {
+          "id": "7",
+          "challenge_date": "2026-12-20T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFVM",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2026-12-20T16:00:00.000Z",
+          "end_at": "2026-12-21T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.725Z"
+        },
+        {
+          "id": "8",
+          "challenge_date": "2026-12-21T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFVN",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2026-12-21T16:00:00.000Z",
+          "end_at": "2026-12-22T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.725Z"
+        },
+        {
+          "id": "9",
+          "challenge_date": "2026-12-22T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFVO",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2026-12-22T16:00:00.000Z",
+          "end_at": "2026-12-23T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.726Z"
+        },
+        {
+          "id": "10",
+          "challenge_date": "2026-12-23T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFVP",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2026-12-23T16:00:00.000Z",
+          "end_at": "2026-12-24T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.727Z"
+        },
+        {
+          "id": "11",
+          "challenge_date": "2026-12-24T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFVQ",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2026-12-24T16:00:00.000Z",
+          "end_at": "2026-12-25T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.727Z"
+        },
+        {
+          "id": "12",
+          "challenge_date": "2026-12-25T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFVR",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2026-12-25T16:00:00.000Z",
+          "end_at": "2026-12-26T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.728Z"
+        },
+        {
+          "id": "13",
+          "challenge_date": "2026-12-26T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFVS",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2026-12-26T16:00:00.000Z",
+          "end_at": "2026-12-27T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.728Z"
+        },
+        {
+          "id": "14",
+          "challenge_date": "2026-12-27T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFVT",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2026-12-27T16:00:00.000Z",
+          "end_at": "2026-12-28T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.729Z"
+        },
+        {
+          "id": "15",
+          "challenge_date": "2026-12-28T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFVU",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2026-12-28T16:00:00.000Z",
+          "end_at": "2026-12-29T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.729Z"
+        },
+        {
+          "id": "16",
+          "challenge_date": "2026-12-29T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFVV",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2026-12-29T16:00:00.000Z",
+          "end_at": "2026-12-30T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.729Z"
+        },
+        {
+          "id": "17",
+          "challenge_date": "2026-12-30T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFVW",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2026-12-30T16:00:00.000Z",
+          "end_at": "2026-12-31T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.730Z"
+        },
+        {
+          "id": "18",
+          "challenge_date": "2026-12-31T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFVX",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2026-12-31T16:00:00.000Z",
+          "end_at": "2027-01-01T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.730Z"
+        },
+        {
+          "id": "19",
+          "challenge_date": "2027-01-01T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFVY",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2027-01-01T16:00:00.000Z",
+          "end_at": "2027-01-02T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.730Z"
+        },
+        {
+          "id": "20",
+          "challenge_date": "2027-01-02T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFVZ",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2027-01-02T16:00:00.000Z",
+          "end_at": "2027-01-03T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.730Z"
+        },
+        {
+          "id": "21",
+          "challenge_date": "2027-01-03T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFW0",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2027-01-03T16:00:00.000Z",
+          "end_at": "2027-01-04T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.730Z"
+        },
+        {
+          "id": "22",
+          "challenge_date": "2027-01-04T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFW1",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2027-01-04T16:00:00.000Z",
+          "end_at": "2027-01-05T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.731Z"
+        },
+        {
+          "id": "23",
+          "challenge_date": "2027-01-05T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFW2",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2027-01-05T16:00:00.000Z",
+          "end_at": "2027-01-06T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.731Z"
+        }
+      ]
+    },
+    "submissions": {
+      "rows": 14,
+      "sha256": "3525880418490e43a632b9e157db898348e7f42413497f154d2ced02caccab65",
+      "rowsRaw": [
+        {
+          "id": "1",
+          "challenge_id": "3",
+          "player_key": "ISO_SUB_P01",
+          "submission_id": "11111111-1111-4111-8111-000000000001",
+          "time_ms": 50000,
+          "map_code": "R1-000LFVI",
+          "samples": [
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "received_at": "2026-12-25T03:16:20.732Z",
+          "status": "accepted",
+          "reject_reason": null
+        },
+        {
+          "id": "2",
+          "challenge_id": "4",
+          "player_key": "ISO_SUB_P02",
+          "submission_id": "11111111-1111-4111-8111-000000000002",
+          "time_ms": 50001,
+          "map_code": "R1-000LFVJ",
+          "samples": [
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "received_at": "2026-12-25T03:16:20.734Z",
+          "status": "accepted",
+          "reject_reason": null
+        },
+        {
+          "id": "3",
+          "challenge_id": "5",
+          "player_key": "ISO_SUB_P03",
+          "submission_id": "11111111-1111-4111-8111-000000000003",
+          "time_ms": 50002,
+          "map_code": "R1-000LFVK",
+          "samples": [
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "received_at": "2026-12-25T03:16:20.735Z",
+          "status": "accepted",
+          "reject_reason": null
+        },
+        {
+          "id": "4",
+          "challenge_id": "6",
+          "player_key": "ISO_SUB_P04",
+          "submission_id": "11111111-1111-4111-8111-000000000004",
+          "time_ms": 50003,
+          "map_code": "R1-000LFVL",
+          "samples": [
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "received_at": "2026-12-25T03:16:20.735Z",
+          "status": "accepted",
+          "reject_reason": null
+        },
+        {
+          "id": "5",
+          "challenge_id": "7",
+          "player_key": "ISO_SUB_P05",
+          "submission_id": "11111111-1111-4111-8111-000000000005",
+          "time_ms": 50004,
+          "map_code": "R1-000LFVM",
+          "samples": [
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "received_at": "2026-12-25T03:16:20.736Z",
+          "status": "accepted",
+          "reject_reason": null
+        },
+        {
+          "id": "6",
+          "challenge_id": "8",
+          "player_key": "ISO_SUB_P06",
+          "submission_id": "11111111-1111-4111-8111-000000000006",
+          "time_ms": 50005,
+          "map_code": "R1-000LFVN",
+          "samples": [
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "received_at": "2026-12-25T03:16:20.738Z",
+          "status": "accepted",
+          "reject_reason": null
+        },
+        {
+          "id": "7",
+          "challenge_id": "9",
+          "player_key": "ISO_SUB_P07",
+          "submission_id": "11111111-1111-4111-8111-000000000007",
+          "time_ms": 50006,
+          "map_code": "R1-000LFVO",
+          "samples": [
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "received_at": "2026-12-25T03:16:20.739Z",
+          "status": "accepted",
+          "reject_reason": null
+        },
+        {
+          "id": "8",
+          "challenge_id": "10",
+          "player_key": "ISO_SUB_P08",
+          "submission_id": "11111111-1111-4111-8111-000000000008",
+          "time_ms": 50007,
+          "map_code": "R1-000LFVP",
+          "samples": [
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "received_at": "2026-12-25T03:16:20.741Z",
+          "status": "accepted",
+          "reject_reason": null
+        },
+        {
+          "id": "9",
+          "challenge_id": "11",
+          "player_key": "ISO_SUB_P09",
+          "submission_id": "11111111-1111-4111-8111-000000000009",
+          "time_ms": 50008,
+          "map_code": "R1-000LFVQ",
+          "samples": [
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "received_at": "2026-12-25T03:16:20.742Z",
+          "status": "accepted",
+          "reject_reason": null
+        },
+        {
+          "id": "10",
+          "challenge_id": "3",
+          "player_key": "ISO_SUB_P10",
+          "submission_id": "11111111-1111-4111-8111-000000000010",
+          "time_ms": 50009,
+          "map_code": "R1-000LFVI",
+          "samples": [
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "received_at": "2026-12-25T03:16:20.743Z",
+          "status": "accepted",
+          "reject_reason": null
+        },
+        {
+          "id": "11",
+          "challenge_id": "4",
+          "player_key": "ISO_SUB_P11",
+          "submission_id": "11111111-1111-4111-8111-000000000011",
+          "time_ms": 50010,
+          "map_code": "R1-000LFVJ",
+          "samples": [
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "received_at": "2026-12-25T03:16:20.744Z",
+          "status": "accepted",
+          "reject_reason": null
+        },
+        {
+          "id": "12",
+          "challenge_id": "5",
+          "player_key": "ISO_SUB_P12",
+          "submission_id": "11111111-1111-4111-8111-000000000012",
+          "time_ms": 50011,
+          "map_code": "R1-000LFVK",
+          "samples": [
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "received_at": "2026-12-25T03:16:20.745Z",
+          "status": "accepted",
+          "reject_reason": null
+        },
+        {
+          "id": "13",
+          "challenge_id": "6",
+          "player_key": "ISO_SUB_P13",
+          "submission_id": "11111111-1111-4111-8111-000000000013",
+          "time_ms": 50012,
+          "map_code": "R1-000LFVL",
+          "samples": [
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "received_at": "2026-12-25T03:16:20.746Z",
+          "status": "accepted",
+          "reject_reason": null
+        },
+        {
+          "id": "14",
+          "challenge_id": "7",
+          "player_key": "ISO_SUB_P14",
+          "submission_id": "11111111-1111-4111-8111-000000000014",
+          "time_ms": 50013,
+          "map_code": "R1-000LFVM",
+          "samples": [
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "received_at": "2026-12-25T03:16:20.747Z",
+          "status": "accepted",
+          "reject_reason": null
+        }
+      ]
+    },
+    "daily_best": {
+      "rows": 8,
+      "sha256": "3213f54f7a633ae87e092595e300408aec254f7a773c620bb20a2908b5e5776f",
+      "rowsRaw": [
+        {
+          "id": "1",
+          "challenge_id": "3",
+          "player_key": "ISO_BEST_P01",
+          "time_ms": 51000,
+          "source_submission_id": null,
+          "updated_at": "2026-12-25T03:16:20.747Z"
+        },
+        {
+          "id": "2",
+          "challenge_id": "4",
+          "player_key": "ISO_BEST_P02",
+          "time_ms": 51001,
+          "source_submission_id": null,
+          "updated_at": "2026-12-25T03:16:20.748Z"
+        },
+        {
+          "id": "3",
+          "challenge_id": "5",
+          "player_key": "ISO_BEST_P03",
+          "time_ms": 51002,
+          "source_submission_id": null,
+          "updated_at": "2026-12-25T03:16:20.748Z"
+        },
+        {
+          "id": "4",
+          "challenge_id": "6",
+          "player_key": "ISO_BEST_P04",
+          "time_ms": 51003,
+          "source_submission_id": null,
+          "updated_at": "2026-12-25T03:16:20.749Z"
+        },
+        {
+          "id": "5",
+          "challenge_id": "7",
+          "player_key": "ISO_BEST_P05",
+          "time_ms": 51004,
+          "source_submission_id": null,
+          "updated_at": "2026-12-25T03:16:20.749Z"
+        },
+        {
+          "id": "6",
+          "challenge_id": "8",
+          "player_key": "ISO_BEST_P06",
+          "time_ms": 51005,
+          "source_submission_id": null,
+          "updated_at": "2026-12-25T03:16:20.749Z"
+        },
+        {
+          "id": "7",
+          "challenge_id": "9",
+          "player_key": "ISO_BEST_P07",
+          "time_ms": 51006,
+          "source_submission_id": null,
+          "updated_at": "2026-12-25T03:16:20.750Z"
+        },
+        {
+          "id": "8",
+          "challenge_id": "10",
+          "player_key": "ISO_BEST_P08",
+          "time_ms": 51007,
+          "source_submission_id": null,
+          "updated_at": "2026-12-25T03:16:20.750Z"
+        }
+      ]
+    },
+    "entries": {
+      "rows": 20,
+      "sha256": "845b1ef79b02c006f82da24d264b6c632d7ea3e477161db5b1366d4d7623a994",
+      "rowsRaw": [
+        {
+          "id": "1",
+          "challenge_id": "3",
+          "player_key": "ISO_ENTRY_P01",
+          "token": "ISO_TOKEN_01",
+          "issued_at": "2026-12-25T03:16:20.751Z",
+          "consumed_at": null
+        },
+        {
+          "id": "2",
+          "challenge_id": "4",
+          "player_key": "ISO_ENTRY_P02",
+          "token": "ISO_TOKEN_02",
+          "issued_at": "2026-12-25T03:16:20.752Z",
+          "consumed_at": null
+        },
+        {
+          "id": "3",
+          "challenge_id": "5",
+          "player_key": "ISO_ENTRY_P03",
+          "token": "ISO_TOKEN_03",
+          "issued_at": "2026-12-25T03:16:20.752Z",
+          "consumed_at": null
+        },
+        {
+          "id": "4",
+          "challenge_id": "6",
+          "player_key": "ISO_ENTRY_P04",
+          "token": "ISO_TOKEN_04",
+          "issued_at": "2026-12-25T03:16:20.753Z",
+          "consumed_at": null
+        },
+        {
+          "id": "5",
+          "challenge_id": "7",
+          "player_key": "ISO_ENTRY_P05",
+          "token": "ISO_TOKEN_05",
+          "issued_at": "2026-12-25T03:16:20.753Z",
+          "consumed_at": null
+        },
+        {
+          "id": "6",
+          "challenge_id": "8",
+          "player_key": "ISO_ENTRY_P06",
+          "token": "ISO_TOKEN_06",
+          "issued_at": "2026-12-25T03:16:20.754Z",
+          "consumed_at": null
+        },
+        {
+          "id": "7",
+          "challenge_id": "9",
+          "player_key": "ISO_ENTRY_P07",
+          "token": "ISO_TOKEN_07",
+          "issued_at": "2026-12-25T03:16:20.754Z",
+          "consumed_at": null
+        },
+        {
+          "id": "8",
+          "challenge_id": "10",
+          "player_key": "ISO_ENTRY_P08",
+          "token": "ISO_TOKEN_08",
+          "issued_at": "2026-12-25T03:16:20.755Z",
+          "consumed_at": null
+        },
+        {
+          "id": "9",
+          "challenge_id": "11",
+          "player_key": "ISO_ENTRY_P09",
+          "token": "ISO_TOKEN_09",
+          "issued_at": "2026-12-25T03:16:20.756Z",
+          "consumed_at": null
+        },
+        {
+          "id": "10",
+          "challenge_id": "3",
+          "player_key": "ISO_ENTRY_P10",
+          "token": "ISO_TOKEN_10",
+          "issued_at": "2026-12-25T03:16:20.756Z",
+          "consumed_at": null
+        },
+        {
+          "id": "11",
+          "challenge_id": "4",
+          "player_key": "ISO_ENTRY_P11",
+          "token": "ISO_TOKEN_11",
+          "issued_at": "2026-12-25T03:16:20.757Z",
+          "consumed_at": null
+        },
+        {
+          "id": "12",
+          "challenge_id": "5",
+          "player_key": "ISO_ENTRY_P12",
+          "token": "ISO_TOKEN_12",
+          "issued_at": "2026-12-25T03:16:20.757Z",
+          "consumed_at": null
+        },
+        {
+          "id": "13",
+          "challenge_id": "6",
+          "player_key": "ISO_ENTRY_P13",
+          "token": "ISO_TOKEN_13",
+          "issued_at": "2026-12-25T03:16:20.758Z",
+          "consumed_at": null
+        },
+        {
+          "id": "14",
+          "challenge_id": "7",
+          "player_key": "ISO_ENTRY_P14",
+          "token": "ISO_TOKEN_14",
+          "issued_at": "2026-12-25T03:16:20.758Z",
+          "consumed_at": null
+        },
+        {
+          "id": "15",
+          "challenge_id": "8",
+          "player_key": "ISO_ENTRY_P15",
+          "token": "ISO_TOKEN_15",
+          "issued_at": "2026-12-25T03:16:20.759Z",
+          "consumed_at": null
+        },
+        {
+          "id": "16",
+          "challenge_id": "9",
+          "player_key": "ISO_ENTRY_P16",
+          "token": "ISO_TOKEN_16",
+          "issued_at": "2026-12-25T03:16:20.760Z",
+          "consumed_at": null
+        },
+        {
+          "id": "17",
+          "challenge_id": "10",
+          "player_key": "ISO_ENTRY_P17",
+          "token": "ISO_TOKEN_17",
+          "issued_at": "2026-12-25T03:16:20.760Z",
+          "consumed_at": null
+        },
+        {
+          "id": "18",
+          "challenge_id": "11",
+          "player_key": "ISO_ENTRY_P18",
+          "token": "ISO_TOKEN_18",
+          "issued_at": "2026-12-25T03:16:20.761Z",
+          "consumed_at": null
+        },
+        {
+          "id": "19",
+          "challenge_id": "3",
+          "player_key": "ISO_ENTRY_P19",
+          "token": "ISO_TOKEN_19",
+          "issued_at": "2026-12-25T03:16:20.762Z",
+          "consumed_at": null
+        },
+        {
+          "id": "20",
+          "challenge_id": "4",
+          "player_key": "ISO_ENTRY_P20",
+          "token": "ISO_TOKEN_20",
+          "issued_at": "2026-12-25T03:16:20.764Z",
+          "consumed_at": null
+        }
+      ]
+    }
+  },
+  "baselineHashes": {
+    "challenges": "02c2f50361adb2c921475aab3ab1f1785cf304faf5b141dbd7580b7da956c918",
+    "submissions": "3525880418490e43a632b9e157db898348e7f42413497f154d2ced02caccab65",
+    "daily_best": "3213f54f7a633ae87e092595e300408aec254f7a773c620bb20a2908b5e5776f",
+    "entries": "845b1ef79b02c006f82da24d264b6c632d7ea3e477161db5b1366d4d7623a994"
+  },
+  "afterForward": {
+    "challenges": {
+      "rows": 39,
+      "sha256": "3020c94b7ec7f5c8ed8d7a66a33f3951f43018e0c63f7f9384c0a0ecef172d83",
+      "rowsRaw": [
+        {
+          "id": "3",
+          "challenge_date": "2026-12-16T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFVI",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2026-12-16T16:00:00.000Z",
+          "end_at": "2026-12-17T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.721Z"
+        },
+        {
+          "id": "4",
+          "challenge_date": "2026-12-17T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFVJ",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2026-12-17T16:00:00.000Z",
+          "end_at": "2026-12-18T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.723Z"
+        },
+        {
+          "id": "5",
+          "challenge_date": "2026-12-18T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFVK",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2026-12-18T16:00:00.000Z",
+          "end_at": "2026-12-19T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.724Z"
+        },
+        {
+          "id": "6",
+          "challenge_date": "2026-12-19T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFVL",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2026-12-19T16:00:00.000Z",
+          "end_at": "2026-12-20T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.724Z"
+        },
+        {
+          "id": "7",
+          "challenge_date": "2026-12-20T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFVM",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2026-12-20T16:00:00.000Z",
+          "end_at": "2026-12-21T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.725Z"
+        },
+        {
+          "id": "8",
+          "challenge_date": "2026-12-21T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFVN",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2026-12-21T16:00:00.000Z",
+          "end_at": "2026-12-22T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.725Z"
+        },
+        {
+          "id": "9",
+          "challenge_date": "2026-12-22T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFVO",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2026-12-22T16:00:00.000Z",
+          "end_at": "2026-12-23T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.726Z"
+        },
+        {
+          "id": "10",
+          "challenge_date": "2026-12-23T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFVP",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2026-12-23T16:00:00.000Z",
+          "end_at": "2026-12-24T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.727Z"
+        },
+        {
+          "id": "11",
+          "challenge_date": "2026-12-24T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFVQ",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2026-12-24T16:00:00.000Z",
+          "end_at": "2026-12-25T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.727Z"
+        },
+        {
+          "id": "12",
+          "challenge_date": "2026-12-25T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFVR",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2026-12-25T16:00:00.000Z",
+          "end_at": "2026-12-26T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.728Z"
+        },
+        {
+          "id": "13",
+          "challenge_date": "2026-12-26T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFVS",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2026-12-26T16:00:00.000Z",
+          "end_at": "2026-12-27T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.728Z"
+        },
+        {
+          "id": "14",
+          "challenge_date": "2026-12-27T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFVT",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2026-12-27T16:00:00.000Z",
+          "end_at": "2026-12-28T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.729Z"
+        },
+        {
+          "id": "15",
+          "challenge_date": "2026-12-28T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFVU",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2026-12-28T16:00:00.000Z",
+          "end_at": "2026-12-29T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.729Z"
+        },
+        {
+          "id": "16",
+          "challenge_date": "2026-12-29T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFVV",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2026-12-29T16:00:00.000Z",
+          "end_at": "2026-12-30T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.729Z"
+        },
+        {
+          "id": "17",
+          "challenge_date": "2026-12-30T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFVW",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2026-12-30T16:00:00.000Z",
+          "end_at": "2026-12-31T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.730Z"
+        },
+        {
+          "id": "18",
+          "challenge_date": "2026-12-31T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFVX",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2026-12-31T16:00:00.000Z",
+          "end_at": "2027-01-01T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.730Z"
+        },
+        {
+          "id": "19",
+          "challenge_date": "2027-01-01T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFVY",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2027-01-01T16:00:00.000Z",
+          "end_at": "2027-01-02T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.730Z"
+        },
+        {
+          "id": "20",
+          "challenge_date": "2027-01-02T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFVZ",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2027-01-02T16:00:00.000Z",
+          "end_at": "2027-01-03T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.730Z"
+        },
+        {
+          "id": "21",
+          "challenge_date": "2027-01-03T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFW0",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2027-01-03T16:00:00.000Z",
+          "end_at": "2027-01-04T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.730Z"
+        },
+        {
+          "id": "22",
+          "challenge_date": "2027-01-04T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFW1",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2027-01-04T16:00:00.000Z",
+          "end_at": "2027-01-05T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.731Z"
+        },
+        {
+          "id": "23",
+          "challenge_date": "2027-01-05T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFW2",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2027-01-05T16:00:00.000Z",
+          "end_at": "2027-01-06T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.731Z"
+        },
+        {
+          "id": "24",
+          "challenge_date": "2027-01-06T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFW3",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2027-01-06T16:00:00.000Z",
+          "end_at": "2027-01-07T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.779Z"
+        },
+        {
+          "id": "25",
+          "challenge_date": "2027-01-07T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFW4",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2027-01-07T16:00:00.000Z",
+          "end_at": "2027-01-08T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.779Z"
+        },
+        {
+          "id": "26",
+          "challenge_date": "2027-01-08T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFW5",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2027-01-08T16:00:00.000Z",
+          "end_at": "2027-01-09T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.779Z"
+        },
+        {
+          "id": "27",
+          "challenge_date": "2027-01-09T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFW6",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2027-01-09T16:00:00.000Z",
+          "end_at": "2027-01-10T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.779Z"
+        },
+        {
+          "id": "28",
+          "challenge_date": "2027-01-10T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFW7",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2027-01-10T16:00:00.000Z",
+          "end_at": "2027-01-11T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.779Z"
+        },
+        {
+          "id": "29",
+          "challenge_date": "2027-01-11T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFW8",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2027-01-11T16:00:00.000Z",
+          "end_at": "2027-01-12T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.779Z"
+        },
+        {
+          "id": "30",
+          "challenge_date": "2027-01-12T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFW9",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2027-01-12T16:00:00.000Z",
+          "end_at": "2027-01-13T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.779Z"
+        },
+        {
+          "id": "31",
+          "challenge_date": "2027-01-13T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFWA",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2027-01-13T16:00:00.000Z",
+          "end_at": "2027-01-14T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.779Z"
+        },
+        {
+          "id": "32",
+          "challenge_date": "2027-01-14T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFWB",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2027-01-14T16:00:00.000Z",
+          "end_at": "2027-01-15T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.779Z"
+        },
+        {
+          "id": "33",
+          "challenge_date": "2027-01-15T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFWC",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2027-01-15T16:00:00.000Z",
+          "end_at": "2027-01-16T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.779Z"
+        },
+        {
+          "id": "34",
+          "challenge_date": "2027-01-16T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFWD",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2027-01-16T16:00:00.000Z",
+          "end_at": "2027-01-17T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.779Z"
+        },
+        {
+          "id": "35",
+          "challenge_date": "2027-01-17T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFWE",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2027-01-17T16:00:00.000Z",
+          "end_at": "2027-01-18T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.779Z"
+        },
+        {
+          "id": "36",
+          "challenge_date": "2027-01-18T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFWF",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2027-01-18T16:00:00.000Z",
+          "end_at": "2027-01-19T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.779Z"
+        },
+        {
+          "id": "37",
+          "challenge_date": "2027-01-19T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFWG",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2027-01-19T16:00:00.000Z",
+          "end_at": "2027-01-20T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.779Z"
+        },
+        {
+          "id": "38",
+          "challenge_date": "2027-01-20T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFWH",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2027-01-20T16:00:00.000Z",
+          "end_at": "2027-01-21T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.779Z"
+        },
+        {
+          "id": "39",
+          "challenge_date": "2027-01-21T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFWI",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2027-01-21T16:00:00.000Z",
+          "end_at": "2027-01-22T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.779Z"
+        },
+        {
+          "id": "40",
+          "challenge_date": "2027-01-22T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFWJ",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2027-01-22T16:00:00.000Z",
+          "end_at": "2027-01-23T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.779Z"
+        },
+        {
+          "id": "41",
+          "challenge_date": "2027-01-23T16:00:00.000Z",
+          "version": 1,
+          "map_code": "R1-000LFWK",
+          "climate": "clear",
+          "difficulty": 1,
+          "start_at": "2027-01-23T16:00:00.000Z",
+          "end_at": "2027-01-24T16:00:00.000Z",
+          "created_at": "2026-12-25T03:16:20.779Z"
+        }
+      ]
+    },
+    "oldChallengeRows": 21,
+    "oldRowsUnchanged": true
+  },
+  "weekendCoverage": {
+    "weekendDays": 15,
+    "byIsoWeek": [
+      {
+        "iso_week": "2026-W52",
+        "n": 3
+      },
+      {
+        "iso_week": "2026-W53",
+        "n": 3
+      },
+      {
+        "iso_week": "2027-W01",
+        "n": 3
+      },
+      {
+        "iso_week": "2027-W02",
+        "n": 3
+      },
+      {
+        "iso_week": "2027-W03",
+        "n": 3
+      }
+    ]
+  },
+  "currentChallenge": {
+    "realNow": {
+      "id": 11,
+      "version": 1,
+      "map_code": "R1-000LFVQ",
+      "climate": "clear",
+      "difficulty": 1,
+      "start_at": "2026-12-25T00:00:00+08:00",
+      "end_at": "2026-12-26T00:00:00+08:00"
+    },
+    "boundaries": {
+      "today": {
+        "id": "11",
+        "map_code": "R1-000LFVQ"
+      },
+      "lastOld": {
+        "id": "23",
+        "map_code": "R1-000LFW2"
+      },
+      "firstNewBoundary": {
+        "id": "24",
+        "map_code": "R1-000LFW3"
+      },
+      "lastNew": {
+        "id": "41",
+        "map_code": "R1-000LFWK"
+      },
+      "endInclusive": {
+        "id": "41",
+        "map_code": "R1-000LFWK"
+      },
+      "expired": null
+    }
+  },
+  "sequenceAfter": 60,
+  "results": [
+    {
+      "name": "A 环境与基线：PG17.10、001/003 结构、与线上同构 21 行（id 3–23，12-17~2027-01-06）及合成旧数据",
+      "ok": true
+    },
+    {
+      "name": "B SQL 文本边界：正向仅单条 INSERT、回滚仅单条 DELETE，均不含 UPDATE 或其他 DML",
+      "ok": true
+    },
+    {
+      "name": "C 正向 SQL 执行：单语句 INSERT 0 18，新增 id 24–41",
+      "ok": true
+    },
+    {
+      "name": "D 字段逐行核对：18 新行日期/version/天气/难度/算法地图码/北京时间窗口，旧 21 行与旧数据哈希不变",
+      "ok": true
+    },
+    {
+      "name": "E 覆盖与周末杯：39 行连续 2026-12-17~2027-01-24 无缺口；2026-12-25~2027-01-24 共 15 个周五至周日全部存在",
+      "ok": true
+    },
+    {
+      "name": "F current_challenge 行为：今日仍 id=11/R1-000LFVQ；旧末日与新首日边界正确；新末日在窗口内；到期返回 null",
+      "ok": true
+    },
+    {
+      "name": "G 防重：重复执行正向 SQL 报唯一约束 23505，39 行不变",
+      "ok": true
+    },
+    {
+      "name": "H 回滚 SQL：新日期无引用时 DELETE 0 18，恢复 21 行，旧赛题/旧合成数据哈希不变",
+      "ok": true
+    },
+    {
+      "name": "I 回滚守护：重新应用后对新日期造 submission/entry/daily_best 引用各一条，只删无引用 15 行；移除引用后删净 3 行",
+      "ok": true
+    },
+    {
+      "name": "J 序列与结构边界：回滚不重置 IDENTITY，重放 id 递增且不冲突；旧行 id/created_at 未改",
+      "ok": true
+    }
+  ],
+  "status": "passed",
+  "finishedAt": "2026-12-25T03:16:20.941Z"
+}
