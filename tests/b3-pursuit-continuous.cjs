@@ -9,6 +9,6 @@ function race(assisted){
  }
  return {result:pursuit.result,impacts:drive.impacts,gap:cars[1].d-hero.d,length:L};
 }
-const run=vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courses=','// ENGINE'),part('function steerTap(','function release('),'('+race.toString()+')'].join('\n'));
+const run=vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courseCatalog=','// ENGINE'),part('function steerTap(','function release('),'('+race.toString()+')'].join('\n'));
 const win=run(true),lost=run(false);assert(win.result&&win.result.reason==='won','使用持续氮气与方向控制应可从起点追上并取胜');assert(lost.result&&lost.result.reason==='lost','不操作时应可正常结束且失败');assert.equal(win.result.distance,win.length);assert(lost.result.distance<lost.length);assert(win.result.time<120&&lost.result.time<120);
 console.log('通过：从静止发车连续驾驶的追击胜利及失败');

@@ -1,7 +1,7 @@
 // 使用真实比赛物理验证过点、超时、终点和重开。
 const assert=require('assert').strict,fs=require('fs'),vm=require('vm');const html=fs.readFileSync(require('path').join(__dirname,'../overdrive.html'),'utf8');
 function part(a,b){const i=html.indexOf(a),j=html.indexOf(b,i+1);assert(i>=0&&j>i,a);return html.slice(i,j)}
-const api=vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courses=','// ENGINE'),part('function steerTap(','function release('),`({run(){
+const api=vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courseCatalog=','// ENGINE'),part('function steerTap(','function release('),`({run(){
  setTrack(0);selections.set(course.id,'clear');selected=0;difficulty=1;cup=null;dailyRun=null;keys.clear();held.clear();resetRace(false,1,'checkpoint');phase='race';
  const initial={cars:cars.length,laps:LAPS,remaining:checkpointRun.remaining,next:checkpointRun.next};
  hero.d=checkpointRun.points[0]-.1;hero.v=80;simulate(1/120);const crossed={next:checkpointRun.next,remaining:checkpointRun.remaining};

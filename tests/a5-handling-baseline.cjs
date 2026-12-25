@@ -19,7 +19,7 @@ function surfaces(courseNo,at,climate,timed){
  setTrack(courseNo);selections.set(course.id,climate);selected=0;difficulty=1;cup=null;dailyRun=null;
  keys.clear();held.clear();resetRace(timed);return {course:course.id,climate,at,grip:weather.grip,response:handlingAt(at)};
 }
-const api=vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courses=','// ENGINE'),part('function steerTap(','function release('),`({probe:${probe},surfaces:${surfaces}})`].join('\n'));
+const api=vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courseCatalog=','// ENGINE'),part('function steerTap(','function release('),`({probe:${probe},surfaces:${surfaces}})`].join('\n'));
 const paired=[];
 for(const scenario of [
  {name:'短按后松手',steps:12}, {name:'持续转向后松手',steps:24},

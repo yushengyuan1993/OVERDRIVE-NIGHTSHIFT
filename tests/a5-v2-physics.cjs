@@ -36,7 +36,7 @@ function finishTrial(rule){
 const original=require('child_process').execFileSync('git',['cat-file','blob','8ffb94f0ca3c53ae35b18db715c3fe475072c934'],{encoding:'utf8'});
 function oldPart(a,b){const i=original.indexOf(a),j=original.indexOf(b,i+1);assert(i>=0&&j>i,a);return original.slice(i,j)}
 const oldApi=vm.runInNewContext([oldPart('const PI=','// AUDIO AND MESH'),oldPart('const courses=','// ENGINE'),oldPart('function steerTap(','function release('),`({scenario:${scenario}})`].join('\n'));
-const api=vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courses=','// ENGINE'),part('function steerTap(','function release('),`({scenario:${scenario},surfaces:${surfaces},finishTrial:${finishTrial},flags:${flags},frames:${frames}})`].join('\n'));
+const api=vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courseCatalog=','// ENGINE'),part('function steerTap(','function release('),`({scenario:${scenario},surfaces:${surfaces},finishTrial:${finishTrial},flags:${flags},frames:${frames}})`].join('\n'));
 for(const kind of ['release','reverse']){
  const race=api.scenario('race',kind),v2=api.scenario('v2',kind),v1=api.scenario('v1',kind),daily=api.scenario('daily',kind);
  assert.equal(v2.rule,2,'v2 独立规则应生效');

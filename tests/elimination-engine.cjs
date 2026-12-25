@@ -33,7 +33,7 @@ function continuous(){
  for(let i=0;i<48000&&!elimination.result;i++)simulate(1/120);
  return {result:elimination.result,round:elimination.round,alive:elimination.active.size};
 }
-const api=vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courses=','// ENGINE'),part('function steerTap(','function release('),`({run:${run},full:${full},continuous:${continuous}})`].join('\n'));
+const api=vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courseCatalog=','// ENGINE'),part('function steerTap(','function release('),`({run:${run},full:${full},continuous:${continuous}})`].join('\n'));
 const ai=api.run(false);assert(ai.enabled,'淘汰赛应建立独立状态');assert.equal(ai.activeCount,5);assert(ai.removed&&ai.unchanged&&ai.ignored,'淘汰车退出物理、碰撞及尾流');assert.equal(ai.identities.join(','),'0,1,2,3,4,5','稳定车手 ID');assert.equal(ai.laps,5);
 const player=api.run(true);assert(player.result&&player.result.position===6&&player.result.reason==='eliminated','玩家末位立即产生失败结果');
 for(const [second,position] of [[false,1],[true,2]]){

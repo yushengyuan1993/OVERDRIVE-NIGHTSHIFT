@@ -3,7 +3,7 @@ const assert=require('assert').strict,fs=require('fs'),vm=require('vm');
 const html=fs.readFileSync(require('path').join(__dirname,'../overdrive.html'),'utf8');
 function section(a,b){const i=html.indexOf(a),j=html.indexOf(b,i+1);assert(i>=0&&j>i,a);return html.slice(i,j)}
 const core=section('const PI=','// AUDIO AND MESH');
-const code=section('const courses=','// ENGINE');
+const code=section('const courseCatalog=','// ENGINE');
 const api=vm.runInNewContext([core,code,`({open:typeof makeOpenTrack==='function'?makeOpenTrack:null,makeTrack,courses})`].join('\n'));
 assert(api.open,'应提供独立开放道路几何，不能把末端连接回起点');
 const knots=[[0,10,0],[0,10,100],[0,10,200],[0,10,300]];

@@ -4,7 +4,7 @@ const html=fs.readFileSync(require('path').join(__dirname,'../overdrive.html'),'
 function part(a,b){const i=html.indexOf(a),j=html.indexOf(b,i+1);assert(i>=0&&j>i,a);return html.slice(i,j)}
 assert(html.includes('function scenicEventSpec('),'应有独立的场景事件选址');
 assert(html.includes('function scenicEventPose('),'应按赛程确定事件状态');
-const api=vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courses=','// ENGINE'),part('function relief(){','function beam('),part('function scenicEventSpec(', '// SCENIC EVENT END'),`({select:(i,g)=>{setTrack(i,g);relief();return scenicEventSpec()},pose:scenicEventPose,generateCourse,track:()=>track,at,point})`].join('\n'));
+const api=vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courseCatalog=','// ENGINE'),part('function relief(){','function beam('),part('function scenicEventSpec(', '// SCENIC EVENT END'),`({select:(i,g)=>{setTrack(i,g);relief();return scenicEventSpec()},pose:scenicEventPose,generateCourse,track:()=>track,at,point})`].join('\n'));
 for(const [i,type] of [[0,'train'],[1,'whales']]){
  const e=api.select(i);assert(e&&e.kind===type,'固定路线应有事件');assert.equal(JSON.stringify(e),JSON.stringify(api.select(i)),'独立种子与轨道决定事件');
  let visibleSamples=0;
@@ -27,7 +27,7 @@ assert.equal(api.select(0,api.generateCourse(1)),null,'随机图不能继承固�
 console.log('通过：夜港列车与海湾鲸群独立选址、净空、进程窗口与减少动态效果');
 // 几何和资源生命周期走生产函数与 WebGL 桩；不加载浏览器或访问存档。
 assert(html.includes('function buildScenicEvent('),'事件需生成可绘制网格');
-const meshApi=vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courses=','// ENGINE'),`const gl={createVertexArray:()=>({}),createBuffer:()=>({}),bindVertexArray(){},bindBuffer(){},bufferData(t,a){globalThis.last=Array.from(a)},enableVertexAttribArray(){},vertexAttribPointer(){},ARRAY_BUFFER:0,STATIC_DRAW:1,FLOAT:2};`,part('const palette=new Map()','function drawRoute('),`({build:i=>{setTrack(i);relief();const e=scenicEventSpec(),mesh=buildScenicEvent(e);return {e,mesh,vertices:last,points:track.filter((_,j)=>j%6===0).map(x=>x.p)}}})`].join('\n'));
+const meshApi=vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courseCatalog=','// ENGINE'),`const gl={createVertexArray:()=>({}),createBuffer:()=>({}),bindVertexArray(){},bindBuffer(){},bufferData(t,a){globalThis.last=Array.from(a)},enableVertexAttribArray(){},vertexAttribPointer(){},ARRAY_BUFFER:0,STATIC_DRAW:1,FLOAT:2};`,part('const palette=new Map()','function drawRoute('),`({build:i=>{setTrack(i);relief();const e=scenicEventSpec(),mesh=buildScenicEvent(e);return {e,mesh,vertices:last,points:track.filter((_,j)=>j%6===0).map(x=>x.p)}}})`].join('\n'));
 for(const i of [0,1]){const {e,mesh,vertices,points}=meshApi.build(i);assert(mesh.count>0&&mesh.count<6000&&vertices.every(Number.isFinite));for(let j=0;j<vertices.length;j+=13){const x=vertices[j],z=vertices[j+2];for(const sign of [-1,1]){const X=x+sign*16*e.forward[0],Z=z+sign*16*e.forward[2];assert(points.every(p=>Math.hypot(p[0]-X,p[2]-Z)>=10.5),'事件运动包围范围不能侵入道路')}}}
 assert(html.includes('scenicEvent?.mesh'),'切图时必须释放旧事件网格');
 console.log('通过：事件网格有限、运动净空及切图资源释放接线');
@@ -36,9 +36,9 @@ const lifecycle=vm.runInNewContext([`let scenicEvent={mesh:{vao:'oldVao',buf:'ol
 assert.deepEqual(Array.from(lifecycle.deleted),['oldVao','oldBuffer']);assert.equal(lifecycle.scenicEvent,null);
 // 同样输入下两个试点固定地图的轨道和驾驶物理与上线基线完全一致。
 const cp=require('child_process'),base=cp.execFileSync('git',['show','a2659f5:overdrive.html'],{encoding:'utf8'});
-function extract(s,a,b){const i=s.indexOf(a),j=s.indexOf(b,i+1);assert(i>=0&&j>i);return s.slice(i,j)}
+function extract(s,a,b){if(a==='const courseCatalog='&&!s.includes(a))a='const courses=';const i=s.indexOf(a),j=s.indexOf(b,i+1);assert(i>=0&&j>i);return s.slice(i,j)}
 function drive(i){setTrack(i);relief();selections.set(course.id,'clear');selected=0;difficulty=1;cup=null;dailyRun=null;keys.clear();held.clear();resetRace(false,1,'race');phase='race';for(let j=0;j<900;j++)simulate(1/120);return JSON.stringify({track,pads,bends,hero,cars,elapsed,weather,drive})}
-function engine(s){return vm.runInNewContext([extract(s,'const PI=','// AUDIO AND MESH'),extract(s,'const courses=','// ENGINE'),extract(s,'function relief(){','function beam('),extract(s,'function steerTap(','function release('),'('+drive+')'].join('\n'))}
+function engine(s){return vm.runInNewContext([extract(s,'const PI=','// AUDIO AND MESH'),extract(s,'const courseCatalog=','// ENGINE'),extract(s,'function relief(){','function beam('),extract(s,'function steerTap(','function release('),'('+drive+')'].join('\n'))}
 const before=engine(base),after=engine(html);for(const i of [0,1])assert.equal(after(i),before(i),'事件不可改变轨道或物理');
 console.log('通过：真实切图函数资源释放和两条路线轨道/物理基线');
 // 通过真实 drawScenery 和 GL 桩验证半透明事件先写深度、再混合并恢复状态。

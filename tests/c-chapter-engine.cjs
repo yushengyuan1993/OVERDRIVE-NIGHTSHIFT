@@ -1,6 +1,6 @@
 // 章节对现有赛制的使用：海湾扩展只允许对应任务，指定 S 弯必须由真实物理事件触发。
 const assert=require('assert').strict,fs=require('fs'),vm=require('vm');const h=fs.readFileSync(require('path').join(__dirname,'../overdrive.html'),'utf8');function part(a,b){const i=h.indexOf(a),j=h.indexOf(b,i+1);assert(i>=0&&j>i,a);return h.slice(i,j)}
-const api=vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courses=','// ENGINE'),part('function steerTap(','function release('),`({bay(id,mode){setTrack(1);cup=null;dailyRun=null;chapterRun=id?{id}:null;try{resetRace(false,1,mode);return {ok:true,laps:LAPS,cars:cars.length}}catch(e){return {ok:false}}},link(){
+const api=vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courseCatalog=','// ENGINE'),part('function steerTap(','function release('),`({bay(id,mode){setTrack(1);cup=null;dailyRun=null;chapterRun=id?{id}:null;try{resetRace(false,1,mode);return {ok:true,laps:LAPS,cars:cars.length}}catch(e){return {ok:false}}},link(){
  setTrack(0);selections.set(course.id,'clear');selected=0;difficulty=1;cup=null;dailyRun=null;chapterRun={id:'port-link'};keys.clear();held.clear();resetRace(false,1,'race');phase='race';cars.length=1;let last=0;
  while(hero.d<735&&elapsed<20){const s=hero.d+4,dir=s<172?0:s<466?1:s<700?-1:0;if(dir!==last){keys.clear();if(dir){const k=dir>0?'right':'left';keys.add(k);steerTap(k)}last=dir}simulate(1/120)}return {link:chapterRun.linkDone,best:drive.best,impacts:drive.impacts};
 }})`].join('\n'));

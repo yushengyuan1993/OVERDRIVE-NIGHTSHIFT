@@ -4,7 +4,7 @@ const fs=require('fs'),vm=require('vm');
 const html=fs.readFileSync(require('path').join(__dirname,'../overdrive.html'),'utf8');
 function part(a,b){const i=html.indexOf(a),j=html.indexOf(b,i+1);assert(i>=0&&j>i,a);return html.slice(i,j)}
 const run=vm.runInNewContext([
- part('const PI=','// AUDIO AND MESH'),part('const courses=','// ENGINE'),
+ part('const PI=','// AUDIO AND MESH'),part('const courseCatalog=','// ENGINE'),
  `const buttons=new Map();
  const $=id=>{if(!buttons.has(id))buttons.set(id,{handlers:{},classList:{add(){},remove(){},toggle(){}},setPointerCapture(){},addEventListener(type,fn){this.handlers[type]=fn},querySelectorAll(){return []}});return buttons.get(id)};
  const downCodes=new Set();let swipe=null;

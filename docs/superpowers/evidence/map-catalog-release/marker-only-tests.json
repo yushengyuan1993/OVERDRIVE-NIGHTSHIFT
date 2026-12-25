@@ -1,0 +1,194 @@
+{
+  "at": "2026-12-25T05:59:37.483Z",
+  "source": "git diff --name-only -- tests (excluding overdrive-assembly.cjs rewrite)",
+  "total": 40,
+  "passed": 40,
+  "failed": 0,
+  "tests": [
+    {
+      "file": "tests/a5-handling-baseline.cjs",
+      "exit": 0
+    },
+    {
+      "file": "tests/a5-v2-physics.cjs",
+      "exit": 0
+    },
+    {
+      "file": "tests/b2-drift.cjs",
+      "exit": 0
+    },
+    {
+      "file": "tests/b2-landmark-geometry.cjs",
+      "exit": 0
+    },
+    {
+      "file": "tests/b2-map.cjs",
+      "exit": 0
+    },
+    {
+      "file": "tests/b2-mesh.cjs",
+      "exit": 0
+    },
+    {
+      "file": "tests/b2-open-track.cjs",
+      "exit": 0
+    },
+    {
+      "file": "tests/b2-race.cjs",
+      "exit": 0
+    },
+    {
+      "file": "tests/b2-route-boundaries.cjs",
+      "exit": 0
+    },
+    {
+      "file": "tests/b2-season-compat.cjs",
+      "exit": 0
+    },
+    {
+      "file": "tests/b3-checkpoint-compat.cjs",
+      "exit": 0
+    },
+    {
+      "file": "tests/b3-checkpoint-continuous.cjs",
+      "exit": 0
+    },
+    {
+      "file": "tests/b3-checkpoint-engine.cjs",
+      "exit": 0
+    },
+    {
+      "file": "tests/b3-pursuit-compat.cjs",
+      "exit": 0
+    },
+    {
+      "file": "tests/b3-pursuit-continuous.cjs",
+      "exit": 0
+    },
+    {
+      "file": "tests/b3-pursuit-engine.cjs",
+      "exit": 0
+    },
+    {
+      "file": "tests/c-chapter-continuous.cjs",
+      "exit": 0
+    },
+    {
+      "file": "tests/c-chapter-engine.cjs",
+      "exit": 0
+    },
+    {
+      "file": "tests/d1-bay-lighthouse.cjs",
+      "exit": 0
+    },
+    {
+      "file": "tests/d1-r1-baseline.cjs",
+      "exit": 0
+    },
+    {
+      "file": "tests/d1-r1-mesh-baseline.cjs",
+      "exit": 0
+    },
+    {
+      "file": "tests/d10-scenic-events.cjs",
+      "exit": 0
+    },
+    {
+      "file": "tests/d10-scenic-occlusion.cjs",
+      "exit": 0
+    },
+    {
+      "file": "tests/d2-bay-tunnel.cjs",
+      "exit": 0
+    },
+    {
+      "file": "tests/d3-d4-scene.cjs",
+      "exit": 0
+    },
+    {
+      "file": "tests/d5-d6-orbit-rift.cjs",
+      "exit": 0
+    },
+    {
+      "file": "tests/d7-d8-port-rift.cjs",
+      "exit": 0
+    },
+    {
+      "file": "tests/d9-r2-book.cjs",
+      "exit": 0
+    },
+    {
+      "file": "tests/d9-r2-core.cjs",
+      "exit": 0
+    },
+    {
+      "file": "tests/d9-r2-daily.cjs",
+      "exit": 0
+    },
+    {
+      "file": "tests/d9-r2-fallback.cjs",
+      "exit": 0
+    },
+    {
+      "file": "tests/d9-r2-play.cjs",
+      "exit": 0
+    },
+    {
+      "file": "tests/drift-link.cjs",
+      "exit": 0
+    },
+    {
+      "file": "tests/elimination-compat.cjs",
+      "exit": 0
+    },
+    {
+      "file": "tests/elimination-engine.cjs",
+      "exit": 0
+    },
+    {
+      "file": "tests/light-brake.cjs",
+      "exit": 0
+    },
+    {
+      "file": "tests/neutral-steering.cjs",
+      "exit": 0
+    },
+    {
+      "file": "tests/perfect-exit.cjs",
+      "exit": 0
+    },
+    {
+      "file": "tests/progressive-steering.cjs",
+      "exit": 0
+    },
+    {
+      "file": "tests/steering.cjs",
+      "exit": 0
+    }
+  ],
+  "audit": {
+    "onlyExtractionMarkerChanged": true,
+    "assertionCountUnchanged": true,
+    "originalBaselineBlobsStillReadWithOldMarker": true
+  },
+  "history": [
+    {
+      "run": "run1",
+      "status": "all exit 127",
+      "cause": "macOS 无 timeout 命令导致命令未执行",
+      "evidence": "marker-only-tests-run1-timeout-missing.log"
+    },
+    {
+      "run": "run2",
+      "status": "28/40 passed, 12 failed",
+      "cause": "全局替换标记误改读取旧 git 基线源码的抽取分支；根基线仍使用 const courses=",
+      "evidence": "marker-only-tests-run2-baseline-marker-failures.log"
+    },
+    {
+      "run": "run3",
+      "status": "40/40 passed",
+      "fix": "仅在抽取函数中当源文本不含 courseCatalog 时回退旧标记 const courses=（基线仍执行真实旧源码）；断言未删除/放宽",
+      "evidence": "marker-only-tests.log"
+    }
+  ]
+}

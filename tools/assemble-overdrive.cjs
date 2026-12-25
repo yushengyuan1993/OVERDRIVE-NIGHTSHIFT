@@ -1,6 +1,6 @@
-// 超限环线 · 单 HTML 组装器（第一阶段：机械拆分）
-// 将 src/overdrive/template.html 中的 4 个占位符按固定顺序替换为独立源码正文，
-// 在内存中还原与拆分前逐字节一致的 overdrive.html。
+// 超限环线 · 单 HTML 组装器（第一阶段机械拆分 + 第二阶段地图目录展开）
+// 将 src/overdrive/template.html 的 4 个占位符按固定顺序替换为独立源码正文；
+// 组装前先在 game.js 的唯一嵌套占位符处展开 maps.js，再在内存中还原 overdrive.html。
 // 用法：
 //   node tools/assemble-overdrive.cjs --check   只读校验根入口与源码一致（不写文件）
 //   node tools/assemble-overdrive.cjs --write   显式授权后生成根入口（先写临时文件再原子替换）
@@ -20,7 +20,12 @@ const PLACEHOLDERS = [
   { token: '{{OVERDRIVE:daily.js}}', file: 'daily.js', tag: 'script' },
   { token: '{{OVERDRIVE:account.js}}', file: 'account.js', tag: 'script' },
 ];
+const NESTED_PLACEHOLDERS = [
+  { token: '{{OVERDRIVE:maps.js}}', file: 'maps.js', host: 'game.js' },
+];
 const KNOWN_TOKENS = new Set(PLACEHOLDERS.map(p => p.token));
+const KNOWN_NESTED_TOKENS = new Set(NESTED_PLACEHOLDERS.map(p => p.token));
+const ALL_KNOWN_TOKENS = new Set([...KNOWN_TOKENS, ...KNOWN_NESTED_TOKENS]);
 const PLACEHOLDER_SCAN = /\{\{OVERDRIVE:[^{}]*\}\}/g;
 
 function sha256(buf) {
@@ -72,24 +77,65 @@ function validateTemplate(template, templateLabel) {
   return positions;
 }
 
+function validateSourceBody(text, rel, tag) {
+  if (!text.length) throw new Error(`源码为空: ${rel}`);
+  if (!text.endsWith('\n')) throw new Error(`源码缺少末尾换行: ${rel}`);
+  if (text.includes('\r\n')) throw new Error(`源码包含 CRLF 换行: ${rel}`);
+  const closingRe = new RegExp('</' + tag, 'i');
+  if (closingRe.test(text)) {
+    throw new Error(`源码包含危险闭合片段 </${tag}: ${rel}`);
+  }
+}
+
+function findReservedTokens(text) {
+  const out = [];
+  let m;
+  PLACEHOLDER_SCAN.lastIndex = 0;
+  while ((m = PLACEHOLDER_SCAN.exec(text))) out.push(m[0]);
+  return out;
+}
+
+function expandGameSource(rootDir, gameRaw) {
+  const gameRel = 'src/overdrive/game.js';
+  const nested = NESTED_PLACEHOLDERS[0];
+  const unknown = findReservedTokens(gameRaw).filter(t => !KNOWN_NESTED_TOKENS.has(t));
+  if (unknown.length) {
+    throw new Error(`game.js 包含未知占位符: ${unknown.join(', ')}（文件 ${gameRel}）`);
+  }
+  const count = gameRaw.split(nested.token).length - 1;
+  if (count === 0) throw new Error(`嵌套占位符缺失: ${nested.token}（文件 ${gameRel}）`);
+  if (count > 1) throw new Error(`嵌套占位符重复: ${nested.token}（文件 ${gameRel}，出现 ${count} 次）`);
+  const pos = gameRaw.indexOf(nested.token);
+  const lineStart = pos === 0 || gameRaw[pos - 1] === '\n';
+  const lineEnd = gameRaw[pos + nested.token.length] === '\n';
+  if (!lineStart || !lineEnd) {
+    throw new Error(`嵌套占位符必须独占一行: ${nested.token}（文件 ${gameRel}）`);
+  }
+  const mapsRel = 'src/overdrive/' + nested.file;
+  const { buf: mapsBuf, text: mapsText } = readExactUtf8(path.join(rootDir, mapsRel), mapsRel);
+  validateSourceBody(mapsText, mapsRel, 'script');
+  const reserved = findReservedTokens(mapsText);
+  if (reserved.length) {
+    throw new Error(`目录源码包含保留占位符 ${reserved[0]}: ${mapsRel}`);
+  }
+  const expanded = gameRaw.slice(0, pos) + mapsText + gameRaw.slice(pos + nested.token.length + 1);
+  return { raw: gameRaw, text: expanded, rel: gameRel, mapsRel, mapsText, mapsSha256: sha256(mapsBuf) };
+}
+
 function readSources(rootDir) {
   const sources = [];
   for (const p of PLACEHOLDERS) {
     const rel = 'src/overdrive/' + p.file;
     const { buf, text } = readExactUtf8(path.join(rootDir, rel), rel);
-    if (!text.length) throw new Error(`源码为空: ${rel}`);
-    if (!text.endsWith('\n')) throw new Error(`源码缺少末尾换行: ${rel}`);
-    if (text.includes('\r\n')) throw new Error(`源码包含 CRLF 换行: ${rel}`);
-    const closingRe = new RegExp('</' + p.tag, 'i');
-    if (closingRe.test(text)) {
-      throw new Error(`源码包含危险闭合片段 </${p.tag}: ${rel}`);
+    validateSourceBody(text, rel, p.tag);
+    if (p.file === 'game.js') {
+      const expanded = expandGameSource(rootDir, text);
+      sources.push({ ...p, rel, buf, rawText: text, text: expanded.text, mapsRel: expanded.mapsRel, mapsSha256: expanded.mapsSha256, sha256: sha256(buf) });
+    } else {
+      const reserved = findReservedTokens(text);
+      if (reserved.length) throw new Error(`源码包含保留占位符 ${reserved[0]}: ${rel}`);
+      sources.push({ ...p, rel, buf, text, sha256: sha256(buf) });
     }
-    for (const other of PLACEHOLDERS) {
-      if (text.includes(other.token)) {
-        throw new Error(`源码包含保留占位符 ${other.token}: ${rel}`);
-      }
-    }
-    sources.push({ ...p, rel, buf, text, sha256: sha256(buf) });
   }
   return sources;
 }
@@ -115,7 +161,7 @@ function assembleOverdrive(rootDir = REPO_ROOT) {
   }
   out += template.slice(cursor);
 
-  // 组装后自检：4 个标签正文必须与源码逐字节一致，且标签数量/顺序未变。
+  // 组装后自检：标签块数量/顺序/属性不变，正文与（game.js 展开 maps.js 后的）源码逐字节一致。
   const blockRe = /<(script|style)\b[^>]*>([\s\S]*?)<\/\1>/gi;
   const blocks = [];
   let bm;
@@ -131,9 +177,13 @@ function assembleOverdrive(rootDir = REPO_ROOT) {
     if (blocks[i].tagText !== '<' + s.tag + '>') {
       throw new Error(`组装结果标签属性异常: ${blocks[i].tagText}（文件 ${s.rel}）`);
     }
-    if (!Buffer.from(blocks[i].body, 'utf8').equals(Buffer.concat([Buffer.from('\n'), s.buf]))) {
+    if (!Buffer.from(blocks[i].body, 'utf8').equals(Buffer.concat([Buffer.from('\n'), Buffer.from(s.text, 'utf8')]))) {
       throw new Error(`组装结果正文不一致: ${s.rel}`);
     }
+  }
+  const leftover = findReservedTokens(out);
+  if (leftover.length) {
+    throw new Error(`组装结果残留未展开占位符: ${leftover[0]}`);
   }
   return out;
 }
@@ -198,4 +248,4 @@ function main(argv) {
 
 if (require.main === module) main(process.argv);
 
-module.exports = { assembleOverdrive, checkOverdrive, writeOverdrive, PLACEHOLDERS, REPO_ROOT };
+module.exports = { assembleOverdrive, checkOverdrive, writeOverdrive, PLACEHOLDERS, NESTED_PLACEHOLDERS, REPO_ROOT };

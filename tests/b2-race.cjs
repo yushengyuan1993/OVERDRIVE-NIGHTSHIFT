@@ -2,7 +2,7 @@
 const assert=require('assert').strict,fs=require('fs'),vm=require('vm');
 const html=fs.readFileSync(require('path').join(__dirname,'../overdrive.html'),'utf8');
 function section(a,b){const i=html.indexOf(a),j=html.indexOf(b,i+1);assert(i>=0&&j>i,a);return html.slice(i,j)}
-const api=vm.runInNewContext([section('const PI=','// AUDIO AND MESH'),section('const courses=','// ENGINE'),section('function steerTap(','function release('),`({run(){
+const api=vm.runInNewContext([section('const PI=','// AUDIO AND MESH'),section('const courseCatalog=','// ENGINE'),section('function steerTap(','function release('),`({run(){
  setTrack(0,forestCourse);selections.set(course.id,'clear');cup=null;dailyRun=null;selected=0;difficulty=1;keys.clear();held.clear();resetRace(false,1,'descent');phase='race';
  const n=cars.length;hero.d=L-.1;hero.v=80;cars.slice(1).forEach((c,i)=>{c.d=L-200-i*20;c.v=30});simulate(1/120);
  return {length:L,laps:LAPS,finish:hero.finish,distance:hero.d,cars:n,course:course.id,lapTimes};

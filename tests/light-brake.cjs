@@ -22,7 +22,7 @@ function run(opts={}){
  if(opts.again){keys.add('brake');step()}
  return {before,held:heldState,released,afterAgain:drift.dir};
 }
-const runCase=vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courses=','// ENGINE'),part('function steerTap(','function release('),'('+run.toString()+')'].join('\n'));
+const runCase=vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courseCatalog=','// ENGINE'),part('function steerTap(','function release('),'('+run.toString()+')'].join('\n'));
 for(const n of [1,14]){
  const r=runCase({steps:n});
  assert.equal(r.held.dir,1,n+' 步轻刹期间保留漂移');
@@ -57,7 +57,7 @@ function iceRun(brakeSteps){
  }
  return {d:hero.d,x:hero.x,v:hero.v,impacts:drive.impacts,ticks,dir:drift.dir};
 }
-const ice=vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courses=','// ENGINE'),part('function steerTap(','function release('),'('+iceRun.toString()+')'].join('\n'));
+const ice=vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courseCatalog=','// ENGINE'),part('function steerTap(','function release('),'('+iceRun.toString()+')'].join('\n'));
 const iceNo=ice(0),iceShort=ice(14),iceLong=ice(60);
 console.log('冰原同位置对比',JSON.stringify({none:iceNo,short:iceShort,long:iceLong}));
 assert.equal(iceNo.impacts+iceShort.impacts+iceLong.impacts,0,'冰原对照不得碰撞干扰');
@@ -72,7 +72,7 @@ function inputPriority(){
  keys.delete('brake');human(hero,1/120);
  return {during,after:{uses:drive.uses,left:drive.left,power:hero.power}};
 }
-const priority=vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courses=','// ENGINE'),part('function steerTap(','function release('),'('+inputPriority.toString()+')'].join('\n'))();
+const priority=vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courseCatalog=','// ENGINE'),part('function steerTap(','function release('),'('+inputPriority.toString()+')'].join('\n'))();
 assert.equal(JSON.stringify(priority.during),JSON.stringify({tap:false,power:0,left:0}),'刹车按下即时取消冲刺、超频与缓存点火');
 assert.equal(JSON.stringify(priority.after),JSON.stringify({uses:0,left:0,power:0}),'松刹不能重放氮气点按');
 console.log('通过：物理步之间点按刹车和氮气不会重放点火');
@@ -84,7 +84,7 @@ function collisionBrake(rival){
  keys.add('right');keys.add('brake');simulate(1/120);
  return {dir:drift.dir,ticks:drift.brakeTicks,impacts:drive.impacts,chain:drive.chain};
 }
-const collide=vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courses=','// ENGINE'),part('function steerTap(','function release('),'('+collisionBrake.toString()+')'].join('\n'));
+const collide=vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courseCatalog=','// ENGINE'),part('function steerTap(','function release('),'('+collisionBrake.toString()+')'].join('\n'));
 for(const rival of [false,true]){const r=collide(rival);assert.equal(r.impacts,1,'必须真实发生碰撞');assert.equal(r.dir,0,'碰撞立即中断漂移');assert.equal(r.ticks,0,'碰撞清除轻刹资格');assert.equal(r.chain,0,'碰撞不产生奖励')}
 console.log('通过：轻刹期间撞墙与撞车中断');
 function cancelBrake(){
@@ -93,7 +93,7 @@ function cancelBrake(){
  const before={dir:drift.dir,ticks:drift.brakeTicks};release();
  return {before,after:{dir:drift.dir,ticks:drift.brakeTicks,held:held.size,keys:keys.size}};
 }
-const cancel=vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courses=','// ENGINE'),
+const cancel=vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courseCatalog=','// ENGINE'),
  'const $=()=>({querySelectorAll:()=>[]});const downCodes=new Set();let swipe=null;',part('function steerTap(','function controls('),'('+cancelBrake.toString()+')'].join('\n'))();
 assert.equal(cancel.before.dir,1);assert.equal(cancel.before.ticks,1);
 assert.equal(JSON.stringify(cancel.after),JSON.stringify({dir:0,ticks:0,held:0,keys:0}),'暂停/失焦释放输入不能保留轻刹资格');
@@ -114,8 +114,8 @@ function protectedMode(mode){
 }
 const original=require('child_process').execFileSync('git',['cat-file','blob','60f03a50bddee416211d4f7362f3b4ba0cbd9ecc'],{encoding:'utf8'});
 function engine(source,fn){
- const section=(a,b)=>{const i=source.indexOf(a),j=source.indexOf(b,i+1);assert(i>=0&&j>i);return source.slice(i,j)};
- return vm.runInNewContext([section('const PI=','// AUDIO AND MESH'),section('const courses=','// ENGINE'),section('function steerTap(','function release('),'('+fn.toString()+')'].join('\n'));
+ const section=(a,b)=>{if(a==='const courseCatalog='&&!source.includes(a))a='const courses=';const i=source.indexOf(a),j=source.indexOf(b,i+1);assert(i>=0&&j>i);return source.slice(i,j)};
+ return vm.runInNewContext([section('const PI=','// AUDIO AND MESH'),section('const courseCatalog=','// ENGINE'),section('function steerTap(','function release('),'('+fn.toString()+')'].join('\n'));
 }
 for(const mode of ['trial','daily','cup']){
  assert.equal(engine(html,protectedMode)(mode),engine(original,protectedMode)(mode),mode+' 有刹车固定输入应与 A1 基线一致');
@@ -126,7 +126,7 @@ function brakingPad(){
  const [p,x]=pads[0];hero.d=p;hero.x=x;hero.v=78;keys.add('brake');simulate(1/120);
  return {power:hero.power,pad:events.includes('pad')};
 }
-const pad=vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courses=','// ENGINE'),part('function steerTap(','function release('),'('+brakingPad.toString()+')'].join('\n'))();
+const pad=vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courseCatalog=','// ENGINE'),part('function steerTap(','function release('),'('+brakingPad.toString()+')'].join('\n'))();
 assert(pad.pad,'测试必须实际经过加速带');
 assert.equal(pad.power,0,'踩刹车经过加速带时不能保留冲刺至松刹');
 console.log('通过：刹车优先于同一步经过的加速带');
@@ -138,7 +138,7 @@ function brakeLink(){
  keys.add('left');keys.add('brake');simulate(1/120);
  return {link:drive.link,dir:drift.dir,chain:drive.chain,best:drive.best,ticks:drift.brakeTicks};
 }
-const link=vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courses=','// ENGINE'),part('function steerTap(','function release('),'('+brakeLink.toString()+')'].join('\n'))();
+const link=vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courseCatalog=','// ENGINE'),part('function steerTap(','function release('),'('+brakeLink.toString()+')'].join('\n'))();
 assert.equal(link.link,null,'刹车取消 A1 待衔接');assert.equal(link.dir,-1,'合法轻刹仍可保留 B 弯漂移');
 assert.equal(link.chain,1);assert.equal(link.best,1);assert.equal(link.ticks,1);
 console.log('通过：刹车取消 A1 衔接但不撤回已结算奖励');

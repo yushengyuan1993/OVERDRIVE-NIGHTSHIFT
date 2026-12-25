@@ -22,7 +22,7 @@ function scenario(o={}){
  events.length=0;simulate(1/120);
  return {msg,best:drive.best,energy:drive.energy,power:hero.power,charge,impacts:drive.impacts,events:[...events],dir:drift.dir};
 }
-const run=vm.runInNewContext([section('const PI=','// AUDIO AND MESH'),section('const courses=','// ENGINE'),section('function steerTap(','function release('),'('+scenario.toString()+')'].join('\n'));
+const run=vm.runInNewContext([section('const PI=','// AUDIO AND MESH'),section('const courseCatalog=','// ENGINE'),section('function steerTap(','function release('),'('+scenario.toString()+')'].join('\n'));
 for(const pos of [459,460,474])for(const mirror of [false,true])assert.match(run({pos,mirror}).msg,/完美出弯/,pos+' 米应提示完美出弯');
 for(const pos of [458,475])assert(!/完美出弯/.test(run({pos,mirror:true}).msg),'镜像窗口外不应提示');
 for(const o of [{pos:458},{pos:475},{underTier:true},{brake:true},{cool:true},{wall:true},{rival:true},{auto:true},{repress:true},{timed:true},{timed:true,daily:true},{cup:true}]){
@@ -42,7 +42,7 @@ function guideCase(o={}){
  if(o.link)drive.link={entered:true,switched:true};
  const z=exitZone(hero);return z?{ready:z.ready,start:z.bend.start,end:z.bend.end}:null;
 }
-const guide=vm.runInNewContext([section('const PI=','// AUDIO AND MESH'),section('const courses=','// ENGINE'),section('function steerTap(','function release('),'('+guideCase.toString()+')'].join('\n'));
+const guide=vm.runInNewContext([section('const PI=','// AUDIO AND MESH'),section('const courseCatalog=','// ENGINE'),section('function steerTap(','function release('),'('+guideCase.toString()+')'].join('\n'));
 assert.equal(guide({pos:428}),null,'距弯尾超过 45 米不显示');
 assert.equal(guide({pos:429}).ready,false,'提前 45 米预告');
 assert.equal(guide({pos:458}).ready,false,'距弯尾 16 米为预告');
@@ -55,7 +55,7 @@ function cueCase(){
  let count=0;for(let i=0;i<20;i++){events.length=0;simulate(1/120);count+=events.filter(e=>e==='exitReady').length}
  return count;
 }
-const cues=vm.runInNewContext([section('const PI=','// AUDIO AND MESH'),section('const courses=','// ENGINE'),section('function steerTap(','function release('),'('+cueCase.toString()+')'].join('\n'));
+const cues=vm.runInNewContext([section('const PI=','// AUDIO AND MESH'),section('const courseCatalog=','// ENGINE'),section('function steerTap(','function release('),'('+cueCase.toString()+')'].join('\n'));
 assert.equal(cues(),1,'每弯进入窗口只发一次提示音');
 console.log('通过：窗口提示音一次');
 // 同一操作与 A2 发布版比较实际物理和奖励；A3 只改变反馈。
@@ -68,8 +68,8 @@ function physicsScenario(o={}){
  return JSON.stringify({d:hero.d,x:hero.x,v:hero.v,dx:hero.dx,power:hero.power,energy:drive.energy,charge,chain:drive.chain,best:drive.best,perfect:drive.perfect,drift:drift.total,impacts:drive.impacts,elapsed});
 }
 const old=require('child_process').execFileSync('git',['cat-file','blob','84c0b0f07b434f9108efc055f58c66eab2d4e730'],{encoding:'utf8'});
-function engine(source,fn){const part=(a,b)=>{const i=source.indexOf(a),j=source.indexOf(b,i+1);assert(i>=0&&j>i,a);return source.slice(i,j)};
- return vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courses=','// ENGINE'),part('function steerTap(','function release('),'('+fn.toString()+')'].join('\n'))}
+function engine(source,fn){const part=(a,b)=>{if(a==='const courseCatalog='&&!source.includes(a))a='const courses=';const i=source.indexOf(a),j=source.indexOf(b,i+1);assert(i>=0&&j>i,a);return source.slice(i,j)};
+ return vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courseCatalog=','// ENGINE'),part('function steerTap(','function release('),'('+fn.toString()+')'].join('\n'))}
 assert.equal(engine(html,physicsScenario)({}),engine(old,physicsScenario)({legacy:true}),'完美出弯不改变原物理、奖励或速度');
 console.log('通过：主动松手物理与 A2 基线一致');
 function systemRelease(){
@@ -79,7 +79,7 @@ function systemRelease(){
  release();simulate(1/120);
  return {before,after:!!drive.exitRelease,msg};
 }
-const system=vm.runInNewContext([section('const PI=','// AUDIO AND MESH'),section('const courses=','// ENGINE'),
+const system=vm.runInNewContext([section('const PI=','// AUDIO AND MESH'),section('const courseCatalog=','// ENGINE'),
  'const $=()=>({querySelectorAll:()=>[]});const downCodes=new Set();let swipe=null;',section('function steerTap(','function controls('),'('+systemRelease.toString()+')'].join('\n'))();
 assert(system.before,'测试须先创建主动松手候选');assert.equal(system.after,false,'系统释放须清除候选');
 assert(!/完美出弯/.test(system.msg),'暂停／失焦不产生完美出弯');
@@ -110,7 +110,7 @@ function keyboardCase(){
  handlers.keyup(event('KeyD'));const final=!!drive.exitRelease;
  simulate(1/120);return {first,final,msg};
 }
-const input=vm.runInNewContext([section('const PI=','// AUDIO AND MESH'),section('const courses=','// ENGINE'),
+const input=vm.runInNewContext([section('const PI=','// AUDIO AND MESH'),section('const courseCatalog=','// ENGINE'),
  "const handlers={};const document={addEventListener:(name,fn)=>{handlers[name]=fn}};const $=()=>({open:false});let swipe=null;const downCodes=new Set();",
  section('function steerTap(','function release('),section('const bind={','// 首页单指横滑选关'),'('+keyboardCase.toString()+')'].join('\n'))();
 assert.equal(input.first,false,'同方向另一按键仍按住时不能认定释放');

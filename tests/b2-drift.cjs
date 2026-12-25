@@ -12,7 +12,7 @@ function scenario(first,last,begin,switchAt){
  }
  return {distance:hero.d,best:drive.best,impacts:drive.impacts,boosts};
 }
-const run=vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courses=','// ENGINE'),part('function steerTap(','function release('),'('+scenario.toString()+')'].join('\n'));
+const run=vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courseCatalog=','// ENGINE'),part('function steerTap(','function release('),'('+scenario.toString()+')'].join('\n'));
 for(const [first,last,begin] of [[{start:773,end:886,dir:-1},{start:911,end:1030,dir:1},-20],[{start:1103,end:1222,dir:-1},{start:1247,end:1366,dir:1},-50]]){
  const result=run(first,last,begin,-18);assert(result.distance>=last.end+60,'需实际驶过两个弯');assert.equal(result.impacts,0,'无碰撞');assert.equal(result.best,2,'达到两弯连漂');assert.equal(result.boosts,2,'每弯各结算一次');
 }

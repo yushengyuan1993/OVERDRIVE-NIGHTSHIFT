@@ -3,7 +3,7 @@ const assert=require('assert').strict,fs=require('fs'),vm=require('vm');
 const html=fs.readFileSync(require('path').join(__dirname,'../overdrive.html'),'utf8');
 function part(a,b){const i=html.indexOf(a),j=html.indexOf(b,i+1);assert(i>=0&&j>i,a);return html.slice(i,j)}
 assert(html.includes('function generateCourseV2('),'应实现 R2 三风格生成器');assert(html.includes('function parseRouteCode('),'地图码需要版本化解析');
-const api=vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courses=','// ENGINE'),`({generateCourse,generateCourseV2,parseRouteCode,r2Fallback,makeTrack,findBends,clearRoute})`].join('\n'));
+const api=vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courseCatalog=','// ENGINE'),`({generateCourse,generateCourseV2,parseRouteCode,r2Fallback,makeTrack,findBends,clearRoute})`].join('\n'));
 const specs=[['H',0],['T',1],['M',2]],sharpStats={H:[],T:[],M:[]},heights={H:[],T:[],M:[]};
 for(const [style,n] of specs)for(let i=0;i<40;i++){
  const seed=(Math.imul(i+1,2654435761)+n)>>>0,c=api.generateCourseV2(seed,style),parsed=api.parseRouteCode(c.code);

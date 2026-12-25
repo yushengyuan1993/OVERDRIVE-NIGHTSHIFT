@@ -13,7 +13,7 @@ function section(start, end) {
 }
 const simulateInput = vm.runInNewContext([
   section('const PI=', '// AUDIO AND MESH'),
-  section('const courses=', '// ENGINE'),
+  section('const courseCatalog=', '// ENGINE'),
   section('function steerTap(', 'function release('),
   'setTrack(0); selections.set(course.id, "clear");',
   '(' + run.toString() + ')'

@@ -9,5 +9,5 @@ function race(mode){
  }
  return {result:pursuit?.result||checkpointRun?.result,remaining:checkpointRun?.remaining,impacts:drive.impacts};
 }
-const run=vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courses=','// ENGINE'),part('function steerTap(','function release('),'('+race.toString()+')'].join('\n'));
+const run=vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courseCatalog=','// ENGINE'),part('function steerTap(','function release('),'('+race.toString()+')'].join('\n'));
 const timed=run('checkpoint'),pursuit=run('pursuit');assert(timed.result?.won,'落日海湾续时应可从起点通关');assert(timed.remaining>=2,'标定输入应可达成剩余时间条件');assert(pursuit.result?.won,'落日海湾追击应可从起点追上对手');console.log('通过：落日海湾续时与追击连续物理通关',JSON.stringify({time:timed.result.time,remaining:timed.remaining,pursuit:pursuit.result.time}));

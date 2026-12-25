@@ -1680,7 +1680,8 @@ function makeRacer(id,lod){
  return mesh;
 }
 // 控制点以米为单位，依次为横向、高度、纵向。起跑区前后保留直道。
-const courses=[
+// 七张静态地图唯一目录：六张旧闭环图保持原顺序与对象身份，雾岭下行为同一目录中的独立单程图。
+const courseCatalog=[
  {id:'port',name:'夜港高架',laps:6,short:3,level:'入门',pace:-2,forecast:['clear','rain','storm'],extra:['fog'],
   horizon:[.24,.23,.49],zenith:[.028,.054,.163],lights:['#20edff','#ff2874'],
   knots:[
@@ -1727,16 +1728,39 @@ const courses=[
    [381,20,200],[465,38,310],[568,52,278],[586,44,159],[522,24,25],
    [554,16,-77],[666,29,-137],[672,37,-243],[570,41,-290],[444,32,-193],
    [339,22,-174],[246,15,-295],[132,26,-349],[33,33,-269],[0,27,-130]
-  ],lanes:[-4,4,0,-4,4,-3,0,4,-4,4,0,-3,4]}
-];
-// 独立身份，不追加旧六图数组，避免改变已有锦标赛站次。
-const forestCourse={id:'mist-descent',name:'雾岭下行',open:true,theme:1,deck:1,laps:1,short:1,level:'试点',pace:0,
+  ],lanes:[-4,4,0,-4,4,-3,0,4,-4,4,0,-3,4]},
+ // 独立身份，不追加旧六图数组，避免改变已有锦标赛站次。
+ {id:'mist-descent',name:'雾岭下行',open:true,theme:1,deck:1,laps:1,short:1,level:'试点',pace:0,
  forecast:['clear','fog','clear'],tunnels:[[.62,.72]],horizon:[.45,.63,.64],zenith:[.07,.18,.24],lights:['#8df2d2','#bdd9ed'],
  knots:[[0,260,0],[0,258,150],[75,249,340],[200,238,500],
  ...Array.from({length:21},(_,i)=>{const z=600+i*60;return [80+35*sin((z-600)*TAU/300),230-(z-600)*.062,z]}),
  [0,146,1840],[0,136,2040],[20,125,2240],[45,115,2440],[15,104,2640],[-45,92,2840],[-125,81,3040],
  [-110,70,3240],[-20,59,3440],[15,48,3640],[15,37,3840],[15,26,4040],[15,18,4240]],
- lanes:[-4,4,0,-4,4,0,-4,4,0,-4,4,0]};
+ lanes:[-4,4,0,-4,4,0,-4,4,0,-4,4,0]}
+];
+// 目录 ID 唯一性校验：空/重复 ID 在初始化时直接报错，未知 ID 查询返回 null。
+function buildCourseIndex(definitions){
+ if(!Array.isArray(definitions))throw new Error('INVALID_COURSE_CATALOG');
+ const index=new Map();
+ for(const c of definitions){
+   if(!c||typeof c.id!=='string'||!c.id)throw new Error('INVALID_COURSE_ID');
+   if(index.has(c.id))throw new Error('DUPLICATE_COURSE_ID:'+c.id);
+   index.set(c.id,c);
+ }
+ return index;
+}
+const _courseIndex=buildCourseIndex(courseCatalog);
+function getCourseById(id){
+ return _courseIndex.has(id)?_courseIndex.get(id):null;
+}
+// 原六图有序视图：仅从统一目录派生引用，保持旧锦标赛站次与固定图索引。
+const courses=['port','bay','ice','mesa','orbit','rift'].map(id=>{
+ const c=getCourseById(id);
+ if(!c)throw new Error('MISSING_COURSE_ID:'+id);
+ return c;
+});
+const forestCourse=getCourseById('mist-descent');
+if(!forestCourse)throw new Error('MISSING_COURSE_ID:mist-descent');
 const WIDTH=10;
 // 顺序与六种景观一致。每段用米标记，头尾各留 48 米渐变，避免弯心突然换抓地力。
 const pavements=[

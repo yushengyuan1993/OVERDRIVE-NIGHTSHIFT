@@ -1,0 +1,14 @@
+{
+  "name": "overdrive-nightshift",
+  "version": "0.0.0",
+  "private": true,
+  "description": "超限环线 NIGHTSHIFT 单页游戏：本地源码组装与部署构建（构建期开发依赖）。",
+  "scripts": {
+    "build:deploy": "node tests/build-deploy.cjs",
+    "check:assembly": "node tools/assemble-overdrive.cjs --check"
+  },
+  "devDependencies": {
+    "csso": "5.0.5",
+    "terser": "5.51.4"
+  }
+}

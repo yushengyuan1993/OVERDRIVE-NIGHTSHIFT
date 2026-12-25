@@ -25,7 +25,7 @@ function scenario(switchAt) {
   return {best:drive.best,impacts:drive.impacts,boosts};
 }
 const run=vm.runInNewContext([
-  part('const PI=','// AUDIO AND MESH'), part('const courses=','// ENGINE'),
+  part('const PI=','// AUDIO AND MESH'), part('const courseCatalog=','// ENGINE'),
   part('function steerTap(','function release('), '('+scenario.toString()+')'
 ].join('\n'));
 for (const [position,expected] of [[466,2],[430,1],[490,2]]) {
@@ -54,7 +54,7 @@ function stateCase(options) {
   return {chain:drive.chain,link:!!drive.link,impacts:drive.impacts,power:hero.power,energy:drive.energy,charge,boosts:events.filter(e=>e==='boost').length};
 }
 const state=vm.runInNewContext([
-  part('const PI=','// AUDIO AND MESH'),part('const courses=','// ENGINE'),
+  part('const PI=','// AUDIO AND MESH'),part('const courseCatalog=','// ENGINE'),
   part('function steerTap(','function release('),'('+stateCase.toString()+')'
 ].join('\n'));
 for(const options of [{wall:true},{rival:true}]) {
@@ -97,7 +97,7 @@ function threeBends(secondTurn=686) {
   }
   return {best:drive.best,boosts,links,impacts:drive.impacts};
 }
-const engineFromTriple=vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courses=','// ENGINE'),part('function steerTap(','function release('),'('+threeBends.toString()+')'].join('\n'));
+const engineFromTriple=vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courseCatalog=','// ENGINE'),part('function steerTap(','function release('),'('+threeBends.toString()+')'].join('\n'));
 const triple=engineFromTriple();
 assert.equal(triple.impacts,0,'三弯路线无碰撞');
 assert.equal(triple.best,3,'三弯应依次结算一次');
@@ -123,7 +123,7 @@ function targetCase(options) {
   simulate(1/120);
   return {entered:!!drive.link?.entered,link:!!drive.link,dir:drift.dir};
 }
-const target=vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courses=','// ENGINE'),part('function steerTap(','function release('),'('+targetCase.toString()+')'].join('\n'));
+const target=vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courseCatalog=','// ENGINE'),part('function steerTap(','function release('),'('+targetCase.toString()+')'].join('\n'));
 assert.equal(target({pos:533}).entered,true,'B 起点后 24 米允许入漂');
 assert.equal(target({pos:534}).link,false,'B 起点后 25 米取消候选');
 console.log('通过：B 起点后 24 米允许入漂、25 米取消候选');
@@ -145,7 +145,7 @@ function failTarget() {
   keys.add('left');simulate(1/120);
   return {link:!!drive.link,chain:drive.chain,boosts:events.filter(e=>e==='boost').length};
 }
-const failed=vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courses=','// ENGINE'),part('function steerTap(','function release('),'('+failTarget.toString()+')'].join('\n'))();
+const failed=vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courseCatalog=','// ENGINE'),part('function steerTap(','function release('),'('+failTarget.toString()+')'].join('\n'))();
 assert.equal(failed.link,false,'B 未达一级不能留下候选');
 assert.equal(failed.chain,1,'已获得的 A 奖励保留');
 assert.equal(failed.boosts,0,'B 未达一级不发奖励');
@@ -166,8 +166,8 @@ function isolatedRace(mode) {
 }
 const original=require('child_process').execFileSync('git',['cat-file','blob','9e1ddd5a8048ed03cf4e5566bbd8e4cecfe64d6b'],{encoding:'utf8'});
 function engineFrom(source,fn) {
-  const extract=(a,b)=>{const i=source.indexOf(a),j=source.indexOf(b,i+1);assert(i>=0&&j>i);return source.slice(i,j)};
-  return vm.runInNewContext([extract('const PI=','// AUDIO AND MESH'),extract('const courses=','// ENGINE'),extract('function steerTap(','function release('),'('+fn.toString()+')'].join('\n'));
+  const extract=(a,b)=>{if(a==='const courseCatalog='&&!source.includes(a))a='const courses=';const i=source.indexOf(a),j=source.indexOf(b,i+1);assert(i>=0&&j>i);return source.slice(i,j)};
+  return vm.runInNewContext([extract('const PI=','// AUDIO AND MESH'),extract('const courseCatalog=','// ENGINE'),extract('function steerTap(','function release('),'('+fn.toString()+')'].join('\n'));
 }
 for(const mode of ['trial','daily','cup']) {
   assert.equal(engineFrom(html,isolatedRace)(mode),engineFrom(original,isolatedRace)(mode),mode+' 原版物理和结果应一致');
@@ -237,7 +237,7 @@ function released() {
   return {before,after:{link:drive.link,pending:drive.pendingLinkReward,chain:drive.chain}};
 }
 const releaseTest=vm.runInNewContext([
-  part('const PI=','// AUDIO AND MESH'),part('const courses=','// ENGINE'),
+  part('const PI=','// AUDIO AND MESH'),part('const courseCatalog=','// ENGINE'),
   'const $=()=>({querySelectorAll:()=>[]});const downCodes=new Set();let swipe=null;',
   part('function steerTap(','function controls('),'('+released.toString()+')'
 ].join('\n'))();

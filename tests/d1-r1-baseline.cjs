@@ -2,7 +2,7 @@
 const assert=require('assert').strict,fs=require('fs'),vm=require('vm'),crypto=require('crypto');
 const html=fs.readFileSync(require('path').join(__dirname,'../overdrive.html'),'utf8');
 function part(a,b){const i=html.indexOf(a),j=html.indexOf(b,i+1);assert(i>=0&&j>i);return html.slice(i,j)}
-const api=vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courses=','// ENGINE'),'({generateCourse})'].join('\n'));
+const api=vm.runInNewContext([part('const PI=','// AUDIO AND MESH'),part('const courseCatalog=','// ENGINE'),'({generateCourse})'].join('\n'));
 const samples=[
  [1,0,'78b199fa6a760f0ba108d392d677c70364e26b45cdf5373b0796b0067c7ff064'],
  [4,1,'b46b3862cd2174eda449630e35b06b3515aa0b09a3ac25c4216dd595a473e2a3'],

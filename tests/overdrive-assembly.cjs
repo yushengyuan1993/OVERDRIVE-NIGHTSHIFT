@@ -5,6 +5,7 @@
 'use strict';
 const assert = require('assert').strict;
 const crypto = require('crypto');
+const vm = require('vm');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -15,7 +16,8 @@ const TOOL = path.join(ROOT, 'tools/assemble-overdrive.cjs');
 const SRC_DIR = path.join(ROOT, 'src/overdrive');
 const TEMPLATE = path.join(SRC_DIR, 'template.html');
 const ROOT_HTML = path.join(ROOT, 'overdrive.html');
-const PHASE1_BASELINE_SHA256 = '692ad1a5e5e925aafef283605b19d66a20a03ef802b693a52ccd16fc1a476607';
+const EXPECTED_BASELINE_SHA256 = 'af9e5798afad1fa8fa7e5bb3d2fdb4c290bb7923f4726a8e711ea37302de3180';
+const NESTED = { token: '{{OVERDRIVE:maps.js}}', file: 'maps.js', host: 'game.js' };
 const PLACEHOLDERS = [
   { token: '{{OVERDRIVE:game.css}}', file: 'game.css', tag: 'style' },
   { token: '{{OVERDRIVE:game.js}}', file: 'game.js', tag: 'script' },
@@ -68,7 +70,7 @@ let fixtureSeq = 0;
 function fixture(mutate) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'od-assembly-test-' + (fixtureSeq++) + '-'));
   fs.mkdirSync(path.join(dir, 'src/overdrive'), { recursive: true });
-  for (const f of ['template.html', ...PLACEHOLDERS.map(p => p.file)]) {
+  for (const f of ['template.html', ...PLACEHOLDERS.map(p => p.file), NESTED.file]) {
     fs.copyFileSync(path.join(SRC_DIR, f), path.join(dir, 'src/overdrive', f));
   }
   fs.copyFileSync(ROOT_HTML, path.join(dir, 'overdrive.html'));
@@ -110,11 +112,21 @@ check('模板含 4 个唯一、顺序固定的占位符且标签属性保持', (
   return '4 个占位符位置=' + idxs.join(',');
 });
 
-check('四个源码文件存在、为有效 UTF-8、以 LF 结尾且对应根入口标签正文', () => {
+check('四个源码块与地图目录存在、为有效 UTF-8、以 LF 结尾且对应根入口标签正文（game.js 展开 maps.js）', () => {
   const rootBuf = fs.readFileSync(ROOT_HTML);
   const blocks = parseBlocks(rootBuf.toString('utf8'));
   assert.equal(blocks.length, 4);
-  const details = [];
+  const mapsFile = path.join(SRC_DIR, NESTED.file);
+  assert(fs.existsSync(mapsFile), '缺少源码文件: maps.js');
+  const mapsRaw = fs.readFileSync(mapsFile);
+  const mapsText = mapsRaw.toString('utf8');
+  assert(Buffer.from(mapsText, 'utf8').equals(mapsRaw), 'maps.js 不是有效 UTF-8');
+  assert(mapsText.length > 0, 'maps.js 为空');
+  assert(mapsText.endsWith('\n'), 'maps.js 不以换行结尾');
+  assert(!mapsText.includes('\r\n'), 'maps.js 含 CRLF');
+  assert(!/<\/script/i.test(mapsText), 'maps.js 不应包含危险闭合片段');
+  assert(!/\{\{OVERDRIVE:/.test(mapsText), 'maps.js 不应包含占位符标记');
+  const details = ['maps.js=' + mapsRaw.length];
   for (let i = 0; i < PLACEHOLDERS.length; i++) {
     const p = PLACEHOLDERS[i];
     const file = path.join(SRC_DIR, p.file);
@@ -126,9 +138,19 @@ check('四个源码文件存在、为有效 UTF-8、以 LF 结尾且对应根入
     assert(text.endsWith('\n'), p.file + ' 不以换行结尾');
     assert(!text.includes('\r\n'), p.file + ' 含 CRLF');
     assert.equal(blocks[i].tag, p.tag, '块标签不匹配: ' + p.file);
-    const expectedBody = '\n' + text;
-    assert(bufOf(blocks[i].body).equals(bufOf(expectedBody)), p.file + ' 与根入口对应标签正文不一致');
-    assert.equal(sha256(raw), sha256(bufOf(expectedBody.slice(1))), p.file + ' 内容哈希不一致');
+    let expected = '\n' + text;
+    if (p.file === NESTED.host) {
+      const n = text.split(NESTED.token).length - 1;
+      assert.equal(n, 1, 'game.js 应含唯一地图目录嵌套占位符');
+      const pos = text.indexOf(NESTED.token);
+      assert(pos === 0 || text[pos - 1] === '\n', 'game.js 嵌套占位符必须独占一行');
+      assert.equal(text[pos + NESTED.token.length], '\n', 'game.js 嵌套占位符必须独占一行');
+      const expanded = text.slice(0, pos) + mapsText + text.slice(pos + NESTED.token.length + 1);
+      expected = '\n' + expanded;
+      assert.equal(bufOf(blocks[i].body).length, bufOf(expected).length, '展开后的 game.js 正文长度不一致');
+    }
+    assert(bufOf(blocks[i].body).equals(bufOf(expected)), p.file + ' 与根入口对应标签正文不一致');
+    assert.equal(sha256(bufOf(expected)), sha256(bufOf(blocks[i].body)), p.file + ' 内容哈希不一致');
     details.push(p.file + '=' + raw.length);
   }
   return details.join(' ');
@@ -140,13 +162,13 @@ check('内存重组与拆分前基线及根入口逐字节一致', () => {
   assert.equal(typeof assembled, 'string', 'assembleOverdrive 应返回字符串');
   const rootBuf = fs.readFileSync(ROOT_HTML);
   assert(bufOf(assembled).equals(rootBuf), '内存重组与根入口不一致');
-  assert.equal(sha256(bufOf(assembled)), PHASE1_BASELINE_SHA256, '内存重组与第一阶段基线哈希不一致');
+  assert.equal(sha256(bufOf(assembled)), EXPECTED_BASELINE_SHA256, '内存重组与当前基线哈希不一致');
   return sha256(bufOf(assembled));
 });
 
 // ---- 2. --check 只读与不同工作目录 ----
 check('--check 在仓库目录与系统临时目录只读通过且不修改文件', () => {
-  const before = Object.fromEntries([ROOT_HTML, TEMPLATE, ...PLACEHOLDERS.map(p => path.join(SRC_DIR, p.file))]
+  const before = Object.fromEntries([ROOT_HTML, TEMPLATE, path.join(SRC_DIR, NESTED.file), ...PLACEHOLDERS.map(p => path.join(SRC_DIR, p.file))]
     .map(f => [f, { sha: sha256(fs.readFileSync(f)), mtime: fs.statSync(f).mtimeMs }]));
   for (const cwd of [ROOT, os.tmpdir()]) {
     const r = spawnSync(process.execPath, [TOOL, '--check'], { cwd, encoding: 'utf8', timeout: 20000 });
@@ -254,6 +276,57 @@ check('源码末尾无换行或非 UTF-8 时拒绝组装', () => {
   return '换行/编码失败路径已覆盖';
 });
 
+// ---- 3.1 嵌套地图片段失败路径（临时夹具） ----
+check('嵌套占位符缺失/重复/非独占行/未知标记报错并指明 token 与 game.js', () => {
+  needTool();
+  const tokRe = new RegExp(NESTED.token.replace(/[{}:.]/g, '\\$&'));
+  const dir1 = fixture(d => writeSrc(d, 'game.js', readSrc(d, 'game.js').replace(NESTED.token + '\n', '')));
+  try { expectThrow(() => tool.assembleOverdrive(dir1), new RegExp('缺失.*maps\\.js|maps\\.js.*缺失'), '嵌套缺失'); } finally { cleanup(dir1); }
+  const dir2 = fixture(d => writeSrc(d, 'game.js', readSrc(d, 'game.js').replace(NESTED.token + '\n', NESTED.token + '\n' + NESTED.token + '\n')));
+  try { expectThrow(() => tool.assembleOverdrive(dir2), tokRe, '嵌套重复'); } finally { cleanup(dir2); }
+  const dir3 = fixture(d => writeSrc(d, 'game.js', readSrc(d, 'game.js').replace(NESTED.token + '\n', 'x' + NESTED.token + '\n')));
+  try { expectThrow(() => tool.assembleOverdrive(dir3), /独占一行|maps\.js/, '嵌套非独占行'); } finally { cleanup(dir3); }
+  const dir4 = fixture(d => writeSrc(d, 'game.js', readSrc(d, 'game.js') + '{{OVERDRIVE:unknown.js}}\n'));
+  try { expectThrow(() => tool.assembleOverdrive(dir4), /\{\{OVERDRIVE:unknown\.js\}\}/, '嵌套未知标记'); } finally { cleanup(dir4); }
+  return '缺失/重复/非独占行/未知标记均失败';
+});
+
+check('maps.js 缺失、危险闭合、自身标记、无效 UTF-8、CRLF/无末尾换行均失败且保留旧入口', () => {
+  needTool();
+  const dir0 = fixture(d => fs.rmSync(path.join(d, 'src/overdrive/maps.js')));
+  try { expectThrow(() => tool.assembleOverdrive(dir0), /maps\.js/, 'maps.js 缺失'); } finally { cleanup(dir0); }
+  const dir1 = fixture(d => writeSrc(d, 'maps.js', readSrc(d, 'maps.js') + '</script>\n'));
+  try {
+    expectThrow(() => tool.assembleOverdrive(dir1), /maps\.js/, 'maps.js 危险闭合');
+    const before = sha256(fs.readFileSync(path.join(dir1, 'overdrive.html')));
+    expectThrow(() => tool.writeOverdrive(dir1), /maps\.js|<\/script/, 'maps.js 危险闭合写入');
+    assert.equal(sha256(fs.readFileSync(path.join(dir1, 'overdrive.html'))), before, '写入失败应保留旧入口');
+  } finally { cleanup(dir1); }
+  const dir2 = fixture(d => writeSrc(d, 'maps.js', readSrc(d, 'maps.js') + NESTED.token + '\n'));
+  try { expectThrow(() => tool.assembleOverdrive(dir2), /maps\.js/, 'maps.js 自身标记'); } finally { cleanup(dir2); }
+  const dir3 = fixture(d => fs.writeFileSync(path.join(d, 'src/overdrive/maps.js'), Buffer.from([0xff, 0xfe, 0x0a])));
+  try { expectThrow(() => tool.assembleOverdrive(dir3), /maps\.js/, 'maps.js 非 UTF-8'); } finally { cleanup(dir3); }
+  const dir4 = fixture(d => writeSrc(d, 'maps.js', readSrc(d, 'maps.js').replace(/\n/g, '\r\n')));
+  try { expectThrow(() => tool.assembleOverdrive(dir4), /maps\.js/, 'maps.js CRLF'); } finally { cleanup(dir4); }
+  const dir5 = fixture(d => writeSrc(d, 'maps.js', readSrc(d, 'maps.js').replace(/\n$/, '')));
+  try { expectThrow(() => tool.assembleOverdrive(dir5), /maps\.js/, 'maps.js 无末尾换行'); } finally { cleanup(dir5); }
+  return 'maps.js 各失败路径已覆盖';
+});
+
+check('maps.js 修改后 check 失败，writeOverdrive 更新根入口并恢复一致', () => {
+  needTool();
+  const dir = fixture(d => writeSrc(d, 'maps.js', readSrc(d, 'maps.js') + '// nested maps changed\n'));
+  try {
+    assert.throws(() => tool.checkOverdrive(dir), /overdrive\.html|同步|一致/);
+    const res = tool.writeOverdrive(dir);
+    assert(res.bytes > 0);
+    assert.equal(tool.checkOverdrive(dir).ok, true);
+    assert(readSrc(dir, 'maps.js').includes('nested maps changed'));
+    assert.equal(fs.readFileSync(path.join(dir, 'overdrive.html'), 'utf8').includes('nested maps changed'), true);
+    return 'bytes=' + res.bytes;
+  } finally { cleanup(dir); }
+});
+
 // ---- 4. 不同步检测与授权写入（临时夹具） ----
 check('源码变化但根入口未同步时 check 失败并指明 overdrive.html', () => {
   needTool();
@@ -281,7 +354,7 @@ check('writeOverdrive 原子更新临时根入口后 check 通过且无临时文
 });
 
 // ---- 5. 构建器预检（不写文件） ----
-check('build-deploy.prepareDeploy 只读预检：不写产物、四个受保护块与源码逐字节一致', () => {
+check('build-deploy.prepareDeploy 只读预检：不写产物、四块均压缩且语法/标签/id 完整', () => {
   needBuild();
   const deployPath = path.join(ROOT, '.deploy-overdrive/index.html');
   const pre = fs.existsSync(deployPath) ? { sha: sha256(fs.readFileSync(deployPath)), mtime: fs.statSync(deployPath).mtimeMs } : null;
@@ -290,18 +363,29 @@ check('build-deploy.prepareDeploy 只读预检：不写产物、四个受保护�
     assert.equal(sha256(fs.readFileSync(deployPath)), pre.sha, 'prepareDeploy 不应写入部署产物');
     assert.equal(fs.statSync(deployPath).mtimeMs, pre.mtime, 'prepareDeploy 不应触碰部署产物');
   }
-  const srcBlocks = parseBlocks(fs.readFileSync(ROOT_HTML, 'utf8'));
+  const sourceHtml = fs.readFileSync(ROOT_HTML, 'utf8');
+  const srcBlocks = parseBlocks(sourceHtml);
   const outBlocks = parseBlocks(r.html);
   assert.equal(outBlocks.length, 4, '部署 HTML 应保留 4 个块');
   for (let i = 0; i < 4; i++) {
     assert.equal(outBlocks[i].tag, srcBlocks[i].tag);
-    assert.equal(outBlocks[i].body, srcBlocks[i].body, '部署块正文应与源码逐字节一致 #' + i);
     assert.equal(outBlocks[i].tagText, srcBlocks[i].tagText, '部署块标签应保持不变 #' + i);
+    assert(outBlocks[i].body.length > 0, '部署块正文不能为空 #' + i);
+    assert(outBlocks[i].body.length < srcBlocks[i].body.length, '部署块应实际压缩并小于源码 #' + i);
+    assert(!outBlocks[i].body.includes('\r\n'), '部署块不应含 CRLF #' + i);
+    if (outBlocks[i].tag === 'script') {
+      new vm.Script(outBlocks[i].body, { filename: 'deploy-block-' + i + '.js' });
+    }
   }
+  const ids = html => [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]).sort();
+  assert.deepEqual(ids(r.html), ids(sourceHtml), '部署 HTML 应保留全部元素 id');
+  assert(!/<script\b[^>]+\bsrc\s*=/i.test(r.html), '部署 HTML 不应外链脚本');
+  assert(!/<link\b[^>]+rel\s*=\s*["']?stylesheet/i.test(r.html), '部署 HTML 不应外链样式表');
   assert.equal(r.sourceBytes, fs.statSync(ROOT_HTML).size, 'sourceBytes 应为根入口大小');
   assert.equal(r.deployBytes, Buffer.byteLength(r.html));
+  assert(r.deployBytes < r.sourceBytes, '部署产物应小于根入口');
   assert.equal(r.sha256, sha256(bufOf(r.html)));
-  assert(r.gzipBytes > 0);
+  assert(r.gzipBytes > 0 && r.gzipBytes < r.deployBytes);
   assert(/^<!doctype html>/i.test(r.html), 'doctype 应规范化');
   assert(!/<!--/.test(r.html), '部署 HTML 应剥离 HTML 注释');
   return 'deploy=' + r.deployBytes + 'B gzip=' + r.gzipBytes + 'B sha=' + r.sha256.slice(0, 12);
