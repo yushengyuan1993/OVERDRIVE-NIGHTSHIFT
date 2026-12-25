@@ -1,0 +1,563 @@
+{
+  "env": {
+    "liveUrl": "https://overdrive-nightshift-63026.app.workbuddy.host/?sharecode=QRQW5M6N5G",
+    "sourceSha256": "8605390c05e802e8380dbd807c93d1e58e3e72245fdb4afc7ba4bf219e2033f6",
+    "deployedHtmlSha256": "9a22bbdb069244cec3925710297e8a925a2fb71d6bb8f05a3caf8db465ba755f",
+    "browser": "Playwright 1.66.0 + Chrome 159.0.8154.113 headless (ANGLE/GPU)",
+    "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) Iris(TM) Plus Graphics, Unspecified Version)",
+    "viewports": [
+      "竖屏402x776(402x776,触控视口模拟)",
+      "横屏776x402(776x402,触控视口模拟)",
+      "PC1280x800(1280x800,桌面视口)"
+    ],
+    "account": 10007,
+    "challengeId": 11,
+    "mapCode": "R1-000LFVQ",
+    "expected": {
+      "weekStart": "2026-12-25",
+      "status": "in_progress",
+      "statusText": "赛事进行中 · 积分暂定",
+      "stages": [
+        {
+          "stage": 1,
+          "date": "2026-12-25",
+          "id": 11,
+          "map": "R1-000LFVQ",
+          "status": "ongoing",
+          "text": "第 1 站 · 2026-12-25 · 进行中 · 本机暂无成绩"
+        },
+        {
+          "stage": 2,
+          "date": "2026-12-26",
+          "id": 12,
+          "map": "R1-000LFVR",
+          "status": "scheduled",
+          "text": "第 2 站 · 2026-12-26 · 尚未开始 · 本机暂无成绩"
+        },
+        {
+          "stage": 3,
+          "date": "2026-12-27",
+          "id": 13,
+          "map": "R1-000LFVS",
+          "status": "scheduled",
+          "text": "第 3 站 · 2026-12-27 · 尚未开始 · 本机暂无成绩"
+        }
+      ],
+      "boardEmpty": "本届暂时没有成绩。",
+      "mineEmpty": "本机本届尚无成绩。"
+    },
+    "bootRetries": [],
+    "notes": [
+      "真实部署页面与真实云端 SDK/RPC/PostgreSQL 17.11；桌面 Chrome 视口模拟，非实体手机。",
+      "当前线上周（2026-12-25 起）三站赛题均为 v1 且配置正常；三站 daily_best 当前均为 0 行，因此榜单为空、本人摘要为暂无成绩；不为测试修改或伪造赛题与成绩。",
+      "每日分享使用页面注入的 navigator.share 捕获器替代系统原生分享面板；仅记录页面传入内容，不改产品逻辑。",
+      "仅 2 组代表视口（竖屏未登录、PC 登录）真实点击每日「开始挑战」验证入口；生成带 LIVEWCUP25_ 前缀的合成 entry，验证后按精确条件清理；不提交成绩。",
+      "外部 CDN SDK 冷加载偶发超过产品 10 秒等待窗口时（账号模块按设计降级隐藏账号入口），脚本记录并重载页面一次；仅当核心与账号入口均真实就绪后继续同组断言，不修改或放宽产品验收断言。"
+    ],
+    "passed": 89,
+    "total": 89,
+    "failed": [],
+    "elapsedMs": 56601,
+    "elapsedSec": 56.6,
+    "finishedAt": "2026-12-25T01:55:48.661Z"
+  },
+  "artifacts": {
+    "playerKeys": [
+      "LIVEWCUP25_PORTRAIT_OUT_01",
+      "LIVEWCUP25_PORTRAIT_IN_01",
+      "LIVEWCUP25_LANDSCAPE_OUT_01",
+      "LIVEWCUP25_LANDSCAPE_IN_01",
+      "LIVEWCUP25_PC_OUT_01",
+      "LIVEWCUP25_PC_IN_01"
+    ],
+    "tokenHashes": [
+      "e324e1a5cc52ee847e7bda673919f9f947a9483d717ded394d85454894b24bd2",
+      "39381efedf1e9da59e3e4cc53ad56c721929f696b4b99e96f1f0792c8194a3f8",
+      "a809ad0c35d1db6bd8e5a70288d4e0112e0a666003c6ad7770fa044947836532"
+    ],
+    "entriesExpected": [
+      {
+        "playerKey": "LIVEWCUP25_PORTRAIT_OUT_01",
+        "challengeId": 11,
+        "entryTokenHash": "faa9d9f81b4b33ad325a0fdc769063430989c933a54b88e75263361a2eebe3cd"
+      },
+      {
+        "playerKey": "LIVEWCUP25_PC_IN_01",
+        "challengeId": 11,
+        "entryTokenHash": "a267aebd98c72edb36fe01a4c7c2752dabf94a2e2cf091dcadee98fb5492b4a8"
+      }
+    ],
+    "screenshots": [
+      "docs/superpowers/evidence/weekend-cup-online/shots/0-portrait-OUT-closed.png",
+      "docs/superpowers/evidence/weekend-cup-online/shots/0-portrait-OUT-cup.png",
+      "docs/superpowers/evidence/weekend-cup-online/shots/0-portrait-OUT-cup-scrolled.png",
+      "docs/superpowers/evidence/weekend-cup-online/shots/0-portrait-OUT-race.png",
+      "docs/superpowers/evidence/weekend-cup-online/shots/0-portrait-IN-closed.png",
+      "docs/superpowers/evidence/weekend-cup-online/shots/0-portrait-IN-cup.png",
+      "docs/superpowers/evidence/weekend-cup-online/shots/0-portrait-IN-cup-scrolled.png",
+      "docs/superpowers/evidence/weekend-cup-online/shots/0-portrait-IN-ghost-empty.png",
+      "docs/superpowers/evidence/weekend-cup-online/shots/1-landscape-OUT-closed.png",
+      "docs/superpowers/evidence/weekend-cup-online/shots/1-landscape-OUT-cup.png",
+      "docs/superpowers/evidence/weekend-cup-online/shots/1-landscape-OUT-cup-scrolled.png",
+      "docs/superpowers/evidence/weekend-cup-online/shots/1-landscape-IN-closed.png",
+      "docs/superpowers/evidence/weekend-cup-online/shots/1-landscape-IN-cup.png",
+      "docs/superpowers/evidence/weekend-cup-online/shots/1-landscape-IN-cup-scrolled.png",
+      "docs/superpowers/evidence/weekend-cup-online/shots/1-landscape-IN-ghost-empty.png",
+      "docs/superpowers/evidence/weekend-cup-online/shots/2-pc-OUT-closed.png",
+      "docs/superpowers/evidence/weekend-cup-online/shots/2-pc-OUT-cup.png",
+      "docs/superpowers/evidence/weekend-cup-online/shots/2-pc-OUT-cup-scrolled.png",
+      "docs/superpowers/evidence/weekend-cup-online/shots/2-pc-IN-closed.png",
+      "docs/superpowers/evidence/weekend-cup-online/shots/2-pc-IN-cup.png",
+      "docs/superpowers/evidence/weekend-cup-online/shots/2-pc-IN-cup-scrolled.png",
+      "docs/superpowers/evidence/weekend-cup-online/shots/2-pc-IN-ghost-empty.png",
+      "docs/superpowers/evidence/weekend-cup-online/shots/2-pc-IN-race.png"
+    ]
+  },
+  "results": [
+    {
+      "item": "竖屏402x776未登录 保持未登录状态",
+      "ok": true,
+      "detail": "{\"meta\":\"未登录 · 离线游玩不受影响\"}"
+    },
+    {
+      "item": "竖屏402x776未登录 每日面板加载当前赛题 R1-000LFVQ、显示每日开始/分享入口，且周末杯默认隐藏不自动查询",
+      "ok": true,
+      "detail": "{\"sdkLoaded\":true,\"init\":{\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"startHidden\":false,\"shareHidden\":false,\"consentHidden\":true,\"consentChecked\":false,\"manageHidden\":true,\"targetHidden\":true,\"rows\":0,\"listText\":\"今天还没有成绩，抢占榜首。\",\"cupHidden\":true,\"cupExpanded\":\"false\",\"cupVisible\":true,\"overflow\":true},\"rpcCalls\":[\"current_challenge\",\"my_rank\"]}"
+    },
+    {
+      "item": "竖屏402x776未登录 空榜真实数据：今日榜单显示「今天还没有成绩」、无榜单目标按钮；未登录隐藏公开影子登录专属入口",
+      "ok": true,
+      "detail": "{\"rows\":0,\"listText\":\"今天还没有成绩，抢占榜首。\",\"targetHidden\":true,\"consentHidden\":true,\"consentChecked\":false,\"manageHidden\":true}"
+    },
+    {
+      "item": "竖屏402x776未登录 周末三站杯按钮可滚动到达、尺寸≥44px、弹窗内可点击",
+      "ok": true,
+      "detail": "{\"visible\":true,\"size\":[336,44],\"inViewport\":true,\"inDialogHoriz\":true,\"hit\":true,\"overflowX\":true}"
+    },
+    {
+      "item": "竖屏402x776未登录 展开周末杯调用真实 get_weekend_cup：返回当前周 2026-12-25、三站 v1 赛题、in_progress、空榜与 mine=null",
+      "ok": true,
+      "detail": "{\"status\":200,\"api\":{\"mine\":null,\"stages\":[{\"date\":\"2026-12-25\",\"stage\":1,\"status\":\"ongoing\",\"climate\":\"clear\",\"map_code\":\"R1-000LFVQ\",\"challenge_id\":11},{\"date\":\"2026-12-26\",\"stage\":2,\"status\":\"scheduled\",\"climate\":\"clear\",\"map_code\":\"R1-000LFVR\",\"challenge_id\":12},{\"date\":\"2026-12-27\",\"stage\":3,\"status\":\"scheduled\",\"climate\":\"clear\",\"map_code\":\"R1-000LFVS\",\"challenge_id\":13}],\"status\":\"in_progress\",\"week_start\":\"2026-12-25\",\"leaderboard\":[]}}"
+    },
+    {
+      "item": "竖屏402x776未登录 周末杯界面与真实返回逐项一致：标题/状态/三站日期状态/空榜/本人摘要/说明，且不泄露原始游客 key",
+      "ok": true,
+      "detail": "{\"title\":\"周末三站杯 · 2026-12-25 起\",\"status\":\"赛事进行中 · 积分暂定\",\"stages\":[\"第 1 站 · 2026-12-25 · 进行中 · 本机暂无成绩\",\"第 2 站 · 2026-12-26 · 尚未开始 · 本机暂无成绩\",\"第 3 站 · 2026-12-27 · 尚未开始 · 本机暂无成绩\"],\"boardText\":\"本届暂时没有成绩。\",\"boardRows\":0,\"mine\":\"本机本届尚无成绩。\",\"panelText\":\"周末三站杯 · 2026-12-25 起\\n\\n赛事进行中 · 积分暂定\\n\\n第 1 站 · 2026-12-25 · 进行中 · 本机暂无成绩\\n第 2 站 · 2026-12-26 · 尚未开始 · 本机暂无成绩\\n第 3 站 · 2026-12-27 · 尚未开始 · 本机暂无成绩\\n本机本届尚无成绩。\\n本届暂时没有成绩。\\n\\n积分基于本设备游客成绩，换设备不自动合并；仅供娱乐比较。\",\"hidden\":false,\"expanded\":\"true\",\"hasKey\":false}"
+    },
+    {
+      "item": "竖屏402x776未登录 展开仅新增 1 次 get_weekend_cup 只读查询，无领证/提交/写入类 RPC",
+      "ok": true,
+      "detail": "{\"newCalls\":[\"get_weekend_cup\"]}"
+    },
+    {
+      "item": "竖屏402x776未登录 周末杯说明可滚动到达、在弹窗内且弹窗无横向溢出",
+      "ok": true,
+      "detail": "{\"text\":\"积分基于本设备游客成绩，换设备不自动合并；仅供娱乐比较。\",\"visible\":true,\"overflow\":true}"
+    },
+    {
+      "item": "竖屏402x776未登录 滚动后周末杯按钮仍可到达并点击",
+      "ok": true,
+      "detail": "{\"visible\":true,\"size\":[336,44],\"inViewport\":true,\"inDialogHoriz\":true,\"hit\":true,\"overflowX\":true}"
+    },
+    {
+      "item": "竖屏402x776未登录 再次点击折叠周末杯：面板恢复隐藏、aria-expanded=false、每日入口保持可用",
+      "ok": true,
+      "detail": "{\"hidden\":true,\"expanded\":\"false\",\"startVisible\":true,\"shareVisible\":true,\"dialogOpen\":true}"
+    },
+    {
+      "item": "竖屏402x776未登录 未登录不显示公开影子勾选与管理入口",
+      "ok": true,
+      "detail": "{\"consentHidden\":true,\"manageHidden\":true,\"listText\":\"\"}"
+    },
+    {
+      "item": "竖屏402x776未登录 每日挑战旧分享入口可用：仅含 sharecode+share 链接，不含 target/ghost/身份/令牌",
+      "ok": true,
+      "detail": "{\"keys\":[\"share\",\"sharecode\"],\"href\":\"https://overdrive-nightshift-63026.app.workbuddy.host/?sharecode=QRQW5M6N5G&share=11.1\",\"shareState\":\"已通过系统分享发送。\"}"
+    },
+    {
+      "item": "竖屏402x776未登录 好友目标入口在空榜下不显示目标按钮，且未调用目标 RPC（如实记录未在线生成目标）",
+      "ok": true,
+      "detail": "{\"targetHidden\":true,\"rows\":0,\"rowButtons\":0}"
+    },
+    {
+      "item": "竖屏402x776未登录 每日挑战入口真实可用：claim_entry 成功并进入比赛（合成 player_key，稍后精确清理）",
+      "ok": true,
+      "detail": "{\"status\":200,\"hasToken\":true,\"racing\":{\"pauseVisible\":true,\"dailyClosed\":true,\"homeHidden\":true}}"
+    },
+    {
+      "item": "竖屏402x776未登录 本组无页面脚本错误",
+      "ok": true,
+      "detail": "{\"errors\":[]}"
+    },
+    {
+      "item": "竖屏402x776登录 测试账号 10007 真实登录（不修改存档/密码/名称）",
+      "ok": true,
+      "detail": "{\"meta\":\"已登录 · 编号 10007 · bot\"}"
+    },
+    {
+      "item": "竖屏402x776登录 每日面板加载当前赛题 R1-000LFVQ、显示每日开始/分享入口，且周末杯默认隐藏不自动查询",
+      "ok": true,
+      "detail": "{\"sdkLoaded\":true,\"init\":{\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"startHidden\":false,\"shareHidden\":false,\"consentHidden\":false,\"consentChecked\":false,\"manageHidden\":false,\"targetHidden\":true,\"rows\":0,\"listText\":\"今天还没有成绩，抢占榜首。\",\"cupHidden\":true,\"cupExpanded\":\"false\",\"cupVisible\":true,\"overflow\":true},\"rpcCalls\":[\"account_login_identity\",\"save_download\",\"current_challenge\",\"my_rank\"]}"
+    },
+    {
+      "item": "竖屏402x776登录 空榜真实数据：今日榜单显示「今天还没有成绩」、无榜单目标按钮；登录态显示公开影子勾选（默认关闭）与管理入口",
+      "ok": true,
+      "detail": "{\"rows\":0,\"listText\":\"今天还没有成绩，抢占榜首。\",\"targetHidden\":true,\"consentHidden\":false,\"consentChecked\":false,\"manageHidden\":false}"
+    },
+    {
+      "item": "竖屏402x776登录 周末三站杯按钮可滚动到达、尺寸≥44px、弹窗内可点击",
+      "ok": true,
+      "detail": "{\"visible\":true,\"size\":[336,44],\"inViewport\":true,\"inDialogHoriz\":true,\"hit\":true,\"overflowX\":true}"
+    },
+    {
+      "item": "竖屏402x776登录 展开周末杯调用真实 get_weekend_cup：返回当前周 2026-12-25、三站 v1 赛题、in_progress、空榜与 mine=null",
+      "ok": true,
+      "detail": "{\"status\":200,\"api\":{\"mine\":null,\"stages\":[{\"date\":\"2026-12-25\",\"stage\":1,\"status\":\"ongoing\",\"climate\":\"clear\",\"map_code\":\"R1-000LFVQ\",\"challenge_id\":11},{\"date\":\"2026-12-26\",\"stage\":2,\"status\":\"scheduled\",\"climate\":\"clear\",\"map_code\":\"R1-000LFVR\",\"challenge_id\":12},{\"date\":\"2026-12-27\",\"stage\":3,\"status\":\"scheduled\",\"climate\":\"clear\",\"map_code\":\"R1-000LFVS\",\"challenge_id\":13}],\"status\":\"in_progress\",\"week_start\":\"2026-12-25\",\"leaderboard\":[]}}"
+    },
+    {
+      "item": "竖屏402x776登录 周末杯界面与真实返回逐项一致：标题/状态/三站日期状态/空榜/本人摘要/说明，且不泄露原始游客 key",
+      "ok": true,
+      "detail": "{\"title\":\"周末三站杯 · 2026-12-25 起\",\"status\":\"赛事进行中 · 积分暂定\",\"stages\":[\"第 1 站 · 2026-12-25 · 进行中 · 本机暂无成绩\",\"第 2 站 · 2026-12-26 · 尚未开始 · 本机暂无成绩\",\"第 3 站 · 2026-12-27 · 尚未开始 · 本机暂无成绩\"],\"boardText\":\"本届暂时没有成绩。\",\"boardRows\":0,\"mine\":\"本机本届尚无成绩。\",\"panelText\":\"周末三站杯 · 2026-12-25 起\\n\\n赛事进行中 · 积分暂定\\n\\n第 1 站 · 2026-12-25 · 进行中 · 本机暂无成绩\\n第 2 站 · 2026-12-26 · 尚未开始 · 本机暂无成绩\\n第 3 站 · 2026-12-27 · 尚未开始 · 本机暂无成绩\\n本机本届尚无成绩。\\n本届暂时没有成绩。\\n\\n积分基于本设备游客成绩，换设备不自动合并；仅供娱乐比较。\",\"hidden\":false,\"expanded\":\"true\",\"hasKey\":false}"
+    },
+    {
+      "item": "竖屏402x776登录 展开仅新增 1 次 get_weekend_cup 只读查询，无领证/提交/写入类 RPC",
+      "ok": true,
+      "detail": "{\"newCalls\":[\"get_weekend_cup\"]}"
+    },
+    {
+      "item": "竖屏402x776登录 周末杯说明可滚动到达、在弹窗内且弹窗无横向溢出",
+      "ok": true,
+      "detail": "{\"text\":\"积分基于本设备游客成绩，换设备不自动合并；仅供娱乐比较。\",\"visible\":true,\"overflow\":true}"
+    },
+    {
+      "item": "竖屏402x776登录 滚动后周末杯按钮仍可到达并点击",
+      "ok": true,
+      "detail": "{\"visible\":true,\"size\":[336,44],\"inViewport\":true,\"inDialogHoriz\":true,\"hit\":true,\"overflowX\":true}"
+    },
+    {
+      "item": "竖屏402x776登录 再次点击折叠周末杯：面板恢复隐藏、aria-expanded=false、每日入口保持可用",
+      "ok": true,
+      "detail": "{\"hidden\":true,\"expanded\":\"false\",\"startVisible\":true,\"shareVisible\":true,\"dialogOpen\":true}"
+    },
+    {
+      "item": "竖屏402x776登录 公开影子入口真实只读查询：当前无有效影子，无撤销/提交/领证调用",
+      "ok": true,
+      "detail": "{\"manResp\":{\"status\":200,\"json\":{\"valid\":true,\"items\":[],\"next_offset\":null}},\"manState\":\"当前没有有效的公开影子。\",\"manCalls\":[\"list_my_public_ghosts\"]}"
+    },
+    {
+      "item": "竖屏402x776登录 每日挑战旧分享入口可用：仅含 sharecode+share 链接，不含 target/ghost/身份/令牌",
+      "ok": true,
+      "detail": "{\"keys\":[\"share\",\"sharecode\"],\"href\":\"https://overdrive-nightshift-63026.app.workbuddy.host/?sharecode=QRQW5M6N5G&share=11.1\",\"shareState\":\"已通过系统分享发送。\"}"
+    },
+    {
+      "item": "竖屏402x776登录 好友目标入口在空榜下不显示目标按钮，且未调用目标 RPC（如实记录未在线生成目标）",
+      "ok": true,
+      "detail": "{\"targetHidden\":true,\"rows\":0,\"rowButtons\":0}"
+    },
+    {
+      "item": "竖屏402x776登录 退出登录并撤销会话",
+      "ok": true,
+      "detail": "{\"metaAfter\":\"未登录 · 离线游玩不受影响\"}"
+    },
+    {
+      "item": "竖屏402x776登录 本组无页面脚本错误",
+      "ok": true,
+      "detail": "{\"errors\":[]}"
+    },
+    {
+      "item": "横屏776x402未登录 保持未登录状态",
+      "ok": true,
+      "detail": "{\"meta\":\"未登录 · 离线游玩不受影响\"}"
+    },
+    {
+      "item": "横屏776x402未登录 每日面板加载当前赛题 R1-000LFVQ、显示每日开始/分享入口，且周末杯默认隐藏不自动查询",
+      "ok": true,
+      "detail": "{\"sdkLoaded\":true,\"init\":{\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"startHidden\":false,\"shareHidden\":false,\"consentHidden\":true,\"consentChecked\":false,\"manageHidden\":true,\"targetHidden\":true,\"rows\":0,\"listText\":\"今天还没有成绩，抢占榜首。\",\"cupHidden\":true,\"cupExpanded\":\"false\",\"cupVisible\":true,\"overflow\":true},\"rpcCalls\":[\"current_challenge\",\"my_rank\"]}"
+    },
+    {
+      "item": "横屏776x402未登录 空榜真实数据：今日榜单显示「今天还没有成绩」、无榜单目标按钮；未登录隐藏公开影子登录专属入口",
+      "ok": true,
+      "detail": "{\"rows\":0,\"listText\":\"今天还没有成绩，抢占榜首。\",\"targetHidden\":true,\"consentHidden\":true,\"consentChecked\":false,\"manageHidden\":true}"
+    },
+    {
+      "item": "横屏776x402未登录 周末三站杯按钮可滚动到达、尺寸≥44px、弹窗内可点击",
+      "ok": true,
+      "detail": "{\"visible\":true,\"size\":[281,44],\"inViewport\":true,\"inDialogHoriz\":true,\"hit\":true,\"overflowX\":true}"
+    },
+    {
+      "item": "横屏776x402未登录 展开周末杯调用真实 get_weekend_cup：返回当前周 2026-12-25、三站 v1 赛题、in_progress、空榜与 mine=null",
+      "ok": true,
+      "detail": "{\"status\":200,\"api\":{\"mine\":null,\"stages\":[{\"date\":\"2026-12-25\",\"stage\":1,\"status\":\"ongoing\",\"climate\":\"clear\",\"map_code\":\"R1-000LFVQ\",\"challenge_id\":11},{\"date\":\"2026-12-26\",\"stage\":2,\"status\":\"scheduled\",\"climate\":\"clear\",\"map_code\":\"R1-000LFVR\",\"challenge_id\":12},{\"date\":\"2026-12-27\",\"stage\":3,\"status\":\"scheduled\",\"climate\":\"clear\",\"map_code\":\"R1-000LFVS\",\"challenge_id\":13}],\"status\":\"in_progress\",\"week_start\":\"2026-12-25\",\"leaderboard\":[]}}"
+    },
+    {
+      "item": "横屏776x402未登录 周末杯界面与真实返回逐项一致：标题/状态/三站日期状态/空榜/本人摘要/说明，且不泄露原始游客 key",
+      "ok": true,
+      "detail": "{\"title\":\"周末三站杯 · 2026-12-25 起\",\"status\":\"赛事进行中 · 积分暂定\",\"stages\":[\"第 1 站 · 2026-12-25 · 进行中 · 本机暂无成绩\",\"第 2 站 · 2026-12-26 · 尚未开始 · 本机暂无成绩\",\"第 3 站 · 2026-12-27 · 尚未开始 · 本机暂无成绩\"],\"boardText\":\"本届暂时没有成绩。\",\"boardRows\":0,\"mine\":\"本机本届尚无成绩。\",\"panelText\":\"周末三站杯 · 2026-12-25 起\\n\\n赛事进行中 · 积分暂定\\n\\n第 1 站 · 2026-12-25 · 进行中 · 本机暂无成绩\\n第 2 站 · 2026-12-26 · 尚未开始 · 本机暂无成绩\\n第 3 站 · 2026-12-27 · 尚未开始 · 本机暂无成绩\\n本机本届尚无成绩。\\n本届暂时没有成绩。\\n\\n积分基于本设备游客成绩，换设备不自动合并；仅供娱乐比较。\",\"hidden\":false,\"expanded\":\"true\",\"hasKey\":false}"
+    },
+    {
+      "item": "横屏776x402未登录 展开仅新增 1 次 get_weekend_cup 只读查询，无领证/提交/写入类 RPC",
+      "ok": true,
+      "detail": "{\"newCalls\":[\"get_weekend_cup\"]}"
+    },
+    {
+      "item": "横屏776x402未登录 周末杯说明可滚动到达、在弹窗内且弹窗无横向溢出",
+      "ok": true,
+      "detail": "{\"text\":\"积分基于本设备游客成绩，换设备不自动合并；仅供娱乐比较。\",\"visible\":true,\"overflow\":true}"
+    },
+    {
+      "item": "横屏776x402未登录 滚动后周末杯按钮仍可到达并点击",
+      "ok": true,
+      "detail": "{\"visible\":true,\"size\":[281,44],\"inViewport\":true,\"inDialogHoriz\":true,\"hit\":true,\"overflowX\":true}"
+    },
+    {
+      "item": "横屏776x402未登录 再次点击折叠周末杯：面板恢复隐藏、aria-expanded=false、每日入口保持可用",
+      "ok": true,
+      "detail": "{\"hidden\":true,\"expanded\":\"false\",\"startVisible\":true,\"shareVisible\":true,\"dialogOpen\":true}"
+    },
+    {
+      "item": "横屏776x402未登录 未登录不显示公开影子勾选与管理入口",
+      "ok": true,
+      "detail": "{\"consentHidden\":true,\"manageHidden\":true,\"listText\":\"\"}"
+    },
+    {
+      "item": "横屏776x402未登录 每日挑战旧分享入口可用：仅含 sharecode+share 链接，不含 target/ghost/身份/令牌",
+      "ok": true,
+      "detail": "{\"keys\":[\"share\",\"sharecode\"],\"href\":\"https://overdrive-nightshift-63026.app.workbuddy.host/?sharecode=QRQW5M6N5G&share=11.1\",\"shareState\":\"已通过系统分享发送。\"}"
+    },
+    {
+      "item": "横屏776x402未登录 好友目标入口在空榜下不显示目标按钮，且未调用目标 RPC（如实记录未在线生成目标）",
+      "ok": true,
+      "detail": "{\"targetHidden\":true,\"rows\":0,\"rowButtons\":0}"
+    },
+    {
+      "item": "横屏776x402未登录 本组无页面脚本错误",
+      "ok": true,
+      "detail": "{\"errors\":[]}"
+    },
+    {
+      "item": "横屏776x402登录 测试账号 10007 真实登录（不修改存档/密码/名称）",
+      "ok": true,
+      "detail": "{\"meta\":\"已登录 · 编号 10007 · bot\"}"
+    },
+    {
+      "item": "横屏776x402登录 每日面板加载当前赛题 R1-000LFVQ、显示每日开始/分享入口，且周末杯默认隐藏不自动查询",
+      "ok": true,
+      "detail": "{\"sdkLoaded\":true,\"init\":{\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"startHidden\":false,\"shareHidden\":false,\"consentHidden\":false,\"consentChecked\":false,\"manageHidden\":false,\"targetHidden\":true,\"rows\":0,\"listText\":\"今天还没有成绩，抢占榜首。\",\"cupHidden\":true,\"cupExpanded\":\"false\",\"cupVisible\":true,\"overflow\":true},\"rpcCalls\":[\"account_login_identity\",\"save_download\",\"current_challenge\",\"my_rank\"]}"
+    },
+    {
+      "item": "横屏776x402登录 空榜真实数据：今日榜单显示「今天还没有成绩」、无榜单目标按钮；登录态显示公开影子勾选（默认关闭）与管理入口",
+      "ok": true,
+      "detail": "{\"rows\":0,\"listText\":\"今天还没有成绩，抢占榜首。\",\"targetHidden\":true,\"consentHidden\":false,\"consentChecked\":false,\"manageHidden\":false}"
+    },
+    {
+      "item": "横屏776x402登录 周末三站杯按钮可滚动到达、尺寸≥44px、弹窗内可点击",
+      "ok": true,
+      "detail": "{\"visible\":true,\"size\":[281,44],\"inViewport\":true,\"inDialogHoriz\":true,\"hit\":true,\"overflowX\":true}"
+    },
+    {
+      "item": "横屏776x402登录 展开周末杯调用真实 get_weekend_cup：返回当前周 2026-12-25、三站 v1 赛题、in_progress、空榜与 mine=null",
+      "ok": true,
+      "detail": "{\"status\":200,\"api\":{\"mine\":null,\"stages\":[{\"date\":\"2026-12-25\",\"stage\":1,\"status\":\"ongoing\",\"climate\":\"clear\",\"map_code\":\"R1-000LFVQ\",\"challenge_id\":11},{\"date\":\"2026-12-26\",\"stage\":2,\"status\":\"scheduled\",\"climate\":\"clear\",\"map_code\":\"R1-000LFVR\",\"challenge_id\":12},{\"date\":\"2026-12-27\",\"stage\":3,\"status\":\"scheduled\",\"climate\":\"clear\",\"map_code\":\"R1-000LFVS\",\"challenge_id\":13}],\"status\":\"in_progress\",\"week_start\":\"2026-12-25\",\"leaderboard\":[]}}"
+    },
+    {
+      "item": "横屏776x402登录 周末杯界面与真实返回逐项一致：标题/状态/三站日期状态/空榜/本人摘要/说明，且不泄露原始游客 key",
+      "ok": true,
+      "detail": "{\"title\":\"周末三站杯 · 2026-12-25 起\",\"status\":\"赛事进行中 · 积分暂定\",\"stages\":[\"第 1 站 · 2026-12-25 · 进行中 · 本机暂无成绩\",\"第 2 站 · 2026-12-26 · 尚未开始 · 本机暂无成绩\",\"第 3 站 · 2026-12-27 · 尚未开始 · 本机暂无成绩\"],\"boardText\":\"本届暂时没有成绩。\",\"boardRows\":0,\"mine\":\"本机本届尚无成绩。\",\"panelText\":\"周末三站杯 · 2026-12-25 起\\n\\n赛事进行中 · 积分暂定\\n\\n第 1 站 · 2026-12-25 · 进行中 · 本机暂无成绩\\n第 2 站 · 2026-12-26 · 尚未开始 · 本机暂无成绩\\n第 3 站 · 2026-12-27 · 尚未开始 · 本机暂无成绩\\n本机本届尚无成绩。\\n本届暂时没有成绩。\\n\\n积分基于本设备游客成绩，换设备不自动合并；仅供娱乐比较。\",\"hidden\":false,\"expanded\":\"true\",\"hasKey\":false}"
+    },
+    {
+      "item": "横屏776x402登录 展开仅新增 1 次 get_weekend_cup 只读查询，无领证/提交/写入类 RPC",
+      "ok": true,
+      "detail": "{\"newCalls\":[\"get_weekend_cup\"]}"
+    },
+    {
+      "item": "横屏776x402登录 周末杯说明可滚动到达、在弹窗内且弹窗无横向溢出",
+      "ok": true,
+      "detail": "{\"text\":\"积分基于本设备游客成绩，换设备不自动合并；仅供娱乐比较。\",\"visible\":true,\"overflow\":true}"
+    },
+    {
+      "item": "横屏776x402登录 滚动后周末杯按钮仍可到达并点击",
+      "ok": true,
+      "detail": "{\"visible\":true,\"size\":[281,44],\"inViewport\":true,\"inDialogHoriz\":true,\"hit\":true,\"overflowX\":true}"
+    },
+    {
+      "item": "横屏776x402登录 再次点击折叠周末杯：面板恢复隐藏、aria-expanded=false、每日入口保持可用",
+      "ok": true,
+      "detail": "{\"hidden\":true,\"expanded\":\"false\",\"startVisible\":true,\"shareVisible\":true,\"dialogOpen\":true}"
+    },
+    {
+      "item": "横屏776x402登录 公开影子入口真实只读查询：当前无有效影子，无撤销/提交/领证调用",
+      "ok": true,
+      "detail": "{\"manResp\":{\"status\":200,\"json\":{\"valid\":true,\"items\":[],\"next_offset\":null}},\"manState\":\"当前没有有效的公开影子。\",\"manCalls\":[\"list_my_public_ghosts\"]}"
+    },
+    {
+      "item": "横屏776x402登录 每日挑战旧分享入口可用：仅含 sharecode+share 链接，不含 target/ghost/身份/令牌",
+      "ok": true,
+      "detail": "{\"keys\":[\"share\",\"sharecode\"],\"href\":\"https://overdrive-nightshift-63026.app.workbuddy.host/?sharecode=QRQW5M6N5G&share=11.1\",\"shareState\":\"已通过系统分享发送。\"}"
+    },
+    {
+      "item": "横屏776x402登录 好友目标入口在空榜下不显示目标按钮，且未调用目标 RPC（如实记录未在线生成目标）",
+      "ok": true,
+      "detail": "{\"targetHidden\":true,\"rows\":0,\"rowButtons\":0}"
+    },
+    {
+      "item": "横屏776x402登录 退出登录并撤销会话",
+      "ok": true,
+      "detail": "{\"metaAfter\":\"未登录 · 离线游玩不受影响\"}"
+    },
+    {
+      "item": "横屏776x402登录 本组无页面脚本错误",
+      "ok": true,
+      "detail": "{\"errors\":[]}"
+    },
+    {
+      "item": "PC1280x800未登录 保持未登录状态",
+      "ok": true,
+      "detail": "{\"meta\":\"未登录 · 离线游玩不受影响\"}"
+    },
+    {
+      "item": "PC1280x800未登录 每日面板加载当前赛题 R1-000LFVQ、显示每日开始/分享入口，且周末杯默认隐藏不自动查询",
+      "ok": true,
+      "detail": "{\"sdkLoaded\":true,\"init\":{\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"startHidden\":false,\"shareHidden\":false,\"consentHidden\":true,\"consentChecked\":false,\"manageHidden\":true,\"targetHidden\":true,\"rows\":0,\"listText\":\"今天还没有成绩，抢占榜首。\",\"cupHidden\":true,\"cupExpanded\":\"false\",\"cupVisible\":true,\"overflow\":true},\"rpcCalls\":[\"current_challenge\",\"my_rank\"]}"
+    },
+    {
+      "item": "PC1280x800未登录 空榜真实数据：今日榜单显示「今天还没有成绩」、无榜单目标按钮；未登录隐藏公开影子登录专属入口",
+      "ok": true,
+      "detail": "{\"rows\":0,\"listText\":\"今天还没有成绩，抢占榜首。\",\"targetHidden\":true,\"consentHidden\":true,\"consentChecked\":false,\"manageHidden\":true}"
+    },
+    {
+      "item": "PC1280x800未登录 周末三站杯按钮可滚动到达、尺寸≥44px、弹窗内可点击",
+      "ok": true,
+      "detail": "{\"visible\":true,\"size\":[378,44],\"inViewport\":true,\"inDialogHoriz\":true,\"hit\":true,\"overflowX\":true}"
+    },
+    {
+      "item": "PC1280x800未登录 展开周末杯调用真实 get_weekend_cup：返回当前周 2026-12-25、三站 v1 赛题、in_progress、空榜与 mine=null",
+      "ok": true,
+      "detail": "{\"status\":200,\"api\":{\"mine\":null,\"stages\":[{\"date\":\"2026-12-25\",\"stage\":1,\"status\":\"ongoing\",\"climate\":\"clear\",\"map_code\":\"R1-000LFVQ\",\"challenge_id\":11},{\"date\":\"2026-12-26\",\"stage\":2,\"status\":\"scheduled\",\"climate\":\"clear\",\"map_code\":\"R1-000LFVR\",\"challenge_id\":12},{\"date\":\"2026-12-27\",\"stage\":3,\"status\":\"scheduled\",\"climate\":\"clear\",\"map_code\":\"R1-000LFVS\",\"challenge_id\":13}],\"status\":\"in_progress\",\"week_start\":\"2026-12-25\",\"leaderboard\":[]}}"
+    },
+    {
+      "item": "PC1280x800未登录 周末杯界面与真实返回逐项一致：标题/状态/三站日期状态/空榜/本人摘要/说明，且不泄露原始游客 key",
+      "ok": true,
+      "detail": "{\"title\":\"周末三站杯 · 2026-12-25 起\",\"status\":\"赛事进行中 · 积分暂定\",\"stages\":[\"第 1 站 · 2026-12-25 · 进行中 · 本机暂无成绩\",\"第 2 站 · 2026-12-26 · 尚未开始 · 本机暂无成绩\",\"第 3 站 · 2026-12-27 · 尚未开始 · 本机暂无成绩\"],\"boardText\":\"本届暂时没有成绩。\",\"boardRows\":0,\"mine\":\"本机本届尚无成绩。\",\"panelText\":\"周末三站杯 · 2026-12-25 起\\n\\n赛事进行中 · 积分暂定\\n\\n第 1 站 · 2026-12-25 · 进行中 · 本机暂无成绩\\n第 2 站 · 2026-12-26 · 尚未开始 · 本机暂无成绩\\n第 3 站 · 2026-12-27 · 尚未开始 · 本机暂无成绩\\n本机本届尚无成绩。\\n本届暂时没有成绩。\\n\\n积分基于本设备游客成绩，换设备不自动合并；仅供娱乐比较。\",\"hidden\":false,\"expanded\":\"true\",\"hasKey\":false}"
+    },
+    {
+      "item": "PC1280x800未登录 展开仅新增 1 次 get_weekend_cup 只读查询，无领证/提交/写入类 RPC",
+      "ok": true,
+      "detail": "{\"newCalls\":[\"get_weekend_cup\"]}"
+    },
+    {
+      "item": "PC1280x800未登录 周末杯说明可滚动到达、在弹窗内且弹窗无横向溢出",
+      "ok": true,
+      "detail": "{\"text\":\"积分基于本设备游客成绩，换设备不自动合并；仅供娱乐比较。\",\"visible\":true,\"overflow\":true}"
+    },
+    {
+      "item": "PC1280x800未登录 滚动后周末杯按钮仍可到达并点击",
+      "ok": true,
+      "detail": "{\"visible\":true,\"size\":[378,44],\"inViewport\":true,\"inDialogHoriz\":true,\"hit\":true,\"overflowX\":true}"
+    },
+    {
+      "item": "PC1280x800未登录 再次点击折叠周末杯：面板恢复隐藏、aria-expanded=false、每日入口保持可用",
+      "ok": true,
+      "detail": "{\"hidden\":true,\"expanded\":\"false\",\"startVisible\":true,\"shareVisible\":true,\"dialogOpen\":true}"
+    },
+    {
+      "item": "PC1280x800未登录 未登录不显示公开影子勾选与管理入口",
+      "ok": true,
+      "detail": "{\"consentHidden\":true,\"manageHidden\":true,\"listText\":\"\"}"
+    },
+    {
+      "item": "PC1280x800未登录 每日挑战旧分享入口可用：仅含 sharecode+share 链接，不含 target/ghost/身份/令牌",
+      "ok": true,
+      "detail": "{\"keys\":[\"share\",\"sharecode\"],\"href\":\"https://overdrive-nightshift-63026.app.workbuddy.host/?sharecode=QRQW5M6N5G&share=11.1\",\"shareState\":\"已通过系统分享发送。\"}"
+    },
+    {
+      "item": "PC1280x800未登录 好友目标入口在空榜下不显示目标按钮，且未调用目标 RPC（如实记录未在线生成目标）",
+      "ok": true,
+      "detail": "{\"targetHidden\":true,\"rows\":0,\"rowButtons\":0}"
+    },
+    {
+      "item": "PC1280x800未登录 本组无页面脚本错误",
+      "ok": true,
+      "detail": "{\"errors\":[]}"
+    },
+    {
+      "item": "PC1280x800登录 测试账号 10007 真实登录（不修改存档/密码/名称）",
+      "ok": true,
+      "detail": "{\"meta\":\"已登录 · 编号 10007 · bot\"}"
+    },
+    {
+      "item": "PC1280x800登录 每日面板加载当前赛题 R1-000LFVQ、显示每日开始/分享入口，且周末杯默认隐藏不自动查询",
+      "ok": true,
+      "detail": "{\"sdkLoaded\":true,\"init\":{\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"startHidden\":false,\"shareHidden\":false,\"consentHidden\":false,\"consentChecked\":false,\"manageHidden\":false,\"targetHidden\":true,\"rows\":0,\"listText\":\"今天还没有成绩，抢占榜首。\",\"cupHidden\":true,\"cupExpanded\":\"false\",\"cupVisible\":true,\"overflow\":true},\"rpcCalls\":[\"account_login_identity\",\"save_download\",\"current_challenge\",\"my_rank\"]}"
+    },
+    {
+      "item": "PC1280x800登录 空榜真实数据：今日榜单显示「今天还没有成绩」、无榜单目标按钮；登录态显示公开影子勾选（默认关闭）与管理入口",
+      "ok": true,
+      "detail": "{\"rows\":0,\"listText\":\"今天还没有成绩，抢占榜首。\",\"targetHidden\":true,\"consentHidden\":false,\"consentChecked\":false,\"manageHidden\":false}"
+    },
+    {
+      "item": "PC1280x800登录 周末三站杯按钮可滚动到达、尺寸≥44px、弹窗内可点击",
+      "ok": true,
+      "detail": "{\"visible\":true,\"size\":[378,44],\"inViewport\":true,\"inDialogHoriz\":true,\"hit\":true,\"overflowX\":true}"
+    },
+    {
+      "item": "PC1280x800登录 展开周末杯调用真实 get_weekend_cup：返回当前周 2026-12-25、三站 v1 赛题、in_progress、空榜与 mine=null",
+      "ok": true,
+      "detail": "{\"status\":200,\"api\":{\"mine\":null,\"stages\":[{\"date\":\"2026-12-25\",\"stage\":1,\"status\":\"ongoing\",\"climate\":\"clear\",\"map_code\":\"R1-000LFVQ\",\"challenge_id\":11},{\"date\":\"2026-12-26\",\"stage\":2,\"status\":\"scheduled\",\"climate\":\"clear\",\"map_code\":\"R1-000LFVR\",\"challenge_id\":12},{\"date\":\"2026-12-27\",\"stage\":3,\"status\":\"scheduled\",\"climate\":\"clear\",\"map_code\":\"R1-000LFVS\",\"challenge_id\":13}],\"status\":\"in_progress\",\"week_start\":\"2026-12-25\",\"leaderboard\":[]}}"
+    },
+    {
+      "item": "PC1280x800登录 周末杯界面与真实返回逐项一致：标题/状态/三站日期状态/空榜/本人摘要/说明，且不泄露原始游客 key",
+      "ok": true,
+      "detail": "{\"title\":\"周末三站杯 · 2026-12-25 起\",\"status\":\"赛事进行中 · 积分暂定\",\"stages\":[\"第 1 站 · 2026-12-25 · 进行中 · 本机暂无成绩\",\"第 2 站 · 2026-12-26 · 尚未开始 · 本机暂无成绩\",\"第 3 站 · 2026-12-27 · 尚未开始 · 本机暂无成绩\"],\"boardText\":\"本届暂时没有成绩。\",\"boardRows\":0,\"mine\":\"本机本届尚无成绩。\",\"panelText\":\"周末三站杯 · 2026-12-25 起\\n\\n赛事进行中 · 积分暂定\\n\\n第 1 站 · 2026-12-25 · 进行中 · 本机暂无成绩\\n第 2 站 · 2026-12-26 · 尚未开始 · 本机暂无成绩\\n第 3 站 · 2026-12-27 · 尚未开始 · 本机暂无成绩\\n本机本届尚无成绩。\\n本届暂时没有成绩。\\n\\n积分基于本设备游客成绩，换设备不自动合并；仅供娱乐比较。\",\"hidden\":false,\"expanded\":\"true\",\"hasKey\":false}"
+    },
+    {
+      "item": "PC1280x800登录 展开仅新增 1 次 get_weekend_cup 只读查询，无领证/提交/写入类 RPC",
+      "ok": true,
+      "detail": "{\"newCalls\":[\"get_weekend_cup\"]}"
+    },
+    {
+      "item": "PC1280x800登录 周末杯说明可滚动到达、在弹窗内且弹窗无横向溢出",
+      "ok": true,
+      "detail": "{\"text\":\"积分基于本设备游客成绩，换设备不自动合并；仅供娱乐比较。\",\"visible\":true,\"overflow\":true}"
+    },
+    {
+      "item": "PC1280x800登录 滚动后周末杯按钮仍可到达并点击",
+      "ok": true,
+      "detail": "{\"visible\":true,\"size\":[378,44],\"inViewport\":true,\"inDialogHoriz\":true,\"hit\":true,\"overflowX\":true}"
+    },
+    {
+      "item": "PC1280x800登录 再次点击折叠周末杯：面板恢复隐藏、aria-expanded=false、每日入口保持可用",
+      "ok": true,
+      "detail": "{\"hidden\":true,\"expanded\":\"false\",\"startVisible\":true,\"shareVisible\":true,\"dialogOpen\":true}"
+    },
+    {
+      "item": "PC1280x800登录 公开影子入口真实只读查询：当前无有效影子，无撤销/提交/领证调用",
+      "ok": true,
+      "detail": "{\"manResp\":{\"status\":200,\"json\":{\"valid\":true,\"items\":[],\"next_offset\":null}},\"manState\":\"当前没有有效的公开影子。\",\"manCalls\":[\"list_my_public_ghosts\"]}"
+    },
+    {
+      "item": "PC1280x800登录 每日挑战旧分享入口可用：仅含 sharecode+share 链接，不含 target/ghost/身份/令牌",
+      "ok": true,
+      "detail": "{\"keys\":[\"share\",\"sharecode\"],\"href\":\"https://overdrive-nightshift-63026.app.workbuddy.host/?sharecode=QRQW5M6N5G&share=11.1\",\"shareState\":\"已通过系统分享发送。\"}"
+    },
+    {
+      "item": "PC1280x800登录 好友目标入口在空榜下不显示目标按钮，且未调用目标 RPC（如实记录未在线生成目标）",
+      "ok": true,
+      "detail": "{\"targetHidden\":true,\"rows\":0,\"rowButtons\":0}"
+    },
+    {
+      "item": "PC1280x800登录 每日挑战入口真实可用：claim_entry 成功并进入比赛（合成 player_key，稍后精确清理）",
+      "ok": true,
+      "detail": "{\"status\":200,\"hasToken\":true,\"racing\":{\"pauseVisible\":true,\"dailyClosed\":true,\"homeHidden\":true}}"
+    },
+    {
+      "item": "PC1280x800登录 退出登录并撤销会话",
+      "ok": true,
+      "detail": "{\"metaAfter\":\"未登录 · 离线游玩不受影响\"}"
+    },
+    {
+      "item": "PC1280x800登录 本组无页面脚本错误",
+      "ok": true,
+      "detail": "{\"errors\":[]}"
+    }
+  ]
+}
