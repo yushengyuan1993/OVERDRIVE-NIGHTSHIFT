@@ -1,0 +1,552 @@
+{
+  "liveUrl": "https://overdrive-nightshift-63026.app.workbuddy.host/?sharecode=QRQW5M6N5G",
+  "browser": "Playwright 1.66.0 + 桌面 Chrome 159.0.8154.113 headless（视口模拟，非实体手机）",
+  "viewports": [
+    "竖屏375x667（触控模拟）",
+    "短屏320x568（触控模拟）",
+    "横屏667x375（触控模拟）",
+    "PC1280x800（桌面）"
+  ],
+  "account": 10007,
+  "sessionTokenHashes": [
+    "33754f85156e",
+    "30e8014bcc24",
+    "61dc66c4030c",
+    "0c2bbb7c5f90"
+  ],
+  "notes": [
+    "桌面 Chrome 视口模拟，非实体手机；真实线上页面与真实云 SDK/RPC。",
+    "仅用测试账号 10007 界面登录并随后界面退出；不修改真实账号资料、密码、存档或成绩。",
+    "仅记录临时会话 token 的 SHA-256 前 12 位，不保存明文；不启动比赛、不提交成绩。"
+  ],
+  "artifactSha256": "49921df958e67525931e69ba0751579cdb52f07431c6f20fd9b05e979e24b125",
+  "liveHttpStatus": 200,
+  "liveHtmlSha256": "49921df958e67525931e69ba0751579cdb52f07431c6f20fd9b05e979e24b125",
+  "liveHtmlBytes": 304253,
+  "elapsedMs": 50709,
+  "passed": 81,
+  "total": 81,
+  "failed": 0,
+  "screenshots": [
+    "l667-in-career-bottom.png",
+    "l667-in-career-top.png",
+    "l667-in-guide-bottom.png",
+    "l667-in-guide-top.png",
+    "l667-out-career-bottom.png",
+    "l667-out-career-top.png",
+    "l667-out-guide-bottom.png",
+    "l667-out-guide-top.png",
+    "p375-in-career-bottom.png",
+    "p375-in-career-top.png",
+    "p375-in-guide-bottom.png",
+    "p375-in-guide-top.png",
+    "p375-out-career-bottom.png",
+    "p375-out-career-top.png",
+    "p375-out-guide-bottom.png",
+    "p375-out-guide-top.png",
+    "pc-in-career-bottom.png",
+    "pc-in-career-top.png",
+    "pc-in-guide-bottom.png",
+    "pc-in-guide-top.png",
+    "pc-out-career-bottom.png",
+    "pc-out-career-top.png",
+    "pc-out-guide-bottom.png",
+    "pc-out-guide-top.png",
+    "s320-in-career-bottom.png",
+    "s320-in-career-top.png",
+    "s320-in-guide-bottom.png",
+    "s320-in-guide-top.png",
+    "s320-out-career-bottom.png",
+    "s320-out-career-top.png",
+    "s320-out-guide-bottom.png",
+    "s320-out-guide-top.png"
+  ],
+  "results": [
+    {
+      "tag": "部署",
+      "name": "线上 HTTP 200 且与压缩产物字节一致",
+      "ok": true,
+      "detail": "{\"status\":200,\"bytes\":304253,\"sha256\":\"49921df958e67525931e69ba0751579cdb52f07431c6f20fd9b05e979e24b125\"}"
+    },
+    {
+      "tag": "p375/未登录",
+      "name": "首页：云 SDK 就绪、六图起点、入口可达、无横向溢出",
+      "ok": true,
+      "detail": "{\"home\":{\"sdk\":true,\"course\":\"夜港高架\",\"steps\":6,\"label\":\"账号\",\"overflowX\":false},\"hits\":{\"start\":{\"w\":175,\"h\":54,\"hit\":true,\"inViewport\":true},\"trial\":{\"w\":149,\"h\":54,\"hit\":true,\"inViewport\":true},\"moreModes\":{\"w\":83,\"h\":44,\"hit\":true,\"inViewport\":true},\"careerButton\":{\"w\":44,\"h\":44,\"hit\":true,\"inViewport\":true},\"garageButton\":{\"w\":44,\"h\":44,\"hit\":true,\"inViewport\":true},\"mapBook\":{\"w\":63,\"h\":68,\"hit\":true,\"inViewport\":true},\"dailyButton\":{\"w\":44,\"h\":44,\"hit\":true,\"inViewport\":true},\"accountButton\":{\"w\":44,\"h\":44,\"hit\":true,\"inViewport\":true}}}"
+    },
+    {
+      "tag": "p375/未登录",
+      "name": "首页选图切换正常",
+      "ok": true,
+      "detail": "{\"nextCourse\":\"落日海湾\"}"
+    },
+    {
+      "tag": "p375/未登录",
+      "name": "驾驶指南：溢出提示可辨、细滚动条样式、无横向溢出",
+      "ok": true,
+      "detail": "{\"clientH\":415,\"scrollH\":415,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rectBottom\":549,\"lastBottom\":521,\"hits\":{\"understood\":{\"hit\":true,\"w\":149,\"h\":44,\"inViewport\":true},\"guideMix\":{\"hit\":true,\"w\":150,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "p375/未登录",
+      "name": "驾驶指南：可滚动到底、末段文字与底部按钮不被遮挡",
+      "ok": true,
+      "detail": "{\"scroll\":{\"top\":0,\"max\":0},\"end\":{\"clientH\":415,\"scrollH\":415,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rectBottom\":549,\"lastBottom\":521,\"hits\":{\"understood\":{\"hit\":true,\"w\":149,\"h\":44,\"inViewport\":true},\"guideMix\":{\"hit\":true,\"w\":150,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}}"
+    },
+    {
+      "tag": "p375/未登录",
+      "name": "生涯章节：溢出提示可辨、细滚动条样式、无横向溢出",
+      "ok": true,
+      "detail": "{\"clientH\":374,\"scrollH\":494,\"scrollTop\":0,\"overflow\":120,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":1,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rectBottom\":593,\"lastBottom\":697,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "p375/未登录",
+      "name": "生涯章节：可滚动到底、末项/底部文字/关闭按钮不被遮挡",
+      "ok": true,
+      "detail": "{\"scroll\":{\"top\":120,\"max\":120},\"end\":{\"clientH\":374,\"scrollH\":494,\"scrollTop\":120,\"overflow\":120,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rectBottom\":593,\"lastBottom\":577,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false},\"hintTextVisible\":true}"
+    },
+    {
+      "tag": "p375/未登录",
+      "name": "生涯档案（未溢出）：无滚动提示、布局正常",
+      "ok": true,
+      "detail": "{\"clientH\":253,\"scrollH\":253,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":1,\"hintText\":\"none\",\"rectBottom\":540,\"lastBottom\":540,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "p375/未登录",
+      "name": "键盘 Escape 关闭指南、首页入口仍可达",
+      "ok": true,
+      "detail": "{\"errors\":[]}"
+    },
+    {
+      "tag": "p375/未登录",
+      "name": "无写类 RPC、无页面脚本异常",
+      "ok": true,
+      "detail": "{\"rpcCalls\":[],\"writes\":[],\"errors\":[]}"
+    },
+    {
+      "tag": "p375/登录",
+      "name": "首页：云 SDK 就绪、六图起点、入口可达、无横向溢出",
+      "ok": true,
+      "detail": "{\"home\":{\"sdk\":true,\"course\":\"夜港高架\",\"steps\":6,\"label\":\"账号\",\"overflowX\":false},\"hits\":{\"start\":{\"w\":175,\"h\":54,\"hit\":true,\"inViewport\":true},\"trial\":{\"w\":149,\"h\":54,\"hit\":true,\"inViewport\":true},\"moreModes\":{\"w\":83,\"h\":44,\"hit\":true,\"inViewport\":true},\"careerButton\":{\"w\":44,\"h\":44,\"hit\":true,\"inViewport\":true},\"garageButton\":{\"w\":44,\"h\":44,\"hit\":true,\"inViewport\":true},\"mapBook\":{\"w\":63,\"h\":68,\"hit\":true,\"inViewport\":true},\"dailyButton\":{\"w\":44,\"h\":44,\"hit\":true,\"inViewport\":true},\"accountButton\":{\"w\":44,\"h\":44,\"hit\":true,\"inViewport\":true}}}"
+    },
+    {
+      "tag": "p375/登录",
+      "name": "首页选图切换正常",
+      "ok": true,
+      "detail": "{\"nextCourse\":\"落日海湾\"}"
+    },
+    {
+      "tag": "p375/登录",
+      "name": "测试账号 10007 界面登录成功（未修改资料/密码/存档/成绩）",
+      "ok": true,
+      "detail": "{\"tokenSha256Prefix\":\"33754f85156e\"}"
+    },
+    {
+      "tag": "p375/登录",
+      "name": "驾驶指南：溢出提示可辨、细滚动条样式、无横向溢出",
+      "ok": true,
+      "detail": "{\"clientH\":415,\"scrollH\":415,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rectBottom\":549,\"lastBottom\":521,\"hits\":{\"understood\":{\"hit\":true,\"w\":149,\"h\":44,\"inViewport\":true},\"guideMix\":{\"hit\":true,\"w\":150,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "p375/登录",
+      "name": "驾驶指南：可滚动到底、末段文字与底部按钮不被遮挡",
+      "ok": true,
+      "detail": "{\"scroll\":{\"top\":0,\"max\":0},\"end\":{\"clientH\":415,\"scrollH\":415,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rectBottom\":549,\"lastBottom\":521,\"hits\":{\"understood\":{\"hit\":true,\"w\":149,\"h\":44,\"inViewport\":true},\"guideMix\":{\"hit\":true,\"w\":150,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}}"
+    },
+    {
+      "tag": "p375/登录",
+      "name": "生涯章节：溢出提示可辨、细滚动条样式、无横向溢出",
+      "ok": true,
+      "detail": "{\"clientH\":374,\"scrollH\":494,\"scrollTop\":0,\"overflow\":120,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":1,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rectBottom\":593,\"lastBottom\":697,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "p375/登录",
+      "name": "生涯章节：可滚动到底、末项/底部文字/关闭按钮不被遮挡",
+      "ok": true,
+      "detail": "{\"scroll\":{\"top\":120,\"max\":120},\"end\":{\"clientH\":374,\"scrollH\":494,\"scrollTop\":120,\"overflow\":120,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rectBottom\":593,\"lastBottom\":577,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false},\"hintTextVisible\":true}"
+    },
+    {
+      "tag": "p375/登录",
+      "name": "生涯档案（未溢出）：无滚动提示、布局正常",
+      "ok": true,
+      "detail": "{\"clientH\":253,\"scrollH\":253,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":1,\"hintText\":\"none\",\"rectBottom\":540,\"lastBottom\":540,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "p375/登录",
+      "name": "键盘 Escape 关闭指南、首页入口仍可达",
+      "ok": true,
+      "detail": "{\"errors\":[]}"
+    },
+    {
+      "tag": "p375/登录",
+      "name": "无写类 RPC、无页面脚本异常",
+      "ok": true,
+      "detail": "{\"rpcCalls\":[\"account_login_identity\",\"save_download\"],\"writes\":[],\"errors\":[]}"
+    },
+    {
+      "tag": "p375/登录",
+      "name": "退出并撤销临时会话",
+      "ok": true,
+      "detail": "{\"tokenSha256Prefix\":\"33754f85156e\"}"
+    },
+    {
+      "tag": "s320/未登录",
+      "name": "首页：云 SDK 就绪、六图起点、入口可达、无横向溢出",
+      "ok": true,
+      "detail": "{\"home\":{\"sdk\":true,\"course\":\"夜港高架\",\"steps\":6,\"label\":\"账号\",\"overflowX\":false},\"hits\":{\"start\":{\"w\":151,\"h\":46,\"hit\":true,\"inViewport\":true},\"trial\":{\"w\":127,\"h\":46,\"hit\":true,\"inViewport\":true},\"moreModes\":{\"w\":70,\"h\":44,\"hit\":true,\"inViewport\":true},\"careerButton\":{\"w\":44,\"h\":44,\"hit\":true,\"inViewport\":true},\"garageButton\":{\"w\":44,\"h\":44,\"hit\":true,\"inViewport\":true},\"mapBook\":{\"w\":44,\"h\":68,\"hit\":true,\"inViewport\":true},\"dailyButton\":{\"w\":44,\"h\":44,\"hit\":true,\"inViewport\":true},\"accountButton\":{\"w\":44,\"h\":44,\"hit\":true,\"inViewport\":true}}}"
+    },
+    {
+      "tag": "s320/未登录",
+      "name": "首页选图切换正常",
+      "ok": true,
+      "detail": "{\"nextCourse\":\"落日海湾\"}"
+    },
+    {
+      "tag": "s320/未登录",
+      "name": "驾驶指南：溢出提示可辨、细滚动条样式、无横向溢出",
+      "ok": true,
+      "detail": "{\"clientH\":386,\"scrollH\":436,\"scrollTop\":0,\"overflow\":50,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":1,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rectBottom\":485,\"lastBottom\":506,\"hits\":{\"understood\":{\"hit\":true,\"w\":123,\"h\":44,\"inViewport\":true},\"guideMix\":{\"hit\":true,\"w\":124,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "s320/未登录",
+      "name": "驾驶指南：可滚动到底、末段文字与底部按钮不被遮挡",
+      "ok": true,
+      "detail": "{\"scroll\":{\"top\":50,\"max\":50},\"end\":{\"clientH\":386,\"scrollH\":436,\"scrollTop\":50,\"overflow\":50,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rectBottom\":485,\"lastBottom\":456,\"hits\":{\"understood\":{\"hit\":true,\"w\":123,\"h\":44,\"inViewport\":true},\"guideMix\":{\"hit\":true,\"w\":124,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}}"
+    },
+    {
+      "tag": "s320/未登录",
+      "name": "生涯章节：溢出提示可辨、细滚动条样式、无横向溢出",
+      "ok": true,
+      "detail": "{\"clientH\":281,\"scrollH\":548,\"scrollTop\":0,\"overflow\":267,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":1,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rectBottom\":475,\"lastBottom\":726,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "s320/未登录",
+      "name": "生涯章节：可滚动到底、末项/底部文字/关闭按钮不被遮挡",
+      "ok": true,
+      "detail": "{\"scroll\":{\"top\":267,\"max\":267},\"end\":{\"clientH\":281,\"scrollH\":548,\"scrollTop\":267,\"overflow\":267,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rectBottom\":475,\"lastBottom\":459,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false},\"hintTextVisible\":true}"
+    },
+    {
+      "tag": "s320/未登录",
+      "name": "生涯档案（未溢出）：无滚动提示、布局正常",
+      "ok": true,
+      "detail": "{\"clientH\":253,\"scrollH\":253,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":1,\"hintText\":\"none\",\"rectBottom\":490,\"lastBottom\":490,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "s320/未登录",
+      "name": "键盘 Escape 关闭指南、首页入口仍可达",
+      "ok": true,
+      "detail": "{\"errors\":[]}"
+    },
+    {
+      "tag": "s320/未登录",
+      "name": "无写类 RPC、无页面脚本异常",
+      "ok": true,
+      "detail": "{\"rpcCalls\":[],\"writes\":[],\"errors\":[]}"
+    },
+    {
+      "tag": "s320/登录",
+      "name": "首页：云 SDK 就绪、六图起点、入口可达、无横向溢出",
+      "ok": true,
+      "detail": "{\"home\":{\"sdk\":true,\"course\":\"夜港高架\",\"steps\":6,\"label\":\"账号\",\"overflowX\":false},\"hits\":{\"start\":{\"w\":151,\"h\":46,\"hit\":true,\"inViewport\":true},\"trial\":{\"w\":127,\"h\":46,\"hit\":true,\"inViewport\":true},\"moreModes\":{\"w\":70,\"h\":44,\"hit\":true,\"inViewport\":true},\"careerButton\":{\"w\":44,\"h\":44,\"hit\":true,\"inViewport\":true},\"garageButton\":{\"w\":44,\"h\":44,\"hit\":true,\"inViewport\":true},\"mapBook\":{\"w\":44,\"h\":68,\"hit\":true,\"inViewport\":true},\"dailyButton\":{\"w\":44,\"h\":44,\"hit\":true,\"inViewport\":true},\"accountButton\":{\"w\":44,\"h\":44,\"hit\":true,\"inViewport\":true}}}"
+    },
+    {
+      "tag": "s320/登录",
+      "name": "首页选图切换正常",
+      "ok": true,
+      "detail": "{\"nextCourse\":\"落日海湾\"}"
+    },
+    {
+      "tag": "s320/登录",
+      "name": "测试账号 10007 界面登录成功（未修改资料/密码/存档/成绩）",
+      "ok": true,
+      "detail": "{\"tokenSha256Prefix\":\"30e8014bcc24\"}"
+    },
+    {
+      "tag": "s320/登录",
+      "name": "驾驶指南：溢出提示可辨、细滚动条样式、无横向溢出",
+      "ok": true,
+      "detail": "{\"clientH\":386,\"scrollH\":436,\"scrollTop\":0,\"overflow\":50,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":1,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rectBottom\":485,\"lastBottom\":506,\"hits\":{\"understood\":{\"hit\":true,\"w\":123,\"h\":44,\"inViewport\":true},\"guideMix\":{\"hit\":true,\"w\":124,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "s320/登录",
+      "name": "驾驶指南：可滚动到底、末段文字与底部按钮不被遮挡",
+      "ok": true,
+      "detail": "{\"scroll\":{\"top\":50,\"max\":50},\"end\":{\"clientH\":386,\"scrollH\":436,\"scrollTop\":50,\"overflow\":50,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rectBottom\":485,\"lastBottom\":456,\"hits\":{\"understood\":{\"hit\":true,\"w\":123,\"h\":44,\"inViewport\":true},\"guideMix\":{\"hit\":true,\"w\":124,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}}"
+    },
+    {
+      "tag": "s320/登录",
+      "name": "生涯章节：溢出提示可辨、细滚动条样式、无横向溢出",
+      "ok": true,
+      "detail": "{\"clientH\":281,\"scrollH\":548,\"scrollTop\":0,\"overflow\":267,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":1,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rectBottom\":475,\"lastBottom\":726,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "s320/登录",
+      "name": "生涯章节：可滚动到底、末项/底部文字/关闭按钮不被遮挡",
+      "ok": true,
+      "detail": "{\"scroll\":{\"top\":267,\"max\":267},\"end\":{\"clientH\":281,\"scrollH\":548,\"scrollTop\":267,\"overflow\":267,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rectBottom\":475,\"lastBottom\":459,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false},\"hintTextVisible\":true}"
+    },
+    {
+      "tag": "s320/登录",
+      "name": "生涯档案（未溢出）：无滚动提示、布局正常",
+      "ok": true,
+      "detail": "{\"clientH\":253,\"scrollH\":253,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":1,\"hintText\":\"none\",\"rectBottom\":490,\"lastBottom\":490,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "s320/登录",
+      "name": "键盘 Escape 关闭指南、首页入口仍可达",
+      "ok": true,
+      "detail": "{\"errors\":[]}"
+    },
+    {
+      "tag": "s320/登录",
+      "name": "无写类 RPC、无页面脚本异常",
+      "ok": true,
+      "detail": "{\"rpcCalls\":[\"account_login_identity\",\"save_download\"],\"writes\":[],\"errors\":[]}"
+    },
+    {
+      "tag": "s320/登录",
+      "name": "退出并撤销临时会话",
+      "ok": true,
+      "detail": "{\"tokenSha256Prefix\":\"30e8014bcc24\"}"
+    },
+    {
+      "tag": "l667/未登录",
+      "name": "首页：云 SDK 就绪、六图起点、入口可达、无横向溢出",
+      "ok": true,
+      "detail": "{\"home\":{\"sdk\":true,\"course\":\"夜港高架\",\"steps\":6,\"label\":\"账号\",\"overflowX\":false},\"hits\":{\"start\":{\"w\":171,\"h\":46,\"hit\":true,\"inViewport\":true},\"trial\":{\"w\":143,\"h\":46,\"hit\":true,\"inViewport\":true},\"moreModes\":{\"w\":79,\"h\":44,\"hit\":true,\"inViewport\":true},\"careerButton\":{\"w\":80,\"h\":44,\"hit\":true,\"inViewport\":true},\"garageButton\":{\"w\":74,\"h\":44,\"hit\":true,\"inViewport\":true},\"mapBook\":{\"w\":44,\"h\":65,\"hit\":true,\"inViewport\":true},\"dailyButton\":{\"w\":97,\"h\":44,\"hit\":true,\"inViewport\":true},\"accountButton\":{\"w\":63,\"h\":44,\"hit\":true,\"inViewport\":true}}}"
+    },
+    {
+      "tag": "l667/未登录",
+      "name": "首页选图切换正常",
+      "ok": true,
+      "detail": "{\"nextCourse\":\"落日海湾\"}"
+    },
+    {
+      "tag": "l667/未登录",
+      "name": "驾驶指南：溢出提示可辨、细滚动条样式、无横向溢出",
+      "ok": true,
+      "detail": "{\"clientH\":195,\"scrollH\":195,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rectBottom\":282,\"lastBottom\":257,\"hits\":{\"understood\":{\"hit\":true,\"w\":289,\"h\":44,\"inViewport\":true},\"guideMix\":{\"hit\":true,\"w\":290,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "l667/未登录",
+      "name": "驾驶指南：可滚动到底、末段文字与底部按钮不被遮挡",
+      "ok": true,
+      "detail": "{\"scroll\":{\"top\":0,\"max\":0},\"end\":{\"clientH\":195,\"scrollH\":195,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rectBottom\":282,\"lastBottom\":257,\"hits\":{\"understood\":{\"hit\":true,\"w\":289,\"h\":44,\"inViewport\":true},\"guideMix\":{\"hit\":true,\"w\":290,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}}"
+    },
+    {
+      "tag": "l667/未登录",
+      "name": "生涯章节：溢出提示可辨、细滚动条样式、无横向溢出",
+      "ok": true,
+      "detail": "{\"clientH\":328,\"scrollH\":443,\"scrollTop\":0,\"overflow\":115,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":1,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rectBottom\":352,\"lastBottom\":451,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "l667/未登录",
+      "name": "生涯章节：可滚动到底、末项/底部文字/关闭按钮不被遮挡",
+      "ok": true,
+      "detail": "{\"scroll\":{\"top\":115,\"max\":115},\"end\":{\"clientH\":328,\"scrollH\":443,\"scrollTop\":115,\"overflow\":115,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rectBottom\":352,\"lastBottom\":336,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false},\"hintTextVisible\":true}"
+    },
+    {
+      "tag": "l667/未登录",
+      "name": "生涯档案（未溢出）：无滚动提示、布局正常",
+      "ok": true,
+      "detail": "{\"clientH\":212,\"scrollH\":212,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":1,\"hintText\":\"none\",\"rectBottom\":294,\"lastBottom\":294,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "l667/未登录",
+      "name": "键盘 Escape 关闭指南、首页入口仍可达",
+      "ok": true,
+      "detail": "{\"errors\":[]}"
+    },
+    {
+      "tag": "l667/未登录",
+      "name": "无写类 RPC、无页面脚本异常",
+      "ok": true,
+      "detail": "{\"rpcCalls\":[],\"writes\":[],\"errors\":[]}"
+    },
+    {
+      "tag": "l667/登录",
+      "name": "首页：云 SDK 就绪、六图起点、入口可达、无横向溢出",
+      "ok": true,
+      "detail": "{\"home\":{\"sdk\":true,\"course\":\"夜港高架\",\"steps\":6,\"label\":\"账号\",\"overflowX\":false},\"hits\":{\"start\":{\"w\":171,\"h\":46,\"hit\":true,\"inViewport\":true},\"trial\":{\"w\":143,\"h\":46,\"hit\":true,\"inViewport\":true},\"moreModes\":{\"w\":79,\"h\":44,\"hit\":true,\"inViewport\":true},\"careerButton\":{\"w\":80,\"h\":44,\"hit\":true,\"inViewport\":true},\"garageButton\":{\"w\":74,\"h\":44,\"hit\":true,\"inViewport\":true},\"mapBook\":{\"w\":44,\"h\":65,\"hit\":true,\"inViewport\":true},\"dailyButton\":{\"w\":97,\"h\":44,\"hit\":true,\"inViewport\":true},\"accountButton\":{\"w\":63,\"h\":44,\"hit\":true,\"inViewport\":true}}}"
+    },
+    {
+      "tag": "l667/登录",
+      "name": "首页选图切换正常",
+      "ok": true,
+      "detail": "{\"nextCourse\":\"落日海湾\"}"
+    },
+    {
+      "tag": "l667/登录",
+      "name": "测试账号 10007 界面登录成功（未修改资料/密码/存档/成绩）",
+      "ok": true,
+      "detail": "{\"tokenSha256Prefix\":\"61dc66c4030c\"}"
+    },
+    {
+      "tag": "l667/登录",
+      "name": "驾驶指南：溢出提示可辨、细滚动条样式、无横向溢出",
+      "ok": true,
+      "detail": "{\"clientH\":195,\"scrollH\":195,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rectBottom\":282,\"lastBottom\":257,\"hits\":{\"understood\":{\"hit\":true,\"w\":289,\"h\":44,\"inViewport\":true},\"guideMix\":{\"hit\":true,\"w\":290,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "l667/登录",
+      "name": "驾驶指南：可滚动到底、末段文字与底部按钮不被遮挡",
+      "ok": true,
+      "detail": "{\"scroll\":{\"top\":0,\"max\":0},\"end\":{\"clientH\":195,\"scrollH\":195,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rectBottom\":282,\"lastBottom\":257,\"hits\":{\"understood\":{\"hit\":true,\"w\":289,\"h\":44,\"inViewport\":true},\"guideMix\":{\"hit\":true,\"w\":290,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}}"
+    },
+    {
+      "tag": "l667/登录",
+      "name": "生涯章节：溢出提示可辨、细滚动条样式、无横向溢出",
+      "ok": true,
+      "detail": "{\"clientH\":328,\"scrollH\":443,\"scrollTop\":0,\"overflow\":115,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":1,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rectBottom\":352,\"lastBottom\":451,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "l667/登录",
+      "name": "生涯章节：可滚动到底、末项/底部文字/关闭按钮不被遮挡",
+      "ok": true,
+      "detail": "{\"scroll\":{\"top\":115,\"max\":115},\"end\":{\"clientH\":328,\"scrollH\":443,\"scrollTop\":115,\"overflow\":115,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rectBottom\":352,\"lastBottom\":336,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false},\"hintTextVisible\":true}"
+    },
+    {
+      "tag": "l667/登录",
+      "name": "生涯档案（未溢出）：无滚动提示、布局正常",
+      "ok": true,
+      "detail": "{\"clientH\":212,\"scrollH\":212,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":1,\"hintText\":\"none\",\"rectBottom\":294,\"lastBottom\":294,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "l667/登录",
+      "name": "键盘 Escape 关闭指南、首页入口仍可达",
+      "ok": true,
+      "detail": "{\"errors\":[]}"
+    },
+    {
+      "tag": "l667/登录",
+      "name": "无写类 RPC、无页面脚本异常",
+      "ok": true,
+      "detail": "{\"rpcCalls\":[\"account_login_identity\",\"save_download\"],\"writes\":[],\"errors\":[]}"
+    },
+    {
+      "tag": "l667/登录",
+      "name": "退出并撤销临时会话",
+      "ok": true,
+      "detail": "{\"tokenSha256Prefix\":\"61dc66c4030c\"}"
+    },
+    {
+      "tag": "pc/未登录",
+      "name": "首页：云 SDK 就绪、六图起点、入口可达、无横向溢出",
+      "ok": true,
+      "detail": "{\"home\":{\"sdk\":true,\"course\":\"夜港高架\",\"steps\":6,\"label\":\"账号\",\"overflowX\":false},\"hits\":{\"start\":{\"w\":196,\"h\":62,\"hit\":true,\"inViewport\":true},\"trial\":{\"w\":166,\"h\":62,\"hit\":true,\"inViewport\":true},\"moreModes\":{\"w\":92,\"h\":44,\"hit\":true,\"inViewport\":true},\"careerButton\":{\"w\":90,\"h\":44,\"hit\":true,\"inViewport\":true},\"garageButton\":{\"w\":84,\"h\":44,\"hit\":true,\"inViewport\":true},\"mapBook\":{\"w\":70,\"h\":86,\"hit\":true,\"inViewport\":true},\"dailyButton\":{\"w\":109,\"h\":44,\"hit\":true,\"inViewport\":true},\"accountButton\":{\"w\":71,\"h\":44,\"hit\":true,\"inViewport\":true}}}"
+    },
+    {
+      "tag": "pc/未登录",
+      "name": "首页选图切换正常",
+      "ok": true,
+      "detail": "{\"nextCourse\":\"落日海湾\"}"
+    },
+    {
+      "tag": "pc/未登录",
+      "name": "驾驶指南：溢出提示可辨、细滚动条样式、无横向溢出",
+      "ok": true,
+      "detail": "{\"clientH\":477,\"scrollH\":477,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rectBottom\":657,\"lastBottom\":622,\"hits\":{\"understood\":{\"hit\":true,\"w\":174,\"h\":44,\"inViewport\":true},\"guideMix\":{\"hit\":true,\"w\":175,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "pc/未登录",
+      "name": "驾驶指南：可滚动到底、末段文字与底部按钮不被遮挡",
+      "ok": true,
+      "detail": "{\"scroll\":{\"top\":0,\"max\":0},\"end\":{\"clientH\":477,\"scrollH\":477,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rectBottom\":657,\"lastBottom\":622,\"hits\":{\"understood\":{\"hit\":true,\"w\":174,\"h\":44,\"inViewport\":true},\"guideMix\":{\"hit\":true,\"w\":175,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}}"
+    },
+    {
+      "tag": "pc/未登录",
+      "name": "生涯章节：溢出提示可辨、细滚动条样式、无横向溢出",
+      "ok": true,
+      "detail": "{\"clientH\":448,\"scrollH\":494,\"scrollTop\":0,\"overflow\":46,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":1,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rectBottom\":704,\"lastBottom\":734,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "pc/未登录",
+      "name": "生涯章节：可滚动到底、末项/底部文字/关闭按钮不被遮挡",
+      "ok": true,
+      "detail": "{\"scroll\":{\"top\":46,\"max\":46},\"end\":{\"clientH\":448,\"scrollH\":494,\"scrollTop\":46,\"overflow\":46,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rectBottom\":704,\"lastBottom\":688,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false},\"hintTextVisible\":true}"
+    },
+    {
+      "tag": "pc/未登录",
+      "name": "生涯档案（未溢出）：无滚动提示、布局正常",
+      "ok": true,
+      "detail": "{\"clientH\":253,\"scrollH\":253,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":1,\"hintText\":\"none\",\"rectBottom\":616,\"lastBottom\":616,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "pc/未登录",
+      "name": "键盘 Escape 关闭指南、首页入口仍可达",
+      "ok": true,
+      "detail": "{\"errors\":[]}"
+    },
+    {
+      "tag": "pc/未登录",
+      "name": "无写类 RPC、无页面脚本异常",
+      "ok": true,
+      "detail": "{\"rpcCalls\":[],\"writes\":[],\"errors\":[]}"
+    },
+    {
+      "tag": "pc/登录",
+      "name": "首页：云 SDK 就绪、六图起点、入口可达、无横向溢出",
+      "ok": true,
+      "detail": "{\"home\":{\"sdk\":true,\"course\":\"夜港高架\",\"steps\":6,\"label\":\"账号\",\"overflowX\":false},\"hits\":{\"start\":{\"w\":196,\"h\":62,\"hit\":true,\"inViewport\":true},\"trial\":{\"w\":166,\"h\":62,\"hit\":true,\"inViewport\":true},\"moreModes\":{\"w\":92,\"h\":44,\"hit\":true,\"inViewport\":true},\"careerButton\":{\"w\":90,\"h\":44,\"hit\":true,\"inViewport\":true},\"garageButton\":{\"w\":84,\"h\":44,\"hit\":true,\"inViewport\":true},\"mapBook\":{\"w\":70,\"h\":86,\"hit\":true,\"inViewport\":true},\"dailyButton\":{\"w\":109,\"h\":44,\"hit\":true,\"inViewport\":true},\"accountButton\":{\"w\":71,\"h\":44,\"hit\":true,\"inViewport\":true}}}"
+    },
+    {
+      "tag": "pc/登录",
+      "name": "首页选图切换正常",
+      "ok": true,
+      "detail": "{\"nextCourse\":\"落日海湾\"}"
+    },
+    {
+      "tag": "pc/登录",
+      "name": "测试账号 10007 界面登录成功（未修改资料/密码/存档/成绩）",
+      "ok": true,
+      "detail": "{\"tokenSha256Prefix\":\"0c2bbb7c5f90\"}"
+    },
+    {
+      "tag": "pc/登录",
+      "name": "驾驶指南：溢出提示可辨、细滚动条样式、无横向溢出",
+      "ok": true,
+      "detail": "{\"clientH\":477,\"scrollH\":477,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rectBottom\":657,\"lastBottom\":622,\"hits\":{\"understood\":{\"hit\":true,\"w\":174,\"h\":44,\"inViewport\":true},\"guideMix\":{\"hit\":true,\"w\":175,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "pc/登录",
+      "name": "驾驶指南：可滚动到底、末段文字与底部按钮不被遮挡",
+      "ok": true,
+      "detail": "{\"scroll\":{\"top\":0,\"max\":0},\"end\":{\"clientH\":477,\"scrollH\":477,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rectBottom\":657,\"lastBottom\":622,\"hits\":{\"understood\":{\"hit\":true,\"w\":174,\"h\":44,\"inViewport\":true},\"guideMix\":{\"hit\":true,\"w\":175,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}}"
+    },
+    {
+      "tag": "pc/登录",
+      "name": "生涯章节：溢出提示可辨、细滚动条样式、无横向溢出",
+      "ok": true,
+      "detail": "{\"clientH\":448,\"scrollH\":494,\"scrollTop\":0,\"overflow\":46,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":1,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rectBottom\":704,\"lastBottom\":734,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "pc/登录",
+      "name": "生涯章节：可滚动到底、末项/底部文字/关闭按钮不被遮挡",
+      "ok": true,
+      "detail": "{\"scroll\":{\"top\":46,\"max\":46},\"end\":{\"clientH\":448,\"scrollH\":494,\"scrollTop\":46,\"overflow\":46,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":0,\"hintText\":\"\\\"↓ 向下滚动\\\"\",\"rectBottom\":704,\"lastBottom\":688,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false},\"hintTextVisible\":true}"
+    },
+    {
+      "tag": "pc/登录",
+      "name": "生涯档案（未溢出）：无滚动提示、布局正常",
+      "ok": true,
+      "detail": "{\"clientH\":253,\"scrollH\":253,\"scrollTop\":0,\"overflow\":0,\"scrollbarWidth\":\"thin\",\"scrollbarColor\":\"rgb(109, 168, 195) rgb(11, 21, 38)\",\"hintOpacity\":1,\"hintText\":\"none\",\"rectBottom\":616,\"lastBottom\":616,\"hits\":{\"careerClose\":{\"hit\":true,\"w\":44,\"h\":44,\"inViewport\":true}},\"docOverflowX\":false}"
+    },
+    {
+      "tag": "pc/登录",
+      "name": "键盘 Escape 关闭指南、首页入口仍可达",
+      "ok": true,
+      "detail": "{\"errors\":[]}"
+    },
+    {
+      "tag": "pc/登录",
+      "name": "无写类 RPC、无页面脚本异常",
+      "ok": true,
+      "detail": "{\"rpcCalls\":[\"account_login_identity\",\"save_download\"],\"writes\":[],\"errors\":[]}"
+    },
+    {
+      "tag": "pc/登录",
+      "name": "退出并撤销临时会话",
+      "ok": true,
+      "detail": "{\"tokenSha256Prefix\":\"0c2bbb7c5f90\"}"
+    }
+  ]
+}
