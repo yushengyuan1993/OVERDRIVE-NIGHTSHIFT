@@ -1,0 +1,406 @@
+{
+  "sourceSha256": "cd89bfce84586328c6719a54496dfee51a952795016120b55151b9df47a8aba8",
+  "method": "60 fixed-step deterministic scenarios per variant; AI interactions counted in an isolated VM; no nitro",
+  "variants": {
+    "wide": {
+      "altay-snowforest": {
+        "cases": 30,
+        "player": [
+          157,
+          58
+        ],
+        "aiToAi": [
+          27,
+          100
+        ],
+        "improved": 14,
+        "worsened": 1,
+        "aiWorsened": 18,
+        "regressions": [
+          {
+            "scenario": {
+              "id": "altay-snowforest",
+              "line": "outer",
+              "interval": 0.8,
+              "level": 1,
+              "model": 7
+            },
+            "before": 2,
+            "after": 9
+          }
+        ]
+      },
+      "shanghai-dawn": {
+        "cases": 30,
+        "player": [
+          16,
+          3
+        ],
+        "aiToAi": [
+          3,
+          49
+        ],
+        "improved": 6,
+        "worsened": 0,
+        "aiWorsened": 15,
+        "regressions": []
+      }
+    },
+    "narrow": {
+      "altay-snowforest": {
+        "cases": 30,
+        "player": [
+          157,
+          90
+        ],
+        "aiToAi": [
+          27,
+          56
+        ],
+        "improved": 10,
+        "worsened": 2,
+        "aiWorsened": 14,
+        "regressions": [
+          {
+            "scenario": {
+              "id": "altay-snowforest",
+              "line": "none",
+              "interval": 0.12,
+              "level": 1,
+              "model": 6
+            },
+            "before": 3,
+            "after": 5
+          },
+          {
+            "scenario": {
+              "id": "altay-snowforest",
+              "line": "inner",
+              "interval": 0.8,
+              "level": 1,
+              "model": 7
+            },
+            "before": 13,
+            "after": 20
+          }
+        ]
+      },
+      "shanghai-dawn": {
+        "cases": 30,
+        "player": [
+          16,
+          10
+        ],
+        "aiToAi": [
+          3,
+          28
+        ],
+        "improved": 5,
+        "worsened": 3,
+        "aiWorsened": 16,
+        "regressions": [
+          {
+            "scenario": {
+              "id": "shanghai-dawn",
+              "line": "outer",
+              "interval": 0.8,
+              "level": 1,
+              "model": 0
+            },
+            "before": 0,
+            "after": 1
+          },
+          {
+            "scenario": {
+              "id": "shanghai-dawn",
+              "line": "inner",
+              "interval": 0.8,
+              "level": 1,
+              "model": 0
+            },
+            "before": 0,
+            "after": 2
+          },
+          {
+            "scenario": {
+              "id": "shanghai-dawn",
+              "line": "inner",
+              "interval": 0.8,
+              "level": 1,
+              "model": 6
+            },
+            "before": 4,
+            "after": 6
+          }
+        ]
+      }
+    },
+    "lanecheck": {
+      "altay-snowforest": {
+        "cases": 30,
+        "player": [
+          157,
+          125
+        ],
+        "aiToAi": [
+          27,
+          26
+        ],
+        "improved": 12,
+        "worsened": 1,
+        "aiWorsened": 6,
+        "regressions": [
+          {
+            "scenario": {
+              "id": "altay-snowforest",
+              "line": "none",
+              "interval": 0.12,
+              "level": 1,
+              "model": 6
+            },
+            "before": 3,
+            "after": 7
+          }
+        ]
+      },
+      "shanghai-dawn": {
+        "cases": 30,
+        "player": [
+          16,
+          29
+        ],
+        "aiToAi": [
+          3,
+          10
+        ],
+        "improved": 1,
+        "worsened": 2,
+        "aiWorsened": 10,
+        "regressions": [
+          {
+            "scenario": {
+              "id": "shanghai-dawn",
+              "line": "outer",
+              "interval": 0.8,
+              "level": 1,
+              "model": 6
+            },
+            "before": 4,
+            "after": 11
+          },
+          {
+            "scenario": {
+              "id": "shanghai-dawn",
+              "line": "inner",
+              "interval": 0.8,
+              "level": 1,
+              "model": 6
+            },
+            "before": 4,
+            "after": 11
+          }
+        ]
+      }
+    },
+    "hold": {
+      "altay-snowforest": {
+        "cases": 30,
+        "player": [
+          157,
+          137
+        ],
+        "aiToAi": [
+          27,
+          31
+        ],
+        "improved": 7,
+        "worsened": 5,
+        "aiWorsened": 5,
+        "regressions": [
+          {
+            "scenario": {
+              "id": "altay-snowforest",
+              "line": "outer",
+              "interval": 0.12,
+              "level": 1,
+              "model": 0
+            },
+            "before": 9,
+            "after": 10
+          },
+          {
+            "scenario": {
+              "id": "altay-snowforest",
+              "line": "outer",
+              "interval": 0.8,
+              "level": 1,
+              "model": 0
+            },
+            "before": 2,
+            "after": 6
+          },
+          {
+            "scenario": {
+              "id": "altay-snowforest",
+              "line": "inner",
+              "interval": 0.12,
+              "level": 1,
+              "model": 0
+            },
+            "before": 10,
+            "after": 13
+          },
+          {
+            "scenario": {
+              "id": "altay-snowforest",
+              "line": "none",
+              "interval": 0.12,
+              "level": 1,
+              "model": 6
+            },
+            "before": 3,
+            "after": 6
+          },
+          {
+            "scenario": {
+              "id": "altay-snowforest",
+              "line": "inner",
+              "interval": 0.8,
+              "level": 1,
+              "model": 6
+            },
+            "before": 14,
+            "after": 20
+          }
+        ]
+      },
+      "shanghai-dawn": {
+        "cases": 30,
+        "player": [
+          16,
+          15
+        ],
+        "aiToAi": [
+          3,
+          3
+        ],
+        "improved": 2,
+        "worsened": 1,
+        "aiWorsened": 0,
+        "regressions": [
+          {
+            "scenario": {
+              "id": "shanghai-dawn",
+              "line": "none",
+              "interval": 0.12,
+              "level": 1,
+              "model": 6
+            },
+            "before": 2,
+            "after": 3
+          }
+        ]
+      }
+    },
+    "rear": {
+      "altay-snowforest": {
+        "cases": 30,
+        "player": [
+          157,
+          158
+        ],
+        "aiToAi": [
+          27,
+          25
+        ],
+        "improved": 6,
+        "worsened": 4,
+        "aiWorsened": 2,
+        "regressions": [
+          {
+            "scenario": {
+              "id": "altay-snowforest",
+              "line": "inner",
+              "interval": 0.8,
+              "level": 1,
+              "model": 0
+            },
+            "before": 18,
+            "after": 20
+          },
+          {
+            "scenario": {
+              "id": "altay-snowforest",
+              "line": "none",
+              "interval": 0.12,
+              "level": 1,
+              "model": 6
+            },
+            "before": 3,
+            "after": 7
+          },
+          {
+            "scenario": {
+              "id": "altay-snowforest",
+              "line": "inner",
+              "interval": 0.8,
+              "level": 1,
+              "model": 6
+            },
+            "before": 14,
+            "after": 25
+          },
+          {
+            "scenario": {
+              "id": "altay-snowforest",
+              "line": "inner",
+              "interval": 0.8,
+              "level": 1,
+              "model": 7
+            },
+            "before": 13,
+            "after": 14
+          }
+        ]
+      },
+      "shanghai-dawn": {
+        "cases": 30,
+        "player": [
+          16,
+          22
+        ],
+        "aiToAi": [
+          3,
+          1
+        ],
+        "improved": 2,
+        "worsened": 2,
+        "aiWorsened": 0,
+        "regressions": [
+          {
+            "scenario": {
+              "id": "shanghai-dawn",
+              "line": "outer",
+              "interval": 0.8,
+              "level": 1,
+              "model": 6
+            },
+            "before": 4,
+            "after": 7
+          },
+          {
+            "scenario": {
+              "id": "shanghai-dawn",
+              "line": "inner",
+              "interval": 0.8,
+              "level": 1,
+              "model": 6
+            },
+            "before": 4,
+            "after": 9
+          }
+        ]
+      }
+    }
+  }
+}

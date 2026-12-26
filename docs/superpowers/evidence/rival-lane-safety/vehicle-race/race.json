@@ -1,0 +1,563 @@
+{
+  "passed": 107,
+  "total": 107,
+  "failed": 0,
+  "elapsedMs": 268470,
+  "method": "desktop Chrome headless + SwiftShader WebGL2 viewport simulation (not physical phone); real DOM clicks/keyboard for start/pause/resume/restart/finish panel; finish crossing accelerated by test-only seek near line then real game physics update; screenshot/frames full render",
+  "results": [
+    {
+      "name": "p375/未登录/流岚 初始首页/未登录或登录",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"selected\":0}"
+    },
+    {
+      "name": "p375/未登录/流岚 车库选车保存且切车耗时已记录",
+      "ok": true,
+      "detail": "{\"selected\":6,\"numbers\":[0,1,2,3,4,5,8,9],\"switchMs\":[137.4,1921.9,149.4,180.8,144.5,164.8],\"useMs\":162.7}"
+    },
+    {
+      "name": "p375/未登录/流岚 真实开赛进入竞速且同图同天气",
+      "ok": true,
+      "detail": "{\"phase\":\"race\",\"course\":\"port\",\"weather\":\"clear\"}"
+    },
+    {
+      "name": "p375/未登录/流岚 六车阵容与所选新车属性生效",
+      "ok": true,
+      "detail": "{\"models\":[6,1,2,3,4,5],\"hero\":{\"model\":6,\"setupRole\":\"轻量\"},\"role\":\"轻量\"}"
+    },
+    {
+      "name": "p375/未登录/流岚 AI 四属性按各自车型设置",
+      "ok": true,
+      "detail": "[[6,\"轻量\"],[1,\"极速\"],[2,\"漂移\"],[3,\"重装\"],[4,\"灵活\"],[5,\"超频\"]]"
+    },
+    {
+      "name": "p375/未登录/流岚 比赛画面车号纹理无串号（英雄默认 07/08，AI 01–06 对应行）",
+      "ok": true,
+      "detail": "{\"rows\":[1,2,3,4,5,8],\"expectedRows\":[1,2,3,4,5,8]}"
+    },
+    {
+      "name": "p375/未登录/流岚 比赛帧耗时与 WebGL 正常",
+      "ok": true,
+      "detail": "{\"frames\":{\"n\":4,\"median\":950,\"p95\":1266.6000000000004,\"max\":1266.6000000000004,\"workN\":4,\"workMedian\":1.8,\"workP95\":2.1,\"workMax\":2.1},\"shaders\":14,\"programs\":7,\"contextLost\":0}"
+    },
+    {
+      "name": "p375/未登录/流岚 Escape 暂停显示暂停面板",
+      "ok": true,
+      "detail": "{\"paused\":\"paused\",\"pauseDom\":{\"open\":true,\"result\":\"比赛已暂停\",\"caption\":\"夜港高架 · 晴朗 · 专业 · 标准赛\",\"resumeHidden\":false,\"again\":\"重新比赛\",\"exitHidden\":false}}"
+    },
+    {
+      "name": "p375/未登录/流岚 继续比赛恢复计时",
+      "ok": true,
+      "detail": "{\"elapsedBefore\":1.6666666666666632,\"elapsed\":3.1583333333333248,\"phase\":\"race\"}"
+    },
+    {
+      "name": "p375/未登录/流岚 重开保持车型与地图并重置计时",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"elapsed\":0,\"hero\":{\"model\":6,\"setupRole\":\"轻量\"},\"course\":\"port\",\"weather\":\"clear\"}"
+    },
+    {
+      "name": "p375/未登录/流岚 冲线后打开结算面板",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"finish\":1.0861110777838268,\"finDom\":{\"panel\":true,\"result\":\"冠军 · 第 1 名\",\"caption\":\"专业 · 标准赛 · 夜港高架 · 动态天气 · 新纪录+200 XP  +156 CR · 初登领奖台 等 3 项\",\"stats\":\"总用时00:01.086个人最佳00:01.086漂移距离0 m100:01.086完美漂移 0  ·  最佳连击 ×0  ·  超频 0 次\",\"again\":\"再跑一场\",\"exit\":true}}"
+    },
+    {
+      "name": "p375/未登录/流岚 结算含总用时与新地图/天气说明",
+      "ok": true,
+      "detail": "{\"panel\":true,\"result\":\"冠军 · 第 1 名\",\"caption\":\"专业 · 标准赛 · 夜港高架 · 动态天气 · 新纪录+200 XP  +156 CR · 初登领奖台 等 3 项\",\"stats\":\"总用时00:01.086个人最佳00:01.086漂移距离0 m100:01.086完美漂移 0  ·  最佳连击 ×0  ·  超频 0 次\",\"again\":\"再跑一场\",\"exit\":true}"
+    },
+    {
+      "name": "p375/未登录/流岚 结算后再跑一场保留所选新车",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"hero\":{\"model\":6,\"setupRole\":\"轻量\"}}"
+    },
+    {
+      "name": "p375/未登录/流岚 返回首页保持原地图/天气/所选车",
+      "ok": true,
+      "detail": "{\"course\":\"port\",\"weather\":\"clear\",\"selected\":6}"
+    },
+    {
+      "name": "p375/未登录/流岚 全流程无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "p375/登录/远航 初始首页/未登录或登录",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"selected\":0}"
+    },
+    {
+      "name": "p375/登录/远航 车库选车保存且切车耗时已记录",
+      "ok": true,
+      "detail": "{\"selected\":7,\"numbers\":[0,1,2,3,4,5,8,9],\"switchMs\":[18.3,232.5,215.7,178.2,200.3,164.6,129.7],\"useMs\":346.7}"
+    },
+    {
+      "name": "p375/登录/远航 真实开赛进入竞速且同图同天气",
+      "ok": true,
+      "detail": "{\"phase\":\"race\",\"course\":\"port\",\"weather\":\"clear\"}"
+    },
+    {
+      "name": "p375/登录/远航 六车阵容与所选新车属性生效",
+      "ok": true,
+      "detail": "{\"models\":[7,1,2,3,4,5],\"hero\":{\"model\":7,\"setupRole\":\"巡航\"},\"role\":\"巡航\"}"
+    },
+    {
+      "name": "p375/登录/远航 AI 四属性按各自车型设置",
+      "ok": true,
+      "detail": "[[7,\"巡航\"],[1,\"极速\"],[2,\"漂移\"],[3,\"重装\"],[4,\"灵活\"],[5,\"超频\"]]"
+    },
+    {
+      "name": "p375/登录/远航 比赛画面车号纹理无串号（英雄默认 07/08，AI 01–06 对应行）",
+      "ok": true,
+      "detail": "{\"rows\":[1,2,3,4,5,9],\"expectedRows\":[1,2,3,4,5,9]}"
+    },
+    {
+      "name": "p375/登录/远航 比赛帧耗时与 WebGL 正常",
+      "ok": true,
+      "detail": "{\"frames\":{\"n\":5,\"median\":16.699999999999818,\"p95\":1966.6000000000004,\"max\":1966.6000000000004,\"workN\":5,\"workMedian\":1.5,\"workP95\":6.4,\"workMax\":6.4},\"shaders\":14,\"programs\":7,\"contextLost\":0}"
+    },
+    {
+      "name": "p375/登录/远航 Escape 暂停显示暂停面板",
+      "ok": true,
+      "detail": "{\"paused\":\"paused\",\"pauseDom\":{\"open\":true,\"result\":\"比赛已暂停\",\"caption\":\"夜港高架 · 晴朗 · 专业 · 标准赛\",\"resumeHidden\":false,\"again\":\"重新比赛\",\"exitHidden\":false}}"
+    },
+    {
+      "name": "p375/登录/远航 继续比赛恢复计时",
+      "ok": true,
+      "detail": "{\"elapsedBefore\":1.5083333333333304,\"elapsed\":2.5166666666666604,\"phase\":\"race\"}"
+    },
+    {
+      "name": "p375/登录/远航 重开保持车型与地图并重置计时",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"elapsed\":0,\"hero\":{\"model\":7,\"setupRole\":\"巡航\"},\"course\":\"port\",\"weather\":\"clear\"}"
+    },
+    {
+      "name": "p375/登录/远航 冲线后打开结算面板",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"finish\":1.0941468448778884,\"finDom\":{\"panel\":true,\"result\":\"冠军 · 第 1 名\",\"caption\":\"专业 · 标准赛 · 夜港高架 · 动态天气 · 新纪录+200 XP  +156 CR · 初登领奖台 等 3 项\",\"stats\":\"总用时00:01.094个人最佳00:01.094漂移距离0 m100:01.094完美漂移 0  ·  最佳连击 ×0  ·  超频 0 次\",\"again\":\"再跑一场\",\"exit\":true}}"
+    },
+    {
+      "name": "p375/登录/远航 结算含总用时与新地图/天气说明",
+      "ok": true,
+      "detail": "{\"panel\":true,\"result\":\"冠军 · 第 1 名\",\"caption\":\"专业 · 标准赛 · 夜港高架 · 动态天气 · 新纪录+200 XP  +156 CR · 初登领奖台 等 3 项\",\"stats\":\"总用时00:01.094个人最佳00:01.094漂移距离0 m100:01.094完美漂移 0  ·  最佳连击 ×0  ·  超频 0 次\",\"again\":\"再跑一场\",\"exit\":true}"
+    },
+    {
+      "name": "p375/登录/远航 结算后再跑一场保留所选新车",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"hero\":{\"model\":7,\"setupRole\":\"巡航\"}}"
+    },
+    {
+      "name": "p375/登录/远航 返回首页保持原地图/天气/所选车",
+      "ok": true,
+      "detail": "{\"course\":\"port\",\"weather\":\"clear\",\"selected\":7}"
+    },
+    {
+      "name": "p375/登录/远航 全流程无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "l667/未登录/远航 初始首页/未登录或登录",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"selected\":0}"
+    },
+    {
+      "name": "l667/未登录/远航 车库选车保存且切车耗时已记录",
+      "ok": true,
+      "detail": "{\"selected\":7,\"numbers\":[0,1,2,3,4,5,8,9],\"switchMs\":[22.5,333.4,151.9,129.7,152,114.2,148.5],\"useMs\":133.1}"
+    },
+    {
+      "name": "l667/未登录/远航 真实开赛进入竞速且同图同天气",
+      "ok": true,
+      "detail": "{\"phase\":\"race\",\"course\":\"port\",\"weather\":\"clear\"}"
+    },
+    {
+      "name": "l667/未登录/远航 六车阵容与所选新车属性生效",
+      "ok": true,
+      "detail": "{\"models\":[7,1,2,3,4,5],\"hero\":{\"model\":7,\"setupRole\":\"巡航\"},\"role\":\"巡航\"}"
+    },
+    {
+      "name": "l667/未登录/远航 AI 四属性按各自车型设置",
+      "ok": true,
+      "detail": "[[7,\"巡航\"],[1,\"极速\"],[2,\"漂移\"],[3,\"重装\"],[4,\"灵活\"],[5,\"超频\"]]"
+    },
+    {
+      "name": "l667/未登录/远航 比赛画面车号纹理无串号（英雄默认 07/08，AI 01–06 对应行）",
+      "ok": true,
+      "detail": "{\"rows\":[1,2,3,4,5,9],\"expectedRows\":[1,2,3,4,5,9]}"
+    },
+    {
+      "name": "l667/未登录/远航 比赛帧耗时与 WebGL 正常",
+      "ok": true,
+      "detail": "{\"frames\":{\"n\":7,\"median\":16.80000000000109,\"p95\":2549.8999999999996,\"max\":2549.8999999999996,\"workN\":7,\"workMedian\":1.3,\"workP95\":30.6,\"workMax\":30.6},\"shaders\":14,\"programs\":7,\"contextLost\":0}"
+    },
+    {
+      "name": "l667/未登录/远航 Escape 暂停显示暂停面板",
+      "ok": true,
+      "detail": "{\"paused\":\"paused\",\"pauseDom\":{\"open\":true,\"result\":\"比赛已暂停\",\"caption\":\"夜港高架 · 晴朗 · 专业 · 标准赛\",\"resumeHidden\":false,\"again\":\"重新比赛\",\"exitHidden\":false}}"
+    },
+    {
+      "name": "l667/未登录/远航 继续比赛恢复计时",
+      "ok": true,
+      "detail": "{\"elapsedBefore\":1.6999999999999964,\"elapsed\":2.7416666666666596,\"phase\":\"race\"}"
+    },
+    {
+      "name": "l667/未登录/远航 重开保持车型与地图并重置计时",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"elapsed\":0,\"hero\":{\"model\":7,\"setupRole\":\"巡航\"},\"course\":\"port\",\"weather\":\"clear\"}"
+    },
+    {
+      "name": "l667/未登录/远航 冲线后打开结算面板",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"finish\":1.0858136031695116,\"finDom\":{\"panel\":true,\"result\":\"冠军 · 第 1 名\",\"caption\":\"专业 · 标准赛 · 夜港高架 · 动态天气 · 新纪录+200 XP  +156 CR · 初登领奖台 等 3 项\",\"stats\":\"总用时00:01.086个人最佳00:01.086漂移距离0 m100:01.086完美漂移 0  ·  最佳连击 ×0  ·  超频 0 次\",\"again\":\"再跑一场\",\"exit\":true}}"
+    },
+    {
+      "name": "l667/未登录/远航 结算含总用时与新地图/天气说明",
+      "ok": true,
+      "detail": "{\"panel\":true,\"result\":\"冠军 · 第 1 名\",\"caption\":\"专业 · 标准赛 · 夜港高架 · 动态天气 · 新纪录+200 XP  +156 CR · 初登领奖台 等 3 项\",\"stats\":\"总用时00:01.086个人最佳00:01.086漂移距离0 m100:01.086完美漂移 0  ·  最佳连击 ×0  ·  超频 0 次\",\"again\":\"再跑一场\",\"exit\":true}"
+    },
+    {
+      "name": "l667/未登录/远航 结算后再跑一场保留所选新车",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"hero\":{\"model\":7,\"setupRole\":\"巡航\"}}"
+    },
+    {
+      "name": "l667/未登录/远航 返回首页保持原地图/天气/所选车",
+      "ok": true,
+      "detail": "{\"course\":\"port\",\"weather\":\"clear\",\"selected\":7}"
+    },
+    {
+      "name": "l667/未登录/远航 全流程无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "l667/登录/流岚 初始首页/未登录或登录",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"selected\":0}"
+    },
+    {
+      "name": "l667/登录/流岚 车库选车保存且切车耗时已记录",
+      "ok": true,
+      "detail": "{\"selected\":6,\"numbers\":[0,1,2,3,4,5,8,9],\"switchMs\":[2431.5,23.3,263.7,159.7,160.1,184.2],\"useMs\":143.7}"
+    },
+    {
+      "name": "l667/登录/流岚 真实开赛进入竞速且同图同天气",
+      "ok": true,
+      "detail": "{\"phase\":\"race\",\"course\":\"port\",\"weather\":\"clear\"}"
+    },
+    {
+      "name": "l667/登录/流岚 六车阵容与所选新车属性生效",
+      "ok": true,
+      "detail": "{\"models\":[6,1,2,3,4,5],\"hero\":{\"model\":6,\"setupRole\":\"轻量\"},\"role\":\"轻量\"}"
+    },
+    {
+      "name": "l667/登录/流岚 AI 四属性按各自车型设置",
+      "ok": true,
+      "detail": "[[6,\"轻量\"],[1,\"极速\"],[2,\"漂移\"],[3,\"重装\"],[4,\"灵活\"],[5,\"超频\"]]"
+    },
+    {
+      "name": "l667/登录/流岚 比赛画面车号纹理无串号（英雄默认 07/08，AI 01–06 对应行）",
+      "ok": true,
+      "detail": "{\"rows\":[1,2,3,4,5,8],\"expectedRows\":[1,2,3,4,5,8]}"
+    },
+    {
+      "name": "l667/登录/流岚 比赛帧耗时与 WebGL 正常",
+      "ok": true,
+      "detail": "{\"frames\":{\"n\":7,\"median\":16.69999999999891,\"p95\":2833.2,\"max\":2833.2,\"workN\":7,\"workMedian\":1.2,\"workP95\":21.6,\"workMax\":21.6},\"shaders\":14,\"programs\":7,\"contextLost\":0}"
+    },
+    {
+      "name": "l667/登录/流岚 Escape 暂停显示暂停面板",
+      "ok": true,
+      "detail": "{\"paused\":\"paused\",\"pauseDom\":{\"open\":true,\"result\":\"比赛已暂停\",\"caption\":\"夜港高架 · 晴朗 · 专业 · 标准赛\",\"resumeHidden\":false,\"again\":\"重新比赛\",\"exitHidden\":false}}"
+    },
+    {
+      "name": "l667/登录/流岚 继续比赛恢复计时",
+      "ok": true,
+      "detail": "{\"elapsedBefore\":1.6666666666666632,\"elapsed\":2.6916666666666598,\"phase\":\"race\"}"
+    },
+    {
+      "name": "l667/登录/流岚 重开保持车型与地图并重置计时",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"elapsed\":0,\"hero\":{\"model\":6,\"setupRole\":\"轻量\"},\"course\":\"port\",\"weather\":\"clear\"}"
+    },
+    {
+      "name": "l667/登录/流岚 冲线后打开结算面板",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"finish\":1.0861110777838268,\"finDom\":{\"panel\":true,\"result\":\"冠军 · 第 1 名\",\"caption\":\"专业 · 标准赛 · 夜港高架 · 动态天气 · 新纪录+200 XP  +156 CR · 初登领奖台 等 3 项\",\"stats\":\"总用时00:01.086个人最佳00:01.086漂移距离0 m100:01.086完美漂移 0  ·  最佳连击 ×0  ·  超频 0 次\",\"again\":\"再跑一场\",\"exit\":true}}"
+    },
+    {
+      "name": "l667/登录/流岚 结算含总用时与新地图/天气说明",
+      "ok": true,
+      "detail": "{\"panel\":true,\"result\":\"冠军 · 第 1 名\",\"caption\":\"专业 · 标准赛 · 夜港高架 · 动态天气 · 新纪录+200 XP  +156 CR · 初登领奖台 等 3 项\",\"stats\":\"总用时00:01.086个人最佳00:01.086漂移距离0 m100:01.086完美漂移 0  ·  最佳连击 ×0  ·  超频 0 次\",\"again\":\"再跑一场\",\"exit\":true}"
+    },
+    {
+      "name": "l667/登录/流岚 结算后再跑一场保留所选新车",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"hero\":{\"model\":6,\"setupRole\":\"轻量\"}}"
+    },
+    {
+      "name": "l667/登录/流岚 返回首页保持原地图/天气/所选车",
+      "ok": true,
+      "detail": "{\"course\":\"port\",\"weather\":\"clear\",\"selected\":6}"
+    },
+    {
+      "name": "l667/登录/流岚 全流程无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "pc/未登录/流岚 初始首页/未登录或登录",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"selected\":0}"
+    },
+    {
+      "name": "pc/未登录/流岚 车库选车保存且切车耗时已记录",
+      "ok": true,
+      "detail": "{\"selected\":6,\"numbers\":[0,1,2,3,4,5,8,9],\"switchMs\":[6233.3,540.9,596.6,363.8,563.5,430.2],\"useMs\":472.5}"
+    },
+    {
+      "name": "pc/未登录/流岚 真实开赛进入竞速且同图同天气",
+      "ok": true,
+      "detail": "{\"phase\":\"race\",\"course\":\"port\",\"weather\":\"clear\"}"
+    },
+    {
+      "name": "pc/未登录/流岚 六车阵容与所选新车属性生效",
+      "ok": true,
+      "detail": "{\"models\":[6,1,2,3,4,5],\"hero\":{\"model\":6,\"setupRole\":\"轻量\"},\"role\":\"轻量\"}"
+    },
+    {
+      "name": "pc/未登录/流岚 AI 四属性按各自车型设置",
+      "ok": true,
+      "detail": "[[6,\"轻量\"],[1,\"极速\"],[2,\"漂移\"],[3,\"重装\"],[4,\"灵活\"],[5,\"超频\"]]"
+    },
+    {
+      "name": "pc/未登录/流岚 比赛画面车号纹理无串号（英雄默认 07/08，AI 01–06 对应行）",
+      "ok": true,
+      "detail": "{\"rows\":[1,2,3,4,5,8],\"expectedRows\":[1,2,3,4,5,8]}"
+    },
+    {
+      "name": "pc/未登录/流岚 比赛帧耗时与 WebGL 正常",
+      "ok": true,
+      "detail": "{\"frames\":{\"n\":7,\"median\":16.799999999999272,\"p95\":4949.700000000001,\"max\":4949.700000000001,\"workN\":7,\"workMedian\":2.3,\"workP95\":3771.4,\"workMax\":3771.4},\"shaders\":14,\"programs\":7,\"contextLost\":0}"
+    },
+    {
+      "name": "pc/未登录/流岚 Escape 暂停显示暂停面板",
+      "ok": true,
+      "detail": "{\"paused\":\"paused\",\"pauseDom\":{\"open\":true,\"result\":\"比赛已暂停\",\"caption\":\"夜港高架 · 晴朗 · 专业 · 标准赛\",\"resumeHidden\":false,\"again\":\"重新比赛\",\"exitHidden\":false}}"
+    },
+    {
+      "name": "pc/未登录/流岚 继续比赛恢复计时",
+      "ok": true,
+      "detail": "{\"elapsedBefore\":1.7499999999999962,\"elapsed\":2.8749999999999925,\"phase\":\"race\"}"
+    },
+    {
+      "name": "pc/未登录/流岚 重开保持车型与地图并重置计时",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"elapsed\":0,\"hero\":{\"model\":6,\"setupRole\":\"轻量\"},\"course\":\"port\",\"weather\":\"clear\"}"
+    },
+    {
+      "name": "pc/未登录/流岚 冲线后打开结算面板",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"finish\":1.0861110777838268,\"finDom\":{\"panel\":true,\"result\":\"冠军 · 第 1 名\",\"caption\":\"专业 · 标准赛 · 夜港高架 · 动态天气 · 新纪录+200 XP  +156 CR · 初登领奖台 等 3 项\",\"stats\":\"总用时00:01.086个人最佳00:01.086漂移距离0 m100:01.086完美漂移 0  ·  最佳连击 ×0  ·  超频 0 次\",\"again\":\"再跑一场\",\"exit\":true}}"
+    },
+    {
+      "name": "pc/未登录/流岚 结算含总用时与新地图/天气说明",
+      "ok": true,
+      "detail": "{\"panel\":true,\"result\":\"冠军 · 第 1 名\",\"caption\":\"专业 · 标准赛 · 夜港高架 · 动态天气 · 新纪录+200 XP  +156 CR · 初登领奖台 等 3 项\",\"stats\":\"总用时00:01.086个人最佳00:01.086漂移距离0 m100:01.086完美漂移 0  ·  最佳连击 ×0  ·  超频 0 次\",\"again\":\"再跑一场\",\"exit\":true}"
+    },
+    {
+      "name": "pc/未登录/流岚 结算后再跑一场保留所选新车",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"hero\":{\"model\":6,\"setupRole\":\"轻量\"}}"
+    },
+    {
+      "name": "pc/未登录/流岚 返回首页保持原地图/天气/所选车",
+      "ok": true,
+      "detail": "{\"course\":\"port\",\"weather\":\"clear\",\"selected\":6}"
+    },
+    {
+      "name": "pc/未登录/流岚 全流程无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "pc/登录/远航 初始首页/未登录或登录",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"selected\":0}"
+    },
+    {
+      "name": "pc/登录/远航 车库选车保存且切车耗时已记录",
+      "ok": true,
+      "detail": "{\"selected\":7,\"numbers\":[0,1,2,3,4,5,8,9],\"switchMs\":[4912.8,24,348.6,383.7,287.4,252.7,263.2],\"useMs\":256.1}"
+    },
+    {
+      "name": "pc/登录/远航 真实开赛进入竞速且同图同天气",
+      "ok": true,
+      "detail": "{\"phase\":\"race\",\"course\":\"port\",\"weather\":\"clear\"}"
+    },
+    {
+      "name": "pc/登录/远航 六车阵容与所选新车属性生效",
+      "ok": true,
+      "detail": "{\"models\":[7,1,2,3,4,5],\"hero\":{\"model\":7,\"setupRole\":\"巡航\"},\"role\":\"巡航\"}"
+    },
+    {
+      "name": "pc/登录/远航 AI 四属性按各自车型设置",
+      "ok": true,
+      "detail": "[[7,\"巡航\"],[1,\"极速\"],[2,\"漂移\"],[3,\"重装\"],[4,\"灵活\"],[5,\"超频\"]]"
+    },
+    {
+      "name": "pc/登录/远航 比赛画面车号纹理无串号（英雄默认 07/08，AI 01–06 对应行）",
+      "ok": true,
+      "detail": "{\"rows\":[1,2,3,4,5,9],\"expectedRows\":[1,2,3,4,5,9]}"
+    },
+    {
+      "name": "pc/登录/远航 比赛帧耗时与 WebGL 正常",
+      "ok": true,
+      "detail": "{\"frames\":{\"n\":4,\"median\":199.89999999999964,\"p95\":233.39999999999964,\"max\":233.39999999999964,\"workN\":4,\"workMedian\":2.3,\"workP95\":8,\"workMax\":8},\"shaders\":14,\"programs\":7,\"contextLost\":0}"
+    },
+    {
+      "name": "pc/登录/远航 Escape 暂停显示暂停面板",
+      "ok": true,
+      "detail": "{\"paused\":\"paused\",\"pauseDom\":{\"open\":true,\"result\":\"比赛已暂停\",\"caption\":\"夜港高架 · 晴朗 · 专业 · 标准赛\",\"resumeHidden\":false,\"again\":\"重新比赛\",\"exitHidden\":false}}"
+    },
+    {
+      "name": "pc/登录/远航 继续比赛恢复计时",
+      "ok": true,
+      "detail": "{\"elapsedBefore\":1.441666666666664,\"elapsed\":2.7083333333333264,\"phase\":\"race\"}"
+    },
+    {
+      "name": "pc/登录/远航 重开保持车型与地图并重置计时",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"elapsed\":0,\"hero\":{\"model\":7,\"setupRole\":\"巡航\"},\"course\":\"port\",\"weather\":\"clear\"}"
+    },
+    {
+      "name": "pc/登录/远航 冲线后打开结算面板",
+      "ok": true,
+      "detail": "{\"phase\":\"finish\",\"finish\":1.0858136031695116,\"finDom\":{\"panel\":true,\"result\":\"冠军 · 第 1 名\",\"caption\":\"专业 · 标准赛 · 夜港高架 · 动态天气 · 新纪录+200 XP  +156 CR · 初登领奖台 等 3 项\",\"stats\":\"总用时00:01.086个人最佳00:01.086漂移距离0 m100:01.086完美漂移 0  ·  最佳连击 ×0  ·  超频 0 次\",\"again\":\"再跑一场\",\"exit\":true}}"
+    },
+    {
+      "name": "pc/登录/远航 结算含总用时与新地图/天气说明",
+      "ok": true,
+      "detail": "{\"panel\":true,\"result\":\"冠军 · 第 1 名\",\"caption\":\"专业 · 标准赛 · 夜港高架 · 动态天气 · 新纪录+200 XP  +156 CR · 初登领奖台 等 3 项\",\"stats\":\"总用时00:01.086个人最佳00:01.086漂移距离0 m100:01.086完美漂移 0  ·  最佳连击 ×0  ·  超频 0 次\",\"again\":\"再跑一场\",\"exit\":true}"
+    },
+    {
+      "name": "pc/登录/远航 结算后再跑一场保留所选新车",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"hero\":{\"model\":7,\"setupRole\":\"巡航\"}}"
+    },
+    {
+      "name": "pc/登录/远航 返回首页保持原地图/天气/所选车",
+      "ok": true,
+      "detail": "{\"course\":\"port\",\"weather\":\"clear\",\"selected\":7}"
+    },
+    {
+      "name": "pc/登录/远航 全流程无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "地图流程 shanghai-dawn 路线预览文案",
+      "ok": true,
+      "detail": "{\"details\":\"上海 · 浦江破晓 · 4.79 km · 约 1 分钟\",\"desc\":\"沿江穿过隧道，驶上大桥迎接晨光。\",\"start\":\"开始上海 · 浦江破晓\",\"pathLen\":7190,\"label\":\"上海 · 浦江破晓单程路线预览，青色为起点，橙色为终点\"}"
+    },
+    {
+      "name": "地图流程 shanghai-dawn 单程开赛/新车阵容/车号",
+      "ok": true,
+      "detail": "{\"course\":\"shanghai-dawn\",\"open\":true,\"LAPS\":1,\"hero\":{\"model\":6,\"setupRole\":\"轻量\"},\"rows\":[1,2,3,4,5,8],\"switchMs\":414,\"frames\":{\"n\":5,\"median\":116.70000000000073,\"p95\":150,\"max\":150,\"workN\":5,\"workMedian\":1.5,\"workP95\":1557.9,\"workMax\":1557.9}}"
+    },
+    {
+      "name": "地图流程 shanghai-dawn 切图耗时与帧耗时记录",
+      "ok": true,
+      "detail": "{\"switchMs\":414,\"frames\":{\"n\":5,\"median\":116.70000000000073,\"p95\":150,\"max\":150,\"workN\":5,\"workMedian\":1.5,\"workP95\":1557.9,\"workMax\":1557.9}}"
+    },
+    {
+      "name": "地图流程 shanghai-dawn 退出恢复原地图/天气/选车",
+      "ok": true,
+      "detail": "{\"back\":{\"course\":\"port\",\"weather\":\"clear\",\"selected\":6},\"before\":{\"course\":\"port\",\"weather\":\"clear\"}}"
+    },
+    {
+      "name": "地图流程 mist-descent 路线预览文案",
+      "ok": true,
+      "detail": "{\"details\":\"雾岭森林 · 4.63 km · 约 1 分钟\",\"desc\":\"从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。\",\"start\":\"开始雾岭下行\",\"pathLen\":7697,\"label\":\"雾岭下行单程路线预览，青色为起点，橙色为终点\"}"
+    },
+    {
+      "name": "地图流程 mist-descent 单程开赛/新车阵容/车号",
+      "ok": true,
+      "detail": "{\"course\":\"mist-descent\",\"open\":true,\"LAPS\":1,\"hero\":{\"model\":6,\"setupRole\":\"轻量\"},\"rows\":[1,2,3,4,5,8],\"switchMs\":683,\"frames\":{\"n\":3,\"median\":116.59999999999854,\"p95\":266.60000000000036,\"max\":266.60000000000036,\"workN\":3,\"workMedian\":1.2,\"workP95\":1.4,\"workMax\":1.4}}"
+    },
+    {
+      "name": "地图流程 mist-descent 切图耗时与帧耗时记录",
+      "ok": true,
+      "detail": "{\"switchMs\":683,\"frames\":{\"n\":3,\"median\":116.59999999999854,\"p95\":266.60000000000036,\"max\":266.60000000000036,\"workN\":3,\"workMedian\":1.2,\"workP95\":1.4,\"workMax\":1.4}}"
+    },
+    {
+      "name": "地图流程 mist-descent 退出恢复原地图/天气/选车",
+      "ok": true,
+      "detail": "{\"back\":{\"course\":\"port\",\"weather\":\"clear\",\"selected\":6},\"before\":{\"course\":\"port\",\"weather\":\"clear\"}}"
+    },
+    {
+      "name": "随机图：生成 R1/R2 地图码并保持所选车",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0RNMSVV\",\"course\":\"random-R1-0RNMSVV\",\"selected\":6}"
+    },
+    {
+      "name": "随机图新车上赛道并产生里程",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0RNMSVV\",\"d\":76.68437493660834,\"v\":58.54569875000021,\"hero\":{\"model\":6,\"setupRole\":\"轻量\"}}"
+    },
+    {
+      "name": "随机图退出首页保留地图码与选车",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0RNMSVV\",\"course\":\"random-R1-0RNMSVV\"}"
+    },
+    {
+      "name": "地图流程无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "断网：车库选远航并正常开赛行驶",
+      "ok": true,
+      "detail": "{\"selected\":7,\"dailyHidden\":true,\"d\":84.32824249724969,\"v\":56.22837499999955,\"gl\":{\"sh\":14,\"err\":[0]}}"
+    },
+    {
+      "name": "断网：上海单程与远航可游玩",
+      "ok": true,
+      "detail": "{\"course\":\"shanghai-dawn\",\"d\":58.53855523574545,\"switchMs\":177}"
+    },
+    {
+      "name": "断网流程无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "file:// 本地入口：L07 选车与上海可从本地打开游玩",
+      "ok": true,
+      "detail": "{\"proto\":\"file:\",\"switchMs\":1441,\"selected\":6,\"d\":77.74768336338654,\"gl\":{\"sh\":14,\"programs\":7,\"lost\":0}}"
+    },
+    {
+      "name": "file:// 流程无页面异常",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "screenshots": [
+    "shots/race-p375-out-流岚.png",
+    "shots/finish-p375-out-流岚.png",
+    "shots/race-p375-in-远航.png",
+    "shots/finish-p375-in-远航.png",
+    "shots/race-l667-out-远航.png",
+    "shots/finish-l667-out-远航.png",
+    "shots/race-l667-in-流岚.png",
+    "shots/finish-l667-in-流岚.png",
+    "shots/race-pc-out-流岚.png",
+    "shots/finish-pc-out-流岚.png",
+    "shots/race-pc-in-远航.png",
+    "shots/finish-pc-in-远航.png",
+    "shots/map-shanghai-L07.png",
+    "shots/map-mist-L07.png",
+    "shots/random-L07-race.png",
+    "shots/offline-V08-race.png",
+    "shots/file-L07-shanghai.png"
+  ]
+}

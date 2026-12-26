@@ -1,0 +1,1034 @@
+[
+  {
+    "scenario": {
+      "id": "port",
+      "line": "none",
+      "interval": 0.12,
+      "level": 1,
+      "model": 0
+    },
+    "before": {
+      "time": 173.32456796775318,
+      "wall": 82,
+      "vehicle": 1,
+      "aiAi": 0,
+      "ahead": 1,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        12168,
+        13901,
+        13462,
+        13310,
+        13523,
+        13995
+      ]
+    },
+    "after": {
+      "time": 173.32456796775318,
+      "wall": 82,
+      "vehicle": 1,
+      "aiAi": 0,
+      "ahead": 1,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        12168,
+        13901,
+        13462,
+        13310,
+        13523,
+        13995
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "port",
+      "line": "outer",
+      "interval": 0.12,
+      "level": 1,
+      "model": 0
+    },
+    "before": {
+      "time": 152.90320910933045,
+      "wall": 0,
+      "vehicle": 32,
+      "aiAi": 1,
+      "ahead": 24,
+      "behind": 8,
+      "rank": 3,
+      "progress": [
+        12168,
+        12189,
+        12061,
+        12084,
+        12128,
+        12356
+      ]
+    },
+    "after": {
+      "time": 151.9685423427757,
+      "wall": 0,
+      "vehicle": 14,
+      "aiAi": 0,
+      "ahead": 8,
+      "behind": 6,
+      "rank": 2,
+      "progress": [
+        12169,
+        12125,
+        12051,
+        12072,
+        12114,
+        12268
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "port",
+      "line": "inner",
+      "interval": 0.12,
+      "level": 1,
+      "model": 0
+    },
+    "before": {
+      "time": 141.60244590716235,
+      "wall": 0,
+      "vehicle": 14,
+      "aiAi": 4,
+      "ahead": 9,
+      "behind": 5,
+      "rank": 1,
+      "progress": [
+        12169,
+        12081,
+        12036,
+        12030,
+        12085,
+        12129
+      ]
+    },
+    "after": {
+      "time": 141.56078810902156,
+      "wall": 0,
+      "vehicle": 13,
+      "aiAi": 6,
+      "ahead": 9,
+      "behind": 4,
+      "rank": 1,
+      "progress": [
+        12169,
+        12060,
+        12031,
+        12043,
+        12068,
+        12128
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "port",
+      "line": "none",
+      "interval": 0.12,
+      "level": 1,
+      "model": 7
+    },
+    "before": {
+      "time": 170.17887695963566,
+      "wall": 82,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        12168,
+        13643,
+        13220,
+        13056,
+        13261,
+        13732
+      ]
+    },
+    "after": {
+      "time": 170.17887695963566,
+      "wall": 82,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        12168,
+        13643,
+        13220,
+        13056,
+        13261,
+        13732
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "port",
+      "line": "outer",
+      "interval": 0.12,
+      "level": 1,
+      "model": 7
+    },
+    "before": {
+      "time": 148.80394693779235,
+      "wall": 0,
+      "vehicle": 26,
+      "aiAi": 5,
+      "ahead": 16,
+      "behind": 10,
+      "rank": 1,
+      "progress": [
+        12168,
+        12078,
+        12064,
+        12053,
+        12105,
+        12149
+      ]
+    },
+    "after": {
+      "time": 147.80490222962987,
+      "wall": 0,
+      "vehicle": 12,
+      "aiAi": 0,
+      "ahead": 8,
+      "behind": 4,
+      "rank": 1,
+      "progress": [
+        12168,
+        12079,
+        12066,
+        12057,
+        12106,
+        12150
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "port",
+      "line": "inner",
+      "interval": 0.12,
+      "level": 1,
+      "model": 7
+    },
+    "before": {
+      "time": 137.55284931917734,
+      "wall": 0,
+      "vehicle": 5,
+      "aiAi": 4,
+      "ahead": 3,
+      "behind": 2,
+      "rank": 1,
+      "progress": [
+        12168,
+        12044,
+        12035,
+        12024,
+        12072,
+        12114
+      ]
+    },
+    "after": {
+      "time": 137.42861483776883,
+      "wall": 0,
+      "vehicle": 5,
+      "aiAi": 3,
+      "ahead": 3,
+      "behind": 2,
+      "rank": 1,
+      "progress": [
+        12168,
+        12066,
+        12008,
+        12034,
+        12052,
+        12114
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "port",
+      "line": "none",
+      "interval": 0.12,
+      "level": 2,
+      "model": 0
+    },
+    "before": {
+      "time": 176.24318355913826,
+      "wall": 97,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        12169,
+        15939,
+        15477,
+        15382,
+        15896,
+        16579
+      ]
+    },
+    "after": {
+      "time": 176.24318355913826,
+      "wall": 97,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        12169,
+        15939,
+        15477,
+        15382,
+        15896,
+        16579
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "port",
+      "line": "outer",
+      "interval": 0.12,
+      "level": 2,
+      "model": 0
+    },
+    "before": {
+      "time": 151.9130221409659,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        12168,
+        13669,
+        13292,
+        13215,
+        13680,
+        14279
+      ]
+    },
+    "after": {
+      "time": 151.9130221409659,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        12168,
+        13669,
+        13292,
+        13215,
+        13680,
+        14279
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "port",
+      "line": "inner",
+      "interval": 0.12,
+      "level": 2,
+      "model": 0
+    },
+    "before": {
+      "time": 141.32148226037268,
+      "wall": 0,
+      "vehicle": 2,
+      "aiAi": 0,
+      "ahead": 1,
+      "behind": 1,
+      "rank": 6,
+      "progress": [
+        12168,
+        12696,
+        12370,
+        12309,
+        12733,
+        13251
+      ]
+    },
+    "after": {
+      "time": 141.271218678327,
+      "wall": 0,
+      "vehicle": 2,
+      "aiAi": 0,
+      "ahead": 1,
+      "behind": 1,
+      "rank": 6,
+      "progress": [
+        12168,
+        12692,
+        12365,
+        12297,
+        12728,
+        13246
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "port",
+      "line": "none",
+      "interval": 0.12,
+      "level": 2,
+      "model": 7
+    },
+    "before": {
+      "time": 174.03942493848592,
+      "wall": 98,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        12168,
+        15732,
+        15286,
+        15205,
+        15696,
+        16350
+      ]
+    },
+    "after": {
+      "time": 174.03942493848592,
+      "wall": 98,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        12168,
+        15732,
+        15286,
+        15205,
+        15696,
+        16350
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "port",
+      "line": "outer",
+      "interval": 0.12,
+      "level": 2,
+      "model": 7
+    },
+    "before": {
+      "time": 147.81441749308033,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        12168,
+        13282,
+        12936,
+        12868,
+        13316,
+        13882
+      ]
+    },
+    "after": {
+      "time": 147.81441749308033,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        12168,
+        13282,
+        12936,
+        12868,
+        13316,
+        13882
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "port",
+      "line": "inner",
+      "interval": 0.12,
+      "level": 2,
+      "model": 7
+    },
+    "before": {
+      "time": 137.32038230565192,
+      "wall": 0,
+      "vehicle": 5,
+      "aiAi": 0,
+      "ahead": 4,
+      "behind": 1,
+      "rank": 4,
+      "progress": [
+        12168,
+        12306,
+        12057,
+        12075,
+        12379,
+        12871
+      ]
+    },
+    "after": {
+      "time": 137.69232907101443,
+      "wall": 0,
+      "vehicle": 6,
+      "aiAi": 0,
+      "ahead": 4,
+      "behind": 2,
+      "rank": 4,
+      "progress": [
+        12169,
+        12344,
+        12073,
+        12055,
+        12412,
+        12927
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "bay",
+      "line": "none",
+      "interval": 0.12,
+      "level": 1,
+      "model": 0
+    },
+    "before": {
+      "time": 202.37186981040992,
+      "wall": 101,
+      "vehicle": 4,
+      "aiAi": 1,
+      "ahead": 3,
+      "behind": 1,
+      "rank": 6,
+      "progress": [
+        13986,
+        17824,
+        16683,
+        16890,
+        17243,
+        17505
+      ]
+    },
+    "after": {
+      "time": 202.36890907508337,
+      "wall": 101,
+      "vehicle": 4,
+      "aiAi": 0,
+      "ahead": 3,
+      "behind": 1,
+      "rank": 6,
+      "progress": [
+        13986,
+        17824,
+        16728,
+        16755,
+        17243,
+        17505
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "bay",
+      "line": "outer",
+      "interval": 0.12,
+      "level": 1,
+      "model": 0
+    },
+    "before": {
+      "time": 174.58209598096795,
+      "wall": 0,
+      "vehicle": 10,
+      "aiAi": 0,
+      "ahead": 4,
+      "behind": 6,
+      "rank": 6,
+      "progress": [
+        13986,
+        15383,
+        14242,
+        14523,
+        14814,
+        15084
+      ]
+    },
+    "after": {
+      "time": 173.6089856044904,
+      "wall": 0,
+      "vehicle": 9,
+      "aiAi": 0,
+      "ahead": 6,
+      "behind": 3,
+      "rank": 6,
+      "progress": [
+        13987,
+        15325,
+        14118,
+        14498,
+        14747,
+        14970
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "bay",
+      "line": "inner",
+      "interval": 0.12,
+      "level": 1,
+      "model": 0
+    },
+    "before": {
+      "time": 169.05163659180113,
+      "wall": 0,
+      "vehicle": 8,
+      "aiAi": 1,
+      "ahead": 7,
+      "behind": 1,
+      "rank": 4,
+      "progress": [
+        13987,
+        14924,
+        13912,
+        13882,
+        14326,
+        14587
+      ]
+    },
+    "after": {
+      "time": 169.2746360313625,
+      "wall": 0,
+      "vehicle": 6,
+      "aiAi": 1,
+      "ahead": 6,
+      "behind": 0,
+      "rank": 4,
+      "progress": [
+        13986,
+        14940,
+        13891,
+        13918,
+        14311,
+        14608
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "bay",
+      "line": "none",
+      "interval": 0.12,
+      "level": 1,
+      "model": 7
+    },
+    "before": {
+      "time": 199.16382210463135,
+      "wall": 102,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        13986,
+        17569,
+        16443,
+        16445,
+        16961,
+        17210
+      ]
+    },
+    "after": {
+      "time": 199.16382210463135,
+      "wall": 102,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        13986,
+        17569,
+        16443,
+        16445,
+        16961,
+        17210
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "bay",
+      "line": "outer",
+      "interval": 0.12,
+      "level": 1,
+      "model": 7
+    },
+    "before": {
+      "time": 168.32400720874185,
+      "wall": 0,
+      "vehicle": 10,
+      "aiAi": 1,
+      "ahead": 5,
+      "behind": 5,
+      "rank": 5,
+      "progress": [
+        13986,
+        14842,
+        13937,
+        14029,
+        14257,
+        14548
+      ]
+    },
+    "after": {
+      "time": 169.00083437099465,
+      "wall": 0,
+      "vehicle": 12,
+      "aiAi": 1,
+      "ahead": 8,
+      "behind": 4,
+      "rank": 4,
+      "progress": [
+        13987,
+        14901,
+        13935,
+        13981,
+        14173,
+        14582
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "bay",
+      "line": "inner",
+      "interval": 0.12,
+      "level": 1,
+      "model": 7
+    },
+    "before": {
+      "time": 163.48749496520117,
+      "wall": 0,
+      "vehicle": 3,
+      "aiAi": 1,
+      "ahead": 2,
+      "behind": 1,
+      "rank": 3,
+      "progress": [
+        13986,
+        14408,
+        13869,
+        13886,
+        13926,
+        14121
+      ]
+    },
+    "after": {
+      "time": 164.18149647522483,
+      "wall": 0,
+      "vehicle": 2,
+      "aiAi": 1,
+      "ahead": 1,
+      "behind": 1,
+      "rank": 3,
+      "progress": [
+        13986,
+        14468,
+        13886,
+        13910,
+        13898,
+        14184
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "bay",
+      "line": "none",
+      "interval": 0.12,
+      "level": 2,
+      "model": 0
+    },
+    "before": {
+      "time": 207.4051099932395,
+      "wall": 126,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        13986,
+        20587,
+        19324,
+        19330,
+        19337,
+        20381
+      ]
+    },
+    "after": {
+      "time": 207.4051099932395,
+      "wall": 126,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        13986,
+        20587,
+        19324,
+        19330,
+        19337,
+        20381
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "bay",
+      "line": "outer",
+      "interval": 0.12,
+      "level": 2,
+      "model": 0
+    },
+    "before": {
+      "time": 174.43660490608985,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        13986,
+        17287,
+        16111,
+        16363,
+        16328,
+        17133
+      ]
+    },
+    "after": {
+      "time": 174.43660490608985,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        13986,
+        17287,
+        16111,
+        16363,
+        16328,
+        17133
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "bay",
+      "line": "inner",
+      "interval": 0.12,
+      "level": 2,
+      "model": 0
+    },
+    "before": {
+      "time": 168.64771878903525,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        13986,
+        16712,
+        15632,
+        15614,
+        15572,
+        16552
+      ]
+    },
+    "after": {
+      "time": 168.64771878903525,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        13986,
+        16712,
+        15632,
+        15614,
+        15572,
+        16552
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "bay",
+      "line": "none",
+      "interval": 0.12,
+      "level": 2,
+      "model": 7
+    },
+    "before": {
+      "time": 205.30866763123373,
+      "wall": 128,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        13987,
+        20379,
+        19117,
+        19124,
+        19133,
+        20180
+      ]
+    },
+    "after": {
+      "time": 205.30866763123373,
+      "wall": 128,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        13987,
+        20379,
+        19117,
+        19124,
+        19133,
+        20180
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "bay",
+      "line": "outer",
+      "interval": 0.12,
+      "level": 2,
+      "model": 7
+    },
+    "before": {
+      "time": 167.62896268620779,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        13986,
+        16619,
+        15562,
+        15539,
+        15491,
+        16453
+      ]
+    },
+    "after": {
+      "time": 167.62896268620779,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        13986,
+        16619,
+        15562,
+        15539,
+        15491,
+        16453
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "bay",
+      "line": "inner",
+      "interval": 0.12,
+      "level": 2,
+      "model": 7
+    },
+    "before": {
+      "time": 164.05833989147655,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        13987,
+        16254,
+        15226,
+        15205,
+        15162,
+        16106
+      ]
+    },
+    "after": {
+      "time": 164.05833989147655,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        13987,
+        16254,
+        15226,
+        15205,
+        15162,
+        16106
+      ]
+    }
+  }
+]

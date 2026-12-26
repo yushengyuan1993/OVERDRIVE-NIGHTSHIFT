@@ -1,0 +1,3872 @@
+[
+  {
+    "scenario": {
+      "id": "altay-snowforest",
+      "line": "none",
+      "interval": 0.12,
+      "level": 1,
+      "model": 0
+    },
+    "before": {
+      "time": 62.035618533550924,
+      "wall": 1,
+      "vehicle": 5,
+      "aiAi": 2,
+      "ahead": 5,
+      "behind": 0,
+      "rank": 5,
+      "progress": [
+        4830,
+        5249,
+        5002,
+        5058,
+        4787,
+        4989
+      ]
+    },
+    "after": {
+      "time": 62.26389818357468,
+      "wall": 2,
+      "vehicle": 5,
+      "aiAi": 0,
+      "ahead": 5,
+      "behind": 0,
+      "rank": 5,
+      "progress": [
+        4830,
+        5272,
+        5027,
+        5112,
+        4802,
+        5067
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "altay-snowforest",
+      "line": "outer",
+      "interval": 0.12,
+      "level": 1,
+      "model": 0
+    },
+    "before": {
+      "time": 62.48980348937902,
+      "wall": 0,
+      "vehicle": 9,
+      "aiAi": 0,
+      "ahead": 5,
+      "behind": 4,
+      "rank": 5,
+      "progress": [
+        4830,
+        5296,
+        5019,
+        5091,
+        4774,
+        5048
+      ]
+    },
+    "after": {
+      "time": 62.6801835565756,
+      "wall": 0,
+      "vehicle": 12,
+      "aiAi": 0,
+      "ahead": 10,
+      "behind": 2,
+      "rank": 5,
+      "progress": [
+        4830,
+        5314,
+        5034,
+        5097,
+        4799,
+        5073
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "altay-snowforest",
+      "line": "outer",
+      "interval": 0.8,
+      "level": 1,
+      "model": 0
+    },
+    "before": {
+      "time": 60.973913253022104,
+      "wall": 2,
+      "vehicle": 2,
+      "aiAi": 1,
+      "ahead": 1,
+      "behind": 1,
+      "rank": 5,
+      "progress": [
+        4830,
+        5149,
+        4903,
+        4956,
+        4769,
+        4923
+      ]
+    },
+    "after": {
+      "time": 62.586798390031625,
+      "wall": 6,
+      "vehicle": 6,
+      "aiAi": 2,
+      "ahead": 2,
+      "behind": 4,
+      "rank": 5,
+      "progress": [
+        4830,
+        5306,
+        5023,
+        5102,
+        4830,
+        5058
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "altay-snowforest",
+      "line": "inner",
+      "interval": 0.12,
+      "level": 1,
+      "model": 0
+    },
+    "before": {
+      "time": 61.5965741936434,
+      "wall": 0,
+      "vehicle": 10,
+      "aiAi": 0,
+      "ahead": 10,
+      "behind": 0,
+      "rank": 5,
+      "progress": [
+        4830,
+        5205,
+        4954,
+        4957,
+        4777,
+        4983
+      ]
+    },
+    "after": {
+      "time": 61.46672732423912,
+      "wall": 0,
+      "vehicle": 9,
+      "aiAi": 0,
+      "ahead": 8,
+      "behind": 1,
+      "rank": 5,
+      "progress": [
+        4831,
+        5193,
+        4956,
+        4968,
+        4778,
+        4972
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "altay-snowforest",
+      "line": "inner",
+      "interval": 0.8,
+      "level": 1,
+      "model": 0
+    },
+    "before": {
+      "time": 62.81094248197898,
+      "wall": 4,
+      "vehicle": 18,
+      "aiAi": 4,
+      "ahead": 14,
+      "behind": 4,
+      "rank": 5,
+      "progress": [
+        4830,
+        5327,
+        5024,
+        5086,
+        4815,
+        5084
+      ]
+    },
+    "after": {
+      "time": 61.786243174780054,
+      "wall": 2,
+      "vehicle": 11,
+      "aiAi": 2,
+      "ahead": 7,
+      "behind": 4,
+      "rank": 5,
+      "progress": [
+        4830,
+        5223,
+        4980,
+        4993,
+        4770,
+        4999
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "altay-snowforest",
+      "line": "none",
+      "interval": 0.12,
+      "level": 1,
+      "model": 6
+    },
+    "before": {
+      "time": 62.81251004592939,
+      "wall": 0,
+      "vehicle": 3,
+      "aiAi": 0,
+      "ahead": 1,
+      "behind": 2,
+      "rank": 5,
+      "progress": [
+        4830,
+        5320,
+        5069,
+        5129,
+        4796,
+        5101
+      ]
+    },
+    "after": {
+      "time": 62.80348477120109,
+      "wall": 1,
+      "vehicle": 12,
+      "aiAi": 2,
+      "ahead": 10,
+      "behind": 2,
+      "rank": 5,
+      "progress": [
+        4830,
+        5319,
+        5078,
+        5056,
+        4774,
+        5100
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "altay-snowforest",
+      "line": "outer",
+      "interval": 0.12,
+      "level": 1,
+      "model": 6
+    },
+    "before": {
+      "time": 63.31640260353501,
+      "wall": 0,
+      "vehicle": 13,
+      "aiAi": 0,
+      "ahead": 8,
+      "behind": 5,
+      "rank": 6,
+      "progress": [
+        4830,
+        5368,
+        5133,
+        5113,
+        4906,
+        5319
+      ]
+    },
+    "after": {
+      "time": 63.10601311380739,
+      "wall": 0,
+      "vehicle": 13,
+      "aiAi": 1,
+      "ahead": 8,
+      "behind": 5,
+      "rank": 5,
+      "progress": [
+        4830,
+        5349,
+        5076,
+        5143,
+        4794,
+        5299
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "altay-snowforest",
+      "line": "outer",
+      "interval": 0.8,
+      "level": 1,
+      "model": 6
+    },
+    "before": {
+      "time": 63.3893567515096,
+      "wall": 5,
+      "vehicle": 14,
+      "aiAi": 1,
+      "ahead": 6,
+      "behind": 8,
+      "rank": 6,
+      "progress": [
+        4830,
+        5342,
+        5114,
+        5162,
+        4904,
+        5114
+      ]
+    },
+    "after": {
+      "time": 63.87800626607312,
+      "wall": 8,
+      "vehicle": 11,
+      "aiAi": 1,
+      "ahead": 2,
+      "behind": 9,
+      "rank": 6,
+      "progress": [
+        4830,
+        5386,
+        5130,
+        5253,
+        4956,
+        5197
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "altay-snowforest",
+      "line": "inner",
+      "interval": 0.12,
+      "level": 1,
+      "model": 6
+    },
+    "before": {
+      "time": 62.573151295973226,
+      "wall": 0,
+      "vehicle": 17,
+      "aiAi": 1,
+      "ahead": 11,
+      "behind": 6,
+      "rank": 5,
+      "progress": [
+        4830,
+        5298,
+        5017,
+        5078,
+        4810,
+        5245
+      ]
+    },
+    "after": {
+      "time": 62.702595201682776,
+      "wall": 0,
+      "vehicle": 4,
+      "aiAi": 1,
+      "ahead": 3,
+      "behind": 1,
+      "rank": 5,
+      "progress": [
+        4830,
+        5311,
+        5046,
+        5154,
+        4786,
+        5258
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "altay-snowforest",
+      "line": "inner",
+      "interval": 0.8,
+      "level": 1,
+      "model": 6
+    },
+    "before": {
+      "time": 63.085951435400666,
+      "wall": 3,
+      "vehicle": 14,
+      "aiAi": 2,
+      "ahead": 4,
+      "behind": 10,
+      "rank": 5,
+      "progress": [
+        4830,
+        5243,
+        5066,
+        5168,
+        4822,
+        5205
+      ]
+    },
+    "after": {
+      "time": 63.40157232994857,
+      "wall": 4,
+      "vehicle": 11,
+      "aiAi": 1,
+      "ahead": 3,
+      "behind": 8,
+      "rank": 5,
+      "progress": [
+        4831,
+        5319,
+        5112,
+        5199,
+        4817,
+        5148
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "altay-snowforest",
+      "line": "none",
+      "interval": 0.12,
+      "level": 1,
+      "model": 7
+    },
+    "before": {
+      "time": 61.331331384420906,
+      "wall": 0,
+      "vehicle": 15,
+      "aiAi": 0,
+      "ahead": 13,
+      "behind": 2,
+      "rank": 5,
+      "progress": [
+        4830,
+        5180,
+        4944,
+        4942,
+        4766,
+        4960
+      ]
+    },
+    "after": {
+      "time": 60.306691571777165,
+      "wall": 0,
+      "vehicle": 15,
+      "aiAi": 2,
+      "ahead": 11,
+      "behind": 4,
+      "rank": 4,
+      "progress": [
+        4830,
+        5092,
+        4832,
+        4823,
+        4760,
+        4871
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "altay-snowforest",
+      "line": "outer",
+      "interval": 0.12,
+      "level": 1,
+      "model": 7
+    },
+    "before": {
+      "time": 60.99220862981194,
+      "wall": 0,
+      "vehicle": 6,
+      "aiAi": 2,
+      "ahead": 6,
+      "behind": 0,
+      "rank": 5,
+      "progress": [
+        4831,
+        5151,
+        4923,
+        5019,
+        4759,
+        4987
+      ]
+    },
+    "after": {
+      "time": 61.03692370542766,
+      "wall": 0,
+      "vehicle": 5,
+      "aiAi": 0,
+      "ahead": 4,
+      "behind": 1,
+      "rank": 5,
+      "progress": [
+        4830,
+        5155,
+        4904,
+        4941,
+        4758,
+        4935
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "altay-snowforest",
+      "line": "outer",
+      "interval": 0.8,
+      "level": 1,
+      "model": 7
+    },
+    "before": {
+      "time": 62.32982802748533,
+      "wall": 10,
+      "vehicle": 2,
+      "aiAi": 2,
+      "ahead": 2,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4830,
+        5279,
+        5016,
+        5119,
+        4839,
+        5074
+      ]
+    },
+    "after": {
+      "time": 62.32971255408725,
+      "wall": 10,
+      "vehicle": 2,
+      "aiAi": 2,
+      "ahead": 2,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4830,
+        5279,
+        5016,
+        5119,
+        4839,
+        5074
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "altay-snowforest",
+      "line": "inner",
+      "interval": 0.12,
+      "level": 1,
+      "model": 7
+    },
+    "before": {
+      "time": 60.446776408637774,
+      "wall": 0,
+      "vehicle": 16,
+      "aiAi": 1,
+      "ahead": 7,
+      "behind": 9,
+      "rank": 4,
+      "progress": [
+        4830,
+        5104,
+        4812,
+        4863,
+        4758,
+        4883
+      ]
+    },
+    "after": {
+      "time": 60.026354969943455,
+      "wall": 0,
+      "vehicle": 17,
+      "aiAi": 3,
+      "ahead": 13,
+      "behind": 4,
+      "rank": 4,
+      "progress": [
+        4831,
+        5068,
+        4814,
+        4851,
+        4757,
+        4848
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "altay-snowforest",
+      "line": "inner",
+      "interval": 0.8,
+      "level": 1,
+      "model": 7
+    },
+    "before": {
+      "time": 59.904464738565565,
+      "wall": 0,
+      "vehicle": 13,
+      "aiAi": 1,
+      "ahead": 10,
+      "behind": 3,
+      "rank": 2,
+      "progress": [
+        4830,
+        5057,
+        4815,
+        4827,
+        4759,
+        4823
+      ]
+    },
+    "after": {
+      "time": 60.550313573517094,
+      "wall": 8,
+      "vehicle": 9,
+      "aiAi": 4,
+      "ahead": 6,
+      "behind": 3,
+      "rank": 5,
+      "progress": [
+        4831,
+        5113,
+        4857,
+        4868,
+        4752,
+        4893
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "altay-snowforest",
+      "line": "none",
+      "interval": 0.12,
+      "level": 2,
+      "model": 0
+    },
+    "before": {
+      "time": 62.68720590861995,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4830,
+        5885,
+        5610,
+        5646,
+        5422,
+        5659
+      ]
+    },
+    "after": {
+      "time": 62.68720590861995,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4830,
+        5885,
+        5610,
+        5646,
+        5422,
+        5659
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "altay-snowforest",
+      "line": "outer",
+      "interval": 0.12,
+      "level": 2,
+      "model": 0
+    },
+    "before": {
+      "time": 63.07486900050536,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4830,
+        5926,
+        5649,
+        5682,
+        5456,
+        5695
+      ]
+    },
+    "after": {
+      "time": 63.07486900050536,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4830,
+        5926,
+        5649,
+        5682,
+        5456,
+        5695
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "altay-snowforest",
+      "line": "outer",
+      "interval": 0.8,
+      "level": 2,
+      "model": 0
+    },
+    "before": {
+      "time": 63.38167430846255,
+      "wall": 8,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4830,
+        5961,
+        5681,
+        5711,
+        5484,
+        5723
+      ]
+    },
+    "after": {
+      "time": 63.38167430846255,
+      "wall": 8,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4830,
+        5961,
+        5681,
+        5711,
+        5484,
+        5723
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "altay-snowforest",
+      "line": "inner",
+      "interval": 0.12,
+      "level": 2,
+      "model": 0
+    },
+    "before": {
+      "time": 62.63792354204369,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4830,
+        5880,
+        5605,
+        5641,
+        5418,
+        5654
+      ]
+    },
+    "after": {
+      "time": 62.63792354204369,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4830,
+        5880,
+        5605,
+        5641,
+        5418,
+        5654
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "altay-snowforest",
+      "line": "inner",
+      "interval": 0.8,
+      "level": 2,
+      "model": 0
+    },
+    "before": {
+      "time": 60.98289931889521,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4830,
+        5723,
+        5440,
+        5478,
+        5257,
+        5499
+      ]
+    },
+    "after": {
+      "time": 60.98289931889521,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4830,
+        5723,
+        5440,
+        5478,
+        5257,
+        5499
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "altay-snowforest",
+      "line": "none",
+      "interval": 0.12,
+      "level": 2,
+      "model": 6
+    },
+    "before": {
+      "time": 62.98513860179775,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4831,
+        5917,
+        5671,
+        5775,
+        5480,
+        5741
+      ]
+    },
+    "after": {
+      "time": 62.98513860179775,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4831,
+        5917,
+        5671,
+        5775,
+        5480,
+        5741
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "altay-snowforest",
+      "line": "outer",
+      "interval": 0.12,
+      "level": 2,
+      "model": 6
+    },
+    "before": {
+      "time": 63.49023964533013,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4830,
+        5973,
+        5722,
+        5824,
+        5524,
+        5787
+      ]
+    },
+    "after": {
+      "time": 63.49023964533013,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4830,
+        5973,
+        5722,
+        5824,
+        5524,
+        5787
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "altay-snowforest",
+      "line": "outer",
+      "interval": 0.8,
+      "level": 2,
+      "model": 6
+    },
+    "before": {
+      "time": 64.67105405408475,
+      "wall": 13,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4830,
+        6094,
+        5843,
+        5944,
+        5628,
+        5904
+      ]
+    },
+    "after": {
+      "time": 64.67105405408475,
+      "wall": 13,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4830,
+        6094,
+        5843,
+        5944,
+        5628,
+        5904
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "altay-snowforest",
+      "line": "inner",
+      "interval": 0.12,
+      "level": 2,
+      "model": 6
+    },
+    "before": {
+      "time": 62.90213763545145,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4830,
+        5908,
+        5662,
+        5767,
+        5473,
+        5734
+      ]
+    },
+    "after": {
+      "time": 62.90213763545145,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4830,
+        5908,
+        5662,
+        5767,
+        5473,
+        5734
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "altay-snowforest",
+      "line": "inner",
+      "interval": 0.8,
+      "level": 2,
+      "model": 6
+    },
+    "before": {
+      "time": 61.868701378686055,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4830,
+        5807,
+        5556,
+        5668,
+        5380,
+        5638
+      ]
+    },
+    "after": {
+      "time": 61.868701378686055,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4830,
+        5807,
+        5556,
+        5668,
+        5380,
+        5638
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "altay-snowforest",
+      "line": "none",
+      "interval": 0.12,
+      "level": 2,
+      "model": 7
+    },
+    "before": {
+      "time": 61.07386702535426,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4830,
+        5732,
+        5447,
+        5488,
+        5266,
+        5507
+      ]
+    },
+    "after": {
+      "time": 61.07386702535426,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4830,
+        5732,
+        5447,
+        5488,
+        5266,
+        5507
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "altay-snowforest",
+      "line": "outer",
+      "interval": 0.12,
+      "level": 2,
+      "model": 7
+    },
+    "before": {
+      "time": 61.483418234681864,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4831,
+        5771,
+        5487,
+        5531,
+        5309,
+        5546
+      ]
+    },
+    "after": {
+      "time": 61.483418234681864,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4831,
+        5771,
+        5487,
+        5531,
+        5309,
+        5546
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "altay-snowforest",
+      "line": "outer",
+      "interval": 0.8,
+      "level": 2,
+      "model": 7
+    },
+    "before": {
+      "time": 62.40995345178358,
+      "wall": 10,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4831,
+        5858,
+        5580,
+        5621,
+        5397,
+        5633
+      ]
+    },
+    "after": {
+      "time": 62.40995345178358,
+      "wall": 10,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4831,
+        5858,
+        5580,
+        5621,
+        5397,
+        5633
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "altay-snowforest",
+      "line": "inner",
+      "interval": 0.12,
+      "level": 2,
+      "model": 7
+    },
+    "before": {
+      "time": 61.00109468471583,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4831,
+        5725,
+        5441,
+        5480,
+        5259,
+        5501
+      ]
+    },
+    "after": {
+      "time": 61.00109468471583,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4831,
+        5725,
+        5441,
+        5480,
+        5259,
+        5501
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "altay-snowforest",
+      "line": "inner",
+      "interval": 0.8,
+      "level": 2,
+      "model": 7
+    },
+    "before": {
+      "time": 61.47759179624797,
+      "wall": 3,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4830,
+        5770,
+        5486,
+        5531,
+        5309,
+        5545
+      ]
+    },
+    "after": {
+      "time": 61.47759179624797,
+      "wall": 3,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4830,
+        5770,
+        5486,
+        5531,
+        5309,
+        5545
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "shanghai-dawn",
+      "line": "none",
+      "interval": 0.12,
+      "level": 1,
+      "model": 0
+    },
+    "before": {
+      "time": 62.27998779571129,
+      "wall": 1,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4791,
+        5633,
+        5092,
+        5244,
+        5272,
+        5635
+      ]
+    },
+    "after": {
+      "time": 62.02483228868797,
+      "wall": 1,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4791,
+        5610,
+        5072,
+        5242,
+        5268,
+        5611
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "shanghai-dawn",
+      "line": "outer",
+      "interval": 0.12,
+      "level": 1,
+      "model": 0
+    },
+    "before": {
+      "time": 61.71818274243288,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4792,
+        5583,
+        5043,
+        5194,
+        5222,
+        5584
+      ]
+    },
+    "after": {
+      "time": 61.44825314407472,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4791,
+        5559,
+        5023,
+        5190,
+        5217,
+        5560
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "shanghai-dawn",
+      "line": "outer",
+      "interval": 0.8,
+      "level": 1,
+      "model": 0
+    },
+    "before": {
+      "time": 61.836602042566895,
+      "wall": 4,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4791,
+        5594,
+        5053,
+        5205,
+        5232,
+        5595
+      ]
+    },
+    "after": {
+      "time": 61.845633588120684,
+      "wall": 4,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4791,
+        5594,
+        5057,
+        5226,
+        5252,
+        5596
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "shanghai-dawn",
+      "line": "inner",
+      "interval": 0.12,
+      "level": 1,
+      "model": 0
+    },
+    "before": {
+      "time": 61.62537426750201,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4792,
+        5575,
+        5036,
+        5186,
+        5214,
+        5576
+      ]
+    },
+    "after": {
+      "time": 61.36552497501318,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4791,
+        5551,
+        5017,
+        5182,
+        5210,
+        5552
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "shanghai-dawn",
+      "line": "inner",
+      "interval": 0.8,
+      "level": 1,
+      "model": 0
+    },
+    "before": {
+      "time": 60.91414090420302,
+      "wall": 2,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4791,
+        5512,
+        4978,
+        5139,
+        5174,
+        5512
+      ]
+    },
+    "after": {
+      "time": 60.8976080259677,
+      "wall": 2,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4791,
+        5511,
+        4980,
+        5138,
+        5172,
+        5511
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "shanghai-dawn",
+      "line": "none",
+      "interval": 0.12,
+      "level": 1,
+      "model": 6
+    },
+    "before": {
+      "time": 62.56127315918659,
+      "wall": 1,
+      "vehicle": 2,
+      "aiAi": 0,
+      "ahead": 1,
+      "behind": 1,
+      "rank": 6,
+      "progress": [
+        4791,
+        5659,
+        5112,
+        5295,
+        5322,
+        5661
+      ]
+    },
+    "after": {
+      "time": 62.60680629477601,
+      "wall": 1,
+      "vehicle": 2,
+      "aiAi": 0,
+      "ahead": 1,
+      "behind": 1,
+      "rank": 6,
+      "progress": [
+        4791,
+        5646,
+        5116,
+        5322,
+        5352,
+        5645
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "shanghai-dawn",
+      "line": "outer",
+      "interval": 0.12,
+      "level": 1,
+      "model": 6
+    },
+    "before": {
+      "time": 62.189186255926124,
+      "wall": 0,
+      "vehicle": 2,
+      "aiAi": 1,
+      "ahead": 1,
+      "behind": 1,
+      "rank": 6,
+      "progress": [
+        4791,
+        5636,
+        5035,
+        5244,
+        5285,
+        5640
+      ]
+    },
+    "after": {
+      "time": 62.2003960569103,
+      "wall": 0,
+      "vehicle": 2,
+      "aiAi": 0,
+      "ahead": 1,
+      "behind": 1,
+      "rank": 6,
+      "progress": [
+        4792,
+        5610,
+        5065,
+        5215,
+        5314,
+        5609
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "shanghai-dawn",
+      "line": "outer",
+      "interval": 0.8,
+      "level": 1,
+      "model": 6
+    },
+    "before": {
+      "time": 62.62835274702033,
+      "wall": 3,
+      "vehicle": 4,
+      "aiAi": 1,
+      "ahead": 1,
+      "behind": 3,
+      "rank": 6,
+      "progress": [
+        4791,
+        5554,
+        5108,
+        5325,
+        5356,
+        5621
+      ]
+    },
+    "after": {
+      "time": 62.629466353914694,
+      "wall": 3,
+      "vehicle": 4,
+      "aiAi": 1,
+      "ahead": 1,
+      "behind": 3,
+      "rank": 6,
+      "progress": [
+        4791,
+        5553,
+        5111,
+        5324,
+        5356,
+        5621
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "shanghai-dawn",
+      "line": "inner",
+      "interval": 0.12,
+      "level": 1,
+      "model": 6
+    },
+    "before": {
+      "time": 62.21837789855388,
+      "wall": 0,
+      "vehicle": 3,
+      "aiAi": 0,
+      "ahead": 1,
+      "behind": 2,
+      "rank": 6,
+      "progress": [
+        4792,
+        5639,
+        5086,
+        5278,
+        5316,
+        5643
+      ]
+    },
+    "after": {
+      "time": 62.33339181667784,
+      "wall": 0,
+      "vehicle": 3,
+      "aiAi": 0,
+      "ahead": 1,
+      "behind": 2,
+      "rank": 6,
+      "progress": [
+        4792,
+        5622,
+        5083,
+        5289,
+        5327,
+        5621
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "shanghai-dawn",
+      "line": "inner",
+      "interval": 0.8,
+      "level": 1,
+      "model": 6
+    },
+    "before": {
+      "time": 61.9791918490914,
+      "wall": 1,
+      "vehicle": 4,
+      "aiAi": 1,
+      "ahead": 1,
+      "behind": 3,
+      "rank": 6,
+      "progress": [
+        4791,
+        5498,
+        5049,
+        5260,
+        5292,
+        5562
+      ]
+    },
+    "after": {
+      "time": 61.980719517102415,
+      "wall": 1,
+      "vehicle": 4,
+      "aiAi": 1,
+      "ahead": 1,
+      "behind": 3,
+      "rank": 6,
+      "progress": [
+        4791,
+        5496,
+        5053,
+        5260,
+        5292,
+        5562
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "shanghai-dawn",
+      "line": "none",
+      "interval": 0.12,
+      "level": 1,
+      "model": 7
+    },
+    "before": {
+      "time": 59.89490134471608,
+      "wall": 1,
+      "vehicle": 1,
+      "aiAi": 0,
+      "ahead": 1,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4791,
+        5424,
+        4888,
+        5034,
+        5091,
+        5423
+      ]
+    },
+    "after": {
+      "time": 60.02194950491495,
+      "wall": 1,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4791,
+        5435,
+        4932,
+        5046,
+        5101,
+        5434
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "shanghai-dawn",
+      "line": "outer",
+      "interval": 0.12,
+      "level": 1,
+      "model": 7
+    },
+    "before": {
+      "time": 59.26423239619517,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4791,
+        5367,
+        4797,
+        4975,
+        5037,
+        5366
+      ]
+    },
+    "after": {
+      "time": 59.14030933579803,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4791,
+        5355,
+        4800,
+        4964,
+        5026,
+        5354
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "shanghai-dawn",
+      "line": "outer",
+      "interval": 0.8,
+      "level": 1,
+      "model": 7
+    },
+    "before": {
+      "time": 59.936853825456815,
+      "wall": 4,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4791,
+        5428,
+        4900,
+        5025,
+        5076,
+        5427
+      ]
+    },
+    "after": {
+      "time": 59.936853825456815,
+      "wall": 4,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4791,
+        5428,
+        4900,
+        5025,
+        5076,
+        5427
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "shanghai-dawn",
+      "line": "inner",
+      "interval": 0.12,
+      "level": 1,
+      "model": 7
+    },
+    "before": {
+      "time": 58.893239978575956,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4792,
+        5331,
+        4797,
+        4927,
+        5005,
+        5329
+      ]
+    },
+    "after": {
+      "time": 58.89324212690399,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4792,
+        5331,
+        4795,
+        4928,
+        5005,
+        5329
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "shanghai-dawn",
+      "line": "inner",
+      "interval": 0.8,
+      "level": 1,
+      "model": 7
+    },
+    "before": {
+      "time": 60.04655159558655,
+      "wall": 1,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4791,
+        5437,
+        4909,
+        5055,
+        5103,
+        5436
+      ]
+    },
+    "after": {
+      "time": 60.04655159558655,
+      "wall": 1,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4791,
+        5437,
+        4909,
+        5055,
+        5103,
+        5436
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "shanghai-dawn",
+      "line": "none",
+      "interval": 0.12,
+      "level": 2,
+      "model": 0
+    },
+    "before": {
+      "time": 62.80016734569503,
+      "wall": 2,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4792,
+        6215,
+        5733,
+        5877,
+        5799,
+        6197
+      ]
+    },
+    "after": {
+      "time": 62.80016734569503,
+      "wall": 2,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4792,
+        6215,
+        5733,
+        5877,
+        5799,
+        6197
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "shanghai-dawn",
+      "line": "outer",
+      "interval": 0.12,
+      "level": 2,
+      "model": 0
+    },
+    "before": {
+      "time": 62.25081161178108,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4792,
+        6163,
+        5680,
+        5825,
+        5749,
+        6145
+      ]
+    },
+    "after": {
+      "time": 62.25081161178108,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4792,
+        6163,
+        5680,
+        5825,
+        5749,
+        6145
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "shanghai-dawn",
+      "line": "outer",
+      "interval": 0.8,
+      "level": 2,
+      "model": 0
+    },
+    "before": {
+      "time": 62.1094772991557,
+      "wall": 2,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4792,
+        6149,
+        5666,
+        5812,
+        5736,
+        6132
+      ]
+    },
+    "after": {
+      "time": 62.1094772991557,
+      "wall": 2,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4792,
+        6149,
+        5666,
+        5812,
+        5736,
+        6132
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "shanghai-dawn",
+      "line": "inner",
+      "interval": 0.12,
+      "level": 2,
+      "model": 0
+    },
+    "before": {
+      "time": 62.179283404118415,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4791,
+        6156,
+        5672,
+        5818,
+        5742,
+        6138
+      ]
+    },
+    "after": {
+      "time": 62.179283404118415,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4791,
+        6156,
+        5672,
+        5818,
+        5742,
+        6138
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "shanghai-dawn",
+      "line": "inner",
+      "interval": 0.8,
+      "level": 2,
+      "model": 0
+    },
+    "before": {
+      "time": 61.803116353924366,
+      "wall": 2,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4791,
+        6120,
+        5637,
+        5782,
+        5707,
+        6103
+      ]
+    },
+    "after": {
+      "time": 61.803116353924366,
+      "wall": 2,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4791,
+        6120,
+        5637,
+        5782,
+        5707,
+        6103
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "shanghai-dawn",
+      "line": "none",
+      "interval": 0.12,
+      "level": 2,
+      "model": 6
+    },
+    "before": {
+      "time": 63.047597878972134,
+      "wall": 2,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4791,
+        6238,
+        5752,
+        5904,
+        5821,
+        6220
+      ]
+    },
+    "after": {
+      "time": 63.047597878972134,
+      "wall": 2,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4791,
+        6238,
+        5751,
+        5904,
+        5821,
+        6220
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "shanghai-dawn",
+      "line": "outer",
+      "interval": 0.12,
+      "level": 2,
+      "model": 6
+    },
+    "before": {
+      "time": 62.52280969614344,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4791,
+        6188,
+        5701,
+        5854,
+        5774,
+        6170
+      ]
+    },
+    "after": {
+      "time": 62.52280969614344,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4791,
+        6188,
+        5700,
+        5854,
+        5773,
+        6170
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "shanghai-dawn",
+      "line": "outer",
+      "interval": 0.8,
+      "level": 2,
+      "model": 6
+    },
+    "before": {
+      "time": 62.40342223175879,
+      "wall": 4,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4791,
+        6177,
+        5690,
+        5843,
+        5763,
+        6159
+      ]
+    },
+    "after": {
+      "time": 62.40342223175879,
+      "wall": 4,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4791,
+        6177,
+        5689,
+        5843,
+        5762,
+        6159
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "shanghai-dawn",
+      "line": "inner",
+      "interval": 0.12,
+      "level": 2,
+      "model": 6
+    },
+    "before": {
+      "time": 62.44537995617089,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4791,
+        6181,
+        5694,
+        5847,
+        5767,
+        6163
+      ]
+    },
+    "after": {
+      "time": 62.44537995617089,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4791,
+        6181,
+        5693,
+        5847,
+        5766,
+        6163
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "shanghai-dawn",
+      "line": "inner",
+      "interval": 0.8,
+      "level": 2,
+      "model": 6
+    },
+    "before": {
+      "time": 61.68245859679374,
+      "wall": 2,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4791,
+        6108,
+        5620,
+        5773,
+        5696,
+        6091
+      ]
+    },
+    "after": {
+      "time": 61.68245859679374,
+      "wall": 2,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4791,
+        6108,
+        5619,
+        5773,
+        5695,
+        6091
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "shanghai-dawn",
+      "line": "none",
+      "interval": 0.12,
+      "level": 2,
+      "model": 7
+    },
+    "before": {
+      "time": 61.265403284783126,
+      "wall": 2,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4791,
+        6068,
+        5587,
+        5727,
+        5657,
+        6051
+      ]
+    },
+    "after": {
+      "time": 61.265403284783126,
+      "wall": 2,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4791,
+        6068,
+        5587,
+        5727,
+        5657,
+        6051
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "shanghai-dawn",
+      "line": "outer",
+      "interval": 0.12,
+      "level": 2,
+      "model": 7
+    },
+    "before": {
+      "time": 60.66203996977805,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4791,
+        6006,
+        5532,
+        5666,
+        5602,
+        5993
+      ]
+    },
+    "after": {
+      "time": 60.66203996977805,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4791,
+        6006,
+        5532,
+        5666,
+        5602,
+        5993
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "shanghai-dawn",
+      "line": "outer",
+      "interval": 0.8,
+      "level": 2,
+      "model": 7
+    },
+    "before": {
+      "time": 60.15121372993823,
+      "wall": 2,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4792,
+        5949,
+        5486,
+        5614,
+        5556,
+        5943
+      ]
+    },
+    "after": {
+      "time": 60.15121372993823,
+      "wall": 2,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4792,
+        5949,
+        5486,
+        5614,
+        5556,
+        5943
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "shanghai-dawn",
+      "line": "inner",
+      "interval": 0.12,
+      "level": 2,
+      "model": 7
+    },
+    "before": {
+      "time": 60.57890704773447,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4791,
+        5996,
+        5525,
+        5657,
+        5594,
+        5985
+      ]
+    },
+    "after": {
+      "time": 60.57890704773447,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4791,
+        5996,
+        5525,
+        5657,
+        5594,
+        5985
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "shanghai-dawn",
+      "line": "inner",
+      "interval": 0.8,
+      "level": 2,
+      "model": 7
+    },
+    "before": {
+      "time": 61.06788294711092,
+      "wall": 2,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4792,
+        6049,
+        5570,
+        5707,
+        5639,
+        6033
+      ]
+    },
+    "after": {
+      "time": 61.06788294711092,
+      "wall": 2,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4792,
+        6049,
+        5570,
+        5707,
+        5639,
+        6033
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "mist-descent",
+      "line": "none",
+      "interval": 0.12,
+      "level": 1,
+      "model": 0
+    },
+    "before": {
+      "time": 60.78813147621755,
+      "wall": 3,
+      "vehicle": 2,
+      "aiAi": 0,
+      "ahead": 1,
+      "behind": 1,
+      "rank": 6,
+      "progress": [
+        4629,
+        5235,
+        5022,
+        4826,
+        4774,
+        5051
+      ]
+    },
+    "after": {
+      "time": 60.823259346342525,
+      "wall": 3,
+      "vehicle": 2,
+      "aiAi": 0,
+      "ahead": 1,
+      "behind": 1,
+      "rank": 6,
+      "progress": [
+        4629,
+        5238,
+        5025,
+        4830,
+        4773,
+        5054
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "mist-descent",
+      "line": "outer",
+      "interval": 0.12,
+      "level": 1,
+      "model": 0
+    },
+    "before": {
+      "time": 59.26068294146781,
+      "wall": 0,
+      "vehicle": 7,
+      "aiAi": 0,
+      "ahead": 4,
+      "behind": 3,
+      "rank": 6,
+      "progress": [
+        4629,
+        5100,
+        4897,
+        4763,
+        4637,
+        4890
+      ]
+    },
+    "after": {
+      "time": 58.73106955224599,
+      "wall": 0,
+      "vehicle": 10,
+      "aiAi": 0,
+      "ahead": 8,
+      "behind": 2,
+      "rank": 6,
+      "progress": [
+        4629,
+        5010,
+        4793,
+        4721,
+        4642,
+        4862
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "mist-descent",
+      "line": "outer",
+      "interval": 0.8,
+      "level": 1,
+      "model": 0
+    },
+    "before": {
+      "time": 62.768810898726706,
+      "wall": 13,
+      "vehicle": 9,
+      "aiAi": 0,
+      "ahead": 7,
+      "behind": 2,
+      "rank": 6,
+      "progress": [
+        4629,
+        5412,
+        5162,
+        5065,
+        4917,
+        5281
+      ]
+    },
+    "after": {
+      "time": 61.532375979602804,
+      "wall": 10,
+      "vehicle": 10,
+      "aiAi": 0,
+      "ahead": 8,
+      "behind": 2,
+      "rank": 6,
+      "progress": [
+        4629,
+        5302,
+        5045,
+        4957,
+        4747,
+        5160
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "mist-descent",
+      "line": "inner",
+      "interval": 0.12,
+      "level": 1,
+      "model": 0
+    },
+    "before": {
+      "time": 58.48454779888361,
+      "wall": 0,
+      "vehicle": 10,
+      "aiAi": 0,
+      "ahead": 6,
+      "behind": 4,
+      "rank": 5,
+      "progress": [
+        4630,
+        5036,
+        4798,
+        4722,
+        4628,
+        4911
+      ]
+    },
+    "after": {
+      "time": 58.41127089103348,
+      "wall": 0,
+      "vehicle": 9,
+      "aiAi": 0,
+      "ahead": 7,
+      "behind": 2,
+      "rank": 6,
+      "progress": [
+        4629,
+        5026,
+        4789,
+        4723,
+        4648,
+        4858
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "mist-descent",
+      "line": "inner",
+      "interval": 0.8,
+      "level": 1,
+      "model": 0
+    },
+    "before": {
+      "time": 59.2332041104487,
+      "wall": 5,
+      "vehicle": 11,
+      "aiAi": 0,
+      "ahead": 6,
+      "behind": 5,
+      "rank": 6,
+      "progress": [
+        4629,
+        5097,
+        4819,
+        4760,
+        4652,
+        4944
+      ]
+    },
+    "after": {
+      "time": 59.456168190099426,
+      "wall": 6,
+      "vehicle": 11,
+      "aiAi": 2,
+      "ahead": 8,
+      "behind": 3,
+      "rank": 6,
+      "progress": [
+        4629,
+        5117,
+        4907,
+        4727,
+        4769,
+        4931
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "mist-descent",
+      "line": "none",
+      "interval": 0.12,
+      "level": 1,
+      "model": 6
+    },
+    "before": {
+      "time": 61.66844375701773,
+      "wall": 3,
+      "vehicle": 8,
+      "aiAi": 1,
+      "ahead": 6,
+      "behind": 2,
+      "rank": 6,
+      "progress": [
+        4630,
+        5311,
+        5045,
+        4986,
+        4861,
+        5166
+      ]
+    },
+    "after": {
+      "time": 58.938725039870896,
+      "wall": 1,
+      "vehicle": 5,
+      "aiAi": 0,
+      "ahead": 3,
+      "behind": 2,
+      "rank": 5,
+      "progress": [
+        4629,
+        5062,
+        4828,
+        4718,
+        4618,
+        4929
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "mist-descent",
+      "line": "outer",
+      "interval": 0.12,
+      "level": 1,
+      "model": 6
+    },
+    "before": {
+      "time": 59.94485544536215,
+      "wall": 0,
+      "vehicle": 12,
+      "aiAi": 1,
+      "ahead": 6,
+      "behind": 6,
+      "rank": 6,
+      "progress": [
+        4629,
+        5141,
+        4897,
+        4842,
+        4746,
+        4967
+      ]
+    },
+    "after": {
+      "time": 59.42445419549407,
+      "wall": 0,
+      "vehicle": 11,
+      "aiAi": 1,
+      "ahead": 8,
+      "behind": 3,
+      "rank": 6,
+      "progress": [
+        4629,
+        5036,
+        4844,
+        4794,
+        4683,
+        4986
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "mist-descent",
+      "line": "outer",
+      "interval": 0.8,
+      "level": 1,
+      "model": 6
+    },
+    "before": {
+      "time": 60.43603929692791,
+      "wall": 7,
+      "vehicle": 12,
+      "aiAi": 1,
+      "ahead": 9,
+      "behind": 3,
+      "rank": 6,
+      "progress": [
+        4629,
+        5199,
+        4949,
+        4845,
+        4747,
+        5057
+      ]
+    },
+    "after": {
+      "time": 60.86316105869732,
+      "wall": 12,
+      "vehicle": 9,
+      "aiAi": 2,
+      "ahead": 5,
+      "behind": 4,
+      "rank": 6,
+      "progress": [
+        4629,
+        5236,
+        5007,
+        4818,
+        4715,
+        5124
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "mist-descent",
+      "line": "inner",
+      "interval": 0.12,
+      "level": 1,
+      "model": 6
+    },
+    "before": {
+      "time": 58.8188352516385,
+      "wall": 0,
+      "vehicle": 15,
+      "aiAi": 0,
+      "ahead": 10,
+      "behind": 5,
+      "rank": 6,
+      "progress": [
+        4629,
+        5032,
+        4896,
+        4792,
+        4674,
+        4988
+      ]
+    },
+    "after": {
+      "time": 58.845978024176965,
+      "wall": 0,
+      "vehicle": 10,
+      "aiAi": 0,
+      "ahead": 8,
+      "behind": 2,
+      "rank": 6,
+      "progress": [
+        4629,
+        5042,
+        4812,
+        4735,
+        4682,
+        4915
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "mist-descent",
+      "line": "inner",
+      "interval": 0.8,
+      "level": 1,
+      "model": 6
+    },
+    "before": {
+      "time": 60.259662214570945,
+      "wall": 9,
+      "vehicle": 15,
+      "aiAi": 2,
+      "ahead": 8,
+      "behind": 7,
+      "rank": 6,
+      "progress": [
+        4630,
+        5116,
+        4906,
+        4842,
+        4760,
+        5066
+      ]
+    },
+    "after": {
+      "time": 60.10156691931557,
+      "wall": 4,
+      "vehicle": 20,
+      "aiAi": 2,
+      "ahead": 12,
+      "behind": 8,
+      "rank": 5,
+      "progress": [
+        4630,
+        5099,
+        4741,
+        4793,
+        4621,
+        5050
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "mist-descent",
+      "line": "none",
+      "interval": 0.12,
+      "level": 1,
+      "model": 7
+    },
+    "before": {
+      "time": 59.546623293133585,
+      "wall": 3,
+      "vehicle": 5,
+      "aiAi": 0,
+      "ahead": 2,
+      "behind": 3,
+      "rank": 6,
+      "progress": [
+        4629,
+        5125,
+        4866,
+        4724,
+        4764,
+        4968
+      ]
+    },
+    "after": {
+      "time": 59.69535242577543,
+      "wall": 4,
+      "vehicle": 5,
+      "aiAi": 0,
+      "ahead": 4,
+      "behind": 1,
+      "rank": 6,
+      "progress": [
+        4629,
+        5138,
+        4914,
+        4726,
+        4767,
+        4983
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "mist-descent",
+      "line": "outer",
+      "interval": 0.12,
+      "level": 1,
+      "model": 7
+    },
+    "before": {
+      "time": 58.08023531762774,
+      "wall": 0,
+      "vehicle": 11,
+      "aiAi": 0,
+      "ahead": 7,
+      "behind": 4,
+      "rank": 4,
+      "progress": [
+        4629,
+        4996,
+        4735,
+        4617,
+        4606,
+        4833
+      ]
+    },
+    "after": {
+      "time": 57.978897595300275,
+      "wall": 0,
+      "vehicle": 7,
+      "aiAi": 0,
+      "ahead": 4,
+      "behind": 3,
+      "rank": 4,
+      "progress": [
+        4629,
+        4987,
+        4742,
+        4621,
+        4612,
+        4845
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "mist-descent",
+      "line": "outer",
+      "interval": 0.8,
+      "level": 1,
+      "model": 7
+    },
+    "before": {
+      "time": 61.31254951470747,
+      "wall": 15,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4629,
+        5282,
+        5027,
+        4783,
+        4820,
+        5138
+      ]
+    },
+    "after": {
+      "time": 61.31254951470747,
+      "wall": 15,
+      "vehicle": 0,
+      "aiAi": 0,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4629,
+        5282,
+        5027,
+        4783,
+        4820,
+        5138
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "mist-descent",
+      "line": "inner",
+      "interval": 0.12,
+      "level": 1,
+      "model": 7
+    },
+    "before": {
+      "time": 57.000477438684385,
+      "wall": 0,
+      "vehicle": 7,
+      "aiAi": 0,
+      "ahead": 6,
+      "behind": 1,
+      "rank": 5,
+      "progress": [
+        4630,
+        4914,
+        4683,
+        4635,
+        4578,
+        4806
+      ]
+    },
+    "after": {
+      "time": 56.96131663247041,
+      "wall": 0,
+      "vehicle": 7,
+      "aiAi": 2,
+      "ahead": 5,
+      "behind": 2,
+      "rank": 5,
+      "progress": [
+        4629,
+        4915,
+        4688,
+        4645,
+        4592,
+        4818
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "mist-descent",
+      "line": "inner",
+      "interval": 0.8,
+      "level": 1,
+      "model": 7
+    },
+    "before": {
+      "time": 58.8962969902982,
+      "wall": 5,
+      "vehicle": 9,
+      "aiAi": 0,
+      "ahead": 6,
+      "behind": 3,
+      "rank": 6,
+      "progress": [
+        4629,
+        5068,
+        4837,
+        4704,
+        4646,
+        4917
+      ]
+    },
+    "after": {
+      "time": 58.136436217920355,
+      "wall": 4,
+      "vehicle": 7,
+      "aiAi": 0,
+      "ahead": 4,
+      "behind": 3,
+      "rank": 4,
+      "progress": [
+        4629,
+        5001,
+        4740,
+        4617,
+        4592,
+        4852
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "mist-descent",
+      "line": "none",
+      "interval": 0.12,
+      "level": 2,
+      "model": 0
+    },
+    "before": {
+      "time": 59.569773282629725,
+      "wall": 1,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4629,
+        5715,
+        5515,
+        5250,
+        5282,
+        5685
+      ]
+    },
+    "after": {
+      "time": 59.569773282629725,
+      "wall": 1,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4629,
+        5715,
+        5515,
+        5250,
+        5282,
+        5685
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "mist-descent",
+      "line": "outer",
+      "interval": 0.12,
+      "level": 2,
+      "model": 0
+    },
+    "before": {
+      "time": 59.42310870379581,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4629,
+        5700,
+        5500,
+        5234,
+        5268,
+        5670
+      ]
+    },
+    "after": {
+      "time": 59.42310870379581,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4629,
+        5700,
+        5500,
+        5234,
+        5268,
+        5670
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "mist-descent",
+      "line": "outer",
+      "interval": 0.8,
+      "level": 2,
+      "model": 0
+    },
+    "before": {
+      "time": 61.53180650479957,
+      "wall": 12,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4629,
+        5906,
+        5712,
+        5453,
+        5460,
+        5869
+      ]
+    },
+    "after": {
+      "time": 61.53180650479957,
+      "wall": 12,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4629,
+        5906,
+        5712,
+        5453,
+        5460,
+        5869
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "mist-descent",
+      "line": "inner",
+      "interval": 0.12,
+      "level": 2,
+      "model": 0
+    },
+    "before": {
+      "time": 58.89083871806345,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4629,
+        5646,
+        5450,
+        5173,
+        5214,
+        5615
+      ]
+    },
+    "after": {
+      "time": 58.89083871806345,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4629,
+        5646,
+        5450,
+        5173,
+        5214,
+        5615
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "mist-descent",
+      "line": "inner",
+      "interval": 0.8,
+      "level": 2,
+      "model": 0
+    },
+    "before": {
+      "time": 58.97826511772251,
+      "wall": 3,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4629,
+        5655,
+        5458,
+        5184,
+        5224,
+        5625
+      ]
+    },
+    "after": {
+      "time": 58.97826511772251,
+      "wall": 3,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4629,
+        5655,
+        5458,
+        5184,
+        5224,
+        5625
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "mist-descent",
+      "line": "none",
+      "interval": 0.12,
+      "level": 2,
+      "model": 6
+    },
+    "before": {
+      "time": 60.93147122258367,
+      "wall": 1,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4629,
+        5845,
+        5656,
+        5391,
+        5407,
+        5813
+      ]
+    },
+    "after": {
+      "time": 60.93147122258367,
+      "wall": 1,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4629,
+        5845,
+        5656,
+        5391,
+        5407,
+        5813
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "mist-descent",
+      "line": "outer",
+      "interval": 0.12,
+      "level": 2,
+      "model": 6
+    },
+    "before": {
+      "time": 59.293062534314295,
+      "wall": 0,
+      "vehicle": 3,
+      "aiAi": 1,
+      "ahead": 3,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4630,
+        5688,
+        5495,
+        5217,
+        5258,
+        5657
+      ]
+    },
+    "after": {
+      "time": 59.215693919116774,
+      "wall": 0,
+      "vehicle": 3,
+      "aiAi": 1,
+      "ahead": 3,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4629,
+        5679,
+        5487,
+        5221,
+        5250,
+        5649
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "mist-descent",
+      "line": "outer",
+      "interval": 0.8,
+      "level": 2,
+      "model": 6
+    },
+    "before": {
+      "time": 62.697121788133295,
+      "wall": 16,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4629,
+        6035,
+        5827,
+        5575,
+        5573,
+        5981
+      ]
+    },
+    "after": {
+      "time": 62.697121788133295,
+      "wall": 16,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4629,
+        6035,
+        5827,
+        5575,
+        5573,
+        5981
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "mist-descent",
+      "line": "inner",
+      "interval": 0.12,
+      "level": 2,
+      "model": 6
+    },
+    "before": {
+      "time": 58.57444810654326,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4629,
+        5612,
+        5421,
+        5141,
+        5180,
+        5580
+      ]
+    },
+    "after": {
+      "time": 58.57543838645987,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4630,
+        5612,
+        5421,
+        5142,
+        5181,
+        5580
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "mist-descent",
+      "line": "inner",
+      "interval": 0.8,
+      "level": 2,
+      "model": 6
+    },
+    "before": {
+      "time": 59.18598739186447,
+      "wall": 7,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4629,
+        5677,
+        5477,
+        5207,
+        5245,
+        5646
+      ]
+    },
+    "after": {
+      "time": 59.18619736344603,
+      "wall": 7,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4629,
+        5677,
+        5477,
+        5207,
+        5245,
+        5646
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "mist-descent",
+      "line": "none",
+      "interval": 0.12,
+      "level": 2,
+      "model": 7
+    },
+    "before": {
+      "time": 57.866415213554035,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4629,
+        5532,
+        5357,
+        5069,
+        5103,
+        5503
+      ]
+    },
+    "after": {
+      "time": 57.866415213554035,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4629,
+        5532,
+        5357,
+        5069,
+        5103,
+        5503
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "mist-descent",
+      "line": "outer",
+      "interval": 0.12,
+      "level": 2,
+      "model": 7
+    },
+    "before": {
+      "time": 57.95498110707267,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4629,
+        5542,
+        5365,
+        5078,
+        5113,
+        5512
+      ]
+    },
+    "after": {
+      "time": 57.95498110707267,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4629,
+        5542,
+        5365,
+        5078,
+        5113,
+        5512
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "mist-descent",
+      "line": "outer",
+      "interval": 0.8,
+      "level": 2,
+      "model": 7
+    },
+    "before": {
+      "time": 60.75457416951759,
+      "wall": 13,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4629,
+        5829,
+        5640,
+        5373,
+        5391,
+        5797
+      ]
+    },
+    "after": {
+      "time": 60.75457416951759,
+      "wall": 13,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4629,
+        5829,
+        5640,
+        5373,
+        5391,
+        5797
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "mist-descent",
+      "line": "inner",
+      "interval": 0.12,
+      "level": 2,
+      "model": 7
+    },
+    "before": {
+      "time": 57.60835344312814,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4630,
+        5505,
+        5334,
+        5045,
+        5077,
+        5478
+      ]
+    },
+    "after": {
+      "time": 57.60835344312814,
+      "wall": 0,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4630,
+        5505,
+        5334,
+        5045,
+        5077,
+        5478
+      ]
+    }
+  },
+  {
+    "scenario": {
+      "id": "mist-descent",
+      "line": "inner",
+      "interval": 0.8,
+      "level": 2,
+      "model": 7
+    },
+    "before": {
+      "time": 57.5370574592018,
+      "wall": 5,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4629,
+        5497,
+        5327,
+        5039,
+        5070,
+        5471
+      ]
+    },
+    "after": {
+      "time": 57.5370574592018,
+      "wall": 5,
+      "vehicle": 0,
+      "aiAi": 1,
+      "ahead": 0,
+      "behind": 0,
+      "rank": 6,
+      "progress": [
+        4629,
+        5497,
+        5327,
+        5039,
+        5070,
+        5471
+      ]
+    }
+  }
+]

@@ -1,0 +1,240 @@
+{
+  "speed": {
+    "altay-snowforest": {
+      "cases": 30,
+      "player": [
+        157,
+        112
+      ],
+      "aiToAi": [
+        27,
+        38
+      ],
+      "wall": [
+        59,
+        61
+      ],
+      "worsened": 2
+    },
+    "shanghai-dawn": {
+      "cases": 30,
+      "player": [
+        16,
+        16
+      ],
+      "aiToAi": [
+        3,
+        0
+      ],
+      "wall": [
+        38,
+        41
+      ],
+      "worsened": 2
+    }
+  },
+  "all-speed": {
+    "altay-snowforest": {
+      "cases": 30,
+      "player": [
+        157,
+        101
+      ],
+      "aiToAi": [
+        27,
+        6
+      ],
+      "wall": [
+        59,
+        66
+      ],
+      "worsened": 3
+    },
+    "shanghai-dawn": {
+      "cases": 30,
+      "player": [
+        16,
+        41
+      ],
+      "aiToAi": [
+        3,
+        0
+      ],
+      "wall": [
+        38,
+        34
+      ],
+      "worsened": 6
+    }
+  },
+  "tight": {
+    "altay-snowforest": {
+      "cases": 30,
+      "player": [
+        157,
+        127
+      ],
+      "aiToAi": [
+        27,
+        44
+      ],
+      "wall": [
+        59,
+        72
+      ],
+      "worsened": 6
+    },
+    "shanghai-dawn": {
+      "cases": 30,
+      "player": [
+        16,
+        18
+      ],
+      "aiToAi": [
+        3,
+        0
+      ],
+      "wall": [
+        38,
+        40
+      ],
+      "worsened": 3
+    }
+  },
+  "guard": {
+    "altay-snowforest": {
+      "cases": 30,
+      "player": [
+        157,
+        138
+      ],
+      "aiToAi": [
+        27,
+        15
+      ],
+      "wall": [
+        59,
+        67
+      ],
+      "worsened": 5
+    },
+    "shanghai-dawn": {
+      "cases": 30,
+      "player": [
+        16,
+        26
+      ],
+      "aiToAi": [
+        3,
+        1
+      ],
+      "wall": [
+        38,
+        34
+      ],
+      "worsened": 2
+    }
+  },
+  "mid": {
+    "altay-snowforest": {
+      "cases": 30,
+      "player": [
+        157,
+        133
+      ],
+      "aiToAi": [
+        27,
+        29
+      ],
+      "wall": [
+        59,
+        68
+      ],
+      "worsened": 4
+    },
+    "shanghai-dawn": {
+      "cases": 30,
+      "player": [
+        16,
+        20
+      ],
+      "aiToAi": [
+        3,
+        1
+      ],
+      "wall": [
+        38,
+        40
+      ],
+      "worsened": 2
+    }
+  },
+  "short": {
+    "altay-snowforest": {
+      "cases": 30,
+      "player": [
+        157,
+        136
+      ],
+      "aiToAi": [
+        27,
+        33
+      ],
+      "wall": [
+        59,
+        67
+      ],
+      "worsened": 4
+    },
+    "shanghai-dawn": {
+      "cases": 30,
+      "player": [
+        16,
+        26
+      ],
+      "aiToAi": [
+        3,
+        2
+      ],
+      "wall": [
+        38,
+        34
+      ],
+      "worsened": 2
+    }
+  },
+  "long": {
+    "altay-snowforest": {
+      "cases": 30,
+      "player": [
+        157,
+        120
+      ],
+      "aiToAi": [
+        27,
+        29
+      ],
+      "wall": [
+        59,
+        70
+      ],
+      "worsened": 3
+    },
+    "shanghai-dawn": {
+      "cases": 30,
+      "player": [
+        16,
+        17
+      ],
+      "aiToAi": [
+        3,
+        0
+      ],
+      "wall": [
+        38,
+        40
+      ],
+      "worsened": 2
+    }
+  }
+}

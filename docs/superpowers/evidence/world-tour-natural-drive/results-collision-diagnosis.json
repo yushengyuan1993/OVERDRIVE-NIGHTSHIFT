@@ -1,0 +1,42 @@
+{
+  "started": "2026-12-26T12:16:09.487Z",
+  "environment": "desktop Chrome headless / SwiftShader, simulated viewport, synthetic account",
+  "runs": [
+    {
+      "id": "altay-snowforest",
+      "view": "portrait",
+      "viewport": {
+        "width": 375,
+        "height": 667
+      },
+      "loggedIn": false,
+      "status": "passed",
+      "screenshots": [
+        "altay-snowforest-portrait-10.png",
+        "altay-snowforest-portrait-35.png",
+        "altay-snowforest-portrait-60.png",
+        "altay-snowforest-portrait-85.png"
+      ],
+      "finish": 58.79388014984421,
+      "elapsedWallMs": 76111,
+      "impacts": 14,
+      "impactSources": {
+        "wall": 1,
+        "vehicle": 13
+      },
+      "steerChanges": 116,
+      "frames": {
+        "n": 283,
+        "median": 250,
+        "p95": 416.7000000000007,
+        "max": 916.7000000000007,
+        "glErrors": [
+          0
+        ],
+        "contextLost": 0
+      },
+      "errors": []
+    }
+  ],
+  "ended": "2026-12-26T12:17:31.953Z"
+}

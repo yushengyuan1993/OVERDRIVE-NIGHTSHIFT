@@ -2567,6 +2567,12 @@ function resetRace(timed=false,rule=TRIAL_RULE_V1,mode='race'){
  drift={dir:0,angle:0,time:0,distance:0,total:0,lock:0,inside:0,guide:0,apex:0,bend:0};
  charge=.64;msg='';msgEnd=0;events.length=0;timeLeft=3;
 }
+// 近距离避免横切玩家；环线车群密集时优先保留原有对手避让，避免夹车。
+function avoidPlayerCutIn(c,player,target,traffic,open){
+ if(player.finish||player.eliminated||abs(player.d-c.d)>=12||(c.x-player.x)*(target-player.x)>=0)return target;
+ if(!open&&traffic.some(o=>o!==c&&o!==player&&!o.finish&&!o.eliminated&&abs(o.d-c.d)<12&&abs(o.x-c.x)<5))return target;
+ return c.x;
+}
 function pilot(c,dt){
  const i=c.id,driver=drivers[i],s=c.setup,k=ahead(c.d+38).k,now=ahead(c.d).k;
  const level=raceLevel(),expert=level===2;
@@ -2607,6 +2613,7 @@ function pilot(c,dt){
    if(o===c||o.finish||o.eliminated||abs(c.d-o.d)>8||abs(target-o.x)>3.5)continue;
    target=o.x+(c.x>o.x?3.5:-3.5);
  }
+ target=avoidPlayerCutIn(c,hero,target,cars,course.open);
  c.aim=clamp(target,-7,7);
  c.steer=clamp((c.aim-c.x)*.26,-1,1);
  c.dx=mix(c.dx,c.steer*(attack?14:12)+weather.gust,dt*4.6*handlingAt(c.d)*s.turn);

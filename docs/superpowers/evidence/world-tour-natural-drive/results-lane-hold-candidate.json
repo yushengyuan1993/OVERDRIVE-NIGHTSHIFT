@@ -1,0 +1,147 @@
+{
+  "started": "2026-12-26T13:16:14.546Z",
+  "environment": "desktop Chrome headless / SwiftShader, simulated viewport, synthetic account",
+  "runs": [
+    {
+      "id": "shanghai-dawn",
+      "view": "portrait",
+      "viewport": {
+        "width": 375,
+        "height": 667
+      },
+      "loggedIn": false,
+      "status": "passed",
+      "screenshots": [
+        "shanghai-dawn-portrait-10.png",
+        "shanghai-dawn-portrait-35.png",
+        "shanghai-dawn-portrait-60.png",
+        "shanghai-dawn-portrait-85.png"
+      ],
+      "finish": 62.3386749545673,
+      "elapsedWallMs": 81573,
+      "impacts": 2,
+      "impactSources": {
+        "wall": 2,
+        "vehicle": 0
+      },
+      "steerChanges": 57,
+      "frames": {
+        "n": 304,
+        "median": 233.39999999999418,
+        "p95": 416.6999999999971,
+        "max": 2316.600000000002,
+        "glErrors": [
+          0
+        ],
+        "contextLost": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "altay-snowforest",
+      "view": "landscape",
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "loggedIn": true,
+      "status": "passed",
+      "screenshots": [
+        "altay-snowforest-landscape-10.png",
+        "altay-snowforest-landscape-35.png",
+        "altay-snowforest-landscape-60.png",
+        "altay-snowforest-landscape-85.png"
+      ],
+      "finish": 59.26192395170611,
+      "elapsedWallMs": 120450,
+      "impacts": 11,
+      "impactSources": {
+        "wall": 3,
+        "vehicle": 8
+      },
+      "steerChanges": 120,
+      "frames": {
+        "n": 261,
+        "median": 433.3999999999942,
+        "p95": 633.3000000000029,
+        "max": 1149.9000000000087,
+        "glErrors": [
+          0
+        ],
+        "contextLost": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "shanghai-dawn",
+      "view": "landscape",
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "loggedIn": true,
+      "status": "passed",
+      "screenshots": [
+        "shanghai-dawn-landscape-10.png",
+        "shanghai-dawn-landscape-35.png",
+        "shanghai-dawn-landscape-60.png",
+        "shanghai-dawn-landscape-85.png"
+      ],
+      "finish": 62.226374263544606,
+      "elapsedWallMs": 94204,
+      "impacts": 2,
+      "impactSources": {
+        "wall": 2,
+        "vehicle": 0
+      },
+      "steerChanges": 58,
+      "frames": {
+        "n": 290,
+        "median": 283.3999999999942,
+        "p95": 516.6999999999998,
+        "max": 1683.300000000003,
+        "glErrors": [
+          0
+        ],
+        "contextLost": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "altay-snowforest",
+      "view": "portrait",
+      "viewport": {
+        "width": 375,
+        "height": 667
+      },
+      "loggedIn": false,
+      "status": "passed",
+      "screenshots": [
+        "altay-snowforest-portrait-10.png",
+        "altay-snowforest-portrait-35.png",
+        "altay-snowforest-portrait-60.png",
+        "altay-snowforest-portrait-85.png"
+      ],
+      "finish": 58.05801986417426,
+      "elapsedWallMs": 88747,
+      "impacts": 19,
+      "impactSources": {
+        "wall": 1,
+        "vehicle": 18
+      },
+      "steerChanges": 118,
+      "frames": {
+        "n": 271,
+        "median": 316.59999999999854,
+        "p95": 533.2999999999993,
+        "max": 999.8999999999942,
+        "glErrors": [
+          0
+        ],
+        "contextLost": 0
+      },
+      "errors": []
+    }
+  ],
+  "ended": "2026-12-26T13:22:56.377Z"
+}
