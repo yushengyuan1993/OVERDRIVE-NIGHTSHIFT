@@ -1,0 +1,491 @@
+{
+  "env": {
+    "date": "2026-12-26",
+    "liveUrl": "https://overdrive-nightshift-63026.app.workbuddy.host/?sharecode=QRQW5M6N5G",
+    "sourceSha256": "63e722d51c79a6c5ac585e921084c47eb01f5c17559f8fda6f1e0370627e9cad",
+    "artifactSha256": "5c40757d08b3d174713dd9874cc6b04f57afed9dd47694637c992e3330e1816b",
+    "liveHtmlSha256": "5c40757d08b3d174713dd9874cc6b04f57afed9dd47694637c992e3330e1816b",
+    "liveHttpStatus": 200,
+    "browser": "Playwright 1.66.0 + 桌面 Chrome 159.0.8154.113 headless (视口模拟，非实体手机)",
+    "viewports": [
+      "竖屏375x667(375x667,触控视口模拟)",
+      "横屏667x375(667x375,触控视口模拟)",
+      "PC1280x800(1280x800,桌面视口)"
+    ],
+    "account": 10007,
+    "sessionTokenHashes": [
+      "2545415e12b1",
+      "a5d6958a4fe7",
+      "f9df27d3679e"
+    ],
+    "notes": [
+      "桌面 Chrome 视口模拟，非实体手机；真实部署页面与真实云端 SDK/RPC/PostgreSQL。",
+      "音频观测仅通过 Web Audio 只读探针（内存注入，不改写线上 HTML）；不代表实体扬声器/人工试听通过。",
+      "登录态使用测试账号 10007 界面登录，验证后界面退出并撤销本次临时会话；仅记录 token SHA-256 前 12 位，不保存明文。",
+      "不点击上传/恢复/保存用户名/改密码/每日开始/分享/提交成绩；比赛仅启动、暂停、继续、退出，未冲线或提交成绩。"
+    ],
+    "liveHtmlBytes": 309848
+  },
+  "startedAt": "2026-12-26T07:56:39.731Z",
+  "elapsedSec": 519.9,
+  "total": 91,
+  "passed": 89,
+  "failed": 2,
+  "results": [
+    {
+      "item": "部署版本：线上 HTTP 200 且 HTML 与压缩部署产物逐字节一致",
+      "ok": true,
+      "detail": "{\"status\":200,\"bytes\":309848,\"artifact\":\"5c40757d08b3d174713dd9874cc6b04f57afed9dd47694637c992e3330e1816b\",\"live\":\"5c40757d08b3d174713dd9874cc6b04f57afed9dd47694637c992e3330e1816b\"}"
+    },
+    {
+      "item": "p375/未登录 首页：SDK 就绪、夜港高架、账号态与声音入口可达、无横向溢出",
+      "ok": true,
+      "detail": "{\"home\":{\"sdk\":true,\"course\":\"夜港高架\",\"label\":\"账号\",\"overflowX\":false},\"hSound\":{\"w\":164,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"sound\"}}"
+    },
+    {
+      "item": "p375/未登录 声音开关：AudioContext running、默认五路增益与首页 1 个 ambience",
+      "ok": true,
+      "detail": "{\"state\":\"running\",\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"live\":[{\"id\":12,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "item": "p375/未登录 音量设置：五路滑块/标签/值、按钮可达、弹窗不溢出",
+      "ok": true,
+      "detail": "{\"open\":true,\"inView\":true,\"scrollX\":true,\"rows\":[{\"name\":\"总音量\",\"val\":80,\"out\":\"80%\",\"aria\":\"总音量\"},{\"name\":\"背景音乐\",\"val\":40,\"out\":\"40%\",\"aria\":\"背景音乐\"},{\"name\":\"赛车音效\",\"val\":80,\"out\":\"80%\",\"aria\":\"赛车音效\"},{\"name\":\"环境音效\",\"val\":60,\"out\":\"60%\",\"aria\":\"环境音效\"},{\"name\":\"界面音效\",\"val\":60,\"out\":\"60%\",\"aria\":\"界面音效\"}],\"reset\":{\"h\":44,\"inView\":true},\"mute\":{\"h\":44,\"inView\":true},\"close\":{\"h\":44,\"inView\":true}}"
+    },
+    {
+      "item": "p375/未登录 总音量调零：仅 master 通道归零并写入设置",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"stored\":{\"on\":true,\"volumes\":[0,40,80,60,60]}}"
+    },
+    {
+      "item": "p375/未登录 总音量恢复默认：五路通道与设置恢复",
+      "ok": true,
+      "detail": "{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}"
+    },
+    {
+      "item": "p375/未登录 开赛：5 持续声源（4 振荡器+1 buffer，含半频低频层）与五路通道",
+      "ok": true,
+      "detail": "{\"live\":5,\"by\":{\"osc:triangle\":2,\"osc:sawtooth\":1,\"osc:sine\":1,\"buffer\":1},\"max\":6,\"body\":{\"id\":85,\"freq\":248.06,\"q\":0.7},\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "item": "p375/未登录 暂停：声源清零且无残留",
+      "ok": true,
+      "detail": "{\"live\":0,\"started\":87,\"stopped\":87}"
+    },
+    {
+      "item": "p375/未登录 继续：恢复 5 持续声源且不累积",
+      "ok": true,
+      "detail": "{\"live\":5,\"by\":{\"osc:triangle\":2,\"osc:sawtooth\":1,\"osc:sine\":1,\"buffer\":1},\"max\":6}"
+    },
+    {
+      "item": "p375/未登录 退出返回首页：仅剩 ambience",
+      "ok": true,
+      "detail": "{\"live\":[{\"id\":473,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "item": "p375/未登录 上海入口：5 持续声源、滨江江风生效",
+      "ok": true,
+      "detail": "{\"live\":5,\"river\":0.03516964285714286,\"echo\":0}"
+    },
+    {
+      "item": "p375/未登录 上海暂停：声源清零",
+      "ok": true,
+      "detail": "{\"live\":0}"
+    },
+    {
+      "item": "p375/未登录 雾岭入口：5 持续声源、无上海江风/回声残留",
+      "ok": true,
+      "detail": "{\"live\":5,\"river\":0,\"echo\":0}"
+    },
+    {
+      "item": "p375/未登录 雾岭退出：仅剩首页 ambience",
+      "ok": true,
+      "detail": "{\"live\":[{\"id\":880,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "item": "p375/未登录 全程只读边界：无写类 RPC、无页面异常",
+      "ok": true,
+      "detail": "{\"rpcCalls\":[],\"writes\":[],\"errors\":[]}"
+    },
+    {
+      "item": "p375/登录 首页：SDK 就绪、夜港高架、账号态与声音入口可达、无横向溢出",
+      "ok": true,
+      "detail": "{\"home\":{\"sdk\":true,\"course\":\"夜港高架\",\"label\":\"账号\",\"overflowX\":false},\"hSound\":{\"w\":164,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"sound\"}}"
+    },
+    {
+      "item": "p375/登录 测试账号 10007 界面登录：已登录/编号 10007、token 仅记录哈希",
+      "ok": true,
+      "detail": "{\"meta\":\"已登录 · 编号 10007 · bot\",\"label\":\"已登录\",\"inHidden\":false,\"outHidden\":true,\"myNo\":\"10007\",\"hasSession\":true,\"tokenHash\":\"2545415e12b1\"}"
+    },
+    {
+      "item": "p375/登录 声音开关：AudioContext running、默认五路增益与首页 1 个 ambience",
+      "ok": true,
+      "detail": "{\"state\":\"running\",\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"live\":[{\"id\":12,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "item": "p375/登录 音量设置：五路滑块/标签/值、按钮可达、弹窗不溢出",
+      "ok": true,
+      "detail": "{\"open\":true,\"inView\":true,\"scrollX\":true,\"rows\":[{\"name\":\"总音量\",\"val\":80,\"out\":\"80%\",\"aria\":\"总音量\"},{\"name\":\"背景音乐\",\"val\":40,\"out\":\"40%\",\"aria\":\"背景音乐\"},{\"name\":\"赛车音效\",\"val\":80,\"out\":\"80%\",\"aria\":\"赛车音效\"},{\"name\":\"环境音效\",\"val\":60,\"out\":\"60%\",\"aria\":\"环境音效\"},{\"name\":\"界面音效\",\"val\":60,\"out\":\"60%\",\"aria\":\"界面音效\"}],\"reset\":{\"h\":44,\"inView\":true},\"mute\":{\"h\":44,\"inView\":true},\"close\":{\"h\":44,\"inView\":true}}"
+    },
+    {
+      "item": "p375/登录 总音量调零：仅 master 通道归零并写入设置",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"stored\":{\"on\":true,\"volumes\":[0,40,80,60,60]}}"
+    },
+    {
+      "item": "p375/登录 总音量恢复默认：五路通道与设置恢复",
+      "ok": true,
+      "detail": "{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}"
+    },
+    {
+      "item": "p375/登录 开赛：5 持续声源（4 振荡器+1 buffer，含半频低频层）与五路通道",
+      "ok": true,
+      "detail": "{\"live\":5,\"by\":{\"osc:triangle\":2,\"osc:sawtooth\":1,\"osc:sine\":1,\"buffer\":1},\"max\":6,\"body\":{\"id\":81,\"freq\":248.06,\"q\":0.7},\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "item": "p375/登录 暂停：声源清零且无残留",
+      "ok": true,
+      "detail": "{\"live\":0,\"started\":97,\"stopped\":97}"
+    },
+    {
+      "item": "p375/登录 继续：恢复 5 持续声源且不累积",
+      "ok": true,
+      "detail": "{\"live\":5,\"by\":{\"osc:triangle\":2,\"osc:sawtooth\":1,\"osc:sine\":1,\"buffer\":1},\"max\":6}"
+    },
+    {
+      "item": "p375/登录 退出返回首页：仅剩 ambience",
+      "ok": true,
+      "detail": "{\"live\":[{\"id\":595,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "item": "p375/登录 上海入口：5 持续声源、滨江江风生效",
+      "ok": true,
+      "detail": "{\"live\":5,\"river\":0.03435714285714285,\"echo\":0}"
+    },
+    {
+      "item": "p375/登录 上海暂停：声源清零",
+      "ok": true,
+      "detail": "{\"live\":0}"
+    },
+    {
+      "item": "p375/登录 雾岭入口：5 持续声源、无上海江风/回声残留",
+      "ok": true,
+      "detail": "{\"live\":5,\"river\":0,\"echo\":0}"
+    },
+    {
+      "item": "p375/登录 雾岭退出：仅剩首页 ambience",
+      "ok": true,
+      "detail": "{\"live\":[{\"id\":985,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "item": "p375/登录 界面退出登录并清除本地会话",
+      "ok": true,
+      "detail": "{\"meta\":\"未登录 · 离线游玩不受影响\",\"label\":\"账号\",\"hasSession\":false}"
+    },
+    {
+      "item": "p375/登录 全程只读边界：无写类 RPC、无页面异常",
+      "ok": true,
+      "detail": "{\"rpcCalls\":[\"account_login_identity\",\"save_download\",\"session_revoke\"],\"writes\":[],\"errors\":[]}"
+    },
+    {
+      "item": "l667/未登录 首页：SDK 就绪、夜港高架、账号态与声音入口可达、无横向溢出",
+      "ok": true,
+      "detail": "{\"home\":{\"sdk\":true,\"course\":\"夜港高架\",\"label\":\"账号\",\"overflowX\":false},\"hSound\":{\"w\":164,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"sound\"}}"
+    },
+    {
+      "item": "l667/未登录 声音开关：AudioContext running、默认五路增益与首页 1 个 ambience",
+      "ok": true,
+      "detail": "{\"state\":\"running\",\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"live\":[{\"id\":12,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "item": "l667/未登录 音量设置：五路滑块/标签/值、按钮可达、弹窗不溢出",
+      "ok": true,
+      "detail": "{\"open\":true,\"inView\":true,\"scrollX\":true,\"rows\":[{\"name\":\"总音量\",\"val\":80,\"out\":\"80%\",\"aria\":\"总音量\"},{\"name\":\"背景音乐\",\"val\":40,\"out\":\"40%\",\"aria\":\"背景音乐\"},{\"name\":\"赛车音效\",\"val\":80,\"out\":\"80%\",\"aria\":\"赛车音效\"},{\"name\":\"环境音效\",\"val\":60,\"out\":\"60%\",\"aria\":\"环境音效\"},{\"name\":\"界面音效\",\"val\":60,\"out\":\"60%\",\"aria\":\"界面音效\"}],\"reset\":{\"h\":44,\"inView\":true},\"mute\":{\"h\":44,\"inView\":true},\"close\":{\"h\":44,\"inView\":true}}"
+    },
+    {
+      "item": "l667/未登录 总音量调零：仅 master 通道归零并写入设置",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"stored\":{\"on\":true,\"volumes\":[0,40,80,60,60]}}"
+    },
+    {
+      "item": "l667/未登录 总音量恢复默认：五路通道与设置恢复",
+      "ok": true,
+      "detail": "{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}"
+    },
+    {
+      "item": "l667/未登录 开赛：5 持续声源（4 振荡器+1 buffer，含半频低频层）与五路通道",
+      "ok": true,
+      "detail": "{\"live\":5,\"by\":{\"osc:triangle\":2,\"osc:sawtooth\":1,\"osc:sine\":1,\"buffer\":1},\"max\":6,\"body\":{\"id\":85,\"freq\":248.06,\"q\":0.7},\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "item": "l667/未登录 暂停：声源清零且无残留",
+      "ok": true,
+      "detail": "{\"live\":0,\"started\":121,\"stopped\":121}"
+    },
+    {
+      "item": "l667/未登录 继续：恢复 5 持续声源且不累积",
+      "ok": true,
+      "detail": "{\"live\":5,\"by\":{\"osc:triangle\":2,\"osc:sawtooth\":1,\"osc:sine\":1,\"buffer\":1},\"max\":6}"
+    },
+    {
+      "item": "l667/未登录 退出返回首页：仅剩 ambience",
+      "ok": true,
+      "detail": "{\"live\":[{\"id\":687,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "item": "l667/未登录 上海入口：5 持续声源、滨江江风生效",
+      "ok": true,
+      "detail": "{\"live\":5,\"river\":0.034937499999999996,\"echo\":0}"
+    },
+    {
+      "item": "l667/未登录 上海暂停：声源清零",
+      "ok": true,
+      "detail": "{\"live\":0}"
+    },
+    {
+      "item": "l667/未登录 雾岭入口：5 持续声源、无上海江风/回声残留",
+      "ok": true,
+      "detail": "{\"live\":5,\"river\":0,\"echo\":0}"
+    },
+    {
+      "item": "l667/未登录 雾岭退出：仅剩首页 ambience",
+      "ok": true,
+      "detail": "{\"live\":[{\"id\":1095,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "item": "l667/未登录 全程只读边界：无写类 RPC、无页面异常",
+      "ok": true,
+      "detail": "{\"rpcCalls\":[],\"writes\":[],\"errors\":[]}"
+    },
+    {
+      "item": "l667/登录 首页：SDK 就绪、夜港高架、账号态与声音入口可达、无横向溢出",
+      "ok": true,
+      "detail": "{\"home\":{\"sdk\":true,\"course\":\"夜港高架\",\"label\":\"账号\",\"overflowX\":false},\"hSound\":{\"w\":164,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"sound\"}}"
+    },
+    {
+      "item": "l667/登录 测试账号 10007 界面登录：已登录/编号 10007、token 仅记录哈希",
+      "ok": true,
+      "detail": "{\"meta\":\"已登录 · 编号 10007 · bot\",\"label\":\"已登录\",\"inHidden\":false,\"outHidden\":true,\"myNo\":\"10007\",\"hasSession\":true,\"tokenHash\":\"a5d6958a4fe7\"}"
+    },
+    {
+      "item": "l667/登录 声音开关：AudioContext running、默认五路增益与首页 1 个 ambience",
+      "ok": true,
+      "detail": "{\"state\":\"running\",\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"live\":[{\"id\":12,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "item": "l667/登录 音量设置：五路滑块/标签/值、按钮可达、弹窗不溢出",
+      "ok": true,
+      "detail": "{\"open\":true,\"inView\":true,\"scrollX\":true,\"rows\":[{\"name\":\"总音量\",\"val\":80,\"out\":\"80%\",\"aria\":\"总音量\"},{\"name\":\"背景音乐\",\"val\":40,\"out\":\"40%\",\"aria\":\"背景音乐\"},{\"name\":\"赛车音效\",\"val\":80,\"out\":\"80%\",\"aria\":\"赛车音效\"},{\"name\":\"环境音效\",\"val\":60,\"out\":\"60%\",\"aria\":\"环境音效\"},{\"name\":\"界面音效\",\"val\":60,\"out\":\"60%\",\"aria\":\"界面音效\"}],\"reset\":{\"h\":44,\"inView\":true},\"mute\":{\"h\":44,\"inView\":true},\"close\":{\"h\":44,\"inView\":true}}"
+    },
+    {
+      "item": "l667/登录 总音量调零：仅 master 通道归零并写入设置",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"stored\":{\"on\":true,\"volumes\":[0,40,80,60,60]}}"
+    },
+    {
+      "item": "l667/登录 总音量恢复默认：五路通道与设置恢复",
+      "ok": true,
+      "detail": "{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}"
+    },
+    {
+      "item": "l667/登录 开赛：5 持续声源（4 振荡器+1 buffer，含半频低频层）与五路通道",
+      "ok": true,
+      "detail": "{\"live\":5,\"by\":{\"osc:triangle\":2,\"osc:sawtooth\":1,\"osc:sine\":1,\"buffer\":1},\"max\":6,\"body\":{\"id\":81,\"freq\":248.06,\"q\":0.7},\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "item": "l667/登录 暂停：声源清零且无残留",
+      "ok": true,
+      "detail": "{\"live\":0,\"started\":119,\"stopped\":119}"
+    },
+    {
+      "item": "l667/登录 继续：恢复 5 持续声源且不累积",
+      "ok": true,
+      "detail": "{\"live\":5,\"by\":{\"osc:triangle\":2,\"osc:sawtooth\":1,\"osc:sine\":1,\"buffer\":1},\"max\":6}"
+    },
+    {
+      "item": "l667/登录 退出返回首页：仅剩 ambience",
+      "ok": true,
+      "detail": "{\"live\":[{\"id\":650,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "item": "l667/登录 上海入口：5 持续声源、滨江江风生效",
+      "ok": true,
+      "detail": "{\"live\":5,\"river\":0.032732142857142855,\"echo\":0}"
+    },
+    {
+      "item": "l667/登录 上海暂停：声源清零",
+      "ok": true,
+      "detail": "{\"live\":0}"
+    },
+    {
+      "item": "l667/登录 雾岭入口：5 持续声源、无上海江风/回声残留",
+      "ok": true,
+      "detail": "{\"live\":5,\"river\":0,\"echo\":0}"
+    },
+    {
+      "item": "l667/登录 雾岭退出：仅剩首页 ambience",
+      "ok": true,
+      "detail": "{\"live\":[{\"id\":1045,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "item": "l667/登录 界面退出登录并清除本地会话",
+      "ok": true,
+      "detail": "{\"meta\":\"未登录 · 离线游玩不受影响\",\"label\":\"账号\",\"hasSession\":false}"
+    },
+    {
+      "item": "l667/登录 全程只读边界：无写类 RPC、无页面异常",
+      "ok": true,
+      "detail": "{\"rpcCalls\":[\"account_login_identity\",\"save_download\",\"session_revoke\"],\"writes\":[],\"errors\":[]}"
+    },
+    {
+      "item": "pc/未登录 首页：SDK 就绪、夜港高架、账号态与声音入口可达、无横向溢出",
+      "ok": true,
+      "detail": "{\"home\":{\"sdk\":true,\"course\":\"夜港高架\",\"label\":\"账号\",\"overflowX\":false},\"hSound\":{\"w\":164,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"sound\"}}"
+    },
+    {
+      "item": "pc/未登录 声音开关：AudioContext running、默认五路增益与首页 1 个 ambience",
+      "ok": true,
+      "detail": "{\"state\":\"running\",\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"live\":[{\"id\":12,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "item": "pc/未登录 音量设置：五路滑块/标签/值、按钮可达、弹窗不溢出",
+      "ok": true,
+      "detail": "{\"open\":true,\"inView\":true,\"scrollX\":true,\"rows\":[{\"name\":\"总音量\",\"val\":80,\"out\":\"80%\",\"aria\":\"总音量\"},{\"name\":\"背景音乐\",\"val\":40,\"out\":\"40%\",\"aria\":\"背景音乐\"},{\"name\":\"赛车音效\",\"val\":80,\"out\":\"80%\",\"aria\":\"赛车音效\"},{\"name\":\"环境音效\",\"val\":60,\"out\":\"60%\",\"aria\":\"环境音效\"},{\"name\":\"界面音效\",\"val\":60,\"out\":\"60%\",\"aria\":\"界面音效\"}],\"reset\":{\"h\":44,\"inView\":true},\"mute\":{\"h\":44,\"inView\":true},\"close\":{\"h\":44,\"inView\":true}}"
+    },
+    {
+      "item": "pc/未登录 总音量调零：仅 master 通道归零并写入设置",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"stored\":{\"on\":true,\"volumes\":[0,40,80,60,60]}}"
+    },
+    {
+      "item": "pc/未登录 总音量恢复默认：五路通道与设置恢复",
+      "ok": true,
+      "detail": "{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}"
+    },
+    {
+      "item": "pc/未登录 开赛：5 持续声源（4 振荡器+1 buffer，含半频低频层）与五路通道",
+      "ok": true,
+      "detail": "{\"live\":5,\"by\":{\"osc:triangle\":2,\"osc:sawtooth\":1,\"osc:sine\":1,\"buffer\":1},\"max\":6,\"body\":{\"id\":105,\"freq\":248.06,\"q\":0.7},\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "item": "pc/未登录 暂停：声源清零且无残留",
+      "ok": true,
+      "detail": "{\"live\":0,\"started\":225,\"stopped\":225}"
+    },
+    {
+      "item": "pc/未登录 继续：恢复 5 持续声源且不累积",
+      "ok": false,
+      "detail": "{\"live\":5,\"by\":{\"osc:triangle\":2,\"osc:sawtooth\":1,\"osc:sine\":1,\"buffer\":1},\"max\":6}"
+    },
+    {
+      "item": "pc/未登录 退出返回首页：仅剩 ambience",
+      "ok": true,
+      "detail": "{\"live\":[{\"id\":1339,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "item": "pc/未登录 上海入口：5 持续声源、滨江江风生效",
+      "ok": true,
+      "detail": "{\"live\":5,\"river\":0.030875000000000003,\"echo\":0}"
+    },
+    {
+      "item": "pc/未登录 上海暂停：声源清零",
+      "ok": true,
+      "detail": "{\"live\":0}"
+    },
+    {
+      "item": "pc/未登录 雾岭入口：5 持续声源、无上海江风/回声残留",
+      "ok": true,
+      "detail": "{\"live\":5,\"river\":0,\"echo\":0}"
+    },
+    {
+      "item": "pc/未登录 雾岭退出：仅剩首页 ambience",
+      "ok": true,
+      "detail": "{\"live\":[{\"id\":1963,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "item": "pc/未登录 全程只读边界：无写类 RPC、无页面异常",
+      "ok": true,
+      "detail": "{\"rpcCalls\":[],\"writes\":[],\"errors\":[]}"
+    },
+    {
+      "item": "pc/登录 首页：SDK 就绪、夜港高架、账号态与声音入口可达、无横向溢出",
+      "ok": true,
+      "detail": "{\"home\":{\"sdk\":true,\"course\":\"夜港高架\",\"label\":\"账号\",\"overflowX\":false},\"hSound\":{\"w\":164,\"h\":44,\"inViewport\":true,\"hit\":true,\"hitEl\":\"sound\"}}"
+    },
+    {
+      "item": "pc/登录 测试账号 10007 界面登录：已登录/编号 10007、token 仅记录哈希",
+      "ok": true,
+      "detail": "{\"meta\":\"已登录 · 编号 10007 · bot\",\"label\":\"已登录\",\"inHidden\":false,\"outHidden\":true,\"myNo\":\"10007\",\"hasSession\":true,\"tokenHash\":\"f9df27d3679e\"}"
+    },
+    {
+      "item": "pc/登录 声音开关：AudioContext running、默认五路增益与首页 1 个 ambience",
+      "ok": true,
+      "detail": "{\"state\":\"running\",\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"live\":[{\"id\":12,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "item": "pc/登录 音量设置：五路滑块/标签/值、按钮可达、弹窗不溢出",
+      "ok": true,
+      "detail": "{\"open\":true,\"inView\":true,\"scrollX\":true,\"rows\":[{\"name\":\"总音量\",\"val\":80,\"out\":\"80%\",\"aria\":\"总音量\"},{\"name\":\"背景音乐\",\"val\":40,\"out\":\"40%\",\"aria\":\"背景音乐\"},{\"name\":\"赛车音效\",\"val\":80,\"out\":\"80%\",\"aria\":\"赛车音效\"},{\"name\":\"环境音效\",\"val\":60,\"out\":\"60%\",\"aria\":\"环境音效\"},{\"name\":\"界面音效\",\"val\":60,\"out\":\"60%\",\"aria\":\"界面音效\"}],\"reset\":{\"h\":44,\"inView\":true},\"mute\":{\"h\":44,\"inView\":true},\"close\":{\"h\":44,\"inView\":true}}"
+    },
+    {
+      "item": "pc/登录 总音量调零：仅 master 通道归零并写入设置",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"stored\":{\"on\":true,\"volumes\":[0,40,80,60,60]}}"
+    },
+    {
+      "item": "pc/登录 总音量恢复默认：五路通道与设置恢复",
+      "ok": true,
+      "detail": "{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}"
+    },
+    {
+      "item": "pc/登录 开赛：5 持续声源（4 振荡器+1 buffer，含半频低频层）与五路通道",
+      "ok": true,
+      "detail": "{\"live\":5,\"by\":{\"osc:triangle\":2,\"osc:sawtooth\":1,\"osc:sine\":1,\"buffer\":1},\"max\":6,\"body\":{\"id\":105,\"freq\":246.96,\"q\":0.7},\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "item": "pc/登录 暂停：声源清零且无残留",
+      "ok": true,
+      "detail": "{\"live\":0,\"started\":225,\"stopped\":225}"
+    },
+    {
+      "item": "pc/登录 继续：恢复 5 持续声源且不累积",
+      "ok": false,
+      "detail": "{\"live\":5,\"by\":{\"osc:triangle\":2,\"osc:sawtooth\":1,\"osc:sine\":1,\"buffer\":1},\"max\":6}"
+    },
+    {
+      "item": "pc/登录 退出返回首页：仅剩 ambience",
+      "ok": true,
+      "detail": "{\"live\":[{\"id\":1323,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "item": "pc/登录 上海入口：5 持续声源、滨江江风生效",
+      "ok": true,
+      "detail": "{\"live\":5,\"river\":0.03110714285714286,\"echo\":0}"
+    },
+    {
+      "item": "pc/登录 上海暂停：声源清零",
+      "ok": true,
+      "detail": "{\"live\":0}"
+    },
+    {
+      "item": "pc/登录 雾岭入口：5 持续声源、无上海江风/回声残留",
+      "ok": true,
+      "detail": "{\"live\":5,\"river\":0,\"echo\":0}"
+    },
+    {
+      "item": "pc/登录 雾岭退出：仅剩首页 ambience",
+      "ok": true,
+      "detail": "{\"live\":[{\"id\":1955,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "item": "pc/登录 界面退出登录并清除本地会话",
+      "ok": true,
+      "detail": "{\"meta\":\"未登录 · 离线游玩不受影响\",\"label\":\"账号\",\"hasSession\":false}"
+    },
+    {
+      "item": "pc/登录 全程只读边界：无写类 RPC、无页面异常",
+      "ok": true,
+      "detail": "{\"rpcCalls\":[\"account_login_identity\",\"save_download\",\"session_revoke\"],\"writes\":[],\"errors\":[]}"
+    }
+  ]
+}
