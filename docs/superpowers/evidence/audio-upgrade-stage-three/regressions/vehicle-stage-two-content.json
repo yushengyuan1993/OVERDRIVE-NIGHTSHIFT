@@ -1,0 +1,595 @@
+{
+  "passed": 40,
+  "total": 40,
+  "failed": 0,
+  "elapsedMs": 67415,
+  "method": "desktop Chrome headless + SwiftShader WebGL2 viewport simulation; in-page fixed-step update bench with cleared pads/solo car; real keyboard/DOM UI for trial/daily/audio; synthetic localStorage & in-memory SDK; no online writes",
+  "bench": {
+    "0": {
+      "role": "均衡",
+      "ratings": [
+        85,
+        85,
+        85,
+        85
+      ],
+      "samples": [
+        {
+          "t": 0.5,
+          "v": 10.5,
+          "d": 2.7
+        },
+        {
+          "t": 1,
+          "v": 21,
+          "d": 10.6
+        },
+        {
+          "t": 2,
+          "v": 42,
+          "d": 42.2
+        },
+        {
+          "t": 4,
+          "v": 74.738,
+          "d": 165.1
+        },
+        {
+          "t": 6,
+          "v": 77.847,
+          "d": 319.1
+        },
+        {
+          "t": 8,
+          "v": 77.993,
+          "d": 475
+        },
+        {
+          "t": 10,
+          "v": 78,
+          "d": 630.9
+        }
+      ]
+    },
+    "6": {
+      "role": "轻量",
+      "ratings": [
+        80,
+        99,
+        94,
+        88
+      ],
+      "samples": [
+        {
+          "t": 0.5,
+          "v": 12.705,
+          "d": 3.2
+        },
+        {
+          "t": 1,
+          "v": 25.41,
+          "d": 12.8
+        },
+        {
+          "t": 2,
+          "v": 50.82,
+          "d": 51
+        },
+        {
+          "t": 4,
+          "v": 75.568,
+          "d": 187.1
+        },
+        {
+          "t": 6,
+          "v": 76.885,
+          "d": 340.1
+        },
+        {
+          "t": 8,
+          "v": 76.947,
+          "d": 494
+        },
+        {
+          "t": 10,
+          "v": 76.95,
+          "d": 647.8
+        }
+      ]
+    },
+    "7": {
+      "role": "巡航",
+      "ratings": [
+        97,
+        78,
+        88,
+        80
+      ],
+      "samples": [
+        {
+          "t": 0.5,
+          "v": 9.398,
+          "d": 2.4
+        },
+        {
+          "t": 1,
+          "v": 18.795,
+          "d": 9.5
+        },
+        {
+          "t": 2,
+          "v": 37.59,
+          "d": 37.7
+        },
+        {
+          "t": 4,
+          "v": 73.539,
+          "d": 150.5
+        },
+        {
+          "t": 6,
+          "v": 80.193,
+          "d": 307.2
+        },
+        {
+          "t": 8,
+          "v": 80.505,
+          "d": 468
+        },
+        {
+          "t": 10,
+          "v": 80.519,
+          "d": 629
+        }
+      ]
+    }
+  },
+  "audio": {
+    "0": {
+      "expectIdle": 88,
+      "garageActive": [
+        {
+          "type": "triangle",
+          "freq": 88,
+          "stopped": false,
+          "active": true,
+          "created": 7
+        }
+      ],
+      "maxActiveGarage": 14,
+      "race": {
+        "speed": 26.60000000000007,
+        "activeRace": [
+          {
+            "type": "triangle",
+            "freq": 65.36,
+            "stopped": false,
+            "active": true,
+            "created": 23
+          },
+          {
+            "type": "sawtooth",
+            "freq": 131.9,
+            "stopped": false,
+            "active": true,
+            "created": 24
+          },
+          {
+            "type": "sine",
+            "freq": 32.68,
+            "stopped": false,
+            "active": true,
+            "created": 25
+          },
+          {
+            "type": "triangle",
+            "freq": 120.22,
+            "stopped": false,
+            "active": true,
+            "created": 26
+          }
+        ],
+        "pair": {
+          "core": {
+            "type": "triangle",
+            "freq": 65.36,
+            "stopped": false,
+            "active": true,
+            "created": 23
+          },
+          "rotor": {
+            "type": "sawtooth",
+            "freq": 131.9,
+            "stopped": false,
+            "active": true,
+            "created": 24
+          },
+          "ratio": 2.018
+        },
+        "maxActive": 26,
+        "totalOscs": 44
+      },
+      "homeActive": []
+    },
+    "6": {
+      "expectIdle": 106,
+      "garageActive": [
+        {
+          "type": "triangle",
+          "freq": 106,
+          "stopped": false,
+          "active": true,
+          "created": 7
+        }
+      ],
+      "maxActiveGarage": 14,
+      "race": {
+        "speed": 33.032999999999916,
+        "activeRace": [
+          {
+            "type": "triangle",
+            "freq": 86.67,
+            "stopped": false,
+            "active": true,
+            "created": 35
+          },
+          {
+            "type": "sine",
+            "freq": 204.54,
+            "stopped": false,
+            "active": true,
+            "created": 36
+          },
+          {
+            "type": "sine",
+            "freq": 43.33,
+            "stopped": false,
+            "active": true,
+            "created": 37
+          },
+          {
+            "type": "triangle",
+            "freq": 124.67,
+            "stopped": false,
+            "active": true,
+            "created": 38
+          }
+        ],
+        "pair": {
+          "core": {
+            "type": "triangle",
+            "freq": 86.67,
+            "stopped": false,
+            "active": true,
+            "created": 35
+          },
+          "rotor": {
+            "type": "sine",
+            "freq": 204.54,
+            "stopped": false,
+            "active": true,
+            "created": 36
+          },
+          "ratio": 2.36
+        },
+        "maxActive": 26,
+        "totalOscs": 56
+      },
+      "homeActive": []
+    },
+    "7": {
+      "expectIdle": 80,
+      "garageActive": [
+        {
+          "type": "triangle",
+          "freq": 80,
+          "stopped": false,
+          "active": true,
+          "created": 7
+        }
+      ],
+      "maxActiveGarage": 14,
+      "race": {
+        "speed": 23.49374999999992,
+        "activeRace": [
+          {
+            "type": "triangle",
+            "freq": 57.29,
+            "stopped": false,
+            "active": true,
+            "created": 37
+          },
+          {
+            "type": "sawtooth",
+            "freq": 99.68,
+            "stopped": false,
+            "active": true,
+            "created": 38
+          },
+          {
+            "type": "sine",
+            "freq": 28.64,
+            "stopped": false,
+            "active": true,
+            "created": 39
+          },
+          {
+            "type": "triangle",
+            "freq": 119.18,
+            "stopped": false,
+            "active": true,
+            "created": 40
+          }
+        ],
+        "pair": {
+          "core": {
+            "type": "triangle",
+            "freq": 57.29,
+            "stopped": false,
+            "active": true,
+            "created": 37
+          },
+          "rotor": {
+            "type": "sawtooth",
+            "freq": 99.68,
+            "stopped": false,
+            "active": true,
+            "created": 38
+          },
+          "ratio": 1.74
+        },
+        "maxActive": 26,
+        "totalOscs": 58
+      },
+      "homeActive": []
+    }
+  },
+  "daily": {
+    "6": {
+      "dailyRun": {
+        "id": "c7c8ad38-dcee-4d98-b12d-653ad8d336e5",
+        "mapCode": "R1-000LFVQ",
+        "climate": "clear"
+      },
+      "hero": {
+        "model": 6,
+        "setupRole": "均衡"
+      },
+      "trial": true,
+      "rule": 1,
+      "code": "R1-000LFVQ",
+      "rows": [
+        8
+      ],
+      "rpcs": [
+        "current_challenge",
+        "my_rank",
+        "claim_entry"
+      ]
+    },
+    "7": {
+      "dailyRun": {
+        "id": "2de0f4d3-740d-4c33-aabc-c5dbd36403ce",
+        "mapCode": "R1-000LFVQ",
+        "climate": "clear"
+      },
+      "hero": {
+        "model": 7,
+        "setupRole": "均衡"
+      },
+      "trial": true,
+      "rule": 1,
+      "code": "R1-000LFVQ",
+      "rows": [
+        9
+      ],
+      "rpcs": [
+        "current_challenge",
+        "my_rank",
+        "claim_entry"
+      ]
+    }
+  },
+  "results": [
+    {
+      "name": "直道性能 model0（A01）受控测试完成",
+      "ok": true,
+      "detail": "{\"role\":\"均衡\",\"ratings\":[85,85,85,85],\"samples\":[{\"t\":0.5,\"v\":10.5,\"d\":2.7},{\"t\":1,\"v\":21,\"d\":10.6},{\"t\":2,\"v\":42,\"d\":42.2},{\"t\":4,\"v\":74.738,\"d\":165.1},{\"t\":6,\"v\":77.847,\"d\":319.1},{\"t\":8,\"v\":77.993,\"d\":475},{\"t\":10,\"v\":78,\"d\":630.9}],\"gl\":{\"shaders\":14,\"programs\":7}}"
+    },
+    {
+      "name": "直道性能 model0 无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "直道性能 model6（L07）受控测试完成",
+      "ok": true,
+      "detail": "{\"role\":\"轻量\",\"ratings\":[80,99,94,88],\"samples\":[{\"t\":0.5,\"v\":12.705,\"d\":3.2},{\"t\":1,\"v\":25.41,\"d\":12.8},{\"t\":2,\"v\":50.82,\"d\":51},{\"t\":4,\"v\":75.568,\"d\":187.1},{\"t\":6,\"v\":76.885,\"d\":340.1},{\"t\":8,\"v\":76.947,\"d\":494},{\"t\":10,\"v\":76.95,\"d\":647.8}],\"gl\":{\"shaders\":14,\"programs\":7}}"
+    },
+    {
+      "name": "直道性能 model6 无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "直道性能 model7（V08）受控测试完成",
+      "ok": true,
+      "detail": "{\"role\":\"巡航\",\"ratings\":[97,78,88,80],\"samples\":[{\"t\":0.5,\"v\":9.398,\"d\":2.4},{\"t\":1,\"v\":18.795,\"d\":9.5},{\"t\":2,\"v\":37.59,\"d\":37.7},{\"t\":4,\"v\":73.539,\"d\":150.5},{\"t\":6,\"v\":80.193,\"d\":307.2},{\"t\":8,\"v\":80.505,\"d\":468},{\"t\":10,\"v\":80.519,\"d\":629}],\"gl\":{\"shaders\":14,\"programs\":7}}"
+    },
+    {
+      "name": "直道性能 model7 无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "流岚加速快于远航（0.5s/1s），远航极速高于流岚（10s）",
+      "ok": true,
+      "detail": "{\"at05\":[10.5,12.705,9.398],\"at1\":[21,25.41,18.795],\"at4\":[74.738,75.568,73.539],\"at10\":[78,76.95,80.519],\"data\":{\"0\":{\"role\":\"均衡\",\"ratings\":[85,85,85,85],\"samples\":[{\"t\":0.5,\"v\":10.5,\"d\":2.7},{\"t\":1,\"v\":21,\"d\":10.6},{\"t\":2,\"v\":42,\"d\":42.2},{\"t\":4,\"v\":74.738,\"d\":165.1},{\"t\":6,\"v\":77.847,\"d\":319.1},{\"t\":8,\"v\":77.993,\"d\":475},{\"t\":10,\"v\":78,\"d\":630.9}]},\"6\":{\"role\":\"轻量\",\"ratings\":[80,99,94,88],\"samples\":[{\"t\":0.5,\"v\":12.705,\"d\":3.2},{\"t\":1,\"v\":25.41,\"d\":12.8},{\"t\":2,\"v\":50.82,\"d\":51},{\"t\":4,\"v\":75.568,\"d\":187.1},{\"t\":6,\"v\":76.885,\"d\":340.1},{\"t\":8,\"v\":76.947,\"d\":494},{\"t\":10,\"v\":76.95,\"d\":647.8}]},\"7\":{\"role\":\"巡航\",\"ratings\":[97,78,88,80],\"samples\":[{\"t\":0.5,\"v\":9.398,\"d\":2.4},{\"t\":1,\"v\":18.795,\"d\":9.5},{\"t\":2,\"v\":37.59,\"d\":37.7},{\"t\":4,\"v\":73.539,\"d\":150.5},{\"t\":6,\"v\":80.193,\"d\":307.2},{\"t\":8,\"v\":80.505,\"d\":468},{\"t\":10,\"v\":80.519,\"d\":629}]}}}"
+    },
+    {
+      "name": "音频 model0 车库怠速振荡器频率 88Hz",
+      "ok": true,
+      "detail": "{\"expectIdle\":88,\"activeGarage\":[{\"type\":\"triangle\",\"freq\":88,\"stopped\":false,\"active\":true,\"created\":7}],\"maxActive\":14}"
+    },
+    {
+      "name": "音频 model0 比赛引擎 core=triangle/rotor=sawtooth 且频率比≈2.018",
+      "ok": true,
+      "detail": "{\"pair\":{\"core\":{\"type\":\"triangle\",\"freq\":65.36,\"stopped\":false,\"active\":true,\"created\":23},\"rotor\":{\"type\":\"sawtooth\",\"freq\":131.9,\"stopped\":false,\"active\":true,\"created\":24},\"ratio\":2.018},\"activeRace\":[{\"type\":\"triangle\",\"freq\":65.36,\"stopped\":false,\"active\":true,\"created\":23},{\"type\":\"sawtooth\",\"freq\":131.9,\"stopped\":false,\"active\":true,\"created\":24},{\"type\":\"sine\",\"freq\":32.68,\"stopped\":false,\"active\":true,\"created\":25},{\"type\":\"triangle\",\"freq\":120.22,\"stopped\":false,\"active\":true,\"created\":26}],\"speed\":26.60000000000007}"
+    },
+    {
+      "name": "音频 model0 声源未异常叠加",
+      "ok": true,
+      "detail": "{\"maxActive\":26,\"activeNow\":6,\"edges\":172}"
+    },
+    {
+      "name": "音频 model0 返回首页无引擎振荡器残留",
+      "ok": true,
+      "detail": "{\"activeHomeOsc\":[],\"activeSources\":6,\"maxActive\":26}"
+    },
+    {
+      "name": "音频 model0 无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "音频 model6 车库怠速振荡器频率 106Hz",
+      "ok": true,
+      "detail": "{\"expectIdle\":106,\"activeGarage\":[{\"type\":\"triangle\",\"freq\":106,\"stopped\":false,\"active\":true,\"created\":7}],\"maxActive\":14}"
+    },
+    {
+      "name": "音频 model6 比赛引擎 core=triangle/rotor=sine 且频率比≈2.36",
+      "ok": true,
+      "detail": "{\"pair\":{\"core\":{\"type\":\"triangle\",\"freq\":86.67,\"stopped\":false,\"active\":true,\"created\":35},\"rotor\":{\"type\":\"sine\",\"freq\":204.54,\"stopped\":false,\"active\":true,\"created\":36},\"ratio\":2.36},\"activeRace\":[{\"type\":\"triangle\",\"freq\":86.67,\"stopped\":false,\"active\":true,\"created\":35},{\"type\":\"sine\",\"freq\":204.54,\"stopped\":false,\"active\":true,\"created\":36},{\"type\":\"sine\",\"freq\":43.33,\"stopped\":false,\"active\":true,\"created\":37},{\"type\":\"triangle\",\"freq\":124.67,\"stopped\":false,\"active\":true,\"created\":38}],\"speed\":33.032999999999916}"
+    },
+    {
+      "name": "音频 model6 声源未异常叠加",
+      "ok": true,
+      "detail": "{\"maxActive\":26,\"activeNow\":6,\"edges\":196}"
+    },
+    {
+      "name": "音频 model6 返回首页无引擎振荡器残留",
+      "ok": true,
+      "detail": "{\"activeHomeOsc\":[],\"activeSources\":6,\"maxActive\":26}"
+    },
+    {
+      "name": "音频 model6 无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "音频 model7 车库怠速振荡器频率 80Hz",
+      "ok": true,
+      "detail": "{\"expectIdle\":80,\"activeGarage\":[{\"type\":\"triangle\",\"freq\":80,\"stopped\":false,\"active\":true,\"created\":7}],\"maxActive\":14}"
+    },
+    {
+      "name": "音频 model7 比赛引擎 core=triangle/rotor=sawtooth 且频率比≈1.74",
+      "ok": true,
+      "detail": "{\"pair\":{\"core\":{\"type\":\"triangle\",\"freq\":57.29,\"stopped\":false,\"active\":true,\"created\":37},\"rotor\":{\"type\":\"sawtooth\",\"freq\":99.68,\"stopped\":false,\"active\":true,\"created\":38},\"ratio\":1.74},\"activeRace\":[{\"type\":\"triangle\",\"freq\":57.29,\"stopped\":false,\"active\":true,\"created\":37},{\"type\":\"sawtooth\",\"freq\":99.68,\"stopped\":false,\"active\":true,\"created\":38},{\"type\":\"sine\",\"freq\":28.64,\"stopped\":false,\"active\":true,\"created\":39},{\"type\":\"triangle\",\"freq\":119.18,\"stopped\":false,\"active\":true,\"created\":40}],\"speed\":23.49374999999992}"
+    },
+    {
+      "name": "音频 model7 声源未异常叠加",
+      "ok": true,
+      "detail": "{\"maxActive\":26,\"activeNow\":6,\"edges\":200}"
+    },
+    {
+      "name": "音频 model7 返回首页无引擎振荡器残留",
+      "ok": true,
+      "detail": "{\"activeHomeOsc\":[],\"activeSources\":6,\"maxActive\":26}"
+    },
+    {
+      "name": "音频 model7 无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "三款车怠速/引擎波形与频率比不同",
+      "ok": true,
+      "detail": "{\"0\":{\"expectIdle\":88,\"garageActive\":[{\"type\":\"triangle\",\"freq\":88,\"stopped\":false,\"active\":true,\"created\":7}],\"maxActiveGarage\":14,\"race\":{\"speed\":26.60000000000007,\"activeRace\":[{\"type\":\"triangle\",\"freq\":65.36,\"stopped\":false,\"active\":true,\"created\":23},{\"type\":\"sawtooth\",\"freq\":131.9,\"stopped\":false,\"active\":true,\"created\":24},{\"type\":\"sine\",\"freq\":32.68,\"stopped\":false,\"active\":true,\"created\":25},{\"type\":\"triangle\",\"freq\":120.22,\"stopped\":false,\"active\":true,\"created\":26}],\"pair\":{\"core\":{\"type\":\"triangle\",\"freq\":65.36,\"stopped\":false,\"active\":true,\"created\":23},\"rotor\":{\"type\":\"sawtooth\",\"freq\":131.9,\"stopped\":false,\"active\":true,\"created\":24},\"ratio\":2.018},\"maxActive\":26,\"totalOscs\":44},\"homeActive\":[]},\"6\":{\"expectIdle\":106,\"garageActive\":[{\"type\":\"triangle\",\"freq\":106,\"stopped\":false,\"active\":true,\"created\":7}],\"maxActiveGarage\":14,\"race\":{\"speed\":33.032999999999916,\"activeRace\":[{\"type\":\"triangle\",\"freq\":86.67,\"stopped\":false,\"active\":true,\"created\":35},{\"type\":\"sine\",\"freq\":204.54,\"stopped\":false,\"active\":true,\"created\":36},{\"type\":\"sine\",\"freq\":43.33,\"stopped\":false,\"active\":true,\"created\":37},{\"type\":\"triangle\",\"freq\":124.67,\"stopped\":false,\"active\":true,\"created\":38}],\"pair\":{\"core\":{\"type\":\"triangle\",\"freq\":86.67,\"stopped\":false,\"active\":true,\"created\":35},\"rotor\":{\"type\":\"sine\",\"freq\":204.54,\"stopped\":false,\"active\":true,\"created\":36},\"ratio\":2.36},\"maxActive\":26,\"totalOscs\":56},\"homeActive\":[]},\"7\":{\"expectIdle\":80,\"garageActive\":[{\"type\":\"triangle\",\"freq\":80,\"stopped\":false,\"active\":true,\"created\":7}],\"maxActiveGarage\":14,\"race\":{\"speed\":23.49374999999992,\"activeRace\":[{\"type\":\"triangle\",\"freq\":57.29,\"stopped\":false,\"active\":true,\"created\":37},{\"type\":\"sawtooth\",\"freq\":99.68,\"stopped\":false,\"active\":true,\"created\":38},{\"type\":\"sine\",\"freq\":28.64,\"stopped\":false,\"active\":true,\"created\":39},{\"type\":\"triangle\",\"freq\":119.18,\"stopped\":false,\"active\":true,\"created\":40}],\"pair\":{\"core\":{\"type\":\"triangle\",\"freq\":57.29,\"stopped\":false,\"active\":true,\"created\":37},\"rotor\":{\"type\":\"sawtooth\",\"freq\":99.68,\"stopped\":false,\"active\":true,\"created\":38},\"ratio\":1.74},\"maxActive\":26,\"totalOscs\":58},\"homeActive\":[]}}"
+    },
+    {
+      "name": "旧影子/流岚：载入合成最佳影子且选中流岚",
+      "ok": true,
+      "detail": "{\"selected\":6,\"course\":\"port\",\"weather\":\"clear\"}"
+    },
+    {
+      "name": "单圈计时/流岚：使用原基准 setups[0] 且影子 28.5s 已载入",
+      "ok": true,
+      "detail": "{\"trial\":true,\"hero\":{\"model\":6,\"setupRole\":\"均衡\"},\"trialBest\":{\"time\":28.5},\"lineup\":[{\"id\":0,\"model\":6,\"setupRole\":\"均衡\",\"d\":30.792272272523196,\"x\":-0.04732695485018164,\"v\":35.87500000000003,\"finish\":0}]}"
+    },
+    {
+      "name": "单圈计时/流岚：英雄与旧影子均以车号 07（行 8）绘制",
+      "ok": true,
+      "detail": "{\"rows\":[8]}"
+    },
+    {
+      "name": "单圈计时无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "单圈计时退出后合成旧影子记录保持原样",
+      "ok": true,
+      "detail": "{\"time\":28.5}"
+    },
+    {
+      "name": "单圈计时/旧基准 A01 与新车型使用相同基准物理（直道 4s 样本一致）",
+      "ok": true,
+      "detail": "{\"trial0\":[{\"t\":0.5,\"v\":10.5,\"d\":2.7},{\"t\":1,\"v\":21,\"d\":10.6},{\"t\":2,\"v\":42,\"d\":42.2},{\"t\":4,\"v\":74.738,\"d\":165.1}],\"trial6\":[{\"t\":0.5,\"v\":10.5,\"d\":2.7},{\"t\":1,\"v\":21,\"d\":10.6},{\"t\":2,\"v\":42,\"d\":42.2},{\"t\":4,\"v\":74.738,\"d\":165.1}]}"
+    },
+    {
+      "name": "单圈计时基准对照无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "影子/自定义车号：流岚英雄 77（行 6），旧影子保持车型默认 07（行 8）",
+      "ok": true,
+      "detail": "{\"rows\":[6,8],\"number\":6}"
+    },
+    {
+      "name": "影子/自定义车号无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "每日挑战/新车6 预览与客户端数据加载",
+      "ok": true,
+      "detail": "{\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"pathLen\":4234,\"startHidden\":false}"
+    },
+    {
+      "name": "每日挑战/新车6 使用经典规则与基准物理",
+      "ok": true,
+      "detail": "{\"dailyRun\":{\"id\":\"c7c8ad38-dcee-4d98-b12d-653ad8d336e5\",\"mapCode\":\"R1-000LFVQ\",\"climate\":\"clear\"},\"hero\":{\"model\":6,\"setupRole\":\"均衡\"},\"rule\":1,\"code\":\"R1-000LFVQ\",\"rows\":[8]}"
+    },
+    {
+      "name": "每日挑战/新车6 着色器与页面正常",
+      "ok": true,
+      "detail": "{\"shaders\":14,\"programs\":7,\"errors\":[]}"
+    },
+    {
+      "name": "每日挑战/新车6 未提交成绩（仅内存只读/领证桩）",
+      "ok": true,
+      "detail": "{\"rpcs\":[\"current_challenge\",\"my_rank\",\"claim_entry\"]}"
+    },
+    {
+      "name": "每日挑战/新车7 预览与客户端数据加载",
+      "ok": true,
+      "detail": "{\"meta\":\"晴朗 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"pathLen\":4234,\"startHidden\":false}"
+    },
+    {
+      "name": "每日挑战/新车7 使用经典规则与基准物理",
+      "ok": true,
+      "detail": "{\"dailyRun\":{\"id\":\"2de0f4d3-740d-4c33-aabc-c5dbd36403ce\",\"mapCode\":\"R1-000LFVQ\",\"climate\":\"clear\"},\"hero\":{\"model\":7,\"setupRole\":\"均衡\"},\"rule\":1,\"code\":\"R1-000LFVQ\",\"rows\":[9]}"
+    },
+    {
+      "name": "每日挑战/新车7 着色器与页面正常",
+      "ok": true,
+      "detail": "{\"shaders\":14,\"programs\":7,\"errors\":[]}"
+    },
+    {
+      "name": "每日挑战/新车7 未提交成绩（仅内存只读/领证桩）",
+      "ok": true,
+      "detail": "{\"rpcs\":[\"current_challenge\",\"my_rank\",\"claim_entry\"]}"
+    }
+  ]
+}

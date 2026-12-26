@@ -1,0 +1,788 @@
+{
+  "passed": 144,
+  "total": 150,
+  "failed": 6,
+  "elapsedMs": 318316,
+  "env": {
+    "browser": "desktop Chrome headless + Playwright viewport simulation (not physical phone)",
+    "audio": "real Web Audio graph in headless Chrome; AudioContext state/sources/params observed via test-only init script; no physical speaker or listening verification",
+    "viewports": [
+      "竖屏375x667 375x667 触控视口模拟",
+      "横屏667x375 667x375 触控视口模拟",
+      "PC1280x800 1280x800 桌面"
+    ],
+    "account": "synthetic session 10007 + in-memory SDK + isolated localStorage; no real cloud/write"
+  },
+  "results": [
+    {
+      "name": "p375/未登录 初始首页与账号态、无横向溢出",
+      "ok": true,
+      "detail": "{\"label\":\"账号\",\"course\":\"夜港高架\",\"overflow\":true}"
+    },
+    {
+      "name": "p375/未登录 用户手势开启声音：AudioContext running、默认五路增益、首页 ambience 1 buffer",
+      "ok": true,
+      "detail": "{\"state\":\"running\",\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"live\":[{\"id\":12,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "name": "p375/未登录 声音设置弹窗：五路滑块/数值/可访问名称、按钮可达、不溢出",
+      "ok": true,
+      "detail": "{\"open\":true,\"inView\":true,\"scrollX\":true,\"docOverflowX\":true,\"rows\":[{\"name\":\"总音量\",\"val\":80,\"out\":\"80%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"总音量\",\"w\":205,\"h\":44},{\"name\":\"背景音乐\",\"val\":40,\"out\":\"40%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"背景音乐\",\"w\":191,\"h\":44},{\"name\":\"赛车音效\",\"val\":80,\"out\":\"80%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"赛车音效\",\"w\":191,\"h\":44},{\"name\":\"环境音效\",\"val\":60,\"out\":\"60%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"环境音效\",\"w\":191,\"h\":44},{\"name\":\"界面音效\",\"val\":60,\"out\":\"60%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"界面音效\",\"w\":191,\"h\":44}],\"reset\":{\"w\":150,\"h\":44,\"inView\":true},\"mute\":{\"w\":150,\"h\":44,\"inView\":true},\"close\":{\"w\":44,\"h\":44,\"inView\":true}}"
+    },
+    {
+      "name": "p375/未登录 总音量单独调零只清零 master 通道且写入设置",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"stored\":{\"on\":true,\"volumes\":[0,40,80,60,60]}}"
+    },
+    {
+      "name": "p375/未登录 总音量恢复到默认后通道与设置恢复",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "p375/未登录 背景音乐单独调零只清零 music 通道且写入设置",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"stored\":{\"on\":true,\"volumes\":[80,0,80,60,60]}}"
+    },
+    {
+      "name": "p375/未登录 背景音乐恢复到默认后通道与设置恢复",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "p375/未登录 赛车音效单独调零只清零 motor 通道且写入设置",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0,\"world\":0.6,\"ui\":0.6},\"stored\":{\"on\":true,\"volumes\":[80,40,0,60,60]}}"
+    },
+    {
+      "name": "p375/未登录 赛车音效恢复到默认后通道与设置恢复",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "p375/未登录 环境音效单独调零只清零 world 通道且写入设置",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0,\"ui\":0.6},\"stored\":{\"on\":true,\"volumes\":[80,40,80,0,60]}}"
+    },
+    {
+      "name": "p375/未登录 环境音效恢复到默认后通道与设置恢复",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "p375/未登录 界面音效单独调零只清零 ui 通道且写入设置",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0},\"stored\":{\"on\":true,\"volumes\":[80,40,80,60,0]}}"
+    },
+    {
+      "name": "p375/未登录 界面音效恢复到默认后通道与设置恢复",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "p375/未登录 自定义五路音量写入 nightshift-mix-v1",
+      "ok": true,
+      "detail": "{\"on\":true,\"volumes\":[55,0,75,40,65]}"
+    },
+    {
+      "name": "p375/未登录 刷新后未操作前不自动创建/恢复声源",
+      "ok": true,
+      "detail": "{\"state\":null,\"live\":0}"
+    },
+    {
+      "name": "p375/未登录 刷新后用户手势唤醒按已存音量生效、首页 ambience 恢复",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.396,\"out\":1,\"music\":0,\"motor\":0.75,\"world\":0.4,\"ui\":0.65},\"live\":[{\"id\":12,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "name": "p375/未登录 刷新后混音器滑块保留自定义数值",
+      "ok": true,
+      "detail": "[55,0,75,40,65]"
+    },
+    {
+      "name": "p375/未登录 恢复默认按钮重置五路滑块、通道与设置",
+      "ok": true,
+      "detail": "{\"afterReset\":{\"vals\":[80,40,80,60,60],\"store\":{\"on\":true,\"volumes\":[80,40,80,60,60]}},\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "p375/未登录 混音器静音关闭声音：主增益归零、声源停止、状态与“声音”同步",
+      "ok": true,
+      "detail": "{\"muteDom\":{\"press\":\"false\",\"text\":\"开启声音\",\"sound\":\"false\",\"store\":{\"on\":false,\"volumes\":[80,40,80,60,60]}},\"channels\":{\"master\":0,\"out\":0,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"live\":0}"
+    },
+    {
+      "name": "p375/未登录 混音器取消静音恢复默认五路与首页 ambience",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"live\":[{\"id\":42,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "name": "p375/未登录 上海单程开赛：5 持续声源类型（4 振荡器+1 buffer）与默认通道",
+      "ok": true,
+      "detail": "{\"p\":{\"phase\":\"race\",\"course\":\"shanghai-dawn\",\"v\":23.450000000000056},\"live\":[{\"id\":91,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":65.69,\"channels\":[\"motor\"]},{\"id\":93,\"kind\":\"OscillatorNode\",\"type\":\"sawtooth\",\"freq\":132.56,\"channels\":[\"motor\"]},{\"id\":95,\"kind\":\"OscillatorNode\",\"type\":\"sine\",\"freq\":32.84,\"channels\":[\"motor\"]},{\"id\":101,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"motor\",\"world\"]},{\"id\":113,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":120.73,\"channels\":[\"motor\"]}],\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "p375/未登录 上海滨江江风增益生效",
+      "ok": true,
+      "detail": "{\"riverGain\":0.04480357142857146}"
+    },
+    {
+      "name": "p375/未登录 上海隧道回声提升、江风衰减、保持 5 持续声源",
+      "ok": true,
+      "detail": "{\"echo\":0.25,\"river\":0,\"live\":5}"
+    },
+    {
+      "name": "p375/未登录 上海桥面接缝短音触发、江风关闭并保持 5 持续声源",
+      "ok": true,
+      "detail": "{\"beforeSeam\":0,\"seam\":7,\"river\":0,\"live\":5}"
+    },
+    {
+      "name": "p375/未登录 流程异常",
+      "ok": false,
+      "detail": "{\"error\":\"locator.tap: Timeout 30000ms exceeded.\\nCall log:\\n\\u001b[2m  - waiting for locator('#moreTools')\\u001b[22m\\n\\u001b[2m    - locator resolved to <button class=\\\"icon\\\" title=\\\"更多工具\\\" id=\\\"moreTools\\\" aria-label=\\\"更多工具\\\" aria-expanded=\\\"false\\\" aria-controls=\\\"morePanel\\\">…</button>\\u001b[22m\\n\\u001b[2m  - attempting tap action\\u001b[22m\\n\\u001b[2m    2 × waiting for element to be visible, enabled and stable\\u001b[22m\\n\\u001b[2m      - element is not visible\\u001b[22m\\n\\u001b[2m    - retrying tap action\\u001b[22m\\n\\u001b[2m    - waiting 20ms\\u001b[22m\\n\\u001b[2m    2 × waiting for element to be visible, enabled and stable\\u001b[22m\\n\\u001b[2m      - element is not visible\\u001b[22m\\n\\u001b[2m    - retrying tap action\\u001b[22m\\n\\u001b[2m      - waiting 100ms\\u001b[22m\\n\\u001b[2m    35 × waiting for element to be visible, enabled and stable\\u001b[22m\\n\\u001b[2m       - element is not visible\\u001b[22m\\n\\u001b[2m     - retrying tap action\\u001b[22m\\n\\u001b[2m       - waiting 500ms\\u001b[22m\\n\\u001b[2m    - waiting for element to be visible, enabled and stable\\u001b[22m\\n\\n    at\",\"errors\":[]}"
+    },
+    {
+      "name": "p375/登录 初始首页与账号态、无横向溢出",
+      "ok": true,
+      "detail": "{\"label\":\"已登录\",\"course\":\"夜港高架\",\"overflow\":true}"
+    },
+    {
+      "name": "p375/登录 用户手势开启声音：AudioContext running、默认五路增益、首页 ambience 1 buffer",
+      "ok": true,
+      "detail": "{\"state\":\"running\",\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"live\":[{\"id\":12,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "name": "p375/登录 声音设置弹窗：五路滑块/数值/可访问名称、按钮可达、不溢出",
+      "ok": true,
+      "detail": "{\"open\":true,\"inView\":true,\"scrollX\":true,\"docOverflowX\":true,\"rows\":[{\"name\":\"总音量\",\"val\":80,\"out\":\"80%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"总音量\",\"w\":205,\"h\":44},{\"name\":\"背景音乐\",\"val\":40,\"out\":\"40%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"背景音乐\",\"w\":191,\"h\":44},{\"name\":\"赛车音效\",\"val\":80,\"out\":\"80%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"赛车音效\",\"w\":191,\"h\":44},{\"name\":\"环境音效\",\"val\":60,\"out\":\"60%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"环境音效\",\"w\":191,\"h\":44},{\"name\":\"界面音效\",\"val\":60,\"out\":\"60%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"界面音效\",\"w\":191,\"h\":44}],\"reset\":{\"w\":150,\"h\":44,\"inView\":true},\"mute\":{\"w\":150,\"h\":44,\"inView\":true},\"close\":{\"w\":44,\"h\":44,\"inView\":true}}"
+    },
+    {
+      "name": "p375/登录 总音量单独调零只清零 master 通道且写入设置",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"stored\":{\"on\":true,\"volumes\":[0,40,80,60,60]}}"
+    },
+    {
+      "name": "p375/登录 总音量恢复到默认后通道与设置恢复",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "p375/登录 背景音乐单独调零只清零 music 通道且写入设置",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"stored\":{\"on\":true,\"volumes\":[80,0,80,60,60]}}"
+    },
+    {
+      "name": "p375/登录 背景音乐恢复到默认后通道与设置恢复",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "p375/登录 赛车音效单独调零只清零 motor 通道且写入设置",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0,\"world\":0.6,\"ui\":0.6},\"stored\":{\"on\":true,\"volumes\":[80,40,0,60,60]}}"
+    },
+    {
+      "name": "p375/登录 赛车音效恢复到默认后通道与设置恢复",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "p375/登录 环境音效单独调零只清零 world 通道且写入设置",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0,\"ui\":0.6},\"stored\":{\"on\":true,\"volumes\":[80,40,80,0,60]}}"
+    },
+    {
+      "name": "p375/登录 环境音效恢复到默认后通道与设置恢复",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "p375/登录 界面音效单独调零只清零 ui 通道且写入设置",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0},\"stored\":{\"on\":true,\"volumes\":[80,40,80,60,0]}}"
+    },
+    {
+      "name": "p375/登录 界面音效恢复到默认后通道与设置恢复",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "p375/登录 自定义五路音量写入 nightshift-mix-v1",
+      "ok": true,
+      "detail": "{\"on\":true,\"volumes\":[55,0,75,40,65]}"
+    },
+    {
+      "name": "p375/登录 刷新后未操作前不自动创建/恢复声源",
+      "ok": true,
+      "detail": "{\"state\":null,\"live\":0}"
+    },
+    {
+      "name": "p375/登录 刷新后用户手势唤醒按已存音量生效、首页 ambience 恢复",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.396,\"out\":1,\"music\":0,\"motor\":0.75,\"world\":0.4,\"ui\":0.65},\"live\":[{\"id\":12,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "name": "p375/登录 刷新后混音器滑块保留自定义数值",
+      "ok": true,
+      "detail": "[55,0,75,40,65]"
+    },
+    {
+      "name": "p375/登录 恢复默认按钮重置五路滑块、通道与设置",
+      "ok": true,
+      "detail": "{\"afterReset\":{\"vals\":[80,40,80,60,60],\"store\":{\"on\":true,\"volumes\":[80,40,80,60,60]}},\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "p375/登录 混音器静音关闭声音：主增益归零、声源停止、状态与“声音”同步",
+      "ok": true,
+      "detail": "{\"muteDom\":{\"press\":\"false\",\"text\":\"开启声音\",\"sound\":\"false\",\"store\":{\"on\":false,\"volumes\":[80,40,80,60,60]}},\"channels\":{\"master\":0,\"out\":0,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"live\":0}"
+    },
+    {
+      "name": "p375/登录 混音器取消静音恢复默认五路与首页 ambience",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"live\":[{\"id\":42,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "name": "p375/登录 上海单程开赛：5 持续声源类型（4 振荡器+1 buffer）与默认通道",
+      "ok": true,
+      "detail": "{\"p\":{\"phase\":\"race\",\"course\":\"shanghai-dawn\",\"v\":23.625000000000057},\"live\":[{\"id\":91,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":65.85,\"channels\":[\"motor\"]},{\"id\":93,\"kind\":\"OscillatorNode\",\"type\":\"sawtooth\",\"freq\":132.89,\"channels\":[\"motor\"]},{\"id\":95,\"kind\":\"OscillatorNode\",\"type\":\"sine\",\"freq\":32.93,\"channels\":[\"motor\"]},{\"id\":101,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"motor\",\"world\"]},{\"id\":113,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":120.98,\"channels\":[\"motor\"]}],\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "p375/登录 上海滨江江风增益生效",
+      "ok": true,
+      "detail": "{\"riverGain\":0.0449196428571429}"
+    },
+    {
+      "name": "p375/登录 上海隧道回声提升、江风衰减、保持 5 持续声源",
+      "ok": true,
+      "detail": "{\"echo\":0.25,\"river\":0,\"live\":5}"
+    },
+    {
+      "name": "p375/登录 上海桥面接缝短音触发、江风关闭并保持 5 持续声源",
+      "ok": true,
+      "detail": "{\"beforeSeam\":0,\"seam\":7,\"river\":0,\"live\":5}"
+    },
+    {
+      "name": "p375/登录 流程异常",
+      "ok": false,
+      "detail": "{\"error\":\"locator.tap: Timeout 30000ms exceeded.\\nCall log:\\n\\u001b[2m  - waiting for locator('#moreTools')\\u001b[22m\\n\\u001b[2m    - locator resolved to <button class=\\\"icon\\\" title=\\\"更多工具\\\" id=\\\"moreTools\\\" aria-label=\\\"更多工具\\\" aria-expanded=\\\"false\\\" aria-controls=\\\"morePanel\\\">…</button>\\u001b[22m\\n\\u001b[2m  - attempting tap action\\u001b[22m\\n\\u001b[2m    2 × waiting for element to be visible, enabled and stable\\u001b[22m\\n\\u001b[2m      - element is not visible\\u001b[22m\\n\\u001b[2m    - retrying tap action\\u001b[22m\\n\\u001b[2m    - waiting 20ms\\u001b[22m\\n\\u001b[2m    2 × waiting for element to be visible, enabled and stable\\u001b[22m\\n\\u001b[2m      - element is not visible\\u001b[22m\\n\\u001b[2m    - retrying tap action\\u001b[22m\\n\\u001b[2m      - waiting 100ms\\u001b[22m\\n\\u001b[2m    35 × waiting for element to be visible, enabled and stable\\u001b[22m\\n\\u001b[2m       - element is not visible\\u001b[22m\\n\\u001b[2m     - retrying tap action\\u001b[22m\\n\\u001b[2m       - waiting 500ms\\u001b[22m\\n\\u001b[2m    - waiting for element to be visible, enabled and stable\\u001b[22m\\n\\n    at\",\"errors\":[]}"
+    },
+    {
+      "name": "l667/未登录 初始首页与账号态、无横向溢出",
+      "ok": true,
+      "detail": "{\"label\":\"账号\",\"course\":\"夜港高架\",\"overflow\":true}"
+    },
+    {
+      "name": "l667/未登录 用户手势开启声音：AudioContext running、默认五路增益、首页 ambience 1 buffer",
+      "ok": true,
+      "detail": "{\"state\":\"running\",\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"live\":[{\"id\":12,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "name": "l667/未登录 声音设置弹窗：五路滑块/数值/可访问名称、按钮可达、不溢出",
+      "ok": true,
+      "detail": "{\"open\":true,\"inView\":true,\"scrollX\":true,\"docOverflowX\":true,\"rows\":[{\"name\":\"总音量\",\"val\":80,\"out\":\"80%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"总音量\",\"w\":498,\"h\":44},{\"name\":\"背景音乐\",\"val\":40,\"out\":\"40%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"背景音乐\",\"w\":176,\"h\":44},{\"name\":\"赛车音效\",\"val\":80,\"out\":\"80%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"赛车音效\",\"w\":176,\"h\":44},{\"name\":\"环境音效\",\"val\":60,\"out\":\"60%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"环境音效\",\"w\":176,\"h\":44},{\"name\":\"界面音效\",\"val\":60,\"out\":\"60%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"界面音效\",\"w\":176,\"h\":44}],\"reset\":{\"w\":293,\"h\":44,\"inView\":true},\"mute\":{\"w\":293,\"h\":44,\"inView\":true},\"close\":{\"w\":44,\"h\":44,\"inView\":true}}"
+    },
+    {
+      "name": "l667/未登录 总音量单独调零只清零 master 通道且写入设置",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"stored\":{\"on\":true,\"volumes\":[0,40,80,60,60]}}"
+    },
+    {
+      "name": "l667/未登录 总音量恢复到默认后通道与设置恢复",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "l667/未登录 背景音乐单独调零只清零 music 通道且写入设置",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"stored\":{\"on\":true,\"volumes\":[80,0,80,60,60]}}"
+    },
+    {
+      "name": "l667/未登录 背景音乐恢复到默认后通道与设置恢复",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "l667/未登录 赛车音效单独调零只清零 motor 通道且写入设置",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0,\"world\":0.6,\"ui\":0.6},\"stored\":{\"on\":true,\"volumes\":[80,40,0,60,60]}}"
+    },
+    {
+      "name": "l667/未登录 赛车音效恢复到默认后通道与设置恢复",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "l667/未登录 环境音效单独调零只清零 world 通道且写入设置",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0,\"ui\":0.6},\"stored\":{\"on\":true,\"volumes\":[80,40,80,0,60]}}"
+    },
+    {
+      "name": "l667/未登录 环境音效恢复到默认后通道与设置恢复",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "l667/未登录 界面音效单独调零只清零 ui 通道且写入设置",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0},\"stored\":{\"on\":true,\"volumes\":[80,40,80,60,0]}}"
+    },
+    {
+      "name": "l667/未登录 界面音效恢复到默认后通道与设置恢复",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "l667/未登录 自定义五路音量写入 nightshift-mix-v1",
+      "ok": true,
+      "detail": "{\"on\":true,\"volumes\":[55,0,75,40,65]}"
+    },
+    {
+      "name": "l667/未登录 刷新后未操作前不自动创建/恢复声源",
+      "ok": true,
+      "detail": "{\"state\":null,\"live\":0}"
+    },
+    {
+      "name": "l667/未登录 刷新后用户手势唤醒按已存音量生效、首页 ambience 恢复",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.396,\"out\":1,\"music\":0,\"motor\":0.75,\"world\":0.4,\"ui\":0.65},\"live\":[{\"id\":12,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "name": "l667/未登录 刷新后混音器滑块保留自定义数值",
+      "ok": true,
+      "detail": "[55,0,75,40,65]"
+    },
+    {
+      "name": "l667/未登录 恢复默认按钮重置五路滑块、通道与设置",
+      "ok": true,
+      "detail": "{\"afterReset\":{\"vals\":[80,40,80,60,60],\"store\":{\"on\":true,\"volumes\":[80,40,80,60,60]}},\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "l667/未登录 混音器静音关闭声音：主增益归零、声源停止、状态与“声音”同步",
+      "ok": true,
+      "detail": "{\"muteDom\":{\"press\":\"false\",\"text\":\"开启声音\",\"sound\":\"false\",\"store\":{\"on\":false,\"volumes\":[80,40,80,60,60]}},\"channels\":{\"master\":0,\"out\":0,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"live\":0}"
+    },
+    {
+      "name": "l667/未登录 混音器取消静音恢复默认五路与首页 ambience",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"live\":[{\"id\":42,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "name": "l667/未登录 上海单程开赛：5 持续声源类型（4 振荡器+1 buffer）与默认通道",
+      "ok": true,
+      "detail": "{\"p\":{\"phase\":\"race\",\"course\":\"shanghai-dawn\",\"v\":23.100000000000055},\"live\":[{\"id\":91,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":65.37,\"channels\":[\"motor\"]},{\"id\":93,\"kind\":\"OscillatorNode\",\"type\":\"sawtooth\",\"freq\":131.91,\"channels\":[\"motor\"]},{\"id\":95,\"kind\":\"OscillatorNode\",\"type\":\"sine\",\"freq\":32.68,\"channels\":[\"motor\"]},{\"id\":101,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"motor\",\"world\"]},{\"id\":113,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":120.23,\"channels\":[\"motor\"]}],\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "l667/未登录 上海滨江江风增益生效",
+      "ok": true,
+      "detail": "{\"riverGain\":0.04457142857142861}"
+    },
+    {
+      "name": "l667/未登录 上海隧道回声提升、江风衰减、保持 5 持续声源",
+      "ok": true,
+      "detail": "{\"echo\":0.25,\"river\":0,\"live\":5}"
+    },
+    {
+      "name": "l667/未登录 上海桥面接缝短音触发、江风关闭并保持 5 持续声源",
+      "ok": true,
+      "detail": "{\"beforeSeam\":0,\"seam\":7,\"river\":0,\"live\":5}"
+    },
+    {
+      "name": "l667/未登录 流程异常",
+      "ok": false,
+      "detail": "{\"error\":\"locator.tap: Timeout 30000ms exceeded.\\nCall log:\\n\\u001b[2m  - waiting for locator('#moreTools')\\u001b[22m\\n\\u001b[2m    - locator resolved to <button class=\\\"icon\\\" title=\\\"更多工具\\\" id=\\\"moreTools\\\" aria-label=\\\"更多工具\\\" aria-expanded=\\\"false\\\" aria-controls=\\\"morePanel\\\">…</button>\\u001b[22m\\n\\u001b[2m  - attempting tap action\\u001b[22m\\n\\u001b[2m    2 × waiting for element to be visible, enabled and stable\\u001b[22m\\n\\u001b[2m      - element is not visible\\u001b[22m\\n\\u001b[2m    - retrying tap action\\u001b[22m\\n\\u001b[2m    - waiting 20ms\\u001b[22m\\n\\u001b[2m    2 × waiting for element to be visible, enabled and stable\\u001b[22m\\n\\u001b[2m      - element is not visible\\u001b[22m\\n\\u001b[2m    - retrying tap action\\u001b[22m\\n\\u001b[2m      - waiting 100ms\\u001b[22m\\n\\u001b[2m    26 × waiting for element to be visible, enabled and stable\\u001b[22m\\n\\u001b[2m       - element is not visible\\u001b[22m\\n\\u001b[2m     - retrying tap action\\u001b[22m\\n\\u001b[2m       - waiting 500ms\\u001b[22m\\n\\n    at toggleSound (/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/tests/audio-stag\",\"errors\":[]}"
+    },
+    {
+      "name": "l667/登录 初始首页与账号态、无横向溢出",
+      "ok": true,
+      "detail": "{\"label\":\"已登录\",\"course\":\"夜港高架\",\"overflow\":true}"
+    },
+    {
+      "name": "l667/登录 用户手势开启声音：AudioContext running、默认五路增益、首页 ambience 1 buffer",
+      "ok": true,
+      "detail": "{\"state\":\"running\",\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"live\":[{\"id\":12,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "name": "l667/登录 声音设置弹窗：五路滑块/数值/可访问名称、按钮可达、不溢出",
+      "ok": true,
+      "detail": "{\"open\":true,\"inView\":true,\"scrollX\":true,\"docOverflowX\":true,\"rows\":[{\"name\":\"总音量\",\"val\":80,\"out\":\"80%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"总音量\",\"w\":498,\"h\":44},{\"name\":\"背景音乐\",\"val\":40,\"out\":\"40%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"背景音乐\",\"w\":176,\"h\":44},{\"name\":\"赛车音效\",\"val\":80,\"out\":\"80%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"赛车音效\",\"w\":176,\"h\":44},{\"name\":\"环境音效\",\"val\":60,\"out\":\"60%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"环境音效\",\"w\":176,\"h\":44},{\"name\":\"界面音效\",\"val\":60,\"out\":\"60%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"界面音效\",\"w\":176,\"h\":44}],\"reset\":{\"w\":293,\"h\":44,\"inView\":true},\"mute\":{\"w\":293,\"h\":44,\"inView\":true},\"close\":{\"w\":44,\"h\":44,\"inView\":true}}"
+    },
+    {
+      "name": "l667/登录 总音量单独调零只清零 master 通道且写入设置",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"stored\":{\"on\":true,\"volumes\":[0,40,80,60,60]}}"
+    },
+    {
+      "name": "l667/登录 总音量恢复到默认后通道与设置恢复",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "l667/登录 背景音乐单独调零只清零 music 通道且写入设置",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"stored\":{\"on\":true,\"volumes\":[80,0,80,60,60]}}"
+    },
+    {
+      "name": "l667/登录 背景音乐恢复到默认后通道与设置恢复",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "l667/登录 赛车音效单独调零只清零 motor 通道且写入设置",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0,\"world\":0.6,\"ui\":0.6},\"stored\":{\"on\":true,\"volumes\":[80,40,0,60,60]}}"
+    },
+    {
+      "name": "l667/登录 赛车音效恢复到默认后通道与设置恢复",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "l667/登录 环境音效单独调零只清零 world 通道且写入设置",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0,\"ui\":0.6},\"stored\":{\"on\":true,\"volumes\":[80,40,80,0,60]}}"
+    },
+    {
+      "name": "l667/登录 环境音效恢复到默认后通道与设置恢复",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "l667/登录 界面音效单独调零只清零 ui 通道且写入设置",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0},\"stored\":{\"on\":true,\"volumes\":[80,40,80,60,0]}}"
+    },
+    {
+      "name": "l667/登录 界面音效恢复到默认后通道与设置恢复",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "l667/登录 自定义五路音量写入 nightshift-mix-v1",
+      "ok": true,
+      "detail": "{\"on\":true,\"volumes\":[55,0,75,40,65]}"
+    },
+    {
+      "name": "l667/登录 刷新后未操作前不自动创建/恢复声源",
+      "ok": true,
+      "detail": "{\"state\":null,\"live\":0}"
+    },
+    {
+      "name": "l667/登录 刷新后用户手势唤醒按已存音量生效、首页 ambience 恢复",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.396,\"out\":1,\"music\":0,\"motor\":0.75,\"world\":0.4,\"ui\":0.65},\"live\":[{\"id\":12,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "name": "l667/登录 刷新后混音器滑块保留自定义数值",
+      "ok": true,
+      "detail": "[55,0,75,40,65]"
+    },
+    {
+      "name": "l667/登录 恢复默认按钮重置五路滑块、通道与设置",
+      "ok": true,
+      "detail": "{\"afterReset\":{\"vals\":[80,40,80,60,60],\"store\":{\"on\":true,\"volumes\":[80,40,80,60,60]}},\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "l667/登录 混音器静音关闭声音：主增益归零、声源停止、状态与“声音”同步",
+      "ok": true,
+      "detail": "{\"muteDom\":{\"press\":\"false\",\"text\":\"开启声音\",\"sound\":\"false\",\"store\":{\"on\":false,\"volumes\":[80,40,80,60,60]}},\"channels\":{\"master\":0,\"out\":0,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"live\":0}"
+    },
+    {
+      "name": "l667/登录 混音器取消静音恢复默认五路与首页 ambience",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"live\":[{\"id\":42,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "name": "l667/登录 上海单程开赛：5 持续声源类型（4 振荡器+1 buffer）与默认通道",
+      "ok": true,
+      "detail": "{\"p\":{\"phase\":\"race\",\"course\":\"shanghai-dawn\",\"v\":23.275000000000055},\"live\":[{\"id\":91,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":65.53,\"channels\":[\"motor\"]},{\"id\":93,\"kind\":\"OscillatorNode\",\"type\":\"sawtooth\",\"freq\":132.23,\"channels\":[\"motor\"]},{\"id\":95,\"kind\":\"OscillatorNode\",\"type\":\"sine\",\"freq\":32.76,\"channels\":[\"motor\"]},{\"id\":101,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"motor\",\"world\"]},{\"id\":113,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":120.48,\"channels\":[\"motor\"]}],\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "l667/登录 上海滨江江风增益生效",
+      "ok": true,
+      "detail": "{\"riverGain\":0.04468750000000004}"
+    },
+    {
+      "name": "l667/登录 上海隧道回声提升、江风衰减、保持 5 持续声源",
+      "ok": true,
+      "detail": "{\"echo\":0.25,\"river\":0,\"live\":5}"
+    },
+    {
+      "name": "l667/登录 上海桥面接缝短音触发、江风关闭并保持 5 持续声源",
+      "ok": true,
+      "detail": "{\"beforeSeam\":0,\"seam\":7,\"river\":0,\"live\":5}"
+    },
+    {
+      "name": "l667/登录 流程异常",
+      "ok": false,
+      "detail": "{\"error\":\"locator.tap: Timeout 30000ms exceeded.\\nCall log:\\n\\u001b[2m  - waiting for locator('#moreTools')\\u001b[22m\\n\\u001b[2m    - locator resolved to <button class=\\\"icon\\\" title=\\\"更多工具\\\" id=\\\"moreTools\\\" aria-label=\\\"更多工具\\\" aria-expanded=\\\"false\\\" aria-controls=\\\"morePanel\\\">…</button>\\u001b[22m\\n\\u001b[2m  - attempting tap action\\u001b[22m\\n\\u001b[2m    2 × waiting for element to be visible, enabled and stable\\u001b[22m\\n\\u001b[2m      - element is not visible\\u001b[22m\\n\\u001b[2m    - retrying tap action\\u001b[22m\\n\\u001b[2m    - waiting 20ms\\u001b[22m\\n\\u001b[2m    2 × waiting for element to be visible, enabled and stable\\u001b[22m\\n\\u001b[2m      - element is not visible\\u001b[22m\\n\\u001b[2m    - retrying tap action\\u001b[22m\\n\\u001b[2m      - waiting 100ms\\u001b[22m\\n\\u001b[2m    30 × waiting for element to be visible, enabled and stable\\u001b[22m\\n\\u001b[2m       - element is not visible\\u001b[22m\\n\\u001b[2m     - retrying tap action\\u001b[22m\\n\\u001b[2m       - waiting 500ms\\u001b[22m\\n\\n    at toggleSound (/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/tests/audio-stag\",\"errors\":[]}"
+    },
+    {
+      "name": "pc/未登录 初始首页与账号态、无横向溢出",
+      "ok": true,
+      "detail": "{\"label\":\"账号\",\"course\":\"夜港高架\",\"overflow\":true}"
+    },
+    {
+      "name": "pc/未登录 用户手势开启声音：AudioContext running、默认五路增益、首页 ambience 1 buffer",
+      "ok": true,
+      "detail": "{\"state\":\"running\",\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"live\":[{\"id\":12,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "name": "pc/未登录 声音设置弹窗：五路滑块/数值/可访问名称、按钮可达、不溢出",
+      "ok": true,
+      "detail": "{\"open\":true,\"inView\":true,\"scrollX\":true,\"docOverflowX\":true,\"rows\":[{\"name\":\"总音量\",\"val\":80,\"out\":\"80%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"总音量\",\"w\":302,\"h\":44},{\"name\":\"背景音乐\",\"val\":40,\"out\":\"40%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"背景音乐\",\"w\":288,\"h\":44},{\"name\":\"赛车音效\",\"val\":80,\"out\":\"80%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"赛车音效\",\"w\":288,\"h\":44},{\"name\":\"环境音效\",\"val\":60,\"out\":\"60%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"环境音效\",\"w\":288,\"h\":44},{\"name\":\"界面音效\",\"val\":60,\"out\":\"60%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"界面音效\",\"w\":288,\"h\":44}],\"reset\":{\"w\":199,\"h\":44,\"inView\":true},\"mute\":{\"w\":199,\"h\":44,\"inView\":true},\"close\":{\"w\":44,\"h\":44,\"inView\":true}}"
+    },
+    {
+      "name": "pc/未登录 总音量单独调零只清零 master 通道且写入设置",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"stored\":{\"on\":true,\"volumes\":[0,40,80,60,60]}}"
+    },
+    {
+      "name": "pc/未登录 总音量恢复到默认后通道与设置恢复",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "pc/未登录 背景音乐单独调零只清零 music 通道且写入设置",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"stored\":{\"on\":true,\"volumes\":[80,0,80,60,60]}}"
+    },
+    {
+      "name": "pc/未登录 背景音乐恢复到默认后通道与设置恢复",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "pc/未登录 赛车音效单独调零只清零 motor 通道且写入设置",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0,\"world\":0.6,\"ui\":0.6},\"stored\":{\"on\":true,\"volumes\":[80,40,0,60,60]}}"
+    },
+    {
+      "name": "pc/未登录 赛车音效恢复到默认后通道与设置恢复",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "pc/未登录 环境音效单独调零只清零 world 通道且写入设置",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0,\"ui\":0.6},\"stored\":{\"on\":true,\"volumes\":[80,40,80,0,60]}}"
+    },
+    {
+      "name": "pc/未登录 环境音效恢复到默认后通道与设置恢复",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "pc/未登录 界面音效单独调零只清零 ui 通道且写入设置",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0},\"stored\":{\"on\":true,\"volumes\":[80,40,80,60,0]}}"
+    },
+    {
+      "name": "pc/未登录 界面音效恢复到默认后通道与设置恢复",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "pc/未登录 自定义五路音量写入 nightshift-mix-v1",
+      "ok": true,
+      "detail": "{\"on\":true,\"volumes\":[55,0,75,40,65]}"
+    },
+    {
+      "name": "pc/未登录 刷新后未操作前不自动创建/恢复声源",
+      "ok": true,
+      "detail": "{\"state\":null,\"live\":0}"
+    },
+    {
+      "name": "pc/未登录 刷新后用户手势唤醒按已存音量生效、首页 ambience 恢复",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.396,\"out\":1,\"music\":0,\"motor\":0.75,\"world\":0.4,\"ui\":0.65},\"live\":[{\"id\":12,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "name": "pc/未登录 刷新后混音器滑块保留自定义数值",
+      "ok": true,
+      "detail": "[55,0,75,40,65]"
+    },
+    {
+      "name": "pc/未登录 恢复默认按钮重置五路滑块、通道与设置",
+      "ok": true,
+      "detail": "{\"afterReset\":{\"vals\":[80,40,80,60,60],\"store\":{\"on\":true,\"volumes\":[80,40,80,60,60]}},\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "pc/未登录 混音器静音关闭声音：主增益归零、声源停止、状态与“声音”同步",
+      "ok": true,
+      "detail": "{\"muteDom\":{\"press\":\"false\",\"text\":\"开启声音\",\"sound\":\"false\",\"store\":{\"on\":false,\"volumes\":[80,40,80,60,60]}},\"channels\":{\"master\":0,\"out\":0,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"live\":0}"
+    },
+    {
+      "name": "pc/未登录 混音器取消静音恢复默认五路与首页 ambience",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"live\":[{\"id\":66,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "name": "pc/未登录 上海单程开赛：5 持续声源类型（4 振荡器+1 buffer）与默认通道",
+      "ok": true,
+      "detail": "{\"p\":{\"phase\":\"race\",\"course\":\"shanghai-dawn\",\"v\":22.05000000000005},\"live\":[{\"id\":129,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":64.39,\"channels\":[\"motor\"]},{\"id\":131,\"kind\":\"OscillatorNode\",\"type\":\"sawtooth\",\"freq\":129.95,\"channels\":[\"motor\"]},{\"id\":133,\"kind\":\"OscillatorNode\",\"type\":\"sine\",\"freq\":32.2,\"channels\":[\"motor\"]},{\"id\":139,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"motor\",\"world\"]},{\"id\":151,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":118.71,\"channels\":[\"motor\"]}],\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "pc/未登录 上海滨江江风增益生效",
+      "ok": true,
+      "detail": "{\"riverGain\":0.04387500000000003}"
+    },
+    {
+      "name": "pc/未登录 上海隧道回声提升、江风衰减、保持 5 持续声源",
+      "ok": true,
+      "detail": "{\"echo\":0.25,\"river\":0,\"live\":5}"
+    },
+    {
+      "name": "pc/未登录 上海桥面接缝短音触发、江风关闭并保持 5 持续声源",
+      "ok": true,
+      "detail": "{\"beforeSeam\":0,\"seam\":7,\"river\":0,\"live\":5}"
+    },
+    {
+      "name": "pc/未登录 流程异常",
+      "ok": false,
+      "detail": "{\"error\":\"locator.click: Timeout 30000ms exceeded.\\nCall log:\\n\\u001b[2m  - waiting for locator('#moreTools')\\u001b[22m\\n\\u001b[2m    - locator resolved to <button class=\\\"icon\\\" title=\\\"更多工具\\\" id=\\\"moreTools\\\" aria-label=\\\"更多工具\\\" aria-expanded=\\\"false\\\" aria-controls=\\\"morePanel\\\">…</button>\\u001b[22m\\n\\u001b[2m  - attempting click action\\u001b[22m\\n\\u001b[2m    2 × waiting for element to be visible, enabled and stable\\u001b[22m\\n\\u001b[2m      - element is not visible\\u001b[22m\\n\\u001b[2m    - retrying click action\\u001b[22m\\n\\u001b[2m    - waiting 20ms\\u001b[22m\\n\\u001b[2m    2 × waiting for element to be visible, enabled and stable\\u001b[22m\\n\\u001b[2m      - element is not visible\\u001b[22m\\n\\u001b[2m    - retrying click action\\u001b[22m\\n\\u001b[2m      - waiting 100ms\\u001b[22m\\n\\u001b[2m    10 × waiting for element to be visible, enabled and stable\\u001b[22m\\n\\u001b[2m       - element is not visible\\u001b[22m\\n\\u001b[2m     - retrying click action\\u001b[22m\\n\\u001b[2m       - waiting 500ms\\u001b[22m\\n\\n    at toggleSound (/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/tests/\",\"errors\":[]}"
+    },
+    {
+      "name": "pc/登录 初始首页与账号态、无横向溢出",
+      "ok": true,
+      "detail": "{\"label\":\"已登录\",\"course\":\"夜港高架\",\"overflow\":true}"
+    },
+    {
+      "name": "pc/登录 用户手势开启声音：AudioContext running、默认五路增益、首页 ambience 1 buffer",
+      "ok": true,
+      "detail": "{\"state\":\"running\",\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"live\":[{\"id\":12,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "name": "pc/登录 声音设置弹窗：五路滑块/数值/可访问名称、按钮可达、不溢出",
+      "ok": true,
+      "detail": "{\"open\":true,\"inView\":true,\"scrollX\":true,\"docOverflowX\":true,\"rows\":[{\"name\":\"总音量\",\"val\":80,\"out\":\"80%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"总音量\",\"w\":302,\"h\":44},{\"name\":\"背景音乐\",\"val\":40,\"out\":\"40%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"背景音乐\",\"w\":288,\"h\":44},{\"name\":\"赛车音效\",\"val\":80,\"out\":\"80%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"赛车音效\",\"w\":288,\"h\":44},{\"name\":\"环境音效\",\"val\":60,\"out\":\"60%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"环境音效\",\"w\":288,\"h\":44},{\"name\":\"界面音效\",\"val\":60,\"out\":\"60%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"界面音效\",\"w\":288,\"h\":44}],\"reset\":{\"w\":199,\"h\":44,\"inView\":true},\"mute\":{\"w\":199,\"h\":44,\"inView\":true},\"close\":{\"w\":44,\"h\":44,\"inView\":true}}"
+    },
+    {
+      "name": "pc/登录 总音量单独调零只清零 master 通道且写入设置",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"stored\":{\"on\":true,\"volumes\":[0,40,80,60,60]}}"
+    },
+    {
+      "name": "pc/登录 总音量恢复到默认后通道与设置恢复",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "pc/登录 背景音乐单独调零只清零 music 通道且写入设置",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"stored\":{\"on\":true,\"volumes\":[80,0,80,60,60]}}"
+    },
+    {
+      "name": "pc/登录 背景音乐恢复到默认后通道与设置恢复",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "pc/登录 赛车音效单独调零只清零 motor 通道且写入设置",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0,\"world\":0.6,\"ui\":0.6},\"stored\":{\"on\":true,\"volumes\":[80,40,0,60,60]}}"
+    },
+    {
+      "name": "pc/登录 赛车音效恢复到默认后通道与设置恢复",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "pc/登录 环境音效单独调零只清零 world 通道且写入设置",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0,\"ui\":0.6},\"stored\":{\"on\":true,\"volumes\":[80,40,80,0,60]}}"
+    },
+    {
+      "name": "pc/登录 环境音效恢复到默认后通道与设置恢复",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "pc/登录 界面音效单独调零只清零 ui 通道且写入设置",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0},\"stored\":{\"on\":true,\"volumes\":[80,40,80,60,0]}}"
+    },
+    {
+      "name": "pc/登录 界面音效恢复到默认后通道与设置恢复",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "pc/登录 自定义五路音量写入 nightshift-mix-v1",
+      "ok": true,
+      "detail": "{\"on\":true,\"volumes\":[55,0,75,40,65]}"
+    },
+    {
+      "name": "pc/登录 刷新后未操作前不自动创建/恢复声源",
+      "ok": true,
+      "detail": "{\"state\":null,\"live\":0}"
+    },
+    {
+      "name": "pc/登录 刷新后用户手势唤醒按已存音量生效、首页 ambience 恢复",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.396,\"out\":1,\"music\":0,\"motor\":0.75,\"world\":0.4,\"ui\":0.65},\"live\":[{\"id\":12,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "name": "pc/登录 刷新后混音器滑块保留自定义数值",
+      "ok": true,
+      "detail": "[55,0,75,40,65]"
+    },
+    {
+      "name": "pc/登录 恢复默认按钮重置五路滑块、通道与设置",
+      "ok": true,
+      "detail": "{\"afterReset\":{\"vals\":[80,40,80,60,60],\"store\":{\"on\":true,\"volumes\":[80,40,80,60,60]}},\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "pc/登录 混音器静音关闭声音：主增益归零、声源停止、状态与“声音”同步",
+      "ok": true,
+      "detail": "{\"muteDom\":{\"press\":\"false\",\"text\":\"开启声音\",\"sound\":\"false\",\"store\":{\"on\":false,\"volumes\":[80,40,80,60,60]}},\"channels\":{\"master\":0,\"out\":0,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"live\":0}"
+    },
+    {
+      "name": "pc/登录 混音器取消静音恢复默认五路与首页 ambience",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"live\":[{\"id\":66,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "name": "pc/登录 上海单程开赛：5 持续声源类型（4 振荡器+1 buffer）与默认通道",
+      "ok": true,
+      "detail": "{\"p\":{\"phase\":\"race\",\"course\":\"shanghai-dawn\",\"v\":22.400000000000052},\"live\":[{\"id\":133,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":64.72,\"channels\":[\"motor\"]},{\"id\":135,\"kind\":\"OscillatorNode\",\"type\":\"sawtooth\",\"freq\":130.6,\"channels\":[\"motor\"]},{\"id\":137,\"kind\":\"OscillatorNode\",\"type\":\"sine\",\"freq\":32.36,\"channels\":[\"motor\"]},{\"id\":143,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"motor\",\"world\"]},{\"id\":155,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":119.22,\"channels\":[\"motor\"]}],\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "pc/登录 上海滨江江风增益生效",
+      "ok": true,
+      "detail": "{\"riverGain\":0.044107142857142886}"
+    },
+    {
+      "name": "pc/登录 上海隧道回声提升、江风衰减、保持 5 持续声源",
+      "ok": true,
+      "detail": "{\"echo\":0.25,\"river\":0,\"live\":5}"
+    },
+    {
+      "name": "pc/登录 上海桥面接缝短音触发、江风关闭并保持 5 持续声源",
+      "ok": true,
+      "detail": "{\"beforeSeam\":0,\"seam\":7,\"river\":0,\"live\":5}"
+    },
+    {
+      "name": "pc/登录 流程异常",
+      "ok": false,
+      "detail": "{\"error\":\"locator.click: Timeout 30000ms exceeded.\\nCall log:\\n\\u001b[2m  - waiting for locator('#moreTools')\\u001b[22m\\n\\u001b[2m    - locator resolved to <button class=\\\"icon\\\" title=\\\"更多工具\\\" id=\\\"moreTools\\\" aria-label=\\\"更多工具\\\" aria-expanded=\\\"false\\\" aria-controls=\\\"morePanel\\\">…</button>\\u001b[22m\\n\\u001b[2m  - attempting click action\\u001b[22m\\n\\u001b[2m    2 × waiting for element to be visible, enabled and stable\\u001b[22m\\n\\u001b[2m      - element is not visible\\u001b[22m\\n\\u001b[2m    - retrying click action\\u001b[22m\\n\\u001b[2m    - waiting 20ms\\u001b[22m\\n\\u001b[2m    2 × waiting for element to be visible, enabled and stable\\u001b[22m\\n\\u001b[2m      - element is not visible\\u001b[22m\\n\\u001b[2m    - retrying click action\\u001b[22m\\n\\u001b[2m      - waiting 100ms\\u001b[22m\\n\\u001b[2m    10 × waiting for element to be visible, enabled and stable\\u001b[22m\\n\\u001b[2m       - element is not visible\\u001b[22m\\n\\u001b[2m     - retrying click action\\u001b[22m\\n\\u001b[2m       - waiting 500ms\\u001b[22m\\n\\u001b[2m    - waiting for element to be visible, enabled and stable\\u001b[2\",\"errors\":[]}"
+    }
+  ],
+  "screenshots": [
+    "shots/p375_未登录__mixer.png",
+    "shots/p375_未登录__shanghai-race.png",
+    "shots/p375_未登录__failure.png",
+    "shots/p375_登录__mixer.png",
+    "shots/p375_登录__shanghai-race.png",
+    "shots/p375_登录__failure.png",
+    "shots/l667_未登录__mixer.png",
+    "shots/l667_未登录__shanghai-race.png",
+    "shots/l667_未登录__failure.png",
+    "shots/l667_登录__mixer.png",
+    "shots/l667_登录__shanghai-race.png",
+    "shots/l667_登录__failure.png",
+    "shots/pc_未登录__mixer.png",
+    "shots/pc_未登录__shanghai-race.png",
+    "shots/pc_未登录__failure.png",
+    "shots/pc_登录__mixer.png",
+    "shots/pc_登录__shanghai-race.png",
+    "shots/pc_登录__failure.png"
+  ]
+}

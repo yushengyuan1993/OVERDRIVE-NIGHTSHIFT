@@ -153,6 +153,20 @@ async function audioChecks(browser){
   await page.click('#moreTools');await page.click('#moreModes');await page.selectOption('#descentSelect','shanghai-dawn');await page.click('#descentStart');
   await H.step(page,4);
   const atStart=await H.audio(page);
+  // 阶段三断言（原断言见 historical：先保留 run1 失败证据）
+  // 旧版断言为 restarted.liveSources<=4 且 maxSources<=4；阶段三新增 1 个正弦低频振荡器，
+  // 比赛持续声源实为 4 振荡器（核心/转子/低频/对手）+ 1 噪声 buffer（风噪/路噪/漂移复用）。
+  // 原 run1（旧断言未改）结果 187/188：仅“重开声源不重复叠加”失败（liveSources=4, maxSources=5）。证据：evidence/audio-upgrade-stage-three/legacy-acceptance-run1/。
+  const sustainedOk=s=>{
+   const osc=s.live.filter(x=>x.kind==='OscillatorNode');
+   const buf=s.live.filter(x=>x.kind==='AudioBufferSourceNode');
+   const low=osc.filter(x=>x.type==='sine').find(o=>osc.some(c=>c!==o&&Math.abs(c.freq-2*o.freq)<=Math.max(.8,c.freq*.02)));
+   return s.liveSources===5&&s.startedTotal-s.stoppedTotal===5&&osc.length===4&&buf.length===1&&
+    (s.liveByKind['buffer']||0)===1&&!!low&&!!s.bodyFilter&&s.maxSources<=6&&
+    osc.every(o=>o.channels.includes('motor'))&&buf[0].channels.includes('motor')&&buf[0].channels.includes('world');
+  };
+  check(tag+' 上海比赛持续声源为 4 振荡器 + 1 噪声 buffer（含半频正弦低频层，共 5）且短音不残留',sustainedOk(atStart),
+   {live:atStart.live,by:atStart.liveByKind,body:atStart.bodyFilter,max:atStart.maxSources,started:atStart.startedTotal,stopped:atStart.stoppedTotal});
   await H.step(page,1);
   const riverside=await H.audio(page);
   check(tag+' 上海滨江江风声道生效',riverside.riverGain!==null&&riverside.riverGain>0.005,{atStart,riverside});
@@ -167,30 +181,39 @@ async function audioChecks(browser){
   await H.step(page,2);
   const bridge=await H.audio(page);
   check(tag+' 桥面接缝短音触发且江风关闭',bridge.seam145>beforeSeam&&bridge.riverGain<0.005,{beforeSeam,bridge});
-  // 静音
+  // 静音（保留原断言，另验证主增益与声源清理；原状态位于桥面故江风/回声本身为 0）
   await page.evaluate(()=>{document.getElementById('sound').click()});
   await H.step(page,.2);
   const muted=await H.audio(page);
-  check(tag+' 静音后环境增益归零、无活动声源',muted.riverGain===0&&muted.echoGain===0&&muted.liveSources===0,muted);
+  check(tag+' 静音后环境增益归零、无活动声源',muted.riverGain===0&&muted.echoGain===0&&muted.liveSources===0&&muted.live.length===0&&muted.channels&&muted.channels.master===0&&muted.startedTotal===muted.stoppedTotal,muted);
   await page.evaluate(()=>{document.getElementById('sound').click()});
   await H.step(page,.2);
+  const unmuted=await H.audio(page);
+  check(tag+' 取消静音后恢复 5 个持续声源且无重复累积',sustainedOk(unmuted)&&unmuted.channels.master>0,{live:unmuted.liveSources,by:unmuted.liveByKind,max:unmuted.maxSources,channels:unmuted.channels});
   // 暂停/重开/退出
   await page.keyboard.press('KeyP');await H.step(page,.2);
   const paused=await H.audio(page);
-  check(tag+' 暂停无残留声源',paused.liveSources===0,paused);
-  await page.click('#again');await H.step(page,3.2);
-  const restarted=await H.audio(page);
-  check(tag+' 重开声源不重复叠加',restarted.liveSources>0&&restarted.liveSources<=4&&restarted.maxSources<=4,restarted);
+  check(tag+' 暂停无残留声源',paused.liveSources===0&&paused.live.length===0&&paused.startedTotal===paused.stoppedTotal,paused);
+  const restarts=[];
+  for(let i=0;i<3;i++){
+   await page.click('#again');await H.step(page,3.2);
+   const r=await H.audio(page);
+   restarts.push(r);
+   check(`${tag} 第 ${i+1} 次重开保持 5 个持续声源（4 振荡器+1 buffer）且峰值不增长`,sustainedOk(r)&&r.liveSources===5&&(i===0||r.maxSources<=restarts[0].maxSources),
+    {live:r.live,by:r.liveByKind,max:r.maxSources,firstMax:restarts[0].maxSources,started:r.startedTotal,stopped:r.stoppedTotal});
+   if(i<2){await page.keyboard.press('KeyP');await H.step(page,.2);const pp=await H.audio(page);if(pp.liveSources!==0)check(`${tag} 第 ${i+1} 次暂停清理声源`,false,pp);}
+  }
   await page.keyboard.press('Escape');await page.click('#exit');
   await H.step(page,.2);
   const exited=await H.audio(page);
-  check(tag+' 退出返回首页清理比赛声源',exited.liveSources<=4,exited);
+  check(tag+' 退出返回首页清理比赛声源（仅保留首页环境 buffer）',exited.liveSources===1&&(exited.liveByKind['buffer']||0)===1&&!exited.live.some(o=>o.kind==='OscillatorNode')&&exited.live.every(o=>o.channels.includes('world')),{live:exited.live,by:exited.liveByKind,max:exited.maxSources});
   // 切换雾岭后无上海江风或桥面接缝残留
   const beforeMist=await H.audio(page);
   await page.click('#moreTools');await page.click('#moreModes');await page.selectOption('#descentSelect','mist-descent');await page.click('#descentStart');
   await H.step(page,4);
   const mist=await H.audio(page);
   check(tag+' 切换雾岭后无江风残留与桥面接缝',mist.riverGain===0&&mist.seam145===beforeMist.seam145,{beforeMist,mist});
+  check(tag+' 切换雾岭后保持 5 个持续声源且无累积',sustainedOk(mist),{live:mist.live,by:mist.liveByKind,max:mist.maxSources});
   check(tag+' 音频观测无页面异常',errors.length===0,errors);
  }finally{await env.ctx.close()}
 }

@@ -1,0 +1,193 @@
+{
+  "at": "2026-12-26T07:03:50.457Z",
+  "node": "v22.23.4",
+  "total": 23,
+  "passed": 23,
+  "failed": 0,
+  "tests": [
+    {
+      "test": "audio-stage-three",
+      "status": 0,
+      "signal": null,
+      "ok": true,
+      "stdoutTail": "通过：引擎低频、漂移纹理、音量通道、事件节流与重复启停生命周期（Web Audio 夹具）",
+      "stderrTail": ""
+    },
+    {
+      "test": "shanghai-audio",
+      "status": 0,
+      "signal": null,
+      "ok": true,
+      "stdoutTail": "通过：江风位置包络、隧道回声、切图、暂停、重开与静音生命周期（Web Audio 夹具）",
+      "stderrTail": ""
+    },
+    {
+      "test": "vehicle-stage-two",
+      "status": 0,
+      "signal": null,
+      "ok": true,
+      "stdoutTail": "隔离直道性能对比 m/s（固定车位、无加速带）： {\"light\":{\"first\":25.40999999999995,\"last\":76.94985726933128},\"cruiser\":{\"first\":18.794999999999973,\"last\":80.51927918716484}}\n通过：旧车型与车号索引、新车型资源、六车阵容及旧计时基准",
+      "stderrTail": ""
+    },
+    {
+      "test": "vehicle-stage-two-mesh",
+      "status": 0,
+      "signal": null,
+      "ok": true,
+      "stdoutTail": "通过：八款赛车三个 LOD 网格均有限且大小有界 [[3036,5688,10536],[2370,4302,7662],[3066,4806,7830],[3876,8292,15684],[3276,6456,11592],[2484,4608,8400],[3108,5928,10776],[3138,5046,8070]]",
+      "stderrTail": ""
+    },
+    {
+      "test": "map-catalog",
+      "status": 0,
+      "signal": null,
+      "ok": true,
+      "stdoutTail": "通过：七图统一目录、六图顺序/身份、旧档杯赛 5→1→3 与 5→0→1→2→3→4、重开同图、几何/地标/R1/R2 基线一致",
+      "stderrTail": ""
+    },
+    {
+      "test": "shanghai-dawn",
+      "status": 0,
+      "signal": null,
+      "ok": true,
+      "stdoutTail": "固定横向位置模型，入弯速度 80 m/s： {\"inner\":{\"seconds\":3.741666666666656,\"speed\":78.00653545691156,\"pad\":false,\"collisions\":0,\"distance\":2500.436598231391},\"outer\":{\"seconds\":3.766666666666656,\"speed\":97.65726405738694,\"pad\":true,\"collisions\":0,\"distance\":2500.2246736546876}}\n同条件至桥塔附近 3400 m： {\"bridgeInner\":{\"seconds\":15.274999999999773,\"speed\":78.00000000014226,\"pad\":false,\"collisions\":0,\"distance\":3400.0001815014357},\"bridgeOuter\":{\"seconds\":14.708333333333139,\"speed\":78.03431447315641,\"pad\":true,\"collisions\":0,\"distance\":3400.487684285115}}\n上海无输入连续模拟完赛： {\"time\":62.27998779571129,\"distance\":4791.260951934293,\"length\":4791,\"laps\":1}\n通过：上海独立路线、长度、端点、偏置加速带、入口和独立景观",
+      "stderrTail": ""
+    },
+    {
+      "test": "shanghai-entry",
+      "status": 0,
+      "signal": null,
+      "ok": true,
+      "stdoutTail": "通过：两条单程路线切换、预览文案、上海重开、返回随机图及再次进入雾岭",
+      "stderrTail": ""
+    },
+    {
+      "test": "shanghai-mesh",
+      "status": 0,
+      "signal": null,
+      "ok": true,
+      "stdoutTail": "通过：上海道路、地标和地貌网格生成 [{\"count\":5058,\"finite\":true},{\"count\":157908,\"finite\":true},{\"count\":1866,\"finite\":true}]",
+      "stderrTail": ""
+    },
+    {
+      "test": "b2-race",
+      "status": 0,
+      "signal": null,
+      "ok": true,
+      "stdoutTail": "通过：单程比赛距离、六车、连续行驶与独立终点物理",
+      "stderrTail": ""
+    },
+    {
+      "test": "b2-entry",
+      "status": 0,
+      "signal": null,
+      "ok": true,
+      "stdoutTail": "通过：单程入口、重开、独立结算与返回恢复",
+      "stderrTail": ""
+    },
+    {
+      "test": "b2-season-compat",
+      "status": 0,
+      "signal": null,
+      "ok": true,
+      "stdoutTail": "通过：旧三站/六站顺序与 R1 校验边界",
+      "stderrTail": ""
+    },
+    {
+      "test": "a5-trial-entry",
+      "status": 0,
+      "signal": null,
+      "ok": true,
+      "stdoutTail": "通过：新旧入口、成绩读取、重开、返回与每日版本隔离",
+      "stderrTail": ""
+    },
+    {
+      "test": "a5-handling-baseline",
+      "status": 0,
+      "signal": null,
+      "ok": true,
+      "stdoutTail": "      }\n    }\n  ]\n}",
+      "stderrTail": ""
+    },
+    {
+      "test": "a5-v2-physics",
+      "status": 0,
+      "signal": null,
+      "ok": true,
+      "stdoutTail": "通过：v2 基础操控与路面对照、v1/每日隔离、基准车、禁超频及完整轨迹",
+      "stderrTail": ""
+    },
+    {
+      "test": "daily-challenge",
+      "status": 0,
+      "signal": null,
+      "ok": true,
+      "stdoutTail": "  ok - 队列按 submission_id 去重\n  ok - 存储失败返回 saved=false\n  ok - 持久化失败不误报“已保存”\n全部客户端隔离测试通过",
+      "stderrTail": ""
+    },
+    {
+      "test": "account-save-ui-logic",
+      "status": 0,
+      "signal": null,
+      "ok": true,
+      "stdoutTail": "PASS  会话令牌不出现在 URL\n\n结果：9/9 通过\n边界：纯逻辑隔离验证；未连接浏览器/云端，真机覆盖弹窗与下载行为待浏览器验证。",
+      "stderrTail": ""
+    },
+    {
+      "test": "c-chapter-storage",
+      "status": 0,
+      "signal": null,
+      "ok": true,
+      "stdoutTail": "通过：旧档保留、写入失败、损坏保护、云快照、恢复及撤销",
+      "stderrTail": ""
+    },
+    {
+      "test": "c-chapter-progress",
+      "status": 0,
+      "signal": null,
+      "ok": true,
+      "stdoutTail": "通过：旧档空初始化、最高星、最佳时间、奖励幂等和损坏保护",
+      "stderrTail": ""
+    },
+    {
+      "test": "c-chapter-objectives",
+      "status": 0,
+      "signal": null,
+      "ok": true,
+      "stdoutTail": "通过：六关目标、指定 S 弯、三星层级和章节内顺序",
+      "stderrTail": ""
+    },
+    {
+      "test": "c-chapter-flow",
+      "status": 0,
+      "signal": null,
+      "ok": true,
+      "stdoutTail": "通过：章节解锁、结算、重复奖励、旧数据隔离和退出恢复设置",
+      "stderrTail": ""
+    },
+    {
+      "test": "elimination-compat",
+      "status": 0,
+      "signal": null,
+      "ok": true,
+      "stdoutTail": "通过：普通竞速、计时、每日、锦标赛固定输入与上线基线一致",
+      "stderrTail": ""
+    },
+    {
+      "test": "b3-checkpoint-compat",
+      "status": 0,
+      "signal": null,
+      "ok": true,
+      "stdoutTail": "通过：普通竞速、计时、每日、锦标赛、B1、B2 和追击固定输入与追击发布基线一致",
+      "stderrTail": ""
+    },
+    {
+      "test": "b3-pursuit-compat",
+      "status": 0,
+      "signal": null,
+      "ok": true,
+      "stdoutTail": "通过：普通竞速、计时、每日、锦标赛、B1 与 B2 固定输入与 B2 发布基线一致",
+      "stderrTail": ""
+    }
+  ]
+}

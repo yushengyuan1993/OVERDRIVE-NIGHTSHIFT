@@ -1419,10 +1419,12 @@ const synth=(()=>{
     pan.connect(bus);
     const level=gain(pan,0),air=gain(pan,0);
     const body=filter(level,'lowpass',350),wind=filter(air,'bandpass',640,.46);
-    const core=ctx.createOscillator(),rotor=ctx.createOscillator(),rush=ctx.createBufferSource();
+    const core=ctx.createOscillator(),rotor=ctx.createOscillator(),subTone=ctx.createOscillator(),rush=ctx.createBufferSource();
     const [base,ratio,wave,rotorWave,level2]=engines[selected];
     core.type=wave;core.connect(body);
     rotor.type=rotorWave;rotor.connect(gain(body,level2));
+    // 低频随负载变化，与主引擎共用车身滤波和音量通道。
+    const sub=gain(body,0);subTone.type='sine';subTone.connect(sub);
     const echo=gain(bus,0);
     for(const delay of [.069,.141]){
       const tap=ctx.createDelay(.2);tap.delayTime.value=delay;
@@ -1433,12 +1435,15 @@ const synth=(()=>{
     rush.connect(filter(rain,'highpass',2800));
     rush.connect(filter(gust,'bandpass',270,.6));
     rush.connect(filter(river,'bandpass',480,.45));
+    // 轮胎纹理复用风噪源，不新增持续噪声声源。
+    const tire=gain(channels.world,0),tireBand=filter(tire,'bandpass',1800,.8);
+    rush.connect(tireBand);
     const bed=filter(road,'bandpass',520);
     rush.connect(bed);
     const other=ctx.createOscillator(),side=ctx.createStereoPanner(),near=gain(bus,0);
     other.type='triangle';other.connect(side);side.connect(near);
-    for(const src of [core,rotor,rush,other])play(src,ctx.currentTime);
-    rig={pan,level,air,body,wind,core,rotor,rain,gust,base,ratio,echo,road,bed,other,near,side,river};
+    for(const src of [core,rotor,subTone,rush,other])play(src,ctx.currentTime);
+    rig={pan,level,air,body,wind,core,rotor,subTone,sub,tire,tireBand,rain,gust,base,ratio,echo,road,bed,other,near,side,river};
   }
   // 主路和分段的中心频率、共振、底噪强度。频率和音量共用车底的路面过渡权重。
   const beds=[
@@ -1451,6 +1456,8 @@ const synth=(()=>{
     set(rig.bed.frequency,mix(lo,hi,section)*(.64+.53*s+slide*.23));
     set(rig.bed.Q,mix(q1,q2,section));
     set(rig.road.gain,amount*s*(1+.5*slide)*(1-weather.rain*.46));
+    set(rig.tireBand.frequency,(deck===2?2300:deck===3?1150:1750)+s*450);
+    set(rig.tire.gain,clamp(slide)*s*.075*(1-weather.rain*.3));
     // 江风只在上海前段缓入缓出；隧道回声沿用 shelterAt 的连续包络。
     const shanghai=course.id==='shanghai-dawn',progress=hero.d/L;
     set(rig.river.gain,shanghai?clamp((.39-progress)/.08)*.065*(.45+s):0);
@@ -1517,6 +1524,7 @@ const synth=(()=>{
     const cover=shelterAt(hero.d),outside=1-cover*.89;
     set(rig.echo.gain,cover*.25);
     set(rig.core.frequency,f);set(rig.rotor.frequency,rig.ratio*f+steer*2.4);
+    set(rig.subTone.frequency,f*.5);set(rig.sub.gain,.16+.08*s+.08*power);
     set(rig.body.frequency,225+615*s+430*power);
     set(rig.level.gain,.06+.044*s+.022*power);
     set(rig.wind.frequency,370+1480*s+800*power+1300*slide-210*weather.snow);
@@ -1550,6 +1558,7 @@ const synth=(()=>{
       note(bus,t+.09,'sine',base*ratio*3.6,base*ratio*2,.56,.085);
     }else if(phrases[name]){
       const duration=name==='click' ? .057 : (name==='tick'||name.startsWith('tier')) ? .18 : .52;
+      if(name==='click')note(bus,t,'noise',2500,.8,.045,.035,.002);
       phrases[name].forEach((n,i)=>{
         const at=t+i*(name==='victory'?.132:name==='finish'?.103:.065),f=hz(n);
         if(name==='victory')note(bus,at,'triangle',f/2,f/2,.44,.14);
@@ -1567,9 +1576,11 @@ const synth=(()=>{
     }else if(name==='boost'){
       note(bus,t,'triangle',108,1000,.67,.24,.08);
       note(bus,t,'noise',3300,.5,.72,.19,.045);
+      note(bus,t,'noise',1250,.7,.24,.08,.012);
     }else if(name==='impact'){
       note(bus,t,'noise',980,.65,.28,.43,.002);
       note(bus,t,'sine',155,38,.31,.42,.002);
+      note(bus,t,'noise',2600,1.1,.09,.11,.002);
     }else if(name==='flyby'){
       const pan=ctx.createStereoPanner();pan.connect(bus);
       pan.pan.setValueAtTime(drive.flyby*.85,t);pan.pan.linearRampToValueAtTime(0,t+.29);

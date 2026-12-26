@@ -1,0 +1,152 @@
+{
+  "passed": 12,
+  "total": 24,
+  "failed": 12,
+  "elapsedMs": 42910,
+  "env": {
+    "browser": "desktop Chrome headless + Playwright viewport simulation (not physical phone)",
+    "audio": "real Web Audio graph in headless Chrome; AudioContext state/sources/params observed via test-only init script; no physical speaker or listening verification",
+    "viewports": [
+      "竖屏375x667 375x667 触控视口模拟",
+      "横屏667x375 667x375 触控视口模拟",
+      "PC1280x800 1280x800 桌面"
+    ],
+    "account": "synthetic session 10007 + in-memory SDK + isolated localStorage; no real cloud/write"
+  },
+  "results": [
+    {
+      "name": "p375/未登录 初始首页与账号态、无横向溢出",
+      "ok": true,
+      "detail": "{\"label\":\"账号\",\"course\":\"夜港高架\",\"overflow\":true}"
+    },
+    {
+      "name": "p375/未登录 用户手势开启声音：AudioContext running、默认五路增益、首页 ambience 1 buffer",
+      "ok": false,
+      "detail": "{\"state\":\"running\",\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"live\":[{\"id\":12,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "name": "p375/未登录 声音设置弹窗：五路滑块/数值/可访问名称、按钮可达、不溢出",
+      "ok": true,
+      "detail": "{\"open\":true,\"inView\":true,\"scrollX\":true,\"docOverflowX\":true,\"rows\":[{\"name\":\"总音量\",\"val\":80,\"out\":\"80%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"总音量\",\"w\":205,\"h\":44},{\"name\":\"背景音乐\",\"val\":40,\"out\":\"40%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"背景音乐\",\"w\":191,\"h\":44},{\"name\":\"赛车音效\",\"val\":80,\"out\":\"80%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"赛车音效\",\"w\":191,\"h\":44},{\"name\":\"环境音效\",\"val\":60,\"out\":\"60%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"环境音效\",\"w\":191,\"h\":44},{\"name\":\"界面音效\",\"val\":60,\"out\":\"60%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"界面音效\",\"w\":191,\"h\":44}],\"reset\":{\"w\":150,\"h\":44,\"inView\":true},\"mute\":{\"w\":150,\"h\":44,\"inView\":true},\"close\":{\"w\":44,\"h\":44,\"inView\":true}}"
+    },
+    {
+      "name": "p375/未登录 流程异常",
+      "ok": false,
+      "detail": "{\"error\":\"TypeError: DEFAULTS_CH.slice is not a function\\n    at runCombo (/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/tests/audio-stage-three-lifecycle.cjs:120:26)\\n    at async /Volumes/D/github/OVERDRIVE-NIGHTSHIFT/tests/audio-stage-three-lifecycle.cjs:279:8\",\"errors\":[]}"
+    },
+    {
+      "name": "p375/登录 初始首页与账号态、无横向溢出",
+      "ok": true,
+      "detail": "{\"label\":\"已登录\",\"course\":\"夜港高架\",\"overflow\":true}"
+    },
+    {
+      "name": "p375/登录 用户手势开启声音：AudioContext running、默认五路增益、首页 ambience 1 buffer",
+      "ok": false,
+      "detail": "{\"state\":\"running\",\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"live\":[{\"id\":12,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "name": "p375/登录 声音设置弹窗：五路滑块/数值/可访问名称、按钮可达、不溢出",
+      "ok": true,
+      "detail": "{\"open\":true,\"inView\":true,\"scrollX\":true,\"docOverflowX\":true,\"rows\":[{\"name\":\"总音量\",\"val\":80,\"out\":\"80%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"总音量\",\"w\":205,\"h\":44},{\"name\":\"背景音乐\",\"val\":40,\"out\":\"40%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"背景音乐\",\"w\":191,\"h\":44},{\"name\":\"赛车音效\",\"val\":80,\"out\":\"80%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"赛车音效\",\"w\":191,\"h\":44},{\"name\":\"环境音效\",\"val\":60,\"out\":\"60%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"环境音效\",\"w\":191,\"h\":44},{\"name\":\"界面音效\",\"val\":60,\"out\":\"60%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"界面音效\",\"w\":191,\"h\":44}],\"reset\":{\"w\":150,\"h\":44,\"inView\":true},\"mute\":{\"w\":150,\"h\":44,\"inView\":true},\"close\":{\"w\":44,\"h\":44,\"inView\":true}}"
+    },
+    {
+      "name": "p375/登录 流程异常",
+      "ok": false,
+      "detail": "{\"error\":\"TypeError: DEFAULTS_CH.slice is not a function\\n    at runCombo (/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/tests/audio-stage-three-lifecycle.cjs:120:26)\\n    at async /Volumes/D/github/OVERDRIVE-NIGHTSHIFT/tests/audio-stage-three-lifecycle.cjs:279:8\",\"errors\":[]}"
+    },
+    {
+      "name": "l667/未登录 初始首页与账号态、无横向溢出",
+      "ok": true,
+      "detail": "{\"label\":\"账号\",\"course\":\"夜港高架\",\"overflow\":true}"
+    },
+    {
+      "name": "l667/未登录 用户手势开启声音：AudioContext running、默认五路增益、首页 ambience 1 buffer",
+      "ok": false,
+      "detail": "{\"state\":\"running\",\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"live\":[{\"id\":12,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "name": "l667/未登录 声音设置弹窗：五路滑块/数值/可访问名称、按钮可达、不溢出",
+      "ok": true,
+      "detail": "{\"open\":true,\"inView\":true,\"scrollX\":true,\"docOverflowX\":true,\"rows\":[{\"name\":\"总音量\",\"val\":80,\"out\":\"80%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"总音量\",\"w\":498,\"h\":44},{\"name\":\"背景音乐\",\"val\":40,\"out\":\"40%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"背景音乐\",\"w\":176,\"h\":44},{\"name\":\"赛车音效\",\"val\":80,\"out\":\"80%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"赛车音效\",\"w\":176,\"h\":44},{\"name\":\"环境音效\",\"val\":60,\"out\":\"60%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"环境音效\",\"w\":176,\"h\":44},{\"name\":\"界面音效\",\"val\":60,\"out\":\"60%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"界面音效\",\"w\":176,\"h\":44}],\"reset\":{\"w\":293,\"h\":44,\"inView\":true},\"mute\":{\"w\":293,\"h\":44,\"inView\":true},\"close\":{\"w\":44,\"h\":44,\"inView\":true}}"
+    },
+    {
+      "name": "l667/未登录 流程异常",
+      "ok": false,
+      "detail": "{\"error\":\"TypeError: DEFAULTS_CH.slice is not a function\\n    at runCombo (/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/tests/audio-stage-three-lifecycle.cjs:120:26)\\n    at async /Volumes/D/github/OVERDRIVE-NIGHTSHIFT/tests/audio-stage-three-lifecycle.cjs:279:8\",\"errors\":[]}"
+    },
+    {
+      "name": "l667/登录 初始首页与账号态、无横向溢出",
+      "ok": true,
+      "detail": "{\"label\":\"已登录\",\"course\":\"夜港高架\",\"overflow\":true}"
+    },
+    {
+      "name": "l667/登录 用户手势开启声音：AudioContext running、默认五路增益、首页 ambience 1 buffer",
+      "ok": false,
+      "detail": "{\"state\":\"running\",\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"live\":[{\"id\":12,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "name": "l667/登录 声音设置弹窗：五路滑块/数值/可访问名称、按钮可达、不溢出",
+      "ok": true,
+      "detail": "{\"open\":true,\"inView\":true,\"scrollX\":true,\"docOverflowX\":true,\"rows\":[{\"name\":\"总音量\",\"val\":80,\"out\":\"80%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"总音量\",\"w\":498,\"h\":44},{\"name\":\"背景音乐\",\"val\":40,\"out\":\"40%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"背景音乐\",\"w\":176,\"h\":44},{\"name\":\"赛车音效\",\"val\":80,\"out\":\"80%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"赛车音效\",\"w\":176,\"h\":44},{\"name\":\"环境音效\",\"val\":60,\"out\":\"60%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"环境音效\",\"w\":176,\"h\":44},{\"name\":\"界面音效\",\"val\":60,\"out\":\"60%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"界面音效\",\"w\":176,\"h\":44}],\"reset\":{\"w\":293,\"h\":44,\"inView\":true},\"mute\":{\"w\":293,\"h\":44,\"inView\":true},\"close\":{\"w\":44,\"h\":44,\"inView\":true}}"
+    },
+    {
+      "name": "l667/登录 流程异常",
+      "ok": false,
+      "detail": "{\"error\":\"TypeError: DEFAULTS_CH.slice is not a function\\n    at runCombo (/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/tests/audio-stage-three-lifecycle.cjs:120:26)\\n    at async /Volumes/D/github/OVERDRIVE-NIGHTSHIFT/tests/audio-stage-three-lifecycle.cjs:279:8\",\"errors\":[]}"
+    },
+    {
+      "name": "pc/未登录 初始首页与账号态、无横向溢出",
+      "ok": true,
+      "detail": "{\"label\":\"账号\",\"course\":\"夜港高架\",\"overflow\":true}"
+    },
+    {
+      "name": "pc/未登录 用户手势开启声音：AudioContext running、默认五路增益、首页 ambience 1 buffer",
+      "ok": false,
+      "detail": "{\"state\":\"running\",\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"live\":[{\"id\":12,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "name": "pc/未登录 声音设置弹窗：五路滑块/数值/可访问名称、按钮可达、不溢出",
+      "ok": true,
+      "detail": "{\"open\":true,\"inView\":true,\"scrollX\":true,\"docOverflowX\":true,\"rows\":[{\"name\":\"总音量\",\"val\":80,\"out\":\"80%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"总音量\",\"w\":302,\"h\":44},{\"name\":\"背景音乐\",\"val\":40,\"out\":\"40%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"背景音乐\",\"w\":288,\"h\":44},{\"name\":\"赛车音效\",\"val\":80,\"out\":\"80%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"赛车音效\",\"w\":288,\"h\":44},{\"name\":\"环境音效\",\"val\":60,\"out\":\"60%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"环境音效\",\"w\":288,\"h\":44},{\"name\":\"界面音效\",\"val\":60,\"out\":\"60%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"界面音效\",\"w\":288,\"h\":44}],\"reset\":{\"w\":199,\"h\":44,\"inView\":true},\"mute\":{\"w\":199,\"h\":44,\"inView\":true},\"close\":{\"w\":44,\"h\":44,\"inView\":true}}"
+    },
+    {
+      "name": "pc/未登录 流程异常",
+      "ok": false,
+      "detail": "{\"error\":\"TypeError: DEFAULTS_CH.slice is not a function\\n    at runCombo (/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/tests/audio-stage-three-lifecycle.cjs:120:26)\\n    at async /Volumes/D/github/OVERDRIVE-NIGHTSHIFT/tests/audio-stage-three-lifecycle.cjs:279:8\",\"errors\":[]}"
+    },
+    {
+      "name": "pc/登录 初始首页与账号态、无横向溢出",
+      "ok": true,
+      "detail": "{\"label\":\"已登录\",\"course\":\"夜港高架\",\"overflow\":true}"
+    },
+    {
+      "name": "pc/登录 用户手势开启声音：AudioContext running、默认五路增益、首页 ambience 1 buffer",
+      "ok": false,
+      "detail": "{\"state\":\"running\",\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"live\":[{\"id\":12,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "name": "pc/登录 声音设置弹窗：五路滑块/数值/可访问名称、按钮可达、不溢出",
+      "ok": true,
+      "detail": "{\"open\":true,\"inView\":true,\"scrollX\":true,\"docOverflowX\":true,\"rows\":[{\"name\":\"总音量\",\"val\":80,\"out\":\"80%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"总音量\",\"w\":302,\"h\":44},{\"name\":\"背景音乐\",\"val\":40,\"out\":\"40%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"背景音乐\",\"w\":288,\"h\":44},{\"name\":\"赛车音效\",\"val\":80,\"out\":\"80%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"赛车音效\",\"w\":288,\"h\":44},{\"name\":\"环境音效\",\"val\":60,\"out\":\"60%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"环境音效\",\"w\":288,\"h\":44},{\"name\":\"界面音效\",\"val\":60,\"out\":\"60%\",\"min\":\"0\",\"max\":\"100\",\"aria\":\"界面音效\",\"w\":288,\"h\":44}],\"reset\":{\"w\":199,\"h\":44,\"inView\":true},\"mute\":{\"w\":199,\"h\":44,\"inView\":true},\"close\":{\"w\":44,\"h\":44,\"inView\":true}}"
+    },
+    {
+      "name": "pc/登录 流程异常",
+      "ok": false,
+      "detail": "{\"error\":\"TypeError: DEFAULTS_CH.slice is not a function\\n    at runCombo (/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/tests/audio-stage-three-lifecycle.cjs:120:26)\\n    at async /Volumes/D/github/OVERDRIVE-NIGHTSHIFT/tests/audio-stage-three-lifecycle.cjs:279:8\",\"errors\":[]}"
+    }
+  ],
+  "screenshots": [
+    "shots/p375_未登录__mixer.png",
+    "shots/p375_未登录__failure.png",
+    "shots/p375_登录__mixer.png",
+    "shots/p375_登录__failure.png",
+    "shots/l667_未登录__mixer.png",
+    "shots/l667_未登录__failure.png",
+    "shots/l667_登录__mixer.png",
+    "shots/l667_登录__failure.png",
+    "shots/pc_未登录__mixer.png",
+    "shots/pc_未登录__failure.png",
+    "shots/pc_登录__mixer.png",
+    "shots/pc_登录__failure.png"
+  ]
+}

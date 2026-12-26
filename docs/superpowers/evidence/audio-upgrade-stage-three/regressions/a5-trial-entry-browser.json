@@ -1,0 +1,1755 @@
+{
+  "meta": {
+    "at": "2026-12-26T07:08:41.967Z",
+    "node": "v22.23.4",
+    "chrome": "Google Chrome 159.0.8154.113",
+    "mode": "离线 game.invalid + 内存桩模拟 SDK + 合成存档；真实页面按钮；桌面 Chrome 模拟视口，非实体手机",
+    "htmlSha256": "63e722d51c79a6c5ac585e921084c47eb01f5c17559f8fda6f1e0370627e9cad",
+    "environment": "竖屏402x776触控 / 横屏776x402触控 / PC1280x800PC × 登录/未登录（未登录经真实登录按钮进入云面板）",
+    "platformSnapshotLimitVerified": false,
+    "platformSnapshotLimitNote": "仅使用本地合成快照估算体积；未查询平台实际 payload 上限、版本保留容量、资源点或跨设备真实同步。"
+  },
+  "summary": {
+    "total": 279,
+    "pass": 279,
+    "fail": 0
+  },
+  "sizeSamples": [
+    {
+      "viewport": "竖屏402x776",
+      "login": false,
+      "chars": 106442,
+      "bytes": 106442,
+      "trialKeys": {
+        "v1": 5,
+        "v2": 5
+      }
+    },
+    {
+      "viewport": "竖屏402x776",
+      "login": true,
+      "chars": 106442,
+      "bytes": 106442,
+      "trialKeys": {
+        "v1": 5,
+        "v2": 5
+      }
+    },
+    {
+      "viewport": "横屏776x402",
+      "login": false,
+      "chars": 106442,
+      "bytes": 106442,
+      "trialKeys": {
+        "v1": 5,
+        "v2": 5
+      }
+    },
+    {
+      "viewport": "横屏776x402",
+      "login": true,
+      "chars": 106442,
+      "bytes": 106442,
+      "trialKeys": {
+        "v1": 5,
+        "v2": 5
+      }
+    },
+    {
+      "viewport": "PC1280x800",
+      "login": false,
+      "chars": 106442,
+      "bytes": 106442,
+      "trialKeys": {
+        "v1": 5,
+        "v2": 5
+      }
+    },
+    {
+      "viewport": "PC1280x800",
+      "login": true,
+      "chars": 106442,
+      "bytes": 106442,
+      "trialKeys": {
+        "v1": 5,
+        "v2": 5
+      }
+    }
+  ],
+  "results": [
+    {
+      "item": "竖屏402x776/未登录 预置新旧键与旧存档",
+      "ok": true,
+      "detail": "{\"installed\":true,\"keys\":10,\"cup\":true,\"career\":12345,\"pb\":61000}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 首页单圈计时使用 v2 新规则预览",
+      "ok": true,
+      "detail": "{\"key\":\"nightshift-trial-v2-port\",\"time\":92.2,\"text\":\"新规则 · 晴朗\",\"best\":\"01:32.200\"}",
+      "evidence": "真实页面"
+    },
+    {
+      "item": "竖屏402x776/未登录 v1 旧影子未混入首页",
+      "ok": true,
+      "detail": "time=92.2",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 首页单圈计时真实入口进入 v2",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":2,\"key\":\"nightshift-trial-v2-port\",\"best\":null}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 v2 暂停重开保持版本与纪录键",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":2,\"key\":\"nightshift-trial-v2-port\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 v2 首次完赛写入对应地图天气键",
+      "ok": true,
+      "detail": "{\"time\":28.22936379337829,\"len\":677,\"expected\":677,\"result\":\"首圈完成 · 影子已保存\",\"caption\":\"夜港高架 · 晴朗 · 单圈计时 · 新规则+25 XP  +20 CR\"}",
+      "evidence": "真实按钮+完整单圈"
+    },
+    {
+      "item": "竖屏402x776/未登录 v2 首跑不改 v1 纪录",
+      "ok": true,
+      "detail": "v1 unchanged=true",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 v2 已有纪录可被新成绩覆盖",
+      "ok": true,
+      "detail": "{\"before\":28.22936379337829,\"after\":26.476914692670096,\"result\":\"新纪录 · 快 1.752 秒\"}",
+      "evidence": "真实按钮+完整单圈"
+    },
+    {
+      "item": "竖屏402x776/未登录 v2 影子与实时差距可读",
+      "ok": true,
+      "detail": "{\"ghost\":true,\"d\":1014.2123059049752,\"elapsed\":12.49999999999993,\"delta\":-1.7057507376546308}",
+      "evidence": "完整单圈"
+    },
+    {
+      "item": "竖屏402x776/未登录 v2 三段时间与结算行完整",
+      "ok": true,
+      "detail": "{\"segments\":[7910,9141,9426],\"rows\":[\"本圈用时00:26.477\",\"计时最佳00:26.477\",\"漂移距离0 m\",\"第 1 段-1.64200:07.910\",\"第 2 段+0.04800:09.141\",\"第 3 段-0.15800:09.426\"]}",
+      "evidence": "真实结果面板"
+    },
+    {
+      "item": "竖屏402x776/未登录 v2 完赛再跑保持版本",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":2,\"best\":26.476914692670096}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 返回首页恢复 v2 预览",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"key\":\"nightshift-trial-v2-port\",\"best\":26.476914692670096}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 经典入口短屏可发现可操作",
+      "ok": true,
+      "detail": "{\"expanded\":\"true\",\"visible\":true,\"label\":\"经典规则计时\",\"inViewport\":true,\"hit\":true,\"rect\":{\"x\":223,\"y\":73,\"w\":164,\"h\":44},\"viewport\":{\"w\":402,\"h\":776}}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 经典规则计时真实入口进入 v1",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":1,\"key\":\"nightshift-trial-v1-port\",\"best\":null}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 经典规则暂停重开保持 v1",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":1,\"key\":\"nightshift-trial-v1-port\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 v1 首跑写入旧键且标题为经典规则",
+      "ok": true,
+      "detail": "{\"time\":28.176828222932574,\"result\":\"首圈完成 · 影子已保存\",\"caption\":\"夜港高架 · 晴朗 · 单圈计时 · 经典规则+25 XP  +20 CR\"}",
+      "evidence": "真实按钮+完整单圈"
+    },
+    {
+      "item": "竖屏402x776/未登录 v1 已有纪录可被新成绩覆盖",
+      "ok": true,
+      "detail": "{\"before\":28.176828222932574,\"after\":26.592798328231847,\"result\":\"新纪录 · 快 1.584 秒\"}",
+      "evidence": "真实按钮+完整单圈"
+    },
+    {
+      "item": "竖屏402x776/未登录 v1 影子、实时差距与三段可读",
+      "ok": true,
+      "detail": "{\"mid\":{\"ghost\":true,\"d\":1014.3314694003728,\"elapsed\":12.449999999999934,\"delta\":-1.7555244900062803},\"segments\":[7888,9120,9585]}",
+      "evidence": "完整单圈"
+    },
+    {
+      "item": "竖屏402x776/未登录 v1 完赛再跑保持经典规则",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":1,\"best\":26.592798328231847}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 经典规则退出后首页仍恢复 v2 预览",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"key\":\"nightshift-trial-v2-port\",\"best\":26.476914692670096}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 天气切换首页读 v2 雨战纪录",
+      "ok": true,
+      "detail": "{\"climate\":\"rain\",\"key\":\"nightshift-trial-v2-port-weather-rain\",\"time\":94.4}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 经典入口读 v1 雨战旧纪录与影子",
+      "ok": true,
+      "detail": "{\"rule\":1,\"key\":\"nightshift-trial-v1-port-weather-rain\",\"time\":63.3}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 切换地图首页读 v2 海湾纪录",
+      "ok": true,
+      "detail": "{\"id\":\"bay\",\"key\":\"nightshift-trial-v2-bay\",\"time\":96.6}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 经典入口读 v1 海湾旧纪录与影子",
+      "ok": true,
+      "detail": "{\"rule\":1,\"key\":\"nightshift-trial-v1-bay\",\"time\":65.5}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 返回夜港仍读 v2 晴/雨对应纪录",
+      "ok": true,
+      "detail": "{\"id\":\"port\",\"key\":\"nightshift-trial-v2-port-weather-rain\",\"time\":94.4}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 随机赛道 R1-0000001 首页读 v2",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0000001\",\"key\":\"nightshift-trial-v2-random-R1-0000001\",\"time\":98.8}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 随机赛道 R1-0000001 经典入口读 v1",
+      "ok": true,
+      "detail": "{\"rule\":1,\"key\":\"nightshift-trial-v1-random-R1-0000001\",\"time\":67.7}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 随机赛道 R1-0000002 首页读 v2",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0000002\",\"key\":\"nightshift-trial-v2-random-R1-0000002\",\"time\":100.1}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 随机赛道 R1-0000002 经典入口读 v1",
+      "ok": true,
+      "detail": "{\"rule\":1,\"key\":\"nightshift-trial-v1-random-R1-0000002\",\"time\":69.9}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 每日挑战始终使用 v1 纪录键",
+      "ok": true,
+      "detail": "{\"rule\":1,\"key\":\"nightshift-trial-v1-random-R1-0000001\",\"time\":67.7}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 每日挑战成绩回调完整且不进入 v2",
+      "ok": true,
+      "detail": "{\"timeMs\":31485,\"samples\":755,\"caption\":\"霓虹都市 · 晴朗 · 每日挑战+25 XP  +20 CR\"}",
+      "evidence": "真实按钮+回调探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 每日退出恢复首页 v2 预览",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"key\":\"nightshift-trial-v2-random-R1-0000001\",\"best\":98.8}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 旧杯赛入口保持 v1 且可读旧存档",
+      "ok": true,
+      "detail": "{\"cup\":true,\"rule\":1,\"phase\":\"count\",\"career\":12445}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 普通竞速不切入 v2 且旧纪录键正常",
+      "ok": true,
+      "detail": "{\"trial\":false,\"rule\":1,\"recordKey\":\"nightshift-record-v1-random-R1-0000001-weather-auto-standard-6\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 未登录态经真实登录进入云存档面板",
+      "ok": true,
+      "detail": "登录成功",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 账号面板摘要可见",
+      "ok": true,
+      "detail": "{\"local\":\"生涯 LV.11 · 40 场 · 15 胜 · 12445 CR车库 1 件外观 · 成绩 1 条 / 计时 10 条 · 地图 0 张收藏\",\"cloud\":\"生涯 LV.11 · 40 场 · 15 胜 · 12445 CR车库 1 件外观 · 成绩 1 条 / 计时 11 条 · 地图 0 张收藏\"}",
+      "evidence": "真实页面"
+    },
+    {
+      "item": "竖屏402x776/未登录 云快照收集新旧计时键并排除身份与本地状态",
+      "ok": true,
+      "detail": "{\"v1\":5,\"v2\":5,\"total\":14}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 本机与云端摘要统计 v1+v2 计时键",
+      "ok": true,
+      "detail": "{\"local\":{\"lv\":\"LV.11\",\"races\":\"40\",\"wins\":\"15\",\"credits\":\"12445\",\"garage\":\"1 件外观\",\"records\":\"1\",\"trials\":\"10\",\"maps\":\"0 张收藏\",\"unreadable\":0},\"cloud\":{\"lv\":\"LV.11\",\"races\":\"40\",\"wins\":\"15\",\"credits\":\"12445\",\"garage\":\"1 件外观\",\"records\":\"1\",\"trials\":\"10\",\"maps\":\"0 张收藏\",\"unreadable\":0}}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 完整差异比较识别 v2 键变化",
+      "ok": true,
+      "detail": "{\"same\":true,\"diff\":[\"nightshift-trial-v2-random-R1-0000001\"]}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 真实恢复写入云端 v1+v2 与新增 v2 键",
+      "ok": true,
+      "detail": "{\"v1\":true,\"v2\":true,\"extra\":true}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 恢复后 v2 预览读取云端新值",
+      "ok": true,
+      "detail": "{\"time\":72.234,\"valid\":true}",
+      "evidence": "真实按钮+预览探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 恢复不改变身份与游客队列",
+      "ok": true,
+      "detail": "{\"session\":\"{\\\"token\\\":\\\"SYNTH-A5-ENTRY\\\",\\\"expires_at\\\":\\\"2030-01-01T00:00:00.000Z\\\"}\",\"profile\":\"{\\\"account_no\\\":10098,\\\"username\\\":\\\"a5_entry_verify\\\"}\",\"guest\":\"A5-ENTRY-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-entry-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1798268881386}]\"}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 真实撤销移除恢复引入的 v2 键并还原 v1+v2",
+      "ok": true,
+      "detail": "{\"v1\":true,\"v2\":true,\"extra\":null}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 撤销不改变身份与游客队列",
+      "ok": true,
+      "detail": "身份未变",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/未登录 刷新后游戏缓存读取撤销后的 v2 纪录",
+      "ok": true,
+      "detail": "{\"time\":26.476914692670096,\"valid\":true,\"key\":\"nightshift-trial-v2-port\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/未登录 模拟 SDK 未见成绩提交或云覆盖写入",
+      "ok": true,
+      "detail": "[\"resolve_session\"]",
+      "evidence": "模拟SDK"
+    },
+    {
+      "item": "竖屏402x776/未登录 无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "竖屏402x776/登录 预置新旧键与旧存档",
+      "ok": true,
+      "detail": "{\"installed\":true,\"keys\":10,\"cup\":true,\"career\":12345,\"pb\":61000}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 首页单圈计时使用 v2 新规则预览",
+      "ok": true,
+      "detail": "{\"key\":\"nightshift-trial-v2-port\",\"time\":92.2,\"text\":\"新规则 · 晴朗\",\"best\":\"01:32.200\"}",
+      "evidence": "真实页面"
+    },
+    {
+      "item": "竖屏402x776/登录 v1 旧影子未混入首页",
+      "ok": true,
+      "detail": "time=92.2",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 首页单圈计时真实入口进入 v2",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":2,\"key\":\"nightshift-trial-v2-port\",\"best\":null}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 v2 暂停重开保持版本与纪录键",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":2,\"key\":\"nightshift-trial-v2-port\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 v2 首次完赛写入对应地图天气键",
+      "ok": true,
+      "detail": "{\"time\":28.22936379337829,\"len\":677,\"expected\":677,\"result\":\"首圈完成 · 影子已保存\",\"caption\":\"夜港高架 · 晴朗 · 单圈计时 · 新规则+25 XP  +20 CR\"}",
+      "evidence": "真实按钮+完整单圈"
+    },
+    {
+      "item": "竖屏402x776/登录 v2 首跑不改 v1 纪录",
+      "ok": true,
+      "detail": "v1 unchanged=true",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 v2 已有纪录可被新成绩覆盖",
+      "ok": true,
+      "detail": "{\"before\":28.22936379337829,\"after\":26.476914692670096,\"result\":\"新纪录 · 快 1.752 秒\"}",
+      "evidence": "真实按钮+完整单圈"
+    },
+    {
+      "item": "竖屏402x776/登录 v2 影子与实时差距可读",
+      "ok": true,
+      "detail": "{\"ghost\":true,\"d\":1014.2123059049752,\"elapsed\":12.49999999999993,\"delta\":-1.7057507376546308}",
+      "evidence": "完整单圈"
+    },
+    {
+      "item": "竖屏402x776/登录 v2 三段时间与结算行完整",
+      "ok": true,
+      "detail": "{\"segments\":[7910,9141,9426],\"rows\":[\"本圈用时00:26.477\",\"计时最佳00:26.477\",\"漂移距离0 m\",\"第 1 段-1.64200:07.910\",\"第 2 段+0.04800:09.141\",\"第 3 段-0.15800:09.426\"]}",
+      "evidence": "真实结果面板"
+    },
+    {
+      "item": "竖屏402x776/登录 v2 完赛再跑保持版本",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":2,\"best\":26.476914692670096}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 返回首页恢复 v2 预览",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"key\":\"nightshift-trial-v2-port\",\"best\":26.476914692670096}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 经典入口短屏可发现可操作",
+      "ok": true,
+      "detail": "{\"expanded\":\"true\",\"visible\":true,\"label\":\"经典规则计时\",\"inViewport\":true,\"hit\":true,\"rect\":{\"x\":223,\"y\":73,\"w\":164,\"h\":44},\"viewport\":{\"w\":402,\"h\":776}}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 经典规则计时真实入口进入 v1",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":1,\"key\":\"nightshift-trial-v1-port\",\"best\":null}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 经典规则暂停重开保持 v1",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":1,\"key\":\"nightshift-trial-v1-port\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 v1 首跑写入旧键且标题为经典规则",
+      "ok": true,
+      "detail": "{\"time\":28.176828222932574,\"result\":\"首圈完成 · 影子已保存\",\"caption\":\"夜港高架 · 晴朗 · 单圈计时 · 经典规则+25 XP  +20 CR\"}",
+      "evidence": "真实按钮+完整单圈"
+    },
+    {
+      "item": "竖屏402x776/登录 v1 已有纪录可被新成绩覆盖",
+      "ok": true,
+      "detail": "{\"before\":28.176828222932574,\"after\":26.592798328231847,\"result\":\"新纪录 · 快 1.584 秒\"}",
+      "evidence": "真实按钮+完整单圈"
+    },
+    {
+      "item": "竖屏402x776/登录 v1 影子、实时差距与三段可读",
+      "ok": true,
+      "detail": "{\"mid\":{\"ghost\":true,\"d\":1014.3314694003728,\"elapsed\":12.449999999999934,\"delta\":-1.7555244900062803},\"segments\":[7888,9120,9585]}",
+      "evidence": "完整单圈"
+    },
+    {
+      "item": "竖屏402x776/登录 v1 完赛再跑保持经典规则",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":1,\"best\":26.592798328231847}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 经典规则退出后首页仍恢复 v2 预览",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"key\":\"nightshift-trial-v2-port\",\"best\":26.476914692670096}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 天气切换首页读 v2 雨战纪录",
+      "ok": true,
+      "detail": "{\"climate\":\"rain\",\"key\":\"nightshift-trial-v2-port-weather-rain\",\"time\":94.4}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 经典入口读 v1 雨战旧纪录与影子",
+      "ok": true,
+      "detail": "{\"rule\":1,\"key\":\"nightshift-trial-v1-port-weather-rain\",\"time\":63.3}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 切换地图首页读 v2 海湾纪录",
+      "ok": true,
+      "detail": "{\"id\":\"bay\",\"key\":\"nightshift-trial-v2-bay\",\"time\":96.6}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 经典入口读 v1 海湾旧纪录与影子",
+      "ok": true,
+      "detail": "{\"rule\":1,\"key\":\"nightshift-trial-v1-bay\",\"time\":65.5}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 返回夜港仍读 v2 晴/雨对应纪录",
+      "ok": true,
+      "detail": "{\"id\":\"port\",\"key\":\"nightshift-trial-v2-port-weather-rain\",\"time\":94.4}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 随机赛道 R1-0000001 首页读 v2",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0000001\",\"key\":\"nightshift-trial-v2-random-R1-0000001\",\"time\":98.8}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 随机赛道 R1-0000001 经典入口读 v1",
+      "ok": true,
+      "detail": "{\"rule\":1,\"key\":\"nightshift-trial-v1-random-R1-0000001\",\"time\":67.7}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 随机赛道 R1-0000002 首页读 v2",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0000002\",\"key\":\"nightshift-trial-v2-random-R1-0000002\",\"time\":100.1}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 随机赛道 R1-0000002 经典入口读 v1",
+      "ok": true,
+      "detail": "{\"rule\":1,\"key\":\"nightshift-trial-v1-random-R1-0000002\",\"time\":69.9}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 每日挑战始终使用 v1 纪录键",
+      "ok": true,
+      "detail": "{\"rule\":1,\"key\":\"nightshift-trial-v1-random-R1-0000001\",\"time\":67.7}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 每日挑战成绩回调完整且不进入 v2",
+      "ok": true,
+      "detail": "{\"timeMs\":31485,\"samples\":755,\"caption\":\"霓虹都市 · 晴朗 · 每日挑战+25 XP  +20 CR\"}",
+      "evidence": "真实按钮+回调探针"
+    },
+    {
+      "item": "竖屏402x776/登录 每日退出恢复首页 v2 预览",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"key\":\"nightshift-trial-v2-random-R1-0000001\",\"best\":98.8}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 旧杯赛入口保持 v1 且可读旧存档",
+      "ok": true,
+      "detail": "{\"cup\":true,\"rule\":1,\"phase\":\"count\",\"career\":12445}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 普通竞速不切入 v2 且旧纪录键正常",
+      "ok": true,
+      "detail": "{\"trial\":false,\"rule\":1,\"recordKey\":\"nightshift-record-v1-random-R1-0000001-weather-auto-standard-6\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 账号面板摘要可见",
+      "ok": true,
+      "detail": "{\"local\":\"生涯 LV.11 · 40 场 · 15 胜 · 12445 CR车库 1 件外观 · 成绩 1 条 / 计时 10 条 · 地图 0 张收藏\",\"cloud\":\"生涯 LV.11 · 40 场 · 15 胜 · 12445 CR车库 1 件外观 · 成绩 1 条 / 计时 11 条 · 地图 0 张收藏\"}",
+      "evidence": "真实页面"
+    },
+    {
+      "item": "竖屏402x776/登录 云快照收集新旧计时键并排除身份与本地状态",
+      "ok": true,
+      "detail": "{\"v1\":5,\"v2\":5,\"total\":14}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 本机与云端摘要统计 v1+v2 计时键",
+      "ok": true,
+      "detail": "{\"local\":{\"lv\":\"LV.11\",\"races\":\"40\",\"wins\":\"15\",\"credits\":\"12445\",\"garage\":\"1 件外观\",\"records\":\"1\",\"trials\":\"10\",\"maps\":\"0 张收藏\",\"unreadable\":0},\"cloud\":{\"lv\":\"LV.11\",\"races\":\"40\",\"wins\":\"15\",\"credits\":\"12445\",\"garage\":\"1 件外观\",\"records\":\"1\",\"trials\":\"10\",\"maps\":\"0 张收藏\",\"unreadable\":0}}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 完整差异比较识别 v2 键变化",
+      "ok": true,
+      "detail": "{\"same\":true,\"diff\":[\"nightshift-trial-v2-random-R1-0000001\"]}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 真实恢复写入云端 v1+v2 与新增 v2 键",
+      "ok": true,
+      "detail": "{\"v1\":true,\"v2\":true,\"extra\":true}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 恢复后 v2 预览读取云端新值",
+      "ok": true,
+      "detail": "{\"time\":72.234,\"valid\":true}",
+      "evidence": "真实按钮+预览探针"
+    },
+    {
+      "item": "竖屏402x776/登录 恢复不改变身份与游客队列",
+      "ok": true,
+      "detail": "{\"session\":\"{\\\"token\\\":\\\"SYNTH-A5-ENTRY\\\",\\\"expires_at\\\":\\\"2030-01-01T00:00:00.000Z\\\"}\",\"profile\":\"{\\\"account_no\\\":10098,\\\"username\\\":\\\"a5_entry_verify\\\"}\",\"guest\":\"A5-ENTRY-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-entry-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1798268888576}]\"}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 真实撤销移除恢复引入的 v2 键并还原 v1+v2",
+      "ok": true,
+      "detail": "{\"v1\":true,\"v2\":true,\"extra\":null}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 撤销不改变身份与游客队列",
+      "ok": true,
+      "detail": "身份未变",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "竖屏402x776/登录 刷新后游戏缓存读取撤销后的 v2 纪录",
+      "ok": true,
+      "detail": "{\"time\":26.476914692670096,\"valid\":true,\"key\":\"nightshift-trial-v2-port\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "竖屏402x776/登录 模拟 SDK 未见成绩提交或云覆盖写入",
+      "ok": true,
+      "detail": "[\"resolve_session\"]",
+      "evidence": "模拟SDK"
+    },
+    {
+      "item": "竖屏402x776/登录 无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "横屏776x402/未登录 预置新旧键与旧存档",
+      "ok": true,
+      "detail": "{\"installed\":true,\"keys\":10,\"cup\":true,\"career\":12345,\"pb\":61000}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 首页单圈计时使用 v2 新规则预览",
+      "ok": true,
+      "detail": "{\"key\":\"nightshift-trial-v2-port\",\"time\":92.2,\"text\":\"新规则 · 晴朗\",\"best\":\"01:32.200\"}",
+      "evidence": "真实页面"
+    },
+    {
+      "item": "横屏776x402/未登录 v1 旧影子未混入首页",
+      "ok": true,
+      "detail": "time=92.2",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 首页单圈计时真实入口进入 v2",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":2,\"key\":\"nightshift-trial-v2-port\",\"best\":null}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 v2 暂停重开保持版本与纪录键",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":2,\"key\":\"nightshift-trial-v2-port\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 v2 首次完赛写入对应地图天气键",
+      "ok": true,
+      "detail": "{\"time\":28.22936379337829,\"len\":677,\"expected\":677,\"result\":\"首圈完成 · 影子已保存\",\"caption\":\"夜港高架 · 晴朗 · 单圈计时 · 新规则+25 XP  +20 CR\"}",
+      "evidence": "真实按钮+完整单圈"
+    },
+    {
+      "item": "横屏776x402/未登录 v2 首跑不改 v1 纪录",
+      "ok": true,
+      "detail": "v1 unchanged=true",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 v2 已有纪录可被新成绩覆盖",
+      "ok": true,
+      "detail": "{\"before\":28.22936379337829,\"after\":26.476914692670096,\"result\":\"新纪录 · 快 1.752 秒\"}",
+      "evidence": "真实按钮+完整单圈"
+    },
+    {
+      "item": "横屏776x402/未登录 v2 影子与实时差距可读",
+      "ok": true,
+      "detail": "{\"ghost\":true,\"d\":1014.2123059049752,\"elapsed\":12.49999999999993,\"delta\":-1.7057507376546308}",
+      "evidence": "完整单圈"
+    },
+    {
+      "item": "横屏776x402/未登录 v2 三段时间与结算行完整",
+      "ok": true,
+      "detail": "{\"segments\":[7910,9141,9426],\"rows\":[\"本圈用时00:26.477\",\"计时最佳00:26.477\",\"漂移距离0 m\",\"第 1 段-1.64200:07.910\",\"第 2 段+0.04800:09.141\",\"第 3 段-0.15800:09.426\"]}",
+      "evidence": "真实结果面板"
+    },
+    {
+      "item": "横屏776x402/未登录 v2 完赛再跑保持版本",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":2,\"best\":26.476914692670096}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 返回首页恢复 v2 预览",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"key\":\"nightshift-trial-v2-port\",\"best\":26.476914692670096}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 经典入口短屏可发现可操作",
+      "ok": true,
+      "detail": "{\"expanded\":\"true\",\"visible\":true,\"label\":\"经典规则计时\",\"inViewport\":true,\"hit\":true,\"rect\":{\"x\":566.203125,\"y\":65,\"w\":164,\"h\":44},\"viewport\":{\"w\":776,\"h\":402}}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 经典规则计时真实入口进入 v1",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":1,\"key\":\"nightshift-trial-v1-port\",\"best\":null}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 经典规则暂停重开保持 v1",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":1,\"key\":\"nightshift-trial-v1-port\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 v1 首跑写入旧键且标题为经典规则",
+      "ok": true,
+      "detail": "{\"time\":28.176828222932574,\"result\":\"首圈完成 · 影子已保存\",\"caption\":\"夜港高架 · 晴朗 · 单圈计时 · 经典规则+25 XP  +20 CR\"}",
+      "evidence": "真实按钮+完整单圈"
+    },
+    {
+      "item": "横屏776x402/未登录 v1 已有纪录可被新成绩覆盖",
+      "ok": true,
+      "detail": "{\"before\":28.176828222932574,\"after\":26.592798328231847,\"result\":\"新纪录 · 快 1.584 秒\"}",
+      "evidence": "真实按钮+完整单圈"
+    },
+    {
+      "item": "横屏776x402/未登录 v1 影子、实时差距与三段可读",
+      "ok": true,
+      "detail": "{\"mid\":{\"ghost\":true,\"d\":1014.3314694003728,\"elapsed\":12.449999999999934,\"delta\":-1.7555244900062803},\"segments\":[7888,9120,9585]}",
+      "evidence": "完整单圈"
+    },
+    {
+      "item": "横屏776x402/未登录 v1 完赛再跑保持经典规则",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":1,\"best\":26.592798328231847}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 经典规则退出后首页仍恢复 v2 预览",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"key\":\"nightshift-trial-v2-port\",\"best\":26.476914692670096}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 天气切换首页读 v2 雨战纪录",
+      "ok": true,
+      "detail": "{\"climate\":\"rain\",\"key\":\"nightshift-trial-v2-port-weather-rain\",\"time\":94.4}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 经典入口读 v1 雨战旧纪录与影子",
+      "ok": true,
+      "detail": "{\"rule\":1,\"key\":\"nightshift-trial-v1-port-weather-rain\",\"time\":63.3}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 切换地图首页读 v2 海湾纪录",
+      "ok": true,
+      "detail": "{\"id\":\"bay\",\"key\":\"nightshift-trial-v2-bay\",\"time\":96.6}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 经典入口读 v1 海湾旧纪录与影子",
+      "ok": true,
+      "detail": "{\"rule\":1,\"key\":\"nightshift-trial-v1-bay\",\"time\":65.5}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 返回夜港仍读 v2 晴/雨对应纪录",
+      "ok": true,
+      "detail": "{\"id\":\"port\",\"key\":\"nightshift-trial-v2-port-weather-rain\",\"time\":94.4}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 随机赛道 R1-0000001 首页读 v2",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0000001\",\"key\":\"nightshift-trial-v2-random-R1-0000001\",\"time\":98.8}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 随机赛道 R1-0000001 经典入口读 v1",
+      "ok": true,
+      "detail": "{\"rule\":1,\"key\":\"nightshift-trial-v1-random-R1-0000001\",\"time\":67.7}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 随机赛道 R1-0000002 首页读 v2",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0000002\",\"key\":\"nightshift-trial-v2-random-R1-0000002\",\"time\":100.1}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 随机赛道 R1-0000002 经典入口读 v1",
+      "ok": true,
+      "detail": "{\"rule\":1,\"key\":\"nightshift-trial-v1-random-R1-0000002\",\"time\":69.9}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 每日挑战始终使用 v1 纪录键",
+      "ok": true,
+      "detail": "{\"rule\":1,\"key\":\"nightshift-trial-v1-random-R1-0000001\",\"time\":67.7}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 每日挑战成绩回调完整且不进入 v2",
+      "ok": true,
+      "detail": "{\"timeMs\":31485,\"samples\":755,\"caption\":\"霓虹都市 · 晴朗 · 每日挑战+25 XP  +20 CR\"}",
+      "evidence": "真实按钮+回调探针"
+    },
+    {
+      "item": "横屏776x402/未登录 每日退出恢复首页 v2 预览",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"key\":\"nightshift-trial-v2-random-R1-0000001\",\"best\":98.8}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 旧杯赛入口保持 v1 且可读旧存档",
+      "ok": true,
+      "detail": "{\"cup\":true,\"rule\":1,\"phase\":\"count\",\"career\":12445}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 普通竞速不切入 v2 且旧纪录键正常",
+      "ok": true,
+      "detail": "{\"trial\":false,\"rule\":1,\"recordKey\":\"nightshift-record-v1-random-R1-0000001-weather-auto-standard-6\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 未登录态经真实登录进入云存档面板",
+      "ok": true,
+      "detail": "登录成功",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 账号面板摘要可见",
+      "ok": true,
+      "detail": "{\"local\":\"生涯 LV.11 · 40 场 · 15 胜 · 12445 CR车库 1 件外观 · 成绩 1 条 / 计时 10 条 · 地图 0 张收藏\",\"cloud\":\"生涯 LV.11 · 40 场 · 15 胜 · 12445 CR车库 1 件外观 · 成绩 1 条 / 计时 11 条 · 地图 0 张收藏\"}",
+      "evidence": "真实页面"
+    },
+    {
+      "item": "横屏776x402/未登录 云快照收集新旧计时键并排除身份与本地状态",
+      "ok": true,
+      "detail": "{\"v1\":5,\"v2\":5,\"total\":14}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 本机与云端摘要统计 v1+v2 计时键",
+      "ok": true,
+      "detail": "{\"local\":{\"lv\":\"LV.11\",\"races\":\"40\",\"wins\":\"15\",\"credits\":\"12445\",\"garage\":\"1 件外观\",\"records\":\"1\",\"trials\":\"10\",\"maps\":\"0 张收藏\",\"unreadable\":0},\"cloud\":{\"lv\":\"LV.11\",\"races\":\"40\",\"wins\":\"15\",\"credits\":\"12445\",\"garage\":\"1 件外观\",\"records\":\"1\",\"trials\":\"10\",\"maps\":\"0 张收藏\",\"unreadable\":0}}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 完整差异比较识别 v2 键变化",
+      "ok": true,
+      "detail": "{\"same\":true,\"diff\":[\"nightshift-trial-v2-random-R1-0000001\"]}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 真实恢复写入云端 v1+v2 与新增 v2 键",
+      "ok": true,
+      "detail": "{\"v1\":true,\"v2\":true,\"extra\":true}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 恢复后 v2 预览读取云端新值",
+      "ok": true,
+      "detail": "{\"time\":72.234,\"valid\":true}",
+      "evidence": "真实按钮+预览探针"
+    },
+    {
+      "item": "横屏776x402/未登录 恢复不改变身份与游客队列",
+      "ok": true,
+      "detail": "{\"session\":\"{\\\"token\\\":\\\"SYNTH-A5-ENTRY\\\",\\\"expires_at\\\":\\\"2030-01-01T00:00:00.000Z\\\"}\",\"profile\":\"{\\\"account_no\\\":10098,\\\"username\\\":\\\"a5_entry_verify\\\"}\",\"guest\":\"A5-ENTRY-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-entry-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1798268895183}]\"}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 真实撤销移除恢复引入的 v2 键并还原 v1+v2",
+      "ok": true,
+      "detail": "{\"v1\":true,\"v2\":true,\"extra\":null}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 撤销不改变身份与游客队列",
+      "ok": true,
+      "detail": "身份未变",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/未登录 刷新后游戏缓存读取撤销后的 v2 纪录",
+      "ok": true,
+      "detail": "{\"time\":26.476914692670096,\"valid\":true,\"key\":\"nightshift-trial-v2-port\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/未登录 模拟 SDK 未见成绩提交或云覆盖写入",
+      "ok": true,
+      "detail": "[\"resolve_session\",\"save_download\"]",
+      "evidence": "模拟SDK"
+    },
+    {
+      "item": "横屏776x402/未登录 无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "横屏776x402/登录 预置新旧键与旧存档",
+      "ok": true,
+      "detail": "{\"installed\":true,\"keys\":10,\"cup\":true,\"career\":12345,\"pb\":61000}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 首页单圈计时使用 v2 新规则预览",
+      "ok": true,
+      "detail": "{\"key\":\"nightshift-trial-v2-port\",\"time\":92.2,\"text\":\"新规则 · 晴朗\",\"best\":\"01:32.200\"}",
+      "evidence": "真实页面"
+    },
+    {
+      "item": "横屏776x402/登录 v1 旧影子未混入首页",
+      "ok": true,
+      "detail": "time=92.2",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 首页单圈计时真实入口进入 v2",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":2,\"key\":\"nightshift-trial-v2-port\",\"best\":null}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/登录 v2 暂停重开保持版本与纪录键",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":2,\"key\":\"nightshift-trial-v2-port\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/登录 v2 首次完赛写入对应地图天气键",
+      "ok": true,
+      "detail": "{\"time\":28.22936379337829,\"len\":677,\"expected\":677,\"result\":\"首圈完成 · 影子已保存\",\"caption\":\"夜港高架 · 晴朗 · 单圈计时 · 新规则+25 XP  +20 CR\"}",
+      "evidence": "真实按钮+完整单圈"
+    },
+    {
+      "item": "横屏776x402/登录 v2 首跑不改 v1 纪录",
+      "ok": true,
+      "detail": "v1 unchanged=true",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 v2 已有纪录可被新成绩覆盖",
+      "ok": true,
+      "detail": "{\"before\":28.22936379337829,\"after\":26.476914692670096,\"result\":\"新纪录 · 快 1.752 秒\"}",
+      "evidence": "真实按钮+完整单圈"
+    },
+    {
+      "item": "横屏776x402/登录 v2 影子与实时差距可读",
+      "ok": true,
+      "detail": "{\"ghost\":true,\"d\":1014.2123059049752,\"elapsed\":12.49999999999993,\"delta\":-1.7057507376546308}",
+      "evidence": "完整单圈"
+    },
+    {
+      "item": "横屏776x402/登录 v2 三段时间与结算行完整",
+      "ok": true,
+      "detail": "{\"segments\":[7910,9141,9426],\"rows\":[\"本圈用时00:26.477\",\"计时最佳00:26.477\",\"漂移距离0 m\",\"第 1 段-1.64200:07.910\",\"第 2 段+0.04800:09.141\",\"第 3 段-0.15800:09.426\"]}",
+      "evidence": "真实结果面板"
+    },
+    {
+      "item": "横屏776x402/登录 v2 完赛再跑保持版本",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":2,\"best\":26.476914692670096}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/登录 返回首页恢复 v2 预览",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"key\":\"nightshift-trial-v2-port\",\"best\":26.476914692670096}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/登录 经典入口短屏可发现可操作",
+      "ok": true,
+      "detail": "{\"expanded\":\"true\",\"visible\":true,\"label\":\"经典规则计时\",\"inViewport\":true,\"hit\":true,\"rect\":{\"x\":566.203125,\"y\":65,\"w\":164,\"h\":44},\"viewport\":{\"w\":776,\"h\":402}}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/登录 经典规则计时真实入口进入 v1",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":1,\"key\":\"nightshift-trial-v1-port\",\"best\":null}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/登录 经典规则暂停重开保持 v1",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":1,\"key\":\"nightshift-trial-v1-port\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/登录 v1 首跑写入旧键且标题为经典规则",
+      "ok": true,
+      "detail": "{\"time\":28.176828222932574,\"result\":\"首圈完成 · 影子已保存\",\"caption\":\"夜港高架 · 晴朗 · 单圈计时 · 经典规则+25 XP  +20 CR\"}",
+      "evidence": "真实按钮+完整单圈"
+    },
+    {
+      "item": "横屏776x402/登录 v1 已有纪录可被新成绩覆盖",
+      "ok": true,
+      "detail": "{\"before\":28.176828222932574,\"after\":26.592798328231847,\"result\":\"新纪录 · 快 1.584 秒\"}",
+      "evidence": "真实按钮+完整单圈"
+    },
+    {
+      "item": "横屏776x402/登录 v1 影子、实时差距与三段可读",
+      "ok": true,
+      "detail": "{\"mid\":{\"ghost\":true,\"d\":1014.3314694003728,\"elapsed\":12.449999999999934,\"delta\":-1.7555244900062803},\"segments\":[7888,9120,9585]}",
+      "evidence": "完整单圈"
+    },
+    {
+      "item": "横屏776x402/登录 v1 完赛再跑保持经典规则",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":1,\"best\":26.592798328231847}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/登录 经典规则退出后首页仍恢复 v2 预览",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"key\":\"nightshift-trial-v2-port\",\"best\":26.476914692670096}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/登录 天气切换首页读 v2 雨战纪录",
+      "ok": true,
+      "detail": "{\"climate\":\"rain\",\"key\":\"nightshift-trial-v2-port-weather-rain\",\"time\":94.4}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/登录 经典入口读 v1 雨战旧纪录与影子",
+      "ok": true,
+      "detail": "{\"rule\":1,\"key\":\"nightshift-trial-v1-port-weather-rain\",\"time\":63.3}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/登录 切换地图首页读 v2 海湾纪录",
+      "ok": true,
+      "detail": "{\"id\":\"bay\",\"key\":\"nightshift-trial-v2-bay\",\"time\":96.6}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/登录 经典入口读 v1 海湾旧纪录与影子",
+      "ok": true,
+      "detail": "{\"rule\":1,\"key\":\"nightshift-trial-v1-bay\",\"time\":65.5}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/登录 返回夜港仍读 v2 晴/雨对应纪录",
+      "ok": true,
+      "detail": "{\"id\":\"port\",\"key\":\"nightshift-trial-v2-port-weather-rain\",\"time\":94.4}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/登录 随机赛道 R1-0000001 首页读 v2",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0000001\",\"key\":\"nightshift-trial-v2-random-R1-0000001\",\"time\":98.8}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/登录 随机赛道 R1-0000001 经典入口读 v1",
+      "ok": true,
+      "detail": "{\"rule\":1,\"key\":\"nightshift-trial-v1-random-R1-0000001\",\"time\":67.7}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/登录 随机赛道 R1-0000002 首页读 v2",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0000002\",\"key\":\"nightshift-trial-v2-random-R1-0000002\",\"time\":100.1}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/登录 随机赛道 R1-0000002 经典入口读 v1",
+      "ok": true,
+      "detail": "{\"rule\":1,\"key\":\"nightshift-trial-v1-random-R1-0000002\",\"time\":69.9}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/登录 每日挑战始终使用 v1 纪录键",
+      "ok": true,
+      "detail": "{\"rule\":1,\"key\":\"nightshift-trial-v1-random-R1-0000001\",\"time\":67.7}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/登录 每日挑战成绩回调完整且不进入 v2",
+      "ok": true,
+      "detail": "{\"timeMs\":31485,\"samples\":755,\"caption\":\"霓虹都市 · 晴朗 · 每日挑战+25 XP  +20 CR\"}",
+      "evidence": "真实按钮+回调探针"
+    },
+    {
+      "item": "横屏776x402/登录 每日退出恢复首页 v2 预览",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"key\":\"nightshift-trial-v2-random-R1-0000001\",\"best\":98.8}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/登录 旧杯赛入口保持 v1 且可读旧存档",
+      "ok": true,
+      "detail": "{\"cup\":true,\"rule\":1,\"phase\":\"count\",\"career\":12445}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/登录 普通竞速不切入 v2 且旧纪录键正常",
+      "ok": true,
+      "detail": "{\"trial\":false,\"rule\":1,\"recordKey\":\"nightshift-record-v1-random-R1-0000001-weather-auto-standard-6\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/登录 账号面板摘要可见",
+      "ok": true,
+      "detail": "{\"local\":\"生涯 LV.11 · 40 场 · 15 胜 · 12445 CR车库 1 件外观 · 成绩 1 条 / 计时 10 条 · 地图 0 张收藏\",\"cloud\":\"生涯 LV.11 · 40 场 · 15 胜 · 12445 CR车库 1 件外观 · 成绩 1 条 / 计时 11 条 · 地图 0 张收藏\"}",
+      "evidence": "真实页面"
+    },
+    {
+      "item": "横屏776x402/登录 云快照收集新旧计时键并排除身份与本地状态",
+      "ok": true,
+      "detail": "{\"v1\":5,\"v2\":5,\"total\":14}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 本机与云端摘要统计 v1+v2 计时键",
+      "ok": true,
+      "detail": "{\"local\":{\"lv\":\"LV.11\",\"races\":\"40\",\"wins\":\"15\",\"credits\":\"12445\",\"garage\":\"1 件外观\",\"records\":\"1\",\"trials\":\"10\",\"maps\":\"0 张收藏\",\"unreadable\":0},\"cloud\":{\"lv\":\"LV.11\",\"races\":\"40\",\"wins\":\"15\",\"credits\":\"12445\",\"garage\":\"1 件外观\",\"records\":\"1\",\"trials\":\"10\",\"maps\":\"0 张收藏\",\"unreadable\":0}}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 完整差异比较识别 v2 键变化",
+      "ok": true,
+      "detail": "{\"same\":true,\"diff\":[\"nightshift-trial-v2-random-R1-0000001\"]}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 真实恢复写入云端 v1+v2 与新增 v2 键",
+      "ok": true,
+      "detail": "{\"v1\":true,\"v2\":true,\"extra\":true}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/登录 恢复后 v2 预览读取云端新值",
+      "ok": true,
+      "detail": "{\"time\":72.234,\"valid\":true}",
+      "evidence": "真实按钮+预览探针"
+    },
+    {
+      "item": "横屏776x402/登录 恢复不改变身份与游客队列",
+      "ok": true,
+      "detail": "{\"session\":\"{\\\"token\\\":\\\"SYNTH-A5-ENTRY\\\",\\\"expires_at\\\":\\\"2030-01-01T00:00:00.000Z\\\"}\",\"profile\":\"{\\\"account_no\\\":10098,\\\"username\\\":\\\"a5_entry_verify\\\"}\",\"guest\":\"A5-ENTRY-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-entry-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1798268902047}]\"}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 真实撤销移除恢复引入的 v2 键并还原 v1+v2",
+      "ok": true,
+      "detail": "{\"v1\":true,\"v2\":true,\"extra\":null}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/登录 撤销不改变身份与游客队列",
+      "ok": true,
+      "detail": "身份未变",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "横屏776x402/登录 刷新后游戏缓存读取撤销后的 v2 纪录",
+      "ok": true,
+      "detail": "{\"time\":26.476914692670096,\"valid\":true,\"key\":\"nightshift-trial-v2-port\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "横屏776x402/登录 模拟 SDK 未见成绩提交或云覆盖写入",
+      "ok": true,
+      "detail": "[\"resolve_session\",\"save_download\"]",
+      "evidence": "模拟SDK"
+    },
+    {
+      "item": "横屏776x402/登录 无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "PC1280x800/未登录 预置新旧键与旧存档",
+      "ok": true,
+      "detail": "{\"installed\":true,\"keys\":10,\"cup\":true,\"career\":12345,\"pb\":61000}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 首页单圈计时使用 v2 新规则预览",
+      "ok": true,
+      "detail": "{\"key\":\"nightshift-trial-v2-port\",\"time\":92.2,\"text\":\"新规则 · 晴朗\",\"best\":\"01:32.200\"}",
+      "evidence": "真实页面"
+    },
+    {
+      "item": "PC1280x800/未登录 v1 旧影子未混入首页",
+      "ok": true,
+      "detail": "time=92.2",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 首页单圈计时真实入口进入 v2",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":2,\"key\":\"nightshift-trial-v2-port\",\"best\":null}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 v2 暂停重开保持版本与纪录键",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":2,\"key\":\"nightshift-trial-v2-port\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 v2 首次完赛写入对应地图天气键",
+      "ok": true,
+      "detail": "{\"time\":28.22936379337829,\"len\":677,\"expected\":677,\"result\":\"首圈完成 · 影子已保存\",\"caption\":\"夜港高架 · 晴朗 · 单圈计时 · 新规则+25 XP  +20 CR\"}",
+      "evidence": "真实按钮+完整单圈"
+    },
+    {
+      "item": "PC1280x800/未登录 v2 首跑不改 v1 纪录",
+      "ok": true,
+      "detail": "v1 unchanged=true",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 v2 已有纪录可被新成绩覆盖",
+      "ok": true,
+      "detail": "{\"before\":28.22936379337829,\"after\":26.476914692670096,\"result\":\"新纪录 · 快 1.752 秒\"}",
+      "evidence": "真实按钮+完整单圈"
+    },
+    {
+      "item": "PC1280x800/未登录 v2 影子与实时差距可读",
+      "ok": true,
+      "detail": "{\"ghost\":true,\"d\":1014.2123059049752,\"elapsed\":12.49999999999993,\"delta\":-1.7057507376546308}",
+      "evidence": "完整单圈"
+    },
+    {
+      "item": "PC1280x800/未登录 v2 三段时间与结算行完整",
+      "ok": true,
+      "detail": "{\"segments\":[7910,9141,9426],\"rows\":[\"本圈用时00:26.477\",\"计时最佳00:26.477\",\"漂移距离0 m\",\"第 1 段-1.64200:07.910\",\"第 2 段+0.04800:09.141\",\"第 3 段-0.15800:09.426\"]}",
+      "evidence": "真实结果面板"
+    },
+    {
+      "item": "PC1280x800/未登录 v2 完赛再跑保持版本",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":2,\"best\":26.476914692670096}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 返回首页恢复 v2 预览",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"key\":\"nightshift-trial-v2-port\",\"best\":26.476914692670096}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 经典入口短屏可发现可操作",
+      "ok": true,
+      "detail": "{\"expanded\":\"true\",\"visible\":true,\"label\":\"经典规则计时\",\"inViewport\":true,\"hit\":true,\"rect\":{\"x\":1045,\"y\":87,\"w\":164,\"h\":44},\"viewport\":{\"w\":1280,\"h\":800}}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 经典规则计时真实入口进入 v1",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":1,\"key\":\"nightshift-trial-v1-port\",\"best\":null}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 经典规则暂停重开保持 v1",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":1,\"key\":\"nightshift-trial-v1-port\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 v1 首跑写入旧键且标题为经典规则",
+      "ok": true,
+      "detail": "{\"time\":28.176828222932574,\"result\":\"首圈完成 · 影子已保存\",\"caption\":\"夜港高架 · 晴朗 · 单圈计时 · 经典规则+25 XP  +20 CR\"}",
+      "evidence": "真实按钮+完整单圈"
+    },
+    {
+      "item": "PC1280x800/未登录 v1 已有纪录可被新成绩覆盖",
+      "ok": true,
+      "detail": "{\"before\":28.176828222932574,\"after\":26.592798328231847,\"result\":\"新纪录 · 快 1.584 秒\"}",
+      "evidence": "真实按钮+完整单圈"
+    },
+    {
+      "item": "PC1280x800/未登录 v1 影子、实时差距与三段可读",
+      "ok": true,
+      "detail": "{\"mid\":{\"ghost\":true,\"d\":1014.3314694003728,\"elapsed\":12.449999999999934,\"delta\":-1.7555244900062803},\"segments\":[7888,9120,9585]}",
+      "evidence": "完整单圈"
+    },
+    {
+      "item": "PC1280x800/未登录 v1 完赛再跑保持经典规则",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":1,\"best\":26.592798328231847}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 经典规则退出后首页仍恢复 v2 预览",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"key\":\"nightshift-trial-v2-port\",\"best\":26.476914692670096}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 天气切换首页读 v2 雨战纪录",
+      "ok": true,
+      "detail": "{\"climate\":\"rain\",\"key\":\"nightshift-trial-v2-port-weather-rain\",\"time\":94.4}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 经典入口读 v1 雨战旧纪录与影子",
+      "ok": true,
+      "detail": "{\"rule\":1,\"key\":\"nightshift-trial-v1-port-weather-rain\",\"time\":63.3}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 切换地图首页读 v2 海湾纪录",
+      "ok": true,
+      "detail": "{\"id\":\"bay\",\"key\":\"nightshift-trial-v2-bay\",\"time\":96.6}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 经典入口读 v1 海湾旧纪录与影子",
+      "ok": true,
+      "detail": "{\"rule\":1,\"key\":\"nightshift-trial-v1-bay\",\"time\":65.5}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 返回夜港仍读 v2 晴/雨对应纪录",
+      "ok": true,
+      "detail": "{\"id\":\"port\",\"key\":\"nightshift-trial-v2-port-weather-rain\",\"time\":94.4}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 随机赛道 R1-0000001 首页读 v2",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0000001\",\"key\":\"nightshift-trial-v2-random-R1-0000001\",\"time\":98.8}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 随机赛道 R1-0000001 经典入口读 v1",
+      "ok": true,
+      "detail": "{\"rule\":1,\"key\":\"nightshift-trial-v1-random-R1-0000001\",\"time\":67.7}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 随机赛道 R1-0000002 首页读 v2",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0000002\",\"key\":\"nightshift-trial-v2-random-R1-0000002\",\"time\":100.1}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 随机赛道 R1-0000002 经典入口读 v1",
+      "ok": true,
+      "detail": "{\"rule\":1,\"key\":\"nightshift-trial-v1-random-R1-0000002\",\"time\":69.9}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 每日挑战始终使用 v1 纪录键",
+      "ok": true,
+      "detail": "{\"rule\":1,\"key\":\"nightshift-trial-v1-random-R1-0000001\",\"time\":67.7}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 每日挑战成绩回调完整且不进入 v2",
+      "ok": true,
+      "detail": "{\"timeMs\":31485,\"samples\":755,\"caption\":\"霓虹都市 · 晴朗 · 每日挑战+25 XP  +20 CR\"}",
+      "evidence": "真实按钮+回调探针"
+    },
+    {
+      "item": "PC1280x800/未登录 每日退出恢复首页 v2 预览",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"key\":\"nightshift-trial-v2-random-R1-0000001\",\"best\":98.8}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 旧杯赛入口保持 v1 且可读旧存档",
+      "ok": true,
+      "detail": "{\"cup\":true,\"rule\":1,\"phase\":\"count\",\"career\":12445}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 普通竞速不切入 v2 且旧纪录键正常",
+      "ok": true,
+      "detail": "{\"trial\":false,\"rule\":1,\"recordKey\":\"nightshift-record-v1-random-R1-0000001-weather-auto-standard-6\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 未登录态经真实登录进入云存档面板",
+      "ok": true,
+      "detail": "登录成功",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 账号面板摘要可见",
+      "ok": true,
+      "detail": "{\"local\":\"生涯 LV.11 · 40 场 · 15 胜 · 12445 CR车库 1 件外观 · 成绩 1 条 / 计时 10 条 · 地图 0 张收藏\",\"cloud\":\"生涯 LV.11 · 40 场 · 15 胜 · 12445 CR车库 1 件外观 · 成绩 1 条 / 计时 11 条 · 地图 0 张收藏\"}",
+      "evidence": "真实页面"
+    },
+    {
+      "item": "PC1280x800/未登录 云快照收集新旧计时键并排除身份与本地状态",
+      "ok": true,
+      "detail": "{\"v1\":5,\"v2\":5,\"total\":14}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 本机与云端摘要统计 v1+v2 计时键",
+      "ok": true,
+      "detail": "{\"local\":{\"lv\":\"LV.11\",\"races\":\"40\",\"wins\":\"15\",\"credits\":\"12445\",\"garage\":\"1 件外观\",\"records\":\"1\",\"trials\":\"10\",\"maps\":\"0 张收藏\",\"unreadable\":0},\"cloud\":{\"lv\":\"LV.11\",\"races\":\"40\",\"wins\":\"15\",\"credits\":\"12445\",\"garage\":\"1 件外观\",\"records\":\"1\",\"trials\":\"10\",\"maps\":\"0 张收藏\",\"unreadable\":0}}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 完整差异比较识别 v2 键变化",
+      "ok": true,
+      "detail": "{\"same\":true,\"diff\":[\"nightshift-trial-v2-random-R1-0000001\"]}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 真实恢复写入云端 v1+v2 与新增 v2 键",
+      "ok": true,
+      "detail": "{\"v1\":true,\"v2\":true,\"extra\":true}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 恢复后 v2 预览读取云端新值",
+      "ok": true,
+      "detail": "{\"time\":72.234,\"valid\":true}",
+      "evidence": "真实按钮+预览探针"
+    },
+    {
+      "item": "PC1280x800/未登录 恢复不改变身份与游客队列",
+      "ok": true,
+      "detail": "{\"session\":\"{\\\"token\\\":\\\"SYNTH-A5-ENTRY\\\",\\\"expires_at\\\":\\\"2030-01-01T00:00:00.000Z\\\"}\",\"profile\":\"{\\\"account_no\\\":10098,\\\"username\\\":\\\"a5_entry_verify\\\"}\",\"guest\":\"A5-ENTRY-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-entry-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1798268908790}]\"}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 真实撤销移除恢复引入的 v2 键并还原 v1+v2",
+      "ok": true,
+      "detail": "{\"v1\":true,\"v2\":true,\"extra\":null}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 撤销不改变身份与游客队列",
+      "ok": true,
+      "detail": "身份未变",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/未登录 刷新后游戏缓存读取撤销后的 v2 纪录",
+      "ok": true,
+      "detail": "{\"time\":26.476914692670096,\"valid\":true,\"key\":\"nightshift-trial-v2-port\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/未登录 模拟 SDK 未见成绩提交或云覆盖写入",
+      "ok": true,
+      "detail": "[\"resolve_session\"]",
+      "evidence": "模拟SDK"
+    },
+    {
+      "item": "PC1280x800/未登录 无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    },
+    {
+      "item": "PC1280x800/登录 预置新旧键与旧存档",
+      "ok": true,
+      "detail": "{\"installed\":true,\"keys\":10,\"cup\":true,\"career\":12345,\"pb\":61000}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 首页单圈计时使用 v2 新规则预览",
+      "ok": true,
+      "detail": "{\"key\":\"nightshift-trial-v2-port\",\"time\":92.2,\"text\":\"新规则 · 晴朗\",\"best\":\"01:32.200\"}",
+      "evidence": "真实页面"
+    },
+    {
+      "item": "PC1280x800/登录 v1 旧影子未混入首页",
+      "ok": true,
+      "detail": "time=92.2",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 首页单圈计时真实入口进入 v2",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":2,\"key\":\"nightshift-trial-v2-port\",\"best\":null}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/登录 v2 暂停重开保持版本与纪录键",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":2,\"key\":\"nightshift-trial-v2-port\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/登录 v2 首次完赛写入对应地图天气键",
+      "ok": true,
+      "detail": "{\"time\":28.22936379337829,\"len\":677,\"expected\":677,\"result\":\"首圈完成 · 影子已保存\",\"caption\":\"夜港高架 · 晴朗 · 单圈计时 · 新规则+25 XP  +20 CR\"}",
+      "evidence": "真实按钮+完整单圈"
+    },
+    {
+      "item": "PC1280x800/登录 v2 首跑不改 v1 纪录",
+      "ok": true,
+      "detail": "v1 unchanged=true",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 v2 已有纪录可被新成绩覆盖",
+      "ok": true,
+      "detail": "{\"before\":28.22936379337829,\"after\":26.476914692670096,\"result\":\"新纪录 · 快 1.752 秒\"}",
+      "evidence": "真实按钮+完整单圈"
+    },
+    {
+      "item": "PC1280x800/登录 v2 影子与实时差距可读",
+      "ok": true,
+      "detail": "{\"ghost\":true,\"d\":1014.2123059049752,\"elapsed\":12.49999999999993,\"delta\":-1.7057507376546308}",
+      "evidence": "完整单圈"
+    },
+    {
+      "item": "PC1280x800/登录 v2 三段时间与结算行完整",
+      "ok": true,
+      "detail": "{\"segments\":[7910,9141,9426],\"rows\":[\"本圈用时00:26.477\",\"计时最佳00:26.477\",\"漂移距离0 m\",\"第 1 段-1.64200:07.910\",\"第 2 段+0.04800:09.141\",\"第 3 段-0.15800:09.426\"]}",
+      "evidence": "真实结果面板"
+    },
+    {
+      "item": "PC1280x800/登录 v2 完赛再跑保持版本",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":2,\"best\":26.476914692670096}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/登录 返回首页恢复 v2 预览",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"key\":\"nightshift-trial-v2-port\",\"best\":26.476914692670096}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/登录 经典入口短屏可发现可操作",
+      "ok": true,
+      "detail": "{\"expanded\":\"true\",\"visible\":true,\"label\":\"经典规则计时\",\"inViewport\":true,\"hit\":true,\"rect\":{\"x\":1045,\"y\":87,\"w\":164,\"h\":44},\"viewport\":{\"w\":1280,\"h\":800}}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/登录 经典规则计时真实入口进入 v1",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":1,\"key\":\"nightshift-trial-v1-port\",\"best\":null}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/登录 经典规则暂停重开保持 v1",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":1,\"key\":\"nightshift-trial-v1-port\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/登录 v1 首跑写入旧键且标题为经典规则",
+      "ok": true,
+      "detail": "{\"time\":28.176828222932574,\"result\":\"首圈完成 · 影子已保存\",\"caption\":\"夜港高架 · 晴朗 · 单圈计时 · 经典规则+25 XP  +20 CR\"}",
+      "evidence": "真实按钮+完整单圈"
+    },
+    {
+      "item": "PC1280x800/登录 v1 已有纪录可被新成绩覆盖",
+      "ok": true,
+      "detail": "{\"before\":28.176828222932574,\"after\":26.592798328231847,\"result\":\"新纪录 · 快 1.584 秒\"}",
+      "evidence": "真实按钮+完整单圈"
+    },
+    {
+      "item": "PC1280x800/登录 v1 影子、实时差距与三段可读",
+      "ok": true,
+      "detail": "{\"mid\":{\"ghost\":true,\"d\":1014.3314694003728,\"elapsed\":12.449999999999934,\"delta\":-1.7555244900062803},\"segments\":[7888,9120,9585]}",
+      "evidence": "完整单圈"
+    },
+    {
+      "item": "PC1280x800/登录 v1 完赛再跑保持经典规则",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"rule\":1,\"best\":26.592798328231847}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/登录 经典规则退出后首页仍恢复 v2 预览",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"key\":\"nightshift-trial-v2-port\",\"best\":26.476914692670096}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/登录 天气切换首页读 v2 雨战纪录",
+      "ok": true,
+      "detail": "{\"climate\":\"rain\",\"key\":\"nightshift-trial-v2-port-weather-rain\",\"time\":94.4}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/登录 经典入口读 v1 雨战旧纪录与影子",
+      "ok": true,
+      "detail": "{\"rule\":1,\"key\":\"nightshift-trial-v1-port-weather-rain\",\"time\":63.3}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/登录 切换地图首页读 v2 海湾纪录",
+      "ok": true,
+      "detail": "{\"id\":\"bay\",\"key\":\"nightshift-trial-v2-bay\",\"time\":96.6}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/登录 经典入口读 v1 海湾旧纪录与影子",
+      "ok": true,
+      "detail": "{\"rule\":1,\"key\":\"nightshift-trial-v1-bay\",\"time\":65.5}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/登录 返回夜港仍读 v2 晴/雨对应纪录",
+      "ok": true,
+      "detail": "{\"id\":\"port\",\"key\":\"nightshift-trial-v2-port-weather-rain\",\"time\":94.4}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/登录 随机赛道 R1-0000001 首页读 v2",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0000001\",\"key\":\"nightshift-trial-v2-random-R1-0000001\",\"time\":98.8}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/登录 随机赛道 R1-0000001 经典入口读 v1",
+      "ok": true,
+      "detail": "{\"rule\":1,\"key\":\"nightshift-trial-v1-random-R1-0000001\",\"time\":67.7}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/登录 随机赛道 R1-0000002 首页读 v2",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0000002\",\"key\":\"nightshift-trial-v2-random-R1-0000002\",\"time\":100.1}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/登录 随机赛道 R1-0000002 经典入口读 v1",
+      "ok": true,
+      "detail": "{\"rule\":1,\"key\":\"nightshift-trial-v1-random-R1-0000002\",\"time\":69.9}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/登录 每日挑战始终使用 v1 纪录键",
+      "ok": true,
+      "detail": "{\"rule\":1,\"key\":\"nightshift-trial-v1-random-R1-0000001\",\"time\":67.7}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/登录 每日挑战成绩回调完整且不进入 v2",
+      "ok": true,
+      "detail": "{\"timeMs\":31485,\"samples\":755,\"caption\":\"霓虹都市 · 晴朗 · 每日挑战+25 XP  +20 CR\"}",
+      "evidence": "真实按钮+回调探针"
+    },
+    {
+      "item": "PC1280x800/登录 每日退出恢复首页 v2 预览",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"key\":\"nightshift-trial-v2-random-R1-0000001\",\"best\":98.8}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/登录 旧杯赛入口保持 v1 且可读旧存档",
+      "ok": true,
+      "detail": "{\"cup\":true,\"rule\":1,\"phase\":\"count\",\"career\":12445}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/登录 普通竞速不切入 v2 且旧纪录键正常",
+      "ok": true,
+      "detail": "{\"trial\":false,\"rule\":1,\"recordKey\":\"nightshift-record-v1-random-R1-0000001-weather-auto-standard-6\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/登录 账号面板摘要可见",
+      "ok": true,
+      "detail": "{\"local\":\"生涯 LV.11 · 40 场 · 15 胜 · 12445 CR车库 1 件外观 · 成绩 1 条 / 计时 10 条 · 地图 0 张收藏\",\"cloud\":\"生涯 LV.11 · 40 场 · 15 胜 · 12445 CR车库 1 件外观 · 成绩 1 条 / 计时 11 条 · 地图 0 张收藏\"}",
+      "evidence": "真实页面"
+    },
+    {
+      "item": "PC1280x800/登录 云快照收集新旧计时键并排除身份与本地状态",
+      "ok": true,
+      "detail": "{\"v1\":5,\"v2\":5,\"total\":14}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 本机与云端摘要统计 v1+v2 计时键",
+      "ok": true,
+      "detail": "{\"local\":{\"lv\":\"LV.11\",\"races\":\"40\",\"wins\":\"15\",\"credits\":\"12445\",\"garage\":\"1 件外观\",\"records\":\"1\",\"trials\":\"10\",\"maps\":\"0 张收藏\",\"unreadable\":0},\"cloud\":{\"lv\":\"LV.11\",\"races\":\"40\",\"wins\":\"15\",\"credits\":\"12445\",\"garage\":\"1 件外观\",\"records\":\"1\",\"trials\":\"10\",\"maps\":\"0 张收藏\",\"unreadable\":0}}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 完整差异比较识别 v2 键变化",
+      "ok": true,
+      "detail": "{\"same\":true,\"diff\":[\"nightshift-trial-v2-random-R1-0000001\"]}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 真实恢复写入云端 v1+v2 与新增 v2 键",
+      "ok": true,
+      "detail": "{\"v1\":true,\"v2\":true,\"extra\":true}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/登录 恢复后 v2 预览读取云端新值",
+      "ok": true,
+      "detail": "{\"time\":72.234,\"valid\":true}",
+      "evidence": "真实按钮+预览探针"
+    },
+    {
+      "item": "PC1280x800/登录 恢复不改变身份与游客队列",
+      "ok": true,
+      "detail": "{\"session\":\"{\\\"token\\\":\\\"SYNTH-A5-ENTRY\\\",\\\"expires_at\\\":\\\"2030-01-01T00:00:00.000Z\\\"}\",\"profile\":\"{\\\"account_no\\\":10098,\\\"username\\\":\\\"a5_entry_verify\\\"}\",\"guest\":\"A5-ENTRY-TOURIST\",\"queue\":\"[{\\\"submission_id\\\":\\\"synth-entry-1\\\",\\\"challenge_id\\\":1,\\\"created_at\\\":1798268915323}]\"}",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 真实撤销移除恢复引入的 v2 键并还原 v1+v2",
+      "ok": true,
+      "detail": "{\"v1\":true,\"v2\":true,\"extra\":null}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/登录 撤销不改变身份与游客队列",
+      "ok": true,
+      "detail": "身份未变",
+      "evidence": "注入探针"
+    },
+    {
+      "item": "PC1280x800/登录 刷新后游戏缓存读取撤销后的 v2 纪录",
+      "ok": true,
+      "detail": "{\"time\":26.476914692670096,\"valid\":true,\"key\":\"nightshift-trial-v2-port\"}",
+      "evidence": "真实按钮"
+    },
+    {
+      "item": "PC1280x800/登录 模拟 SDK 未见成绩提交或云覆盖写入",
+      "ok": true,
+      "detail": "[\"resolve_session\"]",
+      "evidence": "模拟SDK"
+    },
+    {
+      "item": "PC1280x800/登录 无页面脚本错误",
+      "ok": true,
+      "detail": "[]",
+      "evidence": "控制台"
+    }
+  ]
+}

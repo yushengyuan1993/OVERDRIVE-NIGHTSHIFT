@@ -1,0 +1,775 @@
+{
+  "passed": 38,
+  "total": 38,
+  "failed": 0,
+  "elapsedMs": 64997,
+  "method": {
+    "device": "desktop Chrome 159.0.8154.113 headless (macOS host, no physical device)",
+    "capture": "Web Audio ScriptProcessorNode tapped after DynamicsCompressorNode (real browser audio rendering), mono 16-bit PCM WAV 48kHz",
+    "listening": "未进行主观听感验证：系统输出静音（读取值见 systemAudio），按要求未解除静音/未改变音量；未外放、未由人耳试听。以下仅客观录制与指标。",
+    "systemAudio": "output volume:25, input volume:80, alert volume:100, output muted:true",
+    "head": "33cf02a",
+    "oldHtmlSha256": "a66d2249a8d380a7f82c63654a1c3404a4f120d3f396b33717ff0317c0ff40d4",
+    "scenario": "home ambience, 8 cars engine, boost, drift, impact, stress (2.5s drift+boost, 3 impacts), old baseline A01 engine/boost/drift, 6 old maps, mist forest/tunnel, Shanghai river/tunnel/bridge"
+  },
+  "results": [
+    {
+      "name": "新 A01 开赛状态正常",
+      "ok": true,
+      "detail": "{\"phase\":\"race\",\"course\":\"port\",\"v\":33.43}"
+    },
+    {
+      "name": "A01 引擎录制有效且无削波（peak<1，clip=0）",
+      "ok": true,
+      "detail": "{\"peak\":0.1993,\"rms\":0.0366,\"seconds\":0.853,\"clip\":0}"
+    },
+    {
+      "name": "新版氮气短音录制无削波且 cue=boost",
+      "ok": true,
+      "detail": "{\"peak\":0.2572,\"rms\":0.0474,\"cues\":[\"tick\",\"go\",\"boost\"]}"
+    },
+    {
+      "name": "新版漂移录制无削波且漂移态持续",
+      "ok": true,
+      "detail": "{\"peak\":0.2057,\"rms\":0.0514,\"drift\":{\"dir\":1,\"angle\":0.94,\"distance\":23.7}}"
+    },
+    {
+      "name": "新版碰撞录制无削波且触发 impact",
+      "ok": true,
+      "detail": "{\"peak\":0.435,\"rms\":0.0562,\"impacts\":1}"
+    },
+    {
+      "name": "连续漂移+氮气压力录制 2.5s：无削波、混音稳定、持续声源不累积",
+      "ok": true,
+      "detail": "{\"peak\":0.3377,\"rms\":0.0723,\"clip\":0,\"seconds\":2.517,\"liveBefore\":5,\"liveAfter\":5,\"by\":{\"osc:triangle\":2,\"osc:sawtooth\":1,\"osc:sine\":1,\"buffer\":1}}"
+    },
+    {
+      "name": "多次碰撞压力录制：碰撞计数增加≥3、无削波、持续声源不残留",
+      "ok": true,
+      "detail": "{\"impacts\":[1,4],\"peak\":0.4497,\"rms\":0.059,\"clip\":0}"
+    },
+    {
+      "name": "A01 录制流程无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "A01 录制流程无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "S02 引擎录制有效且无削波（peak<1，clip=0）",
+      "ok": true,
+      "detail": "{\"peak\":0.2101,\"rms\":0.0367,\"seconds\":0.853,\"clip\":0}"
+    },
+    {
+      "name": "S02 录制流程无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "D03 引擎录制有效且无削波（peak<1，clip=0）",
+      "ok": true,
+      "detail": "{\"peak\":0.2174,\"rms\":0.0368,\"seconds\":0.853,\"clip\":0}"
+    },
+    {
+      "name": "D03 录制流程无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "N04 引擎录制有效且无削波（peak<1，clip=0）",
+      "ok": true,
+      "detail": "{\"peak\":0.228,\"rms\":0.0343,\"seconds\":0.853,\"clip\":0}"
+    },
+    {
+      "name": "N04 录制流程无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "X05 引擎录制有效且无削波（peak<1，clip=0）",
+      "ok": true,
+      "detail": "{\"peak\":0.1984,\"rms\":0.0449,\"seconds\":0.853,\"clip\":0}"
+    },
+    {
+      "name": "X05 录制流程无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Z06 引擎录制有效且无削波（peak<1，clip=0）",
+      "ok": true,
+      "detail": "{\"peak\":0.2098,\"rms\":0.0416,\"seconds\":0.853,\"clip\":0}"
+    },
+    {
+      "name": "Z06 录制流程无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "L07 引擎录制有效且无削波（peak<1，clip=0）",
+      "ok": true,
+      "detail": "{\"peak\":0.2348,\"rms\":0.039,\"seconds\":0.811,\"clip\":0}"
+    },
+    {
+      "name": "L07 录制流程无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "V08 引擎录制有效且无削波（peak<1，clip=0）",
+      "ok": true,
+      "detail": "{\"peak\":0.2332,\"rms\":0.0359,\"seconds\":0.853,\"clip\":0}"
+    },
+    {
+      "name": "V08 录制流程无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "旧版基线录制无异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "新旧对照：新版引擎在半频低频处能量高于旧版（新增正弦低频层）",
+      "ok": true,
+      "detail": "{\"newPeak\":0.1993,\"oldPeak\":0.1982,\"newRms\":0.0366,\"oldRms\":0.0372,\"newCoreAmp\":0.01163,\"oldCoreAmp\":0.01118,\"newSubAmp\":0.00248,\"oldSubAmp\":0.00058,\"newSubFreq\":37.46,\"oldSubFreq\":37.46}"
+    },
+    {
+      "name": "新旧对照：新版漂移录音 RMS/峰值出现变化且均无削波",
+      "ok": true,
+      "detail": "{\"newPeak\":0.2057,\"oldPeak\":0.2245,\"newRms\":0.0514,\"oldRms\":0.0493,\"newTireFreq\":2069.95}"
+    },
+    {
+      "name": "地图 port 录制有效无削波",
+      "ok": true,
+      "detail": "{\"peak\":0.2089,\"rms\":0.0378,\"weather\":\"clear\",\"deck\":0}"
+    },
+    {
+      "name": "地图 bay 录制有效无削波",
+      "ok": true,
+      "detail": "{\"peak\":0.2343,\"rms\":0.044,\"weather\":\"rain\",\"deck\":1}"
+    },
+    {
+      "name": "地图 ice 录制有效无削波",
+      "ok": true,
+      "detail": "{\"peak\":0.1986,\"rms\":0.0415,\"weather\":\"clear\",\"deck\":2}"
+    },
+    {
+      "name": "地图 mesa 录制有效无削波",
+      "ok": true,
+      "detail": "{\"peak\":0.1911,\"rms\":0.04,\"weather\":\"clear\",\"deck\":3}"
+    },
+    {
+      "name": "地图 orbit 录制有效无削波",
+      "ok": true,
+      "detail": "{\"peak\":0.2009,\"rms\":0.0407,\"weather\":\"clear\",\"deck\":4}"
+    },
+    {
+      "name": "地图 rift 录制有效无削波",
+      "ok": true,
+      "detail": "{\"peak\":0.2137,\"rms\":0.0411,\"weather\":\"clear\",\"deck\":5}"
+    },
+    {
+      "name": "旧六赛道录制无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "雾岭森林/隧道录制无削波",
+      "ok": true,
+      "detail": "{\"forest\":0.1654,\"tunnel\":0.1694}"
+    },
+    {
+      "name": "雾岭录制无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "上海江风/隧道/桥面录制无削波",
+      "ok": true,
+      "detail": "{\"river\":[0.2419,0.0376],\"tunnel\":[0.1432,0.0345],\"bridge\":[0.152,0.0353]}"
+    },
+    {
+      "name": "上海录制无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "全部 28 段录制有效：无削波、无满刻度、文件时长达标",
+      "ok": true,
+      "detail": "{\"clips\":28,\"badClip\":[],\"badPeak\":[],\"badFile\":[]}"
+    }
+  ],
+  "clips": {
+    "home-ambience": {
+      "name": "home-ambience",
+      "file": "home-ambience.wav",
+      "bytes": 69676,
+      "sha256": "fe5fb1f4c07d2a8b575d292b1ea8fb26f10efcd72883cecc96478b919d0aa173",
+      "seconds": 0.725,
+      "frames": 34816,
+      "sampleRate": 48000,
+      "peak": 0.1372,
+      "rms": 0.0374,
+      "dc": -0.00004,
+      "clip": 0
+    },
+    "car-A01-engine": {
+      "name": "car-A01-engine",
+      "file": "car-A01-engine.wav",
+      "bytes": 81964,
+      "sha256": "b0fe4362024ecbcd23b22b6d32f7b80cfd9a4674e7ff62f728a07cc1aa6f0f02",
+      "seconds": 0.853,
+      "frames": 40960,
+      "sampleRate": 48000,
+      "peak": 0.1993,
+      "rms": 0.0366,
+      "dc": -0.00015,
+      "clip": 0,
+      "context": {
+        "model": 0,
+        "code": "A01",
+        "v": 33.43,
+        "coreFreq": 74.91,
+        "subFreq": 37.46,
+        "coreAmp": 0.01163,
+        "subAmp": 0.00248
+      }
+    },
+    "boost": {
+      "name": "boost",
+      "file": "boost.wav",
+      "bytes": 77868,
+      "sha256": "d33d374134a9d044c008513bd4100b142354289ec384d68b101b2adff937f0c9",
+      "seconds": 0.811,
+      "frames": 38912,
+      "sampleRate": 48000,
+      "peak": 0.2572,
+      "rms": 0.0474,
+      "dc": -0.00035,
+      "clip": 0
+    },
+    "drift": {
+      "name": "drift",
+      "file": "drift.wav",
+      "bytes": 86060,
+      "sha256": "e044eff46835b6245d97bc24328917f2a6568e43857950f26fc61ac4c391c076",
+      "seconds": 0.896,
+      "frames": 43008,
+      "sampleRate": 48000,
+      "peak": 0.2057,
+      "rms": 0.0514,
+      "dc": -0.00037,
+      "clip": 0,
+      "context": {
+        "drift": {
+          "dir": 1,
+          "angle": 0.9448501141145706,
+          "distance": 23.720027425536678,
+          "time": 0.35000000000000026
+        },
+        "v": 69.68,
+        "tireFreq": 2069.95
+      }
+    },
+    "impact": {
+      "name": "impact",
+      "file": "impact.wav",
+      "bytes": 61484,
+      "sha256": "403ba9135cbd3415fca31e64859fdb6be3aabd56c2aefb3a4966b20defc4e83a",
+      "seconds": 0.64,
+      "frames": 30720,
+      "sampleRate": 48000,
+      "peak": 0.435,
+      "rms": 0.0562,
+      "dc": -0.00012,
+      "clip": 0
+    },
+    "stress-drift-boost": {
+      "name": "stress-drift-boost",
+      "file": "stress-drift-boost.wav",
+      "bytes": 241708,
+      "sha256": "08faa7c18e027ff81b5aa3099e37b47aabc28bac29f4c99bdb452990f10d100e",
+      "seconds": 2.517,
+      "frames": 120832,
+      "sampleRate": 48000,
+      "peak": 0.3377,
+      "rms": 0.0723,
+      "dc": -0.00025,
+      "clip": 0,
+      "context": {
+        "v": 93.97,
+        "drift": {
+          "dir": 1,
+          "distance": 16.3
+        },
+        "liveBefore": 5,
+        "liveAfter": 5
+      }
+    },
+    "stress-impacts": {
+      "name": "stress-impacts",
+      "file": "stress-impacts.wav",
+      "bytes": 118828,
+      "sha256": "2ccf2c809d44809c5cc7f54422056406d6433b12b17776cbc4f3eb118708e5e8",
+      "seconds": 1.237,
+      "frames": 59392,
+      "sampleRate": 48000,
+      "peak": 0.4497,
+      "rms": 0.059,
+      "dc": 0.00017,
+      "clip": 0,
+      "context": {
+        "impacts": 4,
+        "delta": 3
+      }
+    },
+    "car-S02-engine": {
+      "name": "car-S02-engine",
+      "file": "car-S02-engine.wav",
+      "bytes": 81964,
+      "sha256": "aef69c06518ed6d15ef62fee6cdb0f31771eda8d8e6aceb66c1ed2bdbe3dbb67",
+      "seconds": 0.853,
+      "frames": 40960,
+      "sampleRate": 48000,
+      "peak": 0.2101,
+      "rms": 0.0367,
+      "dc": -0.00028,
+      "clip": 0,
+      "context": {
+        "model": 1,
+        "code": "S02",
+        "v": 34.93,
+        "coreFreq": 97.12,
+        "subFreq": 48.56,
+        "coreAmp": 0.00738,
+        "subAmp": 0.00283
+      }
+    },
+    "car-D03-engine": {
+      "name": "car-D03-engine",
+      "file": "car-D03-engine.wav",
+      "bytes": 81964,
+      "sha256": "ec7fe007af57f2705493a9d5c00cf6613179715c5938163e523f361b71913a2f",
+      "seconds": 0.853,
+      "frames": 40960,
+      "sampleRate": 48000,
+      "peak": 0.2174,
+      "rms": 0.0368,
+      "dc": -0.00031,
+      "clip": 0,
+      "context": {
+        "model": 2,
+        "code": "D03",
+        "v": 33.43,
+        "coreFreq": 83.43,
+        "subFreq": 41.71,
+        "coreAmp": 0.01194,
+        "subAmp": 0.00269
+      }
+    },
+    "car-N04-engine": {
+      "name": "car-N04-engine",
+      "file": "car-N04-engine.wav",
+      "bytes": 81964,
+      "sha256": "c8d99b9013ca6db5096f31278c04c98894bd27a5b0447b5e3190369dec7f7be6",
+      "seconds": 0.853,
+      "frames": 40960,
+      "sampleRate": 48000,
+      "peak": 0.228,
+      "rms": 0.0343,
+      "dc": -0.00026,
+      "clip": 0,
+      "context": {
+        "model": 3,
+        "code": "N04",
+        "v": 30.92,
+        "coreFreq": 52.8,
+        "subFreq": 26.4,
+        "coreAmp": 0.00739,
+        "subAmp": 0.00252
+      }
+    },
+    "car-X05-engine": {
+      "name": "car-X05-engine",
+      "file": "car-X05-engine.wav",
+      "bytes": 81964,
+      "sha256": "1f8a391d8f987c510d970685f65733fb7f1273d0cb7a6056d4402442b4403be6",
+      "seconds": 0.853,
+      "frames": 40960,
+      "sampleRate": 48000,
+      "peak": 0.1984,
+      "rms": 0.0449,
+      "dc": -0.00016,
+      "clip": 0,
+      "context": {
+        "model": 4,
+        "code": "X05",
+        "v": 35.93,
+        "coreFreq": 108.83,
+        "subFreq": 54.41,
+        "coreAmp": 0.01587,
+        "subAmp": 0.00421
+      }
+    },
+    "car-Z06-engine": {
+      "name": "car-Z06-engine",
+      "file": "car-Z06-engine.wav",
+      "bytes": 81964,
+      "sha256": "58b99fa66aac60f5ead6c6a78c4468493d3710c3d0431a35c2b19cfe8f7a0d7c",
+      "seconds": 0.853,
+      "frames": 40960,
+      "sampleRate": 48000,
+      "peak": 0.2098,
+      "rms": 0.0416,
+      "dc": -0.00029,
+      "clip": 0,
+      "context": {
+        "model": 5,
+        "code": "Z06",
+        "v": 38.94,
+        "coreFreq": 69.1,
+        "subFreq": 34.55,
+        "coreAmp": 0.01216,
+        "subAmp": 0.00259
+      }
+    },
+    "car-L07-engine": {
+      "name": "car-L07-engine",
+      "file": "car-L07-engine.wav",
+      "bytes": 77868,
+      "sha256": "a36e8f15f1178ae494be69678b5867bb2e41a1074ba01ad1176d666f15004f58",
+      "seconds": 0.811,
+      "frames": 38912,
+      "sampleRate": 48000,
+      "peak": 0.2348,
+      "rms": 0.039,
+      "dc": -0.00022,
+      "clip": 0,
+      "context": {
+        "model": 6,
+        "code": "L07",
+        "v": 40.44,
+        "coreFreq": 98.06,
+        "subFreq": 49.03,
+        "coreAmp": 0.01193,
+        "subAmp": 0.00207
+      }
+    },
+    "car-V08-engine": {
+      "name": "car-V08-engine",
+      "file": "car-V08-engine.wav",
+      "bytes": 81964,
+      "sha256": "e59b55745389ca8123ef354e83ac6402c43af333623369dc4c0fe6292793ddad",
+      "seconds": 0.853,
+      "frames": 40960,
+      "sampleRate": 48000,
+      "peak": 0.2332,
+      "rms": 0.0359,
+      "dc": -0.00011,
+      "clip": 0,
+      "context": {
+        "model": 7,
+        "code": "V08",
+        "v": 29.92,
+        "coreFreq": 65.15,
+        "subFreq": 32.58,
+        "coreAmp": 0.01119,
+        "subAmp": 0.00235
+      }
+    },
+    "old-A01-engine": {
+      "name": "old-A01-engine",
+      "file": "old-A01-engine.wav",
+      "bytes": 81964,
+      "sha256": "40456361b0c99a77055e8885b5813091ea496dd69c63f68cd8fcc0eb2dc86b01",
+      "seconds": 0.853,
+      "frames": 40960,
+      "sampleRate": 48000,
+      "peak": 0.1982,
+      "rms": 0.0372,
+      "dc": -0.00022,
+      "clip": 0,
+      "context": {
+        "v": 33.43,
+        "coreFreq": 74.91,
+        "subFreq": 37.46,
+        "coreAmp": 0.01118,
+        "subAmp": 0.00058
+      }
+    },
+    "old-boost": {
+      "name": "old-boost",
+      "file": "old-boost.wav",
+      "bytes": 77868,
+      "sha256": "173aa173eabac4170fa4e3d0f8adacab9272a834b19dc86a2ce4bed748ff5f1c",
+      "seconds": 0.811,
+      "frames": 38912,
+      "sampleRate": 48000,
+      "peak": 0.2526,
+      "rms": 0.0455,
+      "dc": -0.00026,
+      "clip": 0
+    },
+    "old-drift": {
+      "name": "old-drift",
+      "file": "old-drift.wav",
+      "bytes": 86060,
+      "sha256": "abc942470ead181e2462ef7e48c37f7413e3156b6c227695dfcdfb32a6b49dcb",
+      "seconds": 0.896,
+      "frames": 43008,
+      "sampleRate": 48000,
+      "peak": 0.2245,
+      "rms": 0.0493,
+      "dc": -0.00039,
+      "clip": 0,
+      "context": {
+        "v": 69.68
+      }
+    },
+    "map-port": {
+      "name": "map-port",
+      "file": "map-port.wav",
+      "bytes": 65580,
+      "sha256": "112ebcf2c02e2de70b4017c4b4888cf5eaca7dc2b84d00948f58aa39ac09cc2b",
+      "seconds": 0.683,
+      "frames": 32768,
+      "sampleRate": 48000,
+      "peak": 0.2089,
+      "rms": 0.0378,
+      "dc": -0.00035,
+      "clip": 0,
+      "context": {
+        "map": "port",
+        "weather": "clear",
+        "deck": 0
+      }
+    },
+    "map-bay": {
+      "name": "map-bay",
+      "file": "map-bay.wav",
+      "bytes": 65580,
+      "sha256": "f69ae54990b09e4bc7a16ee15a985c97d7fe297d4ae4ec583d97f9952ffeefea",
+      "seconds": 0.683,
+      "frames": 32768,
+      "sampleRate": 48000,
+      "peak": 0.2343,
+      "rms": 0.044,
+      "dc": -0.00035,
+      "clip": 0,
+      "context": {
+        "map": "bay",
+        "weather": "rain",
+        "deck": 1
+      }
+    },
+    "map-ice": {
+      "name": "map-ice",
+      "file": "map-ice.wav",
+      "bytes": 69676,
+      "sha256": "d0ce82b741ecd4564a8c13c53978086e7e6db7a90cdf376e0411e5a9ffb427f0",
+      "seconds": 0.725,
+      "frames": 34816,
+      "sampleRate": 48000,
+      "peak": 0.1986,
+      "rms": 0.0415,
+      "dc": -0.00015,
+      "clip": 0,
+      "context": {
+        "map": "ice",
+        "weather": "clear",
+        "deck": 2
+      }
+    },
+    "map-mesa": {
+      "name": "map-mesa",
+      "file": "map-mesa.wav",
+      "bytes": 65580,
+      "sha256": "241f2ee14c3486a5035c3ee18acf7c9fb0069fb8c0ab1a78d21b9efaf024a6d0",
+      "seconds": 0.683,
+      "frames": 32768,
+      "sampleRate": 48000,
+      "peak": 0.1911,
+      "rms": 0.04,
+      "dc": -0.00027,
+      "clip": 0,
+      "context": {
+        "map": "mesa",
+        "weather": "clear",
+        "deck": 3
+      }
+    },
+    "map-orbit": {
+      "name": "map-orbit",
+      "file": "map-orbit.wav",
+      "bytes": 65580,
+      "sha256": "3d4cd0d080c0e682e984555e832c635ffa7178b86b62f993e5c0221930c80c5d",
+      "seconds": 0.683,
+      "frames": 32768,
+      "sampleRate": 48000,
+      "peak": 0.2009,
+      "rms": 0.0407,
+      "dc": -0.00025,
+      "clip": 0,
+      "context": {
+        "map": "orbit",
+        "weather": "clear",
+        "deck": 4
+      }
+    },
+    "map-rift": {
+      "name": "map-rift",
+      "file": "map-rift.wav",
+      "bytes": 65580,
+      "sha256": "6cc654812e5b81aad1d17d657f0472efcc16e4a8dfc2ae3087080faf3a10783b",
+      "seconds": 0.683,
+      "frames": 32768,
+      "sampleRate": 48000,
+      "peak": 0.2137,
+      "rms": 0.0411,
+      "dc": -0.00027,
+      "clip": 0,
+      "context": {
+        "map": "rift",
+        "weather": "clear",
+        "deck": 5
+      }
+    },
+    "map-mist-descent": {
+      "name": "map-mist-descent",
+      "file": "map-mist-descent.wav",
+      "bytes": 65580,
+      "sha256": "477e695be95080df7b9977edcca9540ddb58d0f3ca94ab824a9f68b1efa727b5",
+      "seconds": 0.683,
+      "frames": 32768,
+      "sampleRate": 48000,
+      "peak": 0.1654,
+      "rms": 0.0374,
+      "dc": -0.00041,
+      "clip": 0,
+      "context": {
+        "map": "mist-descent",
+        "weather": "clear",
+        "deck": 1
+      }
+    },
+    "map-mist-tunnel": {
+      "name": "map-mist-tunnel",
+      "file": "map-mist-tunnel.wav",
+      "bytes": 69676,
+      "sha256": "dc52a4e568f251f93fb02e8f48b36521465defaa99de23be1a7088b031e3c480",
+      "seconds": 0.725,
+      "frames": 34816,
+      "sampleRate": 48000,
+      "peak": 0.1694,
+      "rms": 0.0374,
+      "dc": -0.00015,
+      "clip": 0,
+      "context": {
+        "map": "mist-descent-tunnel"
+      }
+    },
+    "shanghai-river": {
+      "name": "shanghai-river",
+      "file": "shanghai-river.wav",
+      "bytes": 86060,
+      "sha256": "40cf59a4801d2bddd89eac69cdce9801ff3a8491cf466509cb27ae78d223d873",
+      "seconds": 0.896,
+      "frames": 43008,
+      "sampleRate": 48000,
+      "peak": 0.2419,
+      "rms": 0.0376,
+      "dc": -0.00019,
+      "clip": 0,
+      "context": {
+        "segment": "river"
+      }
+    },
+    "shanghai-tunnel": {
+      "name": "shanghai-tunnel",
+      "file": "shanghai-tunnel.wav",
+      "bytes": 77868,
+      "sha256": "c64bbb32a14b85ce5b9e7973e46a3e98c88652129891681da0814429ff1c6bd4",
+      "seconds": 0.811,
+      "frames": 38912,
+      "sampleRate": 48000,
+      "peak": 0.1432,
+      "rms": 0.0345,
+      "dc": -0.00022,
+      "clip": 0,
+      "context": {
+        "segment": "tunnel"
+      }
+    },
+    "shanghai-bridge": {
+      "name": "shanghai-bridge",
+      "file": "shanghai-bridge.wav",
+      "bytes": 77868,
+      "sha256": "3103e4b2692273c41d79f5b45c76512e60ebd80f9b64215d9c5e3be06e79c784",
+      "seconds": 0.811,
+      "frames": 38912,
+      "sampleRate": 48000,
+      "peak": 0.152,
+      "rms": 0.0353,
+      "dc": -0.00068,
+      "clip": 0,
+      "context": {
+        "segment": "bridge"
+      }
+    }
+  },
+  "comparisons": {
+    "engine": {
+      "newPeak": 0.1993,
+      "oldPeak": 0.1982,
+      "newRms": 0.0366,
+      "oldRms": 0.0372,
+      "newCoreAmp": 0.01163,
+      "oldCoreAmp": 0.01118,
+      "newSubAmp": 0.00248,
+      "oldSubAmp": 0.00058,
+      "newSubFreq": 37.46,
+      "oldSubFreq": 37.46
+    },
+    "drift": {
+      "newPeak": 0.2057,
+      "oldPeak": 0.2245,
+      "newRms": 0.0514,
+      "oldRms": 0.0493,
+      "newTireFreq": 2069.95
+    },
+    "boost": {
+      "newPeak": 0.2572,
+      "newRms": 0.0474,
+      "oldPeak": 0.2526,
+      "oldRms": 0.0455
+    },
+    "impact": {
+      "peak": 0.435,
+      "rms": 0.0562
+    },
+    "segments": {
+      "river": {
+        "peak": 0.2419,
+        "rms": 0.0376
+      },
+      "tunnel": {
+        "peak": 0.1432,
+        "rms": 0.0345
+      },
+      "bridge": {
+        "peak": 0.152,
+        "rms": 0.0353
+      }
+    }
+  },
+  "extra": {
+    "browserVersion": "159.0.8154.113",
+    "head": "33cf02a",
+    "scenario": "home ambience, 8 cars engine, boost, drift, impact, stress (2.5s drift+boost, 3 impacts), old baseline A01 engine/boost/drift, 6 old maps, mist forest/tunnel, Shanghai river/tunnel/bridge"
+  }
+}

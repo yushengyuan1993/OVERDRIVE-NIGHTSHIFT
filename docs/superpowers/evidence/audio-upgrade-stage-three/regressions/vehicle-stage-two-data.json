@@ -1,0 +1,324 @@
+{
+  "passed": 63,
+  "total": 63,
+  "failed": 0,
+  "elapsedMs": 75297,
+  "method": "desktop Chrome headless + SwiftShader WebGL2 viewport simulation; synthetic localStorage and in-memory SDK; no cloud writes",
+  "results": [
+    {
+      "name": "旧档兼容/未购 77/99：选中与旧车号回退",
+      "ok": true,
+      "detail": "{\"selected\":5,\"numbers\":[0,1,2,3,4,5,8,9],\"custom\":[[1,2],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]]}"
+    },
+    {
+      "name": "旧档兼容：第六辆仍为 Z06 且使用车号 06",
+      "ok": true,
+      "detail": "{\"rows\":[5]}"
+    },
+    {
+      "name": "旧档兼容：模型 0 保留旧配色 [1,2]",
+      "ok": true,
+      "detail": "{\"paint\":1,\"flame\":2}"
+    },
+    {
+      "name": "旧档兼容：未拥有特殊涂装/尾焰保持隐藏",
+      "ok": true,
+      "detail": "{}"
+    },
+    {
+      "name": "旧档兼容：无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "已购 77/99 旧档：旧六车车号与特殊配色保留",
+      "ok": true,
+      "detail": "{\"selected\":2,\"numbers\":[6,7,2,3,4,5,8,9],\"custom\":[[7,6],[1,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]]}"
+    },
+    {
+      "name": "已购 77/99：车库显示 77、特殊涂装/尾焰可选",
+      "ok": true,
+      "detail": "{\"raceHidden\":false,\"raceText\":\"车号 77 ⇄\",\"paint7Hidden\":false,\"flame6Hidden\":false,\"paintPressed\":7,\"flamePressed\":6}"
+    },
+    {
+      "name": "已购 77：模型 0 渲染车号纹理行 6",
+      "ok": true,
+      "detail": "{\"rows\":[6]}"
+    },
+    {
+      "name": "已购特殊外观保存到合成存档",
+      "ok": true,
+      "detail": "{\"selected\":0,\"custom\":[[7,6],[1,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],\"numbers\":[6,7,2,3,4,5,8,9]}"
+    },
+    {
+      "name": "已购旧档/保存无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "损坏旧档：选中回退 0，非法车号/配色回退默认",
+      "ok": true,
+      "detail": "{\"selected\":0,\"numbers\":[0,1,2,3,4,5,8,9],\"custom\":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]]}"
+    },
+    {
+      "name": "损坏旧档后新车型仍正常选中且使用默认 07 行 8",
+      "ok": true,
+      "detail": "{\"rows\":[8]}"
+    },
+    {
+      "name": "损坏旧档无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "未购 77/99 存档中的新车特殊号回落为 07/08，旧车不受影响",
+      "ok": true,
+      "detail": "{\"numbers\":[0,1,2,3,4,5,8,9],\"selected\":6,\"custom\":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[1,1],[2,2]]}"
+    },
+    {
+      "name": "未购 77/99：流岚仍默认 07 且不显示切换按钮",
+      "ok": true,
+      "detail": "{\"name\":\"流岚\",\"raceHidden\":true}"
+    },
+    {
+      "name": "未购 77/99：流岚渲染行 8",
+      "ok": true,
+      "detail": "{\"rows\":[8]}"
+    },
+    {
+      "name": "无权限新档无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "仅购 77：模型 0 可用 [01,77]",
+      "ok": true,
+      "detail": "{\"p\":{\"phase\":\"garage\",\"elapsed\":0,\"d\":0,\"x\":0,\"v\":0,\"finish\":0,\"L\":2028,\"LAPS\":6,\"weather\":\"clear\",\"course\":\"port\",\"open\":false,\"code\":null,\"view\":0,\"trial\":false,\"activeTrialRule\":1,\"pb\":0,\"lapRecord\":0,\"trialBest\":null,\"descentReturn\":null,\"dailyRun\":null,\"selected\":0,\"numbers\":[0,1,2,3,4,5,8,9],\"custom\":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],\"decalNumbers\":[\"01\",\"02\",\"03\",\"04\",\"05\",\"06\",\"77\",\"99\",\"07\",\"08\"],\"fleet\":[{\"code\":\"A01\",\"name\":\"白昼\",\"style\":\"双涡轮 · 分体尾翼\",\"jets\":2},{\"code\":\"S02\",\"name\":\"赤焰\",\"style\":\"单核涡轮 · 三角翼\",\"jets\":1},{\"code\":\"D03\",\"name\":\"幻影\",\"style\":\"宽体双舱 · 桥式尾翼\",\"jets\":2},{\"code\":\"N04\",\"name\":\"雷霆\",\"style\":\"四联推进器 · 重型装甲\",\"jets\":4},{\"code\":\"X05\",\"name\":\"极光\",\"style\":\"水滴座舱 · 弧形光翼\",\"jets\":2},{\"code\":\"Z06\",\"name\":\"奇点\",\"style\":\"悬浮环翼 · 环形能量核\",\"jets\":1},{\"code\":\"L07\",\"name\":\"流岚\",\"style\":\"轻量双翼 · 快速出弯\",\"jets\":2},{\"code\":\"V08\",\"name\":\"远航\",\"style\":\"宽体长翼 · 高速巡航\",\"jets\":2}],\"setups\":[{\"role\":\"均衡\",\"trait\":\"稳定易上手\",\"ratings\":[85,85,85,85],\"speed\":0,\"accel\":1,\"turn\":1,\"slide\":1,\"armor\":1,\"energy\":1},{\"role\":\"极速\",\"trait\":\"直道极速高\",\"ratings\":[99,88,74,79],\"speed\":2.94,\"accel\":1.045,\"turn\":0.835,\"slide\":0.892,\"armor\":1,\"energy\":1},{\"role\":\"漂移\",\"trait\":\"漂移升档快\",\"ratings\":[82,85,90,99],\"speed\":-0.63,\"accel\":1,\"turn\":1.075,\"slide\":1.252,\"armor\":1,\"energy\":1},{\"role\":\"重装\",\"trait\":\"碰撞损速少\",\"ratings\":[92,80,78,76],\"speed\":1.47,\"accel\":0.925,\"turn\":0.895,\"slide\":0.8380000000000001,\"armor\":0.46,\"energy\":1},{\"role\":\"灵活\",\"trait\":\"转向更灵敏\",\"ratings\":[83,90,99,88],\"speed\":-0.42,\"accel\":1.075,\"turn\":1.21,\"slide\":1.054,\"armor\":1,\"energy\":1},{\"role\":\"超频\",\"trait\":\"超频蓄能快\",\"ratings\":[95,96,77,82],\"speed\":2.1,\"accel\":1.165,\"turn\":0.88,\"slide\":0.946,\"armor\":1,\"energy\":1.18},{\"role\":\"轻量\",\"trait\":\"加速灵敏、极速适中\",\"ratings\":[80,99,94,88],\"speed\":-1.05,\"accel\":1.21,\"turn\":1.135,\"slide\":1.054,\"armor\":1,\"energy\":1},{\"role\":\"巡航\",\"trait\":\"高速稳定、加速较缓\",\"ratings\":[97,78,88,80],\"speed\":2.52,\"accel\":0.895,\"turn\":1.045,\"slide\":0.91,\"armor\":1,\"energy\":1}],\"garage\":{\"model\":0,\"pair\":[0,0],\"number\":0,\"options\":[0,6],\"ids\":[0,1,2,3,4,5,8,9],\"yaw\":0.68,\"pitch\":0.34,\"zoom\":1,\"mode\":0},\"hero\":{\"model\":0,\"setupRole\":\"均衡\"},\"lineup\":[{\"id\":0,\"model\":0,\"setupRole\":\"均衡\",\"d\":0,\"x\":0,\"v\":0,\"finish\":0},{\"id\":1,\"model\":1,\"setupRole\":\"极速\",\"d\":8,\"x\":-4.5,\"v\":0,\"finish\":0},{\"id\":2,\"model\":2,\"setupRole\":\"漂移\",\"d\":13,\"x\":4,\"v\":0,\"finish\":0},{\"id\":3,\"model\":3,\"setupRole\":\"重装\",\"d\":19,\"x\":0,\"v\":0,\"finish\":0},{\"id\":4,\"model\":4,\"setupRole\":\"灵活\",\"d\":26,\"x\":-4,\"v\":0,\"finish\":0},{\"id\":5,\"model\":5,\"setupRole\":\"超频\",\"d\":31,\"x\":4,\"v\":0,\"finish\":0}],\"padList\":[[74,4.5],[283,-4],[472,4],[661,-4],[826,3.6],[1031,0],[1236,-4],[1464,4.2],[1650,0],[1862,4.4]],\"bendCount\":7,\"impacts\":0,\"padHits\":0,\"energy\":0,\"boostLeft\":0,\"aheadK\":0.0010608193407411774,\"prize\":null,\"cup\":null,\"finishProgress\":-1},\"ok\":true,\"options\":[0,6],\"number\":0}"
+    },
+    {
+      "name": "仅购 77：流岚可用 [77,07] 默认 07",
+      "ok": true,
+      "detail": "{\"p\":{\"phase\":\"garage\",\"elapsed\":0,\"d\":0,\"x\":0,\"v\":0,\"finish\":0,\"L\":2028,\"LAPS\":6,\"weather\":\"clear\",\"course\":\"port\",\"open\":false,\"code\":null,\"view\":0,\"trial\":false,\"activeTrialRule\":1,\"pb\":0,\"lapRecord\":0,\"trialBest\":null,\"descentReturn\":null,\"dailyRun\":null,\"selected\":0,\"numbers\":[0,1,2,3,4,5,8,9],\"custom\":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],\"decalNumbers\":[\"01\",\"02\",\"03\",\"04\",\"05\",\"06\",\"77\",\"99\",\"07\",\"08\"],\"fleet\":[{\"code\":\"A01\",\"name\":\"白昼\",\"style\":\"双涡轮 · 分体尾翼\",\"jets\":2},{\"code\":\"S02\",\"name\":\"赤焰\",\"style\":\"单核涡轮 · 三角翼\",\"jets\":1},{\"code\":\"D03\",\"name\":\"幻影\",\"style\":\"宽体双舱 · 桥式尾翼\",\"jets\":2},{\"code\":\"N04\",\"name\":\"雷霆\",\"style\":\"四联推进器 · 重型装甲\",\"jets\":4},{\"code\":\"X05\",\"name\":\"极光\",\"style\":\"水滴座舱 · 弧形光翼\",\"jets\":2},{\"code\":\"Z06\",\"name\":\"奇点\",\"style\":\"悬浮环翼 · 环形能量核\",\"jets\":1},{\"code\":\"L07\",\"name\":\"流岚\",\"style\":\"轻量双翼 · 快速出弯\",\"jets\":2},{\"code\":\"V08\",\"name\":\"远航\",\"style\":\"宽体长翼 · 高速巡航\",\"jets\":2}],\"setups\":[{\"role\":\"均衡\",\"trait\":\"稳定易上手\",\"ratings\":[85,85,85,85],\"speed\":0,\"accel\":1,\"turn\":1,\"slide\":1,\"armor\":1,\"energy\":1},{\"role\":\"极速\",\"trait\":\"直道极速高\",\"ratings\":[99,88,74,79],\"speed\":2.94,\"accel\":1.045,\"turn\":0.835,\"slide\":0.892,\"armor\":1,\"energy\":1},{\"role\":\"漂移\",\"trait\":\"漂移升档快\",\"ratings\":[82,85,90,99],\"speed\":-0.63,\"accel\":1,\"turn\":1.075,\"slide\":1.252,\"armor\":1,\"energy\":1},{\"role\":\"重装\",\"trait\":\"碰撞损速少\",\"ratings\":[92,80,78,76],\"speed\":1.47,\"accel\":0.925,\"turn\":0.895,\"slide\":0.8380000000000001,\"armor\":0.46,\"energy\":1},{\"role\":\"灵活\",\"trait\":\"转向更灵敏\",\"ratings\":[83,90,99,88],\"speed\":-0.42,\"accel\":1.075,\"turn\":1.21,\"slide\":1.054,\"armor\":1,\"energy\":1},{\"role\":\"超频\",\"trait\":\"超频蓄能快\",\"ratings\":[95,96,77,82],\"speed\":2.1,\"accel\":1.165,\"turn\":0.88,\"slide\":0.946,\"armor\":1,\"energy\":1.18},{\"role\":\"轻量\",\"trait\":\"加速灵敏、极速适中\",\"ratings\":[80,99,94,88],\"speed\":-1.05,\"accel\":1.21,\"turn\":1.135,\"slide\":1.054,\"armor\":1,\"energy\":1},{\"role\":\"巡航\",\"trait\":\"高速稳定、加速较缓\",\"ratings\":[97,78,88,80],\"speed\":2.52,\"accel\":0.895,\"turn\":1.045,\"slide\":0.91,\"armor\":1,\"energy\":1}],\"garage\":{\"model\":6,\"pair\":[0,0],\"number\":8,\"options\":[6,8],\"ids\":[0,1,2,3,4,5,8,9],\"yaw\":0.68,\"pitch\":0.34,\"zoom\":1,\"mode\":0},\"hero\":{\"model\":0,\"setupRole\":\"均衡\"},\"lineup\":[{\"id\":0,\"model\":0,\"setupRole\":\"均衡\",\"d\":0,\"x\":0,\"v\":0,\"finish\":0},{\"id\":1,\"model\":1,\"setupRole\":\"极速\",\"d\":8,\"x\":-4.5,\"v\":0,\"finish\":0},{\"id\":2,\"model\":2,\"setupRole\":\"漂移\",\"d\":13,\"x\":4,\"v\":0,\"finish\":0},{\"id\":3,\"model\":3,\"setupRole\":\"重装\",\"d\":19,\"x\":0,\"v\":0,\"finish\":0},{\"id\":4,\"model\":4,\"setupRole\":\"灵活\",\"d\":26,\"x\":-4,\"v\":0,\"finish\":0},{\"id\":5,\"model\":5,\"setupRole\":\"超频\",\"d\":31,\"x\":4,\"v\":0,\"finish\":0}],\"padList\":[[74,4.5],[283,-4],[472,4],[661,-4],[826,3.6],[1031,0],[1236,-4],[1464,4.2],[1650,0],[1862,4.4]],\"bendCount\":7,\"impacts\":0,\"padHits\":0,\"energy\":0,\"boostLeft\":0,\"aheadK\":0.0010608193407411774,\"prize\":null,\"cup\":null,\"finishProgress\":-1},\"ok\":true,\"options\":[6,8],\"number\":8}"
+    },
+    {
+      "name": "仅购 77：远航可用 [77,08] 默认 08",
+      "ok": true,
+      "detail": "{\"p\":{\"phase\":\"garage\",\"elapsed\":0,\"d\":0,\"x\":0,\"v\":0,\"finish\":0,\"L\":2028,\"LAPS\":6,\"weather\":\"clear\",\"course\":\"port\",\"open\":false,\"code\":null,\"view\":0,\"trial\":false,\"activeTrialRule\":1,\"pb\":0,\"lapRecord\":0,\"trialBest\":null,\"descentReturn\":null,\"dailyRun\":null,\"selected\":0,\"numbers\":[0,1,2,3,4,5,8,9],\"custom\":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],\"decalNumbers\":[\"01\",\"02\",\"03\",\"04\",\"05\",\"06\",\"77\",\"99\",\"07\",\"08\"],\"fleet\":[{\"code\":\"A01\",\"name\":\"白昼\",\"style\":\"双涡轮 · 分体尾翼\",\"jets\":2},{\"code\":\"S02\",\"name\":\"赤焰\",\"style\":\"单核涡轮 · 三角翼\",\"jets\":1},{\"code\":\"D03\",\"name\":\"幻影\",\"style\":\"宽体双舱 · 桥式尾翼\",\"jets\":2},{\"code\":\"N04\",\"name\":\"雷霆\",\"style\":\"四联推进器 · 重型装甲\",\"jets\":4},{\"code\":\"X05\",\"name\":\"极光\",\"style\":\"水滴座舱 · 弧形光翼\",\"jets\":2},{\"code\":\"Z06\",\"name\":\"奇点\",\"style\":\"悬浮环翼 · 环形能量核\",\"jets\":1},{\"code\":\"L07\",\"name\":\"流岚\",\"style\":\"轻量双翼 · 快速出弯\",\"jets\":2},{\"code\":\"V08\",\"name\":\"远航\",\"style\":\"宽体长翼 · 高速巡航\",\"jets\":2}],\"setups\":[{\"role\":\"均衡\",\"trait\":\"稳定易上手\",\"ratings\":[85,85,85,85],\"speed\":0,\"accel\":1,\"turn\":1,\"slide\":1,\"armor\":1,\"energy\":1},{\"role\":\"极速\",\"trait\":\"直道极速高\",\"ratings\":[99,88,74,79],\"speed\":2.94,\"accel\":1.045,\"turn\":0.835,\"slide\":0.892,\"armor\":1,\"energy\":1},{\"role\":\"漂移\",\"trait\":\"漂移升档快\",\"ratings\":[82,85,90,99],\"speed\":-0.63,\"accel\":1,\"turn\":1.075,\"slide\":1.252,\"armor\":1,\"energy\":1},{\"role\":\"重装\",\"trait\":\"碰撞损速少\",\"ratings\":[92,80,78,76],\"speed\":1.47,\"accel\":0.925,\"turn\":0.895,\"slide\":0.8380000000000001,\"armor\":0.46,\"energy\":1},{\"role\":\"灵活\",\"trait\":\"转向更灵敏\",\"ratings\":[83,90,99,88],\"speed\":-0.42,\"accel\":1.075,\"turn\":1.21,\"slide\":1.054,\"armor\":1,\"energy\":1},{\"role\":\"超频\",\"trait\":\"超频蓄能快\",\"ratings\":[95,96,77,82],\"speed\":2.1,\"accel\":1.165,\"turn\":0.88,\"slide\":0.946,\"armor\":1,\"energy\":1.18},{\"role\":\"轻量\",\"trait\":\"加速灵敏、极速适中\",\"ratings\":[80,99,94,88],\"speed\":-1.05,\"accel\":1.21,\"turn\":1.135,\"slide\":1.054,\"armor\":1,\"energy\":1},{\"role\":\"巡航\",\"trait\":\"高速稳定、加速较缓\",\"ratings\":[97,78,88,80],\"speed\":2.52,\"accel\":0.895,\"turn\":1.045,\"slide\":0.91,\"armor\":1,\"energy\":1}],\"garage\":{\"model\":7,\"pair\":[0,0],\"number\":9,\"options\":[6,9],\"ids\":[0,1,2,3,4,5,8,9],\"yaw\":0.68,\"pitch\":0.34,\"zoom\":1,\"mode\":0},\"hero\":{\"model\":0,\"setupRole\":\"均衡\"},\"lineup\":[{\"id\":0,\"model\":0,\"setupRole\":\"均衡\",\"d\":0,\"x\":0,\"v\":0,\"finish\":0},{\"id\":1,\"model\":1,\"setupRole\":\"极速\",\"d\":8,\"x\":-4.5,\"v\":0,\"finish\":0},{\"id\":2,\"model\":2,\"setupRole\":\"漂移\",\"d\":13,\"x\":4,\"v\":0,\"finish\":0},{\"id\":3,\"model\":3,\"setupRole\":\"重装\",\"d\":19,\"x\":0,\"v\":0,\"finish\":0},{\"id\":4,\"model\":4,\"setupRole\":\"灵活\",\"d\":26,\"x\":-4,\"v\":0,\"finish\":0},{\"id\":5,\"model\":5,\"setupRole\":\"超频\",\"d\":31,\"x\":4,\"v\":0,\"finish\":0}],\"padList\":[[74,4.5],[283,-4],[472,4],[661,-4],[826,3.6],[1031,0],[1236,-4],[1464,4.2],[1650,0],[1862,4.4]],\"bendCount\":7,\"impacts\":0,\"padHits\":0,\"energy\":0,\"boostLeft\":0,\"aheadK\":0.0010608193407411774,\"prize\":null,\"cup\":null,\"finishProgress\":-1},\"ok\":true,\"options\":[6,9],\"number\":9}"
+    },
+    {
+      "name": "仅购 77：流岚车号循环只含 77/07 且渲染跟随",
+      "ok": true,
+      "detail": "{\"seen\":[{\"text\":\"车号 07 ⇄\",\"number\":8,\"decal\":\"07\"},{\"text\":\"车号 77 ⇄\",\"number\":6,\"decal\":\"77\"},{\"text\":\"车号 07 ⇄\",\"number\":8,\"decal\":\"07\"}],\"rows\":[6],\"now\":6}"
+    },
+    {
+      "name": "仅购 77 无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "已购 77/99 新档：旧车号 6/7 与新车 8/9 同时保留",
+      "ok": true,
+      "detail": "{\"numbers\":[6,7,2,3,4,5,8,9],\"custom\":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[3,2],[5,4]]}"
+    },
+    {
+      "name": "已购 77/99：旧车模型 0 循环 77/99/01 且渲染行 6/7/0 对应无串号",
+      "ok": true,
+      "detail": "[{\"number\":6,\"decal\":\"77\",\"text\":\"车号 77 ⇄\",\"rows\":[6]},{\"number\":7,\"decal\":\"99\",\"text\":\"车号 99 ⇄\",\"rows\":[7]},{\"number\":0,\"decal\":\"01\",\"text\":\"车号 01 ⇄\",\"rows\":[0]}]"
+    },
+    {
+      "name": "已购 77/99：流岚循环 07/77/99 且渲染行 8/6/7 与文字一致",
+      "ok": true,
+      "detail": "[{\"number\":8,\"decal\":\"07\",\"text\":\"车号 07 ⇄\",\"rows\":[8]},{\"number\":6,\"decal\":\"77\",\"text\":\"车号 77 ⇄\",\"rows\":[6]},{\"number\":7,\"decal\":\"99\",\"text\":\"车号 99 ⇄\",\"rows\":[7]}]"
+    },
+    {
+      "name": "已购 77/99：远航循环 08/77/99 且渲染行 9/6/7 与文字一致",
+      "ok": true,
+      "detail": "[{\"number\":9,\"decal\":\"08\",\"text\":\"车号 08 ⇄\",\"rows\":[9]},{\"number\":6,\"decal\":\"77\",\"text\":\"车号 77 ⇄\",\"rows\":[6]},{\"number\":7,\"decal\":\"99\",\"text\":\"车号 99 ⇄\",\"rows\":[7]}]"
+    },
+    {
+      "name": "已购 77/99 循环无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "保存/刷新/快照 未登录-L07流岚 选车/涂装/尾焰/预览生效",
+      "ok": true,
+      "detail": "{\"garage\":{\"model\":6,\"pair\":[3,2],\"number\":8,\"options\":[8],\"ids\":[0,1,2,3,4,5,8,9],\"yaw\":0.68,\"pitch\":0.34,\"zoom\":1,\"mode\":3},\"rows\":[8]}"
+    },
+    {
+      "name": "保存/刷新/快照 未登录-L07流岚 选用后写入合成 localStorage",
+      "ok": true,
+      "detail": "{\"selected\":6,\"custom\":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[3,2],[0,0]],\"numbers\":[0,1,2,3,4,5,8,9]}"
+    },
+    {
+      "name": "保存/刷新/快照 未登录-L07流岚 刷新后保持选中与涂装",
+      "ok": true,
+      "detail": "{\"selected\":6,\"numbers\":[0,1,2,3,4,5,8,9],\"custom\":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[3,2],[0,0]]}"
+    },
+    {
+      "name": "保存/刷新/快照 未登录-L07流岚 刷新后车库显示正确车型/涂装/车号渲染",
+      "ok": true,
+      "detail": "{\"garageUI\":{\"code\":\"L07\",\"name\":\"流岚\",\"paint\":3,\"flame\":2},\"rows\":[8]}"
+    },
+    {
+      "name": "保存/刷新/快照 未登录-L07流岚 合成快照包含车库键",
+      "ok": true,
+      "detail": "[\"nightshift-save-meta-v1\",\"nightshift-daily-queue-v1\",\"nightshift-garage-v1\"]"
+    },
+    {
+      "name": "保存/刷新/快照 未登录-L07流岚 新上下文从合成快照恢复",
+      "ok": true,
+      "detail": "{\"selected\":6,\"numbers\":[0,1,2,3,4,5,8,9],\"custom\":[3,2]}"
+    },
+    {
+      "name": "保存/刷新/快照 未登录-L07流岚 恢复后车库渲染车号正确",
+      "ok": true,
+      "detail": "{\"rows\":[8]}"
+    },
+    {
+      "name": "保存/刷新/快照 未登录-L07流岚 恢复上下文无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "保存/刷新/快照 未登录-L07流岚 无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "保存/刷新/快照 未登录-V08远航 选车/涂装/尾焰/预览生效",
+      "ok": true,
+      "detail": "{\"garage\":{\"model\":7,\"pair\":[5,4],\"number\":9,\"options\":[9],\"ids\":[0,1,2,3,4,5,8,9],\"yaw\":0.68,\"pitch\":0.34,\"zoom\":1,\"mode\":3},\"rows\":[9]}"
+    },
+    {
+      "name": "保存/刷新/快照 未登录-V08远航 选用后写入合成 localStorage",
+      "ok": true,
+      "detail": "{\"selected\":7,\"custom\":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[5,4]],\"numbers\":[0,1,2,3,4,5,8,9]}"
+    },
+    {
+      "name": "保存/刷新/快照 未登录-V08远航 刷新后保持选中与涂装",
+      "ok": true,
+      "detail": "{\"selected\":7,\"numbers\":[0,1,2,3,4,5,8,9],\"custom\":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[5,4]]}"
+    },
+    {
+      "name": "保存/刷新/快照 未登录-V08远航 刷新后车库显示正确车型/涂装/车号渲染",
+      "ok": true,
+      "detail": "{\"garageUI\":{\"code\":\"V08\",\"name\":\"远航\",\"paint\":5,\"flame\":4},\"rows\":[9]}"
+    },
+    {
+      "name": "保存/刷新/快照 未登录-V08远航 合成快照包含车库键",
+      "ok": true,
+      "detail": "[\"nightshift-save-meta-v1\",\"nightshift-daily-queue-v1\",\"nightshift-garage-v1\"]"
+    },
+    {
+      "name": "保存/刷新/快照 未登录-V08远航 新上下文从合成快照恢复",
+      "ok": true,
+      "detail": "{\"selected\":7,\"numbers\":[0,1,2,3,4,5,8,9],\"custom\":[5,4]}"
+    },
+    {
+      "name": "保存/刷新/快照 未登录-V08远航 恢复后车库渲染车号正确",
+      "ok": true,
+      "detail": "{\"rows\":[9]}"
+    },
+    {
+      "name": "保存/刷新/快照 未登录-V08远航 恢复上下文无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "保存/刷新/快照 未登录-V08远航 无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "保存/刷新/快照 登录-L07流岚 选车/涂装/尾焰/预览生效",
+      "ok": true,
+      "detail": "{\"garage\":{\"model\":6,\"pair\":[3,2],\"number\":8,\"options\":[8],\"ids\":[0,1,2,3,4,5,8,9],\"yaw\":0.68,\"pitch\":0.34,\"zoom\":1,\"mode\":3},\"rows\":[8]}"
+    },
+    {
+      "name": "保存/刷新/快照 登录-L07流岚 选用后写入合成 localStorage",
+      "ok": true,
+      "detail": "{\"selected\":6,\"custom\":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[3,2],[0,0]],\"numbers\":[0,1,2,3,4,5,8,9]}"
+    },
+    {
+      "name": "保存/刷新/快照 登录-L07流岚 刷新后保持选中与涂装",
+      "ok": true,
+      "detail": "{\"selected\":6,\"numbers\":[0,1,2,3,4,5,8,9],\"custom\":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[3,2],[0,0]]}"
+    },
+    {
+      "name": "保存/刷新/快照 登录-L07流岚 刷新后车库显示正确车型/涂装/车号渲染",
+      "ok": true,
+      "detail": "{\"garageUI\":{\"code\":\"L07\",\"name\":\"流岚\",\"paint\":3,\"flame\":2},\"rows\":[8]}"
+    },
+    {
+      "name": "保存/刷新/快照 登录-L07流岚 合成快照包含车库键",
+      "ok": true,
+      "detail": "[\"nightshift-save-meta-v1\",\"nightshift-daily-queue-v1\",\"nightshift-garage-v1\"]"
+    },
+    {
+      "name": "保存/刷新/快照 登录-L07流岚 新上下文从合成快照恢复",
+      "ok": true,
+      "detail": "{\"selected\":6,\"numbers\":[0,1,2,3,4,5,8,9],\"custom\":[3,2]}"
+    },
+    {
+      "name": "保存/刷新/快照 登录-L07流岚 恢复后车库渲染车号正确",
+      "ok": true,
+      "detail": "{\"rows\":[8]}"
+    },
+    {
+      "name": "保存/刷新/快照 登录-L07流岚 恢复上下文无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "保存/刷新/快照 登录-L07流岚 无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "保存/刷新/快照 登录-V08远航 选车/涂装/尾焰/预览生效",
+      "ok": true,
+      "detail": "{\"garage\":{\"model\":7,\"pair\":[5,4],\"number\":9,\"options\":[9],\"ids\":[0,1,2,3,4,5,8,9],\"yaw\":0.68,\"pitch\":0.34,\"zoom\":1,\"mode\":3},\"rows\":[9]}"
+    },
+    {
+      "name": "保存/刷新/快照 登录-V08远航 选用后写入合成 localStorage",
+      "ok": true,
+      "detail": "{\"selected\":7,\"custom\":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[5,4]],\"numbers\":[0,1,2,3,4,5,8,9]}"
+    },
+    {
+      "name": "保存/刷新/快照 登录-V08远航 刷新后保持选中与涂装",
+      "ok": true,
+      "detail": "{\"selected\":7,\"numbers\":[0,1,2,3,4,5,8,9],\"custom\":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[5,4]]}"
+    },
+    {
+      "name": "保存/刷新/快照 登录-V08远航 刷新后车库显示正确车型/涂装/车号渲染",
+      "ok": true,
+      "detail": "{\"garageUI\":{\"code\":\"V08\",\"name\":\"远航\",\"paint\":5,\"flame\":4},\"rows\":[9]}"
+    },
+    {
+      "name": "保存/刷新/快照 登录-V08远航 合成快照包含车库键",
+      "ok": true,
+      "detail": "[\"nightshift-save-meta-v1\",\"nightshift-daily-queue-v1\",\"nightshift-garage-v1\"]"
+    },
+    {
+      "name": "保存/刷新/快照 登录-V08远航 新上下文从合成快照恢复",
+      "ok": true,
+      "detail": "{\"selected\":7,\"numbers\":[0,1,2,3,4,5,8,9],\"custom\":[5,4]}"
+    },
+    {
+      "name": "保存/刷新/快照 登录-V08远航 恢复后车库渲染车号正确",
+      "ok": true,
+      "detail": "{\"rows\":[9]}"
+    },
+    {
+      "name": "保存/刷新/快照 登录-V08远航 恢复上下文无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "保存/刷新/快照 登录-V08远航 无页面异常",
+      "ok": true,
+      "detail": "[]"
+    }
+  ]
+}

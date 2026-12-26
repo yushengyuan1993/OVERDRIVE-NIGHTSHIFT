@@ -1,0 +1,1893 @@
+{
+  "passed": 84,
+  "total": 88,
+  "failed": 4,
+  "elapsedMs": 88135,
+  "env": {
+    "browser": "desktop Chrome 159.0.8154.113 headless + Playwright viewport simulation (not physical phone)",
+    "audio": "real Web Audio graph in headless Chrome; test-only instrumentation; no speaker listening verification"
+  },
+  "baseline": {
+    "head": "33cf02a",
+    "html": "git show HEAD:overdrive.html",
+    "sha256": "a66d2249a8d380a7f82c63654a1c3404a4f120d3f396b33717ff0317c0ff40d4"
+  },
+  "results": [
+    {
+      "name": "车库切换 首页开启声音：默认通道与 ambience",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"live\":[{\"id\":12,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "name": "车库 A01 白昼：怠速三角波 88Hz、2 持续源（ambience+idle）且无累积",
+      "ok": true,
+      "detail": "{\"rec\":{\"model\":0,\"code\":\"A01\",\"name\":\"白昼\",\"expectIdle\":88,\"idleFreq\":88,\"type\":\"triangle\",\"live\":2,\"started\":17,\"stopped\":15,\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"cues\":[\"ignite\"],\"newestCue\":[{\"name\":\"ignite\",\"delay\":0,\"newSources\":2}]},\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "车库 S02 赤焰：怠速三角波 112Hz、2 持续源（ambience+idle）且无累积",
+      "ok": true,
+      "detail": "{\"rec\":{\"model\":1,\"code\":\"S02\",\"name\":\"赤焰\",\"expectIdle\":112,\"idleFreq\":112,\"type\":\"triangle\",\"live\":2,\"started\":19,\"stopped\":17,\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"cues\":[\"ignite\"],\"newestCue\":[{\"name\":\"ignite\",\"delay\":0,\"newSources\":2}]},\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "车库 D03 幻影：怠速三角波 98Hz、2 持续源（ambience+idle）且无累积",
+      "ok": true,
+      "detail": "{\"rec\":{\"model\":2,\"code\":\"D03\",\"name\":\"幻影\",\"expectIdle\":98,\"idleFreq\":98,\"type\":\"triangle\",\"live\":2,\"started\":21,\"stopped\":19,\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"cues\":[\"ignite\"],\"newestCue\":[{\"name\":\"ignite\",\"delay\":0,\"newSources\":2}]},\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "车库 N04 雷霆：怠速三角波 64Hz、2 持续源（ambience+idle）且无累积",
+      "ok": true,
+      "detail": "{\"rec\":{\"model\":3,\"code\":\"N04\",\"name\":\"雷霆\",\"expectIdle\":64,\"idleFreq\":64,\"type\":\"triangle\",\"live\":2,\"started\":23,\"stopped\":21,\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"cues\":[\"ignite\"],\"newestCue\":[{\"name\":\"ignite\",\"delay\":0,\"newSources\":2}]},\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "车库 X05 极光：怠速三角波 124Hz、2 持续源（ambience+idle）且无累积",
+      "ok": true,
+      "detail": "{\"rec\":{\"model\":4,\"code\":\"X05\",\"name\":\"极光\",\"expectIdle\":124,\"idleFreq\":124,\"type\":\"triangle\",\"live\":2,\"started\":25,\"stopped\":23,\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"cues\":[\"ignite\"],\"newestCue\":[{\"name\":\"ignite\",\"delay\":0,\"newSources\":2}]},\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "车库 Z06 奇点：怠速三角波 76Hz、2 持续源（ambience+idle）且无累积",
+      "ok": true,
+      "detail": "{\"rec\":{\"model\":5,\"code\":\"Z06\",\"name\":\"奇点\",\"expectIdle\":76,\"idleFreq\":76,\"type\":\"triangle\",\"live\":2,\"started\":27,\"stopped\":25,\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"cues\":[\"ignite\"],\"newestCue\":[{\"name\":\"ignite\",\"delay\":0,\"newSources\":2}]},\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "车库 L07 流岚：怠速三角波 106Hz、2 持续源（ambience+idle）且无累积",
+      "ok": true,
+      "detail": "{\"rec\":{\"model\":6,\"code\":\"L07\",\"name\":\"流岚\",\"expectIdle\":106,\"idleFreq\":106,\"type\":\"triangle\",\"live\":2,\"started\":29,\"stopped\":27,\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"cues\":[\"ignite\"],\"newestCue\":[{\"name\":\"ignite\",\"delay\":0,\"newSources\":2}]},\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "车库 V08 远航：怠速三角波 80Hz、2 持续源（ambience+idle）且无累积",
+      "ok": true,
+      "detail": "{\"rec\":{\"model\":7,\"code\":\"V08\",\"name\":\"远航\",\"expectIdle\":80,\"idleFreq\":80,\"type\":\"triangle\",\"live\":2,\"started\":31,\"stopped\":29,\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"cues\":[\"ignite\"],\"newestCue\":[{\"name\":\"ignite\",\"delay\":0,\"newSources\":2}]},\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "车库连续切换八车后选用：返回首页仅剩 ambience，怠速振荡器无残留",
+      "ok": true,
+      "detail": "{\"selected\":7,\"live\":[{\"id\":89,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}],\"started\":42,\"stopped\":41}"
+    },
+    {
+      "name": "车库切换无页面异常、无写类 RPC",
+      "ok": true,
+      "detail": "{\"errors\":[]}"
+    },
+    {
+      "name": "A01 白昼 新版 比赛：5 持续源（4 振荡器+1 噪声 buffer）与默认五路通道",
+      "ok": true,
+      "detail": "{\"live\":[{\"id\":51,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":64.39,\"channels\":[\"motor\"]},{\"id\":53,\"kind\":\"OscillatorNode\",\"type\":\"sawtooth\",\"freq\":129.95,\"channels\":[\"motor\"]},{\"id\":55,\"kind\":\"OscillatorNode\",\"type\":\"sine\",\"freq\":32.2,\"channels\":[\"motor\"]},{\"id\":61,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"motor\",\"world\"]},{\"id\":73,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":118.71,\"channels\":[\"motor\"]}],\"by\":{\"osc:triangle\":2,\"osc:sawtooth\":1,\"osc:sine\":1,\"buffer\":1},\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "A01 白昼 新版 引擎核心 triangle≈64.39Hz / 转子 sawtooth 比例≈2.018",
+      "ok": true,
+      "detail": "{\"core\":{\"id\":51,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":64.39,\"channels\":[\"motor\"],\"diff\":0.004000000000047521},\"rotor\":{\"id\":53,\"kind\":\"OscillatorNode\",\"type\":\"sawtooth\",\"freq\":129.95,\"channels\":[\"motor\"],\"ratio\":2.0181705233731946},\"expected\":64.39,\"ratio\":2.018}"
+    },
+    {
+      "name": "A01 白昼 新版低频层：正弦半频≈核心/2、接入机身低通、增益随速度/负载（期望 0.178）",
+      "ok": true,
+      "detail": "{\"sub\":{\"id\":55,\"kind\":\"OscillatorNode\",\"type\":\"sine\",\"freq\":32.2,\"channels\":[\"motor\"]},\"core\":{\"id\":51,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":64.39,\"channels\":[\"motor\"],\"diff\":0.004000000000047521},\"subGain\":0.178,\"subExpected\":0.178,\"subToBody\":true}"
+    },
+    {
+      "name": "A01 白昼 新版机身低通截止≈363.38Hz 且随速度/负载变化",
+      "ok": true,
+      "detail": "{\"body\":{\"id\":49,\"freq\":363.38,\"q\":0.7},\"expected\":363.38}"
+    },
+    {
+      "name": "A01 白昼 新版比赛无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "A01 白昼 旧版 比赛：4 持续源（3 振荡器+1 噪声 buffer），无第三阶段低频层",
+      "ok": true,
+      "detail": "{\"live\":[{\"id\":48,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":64.56,\"channels\":[\"motor\"]},{\"id\":50,\"kind\":\"OscillatorNode\",\"type\":\"sawtooth\",\"freq\":130.27,\"channels\":[\"motor\"]},{\"id\":56,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"motor\",\"world\"]},{\"id\":66,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":118.96,\"channels\":[\"motor\"]}],\"by\":{\"osc:triangle\":2,\"osc:sawtooth\":1,\"buffer\":1},\"subGain\":null,\"subToBody\":false}"
+    },
+    {
+      "name": "A01 白昼 旧版引擎核心/转子波形与比例一致（用于新旧对照）",
+      "ok": true,
+      "detail": "{\"core\":{\"id\":48,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":64.56,\"channels\":[\"motor\"],\"diff\":0.00414285714280993},\"rotor\":{\"id\":50,\"kind\":\"OscillatorNode\",\"type\":\"sawtooth\",\"freq\":130.27,\"channels\":[\"motor\"],\"ratio\":2.017812887236679}}"
+    },
+    {
+      "name": "S02 赤焰 新版 比赛：5 持续源（4 振荡器+1 噪声 buffer）与默认五路通道",
+      "ok": true,
+      "detail": "{\"live\":[{\"id\":51,\"kind\":\"OscillatorNode\",\"type\":\"sawtooth\",\"freq\":82.69,\"channels\":[\"motor\"]},{\"id\":53,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":245.6,\"channels\":[\"motor\"]},{\"id\":55,\"kind\":\"OscillatorNode\",\"type\":\"sine\",\"freq\":41.35,\"channels\":[\"motor\"]},{\"id\":61,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"motor\",\"world\"]},{\"id\":73,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":92.33,\"channels\":[\"motor\"]}],\"by\":{\"osc:sawtooth\":1,\"osc:triangle\":2,\"osc:sine\":1,\"buffer\":1},\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "S02 赤焰 新版 引擎核心 sawtooth≈82.69Hz / 转子 triangle 比例≈2.97",
+      "ok": true,
+      "detail": "{\"core\":{\"id\":51,\"kind\":\"OscillatorNode\",\"type\":\"sawtooth\",\"freq\":82.69,\"channels\":[\"motor\"],\"diff\":0.0034799999999393094},\"rotor\":{\"id\":53,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":245.6,\"channels\":[\"motor\"],\"ratio\":2.970129398959971},\"expected\":82.69,\"ratio\":2.97}"
+    },
+    {
+      "name": "S02 赤焰 新版低频层：正弦半频≈核心/2、接入机身低通、增益随速度/负载（期望 0.179）",
+      "ok": true,
+      "detail": "{\"sub\":{\"id\":55,\"kind\":\"OscillatorNode\",\"type\":\"sine\",\"freq\":41.35,\"channels\":[\"motor\"]},\"core\":{\"id\":51,\"kind\":\"OscillatorNode\",\"type\":\"sawtooth\",\"freq\":82.69,\"channels\":[\"motor\"],\"diff\":0.0034799999999393094},\"subGain\":0.17851,\"subExpected\":0.179,\"subToBody\":true}"
+    },
+    {
+      "name": "S02 赤焰 新版机身低通截止≈367.31Hz 且随速度/负载变化",
+      "ok": true,
+      "detail": "{\"body\":{\"id\":49,\"freq\":367.31,\"q\":0.7},\"expected\":367.31}"
+    },
+    {
+      "name": "S02 赤焰 新版比赛无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "S02 赤焰 旧版 比赛：4 持续源（3 振荡器+1 噪声 buffer），无第三阶段低频层",
+      "ok": true,
+      "detail": "{\"live\":[{\"id\":48,\"kind\":\"OscillatorNode\",\"type\":\"sawtooth\",\"freq\":83.34,\"channels\":[\"motor\"]},{\"id\":50,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":247.52,\"channels\":[\"motor\"]},{\"id\":56,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"motor\",\"world\"]},{\"id\":66,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":92.92,\"channels\":[\"motor\"]}],\"by\":{\"osc:sawtooth\":1,\"osc:triangle\":2,\"buffer\":1},\"subGain\":null,\"subToBody\":false}"
+    },
+    {
+      "name": "S02 赤焰 旧版引擎核心/转子波形与比例一致（用于新旧对照）",
+      "ok": true,
+      "detail": "{\"core\":{\"id\":48,\"kind\":\"OscillatorNode\",\"type\":\"sawtooth\",\"freq\":83.34,\"channels\":[\"motor\"],\"diff\":0.0007100000000690443},\"rotor\":{\"id\":50,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":247.52,\"channels\":[\"motor\"],\"ratio\":2.970002399808015}}"
+    },
+    {
+      "name": "D03 幻影 新版 比赛：5 持续源（4 振荡器+1 噪声 buffer）与默认五路通道",
+      "ok": true,
+      "detail": "{\"live\":[{\"id\":51,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":71.89,\"channels\":[\"motor\"]},{\"id\":53,\"kind\":\"OscillatorNode\",\"type\":\"square\",\"freq\":108.56,\"channels\":[\"motor\"]},{\"id\":55,\"kind\":\"OscillatorNode\",\"type\":\"sine\",\"freq\":35.95,\"channels\":[\"motor\"]},{\"id\":61,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"motor\",\"world\"]},{\"id\":73,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":118.96,\"channels\":[\"motor\"]}],\"by\":{\"osc:triangle\":2,\"osc:square\":1,\"osc:sine\":1,\"buffer\":1},\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "D03 幻影 新版 引擎核心 triangle≈71.89Hz / 转子 square 比例≈1.51",
+      "ok": true,
+      "detail": "{\"core\":{\"id\":51,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":71.89,\"channels\":[\"motor\"],\"diff\":0.001750000000058094},\"rotor\":{\"id\":53,\"kind\":\"OscillatorNode\",\"type\":\"square\",\"freq\":108.56,\"channels\":[\"motor\"],\"ratio\":1.5100848518570038},\"expected\":71.89,\"ratio\":1.51}"
+    },
+    {
+      "name": "D03 幻影 新版低频层：正弦半频≈核心/2、接入机身低通、增益随速度/负载（期望 0.178）",
+      "ok": true,
+      "detail": "{\"sub\":{\"id\":55,\"kind\":\"OscillatorNode\",\"type\":\"sine\",\"freq\":35.95,\"channels\":[\"motor\"]},\"core\":{\"id\":51,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":71.89,\"channels\":[\"motor\"],\"diff\":0.001750000000058094},\"subGain\":0.17814,\"subExpected\":0.178,\"subToBody\":true}"
+    },
+    {
+      "name": "D03 幻影 新版机身低通截止≈364.47Hz 且随速度/负载变化",
+      "ok": true,
+      "detail": "{\"body\":{\"id\":49,\"freq\":364.47,\"q\":0.7},\"expected\":364.47}"
+    },
+    {
+      "name": "D03 幻影 新版比赛无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "D03 幻影 旧版 比赛：4 持续源（3 振荡器+1 噪声 buffer），无第三阶段低频层",
+      "ok": true,
+      "detail": "{\"live\":[{\"id\":48,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":71.89,\"channels\":[\"motor\"]},{\"id\":50,\"kind\":\"OscillatorNode\",\"type\":\"square\",\"freq\":108.56,\"channels\":[\"motor\"]},{\"id\":56,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"motor\",\"world\"]},{\"id\":66,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":118.96,\"channels\":[\"motor\"]}],\"by\":{\"osc:triangle\":2,\"osc:square\":1,\"buffer\":1},\"subGain\":null,\"subToBody\":false}"
+    },
+    {
+      "name": "D03 幻影 旧版引擎核心/转子波形与比例一致（用于新旧对照）",
+      "ok": true,
+      "detail": "{\"core\":{\"id\":48,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":71.89,\"channels\":[\"motor\"],\"diff\":0.001750000000058094},\"rotor\":{\"id\":50,\"kind\":\"OscillatorNode\",\"type\":\"square\",\"freq\":108.56,\"channels\":[\"motor\"],\"ratio\":1.5100848518570038}}"
+    },
+    {
+      "name": "N04 雷霆 新版 比赛：5 持续源（4 振荡器+1 噪声 buffer）与默认五路通道",
+      "ok": true,
+      "detail": "{\"live\":[{\"id\":51,\"kind\":\"OscillatorNode\",\"type\":\"sawtooth\",\"freq\":45.61,\"channels\":[\"motor\"]},{\"id\":53,\"kind\":\"OscillatorNode\",\"type\":\"sawtooth\",\"freq\":46.75,\"channels\":[\"motor\"]},{\"id\":55,\"kind\":\"OscillatorNode\",\"type\":\"sine\",\"freq\":22.81,\"channels\":[\"motor\"]},{\"id\":61,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"motor\",\"world\"]},{\"id\":73,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":117.89,\"channels\":[\"motor\"]}],\"by\":{\"osc:sawtooth\":2,\"osc:sine\":1,\"buffer\":1,\"osc:triangle\":1},\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "N04 雷霆 新版 引擎核心 sawtooth≈45.61Hz / 转子 sawtooth 比例≈1.025",
+      "ok": true,
+      "detail": "{\"core\":{\"id\":51,\"kind\":\"OscillatorNode\",\"type\":\"sawtooth\",\"freq\":45.61,\"channels\":[\"motor\"],\"diff\":0.0007142857142667935},\"rotor\":{\"id\":53,\"kind\":\"OscillatorNode\",\"type\":\"sawtooth\",\"freq\":46.75,\"channels\":[\"motor\"],\"ratio\":1.024994518745889},\"expected\":45.61,\"ratio\":1.025}"
+    },
+    {
+      "name": "N04 雷霆 新版低频层：正弦半频≈核心/2、接入机身低通、增益随速度/负载（期望 0.177）",
+      "ok": true,
+      "detail": "{\"sub\":{\"id\":55,\"kind\":\"OscillatorNode\",\"type\":\"sine\",\"freq\":22.81,\"channels\":[\"motor\"]},\"core\":{\"id\":51,\"kind\":\"OscillatorNode\",\"type\":\"sawtooth\",\"freq\":45.61,\"channels\":[\"motor\"],\"diff\":0.0007142857142667935},\"subGain\":0.17652,\"subExpected\":0.177,\"subToBody\":true}"
+    },
+    {
+      "name": "N04 雷霆 新版机身低通截止≈351.98Hz 且随速度/负载变化",
+      "ok": true,
+      "detail": "{\"body\":{\"id\":49,\"freq\":351.98,\"q\":0.7},\"expected\":351.98}"
+    },
+    {
+      "name": "N04 雷霆 新版比赛无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "N04 雷霆 旧版 比赛：4 持续源（3 振荡器+1 噪声 buffer），无第三阶段低频层",
+      "ok": true,
+      "detail": "{\"live\":[{\"id\":48,\"kind\":\"OscillatorNode\",\"type\":\"sawtooth\",\"freq\":45.83,\"channels\":[\"motor\"]},{\"id\":50,\"kind\":\"OscillatorNode\",\"type\":\"sawtooth\",\"freq\":46.97,\"channels\":[\"motor\"]},{\"id\":56,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"motor\",\"world\"]},{\"id\":66,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":118.38,\"channels\":[\"motor\"]}],\"by\":{\"osc:sawtooth\":2,\"buffer\":1,\"osc:triangle\":1},\"subGain\":null,\"subToBody\":false}"
+    },
+    {
+      "name": "N04 雷霆 旧版引擎核心/转子波形与比例一致（用于新旧对照）",
+      "ok": true,
+      "detail": "{\"core\":{\"id\":48,\"kind\":\"OscillatorNode\",\"type\":\"sawtooth\",\"freq\":45.83,\"channels\":[\"motor\"],\"diff\":0.0015142857143004562},\"rotor\":{\"id\":50,\"kind\":\"OscillatorNode\",\"type\":\"sawtooth\",\"freq\":46.97,\"channels\":[\"motor\"],\"ratio\":1.024874536329915}}"
+    },
+    {
+      "name": "X05 极光 新版 比赛：5 持续源（4 振荡器+1 噪声 buffer）与默认五路通道",
+      "ok": true,
+      "detail": "{\"live\":[{\"id\":51,\"kind\":\"OscillatorNode\",\"type\":\"sine\",\"freq\":93.14,\"channels\":[\"motor\"]},{\"id\":53,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":234.71,\"channels\":[\"motor\"]},{\"id\":55,\"kind\":\"OscillatorNode\",\"type\":\"sine\",\"freq\":46.57,\"channels\":[\"motor\"]},{\"id\":61,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"motor\",\"world\"]},{\"id\":73,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":119.55,\"channels\":[\"motor\"]}],\"by\":{\"osc:sine\":2,\"osc:triangle\":2,\"buffer\":1},\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "X05 极光 新版 引擎核心 sine≈93.14Hz / 转子 triangle 比例≈2.52",
+      "ok": true,
+      "detail": "{\"core\":{\"id\":51,\"kind\":\"OscillatorNode\",\"type\":\"sine\",\"freq\":93.14,\"channels\":[\"motor\"],\"diff\":0.002548214285781114},\"rotor\":{\"id\":53,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":234.71,\"channels\":[\"motor\"],\"ratio\":2.5199699377281513},\"expected\":93.14,\"ratio\":2.52}"
+    },
+    {
+      "name": "X05 极光 新版低频层：正弦半频≈核心/2、接入机身低通、增益随速度/负载（期望 0.18）",
+      "ok": true,
+      "detail": "{\"sub\":{\"id\":55,\"kind\":\"OscillatorNode\",\"type\":\"sine\",\"freq\":46.57,\"channels\":[\"motor\"]},\"core\":{\"id\":51,\"kind\":\"OscillatorNode\",\"type\":\"sine\",\"freq\":93.14,\"channels\":[\"motor\"],\"diff\":0.002548214285781114},\"subGain\":0.1795,\"subExpected\":0.18,\"subToBody\":true}"
+    },
+    {
+      "name": "X05 极光 新版机身低通截止≈374.93Hz 且随速度/负载变化",
+      "ok": true,
+      "detail": "{\"body\":{\"id\":49,\"freq\":374.93,\"q\":0.7},\"expected\":374.93}"
+    },
+    {
+      "name": "X05 极光 新版比赛无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "X05 极光 旧版 比赛：4 持续源（3 振荡器+1 噪声 buffer），无第三阶段低频层",
+      "ok": true,
+      "detail": "{\"live\":[{\"id\":48,\"kind\":\"OscillatorNode\",\"type\":\"sine\",\"freq\":92.65,\"channels\":[\"motor\"]},{\"id\":50,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":233.47,\"channels\":[\"motor\"]},{\"id\":56,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"motor\",\"world\"]},{\"id\":66,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":119.03,\"channels\":[\"motor\"]}],\"by\":{\"osc:sine\":1,\"osc:triangle\":2,\"buffer\":1},\"subGain\":null,\"subToBody\":false}"
+    },
+    {
+      "name": "X05 极光 旧版引擎核心/转子波形与比例一致（用于新旧对照）",
+      "ok": true,
+      "detail": "{\"core\":{\"id\":48,\"kind\":\"OscillatorNode\",\"type\":\"sine\",\"freq\":92.65,\"channels\":[\"motor\"],\"diff\":0.0029017857143429637},\"rotor\":{\"id\":50,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":233.47,\"channels\":[\"motor\"],\"ratio\":2.5199136535348083}}"
+    },
+    {
+      "name": "Z06 奇点 新版 比赛：5 持续源（4 振荡器+1 噪声 buffer）与默认五路通道",
+      "ok": true,
+      "detail": "{\"live\":[{\"id\":51,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":58.19,\"channels\":[\"motor\"]},{\"id\":53,\"kind\":\"OscillatorNode\",\"type\":\"sine\",\"freq\":231.61,\"channels\":[\"motor\"]},{\"id\":55,\"kind\":\"OscillatorNode\",\"type\":\"sine\",\"freq\":29.1,\"channels\":[\"motor\"]},{\"id\":61,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"motor\",\"world\"]},{\"id\":73,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":119.46,\"channels\":[\"motor\"]}],\"by\":{\"osc:triangle\":2,\"osc:sine\":2,\"buffer\":1},\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "Z06 奇点 新版 引擎核心 triangle≈58.19Hz / 转子 sine 比例≈3.98",
+      "ok": true,
+      "detail": "{\"core\":{\"id\":51,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":58.19,\"channels\":[\"motor\"],\"diff\":0.003444285714287787},\"rotor\":{\"id\":53,\"kind\":\"OscillatorNode\",\"type\":\"sine\",\"freq\":231.61,\"channels\":[\"motor\"],\"ratio\":3.980237154150198},\"expected\":58.19,\"ratio\":3.98}"
+    },
+    {
+      "name": "Z06 奇点 新版低频层：正弦半频≈核心/2、接入机身低通、增益随速度/负载（期望 0.181）",
+      "ok": true,
+      "detail": "{\"sub\":{\"id\":55,\"kind\":\"OscillatorNode\",\"type\":\"sine\",\"freq\":29.1,\"channels\":[\"motor\"]},\"core\":{\"id\":51,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":58.19,\"channels\":[\"motor\"],\"diff\":0.003444285714287787},\"subGain\":0.18064,\"subExpected\":0.181,\"subToBody\":true}"
+    },
+    {
+      "name": "Z06 奇点 新版机身低通截止≈383.65Hz 且随速度/负载变化",
+      "ok": true,
+      "detail": "{\"body\":{\"id\":49,\"freq\":383.65,\"q\":0.7},\"expected\":383.65}"
+    },
+    {
+      "name": "Z06 奇点 新版比赛无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Z06 奇点 旧版 比赛：4 持续源（3 振荡器+1 噪声 buffer），无第三阶段低频层",
+      "ok": true,
+      "detail": "{\"live\":[{\"id\":48,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":58.68,\"channels\":[\"motor\"]},{\"id\":50,\"kind\":\"OscillatorNode\",\"type\":\"sine\",\"freq\":233.55,\"channels\":[\"motor\"]},{\"id\":56,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"motor\",\"world\"]},{\"id\":66,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":120.25,\"channels\":[\"motor\"]}],\"by\":{\"osc:triangle\":2,\"osc:sine\":1,\"buffer\":1},\"subGain\":null,\"subToBody\":false}"
+    },
+    {
+      "name": "Z06 奇点 旧版引擎核心/转子波形与比例一致（用于新旧对照）",
+      "ok": true,
+      "detail": "{\"core\":{\"id\":48,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":58.68,\"channels\":[\"motor\"],\"diff\":0.001995357142853038},\"rotor\":{\"id\":50,\"kind\":\"OscillatorNode\",\"type\":\"sine\",\"freq\":233.55,\"channels\":[\"motor\"],\"ratio\":3.9800613496932518}}"
+    },
+    {
+      "name": "L07 流岚 新版 比赛：5 持续源（4 振荡器+1 噪声 buffer）与默认五路通道",
+      "ok": true,
+      "detail": "{\"live\":[{\"id\":51,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":82.49,\"channels\":[\"motor\"]},{\"id\":53,\"kind\":\"OscillatorNode\",\"type\":\"sine\",\"freq\":194.67,\"channels\":[\"motor\"]},{\"id\":55,\"kind\":\"OscillatorNode\",\"type\":\"sine\",\"freq\":41.24,\"channels\":[\"motor\"]},{\"id\":61,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"motor\",\"world\"]},{\"id\":73,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":120.06,\"channels\":[\"motor\"]}],\"by\":{\"osc:triangle\":2,\"osc:sine\":2,\"buffer\":1},\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "L07 流岚 新版 引擎核心 triangle≈82.49Hz / 转子 sine 比例≈2.36",
+      "ok": true,
+      "detail": "{\"core\":{\"id\":51,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":82.49,\"channels\":[\"motor\"],\"diff\":0.0016517857143441006},\"rotor\":{\"id\":53,\"kind\":\"OscillatorNode\",\"type\":\"sine\",\"freq\":194.67,\"channels\":[\"motor\"],\"ratio\":2.359922414838162},\"expected\":82.49,\"ratio\":2.36}"
+    },
+    {
+      "name": "L07 流岚 新版低频层：正弦半频≈核心/2、接入机身低通、增益随速度/负载（期望 0.182）",
+      "ok": true,
+      "detail": "{\"sub\":{\"id\":55,\"kind\":\"OscillatorNode\",\"type\":\"sine\",\"freq\":41.24,\"channels\":[\"motor\"]},\"core\":{\"id\":51,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":82.49,\"channels\":[\"motor\"],\"diff\":0.0016517857143441006},\"subGain\":0.18161,\"subExpected\":0.182,\"subToBody\":true}"
+    },
+    {
+      "name": "L07 流岚 新版机身低通截止≈391.1Hz 且随速度/负载变化",
+      "ok": true,
+      "detail": "{\"body\":{\"id\":49,\"freq\":391.1,\"q\":0.7},\"expected\":391.1}"
+    },
+    {
+      "name": "L07 流岚 新版比赛无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "L07 流岚 旧版 比赛：4 持续源（3 振荡器+1 噪声 buffer），无第三阶段低频层",
+      "ok": true,
+      "detail": "{\"live\":[{\"id\":48,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":82.96,\"channels\":[\"motor\"]},{\"id\":50,\"kind\":\"OscillatorNode\",\"type\":\"sine\",\"freq\":195.79,\"channels\":[\"motor\"]},{\"id\":56,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"motor\",\"world\"]},{\"id\":66,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":120.6,\"channels\":[\"motor\"]}],\"by\":{\"osc:triangle\":2,\"osc:sine\":1,\"buffer\":1},\"subGain\":null,\"subToBody\":false}"
+    },
+    {
+      "name": "L07 流岚 旧版引擎核心/转子波形与比例一致（用于新旧对照）",
+      "ok": true,
+      "detail": "{\"core\":{\"id\":48,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":82.96,\"channels\":[\"motor\"],\"diff\":0.00016178571422642563},\"rotor\":{\"id\":50,\"kind\":\"OscillatorNode\",\"type\":\"sine\",\"freq\":195.79,\"channels\":[\"motor\"],\"ratio\":2.3600530376084863}}"
+    },
+    {
+      "name": "V08 远航 新版 比赛：5 持续源（4 振荡器+1 噪声 buffer）与默认五路通道",
+      "ok": true,
+      "detail": "{\"live\":[{\"id\":51,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":56.46,\"channels\":[\"motor\"]},{\"id\":53,\"kind\":\"OscillatorNode\",\"type\":\"sawtooth\",\"freq\":98.24,\"channels\":[\"motor\"]},{\"id\":55,\"kind\":\"OscillatorNode\",\"type\":\"sine\",\"freq\":28.23,\"channels\":[\"motor\"]},{\"id\":61,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"motor\",\"world\"]},{\"id\":73,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":117.66,\"channels\":[\"motor\"]}],\"by\":{\"osc:triangle\":2,\"osc:sawtooth\":1,\"osc:sine\":1,\"buffer\":1},\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6}}"
+    },
+    {
+      "name": "V08 远航 新版 引擎核心 triangle≈56.46Hz / 转子 sawtooth 比例≈1.74",
+      "ok": true,
+      "detail": "{\"core\":{\"id\":51,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":56.46,\"channels\":[\"motor\"],\"diff\":0.001607142857118049},\"rotor\":{\"id\":53,\"kind\":\"OscillatorNode\",\"type\":\"sawtooth\",\"freq\":98.24,\"channels\":[\"motor\"],\"ratio\":1.7399929153382925},\"expected\":56.46,\"ratio\":1.74}"
+    },
+    {
+      "name": "V08 远航 新版低频层：正弦半频≈核心/2、接入机身低通、增益随速度/负载（期望 0.176）",
+      "ok": true,
+      "detail": "{\"sub\":{\"id\":55,\"kind\":\"OscillatorNode\",\"type\":\"sine\",\"freq\":28.23,\"channels\":[\"motor\"]},\"core\":{\"id\":51,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":56.46,\"channels\":[\"motor\"],\"diff\":0.001607142857118049},\"subGain\":0.17598,\"subExpected\":0.176,\"subToBody\":true}"
+    },
+    {
+      "name": "V08 远航 新版机身低通截止≈347.86Hz 且随速度/负载变化",
+      "ok": true,
+      "detail": "{\"body\":{\"id\":49,\"freq\":347.86,\"q\":0.7},\"expected\":347.86}"
+    },
+    {
+      "name": "V08 远航 新版比赛无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "V08 远航 旧版 比赛：4 持续源（3 振荡器+1 噪声 buffer），无第三阶段低频层",
+      "ok": true,
+      "detail": "{\"live\":[{\"id\":48,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":56.72,\"channels\":[\"motor\"]},{\"id\":50,\"kind\":\"OscillatorNode\",\"type\":\"sawtooth\",\"freq\":98.7,\"channels\":[\"motor\"]},{\"id\":56,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"motor\",\"world\"]},{\"id\":66,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":118.15,\"channels\":[\"motor\"]}],\"by\":{\"osc:triangle\":2,\"osc:sawtooth\":1,\"buffer\":1},\"subGain\":null,\"subToBody\":false}"
+    },
+    {
+      "name": "V08 远航 旧版引擎核心/转子波形与比例一致（用于新旧对照）",
+      "ok": true,
+      "detail": "{\"core\":{\"id\":48,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":56.72,\"channels\":[\"motor\"],\"diff\":0.0049928571428239366},\"rotor\":{\"id\":50,\"kind\":\"OscillatorNode\",\"type\":\"sawtooth\",\"freq\":98.7,\"channels\":[\"motor\"],\"ratio\":1.7401269393511989}}"
+    },
+    {
+      "name": "八款车引擎波形/基频/转子比例两两不同，且新版均保留旧版核心与转子",
+      "ok": true,
+      "detail": "{\"distinct\":8}"
+    },
+    {
+      "name": "新版界面点击：短促噪声纹理 + 原提示（3 个短音源）",
+      "ok": true,
+      "detail": "{\"name\":\"click\",\"delay\":0,\"newSources\":3}"
+    },
+    {
+      "name": "新版氮气：boost 短促气流含低频气流噪声（3 个短音源）且持续声源仍为 5",
+      "ok": true,
+      "detail": "{\"boostCue\":{\"name\":\"boost\",\"delay\":0,\"newSources\":3},\"by\":{\"osc:triangle\":2,\"osc:sawtooth\":1,\"osc:sine\":1,\"buffer\":1},\"live\":5}"
+    },
+    {
+      "name": "新版漂移：复用噪声源的轮胎带通层生效（≈1750+450*s Hz，Q≈0.8，环境通道）且持续声源仍为 5",
+      "ok": true,
+      "detail": "{\"drift\":{\"dir\":1,\"angle\":0.963544313751859,\"distance\":27.211510019847193,\"time\":0.4000000000000004},\"v\":70.03443415071403,\"s\":0.715,\"tire\":{\"gainId\":80,\"value\":0.05164,\"filterType\":\"bandpass\",\"filterFreq\":2071.59,\"filterQ\":0.8,\"sourceKind\":\"AudioBufferSourceNode\"},\"expectedFreq\":2071.6,\"by\":{\"osc:triangle\":2,\"osc:sawtooth\":1,\"osc:sine\":1,\"buffer\":1}}"
+    },
+    {
+      "name": "新版漂移：文字提示仍可见（#notice）",
+      "ok": false,
+      "detail": "{\"notice\":\"出发\"}"
+    },
+    {
+      "name": "新版刹车：速度下降、持续声源仍 5、核心与低频层频率随速度降低且无新增持续声源",
+      "ok": true,
+      "detail": "{\"v0\":75.1,\"v1\":53.9,\"core0\":137.2,\"core1\":93.88,\"sub0\":0.30129,\"sub1\":0.20403}"
+    },
+    {
+      "name": "新版加速带：触发提示与 pad 短音（4 源）且无持续声源累积",
+      "ok": true,
+      "detail": "{\"padHits\":[0,1],\"padCue\":{\"name\":\"pad\",\"delay\":0,\"newSources\":4},\"by\":{\"osc:triangle\":2,\"osc:sawtooth\":1,\"osc:sine\":1,\"buffer\":1}}"
+    },
+    {
+      "name": "新版加速带：文字提示可见",
+      "ok": true,
+      "detail": "{\"padNotice\":\"加速带  +19%\"}"
+    },
+    {
+      "name": "新版碰撞：高频冲击短音（3 源）、碰撞计数增加且持续声源仍为 5",
+      "ok": true,
+      "detail": "{\"impacts\":[0,1],\"impCue\":{\"name\":\"impact\",\"delay\":0,\"newSources\":3},\"by\":{\"osc:triangle\":2,\"osc:sawtooth\":1,\"osc:sine\":1,\"buffer\":1}}"
+    },
+    {
+      "name": "新版退出比赛：仅剩首页 ambience，无引擎/漂移残留",
+      "ok": true,
+      "detail": "{\"live\":[{\"id\":182,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}],\"started\":68,\"stopped\":67}"
+    },
+    {
+      "name": "新版驾驶与提示无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "旧版基线 界面点击为 2 个短音源（无新增噪声纹理）",
+      "ok": true,
+      "detail": "{\"name\":\"click\",\"delay\":0,\"newSources\":2}"
+    },
+    {
+      "name": "旧版基线 氮气 boost 为 2 个短音源",
+      "ok": true,
+      "detail": "{\"name\":\"boost\",\"delay\":0,\"newSources\":2}"
+    },
+    {
+      "name": "旧版基线 漂移无轮胎带通层（world 分支仅旧 4 支路）",
+      "ok": true,
+      "detail": "{\"branches\":[{\"gainId\":65,\"value\":0,\"filterType\":\"highpass\",\"filterFreq\":2800,\"filterQ\":0.7,\"sourceKind\":\"AudioBufferSourceNode\"},{\"gainId\":66,\"value\":0,\"filterType\":\"bandpass\",\"filterFreq\":270,\"filterQ\":0.6,\"sourceKind\":\"AudioBufferSourceNode\"},{\"gainId\":67,\"value\":0.08953,\"filterType\":\"bandpass\",\"filterFreq\":445.82,\"filterQ\":0.55,\"sourceKind\":\"AudioBufferSourceNode\"},{\"gainId\":68,\"value\":0,\"filterType\":\"bandpass\",\"filterFreq\":480,\"filterQ\":0.45,\"sourceKind\":\"AudioBufferSourceNode\"}]}"
+    },
+    {
+      "name": "旧版基线 碰撞 impact 为 2 个短音源",
+      "ok": false,
+      "detail": "{\"impCue\":{\"name\":\"impact\",\"delay\":0,\"newSources\":0},\"impacts\":[1,2]}"
+    },
+    {
+      "name": "旧版基线无页面异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "声音关闭： AudioContext 未创建、无活动声源（未解除静音）",
+      "ok": true,
+      "detail": "{\"before\":null,\"after\":null,\"live\":0}"
+    },
+    {
+      "name": "声音关闭：漂移/弯道反馈仍可视（漂移状态、#notice 漂移/出弯提示）",
+      "ok": false,
+      "detail": "{\"drift\":{\"dir\":1,\"angle\":0.963544313751859,\"distance\":27.211177274052286,\"time\":0.4000000000000004},\"notice\":\"出发\",\"lit\":[{\"id\":\"left\",\"lit\":false},{\"id\":\"right\",\"lit\":false}]}"
+    },
+    {
+      "name": "声音关闭：氮气就绪按钮文字/状态仍更新",
+      "ok": false,
+      "detail": "{\"label\":\"氮气\",\"cls\":\"\"}"
+    },
+    {
+      "name": "声音关闭：赛道与 HUD 画面实际渲染（截图非空、色彩与亮度分布有效）",
+      "ok": true,
+      "detail": "{\"pix\":{\"brightRatio\":0.859,\"colors\":602},\"scene\":\"shots/muted-drift-scene.png\",\"full\":\"shots/muted-drift-full.png\"}"
+    },
+    {
+      "name": "声音关闭驾驶无页面异常",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "screenshots": [
+    "shots/garage-last-car.png",
+    "shots/muted-drift-scene.png",
+    "shots/muted-drift-full.png"
+  ],
+  "data": {
+    "env": {
+      "browser": "desktop Chrome 159.0.8154.113 headless + Playwright viewport simulation (not physical phone)",
+      "audio": "real Web Audio graph in headless Chrome; test-only instrumentation; no speaker listening verification"
+    },
+    "baseline": {
+      "head": "33cf02a",
+      "html": "git show HEAD:overdrive.html",
+      "sha256": "a66d2249a8d380a7f82c63654a1c3404a4f120d3f396b33717ff0317c0ff40d4"
+    },
+    "garage": [
+      {
+        "model": 0,
+        "code": "A01",
+        "name": "白昼",
+        "expectIdle": 88,
+        "idleFreq": 88,
+        "type": "triangle",
+        "live": 2,
+        "started": 17,
+        "stopped": 15,
+        "channels": {
+          "master": 0.576,
+          "out": 1,
+          "music": 0.4,
+          "motor": 0.8,
+          "world": 0.6,
+          "ui": 0.6
+        },
+        "cues": [
+          "ignite"
+        ],
+        "newestCue": [
+          {
+            "name": "ignite",
+            "delay": 0,
+            "newSources": 2
+          }
+        ]
+      },
+      {
+        "model": 1,
+        "code": "S02",
+        "name": "赤焰",
+        "expectIdle": 112,
+        "idleFreq": 112,
+        "type": "triangle",
+        "live": 2,
+        "started": 19,
+        "stopped": 17,
+        "channels": {
+          "master": 0.576,
+          "out": 1,
+          "music": 0.4,
+          "motor": 0.8,
+          "world": 0.6,
+          "ui": 0.6
+        },
+        "cues": [
+          "ignite"
+        ],
+        "newestCue": [
+          {
+            "name": "ignite",
+            "delay": 0,
+            "newSources": 2
+          }
+        ]
+      },
+      {
+        "model": 2,
+        "code": "D03",
+        "name": "幻影",
+        "expectIdle": 98,
+        "idleFreq": 98,
+        "type": "triangle",
+        "live": 2,
+        "started": 21,
+        "stopped": 19,
+        "channels": {
+          "master": 0.576,
+          "out": 1,
+          "music": 0.4,
+          "motor": 0.8,
+          "world": 0.6,
+          "ui": 0.6
+        },
+        "cues": [
+          "ignite"
+        ],
+        "newestCue": [
+          {
+            "name": "ignite",
+            "delay": 0,
+            "newSources": 2
+          }
+        ]
+      },
+      {
+        "model": 3,
+        "code": "N04",
+        "name": "雷霆",
+        "expectIdle": 64,
+        "idleFreq": 64,
+        "type": "triangle",
+        "live": 2,
+        "started": 23,
+        "stopped": 21,
+        "channels": {
+          "master": 0.576,
+          "out": 1,
+          "music": 0.4,
+          "motor": 0.8,
+          "world": 0.6,
+          "ui": 0.6
+        },
+        "cues": [
+          "ignite"
+        ],
+        "newestCue": [
+          {
+            "name": "ignite",
+            "delay": 0,
+            "newSources": 2
+          }
+        ]
+      },
+      {
+        "model": 4,
+        "code": "X05",
+        "name": "极光",
+        "expectIdle": 124,
+        "idleFreq": 124,
+        "type": "triangle",
+        "live": 2,
+        "started": 25,
+        "stopped": 23,
+        "channels": {
+          "master": 0.576,
+          "out": 1,
+          "music": 0.4,
+          "motor": 0.8,
+          "world": 0.6,
+          "ui": 0.6
+        },
+        "cues": [
+          "ignite"
+        ],
+        "newestCue": [
+          {
+            "name": "ignite",
+            "delay": 0,
+            "newSources": 2
+          }
+        ]
+      },
+      {
+        "model": 5,
+        "code": "Z06",
+        "name": "奇点",
+        "expectIdle": 76,
+        "idleFreq": 76,
+        "type": "triangle",
+        "live": 2,
+        "started": 27,
+        "stopped": 25,
+        "channels": {
+          "master": 0.576,
+          "out": 1,
+          "music": 0.4,
+          "motor": 0.8,
+          "world": 0.6,
+          "ui": 0.6
+        },
+        "cues": [
+          "ignite"
+        ],
+        "newestCue": [
+          {
+            "name": "ignite",
+            "delay": 0,
+            "newSources": 2
+          }
+        ]
+      },
+      {
+        "model": 6,
+        "code": "L07",
+        "name": "流岚",
+        "expectIdle": 106,
+        "idleFreq": 106,
+        "type": "triangle",
+        "live": 2,
+        "started": 29,
+        "stopped": 27,
+        "channels": {
+          "master": 0.576,
+          "out": 1,
+          "music": 0.4,
+          "motor": 0.8,
+          "world": 0.6,
+          "ui": 0.6
+        },
+        "cues": [
+          "ignite"
+        ],
+        "newestCue": [
+          {
+            "name": "ignite",
+            "delay": 0,
+            "newSources": 2
+          }
+        ]
+      },
+      {
+        "model": 7,
+        "code": "V08",
+        "name": "远航",
+        "expectIdle": 80,
+        "idleFreq": 80,
+        "type": "triangle",
+        "live": 2,
+        "started": 31,
+        "stopped": 29,
+        "channels": {
+          "master": 0.576,
+          "out": 1,
+          "music": 0.4,
+          "motor": 0.8,
+          "world": 0.6,
+          "ui": 0.6
+        },
+        "cues": [
+          "ignite"
+        ],
+        "newestCue": [
+          {
+            "name": "ignite",
+            "delay": 0,
+            "newSources": 2
+          }
+        ]
+      }
+    ],
+    "newEngines": {
+      "0": {
+        "info": {
+          "base": 44,
+          "ratio": 2.018,
+          "coreWave": "triangle",
+          "rotorWave": "sawtooth",
+          "s": 0.225,
+          "power": 0,
+          "expectedCore": 64.39,
+          "core": {
+            "id": 51,
+            "kind": "OscillatorNode",
+            "type": "triangle",
+            "freq": 64.39,
+            "channels": [
+              "motor"
+            ],
+            "diff": 0.004000000000047521
+          },
+          "rotor": {
+            "id": 53,
+            "kind": "OscillatorNode",
+            "type": "sawtooth",
+            "freq": 129.95,
+            "channels": [
+              "motor"
+            ],
+            "ratio": 2.0181705233731946
+          },
+          "sub": {
+            "id": 55,
+            "kind": "OscillatorNode",
+            "type": "sine",
+            "freq": 32.2,
+            "channels": [
+              "motor"
+            ]
+          },
+          "body": {
+            "id": 49,
+            "freq": 363.38,
+            "q": 0.7
+          },
+          "bodyExpected": 363.38,
+          "bodyOk": true,
+          "subGain": 0.178,
+          "subToBody": true,
+          "subGainExpected": 0.178,
+          "buffers": [
+            {
+              "id": 61,
+              "kind": "AudioBufferSourceNode",
+              "type": null,
+              "freq": null,
+              "channels": [
+                "motor",
+                "world"
+              ]
+            }
+          ],
+          "oscCount": 4
+        },
+        "p": {
+          "phase": "race",
+          "v": 22.05,
+          "elapsed": 1.05
+        },
+        "errors": []
+      },
+      "1": {
+        "info": {
+          "base": 56,
+          "ratio": 2.97,
+          "coreWave": "sawtooth",
+          "rotorWave": "triangle",
+          "s": 0.231,
+          "power": 0,
+          "expectedCore": 82.69,
+          "core": {
+            "id": 51,
+            "kind": "OscillatorNode",
+            "type": "sawtooth",
+            "freq": 82.69,
+            "channels": [
+              "motor"
+            ],
+            "diff": 0.0034799999999393094
+          },
+          "rotor": {
+            "id": 53,
+            "kind": "OscillatorNode",
+            "type": "triangle",
+            "freq": 245.6,
+            "channels": [
+              "motor"
+            ],
+            "ratio": 2.970129398959971
+          },
+          "sub": {
+            "id": 55,
+            "kind": "OscillatorNode",
+            "type": "sine",
+            "freq": 41.35,
+            "channels": [
+              "motor"
+            ]
+          },
+          "body": {
+            "id": 49,
+            "freq": 367.31,
+            "q": 0.7
+          },
+          "bodyExpected": 367.31,
+          "bodyOk": true,
+          "subGain": 0.17851,
+          "subToBody": true,
+          "subGainExpected": 0.179,
+          "buffers": [
+            {
+              "id": 61,
+              "kind": "AudioBufferSourceNode",
+              "type": null,
+              "freq": null,
+              "channels": [
+                "motor",
+                "world"
+              ]
+            }
+          ],
+          "oscCount": 4
+        },
+        "p": {
+          "phase": "race",
+          "v": 22.68,
+          "elapsed": 1.03
+        },
+        "errors": []
+      },
+      "2": {
+        "info": {
+          "base": 49,
+          "ratio": 1.51,
+          "coreWave": "triangle",
+          "rotorWave": "square",
+          "s": 0.227,
+          "power": 0,
+          "expectedCore": 71.89,
+          "core": {
+            "id": 51,
+            "kind": "OscillatorNode",
+            "type": "triangle",
+            "freq": 71.89,
+            "channels": [
+              "motor"
+            ],
+            "diff": 0.001750000000058094
+          },
+          "rotor": {
+            "id": 53,
+            "kind": "OscillatorNode",
+            "type": "square",
+            "freq": 108.56,
+            "channels": [
+              "motor"
+            ],
+            "ratio": 1.5100848518570038
+          },
+          "sub": {
+            "id": 55,
+            "kind": "OscillatorNode",
+            "type": "sine",
+            "freq": 35.95,
+            "channels": [
+              "motor"
+            ]
+          },
+          "body": {
+            "id": 49,
+            "freq": 364.47,
+            "q": 0.7
+          },
+          "bodyExpected": 364.47,
+          "bodyOk": true,
+          "subGain": 0.17814,
+          "subToBody": true,
+          "subGainExpected": 0.178,
+          "buffers": [
+            {
+              "id": 61,
+              "kind": "AudioBufferSourceNode",
+              "type": null,
+              "freq": null,
+              "channels": [
+                "motor",
+                "world"
+              ]
+            }
+          ],
+          "oscCount": 4
+        },
+        "p": {
+          "phase": "race",
+          "v": 22.23,
+          "elapsed": 1.06
+        },
+        "errors": []
+      },
+      "3": {
+        "info": {
+          "base": 32,
+          "ratio": 1.025,
+          "coreWave": "sawtooth",
+          "rotorWave": "sawtooth",
+          "s": 0.206,
+          "power": 0,
+          "expectedCore": 45.61,
+          "core": {
+            "id": 51,
+            "kind": "OscillatorNode",
+            "type": "sawtooth",
+            "freq": 45.61,
+            "channels": [
+              "motor"
+            ],
+            "diff": 0.0007142857142667935
+          },
+          "rotor": {
+            "id": 53,
+            "kind": "OscillatorNode",
+            "type": "sawtooth",
+            "freq": 46.75,
+            "channels": [
+              "motor"
+            ],
+            "ratio": 1.024994518745889
+          },
+          "sub": {
+            "id": 55,
+            "kind": "OscillatorNode",
+            "type": "sine",
+            "freq": 22.81,
+            "channels": [
+              "motor"
+            ]
+          },
+          "body": {
+            "id": 49,
+            "freq": 351.98,
+            "q": 0.7
+          },
+          "bodyExpected": 351.98,
+          "bodyOk": true,
+          "subGain": 0.17652,
+          "subToBody": true,
+          "subGainExpected": 0.177,
+          "buffers": [
+            {
+              "id": 61,
+              "kind": "AudioBufferSourceNode",
+              "type": null,
+              "freq": null,
+              "channels": [
+                "motor",
+                "world"
+              ]
+            }
+          ],
+          "oscCount": 4
+        },
+        "p": {
+          "phase": "race",
+          "v": 20.23,
+          "elapsed": 1.04
+        },
+        "errors": []
+      },
+      "4": {
+        "info": {
+          "base": 62,
+          "ratio": 2.52,
+          "coreWave": "sine",
+          "rotorWave": "triangle",
+          "s": 0.244,
+          "power": 0,
+          "expectedCore": 93.14,
+          "core": {
+            "id": 51,
+            "kind": "OscillatorNode",
+            "type": "sine",
+            "freq": 93.14,
+            "channels": [
+              "motor"
+            ],
+            "diff": 0.002548214285781114
+          },
+          "rotor": {
+            "id": 53,
+            "kind": "OscillatorNode",
+            "type": "triangle",
+            "freq": 234.71,
+            "channels": [
+              "motor"
+            ],
+            "ratio": 2.5199699377281513
+          },
+          "sub": {
+            "id": 55,
+            "kind": "OscillatorNode",
+            "type": "sine",
+            "freq": 46.57,
+            "channels": [
+              "motor"
+            ]
+          },
+          "body": {
+            "id": 49,
+            "freq": 374.93,
+            "q": 0.7
+          },
+          "bodyExpected": 374.93,
+          "bodyOk": true,
+          "subGain": 0.1795,
+          "subToBody": true,
+          "subGainExpected": 0.18,
+          "buffers": [
+            {
+              "id": 61,
+              "kind": "AudioBufferSourceNode",
+              "type": null,
+              "freq": null,
+              "channels": [
+                "motor",
+                "world"
+              ]
+            }
+          ],
+          "oscCount": 4
+        },
+        "p": {
+          "phase": "race",
+          "v": 23.89,
+          "elapsed": 1.06
+        },
+        "errors": []
+      },
+      "5": {
+        "info": {
+          "base": 38,
+          "ratio": 3.98,
+          "coreWave": "triangle",
+          "rotorWave": "sine",
+          "s": 0.258,
+          "power": 0,
+          "expectedCore": 58.19,
+          "core": {
+            "id": 51,
+            "kind": "OscillatorNode",
+            "type": "triangle",
+            "freq": 58.19,
+            "channels": [
+              "motor"
+            ],
+            "diff": 0.003444285714287787
+          },
+          "rotor": {
+            "id": 53,
+            "kind": "OscillatorNode",
+            "type": "sine",
+            "freq": 231.61,
+            "channels": [
+              "motor"
+            ],
+            "ratio": 3.980237154150198
+          },
+          "sub": {
+            "id": 55,
+            "kind": "OscillatorNode",
+            "type": "sine",
+            "freq": 29.1,
+            "channels": [
+              "motor"
+            ]
+          },
+          "body": {
+            "id": 49,
+            "freq": 383.65,
+            "q": 0.7
+          },
+          "bodyExpected": 383.65,
+          "bodyOk": true,
+          "subGain": 0.18064,
+          "subToBody": true,
+          "subGainExpected": 0.181,
+          "buffers": [
+            {
+              "id": 61,
+              "kind": "AudioBufferSourceNode",
+              "type": null,
+              "freq": null,
+              "channels": [
+                "motor",
+                "world"
+              ]
+            }
+          ],
+          "oscCount": 4
+        },
+        "p": {
+          "phase": "race",
+          "v": 25.28,
+          "elapsed": 1.03
+        },
+        "errors": []
+      },
+      "6": {
+        "info": {
+          "base": 53,
+          "ratio": 2.36,
+          "coreWave": "triangle",
+          "rotorWave": "sine",
+          "s": 0.27,
+          "power": 0,
+          "expectedCore": 82.49,
+          "core": {
+            "id": 51,
+            "kind": "OscillatorNode",
+            "type": "triangle",
+            "freq": 82.49,
+            "channels": [
+              "motor"
+            ],
+            "diff": 0.0016517857143441006
+          },
+          "rotor": {
+            "id": 53,
+            "kind": "OscillatorNode",
+            "type": "sine",
+            "freq": 194.67,
+            "channels": [
+              "motor"
+            ],
+            "ratio": 2.359922414838162
+          },
+          "sub": {
+            "id": 55,
+            "kind": "OscillatorNode",
+            "type": "sine",
+            "freq": 41.24,
+            "channels": [
+              "motor"
+            ]
+          },
+          "body": {
+            "id": 49,
+            "freq": 391.1,
+            "q": 0.7
+          },
+          "bodyExpected": 391.1,
+          "bodyOk": true,
+          "subGain": 0.18161,
+          "subToBody": true,
+          "subGainExpected": 0.182,
+          "buffers": [
+            {
+              "id": 61,
+              "kind": "AudioBufferSourceNode",
+              "type": null,
+              "freq": null,
+              "channels": [
+                "motor",
+                "world"
+              ]
+            }
+          ],
+          "oscCount": 4
+        },
+        "p": {
+          "phase": "race",
+          "v": 26.47,
+          "elapsed": 1.04
+        },
+        "errors": []
+      },
+      "7": {
+        "info": {
+          "base": 40,
+          "ratio": 1.74,
+          "coreWave": "triangle",
+          "rotorWave": "sawtooth",
+          "s": 0.2,
+          "power": 0,
+          "expectedCore": 56.46,
+          "core": {
+            "id": 51,
+            "kind": "OscillatorNode",
+            "type": "triangle",
+            "freq": 56.46,
+            "channels": [
+              "motor"
+            ],
+            "diff": 0.001607142857118049
+          },
+          "rotor": {
+            "id": 53,
+            "kind": "OscillatorNode",
+            "type": "sawtooth",
+            "freq": 98.24,
+            "channels": [
+              "motor"
+            ],
+            "ratio": 1.7399929153382925
+          },
+          "sub": {
+            "id": 55,
+            "kind": "OscillatorNode",
+            "type": "sine",
+            "freq": 28.23,
+            "channels": [
+              "motor"
+            ]
+          },
+          "body": {
+            "id": 49,
+            "freq": 347.86,
+            "q": 0.7
+          },
+          "bodyExpected": 347.86,
+          "bodyOk": true,
+          "subGain": 0.17598,
+          "subToBody": true,
+          "subGainExpected": 0.176,
+          "buffers": [
+            {
+              "id": 61,
+              "kind": "AudioBufferSourceNode",
+              "type": null,
+              "freq": null,
+              "channels": [
+                "motor",
+                "world"
+              ]
+            }
+          ],
+          "oscCount": 4
+        },
+        "p": {
+          "phase": "race",
+          "v": 19.58,
+          "elapsed": 1.04
+        },
+        "errors": []
+      }
+    },
+    "oldEngines": {
+      "0": {
+        "info": {
+          "base": 44,
+          "ratio": 2.018,
+          "coreWave": "triangle",
+          "rotorWave": "sawtooth",
+          "s": 0.227,
+          "power": 0,
+          "expectedCore": 64.56,
+          "core": {
+            "id": 48,
+            "kind": "OscillatorNode",
+            "type": "triangle",
+            "freq": 64.56,
+            "channels": [
+              "motor"
+            ],
+            "diff": 0.00414285714280993
+          },
+          "rotor": {
+            "id": 50,
+            "kind": "OscillatorNode",
+            "type": "sawtooth",
+            "freq": 130.27,
+            "channels": [
+              "motor"
+            ],
+            "ratio": 2.017812887236679
+          },
+          "sub": null,
+          "body": {
+            "id": 46,
+            "freq": 364.47,
+            "q": 0.7
+          },
+          "bodyExpected": 364.47,
+          "bodyOk": true,
+          "subGain": null,
+          "subToBody": false,
+          "subGainExpected": 0.178,
+          "buffers": [
+            {
+              "id": 56,
+              "kind": "AudioBufferSourceNode",
+              "type": null,
+              "freq": null,
+              "channels": [
+                "motor",
+                "world"
+              ]
+            }
+          ],
+          "oscCount": 3
+        },
+        "p": {
+          "phase": "race",
+          "v": 22.23,
+          "elapsed": 1.06
+        },
+        "errors": []
+      },
+      "1": {
+        "info": {
+          "base": 56,
+          "ratio": 2.97,
+          "coreWave": "sawtooth",
+          "rotorWave": "triangle",
+          "s": 0.237,
+          "power": 0,
+          "expectedCore": 83.34,
+          "core": {
+            "id": 48,
+            "kind": "OscillatorNode",
+            "type": "sawtooth",
+            "freq": 83.34,
+            "channels": [
+              "motor"
+            ],
+            "diff": 0.0007100000000690443
+          },
+          "rotor": {
+            "id": 50,
+            "kind": "OscillatorNode",
+            "type": "triangle",
+            "freq": 247.52,
+            "channels": [
+              "motor"
+            ],
+            "ratio": 2.970002399808015
+          },
+          "sub": null,
+          "body": {
+            "id": 46,
+            "freq": 370.75,
+            "q": 0.7
+          },
+          "bodyExpected": 370.75,
+          "bodyOk": true,
+          "subGain": null,
+          "subToBody": false,
+          "subGainExpected": 0.179,
+          "buffers": [
+            {
+              "id": 56,
+              "kind": "AudioBufferSourceNode",
+              "type": null,
+              "freq": null,
+              "channels": [
+                "motor",
+                "world"
+              ]
+            }
+          ],
+          "oscCount": 3
+        },
+        "p": {
+          "phase": "race",
+          "v": 23.23,
+          "elapsed": 1.06
+        },
+        "errors": []
+      },
+      "2": {
+        "info": {
+          "base": 49,
+          "ratio": 1.51,
+          "coreWave": "triangle",
+          "rotorWave": "square",
+          "s": 0.227,
+          "power": 0,
+          "expectedCore": 71.89,
+          "core": {
+            "id": 48,
+            "kind": "OscillatorNode",
+            "type": "triangle",
+            "freq": 71.89,
+            "channels": [
+              "motor"
+            ],
+            "diff": 0.001750000000058094
+          },
+          "rotor": {
+            "id": 50,
+            "kind": "OscillatorNode",
+            "type": "square",
+            "freq": 108.56,
+            "channels": [
+              "motor"
+            ],
+            "ratio": 1.5100848518570038
+          },
+          "sub": null,
+          "body": {
+            "id": 46,
+            "freq": 364.47,
+            "q": 0.7
+          },
+          "bodyExpected": 364.47,
+          "bodyOk": true,
+          "subGain": null,
+          "subToBody": false,
+          "subGainExpected": 0.178,
+          "buffers": [
+            {
+              "id": 56,
+              "kind": "AudioBufferSourceNode",
+              "type": null,
+              "freq": null,
+              "channels": [
+                "motor",
+                "world"
+              ]
+            }
+          ],
+          "oscCount": 3
+        },
+        "p": {
+          "phase": "race",
+          "v": 22.23,
+          "elapsed": 1.06
+        },
+        "errors": []
+      },
+      "3": {
+        "info": {
+          "base": 32,
+          "ratio": 1.025,
+          "coreWave": "sawtooth",
+          "rotorWave": "sawtooth",
+          "s": 0.21,
+          "power": 0,
+          "expectedCore": 45.83,
+          "core": {
+            "id": 48,
+            "kind": "OscillatorNode",
+            "type": "sawtooth",
+            "freq": 45.83,
+            "channels": [
+              "motor"
+            ],
+            "diff": 0.0015142857143004562
+          },
+          "rotor": {
+            "id": 50,
+            "kind": "OscillatorNode",
+            "type": "sawtooth",
+            "freq": 46.97,
+            "channels": [
+              "motor"
+            ],
+            "ratio": 1.024874536329915
+          },
+          "sub": null,
+          "body": {
+            "id": 46,
+            "freq": 354.01,
+            "q": 0.7
+          },
+          "bodyExpected": 354.01,
+          "bodyOk": true,
+          "subGain": null,
+          "subToBody": false,
+          "subGainExpected": 0.177,
+          "buffers": [
+            {
+              "id": 56,
+              "kind": "AudioBufferSourceNode",
+              "type": null,
+              "freq": null,
+              "channels": [
+                "motor",
+                "world"
+              ]
+            }
+          ],
+          "oscCount": 3
+        },
+        "p": {
+          "phase": "race",
+          "v": 20.56,
+          "elapsed": 1.06
+        },
+        "errors": []
+      },
+      "4": {
+        "info": {
+          "base": 62,
+          "ratio": 2.52,
+          "coreWave": "sine",
+          "rotorWave": "triangle",
+          "s": 0.24,
+          "power": 0,
+          "expectedCore": 92.65,
+          "core": {
+            "id": 48,
+            "kind": "OscillatorNode",
+            "type": "sine",
+            "freq": 92.65,
+            "channels": [
+              "motor"
+            ],
+            "diff": 0.0029017857143429637
+          },
+          "rotor": {
+            "id": 50,
+            "kind": "OscillatorNode",
+            "type": "triangle",
+            "freq": 233.47,
+            "channels": [
+              "motor"
+            ],
+            "ratio": 2.5199136535348083
+          },
+          "sub": null,
+          "body": {
+            "id": 46,
+            "freq": 372.57,
+            "q": 0.7
+          },
+          "bodyExpected": 372.57,
+          "bodyOk": true,
+          "subGain": null,
+          "subToBody": false,
+          "subGainExpected": 0.179,
+          "buffers": [
+            {
+              "id": 56,
+              "kind": "AudioBufferSourceNode",
+              "type": null,
+              "freq": null,
+              "channels": [
+                "motor",
+                "world"
+              ]
+            }
+          ],
+          "oscCount": 3
+        },
+        "p": {
+          "phase": "race",
+          "v": 23.52,
+          "elapsed": 1.04
+        },
+        "errors": []
+      },
+      "5": {
+        "info": {
+          "base": 38,
+          "ratio": 3.98,
+          "coreWave": "triangle",
+          "rotorWave": "sine",
+          "s": 0.264,
+          "power": 0,
+          "expectedCore": 58.68,
+          "core": {
+            "id": 48,
+            "kind": "OscillatorNode",
+            "type": "triangle",
+            "freq": 58.68,
+            "channels": [
+              "motor"
+            ],
+            "diff": 0.001995357142853038
+          },
+          "rotor": {
+            "id": 50,
+            "kind": "OscillatorNode",
+            "type": "sine",
+            "freq": 233.55,
+            "channels": [
+              "motor"
+            ],
+            "ratio": 3.9800613496932518
+          },
+          "sub": null,
+          "body": {
+            "id": 46,
+            "freq": 387.49,
+            "q": 0.7
+          },
+          "bodyExpected": 387.49,
+          "bodyOk": true,
+          "subGain": null,
+          "subToBody": false,
+          "subGainExpected": 0.181,
+          "buffers": [
+            {
+              "id": 56,
+              "kind": "AudioBufferSourceNode",
+              "type": null,
+              "freq": null,
+              "channels": [
+                "motor",
+                "world"
+              ]
+            }
+          ],
+          "oscCount": 3
+        },
+        "p": {
+          "phase": "race",
+          "v": 25.89,
+          "elapsed": 1.06
+        },
+        "errors": []
+      },
+      "6": {
+        "info": {
+          "base": 53,
+          "ratio": 2.36,
+          "coreWave": "triangle",
+          "rotorWave": "sine",
+          "s": 0.274,
+          "power": 0,
+          "expectedCore": 82.96,
+          "core": {
+            "id": 48,
+            "kind": "OscillatorNode",
+            "type": "triangle",
+            "freq": 82.96,
+            "channels": [
+              "motor"
+            ],
+            "diff": 0.00016178571422642563
+          },
+          "rotor": {
+            "id": 50,
+            "kind": "OscillatorNode",
+            "type": "sine",
+            "freq": 195.79,
+            "channels": [
+              "motor"
+            ],
+            "ratio": 2.3600530376084863
+          },
+          "sub": null,
+          "body": {
+            "id": 46,
+            "freq": 393.76,
+            "q": 0.7
+          },
+          "bodyExpected": 393.76,
+          "bodyOk": true,
+          "subGain": null,
+          "subToBody": false,
+          "subGainExpected": 0.182,
+          "buffers": [
+            {
+              "id": 56,
+              "kind": "AudioBufferSourceNode",
+              "type": null,
+              "freq": null,
+              "channels": [
+                "motor",
+                "world"
+              ]
+            }
+          ],
+          "oscCount": 3
+        },
+        "p": {
+          "phase": "race",
+          "v": 26.89,
+          "elapsed": 1.06
+        },
+        "errors": []
+      },
+      "7": {
+        "info": {
+          "base": 40,
+          "ratio": 1.74,
+          "coreWave": "triangle",
+          "rotorWave": "sawtooth",
+          "s": 0.203,
+          "power": 0,
+          "expectedCore": 56.72,
+          "core": {
+            "id": 48,
+            "kind": "OscillatorNode",
+            "type": "triangle",
+            "freq": 56.72,
+            "channels": [
+              "motor"
+            ],
+            "diff": 0.0049928571428239366
+          },
+          "rotor": {
+            "id": 50,
+            "kind": "OscillatorNode",
+            "type": "sawtooth",
+            "freq": 98.7,
+            "channels": [
+              "motor"
+            ],
+            "ratio": 1.7401269393511989
+          },
+          "sub": null,
+          "body": {
+            "id": 46,
+            "freq": 349.83,
+            "q": 0.7
+          },
+          "bodyExpected": 349.83,
+          "bodyOk": true,
+          "subGain": null,
+          "subToBody": false,
+          "subGainExpected": 0.176,
+          "buffers": [
+            {
+              "id": 56,
+              "kind": "AudioBufferSourceNode",
+              "type": null,
+              "freq": null,
+              "channels": [
+                "motor",
+                "world"
+              ]
+            }
+          ],
+          "oscCount": 3
+        },
+        "p": {
+          "phase": "race",
+          "v": 19.89,
+          "elapsed": 1.06
+        },
+        "errors": []
+      }
+    },
+    "nitro": {
+      "cue": {
+        "name": "boost",
+        "delay": 0,
+        "newSources": 3
+      },
+      "v": 29.275000000000055,
+      "subGain": 0.2639
+    },
+    "drift": {
+      "drift": {
+        "dir": 1,
+        "angle": 0.963544313751859,
+        "distance": 27.211510019847193,
+        "time": 0.4000000000000004
+      },
+      "tire": {
+        "gainId": 80,
+        "value": 0.05164,
+        "filterType": "bandpass",
+        "filterFreq": 2071.59,
+        "filterQ": 0.8,
+        "sourceKind": "AudioBufferSourceNode"
+      },
+      "notice": "出发"
+    },
+    "brake": {
+      "v0": 75.1,
+      "v1": 53.9,
+      "sub0": 0.30129,
+      "sub1": 0.20403
+    },
+    "pad": {
+      "padCue": {
+        "name": "pad",
+        "delay": 0,
+        "newSources": 4
+      },
+      "padNotice": "加速带  +19%",
+      "hits": [
+        0,
+        1
+      ]
+    },
+    "impact": {
+      "impCue": {
+        "name": "impact",
+        "delay": 0,
+        "newSources": 3
+      },
+      "impacts": [
+        0,
+        1
+      ],
+      "notice": "加速带  +19%"
+    },
+    "oldDrift": {
+      "drift": {
+        "dir": 1,
+        "angle": 0.963544313751859,
+        "distance": 27.09796326870039,
+        "time": 0.4000000000000004
+      },
+      "branches": [
+        {
+          "gainId": 65,
+          "value": 0,
+          "filterType": "highpass",
+          "filterFreq": 2800,
+          "filterQ": 0.7,
+          "sourceKind": "AudioBufferSourceNode"
+        },
+        {
+          "gainId": 66,
+          "value": 0,
+          "filterType": "bandpass",
+          "filterFreq": 270,
+          "filterQ": 0.6,
+          "sourceKind": "AudioBufferSourceNode"
+        },
+        {
+          "gainId": 67,
+          "value": 0.08953,
+          "filterType": "bandpass",
+          "filterFreq": 445.82,
+          "filterQ": 0.55,
+          "sourceKind": "AudioBufferSourceNode"
+        },
+        {
+          "gainId": 68,
+          "value": 0,
+          "filterType": "bandpass",
+          "filterFreq": 480,
+          "filterQ": 0.45,
+          "sourceKind": "AudioBufferSourceNode"
+        }
+      ]
+    },
+    "oldCues": {
+      "homeClick": {
+        "name": "click",
+        "delay": 0,
+        "newSources": 2
+      },
+      "boostCue": {
+        "name": "boost",
+        "delay": 0,
+        "newSources": 2
+      },
+      "impCue": {
+        "name": "impact",
+        "delay": 0,
+        "newSources": 0
+      }
+    },
+    "muted": {
+      "drift": {
+        "dir": 1,
+        "angle": 0.963544313751859,
+        "distance": 27.211177274052286,
+        "time": 0.4000000000000004
+      },
+      "notice": "出发",
+      "lit": [
+        {
+          "id": "left",
+          "lit": false
+        },
+        {
+          "id": "right",
+          "lit": false
+        }
+      ],
+      "nitro": {
+        "label": "氮气",
+        "cls": ""
+      },
+      "pix": {
+        "brightRatio": 0.859,
+        "colors": 602
+      }
+    }
+  }
+}

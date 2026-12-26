@@ -1,0 +1,47 @@
+{
+  "passed": 7,
+  "total": 7,
+  "failed": 0,
+  "elapsedMs": 24286,
+  "env": {
+    "browser": "desktop Chrome 159.0.8154.113 headless + Playwright viewport simulation (not physical phone)",
+    "deployHtmlSha256": "5c40757d08b3d174713dd9874cc6b04f57afed9dd47694637c992e3330e1816b"
+  },
+  "results": [
+    {
+      "name": "压缩产物 首页开启声音：默认五路增益与 1 个 ambience buffer",
+      "ok": true,
+      "detail": "{\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"live\":[{\"id\":12,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "name": "压缩产物 上海滨江：5 持续源（4 振荡器+1 buffer，含半频低频层）与江风",
+      "ok": true,
+      "detail": "{\"live\":[{\"id\":63,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":47.08,\"channels\":[\"motor\"]},{\"id\":65,\"kind\":\"OscillatorNode\",\"type\":\"sawtooth\",\"freq\":95,\"channels\":[\"motor\"]},{\"id\":67,\"kind\":\"OscillatorNode\",\"type\":\"sine\",\"freq\":23.54,\"channels\":[\"motor\"]},{\"id\":73,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"motor\",\"world\"]},{\"id\":85,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":91.62,\"channels\":[\"motor\"]}],\"by\":{\"osc:triangle\":2,\"osc:sawtooth\":1,\"osc:sine\":1,\"buffer\":1},\"river\":0.031455357142857146,\"echo\":0,\"body\":{\"id\":61,\"freq\":245.87,\"q\":0.7}}"
+    },
+    {
+      "name": "压缩产物 暂停：声源清零且无残留",
+      "ok": true,
+      "detail": "{\"live\":0,\"started\":37,\"stopped\":37}"
+    },
+    {
+      "name": "压缩产物 继续：恢复 5 持续源且不累积",
+      "ok": true,
+      "detail": "{\"live\":5,\"by\":{\"osc:triangle\":2,\"osc:sawtooth\":1,\"osc:sine\":1,\"buffer\":1},\"max\":6,\"started\":59,\"stopped\":54,\"body\":{\"id\":134,\"freq\":277.71,\"q\":0.7},\"subToBody\":true,\"subGain\":0.16686,\"liveArr\":[{\"id\":136,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":51.77,\"channels\":[\"motor\"]},{\"id\":138,\"kind\":\"OscillatorNode\",\"type\":\"sawtooth\",\"freq\":104.47,\"channels\":[\"motor\"]},{\"id\":140,\"kind\":\"OscillatorNode\",\"type\":\"sine\",\"freq\":25.88,\"channels\":[\"motor\"]},{\"id\":146,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"motor\",\"world\"]},{\"id\":158,\"kind\":\"OscillatorNode\",\"type\":\"triangle\",\"freq\":98.98,\"channels\":[\"motor\"]}]}"
+    },
+    {
+      "name": "压缩产物 雾岭：5 持续源、无上海江风/回声残留",
+      "ok": true,
+      "detail": "{\"live\":5,\"river\":0,\"echo\":0}"
+    },
+    {
+      "name": "压缩产物 退出返回首页：仅剩 ambience",
+      "ok": true,
+      "detail": "{\"live\":[{\"id\":338,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "name": "压缩产物 音频冒烟无页面异常",
+      "ok": true,
+      "detail": "[]"
+    }
+  ]
+}
