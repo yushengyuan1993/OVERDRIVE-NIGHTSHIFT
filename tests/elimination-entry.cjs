@@ -4,7 +4,7 @@ const html=fs.readFileSync(require('path').join(__dirname,'../overdrive.html'),'
 function part(a,b){const i=html.indexOf(a),j=html.indexOf(b,i+1);assert(i>=0&&j>i,a);return html.slice(i,j)}
 assert(html.includes('id="eliminationStart"'),'赛制选择二级面板应提供淘汰赛');
 const api=vm.runInNewContext([
- `const TRIAL_RULE_V1=1,TRIAL_RULE_V2=2,nodes=new Map();
+ `const startWorldTour=()=>{};let tour=null;const TRIAL_RULE_V1=1,TRIAL_RULE_V2=2,nodes=new Map();
  const $=id=>{if(!nodes.has(id))nodes.set(id,{open:false,hidden:false,onclick:null,textContent:'',className:'',close(){this.open=false},showModal(){this.open=true},click(){this.onclick?.()},append(){}});return nodes.get(id)};
  let dailyRun=null,activeTrialRule=1,phase='home',trial=false,cup=null,returnGenerated=null,courseIndex=2,returnCourse=0,lastTime=0,acc=0,elimination=null,pursuit=null,checkpointRun=null,chapterRun=null,descentReturn=null,course={id:'ice',name:'夜港'},hero={d:12},rank=6,drive={},L=2000;
  let written=0;const readRecord=()=>{},release=()=>{},resetRace=(timed,rule,mode)=>{trial=timed;elimination=mode==='elimination'?{result:{reason:'eliminated',position:6,time:2,distance:40},active:new Set([1,2,3,4,5]),round:2}:null},controls=()=>{},announce=()=>{},loadCourse=i=>{courseIndex=i;course.id='port'},performance={now:()=>0},synth={cue(){},update(){}},fmt=String,showStats=()=>{},rewardRace=()=>{written++},raceResult=()=>{written++},timeTrialResult=()=>{written++},scoreRound=()=>{written++};`,

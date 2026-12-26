@@ -3,7 +3,7 @@
 const assert=require('assert').strict,fs=require('fs'),vm=require('vm');
 const html=fs.readFileSync(require('path').join(__dirname,'../overdrive.html'),'utf8');
 function part(a,b){const i=html.indexOf(a),j=html.indexOf(b,i+1);assert(i>=0&&j>i,a);return html.slice(i,j)}
-const api=vm.runInNewContext([`const TRIAL_RULE_V1=1,TRIAL_RULE_V2=2,nodes=new Map();
+const api=vm.runInNewContext([`const startWorldTour=()=>{};let tour=null;const TRIAL_RULE_V1=1,TRIAL_RULE_V2=2,nodes=new Map();
  const $=id=>{if(!nodes.has(id))nodes.set(id,{open:false,hidden:false,value:'',onclick:null,onchange:null,textContent:'',className:'',parentElement:{setAttribute(){}},setAttribute(){},close(){this.open=false},showModal(){this.open=true},click(){this.onclick?.()},append(){}});return nodes.get(id)};
  let dailyRun=null,activeTrialRule=1,phase='home',trial=false,cup=null,returnGenerated=null,courseIndex=2,returnCourse=0,descentReturn=null,lastTime=0,acc=0,elimination=null,pursuit=null,checkpointRun=null,chapterRun=null,descentSession=null,course={id:'random-test',code:'R2-TEST'},L=4700;
  const forestCourse={id:'mist-descent',name:'雾岭下行',open:true},shanghai={id:'shanghai-dawn',name:'上海 · 浦江破晓',open:true},altay={id:'altay-snowforest',name:'阿勒泰 · 雪林穿越',open:true},original=course;

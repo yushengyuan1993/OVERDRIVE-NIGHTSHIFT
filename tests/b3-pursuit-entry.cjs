@@ -4,7 +4,7 @@ const html=fs.readFileSync(require('path').join(__dirname,'../overdrive.html'),'
 function part(a,b){const i=html.indexOf(a),j=html.indexOf(b,i+1);assert(i>=0&&j>i,a);return html.slice(i,j)}
 assert(html.includes('id="pursuitStart"'),'更多赛制应提供追击入口');
 const api=vm.runInNewContext([
- `const TRIAL_RULE_V1=1,TRIAL_RULE_V2=2,nodes=new Map();
+ `const startWorldTour=()=>{};let tour=null;const TRIAL_RULE_V1=1,TRIAL_RULE_V2=2,nodes=new Map();
  const $=id=>{if(!nodes.has(id))nodes.set(id,{open:false,hidden:false,onclick:null,textContent:'',className:'',close(){this.open=false},showModal(){this.open=true},click(){this.onclick?.()},append(){}});return nodes.get(id)};
  let dailyRun=null,activeTrialRule=1,phase='home',trial=false,cup=null,returnGenerated=null,courseIndex=2,returnCourse=0,descentReturn=null,lastTime=0,acc=0,elimination=null,descentSession=null,pursuit=null,checkpointRun=null,chapterRun=null,reduced={matches:true},course={id:'ice',name:'极光冰原'},hero={d:4629,finish:58},rank=2,drive={},L=4629;
  const forestCourse={id:'mist-descent',name:'雾岭下行',open:true},originalCourse={id:'ice',name:'极光冰原'};let written=0,lastMode='';

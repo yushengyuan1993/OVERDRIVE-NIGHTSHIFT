@@ -1,0 +1,38 @@
+{
+  "started": "2026-12-26T11:21:59.971Z",
+  "environment": "desktop Chrome headless / SwiftShader, simulated viewport, synthetic account",
+  "runs": [
+    {
+      "id": "shanghai-dawn",
+      "view": "portrait",
+      "viewport": {
+        "width": 375,
+        "height": 667
+      },
+      "loggedIn": false,
+      "status": "passed",
+      "screenshots": [
+        "shanghai-dawn-portrait-10.png",
+        "shanghai-dawn-portrait-35.png",
+        "shanghai-dawn-portrait-60.png",
+        "shanghai-dawn-portrait-85.png"
+      ],
+      "finish": 61.67420828529283,
+      "elapsedWallMs": 77705,
+      "impacts": 1,
+      "steerChanges": 86,
+      "frames": {
+        "n": 294,
+        "median": 249.90000000000146,
+        "p95": 383.39999999999964,
+        "max": 2300,
+        "glErrors": [
+          0
+        ],
+        "contextLost": 0
+      },
+      "errors": []
+    }
+  ],
+  "ended": "2026-12-26T11:23:24.422Z"
+}

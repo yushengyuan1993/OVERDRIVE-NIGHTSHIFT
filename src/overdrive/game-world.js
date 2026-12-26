@@ -129,7 +129,7 @@ function barriers(){
        block(a,sign*9.56,6.22,0,2.8,.091,.45,'#b4f9ff',1);
        block(a,sign*10.82,4.16,0,.14,3.87,.16,'#60ddff',.83);
      }
-     if(d%96===0&&abs(k)<.012&&!shelterAt(d)&&theme!==1){
+     if(d%96===0&&abs(k)<.012&&!shelterAt(d)&&theme!==1&&course.id!=='shanghai-dawn'&&course.id!=='altay-snowforest'){
        const i=mod(floor(d/96)+sign*2,8);
        block(a,sign*15.5,6,4,.5,12,.62,steel);
        ad(a,sign*15.5,7.6,4,10.1,3.1,i,-sign*.86);
@@ -369,6 +369,16 @@ function shanghaiLandmarks(){
    }
    block(a,0,44,0,35,2,4,'#d4d4cf');
  }
+ // 桥后设置一座滨江迎宾门，为最后长直线提供可见的目的地。
+ // 支柱置于护栏外，横梁底部离路面约 19 米，不侵入车辆通道。
+ const gate=at(L*.94);
+ for(const side of [-1,1]){
+   block(gate,side*15,10,0,3,20,3,'#b7654b');
+   block(gate,side*15,10,-1.55,.45,17,.12,'#ffe1aa',.6);
+   block(gate,side*15,20,0,5,1,4,'#f2c594',.25);
+ }
+ block(gate,0,20,0,33,2,3,'#b7654b');
+ block(gate,0,19,-1.6,26,.25,.15,'#ffdb9b',.7);
 }
 function shanghaiLandscape(){
  // 低多边形城市轮廓和江面按道路局部坐标布置，不进入可行驶区域。
@@ -379,13 +389,45 @@ function shanghaiLandscape(){
      const x=side*(side>0?125:48),h=25+((d/100*37)%65);
      block(a,x,h/2-4,0,19,h,23,side>0?'#62788b':'#9d887e');
      if(d%300===100)block(a,x,h-1,0,2,14,2,'#e6bd97',.25);
+     // 稀疏立面与楼顶灯带让近岸建筑有层次，不使用高密度窗户网格。
+     for(let y=8;y<h-5;y+=18)block(a,x,y-4,-11.6,18,.45,.12,side>0?'#b2ccce':'#eac5a6',.36);
+     block(a,x,h-3,0,19.3,.55,23.3,'#f7d6a6',.4);
    }
  }
- // 对岸明珠塔式轮廓作为远景，不复刻具体建筑比例。
- const a=at(L*.18);
- block(a,155,65,0,7,130,7,'#b99184');
- block(a,155,72,0,21,14,21,'#d3a6a1');
- block(a,155,118,0,14,11,14,'#e6b2a4');
+ // 对岸塔楼采用球体、尖顶和错落的金融区轮廓，形成可辨认的滨江天际线。
+ const a=at(L*.18),towerX=65;
+ block(a,towerX,65,0,6,130,6,'#b99184');
+ for(const [height,radius] of [[38,12],[85,15],[118,9]]){
+   const rings=[[-1,0],[-.55,.84],[0,1],[.55,.84],[1,0]];
+   for(let j=0;j<rings.length-1;j++)for(let i=0;i<8;i++){
+     const p=(k,n)=>{const [y,r]=rings[k],ang=n*TAU/8;return point(a,towerX+cos(ang)*radius*r,height+y*radius,sin(ang)*radius*r)};
+     quad(p(j,i),p(j,i+1),p(j+1,i+1),p(j+1,i),j%2?'#e9a88d':'#f7d6a6',.25);
+   }
+ }
+ block(a,towerX,144,0,2,28,2,'#f7d6a6',.3);
+ for(const [x,z,h,w] of [[112,-70,152,24],[145,28,188,25],[108,95,125,21]]){
+   block(a,x,h/2-6,z,w,h,21,'#6f899a');
+   block(a,x,h-6,z,w+1,1,22,'#f7d6a6',.45);
+   for(let y=18;y<h-10;y+=22)block(a,x,y,z-10.6,w*.9,.55,.15,'#b6d6d6',.28);
+ }
+ // 远处江面上的小型游船提供尺度参照，位于护栏外且不参与碰撞。
+ for(const d of [L*.09,L*.29]){
+   const b=at(d);block(b,75,-3,10,9,3,30,'#e5ded1');
+   block(b,75,0,8,7,3,17,'#597b8a');
+   block(b,75,2,8,6,.5,14,'#f7d6a6',.35);
+ }
+ // 桥段的江面和远岸延续到终点，让跨江过程不落入空白背景。
+ for(let d=L*.63;d<L;d+=120){
+   const a=at(d),b=at(min(L,d+120));
+   for(const side of [-1,1]){
+     quad(point(a,side*20,-24),point(a,side*230,-24),point(b,side*230,-24),point(b,side*20,-24),'#397989',.08,6);
+     if(floor(d/120)%2===0){
+       const x=side*105,h=32+mod(floor(d/120)*23,58);
+       block(a,x,h/2-24,0,22,h,20,'#9a9d9b');
+       block(a,x,h-24,0,22,.7,20,'#f7d6a6',.3);
+     }
+   }
+ }
  return upload(true);
 }
 function altayLandmarks(){
@@ -409,19 +451,38 @@ function altayLandscape(){
      if(lines.some(({p})=>(p[0]-pos[0])**2+(p[2]-pos[2])**2<22**2))continue;
      const h=13+rand()*10,w=3.2+rand()*1.7;
      block(a,x,h*.2-3,0,.8,h*.4,.8,'#5a5046');
-     const base=[point(a,x-w,h*.32-3,-w),point(a,x+w,h*.32-3,-w),point(a,x+w,h*.32-3,w),point(a,x-w,h*.32-3,w)],top=point(a,x,h-3,0);
-     for(let j=0;j<4;j++)tri(base[j],base[(j+1)%4],top,j%2?'#3c7069':'#548a7e');
-     const snow=base.map(p=>lerp(p,top,.58));
-     for(let j=0;j<4;j++)tri(snow[j],snow[(j+1)%4],top,'#d5edf1');
+     // 分三层的针叶枝叶与雪冠替代单个三角锥，保持低多边形风格。
+     for(let layer=0;layer<3;layer++){
+       const width=w*(1-layer*.23),bottom=h*(.25+layer*.2)-3,top=point(a,x,h*(.69+layer*.13)-3,0);
+       const base=[point(a,x-width,bottom,-width),point(a,x+width,bottom,-width),point(a,x+width,bottom,width),point(a,x-width,bottom,width)];
+       for(let j=0;j<4;j++)tri(base[j],base[(j+1)%4],top,j%2?'#315d58':'#548a7e');
+       const snow=base.map(p=>lerp(p,top,.58));
+       for(let j=0;j<4;j++)tri(snow[j],snow[(j+1)%4],top,'#d5edf1');
+     }
+   }
+ }
+ // 赛道中段右侧展露一段冻湖：湖面、冰缝和远岸均位于赛道外。
+ for(let d=L*.42;d<L*.61;d+=70){
+   const a=at(d),b=at(min(L*.61,d+70));
+   quad(point(a,37,-2.7),point(a,150,-2.7),point(b,150,-2.7),point(b,37,-2.7),'#6dabc2',.12);
+   for(const x of [55,100])quad(point(a,x,-2.55),point(a,x+1,-2.55),point(b,x+8,-2.55),point(b,x+7,-2.55),'#d4f5f4',.25);
+ }
+ // 冰湖附近以路外冰脊标记地点，形状朝天空收尖，避免占用道路。
+ for(let d=L*.43;d<L*.61;d+=105){
+   const a=at(d);
+   for(const side of [-1,1]){
+     const x=side*(19+(floor(d/105)%3)*3),width=4,height=8+(floor(d/105)%4)*3;
+     const base=[point(a,x-width,-3,-8),point(a,x+width,-3,-8),point(a,x+width,-3,8),point(a,x-width,-3,8)],top=point(a,x,height,0);
+     for(let j=0;j<4;j++)tri(base[j],base[(j+1)%4],top,j%2?'#6dabc2':'#a3d8e2',.2);
    }
  }
  // 远山只做道路两侧的非碰撞轮廓，不覆盖行车走廊。
  for(let d=250;d<L;d+=420){
    const a=at(d);
    for(const side of [-1,1]){
-     const x=side*165;
-     tri(point(a,x-50,-15,-85),point(a,x+50,-15,-85),point(a,x,100,0),'#8ba9b7');
-     tri(point(a,x-22,48,-37),point(a,x+22,48,-37),point(a,x,100,0),'#e0eff3');
+     const x=side*115;
+     tri(point(a,x-38,-15,-85),point(a,x+38,-15,-85),point(a,x,100,0),'#6d8c9d');
+     tri(point(a,x-20,48,-37),point(a,x+20,48,-37),point(a,x,100,0),'#e0eff3');
    }
  }
  return upload(true);

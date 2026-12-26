@@ -1,0 +1,76 @@
+{
+  "results": [
+    {
+      "viewport": {
+        "width": 375,
+        "height": 667
+      },
+      "fraction": 0.9,
+      "file": "375x667-900.png",
+      "glErrors": [
+        0
+      ],
+      "errors": []
+    },
+    {
+      "viewport": {
+        "width": 375,
+        "height": 667
+      },
+      "fraction": 0.925,
+      "file": "375x667-925.png",
+      "glErrors": [
+        0
+      ],
+      "errors": []
+    },
+    {
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "fraction": 0.9,
+      "file": "667x375-900.png",
+      "glErrors": [
+        0
+      ],
+      "errors": []
+    },
+    {
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "fraction": 0.925,
+      "file": "667x375-925.png",
+      "glErrors": [
+        0
+      ],
+      "errors": []
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "fraction": 0.9,
+      "file": "1280x800-900.png",
+      "glErrors": [
+        0
+      ],
+      "errors": []
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "fraction": 0.925,
+      "file": "1280x800-925.png",
+      "glErrors": [
+        0
+      ],
+      "errors": []
+    }
+  ]
+}

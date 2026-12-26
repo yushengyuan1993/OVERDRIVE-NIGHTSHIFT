@@ -60,6 +60,68 @@ function startChapter(id){
  selections.set(target.id,stage.weather||'clear');difficulty=stage.id==='bay-pursuit'?0:1;updateLevel();
  chapterRun={id,linkDone:false};start(false,null,TRIAL_RULE_V1,stage.mode);
 }
+// WORLD TOUR RULES
+const tourRoutes=['shanghai-dawn','altay-snowforest','mist-descent'],tourPoints=[10,7,5,3,2,1];
+const tourNew=level=>({version:1,level,rounds:[]});
+function tourValid(value){
+ return value?.version===1&&Number.isInteger(value.level)&&value.level>=0&&value.level<3&&
+   Array.isArray(value.rounds)&&value.rounds.length<=tourRoutes.length&&value.rounds.every(r=>
+     Array.isArray(r?.order)&&r.order.length===6&&new Set(r.order).size===6&&
+     r.order.every(id=>Number.isInteger(id)&&id>=0&&id<6)&&Number.isFinite(r.time)&&r.time>0);
+}
+function tourAdd(season,order,time){
+ if(!tourValid(season)||season.rounds.length>=tourRoutes.length)return false;
+ const candidate={version:1,level:season.level,rounds:[...season.rounds,{order:Array.from(order),time}]};
+ if(!tourValid(candidate))return false;
+ season.rounds.push(candidate.rounds[candidate.rounds.length-1]);return true;
+}
+function tourStandings(season){
+ const table=Array.from({length:6},(_,id)=>({id,total:0,last:6}));
+ for(const round of season.rounds)round.order.forEach((id,place)=>{table[id].total+=tourPoints[place];table[id].last=place});
+ return table.sort((a,b)=>b.total-a.total||a.last-b.last||a.id-b.id);
+}
+// WORLD TOUR RULES END
+const tourKey='nightshift-world-tour-v1';
+let tour=null,tourMemory=null,tourOriginalDifficulty=null,tourSaved=true;
+function readTour(){
+ if(tourMemory)return {value:tourMemory,status:'memory'};
+ try{
+   const raw=localStorage.getItem(tourKey);
+   if(raw===null)return {value:null,status:'empty'};
+   let value;try{value=JSON.parse(raw)}catch{return {value:null,status:'invalid'}}
+   return tourValid(value)?{value,status:'saved'}:{value:null,status:'invalid'};
+ }catch{return {value:null,status:'unavailable'}}
+}
+function saveTour(){
+ try{
+   const raw=JSON.stringify(tour);localStorage.setItem(tourKey,raw);
+   if(localStorage.getItem(tourKey)!==raw)throw new Error('save mismatch');
+   // 与现有存档一样记录最近写入时间；元信息失败不影响已验证的赛事进度。
+   try{
+     let meta={};try{meta=JSON.parse(localStorage.getItem('nightshift-save-meta-v1')||'{}')||{}}catch{}
+     if(!meta.keys||typeof meta.keys!=='object')meta.keys={};
+     meta.keys[tourKey]=new Date().toISOString();localStorage.setItem('nightshift-save-meta-v1',JSON.stringify(meta));
+   }catch{}
+   tourMemory=null;tourSaved=true;
+ }catch{tourMemory=tour;tourSaved=false}
+}
+function tourNext(){
+ const route=getCourseById(tourRoutes[tour.rounds.length]);
+ if(!route)return;
+ loadCourse(0,route);start(false,null,TRIAL_RULE_V1,'descent');
+}
+function startWorldTour(){
+ if(phase!=='home')return;
+ const stored=readTour();
+ if(stored.status==='invalid'){$('tourStatus').textContent='巡回赛存档无法读取，原数据已保留。';return}
+ const old=course,climate=old.code?selections.get(old.id):undefined;
+ tour=stored.value&&stored.value.rounds.length<tourRoutes.length?stored.value:tourNew(difficulty);
+ tourSaved=stored.status!=='memory'&&stored.status!=='unavailable';
+ tourOriginalDifficulty=difficulty;difficulty=tour.level;updateLevel();
+ descentReturn={index:courseIndex,generated:course.code?course:null};
+ $('modes').close();tourNext();
+ if(old.code&&climate!==undefined)selections.set(old.id,climate);
+}
 function start(timed=false,run=null,preferred=TRIAL_RULE_V2,mode='race'){
  if($('panel').open)$('panel').close();
  dailyRun=run;activeTrialRule=trialRuleFor(run,preferred);readRecord(activeTrialRule);
@@ -69,6 +131,7 @@ function start(timed=false,run=null,preferred=TRIAL_RULE_V2,mode='race'){
 }
 function home(){
  $('panel').close();release();
+ if(tour){tour=null;difficulty=tourOriginalDifficulty;tourOriginalDifficulty=null;updateLevel()}
  dailyRun=null;
  $('dailyStatus').hidden=true;
  if(descentReturn){
@@ -319,6 +382,18 @@ function eliminationResult(){
 }
 function descentResult(){
  descentSession.result={won:rank===1,position:rank,time:hero.finish,distance:L};
+ if(tour){
+   const order=cars.slice().sort((a,b)=>a.finish&&b.finish?a.finish-b.finish:a.finish?-1:b.finish?1:b.d-a.d).map(c=>c.id);
+   if(tourAdd(tour,order,hero.finish))saveTour();
+   const n=tour.rounds.length,table=tourStandings(tour),place=table.findIndex(row=>row.id===0)+1;
+   $('caption').textContent='世界巡回 · 第 '+n+' / '+tourRoutes.length+' 站 · '+course.name;
+   $('result').textContent=n===tourRoutes.length?'巡回赛完成 · 总排名第 '+place+' 名':'本站第 '+rank+' 名 · 总排名第 '+place+' 名';
+   $('again').textContent='返回首页';$('again').className='secondary';
+   $('advance').hidden=n===tourRoutes.length;$('advance').className='primary';
+   if(n<tourRoutes.length)$('advance').textContent='下一站 · '+getCourseById(tourRoutes[n]).name;
+   showStats([['本站用时',fmt(hero.finish)],['累计积分',String(table.find(row=>row.id===0).total)],['进度',tourSaved?'已保存':'仅本页保存，刷新后可能丢失']]);
+   return;
+ }
  $('caption').textContent=course.name+' · 单程穿越';
  $('result').textContent='完成 · 第 '+rank+' 名';
  $('again').textContent='再试一次';$('again').className='primary';$('advance').hidden=true;
@@ -408,6 +483,7 @@ function changeView(){
 }
 $('prev').onclick=()=>choose(-1);$('next').onclick=()=>choose(1);
 $('advance').onclick=()=>{
+ if(tour){tourNext();return}
  if(course.code){home();shuffleRoute();return}
  loadCourse(courseIndex+1);start();
 };
@@ -437,12 +513,14 @@ $('moreModes').onclick=()=>{
  $('modes').showModal();
 };
 $('modesClose').onclick=()=>$('modes').close();
+$('tourStart').onclick=startWorldTour;
 $('eliminationStart').onclick=()=>{if(phase!=='home')return;$('modes').close();loadCourse(0);start(false,null,TRIAL_RULE_V1,'elimination')};
 $('descentStart').onclick=()=>{if(phase!=='home')return;descentReturn={index:courseIndex,generated:course.code?course:null};$('modes').close();loadCourse(0,descentChoice||forestCourse);start(false,null,TRIAL_RULE_V1,'descent')};
 $('pursuitStart').onclick=()=>{if(phase!=='home')return;const old=course,climate=old.code?selections.get(old.id):undefined;descentReturn={index:courseIndex,generated:old.code?old:null};$('modes').close();loadCourse(0);if(old.code&&climate!==undefined)selections.set(old.id,climate);start(false,null,TRIAL_RULE_V1,'pursuit')};
 $('checkpointStart').onclick=()=>{if(phase!=='home')return;const old=course,climate=old.code?selections.get(old.id):undefined;descentReturn={index:courseIndex,generated:old.code?old:null};$('modes').close();loadCourse(0);if(old.code&&climate!==undefined)selections.set(old.id,climate);start(false,null,TRIAL_RULE_V1,'checkpoint')};
 $('legacyTrial').onclick=()=>{if(phase==='home')start(true,null,TRIAL_RULE_V1)};
 $('again').onclick=()=>{
+ if(tour&&phase==='finish'){home();return}
  // 暂停重开仍是同一次未提交的挑战。完成后回榜，下一次开赛需重新领取凭证。
  if(phase==='finish'&&dailyRun){home();$('dailyButton').click();return}
  start(trial,dailyRun,activeTrialRule,course.open?'descent':checkpointRun?'checkpoint':pursuit?'pursuit':elimination?'elimination':'race');

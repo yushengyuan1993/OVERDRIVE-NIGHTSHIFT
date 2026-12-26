@@ -150,7 +150,7 @@ const cupCore = vm.runInNewContext([
    const calls=[];
    const nodes=new Map();const $=id=>{if(!nodes.has(id))nodes.set(id,{close(){},focus(){},addEventListener(){},click(){},classList:{toggle(){},remove(){},add(){}},querySelector:()=>({textContent:''}),replaceChildren(){},setAttribute(){}});return nodes.get(id)};
    $('again').onclick=null;
-   const app={classList:{remove(){}}};let prizeView=null;
+   const app={classList:{remove(){}}};let prizeView=null,tour=null;
    const saveBest=()=>true,updateCupBadge=()=>{};
    let startCalls=[];
    function loadCourse(index,generated){calls.push(['loadCourse',index]);courseIndex=index;course=courses[index];}
