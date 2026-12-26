@@ -1,0 +1,236 @@
+{
+  "env": {
+    "date": "2026-12-26",
+    "liveUrl": "https://overdrive-nightshift-63026.app.workbuddy.host/?sharecode=QRQW5M6N5G",
+    "sourceSha256": "9c136c0684280d81f12b0b981b074882e5f0ff2817e99a99df5db5268c6312e7",
+    "artifactSha256": "9081989a164cbed60e48e8695b2e9d6bd4382f86a77adb6832e68be1e4d7b520",
+    "liveHtmlSha256": "9081989a164cbed60e48e8695b2e9d6bd4382f86a77adb6832e68be1e4d7b520",
+    "liveHttpStatus": 200,
+    "browser": "Playwright 1.66.0 + 桌面 Chrome 159.0.8154.113 headless (视口模拟，非实体手机)",
+    "viewports": [
+      "竖屏375x667(375x667,触控视口模拟)",
+      "横屏667x375(667x375,触控视口模拟)",
+      "PC1280x800(1280x800,桌面视口)"
+    ],
+    "account": 10007,
+    "sessionTokenHashes": [
+      "0a1326f9f1b4",
+      "145ba081b175",
+      "01ac6c7e8631"
+    ],
+    "notes": [
+      "桌面 Chrome 视口模拟，非实体手机；真实部署页面与真实云端 SDK/RPC/PostgreSQL。",
+      "音频观测仅通过 Web Audio 只读探针（内存注入，不改写线上 HTML）；不代表实体扬声器/人工试听通过。",
+      "登录态使用测试账号 10007 界面登录，验证后界面退出并撤销本次临时会话；仅记录 token SHA-256 前 12 位，不保存明文。",
+      "阿勒泰/上海/雾岭仅启动、暂停、继续、退出，未冲线或提交成绩；不点击上传/恢复/保存用户名/改密码/每日开始/分享。"
+    ],
+    "liveHtmlBytes": 311672
+  },
+  "startedAt": "2026-12-26T09:33:24.097Z",
+  "elapsedSec": 193.6,
+  "total": 40,
+  "passed": 28,
+  "failed": 12,
+  "results": [
+    {
+      "item": "部署版本：线上 HTTP 200 且 HTML 与压缩部署产物逐字节一致",
+      "ok": true,
+      "detail": "{\"status\":200,\"bytes\":311672,\"artifact\":\"9081989a164cbed60e48e8695b2e9d6bd4382f86a77adb6832e68be1e4d7b520\",\"live\":\"9081989a164cbed60e48e8695b2e9d6bd4382f86a77adb6832e68be1e4d7b520\"}"
+    },
+    {
+      "item": "p375/未登录 首页：SDK 就绪、夜港高架、账号态、无横向溢出",
+      "ok": true,
+      "detail": "{\"sdk\":true,\"course\":\"夜港高架\",\"label\":\"账号\",\"steps\":6,\"overflowX\":false}"
+    },
+    {
+      "item": "p375/未登录 声音开关：AudioContext running、默认五路增益、首页 ambience 1 buffer",
+      "ok": true,
+      "detail": "{\"state\":\"running\",\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"live\":[{\"id\":12,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "item": "p375/未登录 音量设置：五路滑块与总音量调零/持久化",
+      "ok": true,
+      "detail": "{\"mix\":{\"rows\":[{\"name\":\"总音量\",\"val\":80},{\"name\":\"背景音乐\",\"val\":40},{\"name\":\"赛车音效\",\"val\":80},{\"name\":\"环境音效\",\"val\":60},{\"name\":\"界面音效\",\"val\":60}],\"scrollX\":true},\"master\":0,\"stored\":{\"on\":true,\"volumes\":[0,40,80,60,60]}}"
+    },
+    {
+      "item": "p375/未登录 旧六图切换顺序不变",
+      "ok": false,
+      "detail": "[\"落日海湾\",\"极光冰原\",\"赤岩峡谷\",\"星环天际\",\"熔芯裂谷\",\"夜港高架\"]"
+    },
+    {
+      "item": "p375/未登录 单程选项顺序：雾岭/上海/阿勒泰",
+      "ok": true,
+      "detail": "[\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"]"
+    },
+    {
+      "item": "p375/未登录 流程异常",
+      "ok": false,
+      "detail": "{\"error\":\"locator.tap: Timeout 10000ms exceeded.\\nCall log:\\n\\u001b[2m  - waiting for locator('#moreTools')\\u001b[22m\\n\\u001b[2m    - locator resolved to <button class=\\\"icon\\\" title=\\\"更多工具\\\" id=\\\"moreTools\\\" aria-label=\\\"更多工具\\\" aria-expanded=\\\"false\\\" aria-controls=\\\"morePanel\\\">…</button>\\u001b[22m\\n\\u001b[2m  - attempting tap action\\u001b[22m\\n\\u001b[2m    2 × waiting for element to be visible, enabled and stable\\u001b[22m\\n\\u001b[2m      - element is visible, enabled and stable\\u001b[22m\\n\\u001b[2m      - scrolling into view if needed\\u001b[22m\\n\\u001b[2m      - done scrolling\\u001b[22m\\n\\u001b[\",\"errors\":[],\"rpcCalls\":[]}"
+    },
+    {
+      "item": "p375/登录 首页：SDK 就绪、夜港高架、账号态、无横向溢出",
+      "ok": true,
+      "detail": "{\"sdk\":true,\"course\":\"夜港高架\",\"label\":\"账号\",\"steps\":6,\"overflowX\":false}"
+    },
+    {
+      "item": "p375/登录 测试账号 10007 界面登录：已登录/编号 10007、仅记录 token 哈希",
+      "ok": true,
+      "detail": "{\"meta\":\"已登录 · 编号 10007 · bot\",\"label\":\"已登录\",\"myNo\":\"10007\",\"hasSession\":true,\"tokenHash\":\"0a1326f9f1b4\"}"
+    },
+    {
+      "item": "p375/登录 声音开关：AudioContext running、默认五路增益、首页 ambience 1 buffer",
+      "ok": true,
+      "detail": "{\"state\":\"running\",\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"live\":[{\"id\":12,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "item": "p375/登录 音量设置：五路滑块与总音量调零/持久化",
+      "ok": true,
+      "detail": "{\"mix\":{\"rows\":[{\"name\":\"总音量\",\"val\":80},{\"name\":\"背景音乐\",\"val\":40},{\"name\":\"赛车音效\",\"val\":80},{\"name\":\"环境音效\",\"val\":60},{\"name\":\"界面音效\",\"val\":60}],\"scrollX\":true},\"master\":0,\"stored\":{\"on\":true,\"volumes\":[0,40,80,60,60]}}"
+    },
+    {
+      "item": "p375/登录 旧六图切换顺序不变",
+      "ok": false,
+      "detail": "[\"落日海湾\",\"极光冰原\",\"赤岩峡谷\",\"星环天际\",\"熔芯裂谷\",\"夜港高架\"]"
+    },
+    {
+      "item": "p375/登录 单程选项顺序：雾岭/上海/阿勒泰",
+      "ok": true,
+      "detail": "[\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"]"
+    },
+    {
+      "item": "p375/登录 流程异常",
+      "ok": false,
+      "detail": "{\"error\":\"locator.tap: Timeout 10000ms exceeded.\\nCall log:\\n\\u001b[2m  - waiting for locator('#moreTools')\\u001b[22m\\n\\u001b[2m    - locator resolved to <button class=\\\"icon\\\" title=\\\"更多工具\\\" id=\\\"moreTools\\\" aria-label=\\\"更多工具\\\" aria-expanded=\\\"false\\\" aria-controls=\\\"morePanel\\\">…</button>\\u001b[22m\\n\\u001b[2m  - attempting tap action\\u001b[22m\\n\\u001b[2m    2 × waiting for element to be visible, enabled and stable\\u001b[22m\\n\\u001b[2m      - element is visible, enabled and stable\\u001b[22m\\n\\u001b[2m      - scrolling into view if needed\\u001b[22m\\n\\u001b[2m      - done scrolling\\u001b[22m\\n\\u001b[\",\"errors\":[],\"rpcCalls\":[\"account_login_identity\",\"save_download\"]}"
+    },
+    {
+      "item": "l667/未登录 首页：SDK 就绪、夜港高架、账号态、无横向溢出",
+      "ok": true,
+      "detail": "{\"sdk\":true,\"course\":\"夜港高架\",\"label\":\"账号\",\"steps\":6,\"overflowX\":false}"
+    },
+    {
+      "item": "l667/未登录 声音开关：AudioContext running、默认五路增益、首页 ambience 1 buffer",
+      "ok": true,
+      "detail": "{\"state\":\"running\",\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"live\":[{\"id\":12,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "item": "l667/未登录 音量设置：五路滑块与总音量调零/持久化",
+      "ok": true,
+      "detail": "{\"mix\":{\"rows\":[{\"name\":\"总音量\",\"val\":80},{\"name\":\"背景音乐\",\"val\":40},{\"name\":\"赛车音效\",\"val\":80},{\"name\":\"环境音效\",\"val\":60},{\"name\":\"界面音效\",\"val\":60}],\"scrollX\":true},\"master\":0,\"stored\":{\"on\":true,\"volumes\":[0,40,80,60,60]}}"
+    },
+    {
+      "item": "l667/未登录 旧六图切换顺序不变",
+      "ok": false,
+      "detail": "[\"落日海湾\",\"极光冰原\",\"赤岩峡谷\",\"星环天际\",\"熔芯裂谷\",\"夜港高架\"]"
+    },
+    {
+      "item": "l667/未登录 单程选项顺序：雾岭/上海/阿勒泰",
+      "ok": true,
+      "detail": "[\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"]"
+    },
+    {
+      "item": "l667/未登录 流程异常",
+      "ok": false,
+      "detail": "{\"error\":\"locator.tap: Timeout 10000ms exceeded.\\nCall log:\\n\\u001b[2m  - waiting for locator('#moreTools')\\u001b[22m\\n\\u001b[2m    - locator resolved to <button class=\\\"icon\\\" title=\\\"更多工具\\\" id=\\\"moreTools\\\" aria-label=\\\"更多工具\\\" aria-expanded=\\\"false\\\" aria-controls=\\\"morePanel\\\">…</button>\\u001b[22m\\n\\u001b[2m  - attempting tap action\\u001b[22m\\n\\u001b[2m    2 × waiting for element to be visible, enabled and stable\\u001b[22m\\n\\u001b[2m      - element is visible, enabled and stable\\u001b[22m\\n\\u001b[2m      - scrolling into view if needed\\u001b[22m\\n\\u001b[2m      - done scrolling\\u001b[22m\\n\\u001b[\",\"errors\":[],\"rpcCalls\":[]}"
+    },
+    {
+      "item": "l667/登录 首页：SDK 就绪、夜港高架、账号态、无横向溢出",
+      "ok": true,
+      "detail": "{\"sdk\":true,\"course\":\"夜港高架\",\"label\":\"账号\",\"steps\":6,\"overflowX\":false}"
+    },
+    {
+      "item": "l667/登录 测试账号 10007 界面登录：已登录/编号 10007、仅记录 token 哈希",
+      "ok": true,
+      "detail": "{\"meta\":\"已登录 · 编号 10007 · bot\",\"label\":\"已登录\",\"myNo\":\"10007\",\"hasSession\":true,\"tokenHash\":\"145ba081b175\"}"
+    },
+    {
+      "item": "l667/登录 声音开关：AudioContext running、默认五路增益、首页 ambience 1 buffer",
+      "ok": true,
+      "detail": "{\"state\":\"running\",\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"live\":[{\"id\":12,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "item": "l667/登录 音量设置：五路滑块与总音量调零/持久化",
+      "ok": true,
+      "detail": "{\"mix\":{\"rows\":[{\"name\":\"总音量\",\"val\":80},{\"name\":\"背景音乐\",\"val\":40},{\"name\":\"赛车音效\",\"val\":80},{\"name\":\"环境音效\",\"val\":60},{\"name\":\"界面音效\",\"val\":60}],\"scrollX\":true},\"master\":0,\"stored\":{\"on\":true,\"volumes\":[0,40,80,60,60]}}"
+    },
+    {
+      "item": "l667/登录 旧六图切换顺序不变",
+      "ok": false,
+      "detail": "[\"落日海湾\",\"极光冰原\",\"赤岩峡谷\",\"星环天际\",\"熔芯裂谷\",\"夜港高架\"]"
+    },
+    {
+      "item": "l667/登录 单程选项顺序：雾岭/上海/阿勒泰",
+      "ok": true,
+      "detail": "[\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"]"
+    },
+    {
+      "item": "l667/登录 流程异常",
+      "ok": false,
+      "detail": "{\"error\":\"locator.tap: Timeout 10000ms exceeded.\\nCall log:\\n\\u001b[2m  - waiting for locator('#moreTools')\\u001b[22m\\n\\u001b[2m    - locator resolved to <button class=\\\"icon\\\" title=\\\"更多工具\\\" id=\\\"moreTools\\\" aria-label=\\\"更多工具\\\" aria-expanded=\\\"false\\\" aria-controls=\\\"morePanel\\\">…</button>\\u001b[22m\\n\\u001b[2m  - attempting tap action\\u001b[22m\\n\\u001b[2m    2 × waiting for element to be visible, enabled and stable\\u001b[22m\\n\\u001b[2m      - element is visible, enabled and stable\\u001b[22m\\n\\u001b[2m      - scrolling into view if needed\\u001b[22m\\n\\u001b[2m      - done scrolling\\u001b[22m\\n\\u001b[\",\"errors\":[],\"rpcCalls\":[\"account_login_identity\",\"save_download\"]}"
+    },
+    {
+      "item": "pc/未登录 首页：SDK 就绪、夜港高架、账号态、无横向溢出",
+      "ok": true,
+      "detail": "{\"sdk\":true,\"course\":\"夜港高架\",\"label\":\"账号\",\"steps\":6,\"overflowX\":false}"
+    },
+    {
+      "item": "pc/未登录 声音开关：AudioContext running、默认五路增益、首页 ambience 1 buffer",
+      "ok": true,
+      "detail": "{\"state\":\"running\",\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"live\":[{\"id\":12,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "item": "pc/未登录 音量设置：五路滑块与总音量调零/持久化",
+      "ok": true,
+      "detail": "{\"mix\":{\"rows\":[{\"name\":\"总音量\",\"val\":80},{\"name\":\"背景音乐\",\"val\":40},{\"name\":\"赛车音效\",\"val\":80},{\"name\":\"环境音效\",\"val\":60},{\"name\":\"界面音效\",\"val\":60}],\"scrollX\":true},\"master\":0,\"stored\":{\"on\":true,\"volumes\":[0,40,80,60,60]}}"
+    },
+    {
+      "item": "pc/未登录 旧六图切换顺序不变",
+      "ok": false,
+      "detail": "[\"落日海湾\",\"极光冰原\",\"赤岩峡谷\",\"星环天际\",\"熔芯裂谷\",\"夜港高架\"]"
+    },
+    {
+      "item": "pc/未登录 单程选项顺序：雾岭/上海/阿勒泰",
+      "ok": true,
+      "detail": "[\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"]"
+    },
+    {
+      "item": "pc/未登录 流程异常",
+      "ok": false,
+      "detail": "{\"error\":\"locator.click: Timeout 10000ms exceeded.\\nCall log:\\n\\u001b[2m  - waiting for locator('#moreTools')\\u001b[22m\\n\\u001b[2m    - locator resolved to <button class=\\\"icon\\\" title=\\\"更多工具\\\" id=\\\"moreTools\\\" aria-label=\\\"更多工具\\\" aria-expanded=\\\"false\\\" aria-controls=\\\"morePanel\\\">…</button>\\u001b[22m\\n\\u001b[2m  - attempting click action\\u001b[22m\\n\\u001b[2m    2 × waiting for element to be visible, enabled and stable\\u001b[22m\\n\\u001b[2m      - element is visible, enabled and stable\\u001b[22m\\n\\u001b[2m      - scrolling into view if needed\\u001b[22m\\n\\u001b[2m      - done scrolling\\u001b[22\",\"errors\":[],\"rpcCalls\":[]}"
+    },
+    {
+      "item": "pc/登录 首页：SDK 就绪、夜港高架、账号态、无横向溢出",
+      "ok": true,
+      "detail": "{\"sdk\":true,\"course\":\"夜港高架\",\"label\":\"账号\",\"steps\":6,\"overflowX\":false}"
+    },
+    {
+      "item": "pc/登录 测试账号 10007 界面登录：已登录/编号 10007、仅记录 token 哈希",
+      "ok": true,
+      "detail": "{\"meta\":\"已登录 · 编号 10007 · bot\",\"label\":\"已登录\",\"myNo\":\"10007\",\"hasSession\":true,\"tokenHash\":\"01ac6c7e8631\"}"
+    },
+    {
+      "item": "pc/登录 声音开关：AudioContext running、默认五路增益、首页 ambience 1 buffer",
+      "ok": true,
+      "detail": "{\"state\":\"running\",\"channels\":{\"master\":0.576,\"out\":1,\"music\":0.4,\"motor\":0.8,\"world\":0.6,\"ui\":0.6},\"live\":[{\"id\":12,\"kind\":\"AudioBufferSourceNode\",\"type\":null,\"freq\":null,\"channels\":[\"world\"]}]}"
+    },
+    {
+      "item": "pc/登录 音量设置：五路滑块与总音量调零/持久化",
+      "ok": true,
+      "detail": "{\"mix\":{\"rows\":[{\"name\":\"总音量\",\"val\":80},{\"name\":\"背景音乐\",\"val\":40},{\"name\":\"赛车音效\",\"val\":80},{\"name\":\"环境音效\",\"val\":60},{\"name\":\"界面音效\",\"val\":60}],\"scrollX\":true},\"master\":0,\"stored\":{\"on\":true,\"volumes\":[0,40,80,60,60]}}"
+    },
+    {
+      "item": "pc/登录 旧六图切换顺序不变",
+      "ok": false,
+      "detail": "[\"落日海湾\",\"极光冰原\",\"赤岩峡谷\",\"星环天际\",\"熔芯裂谷\",\"夜港高架\"]"
+    },
+    {
+      "item": "pc/登录 单程选项顺序：雾岭/上海/阿勒泰",
+      "ok": true,
+      "detail": "[\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"]"
+    },
+    {
+      "item": "pc/登录 流程异常",
+      "ok": false,
+      "detail": "{\"error\":\"locator.click: Timeout 10000ms exceeded.\\nCall log:\\n\\u001b[2m  - waiting for locator('#moreTools')\\u001b[22m\\n\\u001b[2m    - locator resolved to <button class=\\\"icon\\\" title=\\\"更多工具\\\" id=\\\"moreTools\\\" aria-label=\\\"更多工具\\\" aria-expanded=\\\"false\\\" aria-controls=\\\"morePanel\\\">…</button>\\u001b[22m\\n\\u001b[2m  - attempting click action\\u001b[22m\\n\\u001b[2m    2 × waiting for element to be visible, enabled and stable\\u001b[22m\\n\\u001b[2m      - element is visible, enabled and stable\\u001b[22m\\n\\u001b[2m      - scrolling into view if needed\\u001b[22m\\n\\u001b[2m      - done scrolling\\u001b[22\",\"errors\":[],\"rpcCalls\":[\"account_login_identity\",\"save_download\"]}"
+    }
+  ]
+}
