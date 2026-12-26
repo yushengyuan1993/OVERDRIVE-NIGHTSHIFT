@@ -1003,7 +1003,7 @@ dialog:not(.award){max-width:calc(100cqw - 2 * max(6px,var(--left),var(--right))
     <section class="modeCard modeCardForest">
       <h3>单程穿越</h3>
       <label for="descentSelect">选择路线</label>
-      <select id="descentSelect" aria-label="选择单程路线"><option value="mist-descent">雾岭下行</option><option value="shanghai-dawn">上海 · 浦江破晓</option></select>
+      <select id="descentSelect" aria-label="选择单程路线"><option value="mist-descent">雾岭下行</option><option value="shanghai-dawn">上海 · 浦江破晓</option><option value="altay-snowforest">阿勒泰 · 雪林穿越</option></select>
       <p><span id="descentDetails">雾岭森林 · 约 1 分钟</span><br><span id="descentDescription">从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。</span></p>
       <svg viewBox="0 0 100 100" role="img" aria-label="雾岭下行单程路线预览，青色为起点，橙色为终点"><path id="forestPreview" fill="none" stroke="#66faff" stroke-width="2"/><circle id="forestOrigin" r="2.5" fill="#66faff"/><circle id="forestFinish" r="2.5" fill="#ffb95a"/></svg>
       <button id="descentStart" class="secondary">开始雾岭下行</button>
@@ -1907,7 +1907,14 @@ const courseCatalog=[
  [0,12,1800],[0,12,2050],[0,13,2200],[40,14,2300],[140,15,2340],
  [360,20,2340],[700,25,2340],[1000,30,2340],[1300,42,2340],[1600,50,2340],
  [1900,50,2340],[2200,50,2340],[2500,50,2340]],
- pads:[[420,0],[1080,-4],[1750,4],[2410,-5],[2950,-5],[3060,0],[3690,0],[4150,-4]]}
+ pads:[[420,0],[1080,-4],[1750,4],[2410,-5],[2950,-5],[3060,0],[3690,0],[4150,-4]]},
+ // 受阿勒泰雪林启发的虚构单程线；冰面范围为本图专用距离。
+ {id:'altay-snowforest',name:'阿勒泰 · 雪林穿越',open:true,theme:2,deck:2,laps:1,short:1,level:'试点',pace:0,
+ forecast:['snow','snow','snow'],tunnels:[],horizon:[.61,.76,.82],zenith:[.16,.30,.47],lights:['#8eefff','#ffcd87'],
+ knots:[[0,96,0],[0,95,150],[0,93,300],
+ ...Array.from({length:21},(_,i)=>[80*sin(i*PI/2),90-i*2,480+i*180]),
+ [0,46,4260],[0,44,4450]],
+ ranges:[[1300,1630],[2850,3200]],pads:[[340,0],[1020,-4],[1840,4],[2500,-4],[3350,4],[4130,0]]}
 ];
 // 目录 ID 唯一性校验：空/重复 ID 在初始化时直接报错，未知 ID 查询返回 null。
 function buildCourseIndex(definitions){
@@ -3849,6 +3856,7 @@ function barriers(){
    if(!shelterAt(d)&&theme!==1&&theme!==3)gantry(at(d),false,n);
  }
  if(course.id==='shanghai-dawn')shanghaiLandmarks();
+ else if(course.id==='altay-snowforest')altayLandmarks();
  else if(course.open)forestLandmarks();else{landmarks();scenicDetails()}
  return upload(true);
 }
@@ -4090,6 +4098,44 @@ function shanghaiLandscape(){
  block(a,155,65,0,7,130,7,'#b99184');
  block(a,155,72,0,21,14,21,'#d3a6a1');
  block(a,155,118,0,14,11,14,'#e6b2a4');
+ return upload(true);
+}
+function altayLandmarks(){
+ // 木屋放在护栏外的雪面（局部 y=-3）上，屋顶和识别灯只用于场景，不参与碰撞。
+ for(let i=0;i<5;i++){
+   const a=at(L*(.87+i*.017)),side=i%2?1:-1,x=side*(38+i*3);
+   block(a,x,0,0,12,6,12,'#735844');
+   const base=[point(a,x-7,3,-7),point(a,x+7,3,-7),point(a,x+7,3,7),point(a,x-7,3,7)],top=point(a,x,8,0);
+   for(let j=0;j<4;j++)tri(base[j],base[(j+1)%4],top,'#d8edf2');
+   block(a,x,0,-6.05,2,2,.1,'#ffe0a5',.55);
+ }
+}
+function altayLandscape(){
+ const rand=random(20261226),lines=track.filter((_,i)=>i%12===0);
+ for(let d=30;d<L-30;d+=42){
+   const a=at(d),b=at(min(L,d+42));
+   for(const side of [-1,1]){
+     // 雪地贴着路侧，始终低于路面；树木需远离整条中心线。
+     quad(point(a,side*20,-3),point(a,side*130,-3),point(b,side*130,-3),point(b,side*20,-3),'#b9d5df');
+     const x=side*(27+rand()*22),pos=point(a,x,0);
+     if(lines.some(({p})=>(p[0]-pos[0])**2+(p[2]-pos[2])**2<22**2))continue;
+     const h=13+rand()*10,w=3.2+rand()*1.7;
+     block(a,x,h*.2-3,0,.8,h*.4,.8,'#5a5046');
+     const base=[point(a,x-w,h*.32-3,-w),point(a,x+w,h*.32-3,-w),point(a,x+w,h*.32-3,w),point(a,x-w,h*.32-3,w)],top=point(a,x,h-3,0);
+     for(let j=0;j<4;j++)tri(base[j],base[(j+1)%4],top,j%2?'#3c7069':'#548a7e');
+     const snow=base.map(p=>lerp(p,top,.58));
+     for(let j=0;j<4;j++)tri(snow[j],snow[(j+1)%4],top,'#d5edf1');
+   }
+ }
+ // 远山只做道路两侧的非碰撞轮廓，不覆盖行车走廊。
+ for(let d=250;d<L;d+=420){
+   const a=at(d);
+   for(const side of [-1,1]){
+     const x=side*165;
+     tri(point(a,x-50,-15,-85),point(a,x+50,-15,-85),point(a,x,100,0),'#8ba9b7');
+     tri(point(a,x-22,48,-37),point(a,x+22,48,-37),point(a,x,100,0),'#e0eff3');
+   }
+ }
  return upload(true);
 }
 function forestLandmarks(){
@@ -4409,6 +4455,7 @@ function buildScenicEvent(event){
 // 不同赛道使用各自的地貌。沿赛道抽样检查净空，避免把山体和塔架放进弯道。
 function landscape(){
  if(course.id==='shanghai-dawn')return shanghaiLandscape();
+ if(course.id==='altay-snowforest')return altayLandscape();
  if(course.open)return forestLandscape();
  if(theme===0)return blocks();
  const rand=random(course.seed??(7081+theme)),lines=track.filter((_,i)=>i%10===0);
@@ -6262,7 +6309,8 @@ function showDescentPreview(){
  drawRoute($('forestPreview'),$('forestOrigin'),outline,true);
  $('forestFinish').setAttribute('cx',end[0]*100);$('forestFinish').setAttribute('cy',end[1]*100);
  $('descentDetails').textContent=(descentChoice===forestCourse?'雾岭森林':descentChoice.name)+' · '+((points.length-1)/1000).toFixed(2)+' km · 约 1 分钟';
- $('descentDescription').textContent=descentChoice.id==='shanghai-dawn'?'沿江穿过隧道，驶上大桥迎接晨光。':'从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。';
+ $('descentDescription').textContent=descentChoice.id==='shanghai-dawn'?'沿江穿过隧道，驶上大桥迎接晨光。':
+   descentChoice.id==='altay-snowforest'?'穿越雪林连续弯道，留意分段冰面，驶向山间终点。':'从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。';
  $('descentStart').textContent='开始'+descentChoice.name;
  $('forestPreview').parentElement.setAttribute('aria-label',descentChoice.name+'单程路线预览，青色为起点，橙色为终点');
 }

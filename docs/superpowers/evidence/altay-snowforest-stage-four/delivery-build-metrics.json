@@ -1,0 +1,40 @@
+{
+  "at": "2026-12-26T09:30:35.032Z",
+  "env": {
+    "node": "v22.23.4",
+    "terser": "5.51.4",
+    "csso": "5.0.5"
+  },
+  "rollbackPreviousDeploy": {
+    "bytes": 309848,
+    "sha256": "5c40757d08b3d174713dd9874cc6b04f57afed9dd47694637c992e3330e1816b"
+  },
+  "source": {
+    "bytes": 428863,
+    "gzip": 150150,
+    "sha256": "9c136c0684280d81f12b0b981b074882e5f0ff2817e99a99df5db5268c6312e7",
+    "blocks": [
+      61562,
+      269167,
+      38847,
+      31949
+    ]
+  },
+  "deploy": {
+    "bytes": 311672,
+    "gzip": 113938,
+    "sha256": "9081989a164cbed60e48e8695b2e9d6bd4382f86a77adb6832e68be1e4d7b520",
+    "blocks": [
+      57111,
+      183638,
+      26157,
+      20392
+    ]
+  },
+  "reduction": {
+    "bytes": 117191,
+    "percent": 27.3,
+    "gzipBytes": 36212,
+    "gzipPercent": 24.1
+  }
+}

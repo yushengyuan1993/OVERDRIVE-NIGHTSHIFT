@@ -274,7 +274,7 @@ async function uiLogout(s) {
           const shHits = { select: await hitInfo(page, '#descentSelect'), start: await hitInfo(page, '#descentStart'), close: await hitInfo(page, '#modesClose') };
           const shInfo = await dialogInfo(page, '#modes');
           check(`${tag} 上海入口：选择项/4.79 km/说明/按钮/预览路径/控件可达与面板布局`,
-            opts.length === 2 && opts[0].value === 'mist-descent' && opts[1].value === 'shanghai-dawn' &&
+            opts.length === 3 && opts[0].value === 'mist-descent' && opts[1].value === 'shanghai-dawn' && opts[2].value === 'altay-snowforest' &&
             sh.value === 'shanghai-dawn' && /上海 · 浦江破晓 · 4\.79 km · 约 1 分钟/.test(sh.details) &&
             /沿江穿过隧道，驶上大桥迎接晨光/.test(sh.desc) && sh.btn === '开始上海 · 浦江破晓' &&
             sh.path.length > 20 && !/Z$/i.test(sh.path) && /上海 · 浦江破晓单程路线预览/.test(sh.aria || '') &&

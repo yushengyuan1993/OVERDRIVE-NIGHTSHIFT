@@ -216,13 +216,17 @@ async function runMainFlow(vp, loggedIn) {
       stage: document.getElementById('stage').textContent,
     }));
     const ovHome = await overflowInfo(page);
-    check(section, `${tag} 启动：八图目录/六图视图、账号态正确、首页无横向溢出`,
+    check(section, `${tag} 启动：前八图目录/六图视图、账号态正确、首页无横向溢出`,
       boot.state.maps.courses.join(',') === 'port,bay,ice,mesa,orbit,rift' &&
-      boot.state.maps.catalog.join(',') === 'port,bay,ice,mesa,orbit,rift,mist-descent,shanghai-dawn' &&
+      boot.state.maps.catalog.slice(0,8).join(',') === 'port,bay,ice,mesa,orbit,rift,mist-descent,shanghai-dawn' &&
       boot.state.maps.forest === 'mist-descent' && boot.state.maps.forestOpen === true && boot.state.maps.forestSame === true && boot.state.maps.unknownNull === true &&
       boot.state.course.id === 'port' && boot.steps === 6 && !boot.dailyHidden && !boot.accountHidden && overflowOk(ovHome) &&
       boot.label === (loggedIn ? '已登录' : '账号'),
       { boot, ovHome });
+    check(section, `${tag} 目录第九张图：阿勒泰独立追加且旧八图顺序不变`,
+      boot.state.maps.catalog.length === 9 && boot.state.maps.catalog[8] === 'altay-snowforest' &&
+      boot.state.maps.catalog.slice(0,8).join(',') === 'port,bay,ice,mesa,orbit,rift,mist-descent,shanghai-dawn',
+      { catalog: boot.state.maps.catalog });
     if (vp.key === 'portrait') await shot(page, `root-${loggedIn ? 'auth' : 'anon'}-home.png`);
 
     // 1) 首页六图切换顺序

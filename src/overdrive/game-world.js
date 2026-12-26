@@ -144,6 +144,7 @@ function barriers(){
    if(!shelterAt(d)&&theme!==1&&theme!==3)gantry(at(d),false,n);
  }
  if(course.id==='shanghai-dawn')shanghaiLandmarks();
+ else if(course.id==='altay-snowforest')altayLandmarks();
  else if(course.open)forestLandmarks();else{landmarks();scenicDetails()}
  return upload(true);
 }
@@ -385,6 +386,44 @@ function shanghaiLandscape(){
  block(a,155,65,0,7,130,7,'#b99184');
  block(a,155,72,0,21,14,21,'#d3a6a1');
  block(a,155,118,0,14,11,14,'#e6b2a4');
+ return upload(true);
+}
+function altayLandmarks(){
+ // 木屋放在护栏外的雪面（局部 y=-3）上，屋顶和识别灯只用于场景，不参与碰撞。
+ for(let i=0;i<5;i++){
+   const a=at(L*(.87+i*.017)),side=i%2?1:-1,x=side*(38+i*3);
+   block(a,x,0,0,12,6,12,'#735844');
+   const base=[point(a,x-7,3,-7),point(a,x+7,3,-7),point(a,x+7,3,7),point(a,x-7,3,7)],top=point(a,x,8,0);
+   for(let j=0;j<4;j++)tri(base[j],base[(j+1)%4],top,'#d8edf2');
+   block(a,x,0,-6.05,2,2,.1,'#ffe0a5',.55);
+ }
+}
+function altayLandscape(){
+ const rand=random(20261226),lines=track.filter((_,i)=>i%12===0);
+ for(let d=30;d<L-30;d+=42){
+   const a=at(d),b=at(min(L,d+42));
+   for(const side of [-1,1]){
+     // 雪地贴着路侧，始终低于路面；树木需远离整条中心线。
+     quad(point(a,side*20,-3),point(a,side*130,-3),point(b,side*130,-3),point(b,side*20,-3),'#b9d5df');
+     const x=side*(27+rand()*22),pos=point(a,x,0);
+     if(lines.some(({p})=>(p[0]-pos[0])**2+(p[2]-pos[2])**2<22**2))continue;
+     const h=13+rand()*10,w=3.2+rand()*1.7;
+     block(a,x,h*.2-3,0,.8,h*.4,.8,'#5a5046');
+     const base=[point(a,x-w,h*.32-3,-w),point(a,x+w,h*.32-3,-w),point(a,x+w,h*.32-3,w),point(a,x-w,h*.32-3,w)],top=point(a,x,h-3,0);
+     for(let j=0;j<4;j++)tri(base[j],base[(j+1)%4],top,j%2?'#3c7069':'#548a7e');
+     const snow=base.map(p=>lerp(p,top,.58));
+     for(let j=0;j<4;j++)tri(snow[j],snow[(j+1)%4],top,'#d5edf1');
+   }
+ }
+ // 远山只做道路两侧的非碰撞轮廓，不覆盖行车走廊。
+ for(let d=250;d<L;d+=420){
+   const a=at(d);
+   for(const side of [-1,1]){
+     const x=side*165;
+     tri(point(a,x-50,-15,-85),point(a,x+50,-15,-85),point(a,x,100,0),'#8ba9b7');
+     tri(point(a,x-22,48,-37),point(a,x+22,48,-37),point(a,x,100,0),'#e0eff3');
+   }
+ }
  return upload(true);
 }
 function forestLandmarks(){
@@ -704,6 +743,7 @@ function buildScenicEvent(event){
 // 不同赛道使用各自的地貌。沿赛道抽样检查净空，避免把山体和塔架放进弯道。
 function landscape(){
  if(course.id==='shanghai-dawn')return shanghaiLandscape();
+ if(course.id==='altay-snowforest')return altayLandscape();
  if(course.open)return forestLandscape();
  if(theme===0)return blocks();
  const rand=random(course.seed??(7081+theme)),lines=track.filter((_,i)=>i%10===0);

@@ -1,0 +1,53 @@
+{
+  "passed": 9,
+  "total": 9,
+  "failed": 0,
+  "elapsedMs": 30387,
+  "results": [
+    {
+      "name": "p375 file:// 断网首页：离线入口隐藏、无横向溢出",
+      "ok": true,
+      "detail": "{\"course\":\"夜港高架\",\"dailyHidden\":true,\"accountHidden\":true,\"overflowX\":false}"
+    },
+    {
+      "name": "p375 file:// 断网阿勒泰开赛：地图/天气/6 车",
+      "ok": true,
+      "detail": "{\"phase\":\"race\",\"course\":\"altay-snowforest\",\"weather\":\"snow\",\"cars\":6}"
+    },
+    {
+      "name": "p375 file:// 断网暂停/退出返回首页且无页面异常",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"course\":\"port\",\"errors\":[]}"
+    },
+    {
+      "name": "l667 file:// 断网首页：离线入口隐藏、无横向溢出",
+      "ok": true,
+      "detail": "{\"course\":\"夜港高架\",\"dailyHidden\":true,\"accountHidden\":true,\"overflowX\":false}"
+    },
+    {
+      "name": "l667 file:// 断网阿勒泰开赛：地图/天气/6 车",
+      "ok": true,
+      "detail": "{\"phase\":\"race\",\"course\":\"altay-snowforest\",\"weather\":\"snow\",\"cars\":6}"
+    },
+    {
+      "name": "l667 file:// 断网暂停/退出返回首页且无页面异常",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"course\":\"port\",\"errors\":[]}"
+    },
+    {
+      "name": "pc file:// 断网首页：离线入口隐藏、无横向溢出",
+      "ok": true,
+      "detail": "{\"course\":\"夜港高架\",\"dailyHidden\":true,\"accountHidden\":true,\"overflowX\":false}"
+    },
+    {
+      "name": "pc file:// 断网阿勒泰开赛：地图/天气/6 车",
+      "ok": true,
+      "detail": "{\"phase\":\"race\",\"course\":\"altay-snowforest\",\"weather\":\"snow\",\"cars\":6}"
+    },
+    {
+      "name": "pc file:// 断网暂停/退出返回首页且无页面异常",
+      "ok": true,
+      "detail": "{\"phase\":\"home\",\"course\":\"port\",\"errors\":[]}"
+    }
+  ]
+}

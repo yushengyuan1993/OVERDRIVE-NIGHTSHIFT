@@ -1,0 +1,890 @@
+{
+  "environment": {
+    "browser": "Playwright + 桌面 Chrome（channel=chrome, headless），视口模拟，非实体手机",
+    "viewports": [
+      "竖屏402x776（触控模拟）",
+      "横屏776x402（触控模拟）",
+      "PC1280x800（桌面）"
+    ],
+    "entry": {
+      "path": "/Volumes/D/github/OVERDRIVE-NIGHTSHIFT/overdrive.html",
+      "bytes": 428863,
+      "sha256": "9c136c0684280d81f12b0b981b074882e5f0ff2817e99a99df5db5268c6312e7"
+    },
+    "mock": "页面路由拦截 + 受控内存 SDK；无真实云端/账号/线上访问",
+    "testAccount": "合成 10007 / H6FBx8 仅由受控 SDK 校验；合成旧档/收藏/杯赛样本；不触碰真实玩家数据",
+    "notes": "雾岭冲线由注入探针设置真实 finish() 触发结算面板；未做整段自然驾驶；本地 file:// 使用无探针实际入口",
+    "chromeVersion": "159.0.8154.113"
+  },
+  "startedAt": "2026-12-26T09:07:01.894Z",
+  "durationMs": 61760,
+  "total": 144,
+  "passed": 144,
+  "failed": 0,
+  "results": [
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/未登录 启动：前八图目录/六图视图、账号态正确、首页无横向溢出",
+      "ok": true,
+      "detail": "{\"boot\":{\"state\":{\"phase\":\"home\",\"course\":{\"id\":\"port\",\"name\":\"夜港高架\",\"code\":null,\"open\":false,\"level\":\"入门\",\"laps\":6},\"courseIndex\":0,\"trial\":false,\"daily\":false,\"cup\":null,\"descent\":null,\"previewCode\":null,\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}},\"label\":\"账号\",\"dailyHidden\":false,\"accountHidden\":false,\"steps\":6,\"courseName\":\"夜港高架\",\"stage\":\"01 / 06 · 沥青\"},\"ovHome\":{\"docOverflow\":false,\"dialogs\":[]}}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/未登录 目录第九张图：阿勒泰独立追加且旧八图顺序不变",
+      "ok": true,
+      "detail": "{\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"]}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/未登录 首页六图切换顺序与原名保持（port→bay→ice→mesa→orbit→rift→port）",
+      "ok": true,
+      "detail": "{\"cycle\":[{\"id\":\"bay\",\"name\":\"落日海湾\",\"stage\":\"02 / 06 · 混凝土\"},{\"id\":\"ice\",\"name\":\"极光冰原\",\"stage\":\"03 / 06 · 压雪\"},{\"id\":\"mesa\",\"name\":\"赤岩峡谷\",\"stage\":\"04 / 06 · 夯土\"},{\"id\":\"orbit\",\"name\":\"星环天际\",\"stage\":\"05 / 06 · 合金\"},{\"id\":\"rift\",\"name\":\"熔芯裂谷\",\"stage\":\"06 / 06 · 黑曜岩\"},{\"id\":\"port\",\"name\":\"夜港高架\",\"stage\":\"01 / 06 · 沥青\"}]}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/未登录 首页上一关切回 rift",
+      "ok": true,
+      "detail": "{\"afterPrev\":\"rift\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/未登录 首页下一关回到 port",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/未登录 雾岭预览：单程路线 SVG 起点/终点不同、里程说明更新、无溢出",
+      "ok": true,
+      "detail": "{\"preview\":{\"details\":\"雾岭森林 · 4.63 km · 约 1 分钟\",\"pathLen\":7697,\"origin\":[\"49.27267812289409\",\"94\"],\"finish\":[\"49.58399887761107\",\"6\"]},\"ovModes\":{\"docOverflow\":false,\"dialogs\":[{\"id\":\"modes\",\"inViewport\":true,\"scrollW\":376,\"clientW\":376}]}}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/未登录 雾岭进入：切为 mist-descent 单程、暂停入口可见、赛制对话框关闭",
+      "ok": true,
+      "detail": "{\"state\":{\"phase\":\"count\",\"course\":{\"id\":\"mist-descent\",\"name\":\"雾岭下行\",\"code\":null,\"open\":true,\"level\":\"试点\",\"laps\":1},\"courseIndex\":0,\"trial\":false,\"daily\":false,\"cup\":null,\"descent\":{\"mode\":\"descent\",\"course\":\"mist-descent\",\"rule\":\"ordinary-current\",\"participants\":[0,1,2,3,4,5],\"distance\":4629,\"result\":null},\"previewCode\":null,\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}},\"modesOpen\":false,\"homeHidden\":true,\"pauseHidden\":false,\"active\":true}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/未登录 雾岭冲线结算：显示单程穿越结果与行驶距离，不触发每日/云端提交",
+      "ok": true,
+      "detail": "{\"fin\":{\"ok\":true,\"phase\":\"finish\"},\"end\":{\"state\":{\"phase\":\"finish\",\"course\":{\"id\":\"mist-descent\",\"name\":\"雾岭下行\",\"code\":null,\"open\":true,\"level\":\"试点\",\"laps\":1},\"courseIndex\":0,\"trial\":false,\"daily\":false,\"cup\":null,\"descent\":{\"mode\":\"descent\",\"course\":\"mist-descent\",\"rule\":\"ordinary-current\",\"participants\":[0,1,2,3,4,5],\"distance\":4629,\"result\":{\"won\":false,\"position\":6,\"time\":25,\"distance\":4629}},\"previewCode\":null,\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}},\"caption\":\"雾岭下行 · 单程穿越\",\"result\":\"完成 · 第 6 名\",\"stats\":[\"本局用时00:25.000\",\"行驶距离4.63 km\",\"说明本局不计生涯奖励\"],\"exitHidden\":false,\"rpcs\":[]}}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/未登录 雾岭退出返回首页并恢复原固定图",
+      "ok": true,
+      "detail": "{\"course\":{\"id\":\"port\",\"name\":\"夜港高架\",\"code\":null,\"open\":false,\"level\":\"入门\",\"laps\":6},\"phase\":\"home\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/未登录 每日入口：R1 每日赛题加载、未受地图目录重构影响",
+      "ok": true,
+      "detail": "{\"daily\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"startHidden\":false,\"shareHidden\":false,\"list\":\"今天还没有成绩，抢占榜首。\",\"consentHidden\":true,\"manageHidden\":true,\"rpcs\":[\"current_challenge\",\"my_rank\"]},\"ovDaily\":{\"docOverflow\":false,\"dialogs\":[{\"id\":\"daily\",\"inViewport\":true,\"scrollW\":376,\"clientW\":376}]}}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/未登录 旧三站存档续赛：站次显示 熔芯裂谷→落日海湾→赤岩峡谷，下一站落日海湾",
+      "ok": true,
+      "detail": "{\"title\":\"第 1 站完成 · 总排名第 1 名\",\"route\":[\"✓ 熔芯裂谷\",\"02 落日海湾\",\"03 赤岩峡谷\"],\"info\":\"专业 · 熔芯裂谷 · 第 1 名 · 01:01.234\",\"race\":\"下一站 · 落日海湾\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/未登录 旧六站存档续赛：六站顺序 熔芯裂谷→夜港高架→落日海湾→极光冰原→赤岩峡谷→星环天际，下一站夜港高架",
+      "ok": true,
+      "detail": "{\"title\":\"第 1 站完成 · 总排名第 1 名\",\"route\":[\"✓ 熔芯裂谷\",\"02 夜港高架\",\"03 落日海湾\",\"04 极光冰原\",\"05 赤岩峡谷\",\"06 星环天际\"],\"race\":\"下一站 · 夜港高架\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/未登录 继续旧六站：载入下一站夜港高架且杯赛 rounds 保持 1",
+      "ok": true,
+      "detail": "{\"state\":{\"phase\":\"count\",\"course\":{\"id\":\"port\",\"name\":\"夜港高架\",\"code\":null,\"open\":false,\"level\":\"入门\",\"laps\":6},\"courseIndex\":0,\"trial\":false,\"daily\":false,\"cup\":{\"size\":6,\"start\":5,\"rounds\":1},\"descent\":null,\"previewCode\":\"R1-000LFVQ\",\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}},\"seriesOpen\":false}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/未登录 杯赛重开当前站仍使用相同地图且不增轮次、旧档不变",
+      "ok": true,
+      "detail": "{\"state\":{\"phase\":\"count\",\"course\":{\"id\":\"port\",\"name\":\"夜港高架\",\"code\":null,\"open\":false,\"level\":\"入门\",\"laps\":6},\"courseIndex\":0,\"trial\":false,\"daily\":false,\"cup\":{\"size\":6,\"start\":5,\"rounds\":1},\"descent\":null,\"previewCode\":\"R1-000LFVQ\",\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}},\"storedStart\":5,\"storedRounds\":1}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/未登录 继续旧三站：载入下一站落日海湾（5→1）",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"course\":{\"id\":\"bay\",\"name\":\"落日海湾\",\"code\":null,\"open\":false,\"level\":\"入门\",\"laps\":7},\"courseIndex\":1,\"trial\":false,\"daily\":false,\"cup\":{\"size\":3,\"start\":5,\"rounds\":1},\"descent\":null,\"previewCode\":\"R1-000LFVQ\",\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/未登录 载入 R1 地图码 R1-0000016：名称/代码/随机身份与原基线一致",
+      "ok": true,
+      "detail": "{\"r1Loaded\":{\"state\":{\"phase\":\"home\",\"course\":{\"id\":\"random-R1-0000016\",\"name\":\"风暴海湾\",\"code\":\"R1-0000016\",\"open\":false,\"level\":\"入门\",\"laps\":6},\"courseIndex\":0,\"trial\":false,\"daily\":false,\"cup\":null,\"descent\":null,\"previewCode\":\"R1-000LFVQ\",\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}},\"name\":\"风暴海湾\",\"stage\":\"R1-0000016\"},\"expectedName\":\"风暴海湾\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/未登录 地图册展示 R1 地图码与原有收藏",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0000016\",\"name\":\"风暴海湾\",\"starHidden\":false,\"starText\":\"☆ 收藏\",\"saved\":\"霓虹都市R1-0000001\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/未登录 收藏 R1 地图码写入旧档并保留原收藏",
+      "ok": true,
+      "detail": "{\"stars\":[\"R1-0000016\",\"R1-0000001\"],\"recent\":[]}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/未登录 载入 R2-H-0000016：名称/代码/随机身份与原基线一致",
+      "ok": true,
+      "detail": "{\"r2Loaded\":{\"state\":{\"phase\":\"home\",\"course\":{\"id\":\"random-R2-H-0000016\",\"name\":\"高速 · 雪境栈道\",\"code\":\"R2-H-0000016\",\"open\":false,\"level\":\"入门\",\"laps\":6},\"courseIndex\":0,\"trial\":false,\"daily\":false,\"cup\":null,\"descent\":null,\"previewCode\":\"R1-000LFVQ\",\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}},\"name\":\"高速 · 雪境栈道\",\"stage\":\"R2-H-0000016\"},\"expectedName\":\"高速 · 雪境栈道\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/未登录 收藏 R2 地图码后两类地图码与旧收藏同时保留",
+      "ok": true,
+      "detail": "{\"stored\":{\"stars\":[\"R2-H-0000016\",\"R1-0000016\",\"R1-0000001\"],\"recent\":[]},\"savedText\":\"高速 · 雪境栈道R2-H-0000016风暴海湾R1-0000016霓虹都市R1-0000001\",\"buttons\":[\"高速 · 雪境栈道R2-H-0000016\",\"风暴海湾R1-0000016\",\"霓虹都市R1-0000001\"]}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/未登录 账号面板（未登录）：登录表单可用",
+      "ok": true,
+      "detail": "{\"meta\":\"未登录 · 离线游玩不受影响\",\"label\":\"账号\",\"outHidden\":false,\"inHidden\":true}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/未登录 合成账号 10007/H6FBx8 登录成功",
+      "ok": true,
+      "detail": "{\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"label\":\"已登录\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/未登录 退出登录清除会话且旧档保持不变",
+      "ok": true,
+      "detail": "{\"label\":\"账号\",\"session\":null,\"career\":\"{\\\"xp\\\":5000,\\\"credits\\\":12345,\\\"races\\\":40,\\\"wins\\\":15,\\\"owned\\\":[\\\"no77\\\"]}\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/未登录 全流程无脚本异常、无横向溢出",
+      "ok": true,
+      "detail": "{\"errors\":[],\"ovEnd\":{\"docOverflow\":false,\"dialogs\":[]}}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/登录 启动：前八图目录/六图视图、账号态正确、首页无横向溢出",
+      "ok": true,
+      "detail": "{\"boot\":{\"state\":{\"phase\":\"home\",\"course\":{\"id\":\"port\",\"name\":\"夜港高架\",\"code\":null,\"open\":false,\"level\":\"入门\",\"laps\":6},\"courseIndex\":0,\"trial\":false,\"daily\":false,\"cup\":null,\"descent\":null,\"previewCode\":null,\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}},\"label\":\"已登录\",\"dailyHidden\":false,\"accountHidden\":false,\"steps\":6,\"courseName\":\"夜港高架\",\"stage\":\"01 / 06 · 沥青\"},\"ovHome\":{\"docOverflow\":false,\"dialogs\":[]}}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/登录 目录第九张图：阿勒泰独立追加且旧八图顺序不变",
+      "ok": true,
+      "detail": "{\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"]}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/登录 首页六图切换顺序与原名保持（port→bay→ice→mesa→orbit→rift→port）",
+      "ok": true,
+      "detail": "{\"cycle\":[{\"id\":\"bay\",\"name\":\"落日海湾\",\"stage\":\"02 / 06 · 混凝土\"},{\"id\":\"ice\",\"name\":\"极光冰原\",\"stage\":\"03 / 06 · 压雪\"},{\"id\":\"mesa\",\"name\":\"赤岩峡谷\",\"stage\":\"04 / 06 · 夯土\"},{\"id\":\"orbit\",\"name\":\"星环天际\",\"stage\":\"05 / 06 · 合金\"},{\"id\":\"rift\",\"name\":\"熔芯裂谷\",\"stage\":\"06 / 06 · 黑曜岩\"},{\"id\":\"port\",\"name\":\"夜港高架\",\"stage\":\"01 / 06 · 沥青\"}]}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/登录 首页上一关切回 rift",
+      "ok": true,
+      "detail": "{\"afterPrev\":\"rift\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/登录 首页下一关回到 port",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/登录 雾岭预览：单程路线 SVG 起点/终点不同、里程说明更新、无溢出",
+      "ok": true,
+      "detail": "{\"preview\":{\"details\":\"雾岭森林 · 4.63 km · 约 1 分钟\",\"pathLen\":7697,\"origin\":[\"49.27267812289409\",\"94\"],\"finish\":[\"49.58399887761107\",\"6\"]},\"ovModes\":{\"docOverflow\":false,\"dialogs\":[{\"id\":\"modes\",\"inViewport\":true,\"scrollW\":376,\"clientW\":376}]}}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/登录 雾岭进入：切为 mist-descent 单程、暂停入口可见、赛制对话框关闭",
+      "ok": true,
+      "detail": "{\"state\":{\"phase\":\"count\",\"course\":{\"id\":\"mist-descent\",\"name\":\"雾岭下行\",\"code\":null,\"open\":true,\"level\":\"试点\",\"laps\":1},\"courseIndex\":0,\"trial\":false,\"daily\":false,\"cup\":null,\"descent\":{\"mode\":\"descent\",\"course\":\"mist-descent\",\"rule\":\"ordinary-current\",\"participants\":[0,1,2,3,4,5],\"distance\":4629,\"result\":null},\"previewCode\":null,\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}},\"modesOpen\":false,\"homeHidden\":true,\"pauseHidden\":false,\"active\":true}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/登录 雾岭冲线结算：显示单程穿越结果与行驶距离，不触发每日/云端提交",
+      "ok": true,
+      "detail": "{\"fin\":{\"ok\":true,\"phase\":\"finish\"},\"end\":{\"state\":{\"phase\":\"finish\",\"course\":{\"id\":\"mist-descent\",\"name\":\"雾岭下行\",\"code\":null,\"open\":true,\"level\":\"试点\",\"laps\":1},\"courseIndex\":0,\"trial\":false,\"daily\":false,\"cup\":null,\"descent\":{\"mode\":\"descent\",\"course\":\"mist-descent\",\"rule\":\"ordinary-current\",\"participants\":[0,1,2,3,4,5],\"distance\":4629,\"result\":{\"won\":false,\"position\":6,\"time\":25,\"distance\":4629}},\"previewCode\":null,\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}},\"caption\":\"雾岭下行 · 单程穿越\",\"result\":\"完成 · 第 6 名\",\"stats\":[\"本局用时00:25.000\",\"行驶距离4.63 km\",\"说明本局不计生涯奖励\"],\"exitHidden\":false,\"rpcs\":[\"resolve_session\"]}}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/登录 雾岭退出返回首页并恢复原固定图",
+      "ok": true,
+      "detail": "{\"course\":{\"id\":\"port\",\"name\":\"夜港高架\",\"code\":null,\"open\":false,\"level\":\"入门\",\"laps\":6},\"phase\":\"home\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/登录 每日入口：R1 每日赛题加载、未受地图目录重构影响",
+      "ok": true,
+      "detail": "{\"daily\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"startHidden\":false,\"shareHidden\":false,\"list\":\"今天还没有成绩，抢占榜首。\",\"consentHidden\":false,\"manageHidden\":false,\"rpcs\":[\"resolve_session\",\"current_challenge\",\"my_rank\"]},\"ovDaily\":{\"docOverflow\":false,\"dialogs\":[{\"id\":\"daily\",\"inViewport\":true,\"scrollW\":376,\"clientW\":376}]}}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/登录 旧三站存档续赛：站次显示 熔芯裂谷→落日海湾→赤岩峡谷，下一站落日海湾",
+      "ok": true,
+      "detail": "{\"title\":\"第 1 站完成 · 总排名第 1 名\",\"route\":[\"✓ 熔芯裂谷\",\"02 落日海湾\",\"03 赤岩峡谷\"],\"info\":\"专业 · 熔芯裂谷 · 第 1 名 · 01:01.234\",\"race\":\"下一站 · 落日海湾\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/登录 旧六站存档续赛：六站顺序 熔芯裂谷→夜港高架→落日海湾→极光冰原→赤岩峡谷→星环天际，下一站夜港高架",
+      "ok": true,
+      "detail": "{\"title\":\"第 1 站完成 · 总排名第 1 名\",\"route\":[\"✓ 熔芯裂谷\",\"02 夜港高架\",\"03 落日海湾\",\"04 极光冰原\",\"05 赤岩峡谷\",\"06 星环天际\"],\"race\":\"下一站 · 夜港高架\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/登录 继续旧六站：载入下一站夜港高架且杯赛 rounds 保持 1",
+      "ok": true,
+      "detail": "{\"state\":{\"phase\":\"count\",\"course\":{\"id\":\"port\",\"name\":\"夜港高架\",\"code\":null,\"open\":false,\"level\":\"入门\",\"laps\":6},\"courseIndex\":0,\"trial\":false,\"daily\":false,\"cup\":{\"size\":6,\"start\":5,\"rounds\":1},\"descent\":null,\"previewCode\":\"R1-000LFVQ\",\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}},\"seriesOpen\":false}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/登录 杯赛重开当前站仍使用相同地图且不增轮次、旧档不变",
+      "ok": true,
+      "detail": "{\"state\":{\"phase\":\"count\",\"course\":{\"id\":\"port\",\"name\":\"夜港高架\",\"code\":null,\"open\":false,\"level\":\"入门\",\"laps\":6},\"courseIndex\":0,\"trial\":false,\"daily\":false,\"cup\":{\"size\":6,\"start\":5,\"rounds\":1},\"descent\":null,\"previewCode\":\"R1-000LFVQ\",\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}},\"storedStart\":5,\"storedRounds\":1}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/登录 继续旧三站：载入下一站落日海湾（5→1）",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"course\":{\"id\":\"bay\",\"name\":\"落日海湾\",\"code\":null,\"open\":false,\"level\":\"入门\",\"laps\":7},\"courseIndex\":1,\"trial\":false,\"daily\":false,\"cup\":{\"size\":3,\"start\":5,\"rounds\":1},\"descent\":null,\"previewCode\":\"R1-000LFVQ\",\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/登录 载入 R1 地图码 R1-0000016：名称/代码/随机身份与原基线一致",
+      "ok": true,
+      "detail": "{\"r1Loaded\":{\"state\":{\"phase\":\"home\",\"course\":{\"id\":\"random-R1-0000016\",\"name\":\"风暴海湾\",\"code\":\"R1-0000016\",\"open\":false,\"level\":\"入门\",\"laps\":6},\"courseIndex\":0,\"trial\":false,\"daily\":false,\"cup\":null,\"descent\":null,\"previewCode\":\"R1-000LFVQ\",\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}},\"name\":\"风暴海湾\",\"stage\":\"R1-0000016\"},\"expectedName\":\"风暴海湾\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/登录 地图册展示 R1 地图码与原有收藏",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0000016\",\"name\":\"风暴海湾\",\"starHidden\":false,\"starText\":\"☆ 收藏\",\"saved\":\"霓虹都市R1-0000001\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/登录 收藏 R1 地图码写入旧档并保留原收藏",
+      "ok": true,
+      "detail": "{\"stars\":[\"R1-0000016\",\"R1-0000001\"],\"recent\":[]}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/登录 载入 R2-H-0000016：名称/代码/随机身份与原基线一致",
+      "ok": true,
+      "detail": "{\"r2Loaded\":{\"state\":{\"phase\":\"home\",\"course\":{\"id\":\"random-R2-H-0000016\",\"name\":\"高速 · 雪境栈道\",\"code\":\"R2-H-0000016\",\"open\":false,\"level\":\"入门\",\"laps\":6},\"courseIndex\":0,\"trial\":false,\"daily\":false,\"cup\":null,\"descent\":null,\"previewCode\":\"R1-000LFVQ\",\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}},\"name\":\"高速 · 雪境栈道\",\"stage\":\"R2-H-0000016\"},\"expectedName\":\"高速 · 雪境栈道\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/登录 收藏 R2 地图码后两类地图码与旧收藏同时保留",
+      "ok": true,
+      "detail": "{\"stored\":{\"stars\":[\"R2-H-0000016\",\"R1-0000016\",\"R1-0000001\"],\"recent\":[]},\"savedText\":\"高速 · 雪境栈道R2-H-0000016风暴海湾R1-0000016霓虹都市R1-0000001\",\"buttons\":[\"高速 · 雪境栈道R2-H-0000016\",\"风暴海湾R1-0000016\",\"霓虹都市R1-0000001\"]}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/登录 账号面板（登录态）：合成会话资料正确",
+      "ok": true,
+      "detail": "{\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"label\":\"已登录\",\"myNo\":\"10007\",\"myName\":\"verify_10007\",\"inHidden\":false,\"outHidden\":true}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/登录 退出登录清除会话且旧档保持不变",
+      "ok": true,
+      "detail": "{\"label\":\"账号\",\"session\":null,\"career\":\"{\\\"xp\\\":5000,\\\"credits\\\":12345,\\\"races\\\":40,\\\"wins\\\":15,\\\"owned\\\":[\\\"no77\\\"]}\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "竖屏402x776/登录 全流程无脚本异常、无横向溢出",
+      "ok": true,
+      "detail": "{\"errors\":[],\"ovEnd\":{\"docOverflow\":false,\"dialogs\":[]}}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/未登录 启动：前八图目录/六图视图、账号态正确、首页无横向溢出",
+      "ok": true,
+      "detail": "{\"boot\":{\"state\":{\"phase\":\"home\",\"course\":{\"id\":\"port\",\"name\":\"夜港高架\",\"code\":null,\"open\":false,\"level\":\"入门\",\"laps\":6},\"courseIndex\":0,\"trial\":false,\"daily\":false,\"cup\":null,\"descent\":null,\"previewCode\":null,\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}},\"label\":\"账号\",\"dailyHidden\":false,\"accountHidden\":false,\"steps\":6,\"courseName\":\"夜港高架\",\"stage\":\"01 / 06 · 沥青\"},\"ovHome\":{\"docOverflow\":false,\"dialogs\":[]}}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/未登录 目录第九张图：阿勒泰独立追加且旧八图顺序不变",
+      "ok": true,
+      "detail": "{\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"]}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/未登录 首页六图切换顺序与原名保持（port→bay→ice→mesa→orbit→rift→port）",
+      "ok": true,
+      "detail": "{\"cycle\":[{\"id\":\"bay\",\"name\":\"落日海湾\",\"stage\":\"02 / 06 · 混凝土\"},{\"id\":\"ice\",\"name\":\"极光冰原\",\"stage\":\"03 / 06 · 压雪\"},{\"id\":\"mesa\",\"name\":\"赤岩峡谷\",\"stage\":\"04 / 06 · 夯土\"},{\"id\":\"orbit\",\"name\":\"星环天际\",\"stage\":\"05 / 06 · 合金\"},{\"id\":\"rift\",\"name\":\"熔芯裂谷\",\"stage\":\"06 / 06 · 黑曜岩\"},{\"id\":\"port\",\"name\":\"夜港高架\",\"stage\":\"01 / 06 · 沥青\"}]}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/未登录 首页上一关切回 rift",
+      "ok": true,
+      "detail": "{\"afterPrev\":\"rift\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/未登录 首页下一关回到 port",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/未登录 雾岭预览：单程路线 SVG 起点/终点不同、里程说明更新、无溢出",
+      "ok": true,
+      "detail": "{\"preview\":{\"details\":\"雾岭森林 · 4.63 km · 约 1 分钟\",\"pathLen\":7697,\"origin\":[\"49.27267812289409\",\"94\"],\"finish\":[\"49.58399887761107\",\"6\"]},\"ovModes\":{\"docOverflow\":false,\"dialogs\":[{\"id\":\"modes\",\"inViewport\":true,\"scrollW\":727,\"clientW\":727}]}}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/未登录 雾岭进入：切为 mist-descent 单程、暂停入口可见、赛制对话框关闭",
+      "ok": true,
+      "detail": "{\"state\":{\"phase\":\"count\",\"course\":{\"id\":\"mist-descent\",\"name\":\"雾岭下行\",\"code\":null,\"open\":true,\"level\":\"试点\",\"laps\":1},\"courseIndex\":0,\"trial\":false,\"daily\":false,\"cup\":null,\"descent\":{\"mode\":\"descent\",\"course\":\"mist-descent\",\"rule\":\"ordinary-current\",\"participants\":[0,1,2,3,4,5],\"distance\":4629,\"result\":null},\"previewCode\":null,\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}},\"modesOpen\":false,\"homeHidden\":true,\"pauseHidden\":false,\"active\":true}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/未登录 雾岭冲线结算：显示单程穿越结果与行驶距离，不触发每日/云端提交",
+      "ok": true,
+      "detail": "{\"fin\":{\"ok\":true,\"phase\":\"finish\"},\"end\":{\"state\":{\"phase\":\"finish\",\"course\":{\"id\":\"mist-descent\",\"name\":\"雾岭下行\",\"code\":null,\"open\":true,\"level\":\"试点\",\"laps\":1},\"courseIndex\":0,\"trial\":false,\"daily\":false,\"cup\":null,\"descent\":{\"mode\":\"descent\",\"course\":\"mist-descent\",\"rule\":\"ordinary-current\",\"participants\":[0,1,2,3,4,5],\"distance\":4629,\"result\":{\"won\":false,\"position\":6,\"time\":25,\"distance\":4629}},\"previewCode\":null,\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}},\"caption\":\"雾岭下行 · 单程穿越\",\"result\":\"完成 · 第 6 名\",\"stats\":[\"本局用时00:25.000\",\"行驶距离4.63 km\",\"说明本局不计生涯奖励\"],\"exitHidden\":false,\"rpcs\":[]}}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/未登录 雾岭退出返回首页并恢复原固定图",
+      "ok": true,
+      "detail": "{\"course\":{\"id\":\"port\",\"name\":\"夜港高架\",\"code\":null,\"open\":false,\"level\":\"入门\",\"laps\":6},\"phase\":\"home\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/未登录 每日入口：R1 每日赛题加载、未受地图目录重构影响",
+      "ok": true,
+      "detail": "{\"daily\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"startHidden\":false,\"shareHidden\":false,\"list\":\"今天还没有成绩，抢占榜首。\",\"consentHidden\":true,\"manageHidden\":true,\"rpcs\":[\"current_challenge\",\"my_rank\"]},\"ovDaily\":{\"docOverflow\":false,\"dialogs\":[{\"id\":\"daily\",\"inViewport\":true,\"scrollW\":735,\"clientW\":735}]}}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/未登录 旧三站存档续赛：站次显示 熔芯裂谷→落日海湾→赤岩峡谷，下一站落日海湾",
+      "ok": true,
+      "detail": "{\"title\":\"第 1 站完成 · 总排名第 1 名\",\"route\":[\"✓ 熔芯裂谷\",\"02 落日海湾\",\"03 赤岩峡谷\"],\"info\":\"专业 · 熔芯裂谷 · 第 1 名 · 01:01.234\",\"race\":\"下一站 · 落日海湾\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/未登录 旧六站存档续赛：六站顺序 熔芯裂谷→夜港高架→落日海湾→极光冰原→赤岩峡谷→星环天际，下一站夜港高架",
+      "ok": true,
+      "detail": "{\"title\":\"第 1 站完成 · 总排名第 1 名\",\"route\":[\"✓ 熔芯裂谷\",\"02 夜港高架\",\"03 落日海湾\",\"04 极光冰原\",\"05 赤岩峡谷\",\"06 星环天际\"],\"race\":\"下一站 · 夜港高架\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/未登录 继续旧六站：载入下一站夜港高架且杯赛 rounds 保持 1",
+      "ok": true,
+      "detail": "{\"state\":{\"phase\":\"count\",\"course\":{\"id\":\"port\",\"name\":\"夜港高架\",\"code\":null,\"open\":false,\"level\":\"入门\",\"laps\":6},\"courseIndex\":0,\"trial\":false,\"daily\":false,\"cup\":{\"size\":6,\"start\":5,\"rounds\":1},\"descent\":null,\"previewCode\":\"R1-000LFVQ\",\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}},\"seriesOpen\":false}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/未登录 杯赛重开当前站仍使用相同地图且不增轮次、旧档不变",
+      "ok": true,
+      "detail": "{\"state\":{\"phase\":\"count\",\"course\":{\"id\":\"port\",\"name\":\"夜港高架\",\"code\":null,\"open\":false,\"level\":\"入门\",\"laps\":6},\"courseIndex\":0,\"trial\":false,\"daily\":false,\"cup\":{\"size\":6,\"start\":5,\"rounds\":1},\"descent\":null,\"previewCode\":\"R1-000LFVQ\",\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}},\"storedStart\":5,\"storedRounds\":1}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/未登录 继续旧三站：载入下一站落日海湾（5→1）",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"course\":{\"id\":\"bay\",\"name\":\"落日海湾\",\"code\":null,\"open\":false,\"level\":\"入门\",\"laps\":7},\"courseIndex\":1,\"trial\":false,\"daily\":false,\"cup\":{\"size\":3,\"start\":5,\"rounds\":1},\"descent\":null,\"previewCode\":\"R1-000LFVQ\",\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/未登录 载入 R1 地图码 R1-0000016：名称/代码/随机身份与原基线一致",
+      "ok": true,
+      "detail": "{\"r1Loaded\":{\"state\":{\"phase\":\"home\",\"course\":{\"id\":\"random-R1-0000016\",\"name\":\"风暴海湾\",\"code\":\"R1-0000016\",\"open\":false,\"level\":\"入门\",\"laps\":6},\"courseIndex\":0,\"trial\":false,\"daily\":false,\"cup\":null,\"descent\":null,\"previewCode\":\"R1-000LFVQ\",\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}},\"name\":\"风暴海湾\",\"stage\":\"R1-0000016\"},\"expectedName\":\"风暴海湾\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/未登录 地图册展示 R1 地图码与原有收藏",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0000016\",\"name\":\"风暴海湾\",\"starHidden\":false,\"starText\":\"☆ 收藏\",\"saved\":\"霓虹都市R1-0000001\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/未登录 收藏 R1 地图码写入旧档并保留原收藏",
+      "ok": true,
+      "detail": "{\"stars\":[\"R1-0000016\",\"R1-0000001\"],\"recent\":[]}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/未登录 载入 R2-H-0000016：名称/代码/随机身份与原基线一致",
+      "ok": true,
+      "detail": "{\"r2Loaded\":{\"state\":{\"phase\":\"home\",\"course\":{\"id\":\"random-R2-H-0000016\",\"name\":\"高速 · 雪境栈道\",\"code\":\"R2-H-0000016\",\"open\":false,\"level\":\"入门\",\"laps\":6},\"courseIndex\":0,\"trial\":false,\"daily\":false,\"cup\":null,\"descent\":null,\"previewCode\":\"R1-000LFVQ\",\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}},\"name\":\"高速 · 雪境栈道\",\"stage\":\"R2-H-0000016\"},\"expectedName\":\"高速 · 雪境栈道\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/未登录 收藏 R2 地图码后两类地图码与旧收藏同时保留",
+      "ok": true,
+      "detail": "{\"stored\":{\"stars\":[\"R2-H-0000016\",\"R1-0000016\",\"R1-0000001\"],\"recent\":[]},\"savedText\":\"高速 · 雪境栈道R2-H-0000016风暴海湾R1-0000016霓虹都市R1-0000001\",\"buttons\":[\"高速 · 雪境栈道R2-H-0000016\",\"风暴海湾R1-0000016\",\"霓虹都市R1-0000001\"]}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/未登录 账号面板（未登录）：登录表单可用",
+      "ok": true,
+      "detail": "{\"meta\":\"未登录 · 离线游玩不受影响\",\"label\":\"账号\",\"outHidden\":false,\"inHidden\":true}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/未登录 合成账号 10007/H6FBx8 登录成功",
+      "ok": true,
+      "detail": "{\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"label\":\"已登录\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/未登录 退出登录清除会话且旧档保持不变",
+      "ok": true,
+      "detail": "{\"label\":\"账号\",\"session\":null,\"career\":\"{\\\"xp\\\":5000,\\\"credits\\\":12345,\\\"races\\\":40,\\\"wins\\\":15,\\\"owned\\\":[\\\"no77\\\"]}\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/未登录 全流程无脚本异常、无横向溢出",
+      "ok": true,
+      "detail": "{\"errors\":[],\"ovEnd\":{\"docOverflow\":false,\"dialogs\":[]}}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/登录 启动：前八图目录/六图视图、账号态正确、首页无横向溢出",
+      "ok": true,
+      "detail": "{\"boot\":{\"state\":{\"phase\":\"home\",\"course\":{\"id\":\"port\",\"name\":\"夜港高架\",\"code\":null,\"open\":false,\"level\":\"入门\",\"laps\":6},\"courseIndex\":0,\"trial\":false,\"daily\":false,\"cup\":null,\"descent\":null,\"previewCode\":null,\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}},\"label\":\"已登录\",\"dailyHidden\":false,\"accountHidden\":false,\"steps\":6,\"courseName\":\"夜港高架\",\"stage\":\"01 / 06 · 沥青\"},\"ovHome\":{\"docOverflow\":false,\"dialogs\":[]}}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/登录 目录第九张图：阿勒泰独立追加且旧八图顺序不变",
+      "ok": true,
+      "detail": "{\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"]}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/登录 首页六图切换顺序与原名保持（port→bay→ice→mesa→orbit→rift→port）",
+      "ok": true,
+      "detail": "{\"cycle\":[{\"id\":\"bay\",\"name\":\"落日海湾\",\"stage\":\"02 / 06 · 混凝土\"},{\"id\":\"ice\",\"name\":\"极光冰原\",\"stage\":\"03 / 06 · 压雪\"},{\"id\":\"mesa\",\"name\":\"赤岩峡谷\",\"stage\":\"04 / 06 · 夯土\"},{\"id\":\"orbit\",\"name\":\"星环天际\",\"stage\":\"05 / 06 · 合金\"},{\"id\":\"rift\",\"name\":\"熔芯裂谷\",\"stage\":\"06 / 06 · 黑曜岩\"},{\"id\":\"port\",\"name\":\"夜港高架\",\"stage\":\"01 / 06 · 沥青\"}]}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/登录 首页上一关切回 rift",
+      "ok": true,
+      "detail": "{\"afterPrev\":\"rift\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/登录 首页下一关回到 port",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/登录 雾岭预览：单程路线 SVG 起点/终点不同、里程说明更新、无溢出",
+      "ok": true,
+      "detail": "{\"preview\":{\"details\":\"雾岭森林 · 4.63 km · 约 1 分钟\",\"pathLen\":7697,\"origin\":[\"49.27267812289409\",\"94\"],\"finish\":[\"49.58399887761107\",\"6\"]},\"ovModes\":{\"docOverflow\":false,\"dialogs\":[{\"id\":\"modes\",\"inViewport\":true,\"scrollW\":727,\"clientW\":727}]}}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/登录 雾岭进入：切为 mist-descent 单程、暂停入口可见、赛制对话框关闭",
+      "ok": true,
+      "detail": "{\"state\":{\"phase\":\"count\",\"course\":{\"id\":\"mist-descent\",\"name\":\"雾岭下行\",\"code\":null,\"open\":true,\"level\":\"试点\",\"laps\":1},\"courseIndex\":0,\"trial\":false,\"daily\":false,\"cup\":null,\"descent\":{\"mode\":\"descent\",\"course\":\"mist-descent\",\"rule\":\"ordinary-current\",\"participants\":[0,1,2,3,4,5],\"distance\":4629,\"result\":null},\"previewCode\":null,\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}},\"modesOpen\":false,\"homeHidden\":true,\"pauseHidden\":false,\"active\":true}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/登录 雾岭冲线结算：显示单程穿越结果与行驶距离，不触发每日/云端提交",
+      "ok": true,
+      "detail": "{\"fin\":{\"ok\":true,\"phase\":\"finish\"},\"end\":{\"state\":{\"phase\":\"finish\",\"course\":{\"id\":\"mist-descent\",\"name\":\"雾岭下行\",\"code\":null,\"open\":true,\"level\":\"试点\",\"laps\":1},\"courseIndex\":0,\"trial\":false,\"daily\":false,\"cup\":null,\"descent\":{\"mode\":\"descent\",\"course\":\"mist-descent\",\"rule\":\"ordinary-current\",\"participants\":[0,1,2,3,4,5],\"distance\":4629,\"result\":{\"won\":false,\"position\":6,\"time\":25,\"distance\":4629}},\"previewCode\":null,\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}},\"caption\":\"雾岭下行 · 单程穿越\",\"result\":\"完成 · 第 6 名\",\"stats\":[\"本局用时00:25.000\",\"行驶距离4.63 km\",\"说明本局不计生涯奖励\"],\"exitHidden\":false,\"rpcs\":[\"resolve_session\"]}}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/登录 雾岭退出返回首页并恢复原固定图",
+      "ok": true,
+      "detail": "{\"course\":{\"id\":\"port\",\"name\":\"夜港高架\",\"code\":null,\"open\":false,\"level\":\"入门\",\"laps\":6},\"phase\":\"home\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/登录 每日入口：R1 每日赛题加载、未受地图目录重构影响",
+      "ok": true,
+      "detail": "{\"daily\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"startHidden\":false,\"shareHidden\":false,\"list\":\"今天还没有成绩，抢占榜首。\",\"consentHidden\":false,\"manageHidden\":false,\"rpcs\":[\"resolve_session\",\"current_challenge\",\"my_rank\"]},\"ovDaily\":{\"docOverflow\":false,\"dialogs\":[{\"id\":\"daily\",\"inViewport\":true,\"scrollW\":735,\"clientW\":735}]}}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/登录 旧三站存档续赛：站次显示 熔芯裂谷→落日海湾→赤岩峡谷，下一站落日海湾",
+      "ok": true,
+      "detail": "{\"title\":\"第 1 站完成 · 总排名第 1 名\",\"route\":[\"✓ 熔芯裂谷\",\"02 落日海湾\",\"03 赤岩峡谷\"],\"info\":\"专业 · 熔芯裂谷 · 第 1 名 · 01:01.234\",\"race\":\"下一站 · 落日海湾\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/登录 旧六站存档续赛：六站顺序 熔芯裂谷→夜港高架→落日海湾→极光冰原→赤岩峡谷→星环天际，下一站夜港高架",
+      "ok": true,
+      "detail": "{\"title\":\"第 1 站完成 · 总排名第 1 名\",\"route\":[\"✓ 熔芯裂谷\",\"02 夜港高架\",\"03 落日海湾\",\"04 极光冰原\",\"05 赤岩峡谷\",\"06 星环天际\"],\"race\":\"下一站 · 夜港高架\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/登录 继续旧六站：载入下一站夜港高架且杯赛 rounds 保持 1",
+      "ok": true,
+      "detail": "{\"state\":{\"phase\":\"count\",\"course\":{\"id\":\"port\",\"name\":\"夜港高架\",\"code\":null,\"open\":false,\"level\":\"入门\",\"laps\":6},\"courseIndex\":0,\"trial\":false,\"daily\":false,\"cup\":{\"size\":6,\"start\":5,\"rounds\":1},\"descent\":null,\"previewCode\":\"R1-000LFVQ\",\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}},\"seriesOpen\":false}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/登录 杯赛重开当前站仍使用相同地图且不增轮次、旧档不变",
+      "ok": true,
+      "detail": "{\"state\":{\"phase\":\"count\",\"course\":{\"id\":\"port\",\"name\":\"夜港高架\",\"code\":null,\"open\":false,\"level\":\"入门\",\"laps\":6},\"courseIndex\":0,\"trial\":false,\"daily\":false,\"cup\":{\"size\":6,\"start\":5,\"rounds\":1},\"descent\":null,\"previewCode\":\"R1-000LFVQ\",\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}},\"storedStart\":5,\"storedRounds\":1}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/登录 继续旧三站：载入下一站落日海湾（5→1）",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"course\":{\"id\":\"bay\",\"name\":\"落日海湾\",\"code\":null,\"open\":false,\"level\":\"入门\",\"laps\":7},\"courseIndex\":1,\"trial\":false,\"daily\":false,\"cup\":{\"size\":3,\"start\":5,\"rounds\":1},\"descent\":null,\"previewCode\":\"R1-000LFVQ\",\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/登录 载入 R1 地图码 R1-0000016：名称/代码/随机身份与原基线一致",
+      "ok": true,
+      "detail": "{\"r1Loaded\":{\"state\":{\"phase\":\"home\",\"course\":{\"id\":\"random-R1-0000016\",\"name\":\"风暴海湾\",\"code\":\"R1-0000016\",\"open\":false,\"level\":\"入门\",\"laps\":6},\"courseIndex\":0,\"trial\":false,\"daily\":false,\"cup\":null,\"descent\":null,\"previewCode\":\"R1-000LFVQ\",\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}},\"name\":\"风暴海湾\",\"stage\":\"R1-0000016\"},\"expectedName\":\"风暴海湾\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/登录 地图册展示 R1 地图码与原有收藏",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0000016\",\"name\":\"风暴海湾\",\"starHidden\":false,\"starText\":\"☆ 收藏\",\"saved\":\"霓虹都市R1-0000001\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/登录 收藏 R1 地图码写入旧档并保留原收藏",
+      "ok": true,
+      "detail": "{\"stars\":[\"R1-0000016\",\"R1-0000001\"],\"recent\":[]}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/登录 载入 R2-H-0000016：名称/代码/随机身份与原基线一致",
+      "ok": true,
+      "detail": "{\"r2Loaded\":{\"state\":{\"phase\":\"home\",\"course\":{\"id\":\"random-R2-H-0000016\",\"name\":\"高速 · 雪境栈道\",\"code\":\"R2-H-0000016\",\"open\":false,\"level\":\"入门\",\"laps\":6},\"courseIndex\":0,\"trial\":false,\"daily\":false,\"cup\":null,\"descent\":null,\"previewCode\":\"R1-000LFVQ\",\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}},\"name\":\"高速 · 雪境栈道\",\"stage\":\"R2-H-0000016\"},\"expectedName\":\"高速 · 雪境栈道\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/登录 收藏 R2 地图码后两类地图码与旧收藏同时保留",
+      "ok": true,
+      "detail": "{\"stored\":{\"stars\":[\"R2-H-0000016\",\"R1-0000016\",\"R1-0000001\"],\"recent\":[]},\"savedText\":\"高速 · 雪境栈道R2-H-0000016风暴海湾R1-0000016霓虹都市R1-0000001\",\"buttons\":[\"高速 · 雪境栈道R2-H-0000016\",\"风暴海湾R1-0000016\",\"霓虹都市R1-0000001\"]}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/登录 账号面板（登录态）：合成会话资料正确",
+      "ok": true,
+      "detail": "{\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"label\":\"已登录\",\"myNo\":\"10007\",\"myName\":\"verify_10007\",\"inHidden\":false,\"outHidden\":true}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/登录 退出登录清除会话且旧档保持不变",
+      "ok": true,
+      "detail": "{\"label\":\"账号\",\"session\":null,\"career\":\"{\\\"xp\\\":5000,\\\"credits\\\":12345,\\\"races\\\":40,\\\"wins\\\":15,\\\"owned\\\":[\\\"no77\\\"]}\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "横屏776x402/登录 全流程无脚本异常、无横向溢出",
+      "ok": true,
+      "detail": "{\"errors\":[],\"ovEnd\":{\"docOverflow\":false,\"dialogs\":[]}}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/未登录 启动：前八图目录/六图视图、账号态正确、首页无横向溢出",
+      "ok": true,
+      "detail": "{\"boot\":{\"state\":{\"phase\":\"home\",\"course\":{\"id\":\"port\",\"name\":\"夜港高架\",\"code\":null,\"open\":false,\"level\":\"入门\",\"laps\":6},\"courseIndex\":0,\"trial\":false,\"daily\":false,\"cup\":null,\"descent\":null,\"previewCode\":null,\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}},\"label\":\"账号\",\"dailyHidden\":false,\"accountHidden\":false,\"steps\":6,\"courseName\":\"夜港高架\",\"stage\":\"01 / 06 · 沥青\"},\"ovHome\":{\"docOverflow\":false,\"dialogs\":[]}}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/未登录 目录第九张图：阿勒泰独立追加且旧八图顺序不变",
+      "ok": true,
+      "detail": "{\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"]}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/未登录 首页六图切换顺序与原名保持（port→bay→ice→mesa→orbit→rift→port）",
+      "ok": true,
+      "detail": "{\"cycle\":[{\"id\":\"bay\",\"name\":\"落日海湾\",\"stage\":\"02 / 06 · 混凝土\"},{\"id\":\"ice\",\"name\":\"极光冰原\",\"stage\":\"03 / 06 · 压雪\"},{\"id\":\"mesa\",\"name\":\"赤岩峡谷\",\"stage\":\"04 / 06 · 夯土\"},{\"id\":\"orbit\",\"name\":\"星环天际\",\"stage\":\"05 / 06 · 合金\"},{\"id\":\"rift\",\"name\":\"熔芯裂谷\",\"stage\":\"06 / 06 · 黑曜岩\"},{\"id\":\"port\",\"name\":\"夜港高架\",\"stage\":\"01 / 06 · 沥青\"}]}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/未登录 首页上一关切回 rift",
+      "ok": true,
+      "detail": "{\"afterPrev\":\"rift\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/未登录 首页下一关回到 port",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/未登录 雾岭预览：单程路线 SVG 起点/终点不同、里程说明更新、无溢出",
+      "ok": true,
+      "detail": "{\"preview\":{\"details\":\"雾岭森林 · 4.63 km · 约 1 分钟\",\"pathLen\":7697,\"origin\":[\"49.27267812289409\",\"94\"],\"finish\":[\"49.58399887761107\",\"6\"]},\"ovModes\":{\"docOverflow\":false,\"dialogs\":[{\"id\":\"modes\",\"inViewport\":true,\"scrollW\":458,\"clientW\":458}]}}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/未登录 雾岭进入：切为 mist-descent 单程、暂停入口可见、赛制对话框关闭",
+      "ok": true,
+      "detail": "{\"state\":{\"phase\":\"count\",\"course\":{\"id\":\"mist-descent\",\"name\":\"雾岭下行\",\"code\":null,\"open\":true,\"level\":\"试点\",\"laps\":1},\"courseIndex\":0,\"trial\":false,\"daily\":false,\"cup\":null,\"descent\":{\"mode\":\"descent\",\"course\":\"mist-descent\",\"rule\":\"ordinary-current\",\"participants\":[0,1,2,3,4,5],\"distance\":4629,\"result\":null},\"previewCode\":null,\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}},\"modesOpen\":false,\"homeHidden\":true,\"pauseHidden\":false,\"active\":true}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/未登录 雾岭冲线结算：显示单程穿越结果与行驶距离，不触发每日/云端提交",
+      "ok": true,
+      "detail": "{\"fin\":{\"ok\":true,\"phase\":\"finish\"},\"end\":{\"state\":{\"phase\":\"finish\",\"course\":{\"id\":\"mist-descent\",\"name\":\"雾岭下行\",\"code\":null,\"open\":true,\"level\":\"试点\",\"laps\":1},\"courseIndex\":0,\"trial\":false,\"daily\":false,\"cup\":null,\"descent\":{\"mode\":\"descent\",\"course\":\"mist-descent\",\"rule\":\"ordinary-current\",\"participants\":[0,1,2,3,4,5],\"distance\":4629,\"result\":{\"won\":false,\"position\":6,\"time\":25,\"distance\":4629}},\"previewCode\":null,\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}},\"caption\":\"雾岭下行 · 单程穿越\",\"result\":\"完成 · 第 6 名\",\"stats\":[\"本局用时00:25.000\",\"行驶距离4.63 km\",\"说明本局不计生涯奖励\"],\"exitHidden\":false,\"rpcs\":[]}}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/未登录 雾岭退出返回首页并恢复原固定图",
+      "ok": true,
+      "detail": "{\"course\":{\"id\":\"port\",\"name\":\"夜港高架\",\"code\":null,\"open\":false,\"level\":\"入门\",\"laps\":6},\"phase\":\"home\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/未登录 每日入口：R1 每日赛题加载、未受地图目录重构影响",
+      "ok": true,
+      "detail": "{\"daily\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"startHidden\":false,\"shareHidden\":false,\"list\":\"今天还没有成绩，抢占榜首。\",\"consentHidden\":true,\"manageHidden\":true,\"rpcs\":[\"current_challenge\",\"my_rank\"]},\"ovDaily\":{\"docOverflow\":false,\"dialogs\":[{\"id\":\"daily\",\"inViewport\":true,\"scrollW\":418,\"clientW\":418}]}}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/未登录 旧三站存档续赛：站次显示 熔芯裂谷→落日海湾→赤岩峡谷，下一站落日海湾",
+      "ok": true,
+      "detail": "{\"title\":\"第 1 站完成 · 总排名第 1 名\",\"route\":[\"✓ 熔芯裂谷\",\"02 落日海湾\",\"03 赤岩峡谷\"],\"info\":\"专业 · 熔芯裂谷 · 第 1 名 · 01:01.234\",\"race\":\"下一站 · 落日海湾\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/未登录 旧六站存档续赛：六站顺序 熔芯裂谷→夜港高架→落日海湾→极光冰原→赤岩峡谷→星环天际，下一站夜港高架",
+      "ok": true,
+      "detail": "{\"title\":\"第 1 站完成 · 总排名第 1 名\",\"route\":[\"✓ 熔芯裂谷\",\"02 夜港高架\",\"03 落日海湾\",\"04 极光冰原\",\"05 赤岩峡谷\",\"06 星环天际\"],\"race\":\"下一站 · 夜港高架\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/未登录 继续旧六站：载入下一站夜港高架且杯赛 rounds 保持 1",
+      "ok": true,
+      "detail": "{\"state\":{\"phase\":\"count\",\"course\":{\"id\":\"port\",\"name\":\"夜港高架\",\"code\":null,\"open\":false,\"level\":\"入门\",\"laps\":6},\"courseIndex\":0,\"trial\":false,\"daily\":false,\"cup\":{\"size\":6,\"start\":5,\"rounds\":1},\"descent\":null,\"previewCode\":\"R1-000LFVQ\",\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}},\"seriesOpen\":false}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/未登录 杯赛重开当前站仍使用相同地图且不增轮次、旧档不变",
+      "ok": true,
+      "detail": "{\"state\":{\"phase\":\"count\",\"course\":{\"id\":\"port\",\"name\":\"夜港高架\",\"code\":null,\"open\":false,\"level\":\"入门\",\"laps\":6},\"courseIndex\":0,\"trial\":false,\"daily\":false,\"cup\":{\"size\":6,\"start\":5,\"rounds\":1},\"descent\":null,\"previewCode\":\"R1-000LFVQ\",\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}},\"storedStart\":5,\"storedRounds\":1}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/未登录 继续旧三站：载入下一站落日海湾（5→1）",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"course\":{\"id\":\"bay\",\"name\":\"落日海湾\",\"code\":null,\"open\":false,\"level\":\"入门\",\"laps\":7},\"courseIndex\":1,\"trial\":false,\"daily\":false,\"cup\":{\"size\":3,\"start\":5,\"rounds\":1},\"descent\":null,\"previewCode\":\"R1-000LFVQ\",\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/未登录 载入 R1 地图码 R1-0000016：名称/代码/随机身份与原基线一致",
+      "ok": true,
+      "detail": "{\"r1Loaded\":{\"state\":{\"phase\":\"home\",\"course\":{\"id\":\"random-R1-0000016\",\"name\":\"风暴海湾\",\"code\":\"R1-0000016\",\"open\":false,\"level\":\"入门\",\"laps\":6},\"courseIndex\":0,\"trial\":false,\"daily\":false,\"cup\":null,\"descent\":null,\"previewCode\":\"R1-000LFVQ\",\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}},\"name\":\"风暴海湾\",\"stage\":\"R1-0000016\"},\"expectedName\":\"风暴海湾\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/未登录 地图册展示 R1 地图码与原有收藏",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0000016\",\"name\":\"风暴海湾\",\"starHidden\":false,\"starText\":\"☆ 收藏\",\"saved\":\"霓虹都市R1-0000001\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/未登录 收藏 R1 地图码写入旧档并保留原收藏",
+      "ok": true,
+      "detail": "{\"stars\":[\"R1-0000016\",\"R1-0000001\"],\"recent\":[]}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/未登录 载入 R2-H-0000016：名称/代码/随机身份与原基线一致",
+      "ok": true,
+      "detail": "{\"r2Loaded\":{\"state\":{\"phase\":\"home\",\"course\":{\"id\":\"random-R2-H-0000016\",\"name\":\"高速 · 雪境栈道\",\"code\":\"R2-H-0000016\",\"open\":false,\"level\":\"入门\",\"laps\":6},\"courseIndex\":0,\"trial\":false,\"daily\":false,\"cup\":null,\"descent\":null,\"previewCode\":\"R1-000LFVQ\",\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}},\"name\":\"高速 · 雪境栈道\",\"stage\":\"R2-H-0000016\"},\"expectedName\":\"高速 · 雪境栈道\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/未登录 收藏 R2 地图码后两类地图码与旧收藏同时保留",
+      "ok": true,
+      "detail": "{\"stored\":{\"stars\":[\"R2-H-0000016\",\"R1-0000016\",\"R1-0000001\"],\"recent\":[]},\"savedText\":\"高速 · 雪境栈道R2-H-0000016风暴海湾R1-0000016霓虹都市R1-0000001\",\"buttons\":[\"高速 · 雪境栈道R2-H-0000016\",\"风暴海湾R1-0000016\",\"霓虹都市R1-0000001\"]}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/未登录 账号面板（未登录）：登录表单可用",
+      "ok": true,
+      "detail": "{\"meta\":\"未登录 · 离线游玩不受影响\",\"label\":\"账号\",\"outHidden\":false,\"inHidden\":true}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/未登录 合成账号 10007/H6FBx8 登录成功",
+      "ok": true,
+      "detail": "{\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"label\":\"已登录\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/未登录 退出登录清除会话且旧档保持不变",
+      "ok": true,
+      "detail": "{\"label\":\"账号\",\"session\":null,\"career\":\"{\\\"xp\\\":5000,\\\"credits\\\":12345,\\\"races\\\":40,\\\"wins\\\":15,\\\"owned\\\":[\\\"no77\\\"]}\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/未登录 全流程无脚本异常、无横向溢出",
+      "ok": true,
+      "detail": "{\"errors\":[],\"ovEnd\":{\"docOverflow\":false,\"dialogs\":[]}}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/登录 启动：前八图目录/六图视图、账号态正确、首页无横向溢出",
+      "ok": true,
+      "detail": "{\"boot\":{\"state\":{\"phase\":\"home\",\"course\":{\"id\":\"port\",\"name\":\"夜港高架\",\"code\":null,\"open\":false,\"level\":\"入门\",\"laps\":6},\"courseIndex\":0,\"trial\":false,\"daily\":false,\"cup\":null,\"descent\":null,\"previewCode\":null,\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}},\"label\":\"已登录\",\"dailyHidden\":false,\"accountHidden\":false,\"steps\":6,\"courseName\":\"夜港高架\",\"stage\":\"01 / 06 · 沥青\"},\"ovHome\":{\"docOverflow\":false,\"dialogs\":[]}}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/登录 目录第九张图：阿勒泰独立追加且旧八图顺序不变",
+      "ok": true,
+      "detail": "{\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"]}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/登录 首页六图切换顺序与原名保持（port→bay→ice→mesa→orbit→rift→port）",
+      "ok": true,
+      "detail": "{\"cycle\":[{\"id\":\"bay\",\"name\":\"落日海湾\",\"stage\":\"02 / 06 · 混凝土\"},{\"id\":\"ice\",\"name\":\"极光冰原\",\"stage\":\"03 / 06 · 压雪\"},{\"id\":\"mesa\",\"name\":\"赤岩峡谷\",\"stage\":\"04 / 06 · 夯土\"},{\"id\":\"orbit\",\"name\":\"星环天际\",\"stage\":\"05 / 06 · 合金\"},{\"id\":\"rift\",\"name\":\"熔芯裂谷\",\"stage\":\"06 / 06 · 黑曜岩\"},{\"id\":\"port\",\"name\":\"夜港高架\",\"stage\":\"01 / 06 · 沥青\"}]}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/登录 首页上一关切回 rift",
+      "ok": true,
+      "detail": "{\"afterPrev\":\"rift\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/登录 首页下一关回到 port",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/登录 雾岭预览：单程路线 SVG 起点/终点不同、里程说明更新、无溢出",
+      "ok": true,
+      "detail": "{\"preview\":{\"details\":\"雾岭森林 · 4.63 km · 约 1 分钟\",\"pathLen\":7697,\"origin\":[\"49.27267812289409\",\"94\"],\"finish\":[\"49.58399887761107\",\"6\"]},\"ovModes\":{\"docOverflow\":false,\"dialogs\":[{\"id\":\"modes\",\"inViewport\":true,\"scrollW\":458,\"clientW\":458}]}}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/登录 雾岭进入：切为 mist-descent 单程、暂停入口可见、赛制对话框关闭",
+      "ok": true,
+      "detail": "{\"state\":{\"phase\":\"count\",\"course\":{\"id\":\"mist-descent\",\"name\":\"雾岭下行\",\"code\":null,\"open\":true,\"level\":\"试点\",\"laps\":1},\"courseIndex\":0,\"trial\":false,\"daily\":false,\"cup\":null,\"descent\":{\"mode\":\"descent\",\"course\":\"mist-descent\",\"rule\":\"ordinary-current\",\"participants\":[0,1,2,3,4,5],\"distance\":4629,\"result\":null},\"previewCode\":null,\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}},\"modesOpen\":false,\"homeHidden\":true,\"pauseHidden\":false,\"active\":true}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/登录 雾岭冲线结算：显示单程穿越结果与行驶距离，不触发每日/云端提交",
+      "ok": true,
+      "detail": "{\"fin\":{\"ok\":true,\"phase\":\"finish\"},\"end\":{\"state\":{\"phase\":\"finish\",\"course\":{\"id\":\"mist-descent\",\"name\":\"雾岭下行\",\"code\":null,\"open\":true,\"level\":\"试点\",\"laps\":1},\"courseIndex\":0,\"trial\":false,\"daily\":false,\"cup\":null,\"descent\":{\"mode\":\"descent\",\"course\":\"mist-descent\",\"rule\":\"ordinary-current\",\"participants\":[0,1,2,3,4,5],\"distance\":4629,\"result\":{\"won\":false,\"position\":6,\"time\":25,\"distance\":4629}},\"previewCode\":null,\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}},\"caption\":\"雾岭下行 · 单程穿越\",\"result\":\"完成 · 第 6 名\",\"stats\":[\"本局用时00:25.000\",\"行驶距离4.63 km\",\"说明本局不计生涯奖励\"],\"exitHidden\":false,\"rpcs\":[\"resolve_session\"]}}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/登录 雾岭退出返回首页并恢复原固定图",
+      "ok": true,
+      "detail": "{\"course\":{\"id\":\"port\",\"name\":\"夜港高架\",\"code\":null,\"open\":false,\"level\":\"入门\",\"laps\":6},\"phase\":\"home\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/登录 每日入口：R1 每日赛题加载、未受地图目录重构影响",
+      "ok": true,
+      "detail": "{\"daily\":{\"meta\":\"小雨 · 单圈计时 · 取今日最快圈\",\"code\":\"R1-000LFVQ · 2.60 km\",\"startHidden\":false,\"shareHidden\":false,\"list\":\"今天还没有成绩，抢占榜首。\",\"consentHidden\":false,\"manageHidden\":false,\"rpcs\":[\"resolve_session\",\"current_challenge\",\"my_rank\"]},\"ovDaily\":{\"docOverflow\":false,\"dialogs\":[{\"id\":\"daily\",\"inViewport\":true,\"scrollW\":418,\"clientW\":418}]}}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/登录 旧三站存档续赛：站次显示 熔芯裂谷→落日海湾→赤岩峡谷，下一站落日海湾",
+      "ok": true,
+      "detail": "{\"title\":\"第 1 站完成 · 总排名第 1 名\",\"route\":[\"✓ 熔芯裂谷\",\"02 落日海湾\",\"03 赤岩峡谷\"],\"info\":\"专业 · 熔芯裂谷 · 第 1 名 · 01:01.234\",\"race\":\"下一站 · 落日海湾\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/登录 旧六站存档续赛：六站顺序 熔芯裂谷→夜港高架→落日海湾→极光冰原→赤岩峡谷→星环天际，下一站夜港高架",
+      "ok": true,
+      "detail": "{\"title\":\"第 1 站完成 · 总排名第 1 名\",\"route\":[\"✓ 熔芯裂谷\",\"02 夜港高架\",\"03 落日海湾\",\"04 极光冰原\",\"05 赤岩峡谷\",\"06 星环天际\"],\"race\":\"下一站 · 夜港高架\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/登录 继续旧六站：载入下一站夜港高架且杯赛 rounds 保持 1",
+      "ok": true,
+      "detail": "{\"state\":{\"phase\":\"count\",\"course\":{\"id\":\"port\",\"name\":\"夜港高架\",\"code\":null,\"open\":false,\"level\":\"入门\",\"laps\":6},\"courseIndex\":0,\"trial\":false,\"daily\":false,\"cup\":{\"size\":6,\"start\":5,\"rounds\":1},\"descent\":null,\"previewCode\":\"R1-000LFVQ\",\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}},\"seriesOpen\":false}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/登录 杯赛重开当前站仍使用相同地图且不增轮次、旧档不变",
+      "ok": true,
+      "detail": "{\"state\":{\"phase\":\"count\",\"course\":{\"id\":\"port\",\"name\":\"夜港高架\",\"code\":null,\"open\":false,\"level\":\"入门\",\"laps\":6},\"courseIndex\":0,\"trial\":false,\"daily\":false,\"cup\":{\"size\":6,\"start\":5,\"rounds\":1},\"descent\":null,\"previewCode\":\"R1-000LFVQ\",\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}},\"storedStart\":5,\"storedRounds\":1}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/登录 继续旧三站：载入下一站落日海湾（5→1）",
+      "ok": true,
+      "detail": "{\"phase\":\"count\",\"course\":{\"id\":\"bay\",\"name\":\"落日海湾\",\"code\":null,\"open\":false,\"level\":\"入门\",\"laps\":7},\"courseIndex\":1,\"trial\":false,\"daily\":false,\"cup\":{\"size\":3,\"start\":5,\"rounds\":1},\"descent\":null,\"previewCode\":\"R1-000LFVQ\",\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/登录 载入 R1 地图码 R1-0000016：名称/代码/随机身份与原基线一致",
+      "ok": true,
+      "detail": "{\"r1Loaded\":{\"state\":{\"phase\":\"home\",\"course\":{\"id\":\"random-R1-0000016\",\"name\":\"风暴海湾\",\"code\":\"R1-0000016\",\"open\":false,\"level\":\"入门\",\"laps\":6},\"courseIndex\":0,\"trial\":false,\"daily\":false,\"cup\":null,\"descent\":null,\"previewCode\":\"R1-000LFVQ\",\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}},\"name\":\"风暴海湾\",\"stage\":\"R1-0000016\"},\"expectedName\":\"风暴海湾\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/登录 地图册展示 R1 地图码与原有收藏",
+      "ok": true,
+      "detail": "{\"code\":\"R1-0000016\",\"name\":\"风暴海湾\",\"starHidden\":false,\"starText\":\"☆ 收藏\",\"saved\":\"霓虹都市R1-0000001\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/登录 收藏 R1 地图码写入旧档并保留原收藏",
+      "ok": true,
+      "detail": "{\"stars\":[\"R1-0000016\",\"R1-0000001\"],\"recent\":[]}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/登录 载入 R2-H-0000016：名称/代码/随机身份与原基线一致",
+      "ok": true,
+      "detail": "{\"r2Loaded\":{\"state\":{\"phase\":\"home\",\"course\":{\"id\":\"random-R2-H-0000016\",\"name\":\"高速 · 雪境栈道\",\"code\":\"R2-H-0000016\",\"open\":false,\"level\":\"入门\",\"laps\":6},\"courseIndex\":0,\"trial\":false,\"daily\":false,\"cup\":null,\"descent\":null,\"previewCode\":\"R1-000LFVQ\",\"maps\":{\"courses\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\"],\"catalog\":[\"port\",\"bay\",\"ice\",\"mesa\",\"orbit\",\"rift\",\"mist-descent\",\"shanghai-dawn\",\"altay-snowforest\"],\"forest\":\"mist-descent\",\"forestOpen\":true,\"forestSame\":true,\"unknownNull\":true}},\"name\":\"高速 · 雪境栈道\",\"stage\":\"R2-H-0000016\"},\"expectedName\":\"高速 · 雪境栈道\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/登录 收藏 R2 地图码后两类地图码与旧收藏同时保留",
+      "ok": true,
+      "detail": "{\"stored\":{\"stars\":[\"R2-H-0000016\",\"R1-0000016\",\"R1-0000001\"],\"recent\":[]},\"savedText\":\"高速 · 雪境栈道R2-H-0000016风暴海湾R1-0000016霓虹都市R1-0000001\",\"buttons\":[\"高速 · 雪境栈道R2-H-0000016\",\"风暴海湾R1-0000016\",\"霓虹都市R1-0000001\"]}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/登录 账号面板（登录态）：合成会话资料正确",
+      "ok": true,
+      "detail": "{\"meta\":\"已登录 · 编号 10007 · verify_10007\",\"label\":\"已登录\",\"myNo\":\"10007\",\"myName\":\"verify_10007\",\"inHidden\":false,\"outHidden\":true}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/登录 退出登录清除会话且旧档保持不变",
+      "ok": true,
+      "detail": "{\"label\":\"账号\",\"session\":null,\"career\":\"{\\\"xp\\\":5000,\\\"credits\\\":12345,\\\"races\\\":40,\\\"wins\\\":15,\\\"owned\\\":[\\\"no77\\\"]}\"}"
+    },
+    {
+      "section": "A 主页面（六图/雾岭/旧杯赛/地图码/每日/账号）",
+      "item": "PC1280x800/登录 全流程无脚本异常、无横向溢出",
+      "ok": true,
+      "detail": "{\"errors\":[],\"ovEnd\":{\"docOverflow\":false,\"dialogs\":[]}}"
+    },
+    {
+      "section": "B 本地 file:// + 断网",
+      "item": "竖屏402x776 file:// 断网可打开：闭环比赛与雾岭下行启动/暂停/退出正常，无外链资源标签",
+      "ok": true,
+      "detail": "{\"boot\":{\"protocol\":\"file:\",\"offline\":true,\"homeHidden\":false,\"startHidden\":false,\"dailyHidden\":true,\"accountHidden\":true,\"stylesheetLinks\":0,\"scriptSrcs\":[\"https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@0.1.4/lib/index.global.js\"],\"hasProbe\":false},\"hitStart\":{\"hidden\":false,\"w\":188,\"h\":54,\"hit\":true},\"loopStart\":{\"active\":true,\"homeHidden\":true,\"pauseHidden\":false},\"loopPause\":{\"panelOpen\":true,\"caption\":\"夜港高架 · 晴朗 · 专业 · 标准赛\",\"exitHidden\":false},\"preview\":{\"pathLen\":7697,\"details\":\"雾岭森林 · 4.63 km · 约 1 分钟\"},\"mistStart\":{\"active\":true,\"homeHidden\":true,\"pauseHidden\":false},\"mistPause\":{\"panelOpen\":true,\"caption\":\"雾岭下行 · 晴朗 · 单程穿越\",\"exitHidden\":false},\"backHome\":{\"homeHidden\":false,\"pauseHidden\":true,\"courseName\":\"夜港高架\"},\"errors\":[],\"abortedCount\":1}"
+    },
+    {
+      "section": "B 本地 file:// + 断网",
+      "item": "横屏776x402 file:// 断网可打开：闭环比赛与雾岭下行启动/暂停/退出正常，无外链资源标签",
+      "ok": true,
+      "detail": "{\"boot\":{\"protocol\":\"file:\",\"offline\":true,\"homeHidden\":false,\"startHidden\":false,\"dailyHidden\":true,\"accountHidden\":true,\"stylesheetLinks\":0,\"scriptSrcs\":[\"https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@0.1.4/lib/index.global.js\"],\"hasProbe\":false},\"hitStart\":{\"hidden\":false,\"w\":171,\"h\":46,\"hit\":true},\"loopStart\":{\"active\":true,\"homeHidden\":true,\"pauseHidden\":false},\"loopPause\":{\"panelOpen\":true,\"caption\":\"夜港高架 · 晴朗 · 专业 · 标准赛\",\"exitHidden\":false},\"preview\":{\"pathLen\":7697,\"details\":\"雾岭森林 · 4.63 km · 约 1 分钟\"},\"mistStart\":{\"active\":true,\"homeHidden\":true,\"pauseHidden\":false},\"mistPause\":{\"panelOpen\":true,\"caption\":\"雾岭下行 · 晴朗 · 单程穿越\",\"exitHidden\":false},\"backHome\":{\"homeHidden\":false,\"pauseHidden\":true,\"courseName\":\"夜港高架\"},\"errors\":[],\"abortedCount\":1}"
+    },
+    {
+      "section": "B 本地 file:// + 断网",
+      "item": "PC1280x800 file:// 断网可打开：闭环比赛与雾岭下行启动/暂停/退出正常，无外链资源标签",
+      "ok": true,
+      "detail": "{\"boot\":{\"protocol\":\"file:\",\"offline\":true,\"homeHidden\":false,\"startHidden\":false,\"dailyHidden\":true,\"accountHidden\":true,\"stylesheetLinks\":0,\"scriptSrcs\":[\"https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@0.1.4/lib/index.global.js\"],\"hasProbe\":false},\"hitStart\":{\"hidden\":false,\"w\":196,\"h\":62,\"hit\":true},\"loopStart\":{\"active\":true,\"homeHidden\":true,\"pauseHidden\":false},\"loopPause\":{\"panelOpen\":true,\"caption\":\"夜港高架 · 晴朗 · 专业 · 标准赛\",\"exitHidden\":false},\"preview\":{\"pathLen\":7697,\"details\":\"雾岭森林 · 4.63 km · 约 1 分钟\"},\"mistStart\":{\"active\":true,\"homeHidden\":true,\"pauseHidden\":false},\"mistPause\":{\"panelOpen\":true,\"caption\":\"雾岭下行 · 晴朗 · 单程穿越\",\"exitHidden\":false},\"backHome\":{\"homeHidden\":false,\"pauseHidden\":true,\"courseName\":\"夜港高架\"},\"errors\":[],\"abortedCount\":1}"
+    }
+  ]
+}

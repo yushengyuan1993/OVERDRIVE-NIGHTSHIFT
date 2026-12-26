@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "snowQuads": 228,
+  "snowPlaneY": -3,
+  "trunks": 228,
+  "cabins": 5,
+  "windows": 5,
+  "trunkBottom": -3,
+  "cabinBottom": -3,
+  "trunkGap": 0,
+  "cabinGap": 0
+}

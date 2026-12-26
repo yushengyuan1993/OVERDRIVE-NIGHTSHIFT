@@ -217,7 +217,7 @@ async function launch(){
  return chromium.launch({channel:'chrome',headless:true,args:[
   '--use-gl=angle','--use-angle=swiftshader','--enable-webgl','--autoplay-policy=no-user-gesture-required']});
 }
-async function newPage(browser,{viewport,loggedIn=false,offline=false,fileUrl=false,seedSave=null,html=null,rawHtml=false}){
+async function newPage(browser,{viewport,loggedIn=false,offline=false,fileUrl=false,seedSave=null,html=null,rawHtml=false,sdkHeader=SDK_HEADER}){
  const pageHtml=rawHtml?html:(html?instrumentHtml(html):INSTRUMENTED_HTML);
  const ctx=await browser.newContext({viewport,hasTouch:viewport.width<900,isMobile:viewport.width<900,reducedMotion:'reduce'});
  await ctx.addInitScript(INIT_SCRIPT);
@@ -237,7 +237,7 @@ async function newPage(browser,{viewport,loggedIn=false,offline=false,fileUrl=fa
   const u=new URL(r.request().url());
   if(fileUrl)return r.abort();
   if(u.hostname==='game.invalid')return r.fulfill({status:200,contentType:'text/html; charset=utf-8',body:pageHtml});
-  if(u.hostname==='cdn.jsdelivr.net'&&!offline)return r.fulfill({status:200,contentType:'application/javascript',body:SDK_HEADER});
+  if(u.hostname==='cdn.jsdelivr.net'&&!offline)return r.fulfill({status:200,contentType:'application/javascript',body:sdkHeader});
   return r.abort();
  });
  if(fileUrl){

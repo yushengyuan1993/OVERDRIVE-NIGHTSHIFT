@@ -420,7 +420,8 @@ function showDescentPreview(){
  drawRoute($('forestPreview'),$('forestOrigin'),outline,true);
  $('forestFinish').setAttribute('cx',end[0]*100);$('forestFinish').setAttribute('cy',end[1]*100);
  $('descentDetails').textContent=(descentChoice===forestCourse?'雾岭森林':descentChoice.name)+' · '+((points.length-1)/1000).toFixed(2)+' km · 约 1 分钟';
- $('descentDescription').textContent=descentChoice.id==='shanghai-dawn'?'沿江穿过隧道，驶上大桥迎接晨光。':'从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。';
+ $('descentDescription').textContent=descentChoice.id==='shanghai-dawn'?'沿江穿过隧道，驶上大桥迎接晨光。':
+   descentChoice.id==='altay-snowforest'?'穿越雪林连续弯道，留意分段冰面，驶向山间终点。':'从观测站驶向湖畔终点，完成单程穿越；结束后可以重试。';
  $('descentStart').textContent='开始'+descentChoice.name;
  $('forestPreview').parentElement.setAttribute('aria-label',descentChoice.name+'单程路线预览，青色为起点，橙色为终点');
 }
